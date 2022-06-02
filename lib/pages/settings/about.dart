@@ -1,4 +1,6 @@
+import 'package:cs2go_app/constants/agreement.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -50,7 +52,7 @@ class _AboutPageState extends State<AboutPage> {
                   child: ClipRRect(
                       borderRadius: BorderRadius.circular(10), //圆角度数
                       child: Image(
-                        image: Assets.images.logo,
+                        image: Assets.images.logo.toImageProvider,
                       )),
                 ),
                 Container(
@@ -86,10 +88,8 @@ class _AboutPageState extends State<AboutPage> {
                           textAlign: TextAlign.center, onTap: () {
                         EventTrackerSetting.clickAboutAgreementUrl(
                             'user_agreement');
-                        String title =
-                            Uri.encodeComponent(S.current.userAgreement);
-                        String url = Uri.encodeComponent(
-                            'https://vs-n.cn/user_agreement');
+                        String title = S.current.userAgreement;
+                        String url = AgreementUrl.user.url;
                         NavigatorUtils.push(
                           context,
                           BrowserPageRoute(
@@ -102,33 +102,29 @@ class _AboutPageState extends State<AboutPage> {
                               color: AppColors.linkText, fontSize: 12)),
                     ),
                     WidgetSpan(
-                        child: SelectableText(
-                            '《${S.current.privacyAgreement}》',
-                            textAlign: TextAlign.center,
-                            onTap: () {
-                              EventTrackerSetting.clickAboutAgreementUrl('privacy_agreement');
-                              String title = Uri.encodeComponent(S.current.privacyAgreement);
-                              String url = Uri.encodeComponent('https://vs-n.cn/privacy_agreement');
-                              NavigatorUtils.push(
-                                context,
-                                BrowserPageRoute(
-                                  url: url,
-                                  title: title,
-                                ),
-                              );
-                            },
+                        child: SelectableText('《${S.current.privacyAgreement}》',
+                            textAlign: TextAlign.center, onTap: () {
+                      EventTrackerSetting.clickAboutAgreementUrl(
+                          'privacy_agreement');
+                      String title = S.current.privacyAgreement;
+                      String url = AgreementUrl.privacy.url;
+                      NavigatorUtils.push(
+                        context,
+                        BrowserPageRoute(
+                          url: url,
+                          title: title,
+                        ),
+                      );
+                    },
                             style: const TextStyle(
-                                color: AppColors.linkText, fontSize: 12))
-                    ),
+                                color: AppColors.linkText, fontSize: 12))),
                     WidgetSpan(
                         child: SelectableText('《${S.current.cookieClause}》',
                             textAlign: TextAlign.center, onTap: () {
                       EventTrackerSetting.clickAboutAgreementUrl(
                           'cookie_clause');
-                      String title =
-                          Uri.encodeComponent(S.current.cookieClause);
-                      String url = Uri.encodeComponent(
-                          'https://vs-n.cn/privacy_agreement');
+                      String title = S.current.cookieClause;
+                      String url = AgreementUrl.cookie.url;
                       NavigatorUtils.push(
                         context,
                         BrowserPageRoute(

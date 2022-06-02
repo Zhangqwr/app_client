@@ -20,7 +20,6 @@ import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart'
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 
 /*
@@ -154,7 +153,7 @@ class _FollowClassPageState extends State<FollowClassPage>
    */
   Widget buildFollowNode(BuildContext context, FollowClass item) {
     final steamItem = item.item;
-    final double iconHeight = AccessoryImageDimens.h98.h;
+    final double iconWidth = AccessoryImageDimens.w152.customFit;
     if (steamItem == null) {
       Log.d('无效关注品类');
       return Container();
@@ -186,7 +185,7 @@ class _FollowClassPageState extends State<FollowClassPage>
                         borderRadius:
                             const BorderRadius.all(Radius.circular(4)),
                         child: SizedBox(
-                          height: iconHeight,
+                          width: iconWidth,
                           child: AccessorySimpleCover(
                             aspectRatio: AccessoryImageDimens.ratio152_98,
                             url: steamItem.showIconUrl,
@@ -198,7 +197,7 @@ class _FollowClassPageState extends State<FollowClassPage>
                       Expanded(
                         flex: 1,
                         child: Container(
-                          height: iconHeight,
+                          width: iconWidth,
                           margin: const EdgeInsets.only(left: 10),
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -225,7 +224,9 @@ class _FollowClassPageState extends State<FollowClassPage>
                                         text: S.of(context).commonBtnTitleSell),
                                     TextSpan(
                                       text: steamItem.showMinSellPrice
-                                          .insertSymbolAtStart(),
+                                          .insertSymbolAtStart(
+                                              currency:
+                                                  steamItem.currencyLocal),
                                       style: const TextStyle(
                                           color: AppColors.primaryYellow,
                                           fontSize: 13),
@@ -235,7 +236,9 @@ class _FollowClassPageState extends State<FollowClassPage>
                                             '  ${S.of(context).commonBtnTitleWant}'),
                                     TextSpan(
                                       text: steamItem.showMaxWantedPrice
-                                          .insertSymbolAtStart(),
+                                          .insertSymbolAtStart(
+                                              currency:
+                                                  steamItem.currencyLocal),
                                       style: const TextStyle(
                                           color: AppColors.primaryYellow,
                                           fontSize: 13),

@@ -7,15 +7,18 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/events/buy_success_event.dart';
 import 'package:cs2go_app/events/market_not_exist_event.dart';
+import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/mixins/selling_price_observer_mixin.dart';
+import 'package:cs2go_app/mixins/user_observer_mixin.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/level_details/accessory_detail_page.dart';
 import 'package:cs2go_app/pages/level_details/widgets/sell_price_filter.dart';
+import 'package:cs2go_app/pages/login/model/login_data.dart';
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/pages/market/widgets/common_filter_mixin.dart';
 import 'package:cs2go_app/pages/order/mixin/buy_mixin.dart';
@@ -25,6 +28,7 @@ import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_context.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
@@ -36,7 +40,6 @@ import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
@@ -44,6 +47,9 @@ import '../../../mixins/buy_transaction_observer_mixin.dart';
 
 class SellListModel extends ViewStateRefreshListModel<Market> {
   String? marketHashName;
+
+  @override
+  bool get loadMoreNeedLogin => true;
 
   /// 过滤参数Model
   final FilterRequestParameter _filterParameter = FilterRequestParameter();
@@ -56,8 +62,7 @@ class SellListModel extends ViewStateRefreshListModel<Market> {
   // 设置排序参数，然后进行刷新
   void setFilterParameterWithOrderBy(int orderBy) {
     _filterParameter.orderBy = orderBy;
-    refresh();
-    notifyListeners();
+    reloadData();
   }
 
   /// 设置过滤参数，重新请求数据（用于选择筛选项）
@@ -75,6 +80,11 @@ class SellListModel extends ViewStateRefreshListModel<Market> {
 
     needReportBelongToCommonFilter = true;
 
+    reloadData();
+  }
+
+  void reloadData() {
+    list.clear();
     refresh();
     notifyListeners();
   }
@@ -87,25 +97,25 @@ class SellListModel extends ViewStateRefreshListModel<Market> {
     List<Market> ret = [];
     final api = BaseNetWork.instance.openapi.getMarketApi();
     Response<PageMarket> resp = await api.filterMarket(
-      marketHashName: marketHashName,
-      page: pageNum,
-      size: pageSize,
-      orderBy: _filterParameter.orderBy,
-      keyword: _filterParameter.keyword,
-      minPrice: _filterParameter.minPrice,
-      maxPrice: _filterParameter.maxPrice,
-      minExteriorValue: _filterParameter.minExterior,
-      maxExteriorValue: _filterParameter.maxExterior,
-      paintSeed: _filterParameter.paintSeed,
-      isSticker: _filterParameter.stickers,
-      isPatch: _filterParameter.clothChapter,
-      isNameable: _filterParameter.rename,
-      type: _filterParameter.type,
-      rarity: _filterParameter.rarity,
-      exterior: _filterParameter.exterior,
-      quality: _filterParameter.quality,
-      itemset: _filterParameter.itemSet,
-    );
+        marketHashName: marketHashName,
+        page: pageNum,
+        size: pageSize,
+        orderBy: _filterParameter.orderBy,
+        keyword: _filterParameter.keyword,
+        minPrice: _filterParameter.minPrice,
+        maxPrice: _filterParameter.maxPrice,
+        minExteriorValue: _filterParameter.minExterior,
+        maxExteriorValue: _filterParameter.maxExterior,
+        paintSeed: _filterParameter.paintSeed,
+        isSticker: _filterParameter.stickers,
+        isPatch: _filterParameter.clothChapter,
+        isNameable: _filterParameter.rename,
+        type: _filterParameter.type,
+        rarity: _filterParameter.rarity,
+        exterior: _filterParameter.exterior,
+        quality: _filterParameter.quality,
+        itemset: _filterParameter.itemSet,
+        phase: _filterParameter.phase);
     if (resp.data!.code == 0) {
       final realResult = resp.data!.items.toList();
       ret.addAll(realResult);
@@ -129,10 +139,14 @@ class SellListModel extends ViewStateRefreshListModel<Market> {
 
 /// 一个饰品的正在出售列表页
 class AccessorySellingPage extends StatefulWidget {
-  const AccessorySellingPage({Key? key, required this.marketHashName})
+  const AccessorySellingPage(
+      {Key? key, required this.marketHashName, required this.needFilter})
       : super(key: key);
 
   final String marketHashName;
+
+  /// 需要筛选器
+  final bool needFilter;
 
   @override
   _AccessorySellingPageState createState() => _AccessorySellingPageState();
@@ -143,7 +157,8 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
         CommonFilterMixin,
         BuyTransactionObserverMixin,
         SellingPriceObserverMixin,
-        BuyMixin {
+        BuyMixin,
+        UserObserverMixin {
   // 负责筛选器数据
   late MarketFilterModel _filterModel;
   final SellListModel _model = SellListModel();
@@ -160,6 +175,11 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
 
   @override
   onSellingPriceChanged() {
+    _model.refresh();
+  }
+
+  @override
+  onUserLogin(LoginData user) {
     _model.refresh();
   }
 
@@ -181,7 +201,9 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
   void initFilterData() {
     _filterModel = MarketFilterModel(context,
         initialMarketHashName: widget.marketHashName);
-    _filterModel.initData();
+    if (widget.needFilter) {
+      _filterModel.initData();
+    }
   }
 
   @override
@@ -220,7 +242,14 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
               //     ),
               //   ],
               // ),
-              _initFilterBar(),
+              // _initFilterBar(),
+              ProviderWidget<MarketFilterModel>(
+                builder: _initFilterBar,
+                model: _filterModel,
+                onModelReady: (model) {},
+                autoDispose: true,
+                child: _initFilterBar(context, _filterModel, null),
+              ),
               Expanded(
                 child: ProviderWidget<SellListModel>(
                   builder: buildBody,
@@ -259,6 +288,7 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
       controller: _model.refreshController,
       onRefresh: _model.refresh,
       onLoading: _model.loadMore,
+      showNeedLoginFooter: _model.showNeedLoginFooter,
     );
   }
 
@@ -283,10 +313,10 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
               children: <Widget>[
                 // 物品图
                 SizedBox(
-                  height: AccessoryImageDimens.h98.h,
+                  width: AccessoryImageDimens.w152.customFit,
                   child: AccessoryImage(
                     url: item.showIconUrl,
-                    borderRadius: const BorderRadius.all(Radius.circular(4)),
+                    borderRadius: const BorderRadius.all(Radius.circular(2)),
                     aspectRatio: AccessoryImageDimens.ratio152_98,
                   ),
                 ),
@@ -297,10 +327,12 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                     children: [
                       // 价格
                       Text(
-                        item.sellPrice.toString().insertSymbolAtStart(),
-                        style: const TextStyle(
+                        item.sellPrice
+                            .toString()
+                            .insertSymbolAtStart(currency: item.currencyLocal),
+                        style: TextStyle(
                           color: AppColors.primaryYellow,
-                          fontSize: 14,
+                          fontSize: 22.customFit,
                         ),
                       ),
                       Gaps.vGap5,
@@ -308,12 +340,13 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                       Row(
                         children: [
                           SizedBox(
-                            width: 17,
-                            height: 17,
+                            width: 34.customFit,
+                            height: 34.customFit,
                             child: ClipOval(
                               child: NetImage(
                                 fit: BoxFit.cover,
-                                placeholder: Assets.images.my.defaultAvatar,
+                                placeholder: Assets
+                                    .images.my.defaultAvatar.toImageProvider,
                                 url: item.userAvatar,
                               ),
                             ),
@@ -324,9 +357,9 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                               item.userName.toString(),
                               softWrap: false,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                fontSize: 12,
-                              ),
+                              style: TextStyle(
+                                  fontSize: 24.customFit,
+                                  color: AppColors.color666),
                             ),
                           )
                         ],
@@ -352,7 +385,8 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
   }
 
   /// 初始化筛选器菜单
-  Widget _initFilterBar() {
+  Widget _initFilterBar(
+      BuildContext context, MarketFilterModel model, Widget? child) {
     return Stack(alignment: Alignment.center, children: <Widget>[
       Container(
         color: AppColors.colorFFF,
@@ -382,30 +416,31 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                         ],
                       ),
                     ),
-                    Positioned(
-                      right: 0,
-                      top: 0,
-                      bottom: 0,
-                      width: 60,
-                      child: CustomGestureDetector(
-                        onTap: () {
-                          showMarketFilterView(filterModel: _filterModel);
-                        },
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            IconFont(
-                              IconNames.icon_screen,
-                              size: 11,
-                              color: '#666666',
-                            ),
-                            const SizedBox(
-                              width: 16,
-                            ),
-                          ],
+                    if (widget.needFilter && model.emptyData == false)
+                      Positioned(
+                        right: 0,
+                        top: 0,
+                        bottom: 0,
+                        width: 60,
+                        child: CustomGestureDetector(
+                          onTap: () {
+                            showMarketFilterView(filterModel: _filterModel);
+                          },
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              IconFont(
+                                IconNames.icon_screen,
+                                size: 11,
+                                color: '#8C9195',
+                              ),
+                              const SizedBox(
+                                width: 16,
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
                   ],
                 ),
               ),
@@ -426,30 +461,30 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
     });
   }
 
-  List<Widget> getPrintingList(List<SteamInventorySticker> printingData) {
-    return printingData.map((item) => getItemContainer(item)).toList();
-  }
-
-  Widget getItemContainer(SteamInventorySticker item) {
-    return Padding(
-      padding: const EdgeInsets.only(left: 6),
-      child: Column(
-        children: [
-          Image.asset(
-            item.img.toString(),
-            height: 18,
-          ),
-          const Text(
-            '100%',
-            style: TextStyle(
-              color: Color(0xFF666666),
-              fontSize: 10,
-            ),
-          )
-        ],
-      ),
-    );
-  }
+  // List<Widget> getPrintingList(List<SteamInventorySticker> printingData) {
+  //   return printingData.map((item) => getItemContainer(item)).toList();
+  // }
+  //
+  // Widget getItemContainer(SteamInventorySticker item) {
+  //   return Padding(
+  //     padding: const EdgeInsets.only(left: 6),
+  //     child: Column(
+  //       children: [
+  //         Image.asset(
+  //           item.img.toString(),
+  //           height: 18,
+  //         ),
+  //         const Text(
+  //           '100%',
+  //           style: TextStyle(
+  //             color: Color(0xFF666666),
+  //             fontSize: 10,
+  //           ),
+  //         )
+  //       ],
+  //     ),
+  //   );
+  // }
 
   /// 物品状态
   Widget itemOperationButton(int? accountId, Market item) {
@@ -461,17 +496,22 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
         minWidth: 74,
         minHeight: 30,
         title: S.current.commonBtnTitleBuy,
+        titleSize: 22.customFit,
         titleColor: AppColors.colorFFF,
         onPressed: () async {
           EventTrackerSelling.clickMallSellingBuyBtn(
               item.marketHashName, item.categoryType, defaultUserModel.hasUser);
           if (item.type == 1) {
             // dqf购买
-            buyDQFMarket(item.marketHashName!, item.sellPrice.toDouble());
+            buyDQFMarket(item.marketHashName!, item.sellPrice.toDouble(),
+                item.currency!);
             return;
           }
           // spuDetail
-          buyMarket(asset: item.appAsset, price: item.sellPrice.toDouble());
+          buyMarket(
+              asset: item.appAsset,
+              price: item.sellPrice.toDouble(),
+              currency: item.currency.toString());
         },
       );
     } else {

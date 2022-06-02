@@ -5,7 +5,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/events/buy_success_event.dart';
 import 'package:cs2go_app/events/market_not_exist_event.dart';
 import 'package:cs2go_app/extensions/string.dart';
@@ -14,21 +14,26 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/mixins/buy_transaction_observer_mixin.dart';
 import 'package:cs2go_app/mixins/supply_transaction_observer_mixin.dart';
+import 'package:cs2go_app/mixins/user_observer_mixin.dart';
 import 'package:cs2go_app/models/follow_class_ids_model.dart';
 import 'package:cs2go_app/models/model_extension/extension_steam_item.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/level_details/widgets/accessory_selling_page.dart';
 import 'package:cs2go_app/pages/level_details/widgets/item_appearance.dart';
+import 'package:cs2go_app/pages/level_details/widgets/moreOptions.dart';
 import 'package:cs2go_app/pages/level_details/widgets/transaction_history.dart';
 import 'package:cs2go_app/pages/level_details/widgets/want_to_buy.dart';
+import 'package:cs2go_app/pages/login/model/login_data.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/route_name.dart';
+
+// import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
@@ -39,10 +44,12 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
+import 'package:popover/popover.dart';
 
 /// 饰品分类详情 - 推荐/商城 点击item后进入
 class AccessoryCategoryDetailPage extends StatefulWidget {
@@ -64,7 +71,8 @@ class _AccessoryCategoryDetailPageState
     with
         SingleTickerProviderStateMixin,
         BuyTransactionObserverMixin,
-        SupplyTransactionObserverMixin {
+        SupplyTransactionObserverMixin,
+        UserObserverMixin {
   // 用于页面数据异步初始化
   late Future<void>? _calculation;
 
@@ -107,6 +115,11 @@ class _AccessoryCategoryDetailPageState
 
   @override
   onSupplySuccess() {
+    resetData(true);
+  }
+
+  @override
+  onUserLogin(LoginData user) {
     resetData(true);
   }
 
@@ -197,26 +210,7 @@ class _AccessoryCategoryDetailPageState
               );
             },
           ),
-        SizedBox(
-          height: 44,
-          child: ConvenientButton(
-            children: [
-              const SizedBox(
-                width: 9.5,
-              ),
-              IconFont(
-                IconNames.icon_help_2,
-                size: 18,
-                color: '#FFFFFF',
-              ),
-              Gaps.hGap16,
-            ],
-            direction: Axis.horizontal,
-            onTap: () {
-              NavigatorUtils.pushNamed(context, RouteName.helpCenter);
-            },
-          ),
-        ),
+        MoreOptions(marketHashName: marketHashName),
       ],
     );
   }
@@ -256,113 +250,115 @@ class _AccessoryCategoryDetailPageState
   }
 
   Widget _buildContentDetail(BuildContext context) {
-    _tabController.enableSwitch = UserModel.isLogin();
-    return Stack(
-      alignment: Alignment.topLeft,
-      children: [
-        SizedBox(
-          height: 250,
-          child: Image(
-            fit: BoxFit.cover,
-            image: Assets.images.levelDetailBg,
-          ),
-        ),
-        Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
+    return Consumer<UserModel>(
+      builder: (context, value, child) {
+        _tabController.enableSwitch = UserModel.isLogin();
+        return Stack(
+          alignment: Alignment.topLeft,
           children: [
-            AppBar(
-              leading: const CustomBackButton(
-                lightColor: true,
-              ),
-              backgroundColor: Colors.transparent,
-              elevation: 0,
-              title: IconFont(
-                IconNames.icon_logo,
-                size: 20,
-              ),
-              centerTitle: true,
-              actions: [
-                _builderWithValue(context),
-              ],
+            SizedBox(
+              width: 750.w,
+              child: Assets.images.levelDetailBg.image(fit: BoxFit.cover),
             ),
-            Container(
-              margin: const EdgeInsets.only(
-                  left: 14, right: 14, bottom: 10, top: 5),
-              decoration: const BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.all(Radius.circular(4)),
-              ),
-              child: Column(children: [
-                // 详细信息
-                _itemDetails(),
-                // 不同磨损度价格
-                if (appearanceList != null)
-                  ItemAppearance(
-                    appearanceList: appearanceList!,
-                    marketHashName: marketHashName,
-                    exterior: detailItem!.exterior.toString(),
-                    callBack: (String item) {
-                      marketHashName = item;
-                      resetData(true);
-                    },
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppBar(
+                  systemOverlayStyle: SystemUiOverlayStyle.light,
+                  leading: const CustomBackButton(
+                    lightColor: true,
                   ),
-                // 分割线
-                const Divider(
-                  height: 20,
-                  thickness: 1,
-                  color: AppColors.listingSplit,
+                  backgroundColor: Colors.transparent,
+                  elevation: 0,
+                  title: IconFont(
+                    IconNames.icon_logo,
+                    size: 20,
+                  ),
+                  centerTitle: true,
+                  actions: [
+                    _builderWithValue(context),
+                  ],
                 ),
-                // 在售数量、求购 FIXME: 内测阶段为了过首次审核屏蔽非中文的求购按钮
-                (false && Platform.isIOS && Intl.getCurrentLocale() != "zh")
-                    ? Container()
-                    : _itemWantToBuy(),
-              ]),
-            ),
-            // 选项卡
-            Container(
-              color: AppColors.colorFFF,
-              width: double.infinity,
-              child: CustomTabBar(
-                onTap: (tab) {
-                  if (!UserModel.isLogin()) {
-                    NavigatorUtils.push(
-                      context,
-                      LoginRoute(),
-                    );
-                    return;
-                  }
-                },
-                labelStyle:
-                    const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                unselectedLabelStyle: const TextStyle(fontSize: 13),
-                isScrollable: true,
-                controller: _tabController,
-                tabs: _tabContentList.map((e) => Tab(text: e['name'])).toList(),
-              ),
-            ),
-            const Divider(
-              height: 1,
-            ),
-            Expanded(
-              flex: 1,
-              child: _body(),
-            ),
+                Container(
+                  margin: const EdgeInsets.only(
+                      left: 14, right: 14, bottom: 10, top: 5),
+                  decoration: const BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.all(Radius.circular(4)),
+                  ),
+                  child: Column(children: [
+                    // 详细信息
+                    _itemDetails(),
+                    // 不同磨损度价格
+                    if (appearanceList != null)
+                      ItemAppearance(
+                        appearanceList: appearanceList!,
+                        marketHashName: marketHashName,
+                        exterior: detailItem!.exterior.toString(),
+                        currency: detailItem!.currencyLocal,
+                        callBack: (String item) {
+                          marketHashName = item;
+                          resetData(true);
+                        },
+                      ),
+                    // 分割线
+                    const Divider(
+                      height: 20,
+                      thickness: 1,
+                      color: AppColors.listingSplit,
+                    ),
+                    // 在售数量、求购 FIXME: 内测阶段为了过首次审核屏蔽非中文的求购按钮
+                    (false && Platform.isIOS && Intl.getCurrentLocale() != "zh")
+                        ? Container()
+                        : _itemWantToBuy(),
+                  ]),
+                ),
+                // 选项卡
+                Container(
+                  color: AppColors.colorFFF,
+                  width: double.infinity,
+                  child: CustomTabBar(
+                    onTap: (tab) {
+                      if (!UserModel.isLogin()) {
+                        NavigatorUtils.push(
+                          context,
+                          LoginRoute(),
+                        );
+                        return;
+                      }
+                    },
+                    isScrollable: true,
+                    controller: _tabController,
+                    tabs: _tabContentList
+                        .map((e) => Tab(text: e['name']))
+                        .toList(),
+                  ),
+                ),
+                const Divider(
+                  height: 1,
+                ),
+                Expanded(
+                  flex: 1,
+                  child: _body(),
+                ),
+              ],
+            )
           ],
-        )
-      ],
+        );
+      },
     );
   }
 
   // 物品图、name、参考价格
   Widget _itemDetails() {
     if (detailItem == null) {
-      return const Text("没有更多数据");
+      return Text(S.current.placeholderInvalidDataMsg);
     }
 
     final coverSize = Size(
-      AccessoryImageDimens.h136.h * AccessoryImageDimens.ratio210_136,
-      AccessoryImageDimens.h136.h,
+      AccessoryImageDimens.w210.customFit,
+      AccessoryImageDimens.hW210.customFit,
     );
 
     return Padding(
@@ -378,7 +374,7 @@ class _AccessoryCategoryDetailPageState
               url: detailItem!.showIconUrl,
               rarityColor: showRarityStrColor(detailItem?.rarityColor),
               borderRadius: const BorderRadius.all(
-                Radius.circular(4),
+                Radius.circular(2),
               ),
             ),
           ),
@@ -396,29 +392,34 @@ class _AccessoryCategoryDetailPageState
                       maxLines: 2,
                       softWrap: false,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 14.0,
+                      style: TextStyle(
+                        fontSize: 26.customFit,
                         color: AppColors.color000,
-                        fontWeight: FontWeight.w500,
+                        fontWeight: fontWeightBold,
                       ),
                     ),
                     // Gaps.vGap10,
                     RichText(
                       text: TextSpan(
                         text: S.current.referencePrice,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppColors.grayText,
-                          fontSize: 13.0,
+                          fontSize: 22.customFit,
                         ),
                         children: <TextSpan>[
                           TextSpan(
+                            text: detailItem?.currencyLocal.toCurrencySymbol(),
+                            style: TextStyle(
+                              color: AppColors.primaryYellow,
+                              fontSize: 18.customFit,
+                            ),
+                          ),
+                          TextSpan(
                             text: detailItem?.localReferencePrice
-                                    .toStringAsFixed(2)
-                                    .insertSymbolAtStart() ??
+                                    .toStringAsFixed(2) ??
                                 '-',
                             style: const TextStyle(
                               color: AppColors.primaryYellow,
-                              fontSize: 13.0,
                             ),
                           ),
                         ],
@@ -528,7 +529,10 @@ class _AccessoryCategoryDetailPageState
           : const AlwaysScrollableScrollPhysics(),
       controller: _tabController,
       children: [
-        AccessorySellingPage(marketHashName: marketHashName),
+        AccessorySellingPage(
+          marketHashName: marketHashName,
+          needFilter: detailItem?.isFilter ?? true,
+        ),
         WantToBuy(marketHashName: marketHashName),
         // const StockChartExample(),
         TransactionHistory(marketHashName: detailItem!.marketHashName),

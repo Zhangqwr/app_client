@@ -1,3 +1,4 @@
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:flutter/material.dart';
 
 /*
@@ -20,13 +21,13 @@ class GridViewCalculateSizeMsg extends Object {
   EdgeInsets padding;
 
   /// 用于商城快捷跳转入口使用（图片1:1，底部放一个固定高度的名称，最后计算生成一个真实的宽高比）
-  double titleHeight = 14;
+  double titleHeight = 12;
 
   /// 图片宽高比
   double iconAspectRatio = 28 / 44;
 
   /// 图片文字间距
-  double contentSpace = 6;
+  double contentSpace = 16.customFit;
 
   // 构造函数
   GridViewCalculateSizeMsg(this.crossAxisCount, this.mainAxisSpacing,

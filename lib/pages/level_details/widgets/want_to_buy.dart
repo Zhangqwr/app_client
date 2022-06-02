@@ -23,6 +23,7 @@ import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
@@ -32,7 +33,6 @@ import 'package:cs2go_app/widgets/modal_bottom_sheet.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:rxdart/subjects.dart';
@@ -281,7 +281,7 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
             children: <Widget>[
               // 物品图
               SizedBox(
-                height: AccessoryImageDimens.h98.h,
+                width: AccessoryImageDimens.w152.customFit,
                 child: AccessorySimpleCover(
                   url: SteamUtils.buildImage(
                     withToken: item.itemIcon ?? item.itemIcon ?? '',
@@ -294,7 +294,9 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
               Gaps.hGap8,
               Expanded(
                 child: Text(
-                  item.localUnitPrice.toString().insertSymbolAtStart(),
+                  item.localUnitPrice
+                      .toString()
+                      .insertSymbolAtStart(currency: item.currencyLocal),
                   style: const TextStyle(
                     color: AppColors.primaryYellow,
                     fontSize: 14,

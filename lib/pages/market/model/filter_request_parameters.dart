@@ -23,6 +23,31 @@ const String keyExterior = 'exterior';
 const String keyQuality = 'quality';
 // 收藏品
 const String keyCollect = 'itemset';
+// 款式
+const String keyFilterPhase = 'phase';
+
+/// 全部筛选类型（没有包括的不做处理）
+const allFilterKeys = [
+  keyFilterPrice,
+  keyFilterExterior,
+  keyFilterPaintSeed,
+  keyFilterSticker,
+  keyFilterPatch,
+  keyFilterRename,
+  keyFilterType,
+  keyRarity,
+  keyExterior,
+  keyQuality,
+  keyCollect,
+  keyFilterPhase
+];
+
+/// 特殊筛选类型
+const specialFilterKeys = [
+  keyFilterPrice,
+  keyFilterExterior,
+  keyFilterPaintSeed
+];
 
 /*
 网络请求时物品列表筛选项参数
@@ -33,7 +58,7 @@ class FilterRequestParameter {
   bool? filterMine;
 
   // int | 排序方式 null/0:默认 1：价格升序 2:价格降序 3：折扣最大 4：折扣最小
-  int? orderBy;
+  int? orderBy = 2;
 
   // int | 最低价
   String? minPrice;
@@ -75,6 +100,9 @@ class FilterRequestParameter {
   int? paintSeed;
 
   String? itemSet;
+
+  // String | 款式
+  String? phase;
 
   FilterRequestParameter();
 
@@ -138,6 +166,9 @@ class FilterRequestParameter {
           break;
         case keyCollect:
           itemSet = value;
+          break;
+        case keyFilterPhase:
+          phase = value;
           break;
         default:
           Log.d("未匹配到对应参数，需要检查对应key值配置$key、$value");

@@ -30,13 +30,14 @@ class PaySelection extends StatefulWidget {
   const PaySelection(
       {Key? key,
       required this.onPay,
+      required this.businessType,
       required this.amount,
       required this.channels})
       : super(key: key);
 
   final void Function(int payType, String payFunction, int paymentChannelId,
       String currency) onPay;
-
+  final int businessType;
   final String amount;
   final List<PaymentChannelInfo> channels;
 
@@ -114,16 +115,18 @@ class _PaySelection extends State<PaySelection> {
             ),
             child: Stack(
               children: [
-                Center(
-                  child: Text(
-                    S.current.payment,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: Color(0xFF36393D),
-                      fontSize: 14,
-                    ),
-                  ),
-                ),
+                widget.businessType == 2 || widget.businessType == 6
+                    ? Center(
+                        child: Text(
+                          S.current.payment,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            color: Color(0xFF36393D),
+                            fontSize: 14,
+                          ),
+                        ),
+                      )
+                    : Container(),
                 Positioned(
                     top: 0,
                     right: 0,
@@ -141,22 +144,25 @@ class _PaySelection extends State<PaySelection> {
               ],
             ),
           ),
-          Container(
-            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-            margin: const EdgeInsets.only(bottom: 12),
-            width: double.infinity,
-            color: AppColors.fromHex('#14191E'),
-            child: Center(
-              child: Text(
-                S.current.buyPaymentNotice,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 11,
-                  color: AppColors.colorFFF,
-                ),
-              ),
-            ),
-          ),
+          widget.businessType == 2 || widget.businessType == 6
+              ? Container(
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+                  margin: const EdgeInsets.only(bottom: 12),
+                  width: double.infinity,
+                  color: AppColors.fromHex('#14191E'),
+                  child: Center(
+                    child: Text(
+                      S.current.buyPaymentNotice,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 11,
+                        color: AppColors.colorFFF,
+                      ),
+                    ),
+                  ),
+                )
+              : Container(),
           Container(
             margin: const EdgeInsets.only(bottom: 20),
             child: Center(

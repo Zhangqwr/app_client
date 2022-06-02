@@ -71,8 +71,8 @@ class _WantAccessoryPickerPageState extends State<WantAccessoryPickerPage>
                   insets: const EdgeInsets.only(
                     left: Dimens.gap14,
                     right: 0,
-                    bottom: 7,
-                    top: 7,
+                    bottom: 5,
+                    top: 5,
                   ),
                   controller: _searchController,
                   onEditingClick: (value) {

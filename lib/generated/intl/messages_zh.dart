@@ -52,16 +52,13 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m15(number) => "您已累计获取 ${number} 次抽奖机会";
 
-  static String m16(min, max, count) =>
-      "1.提现限额 ${min}~${max}，单日最多提现 ${count} 次";
+  static String m16(min, max) => "1.提现限额 ${min}~${max}¥，提现费率 1% 最低 1¥，向上取整；";
 
-  static String m17(rate, min) => "2.提现手续费 ${rate}，最低 ${min} 铢，向上取整";
+  static String m17(count, day) => "2.单日最多提现  ${count} 次，提现后  ${day} 日内到账；";
 
-  static String m18(days) => "2.提现后 ${days}日内到账";
+  static String m18(time) => "买家购买后，需要您在${time}回应报价";
 
-  static String m19(time) => "买家购买后，需要您在${time}回应报价";
-
-  static String m20(account) =>
+  static String m19(account) =>
       "检测到您绑定的steam账号【${account}】暂不能交易。无法使用购买，上架，求购，供应功能";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -124,6 +121,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "buyerSendOfferTimeout": MessageLookupByLibrary.simpleMessage("买家报价超时"),
         "canSeeInBuyList": MessageLookupByLibrary.simpleMessage("可前往购买订单查看。"),
         "canSeeInSellList": MessageLookupByLibrary.simpleMessage("可前往出售订单查看。"),
+        "cancel": MessageLookupByLibrary.simpleMessage("取消"),
         "carefullyOrnaments": MessageLookupByLibrary.simpleMessage("精选饰品"),
         "carefullyOrnamentsTitle": MessageLookupByLibrary.simpleMessage("饰品筛选"),
         "changePriceResultNumberNotice": m0,
@@ -225,6 +223,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("2.Steam账号需绑定令牌，并超过7天"),
         "goLogin": MessageLookupByLibrary.simpleMessage("前往登录"),
         "goRecharge": MessageLookupByLibrary.simpleMessage("前往充值"),
+        "goSteam": MessageLookupByLibrary.simpleMessage("查看Steam市场"),
         "goToGet": MessageLookupByLibrary.simpleMessage("前往获取"),
         "goToInventory": MessageLookupByLibrary.simpleMessage("前往库存"),
         "goToPublic": MessageLookupByLibrary.simpleMessage("前往公开"),
@@ -240,6 +239,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "hadInvalid": MessageLookupByLibrary.simpleMessage("已失效"),
         "hadWantingNoNewWanting": MessageLookupByLibrary.simpleMessage(
             "当前饰品求购有订单在进行中，无法终止。请在订单完成后再终止求购。"),
+        "help": MessageLookupByLibrary.simpleMessage("帮助"),
         "hintTextInputClassName":
             MessageLookupByLibrary.simpleMessage("请输入品类名称"),
         "hintTextInputItemName":
@@ -254,6 +254,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "hotRecommendTitle": MessageLookupByLibrary.simpleMessage("发现好饰品"),
         "hour": MessageLookupByLibrary.simpleMessage("时"),
         "iSee": MessageLookupByLibrary.simpleMessage("我明白了"),
+        "imageLoadingFailed": MessageLookupByLibrary.simpleMessage("图片加载失败..."),
         "immediatelyReceive": MessageLookupByLibrary.simpleMessage("立即收货"),
         "immediatelySendOffer": MessageLookupByLibrary.simpleMessage("立即发送报价"),
         "include": MessageLookupByLibrary.simpleMessage("包括"),
@@ -299,6 +300,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "lookWant": MessageLookupByLibrary.simpleMessage("查看求购"),
         "makeSteamInventoryVisible":
             MessageLookupByLibrary.simpleMessage("公开steam 库存"),
+        "marketItemNotExist": MessageLookupByLibrary.simpleMessage("饰品异常，请重试"),
         "maxPrice": MessageLookupByLibrary.simpleMessage("最高价格"),
         "maxWantPrice": MessageLookupByLibrary.simpleMessage("求购最高"),
         "maxWithdraw": MessageLookupByLibrary.simpleMessage("最多可提现"),
@@ -382,6 +384,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("对方加入Steam日期："),
         "pageInitError": MessageLookupByLibrary.simpleMessage("页面初始化错误"),
         "paintSeed": MessageLookupByLibrary.simpleMessage("图案模板"),
+        "parsingOngoing": MessageLookupByLibrary.simpleMessage("解析中"),
+        "parsingToPrepare": MessageLookupByLibrary.simpleMessage("解析"),
         "pay": MessageLookupByLibrary.simpleMessage("支付"),
         "paySolution": MessageLookupByLibrary.simpleMessage("Pay Solution"),
         "paySucSendOfferNotice": MessageLookupByLibrary.simpleMessage(
@@ -471,6 +475,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "releaseWantSuc": MessageLookupByLibrary.simpleMessage("发布求购成功"),
         "requestCancelled": MessageLookupByLibrary.simpleMessage("请求已取消"),
         "responseOffer": MessageLookupByLibrary.simpleMessage("回应报价"),
+        "saveFailed": MessageLookupByLibrary.simpleMessage("保存失败"),
+        "saveSuccess": MessageLookupByLibrary.simpleMessage("保存成功"),
         "searchHistory": MessageLookupByLibrary.simpleMessage("搜索历史"),
         "selectDownTheShelvesGoods":
             MessageLookupByLibrary.simpleMessage("请选择需要下架的饰品"),
@@ -516,11 +522,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "settingPush": MessageLookupByLibrary.simpleMessage("消息推送"),
         "sevenSendSucRate": MessageLookupByLibrary.simpleMessage("7天发货成功率"),
         "sevenSendTime": MessageLookupByLibrary.simpleMessage("7天平均发货时间"),
+        "shareActiveLink": MessageLookupByLibrary.simpleMessage("已复制网址到粘贴板"),
         "shopForbidden": MessageLookupByLibrary.simpleMessage("店铺封禁"),
         "shopForbiddenGoodsInvisibleAndCannotSell":
             MessageLookupByLibrary.simpleMessage("店铺已封禁，已上架物品不会进行展示，无法上架新物品"),
         "shopOffLineShowMsg": MessageLookupByLibrary.simpleMessage(
-            "店铺离线时，您自售和求购中的饰品将被隐藏且无法购买，已付款的饰品不受影响"),
+            "店铺离线时，您自售中的饰品将被隐藏且无法购买，已付款的饰品不受影响"),
         "shopOffline": MessageLookupByLibrary.simpleMessage("店铺离线"),
         "shopOfflineAreYouSureSell":
             MessageLookupByLibrary.simpleMessage("店铺已离线，上架物品不会进行展示，是否继续上架？"),
@@ -541,6 +548,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("steam饰品不存在"),
         "steamInventoryPrivate":
             MessageLookupByLibrary.simpleMessage("steam库存未公开"),
+        "steamMarket": MessageLookupByLibrary.simpleMessage("Steam 市场"),
         "steamPerfectInformation":
             MessageLookupByLibrary.simpleMessage("完善Steam信息"),
         "steamTradeUrlError":
@@ -620,6 +628,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "useNewBankCardToWithdraw":
             MessageLookupByLibrary.simpleMessage("使用新银行卡提现"),
         "userAgreement": MessageLookupByLibrary.simpleMessage("用户协议"),
+        "waitAMoment": MessageLookupByLibrary.simpleMessage("检视图请求已发起，请耐心等待"),
         "waitBuyerOffer": MessageLookupByLibrary.simpleMessage("等待买家报价"),
         "waitBuyerPay": MessageLookupByLibrary.simpleMessage("等待买家支付"),
         "waitBuyerReceive": MessageLookupByLibrary.simpleMessage("等待买家收货"),
@@ -771,14 +780,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "withdrawNote": MessageLookupByLibrary.simpleMessage("提现须知："),
         "withdrawNote1": m16,
         "withdrawNote2": m17,
-        "withdrawNote3": m18,
-        "withdrawNote4": MessageLookupByLibrary.simpleMessage("3.如须大额提现，请"),
+        "withdrawNote3": MessageLookupByLibrary.simpleMessage("3.如需大额提现，请"),
         "wrongSteamAccountError":
             MessageLookupByLibrary.simpleMessage("Steam账号不符，请重新登录"),
-        "youShouldResponseInTimeAfterBuy": m19,
+        "youShouldResponseInTimeAfterBuy": m18,
         "yourAccountBuyForbidden":
             MessageLookupByLibrary.simpleMessage("检测到您的账号已违规，已禁封购买功能，请稍后再试"),
-        "yourAccountForbidden": m20,
+        "yourAccountForbidden": m19,
         "yourSteamInventoryInvisiblePleaseOpenIt":
             MessageLookupByLibrary.simpleMessage(
                 "检测到您的steam库存没有公开，请先设置为公开（设置生效后存在延迟）")

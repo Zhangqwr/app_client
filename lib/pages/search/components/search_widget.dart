@@ -23,8 +23,8 @@ typedef OnSubmitted = void Function(String value);
 const double kCustomDefaultSearchBarHeight = 44.0;
 
 const EdgeInsets _defaultInset = EdgeInsets.symmetric(
-  horizontal: Dimens.gap14,
-  vertical: Dimens.gap7,
+  horizontal: Dimens.screenPadding,
+  vertical: Dimens.gap5,
 );
 
 class SearchWidget extends StatefulWidget {

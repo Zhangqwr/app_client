@@ -11,12 +11,12 @@ import 'package:cs2go_app/pages/stocks/model/steam_inventory_picker_model.dart';
 import 'package:cs2go_app/pages/stocks/model/steam_inventory_wrapper.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_picker.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/rich_text_builder.dart';
 import 'package:cs2go_app/widgets/safe_area_bottom_single_button.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -53,7 +53,6 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
 
   @override
   Widget build(BuildContext context) {
-    final double coverHeight = AccessoryImageDimens.h136.h;
     return Container(
       color: AppColors.appBackground,
       child: Column(
@@ -67,10 +66,10 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                   // 标题：求购供应
                   Text(
                     S.current.wantSupply,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppColors.color000,
                       fontWeight: fontWeightBold,
-                      fontSize: 15,
+                      fontSize: 30.customFit,
                     ),
                   ),
                   Gaps.vGap10,
@@ -79,7 +78,7 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(
-                        height: coverHeight,
+                        height: AccessoryImageDimens.hW210.customFit,
                         child: AccessorySimpleCover(
                           url: SteamUtils.buildImage(
                             withToken: widget.item.itemIcon ?? '',
@@ -94,7 +93,9 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                         child: Padding(
                           padding: const EdgeInsets.only(left: 11.0),
                           child: Container(
-                            constraints: BoxConstraints(minHeight: coverHeight),
+                            constraints: BoxConstraints(
+                                minHeight:
+                                    AccessoryImageDimens.hW210.customFit),
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -104,8 +105,8 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                                   maxLines: 2,
                                   softWrap: false,
                                   overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                    fontSize: 14.0,
+                                  style: TextStyle(
+                                    fontSize: 28.customFit,
                                     color: AppColors.color000,
                                     fontWeight: FontWeight.w500,
                                   ),
@@ -117,16 +118,18 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                                     Text(
                                       widget.item.localUnitPrice
                                           .toStringAsFixed(2)
-                                          .insertSymbolAtStart(),
-                                      style: const TextStyle(
+                                          .insertSymbolAtStart(
+                                              currency:
+                                                  widget.item.currencyLocal),
+                                      style: TextStyle(
                                         color: AppColors.primaryYellow,
-                                        fontSize: 13.0,
+                                        fontSize: 26.customFit,
                                       ),
                                     ),
                                     RichTextBuilder.build(
                                       '${S.current.wantNum}：{${widget.item.remainNum.toString()}}',
-                                      fontSize: 12,
-                                      highlightFontSize: 12,
+                                      fontSize: 24.customFit,
+                                      highlightFontSize: 24.customFit,
                                     ),
                                   ],
                                 )

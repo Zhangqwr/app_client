@@ -2,17 +2,20 @@ import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/dialogs/check_order_needs_send_tradeoffer_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/dqf_buy_success_dialog.dart';
+import 'package:cs2go_app/dialogs/failed_require_try_dialog.dart';
 import 'package:cs2go_app/dialogs/pay_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/pay_success_dialog.dart';
 import 'package:cs2go_app/dialogs/send_trade_offer_success_dialog.dart';
 import 'package:cs2go_app/events/buy_success_event.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/pages/browser/invisible_paysolution_webview_page.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
 import 'package:cs2go_app/pages/order/order_service.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
@@ -28,6 +31,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 mixin BuyMixin<T extends StatefulWidget> on State<T> {
   BuildContext? _contextOfReadProvider;
@@ -39,42 +43,117 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
   }
 
   /// 购买DQF物品
-  buyDQFMarket(String marketHashName, double price) async {
+  buyDQFMarket(String marketHashName, double price, String currency) async {
     /// 购买权限
     final haveBuyPermission = await _checkIfHaveBuyPermission();
     if (!haveBuyPermission) {
+      context.hideLoading();
       return;
     }
 
     /// 支付方式
     final payArgs = await _choosePayment(price.toString(), 6);
     if (payArgs == null) {
+      context.hideLoading();
       return;
     }
 
     /// 若为余额支付，检查余额是否充足
-    final balanceEnough = await _checkIfBalanceEnough(payArgs, price);
-    if (!balanceEnough) {
-      return;
+    if(payArgs.function=="callBalancePay"){
+        final balanceEnough = await _checkIfBalanceEnough(payArgs, price);
+        if (!balanceEnough) {
+          context.hideLoading();
+          return;
+        }
     }
 
     /// 创建订单
-    final orderId = await _createDQFOrder(marketHashName, price);
-    if (orderId != null) {
-      eventBusUtil.emit(BuySuccessEvent(
-        isDQF: true,
-        marketHashName: marketHashName,
-        orderId: orderId,
-      ));
-      await presentDQFBuySuccessDialog(context);
-      context.router.pop();
+    final ret = await _createDQFOrder(marketHashName, price, payArgs.channelId);
+    if (ret != null) {
+      /// 根据返回的所用支付渠道进行后续操作
+      switch (payArgs.function) {
+        case "callBalancePay":
+          eventBusUtil.emit(BuySuccessEvent(
+            isDQF: true,
+            marketHashName: marketHashName,
+            orderId: ret,
+          ));
+          await presentDQFBuySuccessDialog(context);
+          context.router.pop();
+          break;
+        case "callAlipay":
+          // 打开浏览器
+          await launch(
+            ret,
+            forceSafariVC: false,
+            forceWebView: false,
+          );
+          context.router.pop();
+          break;
+        case "callApplePay":
+          break;
+        case "callWechatPay":
+          break;
+        case "callPaySolution":
+          if (ret.isNotEmpty && ret != "failed") {
+            // context.showLoading();
+            // 打开webview
+            Navigator.push(
+                context,
+                PageRouteBuilder(
+                  opaque: false,
+                  pageBuilder: (_, __, ___) =>
+                      InvisiblePaySolutionWebViewPage(ret),
+                )).then((data) async {
+              if (data == "failed") {
+                context.hideLoading();
+                toastInfo(S.current.fail);
+                return;
+              }
+
+              String qrdata = (data as String?)!.replaceAll("\"", "");
+              context.hideLoading();
+
+              /// 显示二维码页面
+              NavigatorUtils.push(
+                  context,
+                  PromptPayPageRoute(
+                      qrcode: qrdata,
+                      url: ret,
+                      currency: currency, businessType: 6)).then((data) async{
+                        /// 支付成功回调
+                 if((data as String).isNotEmpty){
+                   eventBusUtil.emit(BuySuccessEvent(
+                     isDQF: true,
+                     marketHashName: marketHashName,
+                     orderId: data,
+                   ));
+                   await presentDQFBuySuccessDialog(context);
+                 }
+                 context.hideLoading();
+              });
+            });
+          } else {
+            toastInfo(S.current.fail);
+            context.hideLoading();
+          }
+          break;
+        default:
+          toastInfo(S.current.fail);
+          context.hideLoading();
+          break;
+      }
     }
   }
 
   /// 购买一个商城物品
-  buyMarket({required String asset, required double price}) async {
+  buyMarket(
+      {required String asset,
+      required double price,
+      required String currency}) async {
     /// 购买权限
     final haveBuyPermission = await _checkIfHaveBuyPermission();
+    context.hideLoading();
     if (!haveBuyPermission) {
       return;
     }
@@ -86,78 +165,189 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     }
 
     /// 若为余额支付，检查余额是否充足
-    final balanceEnough = await _checkIfBalanceEnough(payArgs, price);
-    if (!balanceEnough) {
-      return;
+    if (payArgs.function == "callBalancePay") {
+      final balanceEnough = await _checkIfBalanceEnough(payArgs, price);
+      if (!balanceEnough) {
+        return;
+      }
     }
 
     /// 创建购买订单
-    final orderId = await _createOrder(payArgs, asset);
-    if (orderId == null) {
-      return;
-    }
-    eventBusUtil.emit(
-      BuySuccessEvent(isDQF: false, orderId: orderId, appAsset: asset),
-    );
+    final ret = await _createOrder(payArgs, asset, payArgs.channelId);
+    if (ret != null) {
+      /// 根据返回的所用支付渠道进行后续操作
+      switch (payArgs.function) {
+        case "callBalancePay":
+          eventBusUtil.emit(
+            BuySuccessEvent(isDQF: false, orderId: ret, appAsset: asset),
+          );
 
-    /// 发送报价流程。无论是否需要客户端发送报价，都显示弹窗。
-    await _sendTradeOfferForOrder(orderId);
-    context.router.pop();
+          /// 发送报价流程。无论是否需要客户端发送报价，都显示弹窗。
+          final success = await sendTradeOfferForOrder(ret);
+          if (success) {
+            context.router.replaceNamed(BuyOrderPage.routeName);
+          }
+          break;
+        case "callAlipay":
+          // 打开浏览器
+          await launch(
+            ret,
+            forceSafariVC: false,
+            forceWebView: false,
+          );
+          context.router.pop();
+          break;
+        case "callApplePay":
+          break;
+        case "callWechatPay":
+          break;
+        case "callPaySolution":
+          if (ret.isNotEmpty && ret != "failed") {
+            context.showLoading();
+            // 打开webview
+            Navigator.push(
+                context,
+                PageRouteBuilder(
+                  opaque: false,
+                  pageBuilder: (_, __, ___) =>
+                      InvisiblePaySolutionWebViewPage(ret),
+                )).then((data) async {
+              if (data == "failed") {
+                context.hideLoading();
+                toastInfo(S.current.fail);
+                return;
+              }
+
+              String qrdata = (data as String?)!.replaceAll("\"", "");
+
+              /// 显示二维码页面
+              context.hideLoading();
+              NavigatorUtils.push(
+                      context,
+                      PromptPayPageRoute(
+                          qrcode: qrdata,
+                          url: ret,
+                          currency: currency,
+                          businessType: 6))
+                  .then((data) async {
+                /// 支付成功回调
+                context.hideLoading();
+                if((data as String).isNotEmpty){
+                  eventBusUtil.emit(
+                    BuySuccessEvent(
+                        isDQF: false, orderId: ret, appAsset: asset),
+                  );
+
+                  /// 发送报价流程。无论是否需要客户端发送报价，都显示弹窗。
+                  final success = await sendTradeOfferForOrder(ret);
+                  if (success) {
+                    context.router.replaceNamed(BuyOrderPage.routeName);
+                  }
+                }
+                context.hideLoading();
+              });
+            });
+          } else {
+            toastInfo(S.current.fail);
+            context.hideLoading();
+          }
+          break;
+        default:
+          break;
+      }
+    }
   }
 
   /// 发送报价
-  _sendTradeOfferForOrder(String orderId) async {
-    final send = await presentPaySuccessDialog(context);
-    if (send == null || send == false) {
-      return;
+  /// 返回是否处理成功发起报价。若出错，会进行对应处理
+  Future<bool> sendTradeOfferForOrder(String orderId,
+      [bool needsConfirmDialog = true]) async {
+    /// 提示发送报价
+    if (needsConfirmDialog) {
+      final send = await presentPaySuccessDialog(context);
+
+      /// 用户选择不发送报价，按成功处理
+      if (send == null || send == false) {
+        return true;
+      }
     }
 
     /// 开始发送报价流程
     context.showLoading();
+
+    /// 检查是否需要客户端发送
     bool needsSendTradeOffer = false;
     try {
-      needsSendTradeOffer = await _checkIfNeedsSendTradeOffer(orderId);
+      needsSendTradeOffer =
+          await OrderService.getOrderTradeOfferSender(orderId) ==
+              OrderTradeOfferSender.client;
     } catch (e) {
       context.hideLoading();
-      final retry = await presentCheckOrderNeedsTradeOfferFailDialog(context);
-      if (retry == true) {
-        return _sendTradeOfferForOrder(orderId);
+
+      /// 处理特殊情况
+      if (e is Response<dynamic>) {
+        final checker = RequirementChecker.only(
+          items: [
+            RequirementItem.account,
+            RequirementItem.steamTradable,
+          ],
+        );
+        final anyChecker = await checker.check(response: e);
+        if (anyChecker != null) {
+          await anyChecker.process(context);
+          return false;
+        }
       }
-      return;
+
+      /// 根据用户选择是否重试
+      final retry =
+          await presentFailedRequireTryDialog(context, e.asErrorString());
+      if (retry == true) {
+        /// 重试不在提示是否发送报价
+        return sendTradeOfferForOrder(orderId, false);
+      }
+
+      /// 之前提示了是否重试的弹窗，这里不在提示失败
+      return false;
     }
+
+    /// 服务器返回不需要客户端发送报价，直接提示成功
     if (!needsSendTradeOffer) {
       context.hideLoading();
-      return;
+      await _promptSendTradeOfferSuccess();
+      return true;
     }
 
     /// 获取发送报价需要的数据
     TradeOfferRequest? tradeOfferRequest;
     try {
       tradeOfferRequest = await OrderService.prepareSendingTradeOffer(orderId);
-    } on Response<dynamic> catch (e) {
-      context.hideLoading();
-      final checker = RequirementChecker.only(
-        items: [
-          RequirementItem.account,
-          RequirementItem.buy,
-          RequirementItem.steamCookie,
-          RequirementItem.tradeOfferBuffer,
-          RequirementItem.steamTradable,
-        ],
-      );
-      final anyChecker = await checker.check(response: e);
-      if (anyChecker != null) {
-        anyChecker.process(context);
-        return;
-      }
-      toastInfo(e.data!.msg.toString());
     } catch (e) {
       context.hideLoading();
-      toastInfo(e.asErrorString());
+      if (e is Response<dynamic>) {
+        final checker = RequirementChecker.only(
+          items: [
+            RequirementItem.account,
+            RequirementItem.buy,
+            RequirementItem.steamCookie,
+            RequirementItem.tradeOfferBuffer,
+            RequirementItem.steamTradable,
+          ],
+        );
+        final anyChecker = await checker.check(response: e);
+        if (anyChecker != null) {
+          await anyChecker.process(context);
+          return false;
+        }
+      }
+      await _promptSendTradeOfferFailed();
+      return false;
     }
-    if (tradeOfferRequest == null) {
-      return;
-    }
+    // 编译器提示可以不用校验
+    // if (tradeOfferRequest == null) {
+    //   context.hideLoading();
+    //   return _promptSendTradeOfferFailed();
+    // }
 
     /// 开始发送报价
     try {
@@ -165,48 +355,61 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
           await OrderService.sendOrderTradeOffer(orderId, tradeOfferRequest);
       context.hideLoading();
       if (success) {
-        await presentSendOfferSuccessDialog(
-          context,
-          onConfirm: () {
-            /// 关闭当前弹窗
-            AppDialog.dismiss(context);
-            context.router.replaceNamed(BuyOrderPage.routeName);
-          },
-          onCancel: () {
-            /// 关闭当前弹窗
-            AppDialog.dismiss(context);
-          },
-        );
+        await _promptSendTradeOfferSuccess();
+        return true;
       }
+      await _promptSendTradeOfferFailed();
+      return false;
     } catch (e) {
       context.hideLoading();
-
-      /// 错误弹窗
-      await presentBuyFailDialog(
-        context,
-        onConfirm: () {
-          /// 关闭当前弹窗
-          AppDialog.dismiss(context);
-        },
-      );
+      await _promptSendTradeOfferFailed();
+      return false;
     }
   }
 
-  /// 检查是否为客户端发送报价
-  Future<bool> _checkIfNeedsSendTradeOffer(String orderId) async {
-    context.showLoading();
-    final sender = await OrderService.getOrderTradeOfferSender(orderId);
-    context.hideLoading();
-    return sender == OrderTradeOfferSender.client;
+  /// 弹窗发送报价成功的弹窗。
+  /// 返回是否已经处理了路由。
+  Future<bool> _promptSendTradeOfferSuccess() async {
+    await presentSendOfferSuccessDialog(
+      context,
+      onConfirm: () {
+        /// 关闭当前弹窗
+        AppDialog.dismiss(context, true);
+      },
+      onCancel: () {
+        /// 关闭当前弹窗
+        AppDialog.dismiss(context);
+      },
+    );
+
+    /// 不处理路由，交给调用者
+    return false;
+  }
+
+  /// 处理发送报价失败。
+  /// 返回是否已经处理了路由。
+  Future<bool> _promptSendTradeOfferFailed() async {
+    await presentBuyFailDialog(
+      context,
+      onConfirm: () {
+        /// 关闭当前弹窗
+        AppDialog.dismiss(context, true);
+      },
+    );
+
+    /// 错误时，不处理路由。交给调用者
+    return false;
   }
 
   /// 创建订单。返回order id
-  Future<String?> _createOrder(PayArgs args, String asset) async {
+  Future<String?> _createOrder(
+      PayArgs args, String asset, int paymentChannelId) async {
     context.showLoading();
     final AppAssetBuyIn appAssetBuyIn = AppAssetBuyIn(
       (b) => b
         ..payType = args.type
-        ..appAsset = asset,
+        ..appAsset = asset
+        ..paymentChannelId = paymentChannelId,
     );
     try {
       final resp = await BaseNetWork.instance.openapi
@@ -256,7 +459,8 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
   }
 
   /// 创建订单。返回order id
-  Future<String?> _createDQFOrder(String marketHashName, double price) async {
+  Future<String?> _createDQFOrder(
+      String marketHashName, double price, int paymentChannelId) async {
     context.showLoading();
     try {
       final buyResp =
@@ -264,9 +468,10 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
         dQFBuy: DQFBuy((i) {
           i.price = price.toString();
           i.marketHashName = marketHashName;
+          i.paymentChannelId = paymentChannelId;
         }),
       );
-      context.hideLoading();
+
       if (buyResp.data!.code != 0) {
         /// 校验特殊错误类型
         final checker = RequirementChecker.only(
@@ -284,6 +489,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
           ],
         );
         final anyChecker = await checker.check(response: buyResp);
+        context.hideLoading();
         if (anyChecker != null) {
           final ret = await anyChecker.process(context);
           if (anyChecker is BalanceChecker && ret is DialogPopValueNavigate) {
@@ -360,6 +566,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
         builder: (BuildContext context) {
           return PaySelection(
             amount: amount,
+            businessType: businessType,
             onPay: (int payType, String payFunction, int paymentChannelId,
                 String currency) {
               ModalBottomSheet.dismiss<PayArgs>(

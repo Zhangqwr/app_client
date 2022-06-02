@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
@@ -6,6 +8,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/events/modify_price_event.dart';
+import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -38,7 +41,10 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
+import 'package:extended_image/extended_image.dart';
+import 'package:image_gallery_saver/image_gallery_saver.dart';
 
 /// 统一跳转物品详情页面
 /// context 上下文
@@ -102,6 +108,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
   // 卖家信息
   Seller? sellerMsg;
 
+  // 解析状态
+  String resolveAccept = S.current.parsingToPrepare;
+
   /// 监听改价成功通知
   late final StreamSubscription<ModifyPriceEvent> changeStream;
 
@@ -139,7 +148,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
       realAppAsset = widget.steamAppAsset ?? "";
     }
     if (realAppAsset.isEmpty) {
-      throw ErrorCustomInit(S.of(context).invalidGoods);
+      throw ErrorCustomInit(S.current.invalidGoods);
     }
 
     // 解析饰品详情
@@ -154,10 +163,10 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
             initDataSuc = true;
             model = GoodsDetailDataMarket(result);
           } else {
-            throw ErrorCustomInit(S.of(context).invalidGoods);
+            throw ErrorCustomInit(S.current.invalidGoods);
           }
         } else {
-          throw ErrorCustomInit(S.of(context).invalidGoods);
+          throw ErrorCustomInit(S.current.invalidGoods);
         }
       } else if (getSteamItemDetail) {
         final respGoods = await BaseNetWork.instance.openapi
@@ -169,16 +178,16 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
             initDataSuc = true;
             model = GoodsDetailDataSteamInventory(result);
           } else {
-            throw ErrorCustomInit(S.of(context).invalidGoods);
+            throw ErrorCustomInit(S.current.invalidGoods);
           }
         } else {
-          throw ErrorCustomInit(S.of(context).invalidGoods);
+          throw ErrorCustomInit(S.current.invalidGoods);
         }
       }
     } catch (e) {
       // 接口报错(找不到物品)
       if (e is DioError && e.response?.statusCode == 404) {
-        throw ErrorCustomInit(S.of(context).invalidGoods);
+        throw ErrorCustomInit(S.current.invalidGoods);
       } else if (e is ErrorCustomInit) {
         rethrow;
       }
@@ -220,7 +229,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
               leading: const CustomBackButton(),
               backgroundColor: AppColors.colorFFF,
               elevation: 0,
-              title: Text(S.of(context).goodsDetail),
+              title: Text(S.current.goodsDetail),
               centerTitle: true,
               actions: [
                 if (widget.fromMarket != true)
@@ -240,7 +249,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                       padding: const EdgeInsets.only(right: 16),
                       child: Center(
                           child: Text(
-                        S.of(context).commonBtnTitleToMarket,
+                        S.current.commonBtnTitleToMarket,
                         style: const TextStyle(
                             fontSize: 14,
                             color: AppColors.color000,
@@ -324,19 +333,127 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
       // aspectRatio: 100 / 113.86, // 横纵比(大图)
       child: Stack(
         children: [
-          Container(
-            padding: const EdgeInsets.all(16),
-            height: double.infinity,
-            decoration: BoxDecoration(
-              image: DecorationImage(
-                // image: Assets.images.my.backgroundPic,
-                image: Assets.images.goods.goodsCoverBgBig,
-                fit: BoxFit.cover,
+          InkWell(
+            child: Container(
+              padding: const EdgeInsets.all(16),
+              height: double.infinity,
+              decoration: BoxDecoration(
+                image: DecorationImage(
+                  // image: Assets.images.my.backgroundPic,
+                  image: Assets.images.goods.goodsCoverBgBig.toImageProvider,
+                  fit: BoxFit.cover,
+                ),
+              ),
+              child: NetImage(
+                url: model.showIconUrl,
               ),
             ),
-            child: NetImage(
-              url: model.showIconUrl,
-            ),
+            onTap: () {
+              // 显示2D图片
+              if (model.viewUrl != null) {
+                showDialog(
+                  context: context,
+                  barrierColor: const Color(0xE6000000),
+                  builder: (context) => Material(
+                    child: Stack(children: [
+                      Center(
+                          child: ExtendedImage.network(
+                        model.viewUrl.toString(),
+                        fit: BoxFit.contain,
+                        mode: ExtendedImageMode.gesture,
+                        initGestureConfigHandler: (state) {
+                          return GestureConfig(
+                            minScale: 0.9,
+                            animationMinScale: 0.7,
+                            maxScale: 3.0,
+                            animationMaxScale: 3.5,
+                            speed: 1.0,
+                            inertialSpeed: 100.0,
+                            initialScale: 1.0,
+                            inPageView: false,
+                            initialAlignment: InitialAlignment.center,
+                          );
+                        },
+                        loadStateChanged: (ExtendedImageState state) {
+                          switch (state.extendedImageLoadState) {
+                            case LoadState.loading:
+                              return Image(
+                                width: duSetRadiusSize(232),
+                                image: AssetImage(
+                                    Assets.images.loadingCommon.path),
+                              );
+                            case LoadState.failed:
+                              return Text(
+                                S.current.imageLoadingFailed.toString(),
+                                style: const TextStyle(color: Colors.white),
+                              );
+                            case LoadState.completed:
+                              // TODO: Handle this case.
+                              break;
+                          }
+                        },
+                      )),
+                      // 下载图片
+                      if (model.viewUrl != null)
+                        Positioned(
+                          bottom: 55.customFit,
+                          left: 36.customFit,
+                          child: GestureDetector(
+                            onTap: () async {
+                              String _imagePath = model.viewUrl.toString();
+                              // 是否开启访问权限
+                              // await Permission.storage.request().isGranted
+                              if (await Permission.storage
+                                  .request()
+                                  .isGranted) {
+                                var response = await Dio().get(_imagePath,
+                                    options: Options(
+                                        responseType: ResponseType.bytes));
+                                final List<int> url =
+                                    response.data as List<int>;
+                                final result =
+                                    await ImageGallerySaver.saveImage(
+                                        Uint8List.fromList(url));
+                                // 判断ios还是android,故需要引入 import 'dart:io';
+                                if (Platform.isIOS) {
+                                  if (result != null) {
+                                    toastInfo(S.current.saveSuccess);
+                                  } else {
+                                    toastInfo(S.current.saveFailed);
+                                  }
+                                } else {
+                                  if (result != null) {
+                                    toastInfo(S.current.saveSuccess);
+                                  } else {
+                                    toastInfo(S.current.saveFailed);
+                                  }
+                                }
+                              }
+                            },
+                            child: Container(
+                              width: 54.customFit,
+                              height: 54.customFit,
+                              margin: const EdgeInsets.only(top: 0),
+                              decoration: BoxDecoration(
+                                color: AppColors.fromHex('#000000', alpha: 0.5),
+                                borderRadius:
+                                    const BorderRadius.all(Radius.circular(4)),
+                              ),
+                              padding: const EdgeInsets.all(6),
+                              child: IconFont(
+                                IconNames.icon_download,
+                                size: 30,
+                                color: '#FFFFFF',
+                              ),
+                            ),
+                          ),
+                        ),
+                    ]),
+                    type: MaterialType.transparency,
+                  ),
+                );
+              }
+            },
           ),
           if (model.viewUvUrl == 'ing')
             Positioned(
@@ -361,39 +478,48 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
               ),
             ),
           // 屏蔽解析功能
-          if (model.viewObjUrl == null && model.viewUvUrl == null)
+          if (model.exteriorValue != null &&
+              model.viewObjUrl == null &&
+              model.viewUvUrl == null)
             Positioned(
-                top: 8,
-                left: 8,
-                child: GestureDetector(
-                    onTap: () async {
-                      // Log.d('解析');
-                      // 物品详情
-                      final api = BaseNetWork.instance.openapi.getInspectApi();
-                      try {
-                        final Response<PackBool> res =
-                            await api.inspectDo(appAsset: model.appAsset);
-                        if (res.statusCode == 200 && res.data!.code == 0) {}
-                      } catch (e) {
-                        Log.e(e);
-                      }
-                    },
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: AppColors.fromHex('#000000', alpha: 0.5),
-                        borderRadius:
-                            const BorderRadius.all(Radius.circular(2)),
-                      ),
-                      padding: const EdgeInsets.symmetric(
-                          vertical: 4, horizontal: 15),
-                      child: const Text(
-                        '解析',
-                        style: TextStyle(fontSize: 11, color: Colors.white),
-                      ),
-                    ))),
+              top: 8,
+              left: 8,
+              child: GestureDetector(
+                onTap: () async {
+                  resolveAccept = S.current.parsingOngoing;
+                  toastInfo(S.current.waitAMoment);
+                  setState(() {});
+                  // 物品详情
+                  final api = BaseNetWork.instance.openapi.getInspectApi();
+                  try {
+                    final Response<PackBool> res =
+                        await api.inspectDo(appAsset: model.appAsset);
+                    if (res.statusCode == 200 && res.data!.code == 0) {}
+                  } catch (e) {
+                    Log.e(e);
+                  }
+                },
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: AppColors.fromHex('#000000', alpha: 0.5),
+                    borderRadius: const BorderRadius.all(Radius.circular(2)),
+                  ),
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 4, horizontal: 15),
+                  child: Text(
+                    resolveAccept,
+                    style:
+                        TextStyle(fontSize: 22.customFit, color: Colors.white),
+                  ),
+                ),
+              ),
+            ),
 
           /// 3D入口
-          if (model.viewObjUrl != null && model.viewUvUrl != 'ing')
+          /// 解析状态：0-未解析 1-3d解析中 2-3d解析完成 3-2d解析中 4-2d解析完成 5-全部解析完成
+          if (model.viewObjUrl != null && model.viewUvUrl != 'ing' ||
+              model.viewStatus == 2 ||
+              model.viewStatus == 5)
             Positioned(
               top: 0,
               right: 0,
@@ -403,7 +529,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                     context,
                     BrowserPageRoute(
                       url:
-                          'https://cs2gotest.vs-n.cn/3d?appAsset=${model.appAsset}',
+                          'https://ppe.cs2go.com/3d?appAsset=${model.appAsset}',
                       title: model.name,
                     ),
                   );
@@ -487,7 +613,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
           ),
           padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
           child: Text(
-            '${S.of(context).nameTags}：“${model.fraudWarnings}”',
+            '${S.current.nameTags}：“${model.fraudWarnings}”',
             style: TextStyle(fontSize: 11, color: AppColors.fromHex('#515151')),
           ),
         ),
@@ -504,7 +630,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
           text: TextSpan(
             style: const TextStyle(fontSize: 12, color: AppColors.color666),
             children: [
-              TextSpan(text: '${S.of(context).paintSeed}：'),
+              TextSpan(text: '${S.current.paintSeed}：'),
               TextSpan(
                 text: model.paintSeed.toString(),
                 style: const TextStyle(color: AppColors.color333),
@@ -518,7 +644,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
           text: TextSpan(
             style: const TextStyle(fontSize: 12, color: AppColors.color666),
             children: [
-              TextSpan(text: '${S.of(context).skinNumber}：'),
+              TextSpan(text: '${S.current.skinNumber}：'),
               TextSpan(
                 text: model.paintIndex.toString(),
                 style: const TextStyle(color: AppColors.color333),
@@ -553,8 +679,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
         children: [
           Text(
             model.isCharacter == true
-                ? S.of(context).clothChapter
-                : S.of(context).stickers,
+                ? S.current.clothChapter
+                : S.current.stickers,
             style: const TextStyle(
                 color: Colors.black, fontSize: 13, fontWeight: fontWeightBold),
           ),
@@ -644,7 +770,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                   Gaps.vGap5,
                   if (sticker.wear != null && model.isCharacter == false)
                     Text(
-                      '${S.of(context).stickersAbrasion}：${sticker.wear}%',
+                      '${S.current.stickersAbrasion}：${sticker.wear}%',
                       style: const TextStyle(
                           fontSize: 8, color: AppColors.color666),
                     ),
@@ -680,7 +806,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
         children: [
           // 卖家信息标题
           Text(
-            S.of(context).sellerMsg,
+            S.current.sellerMsg,
             style: const TextStyle(
                 color: Colors.black, fontSize: 13, fontWeight: fontWeightBold),
           ),
@@ -699,7 +825,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                           width: 18,
                           height: 18,
                           fit: BoxFit.cover,
-                          placeholder: Assets.images.my.defaultAvatar,
+                          placeholder:
+                              Assets.images.my.defaultAvatar.toImageProvider,
                           url: model.userAvatar,
                         ),
                       ),
@@ -727,14 +854,14 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                                 style: const TextStyle(
                                     fontSize: 12, color: AppColors.color666),
                                 children: [
-                                  TextSpan(text: S.of(context).totalSell),
+                                  TextSpan(text: S.current.totalSell),
                                   TextSpan(
                                     text: ' ${sellerMsg?.showSellTotalNum} ',
                                     style: const TextStyle(
                                         color: AppColors.color000,
                                         fontWeight: fontWeightBold),
                                   ),
-                                  TextSpan(text: S.of(context).piece),
+                                  TextSpan(text: S.current.piece),
                                 ],
                               ),
                             ),
@@ -751,8 +878,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                                     fontSize: 12, color: AppColors.color666),
                                 children: [
                                   TextSpan(
-                                      text:
-                                          '${S.of(context).sevenSendSucRate} '),
+                                      text: '${S.current.sevenSendSucRate} '),
                                   TextSpan(
                                     text: sellerMsg
                                         ?.showDeliverySuccessRateSevenDays,
@@ -775,8 +901,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                                 style: const TextStyle(
                                     fontSize: 12, color: AppColors.color666),
                                 children: [
-                                  TextSpan(
-                                      text: '${S.of(context).sevenSendTime} '),
+                                  TextSpan(text: '${S.current.sevenSendTime} '),
                                   TextSpan(
                                     text:
                                         '${sellerMsg?.showDeliveryTimeSevenDays}',
@@ -800,8 +925,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                                     fontSize: 12, color: AppColors.color666),
                                 children: [
                                   TextSpan(
-                                      text:
-                                          '${S.of(context).thirtySendSucRate} '),
+                                      text: '${S.current.thirtySendSucRate} '),
                                   TextSpan(
                                     text: sellerMsg
                                         ?.showDeliverySuccessRateThirtyDays,
@@ -825,7 +949,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                                     fontSize: 12, color: AppColors.color666),
                                 children: [
                                   TextSpan(
-                                      text: '${S.of(context).thirtySendTime} '),
+                                      text: '${S.current.thirtySendTime} '),
                                   TextSpan(
                                     text:
                                         '${sellerMsg?.showDeliveryTimeThirtyDays}',
@@ -860,7 +984,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
         text: TextSpan(
           style: const TextStyle(fontSize: 12, color: AppColors.color666),
           children: [
-            TextSpan(text: '${S.of(context).appearance}：'),
+            TextSpan(text: '${S.current.appearance}：'),
             TextSpan(
               text: model.exterior.toString(),
               style: const TextStyle(color: AppColors.color333),
@@ -902,7 +1026,6 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
 
   // 创建底部工作栏
   Widget _buildBottomActionWidget() {
-    final user = context.read<UserModel>();
     return Container(
       padding: EdgeInsets.only(bottom: duPaddingBottom(context)),
       decoration: const BoxDecoration(
@@ -921,7 +1044,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                       fontSize: 16, color: AppColors.primaryYellow),
                   children: [
                     TextSpan(
-                      text: user.currency().toCurrencySymbol(),
+                      text: model.currency.toCurrencySymbol(),
                     ),
                     TextSpan(
                       text: '${model.price ?? 0}',
@@ -961,8 +1084,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                             ),
                             Text(
                               hadFollow
-                                  ? S.of(context).hadFollow
-                                  : S.of(context).follow,
+                                  ? S.current.hadFollow
+                                  : S.current.follow,
                               style: TextStyle(
                                   color: AppColors.fromHex('#626B77'),
                                   fontSize: 10),
@@ -979,7 +1102,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
               visible: !defaultUserModel.isMe(model.accountId),
               // 按钮_购买
               child: BtnCustomWidget(
-                title: S.of(context).commonBtnTitleBuy,
+                title: S.current.commonBtnTitleBuy,
                 titleSize: 13,
                 titleFontWeight: fontWeightMedium,
                 titleColor: AppColors.colorFFF,
@@ -990,12 +1113,13 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                   buyMarket(
                     asset: model.appAsset,
                     price: model.price?.toDouble() ?? 0,
+                    currency: model.currency,
                   );
                 },
               ),
               // 按钮_改价
               replacement: BtnCustomWidget(
-                title: S.of(context).commonBtnTitleChangePrice,
+                title: S.current.commonBtnTitleChangePrice,
                 titleSize: 13,
                 titleFontWeight: fontWeightMedium,
                 titleColor: AppColors.primaryYellow,
@@ -1046,7 +1170,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
         }
       }
     } catch (e) {
-      toastInfo(S.of(context).loadErrorTryAgainLater);
+      toastInfo(S.current.loadErrorTryAgainLater);
       Log.d(e);
     }
     context.hideLoading();

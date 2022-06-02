@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -155,7 +156,7 @@ class _MyselfState extends State<Myself> {
         name: S.of(context).mineMenuItemTitleHelpCenter,
         icon: Assets.images.my.iconMenuHelp,
         command: (BuildContext context) {
-          NavigatorUtils.pushNamed(context, RouteName.helpCenter);
+          NavigatorUtils.turnToHelpCenter(context);
         },
       ),
     ])
@@ -244,6 +245,9 @@ class _MyselfState extends State<Myself> {
       expandedHeight: toolBarHeight + headerContentHeight,
       actions: [
         buildAppBarActionSet(context),
+        const SizedBox(
+          width: 5,
+        ),
         buildAppBarActionBtnMessage(context),
       ],
       elevation: 5,
@@ -377,14 +381,14 @@ class _MyselfState extends State<Myself> {
             child: Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.all(Radius.circular(avatarHeight)),
-                border: Border.all(color: const Color(0xFFE6E8EA), width: 5),
+                border: Border.all(color: const Color(0x66FFFFFF), width: 5),
               ),
               width: avatarHeight,
               height: avatarHeight,
               child: ClipOval(
                 child: NetImage(
                   fit: BoxFit.cover,
-                  placeholder: Assets.images.my.defaultAvatar,
+                  placeholder: Assets.images.my.defaultAvatar.toImageProvider,
                   url: model.avatar,
                 ),
               ),
@@ -538,7 +542,7 @@ class _MyselfState extends State<Myself> {
       child: Column(
         children: [
           Image(
-            image: realMenu.icon,
+            image: realMenu.icon.toImageProvider,
           ),
           const SizedBox(
             height: Dimens.gap8,

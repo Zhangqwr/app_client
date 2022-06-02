@@ -6,6 +6,7 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/steam_link.dart';
 import 'package:cs2go_app/dialogs/skip_steam_settings_dialog.dart';
+import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -236,9 +237,9 @@ class _SteamInfoPageState extends State<SteamInfoPage>
   /// 若设置都完成，自动开启店铺。自动开启店铺无需让用户知晓
   onlineShop() async {
     try {
-      BaseNetWork.instance.openapi.getAccountApi().modifySeller(
+      await BaseNetWork.instance.openapi.getAccountApi().modifySeller(
           sellerParams: SellerParams((s) {
-        s.flag = 1;
+        s.flag = 3;
       }));
     } catch (e) {
       Log.d('自动开启店铺失效');
@@ -404,6 +405,41 @@ class _SteamInfoPageState extends State<SteamInfoPage>
             needManualSettings[index] = false;
           });
         }
+      } else if (data.toString().startsWith('needSteamLogin')) {
+        if (countdownTimer != null) {
+          countdownTimer?.cancel();
+          countdownTimer = null;
+        }
+        setState(() {
+          loadings[index] = false;
+          currentStage = -1;
+          isBusy = false;
+          needManualSettings[index] = false;
+          initialCookies = SteamUtils.getFakedSteamCookies();
+        });
+        String msg = data.toString().split(":")[1];
+        switch (msg) {
+          case "error001":
+            toastInfo(S.of(context).wrongSteamAccountError);
+            break;
+          case "error002":
+            toastInfo(S.of(context).steamCookieExpiredError);
+            break;
+          default:
+            break;
+        }
+
+        // _userModel.logout();
+        var cookieManager = CookieManager();
+        cookieManager.clearCookies();
+        NavigatorUtils.push(
+          context,
+          SteamWebViewPageRoute(
+              title: title,
+              url: SteamLink.steamWebLogin,
+              token: null,
+              initialCookies: initialCookies),
+        );
       } else {
         setState(() {
           isBusy = false;
@@ -875,7 +911,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
           child: ClipOval(
             child: NetImage(
               fit: BoxFit.cover,
-              placeholder: Assets.images.my.defaultAvatar,
+              placeholder: Assets.images.my.defaultAvatar.toImageProvider,
               url: userModel.avatar,
             ),
           ),

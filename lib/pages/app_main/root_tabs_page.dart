@@ -60,17 +60,9 @@ class _RootTabsPageState extends State<RootTabsPage> with UserObserverMixin {
   List<BottomNavigationBarItem> _buildTabBarItems() {
     return _tabBarItems.map<BottomNavigationBarItem>((itemData) {
       return BottomNavigationBarItem(
-        icon: Image(
-          width: 18,
-          height: 18,
-          image: itemData.icon,
-        ),
+        icon: itemData.icon.image(height: 18, width: 18),
         // Image.asset(itemData.image, width: 44.sp, height: 44.sp),
-        activeIcon: Image(
-          width: 18,
-          height: 18,
-          image: itemData.selectedIcon,
-        ),
+        activeIcon: itemData.selectedIcon.image(height: 18, width: 18),
         // Image.asset(itemData.selectedImage, width: 44.sp, height: 44.sp),
         // label: itemData.title,
         label: itemData.title,
@@ -171,25 +163,7 @@ class _RootTabsPageState extends State<RootTabsPage> with UserObserverMixin {
           unselectedItemColor: AppColors.unselectedText,
           currentIndex: tabsRouter.activeIndex,
           onTap: (index) {
-            final data = _tabBarItems[index];
-            if (data.requireLogin && UserModel.isLogin() == false) {
-              final loginRoute = LoginRoute(onResult: ({Account? user}) {
-                if (user != null) {
-                  context.router.pop();
-
-                  /// 跳转目标页
-                  Future.delayed(
-                    const Duration(milliseconds: 250),
-                    () {
-                      _activeTabAtIndex(index);
-                    },
-                  );
-                }
-              });
-              context.router.push(loginRoute);
-              return;
-            }
-            _activeTabAtIndex(index);
+            _changeActiveTabByIndex(index);
           },
           items: _buildTabBarItems(),
         );

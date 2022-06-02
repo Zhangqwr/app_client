@@ -11,7 +11,7 @@ description: CS2GO饰品交易平台
 # In iOS, build-name is used as CFBundleShortVersionString while build-number used as CFBundleVersion.
 # Read more about iOS versioning at
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
-version: 1.0.1+10
+version: 1.0.2+2
 publish_to: none
 
 environment:
@@ -87,7 +87,14 @@ dependencies:
   #     path: ../openapi
 
   webview_cookie_manager: ^2.0.6
+  # 外部分享
+  flutter_share_me: ^0.11.0
   dio_cookie_manager: ^2.0.0
+  # 图片预览
+  extended_image: ^4.0.0
+  # 保存文件或图片到本地；
+  image_gallery_saver: '^1.7.1'
+  popover: ^0.2.6+3
   # grid 瀑布流布局
   flutter_staggered_grid_view: ^0.6.0
   badges: ^2.0.2  # 角标
@@ -131,7 +138,7 @@ dev_dependencies:
   build_runner:
   built_value_generator:
   #  chopper_generator:
-  #  json_annotation:
+  json_annotation:
   json_serializable:
 #  swagger_dart_code_generator:
 

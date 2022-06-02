@@ -1,5 +1,6 @@
 import 'package:badges/badges.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_waiting_receive_page.dart';
@@ -45,7 +46,7 @@ class _BuySellState extends State<BuySell> {
               decoration: BoxDecoration(
                 borderRadius: const BorderRadius.all(Radius.circular(10)),
                 image: DecorationImage(
-                  image: Assets.images.buy.buyRecord,
+                  image: Assets.images.buy.buyRecord.toImageProvider,
                   fit: BoxFit.cover,
                 ),
               ),
@@ -77,7 +78,7 @@ class _BuySellState extends State<BuySell> {
                         borderRadius:
                             const BorderRadius.all(Radius.circular(10)),
                         image: DecorationImage(
-                          image: Assets.images.buy.purchasing,
+                          image: Assets.images.buy.purchasing.toImageProvider,
                           fit: BoxFit.fitWidth,
                         ),
                       ),
@@ -110,7 +111,8 @@ class _BuySellState extends State<BuySell> {
                                   borderRadius: const BorderRadius.all(
                                       Radius.circular(10)),
                                   image: DecorationImage(
-                                    image: Assets.images.buy.receiveWaiting,
+                                    image: Assets.images.buy.receiveWaiting
+                                        .toImageProvider,
                                     fit: BoxFit.fitWidth,
                                   ),
                                 ),
@@ -137,7 +139,8 @@ class _BuySellState extends State<BuySell> {
                               borderRadius:
                                   const BorderRadius.all(Radius.circular(10)),
                               image: DecorationImage(
-                                image: Assets.images.buy.purchaseRecord,
+                                image: Assets
+                                    .images.buy.purchaseRecord.toImageProvider,
                                 fit: BoxFit.fitWidth,
                               ),
                             ),
@@ -176,7 +179,7 @@ class _BuySellState extends State<BuySell> {
                         borderRadius:
                             const BorderRadius.all(Radius.circular(10)),
                         image: DecorationImage(
-                          image: Assets.images.buy.toSell,
+                          image: Assets.images.buy.toSell.toImageProvider,
                           fit: BoxFit.fitWidth,
                         ),
                       ),
@@ -209,7 +212,8 @@ class _BuySellState extends State<BuySell> {
                                   borderRadius: const BorderRadius.all(
                                       Radius.circular(10)),
                                   image: DecorationImage(
-                                    image: Assets.images.buy.sendWaiting,
+                                    image: Assets
+                                        .images.buy.sendWaiting.toImageProvider,
                                     fit: BoxFit.fitWidth,
                                   ),
                                 ),
@@ -246,7 +250,8 @@ class _BuySellState extends State<BuySell> {
                                 borderRadius:
                                     const BorderRadius.all(Radius.circular(10)),
                                 image: DecorationImage(
-                                  image: Assets.images.buy.selling,
+                                  image:
+                                      Assets.images.buy.selling.toImageProvider,
                                   fit: BoxFit.fitWidth,
                                 ),
                               ),

@@ -1,8 +1,7 @@
 import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
-import 'package:cs2go_app/packages/webview_bridge/bridge_message.dart';
-import 'package:cs2go_app/packages/webview_bridge/message_handler.dart';
+import 'package:cs2go_app/packages/webview_javascript_bridge/webview_javascript_bridge.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -13,12 +12,15 @@ class PageCloseHandler implements BridgeJavascriptMessageHandler {
   PageCloseHandler({required this.context});
 
   @override
-  FutureOr<MessageHandlerJSONResult>? handleMessage(
+  FutureOr<dynamic>? handleMessage(
       BridgeMessage message, WebViewController controller) {
     context.router.pop();
-    return null;
+    return BridgeJavascriptMessageHandler.defaultSuccessResult;
   }
 
   @override
-  String get identifier => "closePage";
+  FutureOr<bool> canHandleMessage(
+      BridgeMessage message, WebViewController controller) {
+    return message.channel == "pages" && message.action == "pop";
+  }
 }

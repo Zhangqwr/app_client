@@ -1,5 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/pages/browser/message_handler/page_switcher.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
@@ -11,6 +12,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 typedef SuggestionMarketListCallback = Function();
 
+/// 首页轮播图
 class SwiperPage extends StatefulWidget {
   const SwiperPage({Key? key, required this.data}) : super(key: key);
 
@@ -34,12 +36,12 @@ class _SwiperPageState extends State<SwiperPage> {
   @override
   Widget build(BuildContext context) {
     return AspectRatio(
-      aspectRatio: 375.0 / 160,
+      aspectRatio: 375.0 / 160.0,
       child: swiper_ui.Swiper(
         itemBuilder: (BuildContext context, int index) {
           return ClipRRect(
             borderRadius: BorderRadius.circular(6), // 圆角半径
-            //斜切角形状示例
+            // 斜切角形状示例
             child: Container(
               margin: const EdgeInsets.only(
                 left: Dimens.gap15,
@@ -73,12 +75,15 @@ class _SwiperPageState extends State<SwiperPage> {
         // viewportFraction: 0.8,
         // scale: 0.9,
         onTap: (index) {
-          // context.router.push(BrowserPageRoute(
-          //   url: 'https://www.baidu.com',
-          //   title: '试试手气',
-          //   useNavigationBar: true,
-          //   useDocumentTitle: false,
-          // ));
+          // NavigatorUtils.push(
+          //   context,
+          //   BrowserPageRoute(
+          //     url: 'http://192.168.1.101:4399/activity/luck-draw',
+          //   ),
+          // );
+          // return;
+          // context.router.push(SteamApiKeyPageRoute());
+          // SteamUtils.gotoSteamLogin(context);
           // return;
           EventTrackerHome.clickHomeBanner(index);
           // windowOpen 跳转外部链接
@@ -88,6 +93,14 @@ class _SwiperPageState extends State<SwiperPage> {
           if (urlLink == null) {
             return;
           }
+
+          /// 页面类型的处理
+          final handled = PageSwitcher(context).switchByStringMessage(urlLink);
+          if (handled) {
+            return;
+          }
+
+          /// TODO: 其他类型的处理
 
           // 判断是否有windowOpen参数
           Uri u = Uri.parse(urlLink);
@@ -102,13 +115,11 @@ class _SwiperPageState extends State<SwiperPage> {
             launch(urlLink);
           } else if (windowOpen == null && matches && str != 0) {
             // 跳转内部 webView 链接
-            String title = "测试";
             String url = urlLink;
             NavigatorUtils.push(
               context,
               BrowserPageRoute(
                 url: url,
-                title: title,
               ),
             );
           } else if (windowOpen == null && !matches && str == 0) {

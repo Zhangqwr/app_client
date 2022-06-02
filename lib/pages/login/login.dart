@@ -1,10 +1,12 @@
 import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
+import 'package:cs2go_app/constants/agreement.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/env_config.dart';
 import 'package:cs2go_app/events/login_event.dart';
 import 'package:cs2go_app/events/login_process_done_event.dart';
+import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
@@ -16,7 +18,6 @@ import 'package:cs2go_app/routes/routes_browser.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/screen.dart';
-import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:flutter/gestures.dart';
@@ -99,7 +100,7 @@ class _LoginState extends State<Login> {
               decoration: BoxDecoration(
             color: Colors.white,
             image: DecorationImage(
-              image: Assets.images.loginBg,
+              image: Assets.images.loginBg.toImageProvider,
               fit: BoxFit.cover,
             ),
           )),
@@ -128,11 +129,8 @@ class _LoginState extends State<Login> {
                     height: 168.h,
                   ),
                   Center(
-                    child: Image(
-                      image: Assets.images.loginLogo,
-                      fit: BoxFit.cover,
-                      width: 300.w,
-                    ),
+                    child: Assets.images.loginLogo
+                        .image(fit: BoxFit.cover, width: 300.w),
                   ),
                   const SizedBox(
                     height: 15,
@@ -204,17 +202,15 @@ class _LoginState extends State<Login> {
               recognizer: TapGestureRecognizer()
                 ..onTap = () {
                   EventTrackerLogin.clickAgreementUrl('privacy_agreement');
-                  String title =
-                      Uri.encodeComponent(S.current.privacyAgreement);
-                  String url =
-                      Uri.encodeComponent('https://vs-n.cn/privacy_agreement');
+                  String title = S.current.privacyAgreement;
+                  String url = AgreementUrl.privacy.url;
                   NavigatorUtils.push(
-                      context,
-                      SteamWebViewPageRoute(
-                          title: title,
-                          url: url,
-                          token: null,
-                          initialCookies: SteamUtils.getSteamCookies()));
+                    context,
+                    BrowserPageRoute(
+                      url: url,
+                      title: title,
+                    ),
+                  );
                 },
             ),
             TextSpan(text: S.current.and),
@@ -225,16 +221,15 @@ class _LoginState extends State<Login> {
               recognizer: TapGestureRecognizer()
                 ..onTap = () {
                   EventTrackerLogin.clickAgreementUrl('user_agreement');
-                  String title = Uri.encodeComponent(S.current.userAgreement);
-                  String url =
-                      Uri.encodeComponent('https://vs-n.cn/user_agreement');
+                  String title = S.current.userAgreement;
+                  String url = AgreementUrl.user.url;
                   NavigatorUtils.push(
-                      context,
-                      SteamWebViewPageRoute(
-                          title: title,
-                          url: url,
-                          token: null,
-                          initialCookies: SteamUtils.getSteamCookies()));
+                    context,
+                    BrowserPageRoute(
+                      url: url,
+                      title: title,
+                    ),
+                  );
                 },
             ),
             TextSpan(text: S.current.include),
@@ -245,16 +240,15 @@ class _LoginState extends State<Login> {
               recognizer: TapGestureRecognizer()
                 ..onTap = () {
                   EventTrackerLogin.clickAgreementUrl('cookie_clause');
-                  String title = Uri.encodeComponent(S.current.cookieClause);
-                  String url =
-                      Uri.encodeComponent('https://vs-n.cn/privacy_agreement');
+                  String title = S.current.cookieClause;
+                  String url = AgreementUrl.cookie.url;
                   NavigatorUtils.push(
-                      context,
-                      SteamWebViewPageRoute(
-                          title: title,
-                          url: url,
-                          token: null,
-                          initialCookies: SteamUtils.getSteamCookies()));
+                    context,
+                    BrowserPageRoute(
+                      url: url,
+                      title: title,
+                    ),
+                  );
                 },
             ),
           ],

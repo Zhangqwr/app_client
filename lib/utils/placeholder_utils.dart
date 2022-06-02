@@ -1,5 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/utils/utils.dart';
@@ -34,7 +35,8 @@ Widget showPlaceholderEmpty(
     {required BuildContext context, AssetGenImage? showImg, String? showText}) {
   return buildCustomWidgetContainer([
     Image(
-      image: showImg ?? Assets.images.placeholder.placeholderEmptyDefault,
+      image: (showImg ?? Assets.images.placeholder.placeholderEmptyDefault)
+          .toImageProvider,
     ),
     const SizedBox(
       height: 10,
@@ -59,7 +61,8 @@ Widget showPlaceholderError(
     GestureTapCallback? onTap}) {
   return buildCustomWidgetContainer([
     Image(
-      image: showImg ?? Assets.images.placeholder.placeholderNoNetwork,
+      image: (showImg ?? Assets.images.placeholder.placeholderNoNetwork)
+          .toImageProvider,
     ),
     const SizedBox(
       height: 10,
@@ -105,7 +108,8 @@ Widget showPlaceholderInvalidData(
     {required BuildContext context, AssetGenImage? showImg, String? showText}) {
   return buildCustomWidgetContainer([
     Image(
-      image: showImg ?? Assets.images.placeholder.placeholderEmptyDefault,
+      image: (showImg ?? Assets.images.placeholder.placeholderEmptyDefault)
+          .toImageProvider,
     ),
     const SizedBox(
       height: 10,

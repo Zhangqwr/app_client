@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/events/hidden_overlay_event.dart';
+import 'package:cs2go_app/events/shop_state_change_event.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -30,30 +33,57 @@ extension Shop on Seller {
 
 class ShopState extends StatefulWidget {
   static double contentWidth = 20;
-  const ShopState({Key? key, this.padding}) : super(key: key);
+  const ShopState({
+    Key? key,
+    this.padding,
+    this.reload,
+  }) : super(key: key);
 
   final EdgeInsetsGeometry? padding;
+
+  final StreamController<int>? reload;
 
   @override
   _ShopStateState createState() => _ShopStateState();
 }
 
 class _ShopStateState extends State<ShopState> {
+  late Future<bool> _future;
+  StreamSubscription<ShopStateChangeEvent>? _subscription;
+
+  StreamSubscription<int>? _reloadSubscription;
+
   @override
   void initState() {
     super.initState();
     _future = _fetchShopInfo();
+    _subscription = eventBusUtil.on<ShopStateChangeEvent>((event) {
+      setState(() {
+        _future = Future.value(event.isOnline);
+      });
+    });
+
+    _reloadSubscription = widget.reload?.stream.listen((event) {
+      setState(() {
+        _future = _fetchShopInfo();
+      });
+    });
   }
 
-  late Future<Seller> _future;
+  @override
+  dispose() {
+    _subscription?.cancel();
+    _reloadSubscription?.cancel();
+    super.dispose();
+  }
 
-  Future<Seller> _fetchShopInfo() async {
+  Future<bool> _fetchShopInfo() async {
     try {
       final response = await BaseNetWork.instance.openapi.getMeApi().mySeller();
       if (response.data!.code != 0) {
         throw response.data!.msg!;
       }
-      return response.data!.data!;
+      return response.data!.data!.normal;
     } catch (e) {
       rethrow;
     }
@@ -63,7 +93,7 @@ class _ShopStateState extends State<ShopState> {
   Widget build(BuildContext context) {
     return FutureBuilder(
       future: _future,
-      builder: (BuildContext context, AsyncSnapshot<Seller> snapshot) {
+      builder: (BuildContext context, AsyncSnapshot<bool> snapshot) {
         if (snapshot.connectionState == ConnectionState.done) {
           if (snapshot.hasData) {
             final data = snapshot.data!;
@@ -71,12 +101,7 @@ class _ShopStateState extends State<ShopState> {
               onTap: () {
                 eventBusUtil.emit(HiddenOverlayEvent());
                 NavigatorUtils.push(context,
-                        ShopSettingPageRoute(fromPage: PageNameEnum.mySelling))
-                    .then((value) {
-                  setState(() {
-                    _future = _fetchShopInfo();
-                  });
-                });
+                    ShopSettingPageRoute(fromPage: PageNameEnum.mySelling));
               },
               child: ShopStateContainer(
                 padding: widget.padding,
@@ -84,7 +109,7 @@ class _ShopStateState extends State<ShopState> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Image(
-                      image: AssetImage(data.normal
+                      image: AssetImage(data
                           ? Assets.images.switcherOpen.path
                           : Assets.images.switcherClose.path),
                       width: ShopState.contentWidth,
@@ -92,9 +117,7 @@ class _ShopStateState extends State<ShopState> {
                     ),
                     const Spacer(),
                     Text(
-                      data.normal
-                          ? S.of(context).onLine
-                          : S.of(context).offLine,
+                      data ? S.of(context).onLine : S.of(context).offLine,
                       style: const TextStyle(
                         fontSize: 9,
                       ),

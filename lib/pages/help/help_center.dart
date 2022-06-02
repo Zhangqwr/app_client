@@ -22,7 +22,7 @@ class HelpCenter extends StatelessWidget {
         titleTextStyle: const TextStyle(color: AppColors.color000),
         title: helpData[idx][0],
         onPressed: (context) {
-          NavigatorUtils.push(context, HelpDetailRoute(idx: idx));
+          // NavigatorUtils.push(context, HelpDetailRoute(idx: idx));
         });
   }
 

@@ -10,6 +10,7 @@ import 'package:cs2go_app/pages/level_details/accessory_detail_page.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/utils/date.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
@@ -17,7 +18,6 @@ import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 
 class TransactionHistoryModel extends ViewStateRefreshListModel<Order> {
@@ -126,12 +126,12 @@ class _TransactionHistoryState extends State<TransactionHistory> {
           children: <Widget>[
             // 封面
             SizedBox(
-              height: AccessoryImageDimens.h98.h,
+              width: AccessoryImageDimens.w152.customFit,
               child: AccessoryImage(
                 url: SteamUtils.buildImage(
                   withToken: item.itemSnap!.imgUrl ?? '',
                 ),
-                borderRadius: const BorderRadius.all(Radius.circular(6)),
+                borderRadius: BorderRadius.all(Radius.circular(4.customFit)),
                 aspectRatio: AccessoryImageDimens.ratio152_98,
               ),
             ),
@@ -140,32 +140,32 @@ class _TransactionHistoryState extends State<TransactionHistory> {
             Expanded(
                 child: Text(
               item.amount.toStringAsFixed(2).insertSymbolAtStart(),
-              style: const TextStyle(
+              style: TextStyle(
                 color: AppColors.primaryYellow,
-                fontSize: 14,
+                fontSize: 26.customFit,
               ),
             )),
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Text(
-                  (item.type == 3)
+                  (item.type == 3 || item.type == 6)
                       ? S.current.commonBtnTitleSell
                       : ((item.type == 5)
                           ? S.current.commonBtnTitleSupply
                           : S.current.other),
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.color333,
                     fontWeight: fontWeightBold,
-                    fontSize: 13,
+                    fontSize: 28.customFit,
                   ),
                 ),
                 Gaps.vGap5,
                 Text(
                   item.createTime.formattedByYYYYMMDD,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.color999,
-                    fontSize: 13,
+                    fontSize: 24.customFit,
                   ),
                 ),
               ],

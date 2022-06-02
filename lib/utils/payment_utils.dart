@@ -19,7 +19,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 context 上下文
 amount 价格字符串
 OnPay 点击支付按钮的回调
-businessType:业务场景 1-充值 2-购买 3-求购 4-供应 5-取现
+businessType:业务场景 1-充值 2-购买 3-求购 4-供应 5-取现 6-dqf购买
 clientType:客户端类型 1-pc web 2-h5 web 3-ios app 4-android app 5-api
  */
 Future<void> openPaySelectView(
@@ -57,7 +57,10 @@ Future<void> openPaySelectView(
       builder: (context) => SizedBox(
         height: defaultPaySelectionHeight,
         child: PaySelection(
-            amount: amount, onPay: onPay, channels: paymentChannels),
+            amount: amount,
+            onPay: onPay,
+            businessType: businessType,
+            channels: paymentChannels),
       ),
     );
   } catch (e) {

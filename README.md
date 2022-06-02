@@ -40,6 +40,7 @@ git push origin master
 2、在使用的地方导入import 'package:cs2go_app/generated/l10n.dart';
 3、'${S.of(context).xxx}',
 4、使用多语言，需要在Android Studio安装插件‘Flutter Intl’，添加完对应字段即可生成响应代码，如果插件无法自动生成，可以执行命令‘flutter --no-color pub global run intl_utils:generate’进行生成
+5、快捷生成请执行 make intl
 
 # 图片加载框架使用
 通过组件NetImage进行调用

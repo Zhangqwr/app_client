@@ -18,6 +18,9 @@ import 'package:openapi/openapi.dart';
 
 class MarketHomeDataListModel
     extends ViewStateRefreshListModel<MarketListItemModel> {
+  @override
+  bool get loadMoreNeedLogin => true;
+
   final PageNameEnum pageName;
 
   /// 过滤参数Model
@@ -83,6 +86,7 @@ class MarketHomeDataListModel
 
   /// 刷新数据
   void reloadData() {
+    list.clear();
     refresh();
   }
 
@@ -93,24 +97,24 @@ class MarketHomeDataListModel
     final api = BaseNetWork.instance.openapi.getMarketApi();
     // 筛选器参数更新，打点需要同步更新
     Response<PageSteamItem> resp = await api.filterItem(
-      page: pageNum,
-      size: pageSize,
-      orderBy: _filterParameter.orderBy,
-      keyword: _filterParameter.keyword,
-      minPrice: _filterParameter.minPrice,
-      maxPrice: _filterParameter.maxPrice,
-      minExteriorValue: _filterParameter.minExterior,
-      maxExteriorValue: _filterParameter.maxExterior,
-      paintSeed: _filterParameter.paintSeed,
-      isSticker: _filterParameter.stickers,
-      isPatch: _filterParameter.clothChapter,
-      isNameable: _filterParameter.rename,
-      type: _filterParameter.type,
-      rarity: _filterParameter.rarity,
-      exterior: _filterParameter.exterior,
-      quality: _filterParameter.quality,
-      itemset: _filterParameter.itemSet,
-    );
+        page: pageNum,
+        size: pageSize,
+        orderBy: _filterParameter.orderBy,
+        keyword: _filterParameter.keyword,
+        minPrice: _filterParameter.minPrice,
+        maxPrice: _filterParameter.maxPrice,
+        minExteriorValue: _filterParameter.minExterior,
+        maxExteriorValue: _filterParameter.maxExterior,
+        paintSeed: _filterParameter.paintSeed,
+        isSticker: _filterParameter.stickers,
+        isPatch: _filterParameter.clothChapter,
+        isNameable: _filterParameter.rename,
+        type: _filterParameter.type,
+        rarity: _filterParameter.rarity,
+        exterior: _filterParameter.exterior,
+        quality: _filterParameter.quality,
+        itemset: _filterParameter.itemSet,
+        phase: _filterParameter.phase);
 
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       final result = resp.data!.items.asList();
@@ -205,6 +209,7 @@ class _GoodsFilterListViewState extends State<GoodsFilterListView> {
         controller: model.refreshController,
         onRefresh: model.refresh,
         onLoading: model.loadMore,
+        showNeedLoginFooter: model.showNeedLoginFooter,
       ),
     );
   }

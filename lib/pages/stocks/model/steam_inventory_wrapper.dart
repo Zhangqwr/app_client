@@ -53,7 +53,7 @@ class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
   });
 
   @override
-  bool get unavailable => base.tradable == 0;
+  bool get unavailable => base.tradable == 0 || base.marketable == 0;
 
   @override
   String get name => base.localMarket ?? base.name ?? '';
@@ -68,6 +68,9 @@ class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
   double get price =>
       fixedPrice?.toDouble() ??
       (base.estimatePrice ?? base.localReferencePrice).toDouble();
+
+  @override
+  String get currency => base.currencyLocal;
 
   @override
   double? offer;

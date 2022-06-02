@@ -1,6 +1,6 @@
+import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/pages/level_details/model/goods_detail_data.dart';
 import 'package:openapi/openapi.dart';
-import 'package:cs2go_app/models/model_extension/extension_market.dart';
 
 /// 在架的物品详情
 class GoodsDetailDataMarket with GoodsDetailData {
@@ -56,6 +56,12 @@ class GoodsDetailDataMarket with GoodsDetailData {
 
   @override
   num? get price => base.sellPrice;
+
+  @override
+  String get currency => base.currencyLocal;
+
+  @override
+  int? get viewStatus => base.viewStatus;
 
   @override
   String get showIconUrl => base.showIconUrl;

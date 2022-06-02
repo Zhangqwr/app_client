@@ -161,6 +161,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     _searchController.text = keyword;
     _pocket.removeAll();
     _model.filterParameter.keyword = _searchController.text;
+    _model.clearListData();
     _model.refresh();
     _notifyChanged();
   }
@@ -196,6 +197,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
             EventTrackerInventory.clickInventoryFixedFilter();
             _checkIfNeedsDismissOverlay();
             _model.filterParameter.orderBy = v == 0 ? null : v;
+            _model.clearListData();
             _model.refresh();
             setState(() {});
             _notifyChanged();
@@ -529,6 +531,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
   @override
   void reloadDataWithFilterChanged() {
     _filterModel.getLastedRequestParameters().then((filterParameters) {
+      _model.clearListData();
       _model.setFilterParameterWithMap(filterParameterMap: filterParameters);
     });
   }

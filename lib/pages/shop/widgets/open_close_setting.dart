@@ -1,8 +1,10 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/events/shop_state_change_event.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
@@ -54,19 +56,6 @@ class _OpenCloseSettingState extends State<OpenCloseSetting> {
   /// value 是变化后的值。
   /// 当前为true，点击后value为false
   _onSwitchClick(bool value) async {
-    /// 开启店铺需要额外检查
-    if (value) {
-      final checker = RequirementChecker.only(items: [
-        RequirementItem.shop,
-      ]);
-      context.showLoading();
-      final any = await checker.check();
-      context.hideLoading();
-      if (any != null) {
-        any.process(context);
-        return;
-      }
-    }
     try {
       context.showLoading();
       final response = await BaseNetWork.instance.openapi
@@ -80,6 +69,7 @@ class _OpenCloseSettingState extends State<OpenCloseSetting> {
         final checker = RequirementChecker.only(items: [
           RequirementItem.shop,
           RequirementItem.steamTradable,
+          RequirementItem.steamCookie,
         ])
           ..concat([
             SteamCompositeChecker(),
@@ -96,6 +86,7 @@ class _OpenCloseSettingState extends State<OpenCloseSetting> {
 
       EventTrackerSetting.clickShopConfigChangeBtn(value);
       _updateSwitchAppearance(value);
+      eventBusUtil.emit(ShopStateChangeEvent(isOnline: value));
     } catch (e) {
       toastInfo(e.asErrorString());
       context.hideLoading();

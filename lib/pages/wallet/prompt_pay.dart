@@ -21,12 +21,16 @@ import '../../api/api.dart';
 
 /// prompt pay页面
 class PromptPayPage extends StatefulWidget {
-  const PromptPayPage(@QueryParam("qrcode") this.qrcode,
-      @QueryParam("url") this.url, @QueryParam("currency") this.currency,
+  const PromptPayPage(
+      @QueryParam("qrcode") this.qrcode,
+      @QueryParam("businessType") this.businessType,
+      @QueryParam("url") this.url,
+      @QueryParam("currency") this.currency,
       {Key? key})
       : super(key: key);
 
   final String? qrcode;
+  final int? businessType;
   final String? url;
   final String? currency;
 
@@ -70,17 +74,64 @@ class _PromptPayPageState extends State<PromptPayPage> {
     return null;
   }
 
+  Future<Order?> getOrderInfo(String orderId) async {
+    final api = BaseNetWork.instance.openapi.getOrderApi();
+    try {
+      Response<PackOrder> resp = await api.orderInfo(orderId: orderId);
+      if (resp.statusCode == 200 && resp.data != null) {
+        return resp.data!.data;
+      }
+    } catch (e) {
+      Log.d(e);
+    }
+    return null;
+  }
+
   /// 定期检查支付单状态（通过url查询）
   Future<void> doCheck() async {
     /// TODO: orderId加密
-    String encodedOrderId = widget.url!
-        .replaceAll("https://pay.sn/cs2go/", "")
-        .split("/")[1]
-        .split("%2C")[0];
-    Recharge? ret = await getRechargeInfo(encodedOrderId);
-    if (ret!.orderStatus == OrderStatusEnum.successful.statusCode) {
-      checkStatusTimer?.cancel();
-      NavigatorUtils.replaceRoute(context, PayResultPageRoute(rechargeInfo: ret));
+    /// 根据业务类型（1：充值 2：购买 6：购买dqf）
+    switch (widget.businessType) {
+      case 1:
+        String encodedOrderId = widget.url!
+            .replaceAll("https://pay.sn/cs2go/", "")
+            .split("/")[1]
+            .split("%2C")[0];
+        Recharge? ret = await getRechargeInfo(encodedOrderId);
+        if (ret!.orderStatus == OrderStatusEnum.successful.statusCode) {
+          checkStatusTimer?.cancel();
+
+          NavigatorUtils.replaceRoute(
+              context, PayResultPageRoute(rechargeInfo: ret));
+        }
+        break;
+      case 2:
+        String encodedOrderId = widget.url!
+            .replaceAll("https://pay.sn/cs2go/", "")
+            .split("/")[1]
+            .split("%2C")[0];
+        Order? ret = await getOrderInfo(encodedOrderId);
+        if (true ||
+            ret!.orderStatus == OrderStatusEnum.waitSend ||
+            ret!.orderStatus == OrderStatusEnum.waitReceive) {
+          checkStatusTimer?.cancel();
+          Navigator.of(context).pop(ret!.orderId);
+        }
+        break;
+      case 6:
+        String encodedOrderId = widget.url!
+            .replaceAll("https://pay.sn/cs2go/", "")
+            .split("/")[1]
+            .split("%2C")[0];
+        Order? ret = await getOrderInfo(encodedOrderId);
+        if (ret!.orderStatus == OrderStatusEnum.waitSend ||
+            ret!.orderStatus == OrderStatusEnum.waitReceive) {
+          checkStatusTimer?.cancel();
+          Navigator.of(context).pop(ret!.orderId);
+        }
+        break;
+      default:
+        break;
     }
   }
 
@@ -171,21 +222,19 @@ class _PromptPayPageState extends State<PromptPayPage> {
                       style: const TextStyle(color: Colors.black)),
                 ),
                 Container(
-                  width: double.infinity,
-                  margin: const EdgeInsets.only(top: 20),
-                  child: SelectableText(
-                      S.current.whatIs+" prompt pay ?",
-                      textAlign: TextAlign.center,
-                      onTap: () {
-                        launch(
-                            "https://promptpay.scb/home",
-                            forceSafariVC: false,
-                            forceWebView: false,
-                        );
-                      },
-                      style: const TextStyle(
-                          color: AppColors.color666, decoration: TextDecoration.underline))
-                )
+                    width: double.infinity,
+                    margin: const EdgeInsets.only(top: 20),
+                    child: SelectableText(S.current.whatIs + " prompt pay ?",
+                        textAlign: TextAlign.center, onTap: () {
+                      launch(
+                        "https://promptpay.scb/home",
+                        forceSafariVC: false,
+                        forceWebView: false,
+                      );
+                    },
+                        style: const TextStyle(
+                            color: AppColors.color666,
+                            decoration: TextDecoration.underline)))
               ])),
             ])),
       ),

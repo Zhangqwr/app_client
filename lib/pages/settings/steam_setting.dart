@@ -5,10 +5,13 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/steam_link.dart';
+import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/browser/invisible_steam_webview_page.dart';
+import 'package:cs2go_app/pages/browser/steam_webview_page.dart';
 import 'package:cs2go_app/pages/settings/widgets/steam_setting_form_title.dart';
 import 'package:cs2go_app/pages/settings/widgets/steam_trade_state.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
@@ -21,8 +24,6 @@ import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_marquee.dart';
 import 'package:cs2go_app/widgets/toast.dart';
-import 'package:cs2go_app/pages/browser/invisible_steam_webview_page.dart';
-import 'package:cs2go_app/pages/browser/steam_webview_page.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -462,9 +463,8 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
   }
 
   void doCheck(UserModel _userModel) {
-
-
-    if (currentStage >= 0 && currentStage<3 &&
+    if (currentStage >= 0 &&
+        currentStage < 3 &&
         !settingStatusReady[currentStage] &&
         !loadings[0] &&
         !loadings[1] &&
@@ -557,7 +557,8 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                               height: 70,
                               child: NetImage(
                                 fit: BoxFit.cover,
-                                placeholder: Assets.images.my.defaultAvatar,
+                                placeholder: Assets
+                                    .images.my.defaultAvatar.toImageProvider,
                                 url: user.avatar,
                               ),
                             ),
@@ -589,7 +590,6 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                                 "(${S.current.registrationTimeSteam}" +
                                     (user.user?.steamCreateTime != null
                                         ? user.user!.steamCreateTime!
-                                            .toLocal()
                                             .formattedByYYYYMMDD
                                         : '---') +
                                     ")",
@@ -661,10 +661,13 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                           (user.user!.steamInventoryVisibility != null &&
                               user.user!.steamInventoryVisibility == 3)
                         ];
-                        int tempCurrentStage =
-                          (!currentSettingStatusReady[0])?0:
-                            (!currentSettingStatusReady[1])?1:
-                              (!currentSettingStatusReady[2])?2:0;
+                        int tempCurrentStage = (!currentSettingStatusReady[0])
+                            ? 0
+                            : (!currentSettingStatusReady[1])
+                                ? 1
+                                : (!currentSettingStatusReady[2])
+                                    ? 2
+                                    : 0;
                         setState(() {
                           settingStatusReady = currentSettingStatusReady;
                           currentStage = tempCurrentStage;

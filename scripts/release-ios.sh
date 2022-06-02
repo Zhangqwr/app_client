@@ -1,11 +1,15 @@
 #!/usr/bin/env zsh
-
-# iOS打包命名
-
 set -e
 
+MODE=$1
+if [ -z "$MODE" ]; then
+    MODE="debug"
+fi
+
+echo "archiving use mode: $MODE"
+
 #工作目录，工程根目录
-WORKING_DIRECTORY=`pwd`
+WORKING_DIRECTORY=$(pwd)
 # 打包文件根目录
 OUTPUT_DIRECTORY="$WORKING_DIRECTORY/build/ios"
 #xcode工作空间
@@ -19,7 +23,9 @@ EXPORT_OPTIONS_FILE="$WORKING_DIRECTORY/scripts/supports/ExportOptions.plist"
 
 rm -rf "$OUTPUT_DIRECTORY"
 
-flutter build ios --release
+#flutter build ios --release
+#flutter build ios --release --dart-define=DART_DEFINE_APP_ENV=preRelease
+flutter build ios --release --dart-define=DART_DEFINE_APP_ENV="$MODE"
 
 xcodebuild -verbose \
  -workspace "$WORKSPACE_FILE" \
@@ -32,4 +38,5 @@ xcodebuild -exportArchive \
  -exportPath "$IPA_DIRECTORY" \
  -exportOptionsPlist "$EXPORT_OPTIONS_FILE"
 
-echo "🎉 打包成功！打开此目录查看文件: $OUTPUT_DIRECTORY"
+echo "🎉 打包成功! file:"
+echo "$IPA_DIRECTORY/app_client.ipa"

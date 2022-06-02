@@ -2,6 +2,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -10,6 +11,7 @@ import 'package:cs2go_app/pages/want/want_terminal_mixin.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/utils/date.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
@@ -20,7 +22,6 @@ import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/safe_area_bottom_single_button.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 
 class WantDetailModel extends ViewStateRefreshListModel<Order> {
@@ -109,7 +110,7 @@ class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
             decoration: BoxDecoration(
               image: DecorationImage(
                 // image: Assets.images.my.backgroundPic,
-                image: Assets.images.goods.goodsCoverBgBig,
+                image: Assets.images.goods.goodsCoverBgBig.toImageProvider,
                 fit: BoxFit.cover,
               ),
             ),
@@ -259,7 +260,7 @@ class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
         children: [
           /// 物品图
           SizedBox(
-            height: AccessoryImageDimens.h98.h,
+            width: AccessoryImageDimens.w152.customFit,
             child: AccessorySimpleCover(
               url: SteamUtils.buildImage(
                 withToken: item.itemIcon ?? item.itemIcon ?? '',
@@ -286,7 +287,8 @@ class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
                       child: ClipOval(
                         child: NetImage(
                           fit: BoxFit.cover,
-                          placeholder: Assets.images.my.defaultAvatar,
+                          placeholder:
+                              Assets.images.my.defaultAvatar.toImageProvider,
                           url: item.sellerAvatar.toString(),
                         ),
                       ),

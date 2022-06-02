@@ -1,9 +1,23 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:cs2go_app/env_config.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:flutter/material.dart';
 
 import '../utils/flutter_log.dart';
 
 class NavigatorUtils {
+  /// push一个不会显示的页面
+  static Future<T?> pushTransparentPage<T>(
+      {required BuildContext context, required Widget page}) {
+    return Navigator.push<T>(
+      context,
+      PageRouteBuilder(
+        opaque: false,
+        pageBuilder: (_, __, ___) => page,
+      ),
+    );
+  }
+
   /*
   通过路由名称跳转，不能携带参数
   eg. NavigatorUtils.pushNamed(context, RouteName.collectionPage);
@@ -90,5 +104,16 @@ class NavigatorUtils {
       BuildContext context, PageRouteInfo<dynamic> routeInfo) {
     unfocus();
     AutoRouter.of(context).replace(routeInfo);
+  }
+
+  /// 跳转帮助中心
+  static void turnToHelpCenter(BuildContext context) {
+    final url = Env.envConfig.webBaseUrl + "/help_center";
+    NavigatorUtils.push(
+      context,
+      BrowserPageRoute(
+        url: url,
+      ),
+    );
   }
 }

@@ -104,6 +104,7 @@ OnPay 点击支付按钮的回调
 void openPayView(
     {required BuildContext context,
     required String amount,
+    required int businessType,
     required void Function(int payType, String payFunction,
             int paymentChannelId, String currency)
         onPay}) {
@@ -119,6 +120,7 @@ void openPayView(
       child: PaySelection(
         channels: const [],
         amount: amount,
+        businessType: businessType,
         onPay: onPay,
       ),
     ),

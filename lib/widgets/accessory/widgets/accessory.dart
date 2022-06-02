@@ -1,6 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/extensions/string.dart';
-import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:flutter/material.dart';
 
 /// 饰品相关的各个小组件
@@ -25,29 +25,29 @@ mixin AccessoryBuilder {
       text,
       softWrap: false,
       overflow: TextOverflow.ellipsis,
-      style: const TextStyle(
+      style: TextStyle(
         color: AppColors.color333,
-        fontSize: 14.0,
+        fontSize: 24.customFit,
         fontWeight: FontWeight.w500,
       ),
     );
   }
 
   /// 粗体价格
-  Widget buildBoldPriceText({required String text}) {
+  Widget buildBoldPriceText({required String text, required String currency}) {
     return RichText(
       text: TextSpan(
-        text: defaultUserModel.currency().toCurrencySymbol(),
-        style: const TextStyle(
+        text: currency.toCurrencySymbol(),
+        style: TextStyle(
           color: AppColors.primaryYellow,
-          fontSize: 13.0,
+          fontSize: 18.customFit,
           fontWeight: FontWeight.bold,
         ),
         children: [
           TextSpan(
             text: text,
-            style: const TextStyle(
-              fontSize: 14.0,
+            style: TextStyle(
+              fontSize: 28.customFit,
             ),
           ),
         ],

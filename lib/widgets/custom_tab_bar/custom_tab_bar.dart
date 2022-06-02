@@ -1,4 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/fonts.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
@@ -51,12 +53,13 @@ class CustomTabBar extends TabBar {
                   insets: EdgeInsets.only(bottom: 18)),
           indicatorSize: indicatorSize,
           labelColor: labelColor ?? AppColors.fromHex("#000000"),
-          labelStyle: labelStyle,
+          labelStyle: labelStyle ??
+              TextStyle(fontSize: 28.customFit, fontWeight: fontWeightBold),
           labelPadding: labelPadding,
-          unselectedLabelColor: unselectedLabelColor != null
-              ? labelColor
-              : AppColors.fromHex("#64696E"),
-          unselectedLabelStyle: unselectedLabelStyle,
+          unselectedLabelColor:
+              unselectedLabelColor != null ? labelColor : AppColors.color333,
+          unselectedLabelStyle:
+              unselectedLabelStyle ?? TextStyle(fontSize: 26.customFit),
           dragStartBehavior: dragStartBehavior,
           overlayColor: overlayColor,
           mouseCursor: mouseCursor,

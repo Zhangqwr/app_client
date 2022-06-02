@@ -4410,23 +4410,23 @@ class S {
     );
   }
 
-  /// `1.one time withdraw limit  {min}~{max},most {count}  times per day`
-  String withdrawNote1(Object min, Object max, Object count) {
+  /// `1. Withdrawal limit {min}~{max}$, withdrawal rate 1% minimum 1$, rounded up；`
+  String withdrawNote1(Object min, Object max) {
     return Intl.message(
-      '1.one time withdraw limit  $min~$max,most $count  times per day',
+      '1. Withdrawal limit $min~$max\$, withdrawal rate 1% minimum 1\$, rounded up；',
       name: 'withdrawNote1',
       desc: '',
-      args: [min, max, count],
+      args: [min, max],
     );
   }
 
-  /// `2.withdraw fee rate  {rate},at least {min} baht ,round up to 0.01`
-  String withdrawNote2(Object rate, Object min) {
+  /// `2. The maximum number of withdrawals in a single day is {count} times, and the account will be received within {day} days after the withdrawal;`
+  String withdrawNote2(Object count, Object day) {
     return Intl.message(
-      '2.withdraw fee rate  $rate,at least $min baht ,round up to 0.01',
+      '2. The maximum number of withdrawals in a single day is $count times, and the account will be received within $day days after the withdrawal;',
       name: 'withdrawNote2',
       desc: '',
-      args: [rate, min],
+      args: [count, day],
     );
   }
 
@@ -4780,21 +4780,11 @@ class S {
     );
   }
 
-  /// `2.提现后 {days}日内到账`
-  String withdrawNote3(Object days) {
+  /// `3. For large withdrawals, please`
+  String get withdrawNote3 {
     return Intl.message(
-      '2.提现后 $days日内到账',
+      '3. For large withdrawals, please',
       name: 'withdrawNote3',
-      desc: '',
-      args: [days],
-    );
-  }
-
-  /// `3.如须大额提现，请`
-  String get withdrawNote4 {
-    return Intl.message(
-      '3.如须大额提现，请',
-      name: 'withdrawNote4',
       desc: '',
       args: [],
     );
@@ -5560,31 +5550,153 @@ class S {
     );
   }
 
-  /// `请前往Steam令牌确认en`
-  String get pleaseConfirmToken {
+  /// `操作失败，是否再次尝试`
+  String get failedPleaseTryOrNot {
     return Intl.message(
-      '请前往Steam令牌确认en',
-      name: 'pleaseConfirmToken',
+      '操作失败，是否再次尝试',
+      name: 'failedPleaseTryOrNot',
       desc: '',
       args: [],
     );
   }
 
-  /// `该订单无需操作，请确认状态en`
+  /// `该订单无需操作，请确认状态`
   String get pleaseCheckOrderStatus {
     return Intl.message(
-      '该订单无需操作，请确认状态en',
+      '该订单无需操作，请确认状态',
       name: 'pleaseCheckOrderStatus',
       desc: '',
       args: [],
     );
   }
 
-  /// `操作失败，是否再次尝试en`
-  String get failedPleaseTryOrNot {
+  /// `请前往Steam令牌确认`
+  String get pleaseConfirmToken {
     return Intl.message(
-      '操作失败，是否再次尝试en',
-      name: 'failedPleaseTryOrNot',
+      '请前往Steam令牌确认',
+      name: 'pleaseConfirmToken',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `饰品异常，请重试en`
+  String get marketItemNotExist {
+    return Intl.message(
+      '饰品异常，请重试en',
+      name: 'marketItemNotExist',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `解析en`
+  String get parsingToPrepare {
+    return Intl.message(
+      '解析en',
+      name: 'parsingToPrepare',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `解析中en`
+  String get parsingOngoing {
+    return Intl.message(
+      '解析中en',
+      name: 'parsingOngoing',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `检视图请求已发起，请耐心等待en`
+  String get waitAMoment {
+    return Intl.message(
+      '检视图请求已发起，请耐心等待en',
+      name: 'waitAMoment',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `已复制网址到粘贴板en`
+  String get shareActiveLink {
+    return Intl.message(
+      '已复制网址到粘贴板en',
+      name: 'shareActiveLink',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `取消en`
+  String get cancel {
+    return Intl.message(
+      '取消en',
+      name: 'cancel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `查看Steam市场`
+  String get goSteam {
+    return Intl.message(
+      '查看Steam市场',
+      name: 'goSteam',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `帮助`
+  String get help {
+    return Intl.message(
+      '帮助',
+      name: 'help',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Steam 市场`
+  String get steamMarket {
+    return Intl.message(
+      'Steam 市场',
+      name: 'steamMarket',
+      desc: '',
+      args: [],
+    );
+  }
+
+  // skipped getter for the '无' key
+
+  /// `保存成功`
+  String get saveSuccess {
+    return Intl.message(
+      '保存成功',
+      name: 'saveSuccess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `保存失败`
+  String get saveFailed {
+    return Intl.message(
+      '保存失败',
+      name: 'saveFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `图片加载失败...`
+  String get imageLoadingFailed {
+    return Intl.message(
+      '图片加载失败...',
+      name: 'imageLoadingFailed',
       desc: '',
       args: [],
     );

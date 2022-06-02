@@ -2,12 +2,12 @@ import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/pages/level_details/accessory_detail_page.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 
 class OrderAccessory extends StatelessWidget {
@@ -20,10 +20,13 @@ class OrderAccessory extends StatelessWidget {
     final stickers = order.itemSnap?.stickerJson?.asList() ?? [];
     return CustomGestureDetector(
       onTap: () {
-        turnToSecondaryDetails(
-            context: context,
-            appAsset: null,
-            steamAppAsset: order.itemSnap!.appAsset);
+        final appAsset = order.itemSnap!.appAsset;
+        if (appAsset != null) {
+          turnToSecondaryDetails(
+              context: context,
+              appAsset: null,
+              steamAppAsset: order.itemSnap!.appAsset);
+        }
       },
       child: Container(
         padding: const EdgeInsets.symmetric(
@@ -34,7 +37,7 @@ class OrderAccessory extends StatelessWidget {
           children: [
             Gaps.vGap10,
             SizedBox(
-              height: AccessoryImageDimens.h136.h,
+              height: AccessoryImageDimens.hW210.customFit,
               child: Row(
                 children: [
                   AccessoryImage(

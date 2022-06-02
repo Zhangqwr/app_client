@@ -1,4 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
@@ -57,7 +58,7 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
                 child: ClipOval(
                   child: NetImage(
                     fit: BoxFit.cover,
-                    placeholder: Assets.images.my.defaultAvatar,
+                    placeholder: Assets.images.my.defaultAvatar.toImageProvider,
                     url: user.avatar,
                   ),
                 ),
@@ -70,13 +71,13 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
         itemWidget(S.of(context).nickName, user.showName, false, () {
           // NavigatorUtils.push(context, const ChangeNickNamePageRoute());
         }),
-        dividerWidget(),
+        // dividerWidget(),
         // 手机号
-        itemWidget(S.of(context).phoneNumber, user.showPhone(context), true,
-            () {
-          EventTrackerSetting.clickBindPhoneBtn(user.user?.phoneNumber != null);
-          NavigatorUtils.push(context, const BindPhonePageRoute());
-        }),
+        // itemWidget(S.of(context).phoneNumber, user.showPhone(context), true,
+        //     () {
+        //   EventTrackerSetting.clickBindPhoneBtn(user.user?.phoneNumber != null);
+        //   NavigatorUtils.push(context, const BindPhonePageRoute());
+        // }),
         // dividerWidget(),
         // itemWidget('密码修改', '', true),
         // dividerWidget(),

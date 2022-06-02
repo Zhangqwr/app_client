@@ -22,7 +22,10 @@ abstract class ServerErrorCode {
   static int steamInventoryNotPublic = 30008;
 
   /// steam 交易状态不对
-  static int steamUntradable = 30013;
+  static int steamUntradable = 30011;
+
+  /// 对方steam 交易状态不对
+  static int partnerSteamUntradable = 30013;
 
   /// 存在太多未支付
   static int paymentNoBuffer = 41005;
@@ -44,6 +47,9 @@ abstract class ServerErrorCode {
 
   /// 购买失败：商品不存在
   static int marketNotExist = 31001;
+
+  /// 商品已售出
+  static int marketAlreadySell = 31004;
 
   /// 购买失败：余额不足
   static int buyNoMoney = 21001;

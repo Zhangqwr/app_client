@@ -6,11 +6,13 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/mixins/user_observer_mixin.dart';
 import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/home/widgets/advertisement.dart';
 import 'package:cs2go_app/pages/home/widgets/suggestion_market_list.dart';
 import 'package:cs2go_app/pages/home/widgets/swiper.dart';
+import 'package:cs2go_app/pages/login/model/login_data.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
@@ -47,7 +49,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage>
-    with AutomaticKeepAliveClientMixin {
+    with AutomaticKeepAliveClientMixin, UserObserverMixin {
   final _scrollController = ScrollController();
 
   // 背景视图透明度
@@ -72,6 +74,11 @@ class _HomePageState extends State<HomePage>
 
   //是否允许上拉
   bool get _enablePullUp => defaultUserModel.hasUser || manualCloseLoginGuide;
+
+  @override
+  onUserLogin(LoginData user) {
+    _onRefresh();
+  }
 
   // 改变状态
   void _onRefresh() {
@@ -284,7 +291,7 @@ class _HomePageState extends State<HomePage>
                   BtnCustomWidget(
                     title: S.current.loginAtOnce,
                     titleColor: AppColors.colorFFF,
-                    titleSize: 11,
+                    titleSize: 10,
                     padding:
                         const EdgeInsets.symmetric(vertical: 5, horizontal: 14),
                     minHeight: 10,
@@ -322,12 +329,6 @@ class _HomePageState extends State<HomePage>
                 onEditingClick: (value) {
                   NavigatorUtils.push(context, SearchIndexPageRoute());
                 },
-                insets: const EdgeInsets.only(
-                  left: Dimens.gap15,
-                  right: Dimens.gap5,
-                  bottom: 5.5,
-                  top: 5.5,
-                ),
               ),
             ),
             // buildAppBarActionBtnOffer(context),

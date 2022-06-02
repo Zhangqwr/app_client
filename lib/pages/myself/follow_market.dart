@@ -23,7 +23,6 @@ import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 
 /*
@@ -162,7 +161,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
    */
   Widget buildMarket(BuildContext context, FollowMarket item) {
     final market = item.market;
-    final double iconHeight = AccessoryImageDimens.h98.h;
+    final double iconWidth = AccessoryImageDimens.w152.customFit;
     if (market == null) {
       Log.d('无效关注单品');
       return Container();
@@ -186,7 +185,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                     ClipRRect(
                       borderRadius: const BorderRadius.all(Radius.circular(6)),
                       child: SizedBox(
-                        height: iconHeight,
+                        width: iconWidth,
                         child: Stack(
                           children: [
                             AccessorySimpleCover(
@@ -221,7 +220,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                       child: Opacity(
                         opacity: market.isCanBug ? 1.0 : 0.5,
                         child: Container(
-                          height: iconHeight,
+                          width: iconWidth,
                           margin: const EdgeInsets.only(left: 8),
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -240,9 +239,8 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                               Gaps.vGap10,
                               // 价格
                               Text(
-                                market.sellPrice
-                                    .toString()
-                                    .insertSymbolAtStart(),
+                                market.sellPrice.toString().insertSymbolAtStart(
+                                    currency: market.currencyLocal),
                                 style: const TextStyle(
                                   fontSize: 13,
                                   color: AppColors.primaryYellow,

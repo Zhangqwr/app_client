@@ -168,6 +168,14 @@ class $AssetImagesFitLanguageGen {
   /// File path: asset/images/fit_language/guide_process_sell_zh.png
   AssetGenImage get guideProcessSellZh => const AssetGenImage(
       'asset/images/fit_language/guide_process_sell_zh.png');
+
+  /// File path: asset/images/fit_language/home_carefully_recommend_th.png
+  AssetGenImage get homeCarefullyRecommendTh => const AssetGenImage(
+      'asset/images/fit_language/home_carefully_recommend_th.png');
+
+  /// File path: asset/images/fit_language/home_carefully_recommend_zh.png
+  AssetGenImage get homeCarefullyRecommendZh => const AssetGenImage(
+      'asset/images/fit_language/home_carefully_recommend_zh.png');
 }
 
 class $AssetImagesGoodsGen {
