@@ -1,14 +1,13 @@
-import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/browser/steam_apikey_page.dart';
 import 'package:cs2go_app/pages/browser/steam_info_page_result.dart';
 import 'package:cs2go_app/pages/browser/steam_tradeoffer_page.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/button/button.dart';
 import 'package:cs2go_app/widgets/steam_info/header.dart';
@@ -45,7 +44,7 @@ class SteamInfoPicker extends StatefulWidget {
   /// 在所有信息设置完成后，是否触发自动上线店铺。默认true
   final bool autoMakeShopOnline;
 
-  /// 状态改变通知
+  /// 以不可见状态更新数据的状态改变通知
   final SteamInfoPickerStateCallback? onStateChange;
 
   @override
@@ -69,65 +68,167 @@ class _SteamInfoPickerState extends State<SteamInfoPicker> {
         : SteamInfoPickerTaskState.idle,
   );
 
-  _setTradeOfferVisible() async {
-    _callbackState(SteamInfoPickerTaskState.busy, true);
+  _setTradeOfferUrl({bool notify = true, bool visible = false}) async {
+    if (notify) {
+      _callbackState(SteamInfoPickerTaskState.busy, visible);
+    }
 
-    final result = await context.router.push(
-      SteamUpdateTradeOfferPageRoute(
-          steamId: context.read<UserModel>().user!.steamId),
-    );
-    if (result is SteamInfoPageSuccessResult<String>) {
-      _tradeOfferTask.value = result.info;
+    /// 不可见状态，更新自己的状态，显示loading
+    /// 可见状态会被其他页面覆盖，无需手动调整自己的状态
+    if (visible == false) {
+      _tradeOfferTask.state = SteamInfoPickerTaskState.busy;
       setState(() {});
     }
-
-    _callbackState(
-      _isAllTaskFinished()
-          ? SteamInfoPickerTaskState.finished
-          : SteamInfoPickerTaskState.idle,
-      true,
-    );
-  }
-
-  // flutter packages pub run build_runner build  Bad state: No element
-  _setTradeOfferInvisible({bool notify = true}) async {
-    if (notify) {
-      _callbackState(SteamInfoPickerTaskState.busy, false);
-    }
-    _tradeOfferTask.state = SteamInfoPickerTaskState.busy;
-    setState(() {});
 
     final result = await NavigatorUtils.pushTransparentPage(
       context: context,
       page: SteamUpdateTradeOfferPage(
         steamId: context.read<UserModel>().user!.steamId,
-        visible: false,
+        visible: visible,
       ),
     );
 
-    _tradeOfferTask.state = result is SteamInfoPageSuccessResult<String>
-        ? SteamInfoPickerTaskState.finished
-        : SteamInfoPickerTaskState.idle;
-    if (result is SteamInfoPageFailResult) {
-      toastInfo(result.reason.asErrorString());
-    } else if (result is SteamInfoPageSuccessResult<String>) {
-      _tradeOfferTask.value = result.info;
+    if (visible == false) {
+      _tradeOfferTask.state = result is SteamInfoPageSuccessResult<String>
+          ? SteamInfoPickerTaskState.finished
+          : SteamInfoPickerTaskState.idle;
+      if (result is SteamInfoPageFailResult) {
+        toastInfo(result.reason.asErrorString());
+      } else if (result is SteamInfoPageSuccessResult<String>) {
+        _tradeOfferTask.value = result.info;
+      }
+      setState(() {});
     }
     if (notify) {
       _callbackState(
-        _isAllTaskFinished()
+        _isAllTaskFinished
             ? SteamInfoPickerTaskState.finished
             : SteamInfoPickerTaskState.idle,
         false,
       );
     }
-    setState(() {});
+  }
+
+  _setApiKey({bool notify = true, bool visible = false}) async {
+    if (notify) {
+      _callbackState(SteamInfoPickerTaskState.busy, visible);
+    }
+
+    /// 不可见状态，更新自己的状态，显示loading
+    /// 可见状态会被其他页面覆盖，无需手动调整自己的状态
+    if (visible == false) {
+      _apiKeyTask.state = SteamInfoPickerTaskState.busy;
+      setState(() {});
+    }
+
+    final result = await NavigatorUtils.pushTransparentPage(
+      context: context,
+      page: SteamApiKeyPage(visible: visible),
+    );
+
+    if (visible == false) {
+      _apiKeyTask.state = result is SteamInfoPageSuccessResult<String>
+          ? SteamInfoPickerTaskState.finished
+          : SteamInfoPickerTaskState.idle;
+      if (result is SteamInfoPageFailResult) {
+        toastInfo(result.reason.asErrorString());
+      } else if (result is SteamInfoPageSuccessResult<String>) {
+        _apiKeyTask.value = result.info;
+      }
+      setState(() {});
+    }
+    if (notify) {
+      _callbackState(
+        _isAllTaskFinished
+            ? SteamInfoPickerTaskState.finished
+            : SteamInfoPickerTaskState.idle,
+        false,
+      );
+    }
+  }
+
+  _setInventory({bool notify = true, bool visible = false}) async {
+    if (notify) {
+      _callbackState(SteamInfoPickerTaskState.busy, visible);
+    }
+
+    /// 不可见状态，更新自己的状态，显示loading
+    /// 可见状态会被其他页面覆盖，无需手动调整自己的状态
+    if (visible == false) {
+      _inventoryTask.state = SteamInfoPickerTaskState.busy;
+      setState(() {});
+    }
+
+    final result = await NavigatorUtils.pushTransparentPage(
+      context: context,
+      page: SteamUpdateTradeOfferPage(
+        steamId: context.read<UserModel>().user!.steamId,
+        visible: visible,
+      ),
+    );
+
+    if (visible == false) {
+      _inventoryTask.state = result is SteamInfoPageSuccessResult<String>
+          ? SteamInfoPickerTaskState.finished
+          : SteamInfoPickerTaskState.idle;
+      if (result is SteamInfoPageFailResult) {
+        toastInfo(result.reason.asErrorString());
+      } else if (result is SteamInfoPageSuccessResult<bool>) {
+        _inventoryTask.value = result.info;
+      }
+      setState(() {});
+    }
+    if (notify) {
+      _callbackState(
+        _isAllTaskFinished
+            ? SteamInfoPickerTaskState.finished
+            : SteamInfoPickerTaskState.idle,
+        false,
+      );
+    }
+  }
+
+  _setAll() async {
+    if (_isWorking || _isAllTaskFinished) {
+      return;
+    }
+
+    _callbackState(SteamInfoPickerTaskState.busy, false);
+    await _setTradeOfferUrl(notify: false, visible: false);
+    await _setApiKey(notify: false, visible: false);
+    await _setInventory(notify: false, visible: false);
+    _callbackState(
+      _isAllTaskFinished
+          ? SteamInfoPickerTaskState.finished
+          : SteamInfoPickerTaskState.idle,
+      false,
+    );
+  }
+
+  _checkIfNeedsUpdateUserInfo() async {
+    if (_isAllTaskFinished) {
+      await defaultUserModel.refreshUserInfo();
+    }
+  }
+
+  bool get _isAllTaskFinished => [_tradeOfferTask, _apiKeyTask, _inventoryTask]
+      .where((element) => element.state != SteamInfoPickerTaskState.finished)
+      .isEmpty;
+
+  bool get _isWorking => [_tradeOfferTask, _apiKeyTask, _inventoryTask]
+      .where((element) => element.state == SteamInfoPickerTaskState.busy)
+      .isNotEmpty;
+
+  _callbackState(SteamInfoPickerTaskState state, bool visible) {
+    if (widget.onStateChange != null) {
+      widget.onStateChange!(state, visible);
+    }
   }
 
   Widget _getTradeOfferTrailingWidget() {
     switch (_tradeOfferTask.state) {
       case SteamInfoPickerTaskState.idle:
-        return _buildActionButton(_setTradeOfferInvisible);
+        return _buildActionButton(_setTradeOfferUrl);
       case SteamInfoPickerTaskState.busy:
         return const Loading();
       case SteamInfoPickerTaskState.finished:
@@ -139,12 +240,10 @@ class _SteamInfoPickerState extends State<SteamInfoPicker> {
     }
   }
 
-  _setApiKeyVisible() {}
-  _setApiKeyInvisible() {}
   Widget _getApiKeyTrailingWidget() {
     switch (_apiKeyTask.state) {
       case SteamInfoPickerTaskState.idle:
-        return _buildActionButton(_setApiKeyInvisible);
+        return _buildActionButton(_setApiKey);
       case SteamInfoPickerTaskState.busy:
         return const Loading();
       case SteamInfoPickerTaskState.finished:
@@ -156,8 +255,6 @@ class _SteamInfoPickerState extends State<SteamInfoPicker> {
     }
   }
 
-  _setInventoryVisible() {}
-  _setInventoryInvisible() {}
   Widget _getInventoryTrailingWidget() {
     switch (_inventoryTask.state) {
       case SteamInfoPickerTaskState.idle:
@@ -188,34 +285,6 @@ class _SteamInfoPickerState extends State<SteamInfoPicker> {
     );
   }
 
-  _setAll() async {
-    await _setTradeOfferInvisible(notify: false);
-    await _setApiKeyInvisible();
-    await _setInventoryInvisible();
-  }
-
-  _checkIfNeedsUpdateUserInfo() async {
-    if (_isAllTaskFinished()) {
-      await defaultUserModel.refreshUserInfo();
-    }
-  }
-
-  bool _isAllTaskFinished() {
-    return [_tradeOfferTask, _apiKeyTask, _inventoryTask]
-        .where((element) => element.state != SteamInfoPickerTaskState.finished)
-        .isEmpty;
-  }
-
-  bool get _isWorking => [_tradeOfferTask, _apiKeyTask, _inventoryTask]
-      .where((element) => element.state == SteamInfoPickerTaskState.busy)
-      .isNotEmpty;
-
-  _callbackState(SteamInfoPickerTaskState state, bool visible) {
-    if (widget.onStateChange != null) {
-      widget.onStateChange!(state, visible);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -230,7 +299,9 @@ class _SteamInfoPickerState extends State<SteamInfoPicker> {
             header: Header(
               leading: HeaderText(S.current.tradeUrlSteam + "："),
               afterLeading: InkWell(
-                onTap: _setTradeOfferVisible,
+                onTap: () {
+                  _setTradeOfferUrl(visible: true, notify: false);
+                },
                 child: HeaderText(
                   '${S.current.goToGet}>>',
                   color: AppColors.primaryAuxiliaryYellow,
@@ -253,7 +324,7 @@ class _SteamInfoPickerState extends State<SteamInfoPicker> {
             header: Header(
               leading: const HeaderText("Steam API KEY："),
               afterLeading: InkWell(
-                onTap: _setApiKeyVisible,
+                onTap: _setApiKey,
                 child: HeaderText(
                   '${S.current.goToGet}>>',
                   color: AppColors.primaryAuxiliaryYellow,
@@ -276,7 +347,7 @@ class _SteamInfoPickerState extends State<SteamInfoPicker> {
             header: Header(
               leading: HeaderText(S.current.inventoryDisclosureSteam + "："),
               afterLeading: InkWell(
-                onTap: _setInventoryVisible,
+                onTap: _setInventory,
                 child: HeaderText(
                   '${S.current.goToPublic}>>',
                   color: AppColors.primaryAuxiliaryYellow,
