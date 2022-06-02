@@ -1,19 +1,19 @@
-import 'dart:convert';
+// import 'dart:convert';
 
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
-import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/pages/browser/steam_webview_page.dart';
+// import 'package:cs2go_app/models/view_model/user_model.dart';
+// import 'package:cs2go_app/pages/browser/steam_webview_page.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/route_name.dart';
+// import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/screen.dart';
-import 'package:cs2go_app/utils/steam_utils.dart';
+// import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:popover/popover.dart';
-import 'package:provider/provider.dart';
-import 'package:webview_flutter/platform_interface.dart';
+// import 'package:provider/provider.dart';
+// import 'package:webview_flutter/platform_interface.dart';
 
 class MoreOptions extends StatefulWidget {
   const MoreOptions({Key? key, required this.marketHashName}) : super(key: key);
@@ -109,6 +109,8 @@ class _MoreOptionsState extends State<MoreOptions> {
                 url: url,
               ),
             );
+            // 关闭弹框
+            Navigator.of(context).pop();
           },
         ),
         InkWell(
@@ -133,8 +135,15 @@ class _MoreOptionsState extends State<MoreOptions> {
             ),
           ),
           onTap: () {
+            // NavigatorUtils.push(
+            //   context,
+            //   BrowserPageRoute(
+            //     url: 'http://localhost:4399/help_center',
+            //   ),
+            // );
             NavigatorUtils.turnToHelpCenter(context);
-            // NavigatorUtils.pushNamed(context, RouteName.helpCenter);
+            // 关闭弹框
+            Navigator.of(context).pop();
           },
         ),
       ],

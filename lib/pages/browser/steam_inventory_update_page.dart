@@ -1,8 +1,9 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:cs2go_app/dialogs/steam_set_inventory_success_dialog.dart';
 import 'package:cs2go_app/dialogs/steam_set_key_fail_dialog.dart';
-import 'package:cs2go_app/dialogs/steam_set_key_success_dialog.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_cookies_uploader.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_info_upload_guard.dart';
+import 'package:cs2go_app/pages/browser/listeners/steam_inventory_uploader.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_remember_me_robot.dart';
 import 'package:cs2go_app/pages/browser/steam_info_page_result.dart';
 import 'package:cs2go_app/widgets/browser/browser_widget.dart';
@@ -13,7 +14,7 @@ class SteamInventoryUpdatePage extends StatefulWidget {
   const SteamInventoryUpdatePage({
     Key? key,
     required this.steamId,
-    this.readonly = true,
+    this.readonly = false,
     this.showDialogWhenResult = true,
     this.visible = true,
   }) : super(key: key);
@@ -45,26 +46,35 @@ class _SteamInventoryUpdatePageState extends State<SteamInventoryUpdatePage> {
           widgetVisible: widget.visible, onReject: _onGuardReject),
       SteamRememberMeRobot(),
       SteamCookiesUploader(),
+      SteamInventoryUploader(
+        widgetVisible: widget.visible,
+        onResult: _onResult,
+        readonly: widget.readonly,
+      ),
     ]),
   );
 
   _onGuardReject() {
     context.router.pop<SteamInfoPageResult>(
-      SteamInfoPageResult.needsLogin,
+      SteamInfoPageFailResult(reason: StateError("401")),
     );
   }
 
-  _onApiKeyResult(String? url) async {
+  _onResult(SteamInfoPageResult result) async {
+    if (widget.readonly) {
+      context.router.pop<SteamInfoPageResult>(result);
+      return;
+    }
     if (widget.visible && widget.showDialogWhenResult) {
-      if (url == null) {
+      if (result is SteamInfoPageFailResult) {
         await presentSteamSetKeyFailDialog(context);
+      } else if (result is SteamInfoPageSuccessResult) {
+        await presentSteamSetInventorySuccessDialog(context);
       } else {
-        await presentSteamSetKeySuccessDialog(context);
+        throw "unhandled Result type";
       }
     }
-    context.router.pop<SteamInfoPageResult>(
-      url == null ? SteamInfoPageResult.fail : SteamInfoPageResult.success,
-    );
+    context.router.pop<SteamInfoPageResult>(result);
   }
 
   @override

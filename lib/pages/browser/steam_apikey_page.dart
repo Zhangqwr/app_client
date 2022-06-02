@@ -38,7 +38,7 @@ class _SteamApiKeyPageState extends State<SteamApiKeyPage> {
       SteamRememberMeRobot(),
       SteamCookiesUploader(),
       SteamApiKeyUploader(
-        callback: _onApiKeyResult,
+        callback: _onResult,
         widgetVisible: widget.visible,
       ),
     ]),
@@ -46,20 +46,22 @@ class _SteamApiKeyPageState extends State<SteamApiKeyPage> {
 
   _onGuardReject() {
     context.router.pop<SteamInfoPageResult>(
-      SteamInfoPageResult.needsLogin,
+      SteamInfoPageFailResult(reason: StateError("401")),
     );
   }
 
-  _onApiKeyResult(String? url) async {
+  _onResult(SteamInfoPageResult result) async {
     if (widget.visible && widget.showDialogWhenResult) {
-      if (url == null) {
+      if (result is SteamInfoPageFailResult) {
         await presentSteamSetKeyFailDialog(context);
-      } else {
+      } else if (result is SteamInfoPageSuccessResult) {
         await presentSteamSetKeySuccessDialog(context);
+      } else {
+        throw "unhandled Result type";
       }
     }
     context.router.pop<SteamInfoPageResult>(
-      url == null ? SteamInfoPageResult.fail : SteamInfoPageResult.success,
+      result,
     );
   }
 

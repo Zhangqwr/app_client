@@ -52,16 +52,13 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m15(number) => "您已累计获取 ${number} 次抽奖机会";
 
-  static String m16(min, max, count) =>
-      "1.提现限额 ${min}~${max}，单日最多提现 ${count} 次";
+  static String m16(min, max) => "1.提现限额 ${min}~${max}¥，提现费率 1% 最低 1¥，向上取整；";
 
-  static String m17(rate, min) => "2.提现手续费 ${rate}，最低 ${min} 铢，向上取整";
+  static String m17(count, day) => "2.单日最多提现  ${count} 次，提现后  ${day} 日内到账；";
 
-  static String m18(days) => "2.提现后 ${days}日内到账";
+  static String m18(time) => "买家购买后，需要您在${time}回应报价";
 
-  static String m19(time) => "买家购买后，需要您在${time}回应报价";
-
-  static String m20(account) =>
+  static String m19(account) =>
       "检测到您绑定的steam账号【${account}】暂不能交易。无法使用购买，上架，求购，供应功能";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -257,6 +254,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "hotRecommendTitle": MessageLookupByLibrary.simpleMessage("发现好饰品"),
         "hour": MessageLookupByLibrary.simpleMessage("时"),
         "iSee": MessageLookupByLibrary.simpleMessage("我明白了"),
+        "imageLoadingFailed": MessageLookupByLibrary.simpleMessage("图片加载失败..."),
         "immediatelyReceive": MessageLookupByLibrary.simpleMessage("立即收货"),
         "immediatelySendOffer": MessageLookupByLibrary.simpleMessage("立即发送报价"),
         "include": MessageLookupByLibrary.simpleMessage("包括"),
@@ -477,6 +475,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "releaseWantSuc": MessageLookupByLibrary.simpleMessage("发布求购成功"),
         "requestCancelled": MessageLookupByLibrary.simpleMessage("请求已取消"),
         "responseOffer": MessageLookupByLibrary.simpleMessage("回应报价"),
+        "saveFailed": MessageLookupByLibrary.simpleMessage("保存失败"),
+        "saveSuccess": MessageLookupByLibrary.simpleMessage("保存成功"),
         "searchHistory": MessageLookupByLibrary.simpleMessage("搜索历史"),
         "selectDownTheShelvesGoods":
             MessageLookupByLibrary.simpleMessage("请选择需要下架的饰品"),
@@ -780,14 +780,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "withdrawNote": MessageLookupByLibrary.simpleMessage("提现须知："),
         "withdrawNote1": m16,
         "withdrawNote2": m17,
-        "withdrawNote3": m18,
-        "withdrawNote4": MessageLookupByLibrary.simpleMessage("3.如须大额提现，请"),
+        "withdrawNote3": MessageLookupByLibrary.simpleMessage("3.如需大额提现，请"),
         "wrongSteamAccountError":
             MessageLookupByLibrary.simpleMessage("Steam账号不符，请重新登录"),
-        "youShouldResponseInTimeAfterBuy": m19,
+        "youShouldResponseInTimeAfterBuy": m18,
         "yourAccountBuyForbidden":
             MessageLookupByLibrary.simpleMessage("检测到您的账号已违规，已禁封购买功能，请稍后再试"),
-        "yourAccountForbidden": m20,
+        "yourAccountForbidden": m19,
         "yourSteamInventoryInvisiblePleaseOpenIt":
             MessageLookupByLibrary.simpleMessage(
                 "检测到您的steam库存没有公开，请先设置为公开（设置生效后存在延迟）")

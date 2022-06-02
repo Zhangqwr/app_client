@@ -65,7 +65,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
               children: [
                 Expanded(
                   child: Text(
-                    item.createTime.toLocal().toString().split(".")[0],
+                    item.createTime.toString().split(".")[0],
                     style: TextStyle(
                       fontSize: 13,
                       color: AppColors.fromHex("#666666"),
@@ -298,6 +298,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
           title: S.current.sendOffer,
           onTap: () async {
             context.showLoading();
+
             /// 是否有发报价权限
             final havePermission = await _checkIfHaveSendTradeOfferPermission();
             if (!havePermission) {
@@ -423,7 +424,6 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
       ],
     ).present(context);
   }
-
 
   /// 校验发报价条件
   Future<bool> _checkIfHaveSendTradeOfferPermission() async {

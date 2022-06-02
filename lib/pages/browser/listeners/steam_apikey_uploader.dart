@@ -1,10 +1,12 @@
+import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/dialogs/failed_require_try_dialog.dart';
-import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/pages/browser/steam_info_page_result.dart';
 import 'package:cs2go_app/widgets/browser/browser_widget.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:openapi/openapi.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
-typedef SteamApiKeyUploaderCallback = Function(String? apiKey);
+typedef SteamApiKeyUploaderCallback = Function(SteamInfoPageResult result);
 
 class SteamApiKeyUploader extends BrowserListener {
   final bool widgetVisible;
@@ -16,38 +18,36 @@ class SteamApiKeyUploader extends BrowserListener {
     this.widgetVisible = true,
   });
 
-  _callback(String? url) {
+  _callback(SteamInfoPageResult result) {
     if (callback != null) {
-      callback!(url);
+      callback!(result);
     }
   }
 
   _fetchApiKey(WebViewController controller, BuildContext context) async {
     try {
-      String url = await controller.runJavascriptReturningResult("""
-      window.location.href
-      """);
-
       String key = await controller.runJavascriptReturningResult("""
       window.document.getElementById("bodyContents_ex").querySelectorAll("p")[0].innerText
       """);
       key = key.replaceAll(' ', '').split(":")[1];
-      final success = await SteamUtils.modifyApiKey(key);
-      if (success) {
-        _callback(key);
+      final response = await BaseNetWork.instance.openapi
+          .getAccountApi()
+          .modifySteamApi(
+              updateSteamApiKey: UpdateSteamApiKey((b) => b..apiKey = key));
+      if (response.data!.code == 0) {
+        _callback(SteamInfoPageSuccessResult<String>(info: key));
         return;
       }
-      final retry = await presentFailedRequireTryDialog(context);
-      if (retry == true) {
-        return _fetchApiKey(controller, context);
+      _callback(SteamInfoPageFailResult(reason: response.data!));
+    } catch (e) {
+      ///请求出错，可见情况下重试
+      if (widgetVisible) {
+        final retry = await presentFailedRequireTryDialog(context);
+        if (retry == true) {
+          return _fetchApiKey(controller, context);
+        }
       }
-      _callback(null);
-    } catch (_) {
-      final retry = await presentFailedRequireTryDialog(context);
-      if (retry == true) {
-        return _fetchApiKey(controller, context);
-      }
-      _callback(null);
+      _callback(SteamInfoPageFailResult(reason: e));
     }
   }
 

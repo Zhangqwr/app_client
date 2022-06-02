@@ -9,7 +9,7 @@ fi
 echo "archiving use mode: $MODE"
 
 #工作目录，工程根目录
-WORKING_DIRECTORY=`pwd`
+WORKING_DIRECTORY=$(pwd)
 # 打包文件根目录
 OUTPUT_DIRECTORY="$WORKING_DIRECTORY/build/ios"
 #xcode工作空间
@@ -38,4 +38,5 @@ xcodebuild -exportArchive \
  -exportPath "$IPA_DIRECTORY" \
  -exportOptionsPlist "$EXPORT_OPTIONS_FILE"
 
-echo "🎉 打包成功！打开此目录查看文件: $OUTPUT_DIRECTORY"
+echo "🎉 打包成功! file:"
+echo "$IPA_DIRECTORY/app_client.ipa"

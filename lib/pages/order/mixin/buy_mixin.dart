@@ -111,9 +111,9 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
                 return;
               }
 
-              String qrdata =
-              (data as String?)!.replaceAll("\"", "");
+              String qrdata = (data as String?)!.replaceAll("\"", "");
               context.hideLoading();
+
               /// 显示二维码页面
               NavigatorUtils.push(
                   context,
@@ -143,12 +143,14 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
           context.hideLoading();
           break;
       }
-
     }
   }
 
   /// 购买一个商城物品
-  buyMarket({required String asset, required double price, required String currency}) async {
+  buyMarket(
+      {required String asset,
+      required double price,
+      required String currency}) async {
     /// 购买权限
     final haveBuyPermission = await _checkIfHaveBuyPermission();
     context.hideLoading();
@@ -163,7 +165,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     }
 
     /// 若为余额支付，检查余额是否充足
-    if(payArgs.function=="callBalancePay") {
+    if (payArgs.function == "callBalancePay") {
       final balanceEnough = await _checkIfBalanceEnough(payArgs, price);
       if (!balanceEnough) {
         return;
@@ -179,6 +181,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
           eventBusUtil.emit(
             BuySuccessEvent(isDQF: false, orderId: ret, appAsset: asset),
           );
+
           /// 发送报价流程。无论是否需要客户端发送报价，都显示弹窗。
           final success = await sendTradeOfferForOrder(ret);
           if (success) {
@@ -186,7 +189,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
           }
           break;
         case "callAlipay":
-        // 打开浏览器
+          // 打开浏览器
           await launch(
             ret,
             forceSafariVC: false,
@@ -209,31 +212,32 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
                   pageBuilder: (_, __, ___) =>
                       InvisiblePaySolutionWebViewPage(ret),
                 )).then((data) async {
-
               if (data == "failed") {
                 context.hideLoading();
                 toastInfo(S.current.fail);
                 return;
               }
 
-              String qrdata =
-              (data as String?)!.replaceAll("\"", "");
+              String qrdata = (data as String?)!.replaceAll("\"", "");
 
               /// 显示二维码页面
               context.hideLoading();
               NavigatorUtils.push(
-                  context,
-                  PromptPayPageRoute(
-                      qrcode: qrdata,
-                      url: ret,
-                      currency: currency, businessType: 6)
-              ).then((data) async{
+                      context,
+                      PromptPayPageRoute(
+                          qrcode: qrdata,
+                          url: ret,
+                          currency: currency,
+                          businessType: 6))
+                  .then((data) async {
                 /// 支付成功回调
                 context.hideLoading();
                 if((data as String).isNotEmpty){
                   eventBusUtil.emit(
-                    BuySuccessEvent(isDQF: false, orderId: ret, appAsset: asset),
+                    BuySuccessEvent(
+                        isDQF: false, orderId: ret, appAsset: asset),
                   );
+
                   /// 发送报价流程。无论是否需要客户端发送报价，都显示弹窗。
                   final success = await sendTradeOfferForOrder(ret);
                   if (success) {
@@ -398,7 +402,8 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
   }
 
   /// 创建订单。返回order id
-  Future<String?> _createOrder(PayArgs args, String asset, int paymentChannelId) async {
+  Future<String?> _createOrder(
+      PayArgs args, String asset, int paymentChannelId) async {
     context.showLoading();
     final AppAssetBuyIn appAssetBuyIn = AppAssetBuyIn(
       (b) => b
@@ -454,7 +459,8 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
   }
 
   /// 创建订单。返回order id
-  Future<String?> _createDQFOrder(String marketHashName, double price, int paymentChannelId) async {
+  Future<String?> _createDQFOrder(
+      String marketHashName, double price, int paymentChannelId) async {
     context.showLoading();
     try {
       final buyResp =
@@ -560,7 +566,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
         builder: (BuildContext context) {
           return PaySelection(
             amount: amount,
-            businessType:businessType,
+            businessType: businessType,
             onPay: (int payType, String payFunction, int paymentChannelId,
                 String currency) {
               ModalBottomSheet.dismiss<PayArgs>(

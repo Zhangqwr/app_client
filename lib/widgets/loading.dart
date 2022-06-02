@@ -1,3 +1,4 @@
+import 'package:cs2go_app/constants/colors.dart';
 import 'package:flutter/material.dart';
 
 class Loading extends StatelessWidget {
@@ -8,10 +9,10 @@ class Loading extends StatelessWidget {
       child: SizedBox(
         child: CircularProgressIndicator(
           strokeWidth: 2,
-          valueColor: AlwaysStoppedAnimation(Colors.red),
+          color: AppColors.primaryAuxiliaryYellow,
         ),
-        height: 22,
-        width: 22,
+        height: 20,
+        width: 20,
       ),
     );
   }

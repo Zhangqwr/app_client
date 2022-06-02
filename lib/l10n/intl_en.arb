@@ -435,8 +435,8 @@
   "serviceFee":"Service fee",
   "showWithdrawLog":"Check withdraw history",
   "withdrawNote":"Withdraw notice",
-  "withdrawNote1":"1.one time withdraw limit  {min}~{max},most {count}  times per day",
-  "withdrawNote2":"2.withdraw fee rate  {rate},at least {min} baht ,round up to 0.01",
+  "withdrawNote1":"1. Withdrawal limit {min}~{max}$, withdrawal rate 1% minimum 1$, rounded up；",
+  "withdrawNote2":"2. The maximum number of withdrawals in a single day is {count} times, and the account will be received within {day} days after the withdrawal;",
   "withdrawLog":"Withdraw history",
   "rechargeLog":"Recharge history",
   "processing":"processing",
@@ -472,8 +472,7 @@
   "bankCard":"银行卡",
   "pleaseWaitForComming":"敬请期待",
   "pleaseAdd":"请添加",
-  "withdrawNote3":"2.提现后 {days}日内到账",
-  "withdrawNote4":"3.如须大额提现，请",
+  "withdrawNote3":"3. For large withdrawals, please",
   "contactCustomerService":"联系客服",
   "add":"添加",
   "pleaseBindOwnerBankCard":"请绑定持卡人本人的银行卡",
@@ -561,5 +560,9 @@
   "cancel":"取消en",
   "goSteam":"查看Steam市场",
   "help":"帮助",
-  "steamMarket":"Steam 市场"
+  "steamMarket":"Steam 市场",
+  "无":"预计到账",
+  "saveSuccess":"保存成功",
+  "saveFailed":"保存失败",
+  "imageLoadingFailed":"图片加载失败..."
 }

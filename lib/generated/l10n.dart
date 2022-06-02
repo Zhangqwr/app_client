@@ -4410,23 +4410,23 @@ class S {
     );
   }
 
-  /// `1.one time withdraw limit  {min}~{max},most {count}  times per day`
-  String withdrawNote1(Object min, Object max, Object count) {
+  /// `1. Withdrawal limit {min}~{max}$, withdrawal rate 1% minimum 1$, rounded up；`
+  String withdrawNote1(Object min, Object max) {
     return Intl.message(
-      '1.one time withdraw limit  $min~$max,most $count  times per day',
+      '1. Withdrawal limit $min~$max\$, withdrawal rate 1% minimum 1\$, rounded up；',
       name: 'withdrawNote1',
       desc: '',
-      args: [min, max, count],
+      args: [min, max],
     );
   }
 
-  /// `2.withdraw fee rate  {rate},at least {min} baht ,round up to 0.01`
-  String withdrawNote2(Object rate, Object min) {
+  /// `2. The maximum number of withdrawals in a single day is {count} times, and the account will be received within {day} days after the withdrawal;`
+  String withdrawNote2(Object count, Object day) {
     return Intl.message(
-      '2.withdraw fee rate  $rate,at least $min baht ,round up to 0.01',
+      '2. The maximum number of withdrawals in a single day is $count times, and the account will be received within $day days after the withdrawal;',
       name: 'withdrawNote2',
       desc: '',
-      args: [rate, min],
+      args: [count, day],
     );
   }
 
@@ -4780,21 +4780,11 @@ class S {
     );
   }
 
-  /// `2.提现后 {days}日内到账`
-  String withdrawNote3(Object days) {
+  /// `3. For large withdrawals, please`
+  String get withdrawNote3 {
     return Intl.message(
-      '2.提现后 $days日内到账',
+      '3. For large withdrawals, please',
       name: 'withdrawNote3',
-      desc: '',
-      args: [days],
-    );
-  }
-
-  /// `3.如须大额提现，请`
-  String get withdrawNote4 {
-    return Intl.message(
-      '3.如须大额提现，请',
-      name: 'withdrawNote4',
       desc: '',
       args: [],
     );
@@ -5675,6 +5665,38 @@ class S {
     return Intl.message(
       'Steam 市场',
       name: 'steamMarket',
+      desc: '',
+      args: [],
+    );
+  }
+
+  // skipped getter for the '无' key
+
+  /// `保存成功`
+  String get saveSuccess {
+    return Intl.message(
+      '保存成功',
+      name: 'saveSuccess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `保存失败`
+  String get saveFailed {
+    return Intl.message(
+      '保存失败',
+      name: 'saveFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `图片加载失败...`
+  String get imageLoadingFailed {
+    return Intl.message(
+      '图片加载失败...',
+      name: 'imageLoadingFailed',
       desc: '',
       args: [],
     );
