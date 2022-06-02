@@ -256,7 +256,7 @@ Future<List<ImageInfo>> _decodeImageInfo({required Uint8List from}) async {
     return [];
   }
   List<ImageInfo> ret = [];
-  PaintingBinding instance = PaintingBinding.instance!;
+  PaintingBinding instance = PaintingBinding.instance;
   ui.Codec codec = await instance.instantiateImageCodec(from);
   for (int i = 0; i < codec.frameCount; i++) {
     FrameInfo frameInfo = await codec.getNextFrame();
