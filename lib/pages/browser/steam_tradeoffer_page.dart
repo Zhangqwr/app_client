@@ -44,28 +44,31 @@ class _SteamUpdateTradeOfferPageState extends State<SteamUpdateTradeOfferPage> {
           widgetVisible: widget.visible, onReject: _onGuardReject),
       SteamRememberMeRobot(),
       SteamCookiesUploader(),
-      SteamTradeOfferURLUploader(_onTradeOfferUploaderResult),
+      SteamTradeOfferURLUploader(
+        widgetVisible: widget.visible,
+        onResult: _onResult,
+      ),
     ]),
   );
 
   _onGuardReject() {
     context.router.pop<SteamInfoPageResult>(
-      SteamInfoPageResult.needsLogin,
+      SteamInfoPageFailResult(reason: StateError("401")),
     );
   }
 
-  _onTradeOfferUploaderResult(String? url) async {
+  _onResult(SteamInfoPageResult result) async {
     if (widget.visible && widget.showDialogWhenResult) {
-      if (url == null) {
+      if (result is SteamInfoPageFailResult) {
         await presentSteamSetKeyFailDialog(context);
-      } else {
+      } else if (result is SteamInfoPageSuccessResult) {
         await presentSteamSetKeySuccessDialog(context);
+      } else {
+        throw "unhandled Result type";
       }
     }
 
-    context.router.pop<SteamInfoPageResult>(
-      url == null ? SteamInfoPageResult.fail : SteamInfoPageResult.success,
-    );
+    context.router.pop<SteamInfoPageResult>(result);
   }
 
   @override

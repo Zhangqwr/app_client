@@ -590,7 +590,6 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                                 "(${S.current.registrationTimeSteam}" +
                                     (user.user?.steamCreateTime != null
                                         ? user.user!.steamCreateTime!
-                                            .toLocal()
                                             .formattedByYYYYMMDD
                                         : '---') +
                                     ")",

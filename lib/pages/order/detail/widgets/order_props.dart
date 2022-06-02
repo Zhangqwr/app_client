@@ -86,7 +86,7 @@ class OrderProps extends StatelessWidget {
             builder: (context) {
               return [
                 OrderPropsItem.buildValueText(
-                  order.createTime.toLocal().formattedByYYYYMMDDHHMMSS,
+                  order.createTime.formattedByYYYYMMDDHHMMSS,
                   bold: false,
                 )
               ];

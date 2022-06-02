@@ -1,19 +1,26 @@
+import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/dialogs/failed_require_try_dialog.dart';
-import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/pages/browser/steam_info_page_result.dart';
 import 'package:cs2go_app/widgets/browser/browser_widget.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:openapi/openapi.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
-typedef SteamTradeOfferURLUploaderCallback = Function(String? url);
+typedef SteamTradeOfferURLUploaderCallback = Function(
+    SteamInfoPageResult result);
 
 class SteamTradeOfferURLUploader extends BrowserListener {
-  SteamTradeOfferURLUploaderCallback? callback;
+  final bool widgetVisible;
+  SteamTradeOfferURLUploaderCallback? onResult;
 
-  SteamTradeOfferURLUploader(this.callback);
+  SteamTradeOfferURLUploader({
+    required this.widgetVisible,
+    this.onResult,
+  });
 
-  _callback(String? url) {
-    if (callback != null) {
-      callback!(url);
+  _callback(SteamInfoPageResult result) {
+    if (onResult != null) {
+      onResult!(result);
     }
   }
 
@@ -23,22 +30,24 @@ class SteamTradeOfferURLUploader extends BrowserListener {
       String tradeOfferURL = await controller.runJavascriptReturningResult("""
       window.document.getElementById("trade_offer_access_url").value
       """);
-      final success = await SteamUtils.modifyTradeUrl(tradeOfferURL);
-      if (success) {
-        _callback(tradeOfferURL);
+      final response = await BaseNetWork.instance.openapi
+          .getAccountApi()
+          .modifyTradeUrl(
+            updateTradeURL: UpdateTradeURL((b) => b..tradeUrl = tradeOfferURL),
+          );
+      if (response.data!.code == 0) {
+        _callback(SteamInfoPageSuccessResult<String>(info: tradeOfferURL));
         return;
       }
-      final retry = await presentFailedRequireTryDialog(context);
-      if (retry == true) {
-        return _fetchTradeOfferURL(controller, context);
+      _callback(SteamInfoPageFailResult(reason: response.data!));
+    } catch (e) {
+      if (widgetVisible) {
+        final retry = await presentFailedRequireTryDialog(context);
+        if (retry == true) {
+          return _fetchTradeOfferURL(controller, context);
+        }
       }
-      _callback(null);
-    } catch (_) {
-      final retry = await presentFailedRequireTryDialog(context);
-      if (retry == true) {
-        return _fetchTradeOfferURL(controller, context);
-      }
-      _callback(null);
+      _callback(SteamInfoPageFailResult(reason: e));
     }
   }
 
