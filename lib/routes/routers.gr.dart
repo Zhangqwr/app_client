@@ -1568,7 +1568,7 @@ class SteamInventoryUpdatePageRoute
   SteamInventoryUpdatePageRoute(
       {_i82.Key? key,
       required String steamId,
-      bool readonly = true,
+      bool readonly = false,
       bool showDialogWhenResult = true,
       bool visible = true})
       : super(SteamInventoryUpdatePageRoute.name,
@@ -1587,7 +1587,7 @@ class SteamInventoryUpdatePageRouteArgs {
   const SteamInventoryUpdatePageRouteArgs(
       {this.key,
       required this.steamId,
-      this.readonly = true,
+      this.readonly = false,
       this.showDialogWhenResult = true,
       this.visible = true});
 
