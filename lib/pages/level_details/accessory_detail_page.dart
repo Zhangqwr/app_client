@@ -383,9 +383,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                                     Assets.images.loadingCommon.path),
                               );
                             case LoadState.failed:
-                              return const Text(
-                                '图片加载失败...',
-                                style: TextStyle(color: Colors.white),
+                              return Text(
+                                S.current.imageLoadingFailed.toString(),
+                                style: const TextStyle(color: Colors.white),
                               );
                             case LoadState.completed:
                               // TODO: Handle this case.
@@ -417,15 +417,15 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                                 // 判断ios还是android,故需要引入 import 'dart:io';
                                 if (Platform.isIOS) {
                                   if (result != null) {
-                                    toastInfo('保存成功');
+                                    toastInfo(S.current.saveSuccess);
                                   } else {
-                                    toastInfo('保存失败');
+                                    toastInfo(S.current.saveFailed);
                                   }
                                 } else {
                                   if (result != null) {
-                                    toastInfo('保存成功');
+                                    toastInfo(S.current.saveSuccess);
                                   } else {
-                                    toastInfo('保存失败');
+                                    toastInfo(S.current.saveFailed);
                                   }
                                 }
                               }
