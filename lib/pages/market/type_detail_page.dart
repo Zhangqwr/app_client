@@ -197,7 +197,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
         initializeSuc = true;
 
         // 布局完成，更新到选中位置
-        WidgetsBinding.instance?.addPostFrameCallback((callback) {
+        WidgetsBinding.instance.addPostFrameCallback((callback) {
           topFilterScrollToTargetItem(false);
         });
       } catch (e) {

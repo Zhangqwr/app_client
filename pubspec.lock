@@ -434,7 +434,11 @@ packages:
       name: fl_chart
       url: "https://pub.flutter-io.cn"
     source: hosted
+<<<<<<< HEAD
     version: "0.51.0"
+=======
+    version: "0.46.0"
+>>>>>>> develop
   flutter:
     dependency: "direct main"
     description: flutter
@@ -534,8 +538,8 @@ packages:
     description:
       path: "."
       ref: HEAD
-      resolved-ref: d82a8baefaf10749228e42e6806ce4ffa83d7e0c
-      url: "git@github.com:Arkangel12/flutter_swiper.git"
+      resolved-ref: e840b4e64c55b1d7ed14e1712c1f9bbc61c91366
+      url: "git@github.com:ChanceDoor/flutter_swiper.git"
     source: git
     version: "2.0.0"
   flutter_test:
@@ -784,7 +788,11 @@ packages:
     description:
       path: "."
       ref: master
+<<<<<<< HEAD
       resolved-ref: c7b6986972cc48820789072a3f18c16ce761fbb9
+=======
+      resolved-ref: "61111136907efee646705a54ac580e838f97afd0"
+>>>>>>> develop
       url: "git@git.code.tencent.com:durian/openapi.git"
     source: git
     version: "1.0.0"
@@ -913,12 +921,26 @@ packages:
       name: permission_handler_android
       url: "https://pub.flutter-io.cn"
     source: hosted
+<<<<<<< HEAD
+=======
+    version: "9.2.0"
+  permission_handler_android:
+    dependency: transitive
+    description:
+      name: permission_handler_android
+      url: "https://pub.dartlang.org"
+    source: hosted
+>>>>>>> develop
     version: "9.0.2+1"
   permission_handler_apple:
     dependency: transitive
     description:
       name: permission_handler_apple
+<<<<<<< HEAD
       url: "https://pub.flutter-io.cn"
+=======
+      url: "https://pub.dartlang.org"
+>>>>>>> develop
     source: hosted
     version: "9.0.4"
   permission_handler_platform_interface:
@@ -932,7 +954,11 @@ packages:
     dependency: transitive
     description:
       name: permission_handler_windows
+<<<<<<< HEAD
       url: "https://pub.flutter-io.cn"
+=======
+      url: "https://pub.dartlang.org"
+>>>>>>> develop
     source: hosted
     version: "0.1.0"
   petitparser:
@@ -1003,8 +1029,13 @@ packages:
     description:
       path: "."
       ref: HEAD
+<<<<<<< HEAD
       resolved-ref: a01e360cf60dc4e03c4337284461363a80619a7d
       url: "git@github.com:liu-junyong/flutter_pulltorefresh.git"
+=======
+      resolved-ref: "9fc6dfb403f3735cbca6cc4f02475180954aa169"
+      url: "git@github.com:ChanceDoor/flutter_pulltorefresh.git"
+>>>>>>> develop
     source: git
     version: "3.0.0"
   quiver:
@@ -1437,7 +1468,11 @@ packages:
       name: webview_flutter_wkwebview
       url: "https://pub.flutter-io.cn"
     source: hosted
+<<<<<<< HEAD
     version: "2.8.1"
+=======
+    version: "2.8.0"
+>>>>>>> develop
   win32:
     dependency: transitive
     description:
