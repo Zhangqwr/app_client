@@ -15,7 +15,7 @@ version: 1.0.2+2
 publish_to: none
 
 environment:
-  sdk: ">=2.14.0 <3.0.0"
+  sdk: ">=2.14.0 <=3.0.0"
 
 dependencies:
   flutter:
@@ -26,11 +26,11 @@ dependencies:
   event_bus: ^2.0.0 # 通知管理
   flutter_screenutil: ^5.1.1 # 屏幕适配
   shared_preferences: ^2.0.8  # 持久性存储
-  synchronized: 3.0.0
+  synchronized: ^3.0.0+2
   ota_update:
   #  package_info: 2.0.0 # app相关信息获取
   url_launcher: ^6.0.4
-  permission_handler: ^8.2.5 # 权限
+  permission_handler: ^9.2.0 # 权限
   fluttertoast: ^8.0.7 # toast提醒
   crypto: ^3.0.1 # 加密工具
   dio: ^4.0.1 # 网络请求
@@ -41,7 +41,7 @@ dependencies:
     git: git@gitee.com:liu_junyong/sp_util2.git
   sprintf: ^6.0.0
   common_utils: ^2.0.2
-  keyboard_actions: ^3.4.0 # 键盘上边增加工具栏
+  keyboard_actions: ^4.0.0 # 键盘上边增加工具栏
   sentry: ^6.0.1
   oktoast: ^3.0.0
   easy_dialog: ^1.0.5
@@ -55,20 +55,21 @@ dependencies:
   webview_flutter: ^3.0.0
   otp: ^3.0.0-nullsafety.0
   pull_to_refresh: # 列表加载框架
-    git: git@github.com:liu-junyong/flutter_pulltorefresh.git
+    git: git@github.com:ChanceDoor/flutter_pulltorefresh.git
+    #git: git@github.com:liu-junyong/flutter_pulltorefresh.git
   # 适用于NestedScrollView的下拉刷新和上拉加载
   flutter_easyrefresh: ^2.2.1
   shimmer: ^2.0.0
   circular_reveal_animation: ^2.0.0
-  percent_indicator: ^3.0.1
+  percent_indicator: ^4.2.2
 
   # 修改开源代码，fork之后修改，以下仓库保持开源
   settings_ui:
     git: git@github.com:liu-junyong/flutter-settings-ui.git
-  freezed: ^1.1.0
-  freezed_annotation: ^1.1.0
+  freezed: ^2.0.3+1
+  freezed_annotation: ^2.0.3
   riverpod: ^1.0.0-dev.10
-  auto_route: ^3.0.1  # 路由管理
+  auto_route: ^4.0.1  # 路由管理
   pedantic: ^1.11.0
   package_info: 2.0.2
   open_file: ^3.2.1
@@ -91,7 +92,7 @@ dependencies:
   flutter_share_me: ^0.11.0
   dio_cookie_manager: ^2.0.0
   # 图片预览
-  extended_image: ^4.0.0
+  extended_image: ^6.2.1
   # 保存文件或图片到本地；
   image_gallery_saver: '^1.7.1'
   popover: ^0.2.6+3
@@ -102,11 +103,11 @@ dependencies:
   flutter_svg: ^1.0.1
   flutter_swiper:
     # 轮播图
-    git: git@github.com:Arkangel12/flutter_swiper.git
+    git: git@github.com:ChanceDoor/flutter_swiper.git
   transparent_image: ^2.0.0
   # chopper:
   flutter_launcher_icons: "^0.9.2" # 图标生成
-  fl_chart: ^0.45.0 # 价格走势图
+  fl_chart: ^0.46.0 # 价格走势图
 
   rxdart: ^0.27.3
   flutter_gifimage: ^1.0.1
