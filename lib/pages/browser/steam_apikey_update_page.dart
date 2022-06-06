@@ -3,6 +3,7 @@ import 'package:cs2go_app/dialogs/steam_set_key_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/steam_set_key_success_dialog.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_apikey_uploader.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_cookies_uploader.dart';
+import 'package:cs2go_app/pages/browser/listeners/steam_expect_id_checker.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_info_upload_guard.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_remember_me_robot.dart';
 import 'package:cs2go_app/pages/browser/steam_info_page_result.dart';
@@ -14,9 +15,13 @@ import 'package:flutter/material.dart';
 class SteamApiKeyUpdatePage extends StatefulWidget {
   const SteamApiKeyUpdatePage({
     Key? key,
+    required this.steamId,
     this.showDialogWhenResult = true,
     this.visible = true,
   }) : super(key: key);
+
+  /// 需要获取的steam id
+  final String steamId;
 
   /// 有处理结果后是否弹窗提示。若[visible]为false，则失效。
   final bool showDialogWhenResult;
@@ -37,6 +42,10 @@ class _SteamApiKeyUpdatePageState extends State<SteamApiKeyUpdatePage> {
         shouldReject: (url) => widget.visible ? false : !url.contains(_url),
         onReject: _onGuardReject,
       ),
+      SteamExpectIdChecker(
+        steamId: widget.steamId,
+        onFail: _onSteamIdCheckFail,
+      ),
       SteamRememberMeRobot(),
       SteamCookiesUploader(),
       SteamApiKeyUploader(
@@ -49,6 +58,12 @@ class _SteamApiKeyUpdatePageState extends State<SteamApiKeyUpdatePage> {
   _onGuardReject() {
     context.router.pop<SteamInfoPageResult>(
       SteamInfoPageFailResult(reason: StateError("401")),
+    );
+  }
+
+  _onSteamIdCheckFail() {
+    context.router.pop<SteamInfoPageResult>(
+      SteamInfoPageFailResult(reason: StateError("404")),
     );
   }
 

@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/dialogs/steam_set_inventory_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/steam_set_inventory_success_dialog.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_cookies_uploader.dart';
+import 'package:cs2go_app/pages/browser/listeners/steam_expect_id_checker.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_info_upload_guard.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_inventory_uploader.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_remember_me_robot.dart';
@@ -46,6 +47,10 @@ class _SteamInventoryUpdatePageState extends State<SteamInventoryUpdatePage> {
         shouldReject: (url) => widget.visible ? false : !url.contains(_url),
         onReject: _onGuardReject,
       ),
+      SteamExpectIdChecker(
+        steamId: widget.steamId,
+        onFail: _onSteamIdCheckFail,
+      ),
       SteamRememberMeRobot(),
       SteamCookiesUploader(),
       SteamInventoryUploader(
@@ -59,6 +64,12 @@ class _SteamInventoryUpdatePageState extends State<SteamInventoryUpdatePage> {
   _onGuardReject() {
     context.router.pop<SteamInfoPageResult>(
       SteamInfoPageFailResult(reason: StateError("401")),
+    );
+  }
+
+  _onSteamIdCheckFail() {
+    context.router.pop<SteamInfoPageResult>(
+      SteamInfoPageFailResult(reason: StateError("404")),
     );
   }
 

@@ -1,4 +1,7 @@
+import 'package:auto_route/auto_route.dart';
+import 'package:cs2go_app/pages/browser/listeners/steam_expect_id_checker.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_remember_me_robot.dart';
+import 'package:cs2go_app/pages/browser/steam_info_page_result.dart';
 import 'package:cs2go_app/widgets/browser/browser_widget.dart';
 import 'package:flutter/material.dart';
 
@@ -6,10 +9,14 @@ import 'package:flutter/material.dart';
 class SteamCookieUpdatePage extends StatefulWidget {
   const SteamCookieUpdatePage({
     Key? key,
+    required this.steamId,
     this.autoPopWhenSuccess = true,
     this.showDialogWhenSuccess = true,
     this.visible = true,
   }) : super(key: key);
+
+  /// 需要获取的steam id
+  final String steamId;
 
   /// 成功后是否自动退出
   final bool autoPopWhenSuccess;
@@ -29,8 +36,21 @@ class _SteamCookieUpdatePageState extends State<SteamCookieUpdatePage> {
 
   late final Widget _cachedBrowser = BrowserWidget(
     url: _url,
-    listener: SteamRememberMeRobot(),
+    listener: BrowserListener.chain([
+      SteamRememberMeRobot(),
+      SteamExpectIdChecker(
+        steamId: widget.steamId,
+        onFail: _onSteamIdCheckFail,
+      ),
+    ]),
   );
+
+  _onSteamIdCheckFail() {
+    context.router.pop<SteamInfoPageResult>(
+      SteamInfoPageFailResult(reason: StateError("404")),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Visibility(

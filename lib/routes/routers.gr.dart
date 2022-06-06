@@ -397,12 +397,12 @@ class AppRouter extends _i81.RootStackRouter {
               visible: args.visible));
     },
     SteamApiKeyUpdatePageRoute.name: (routeData) {
-      final args = routeData.argsAs<SteamApiKeyUpdatePageRouteArgs>(
-          orElse: () => const SteamApiKeyUpdatePageRouteArgs());
+      final args = routeData.argsAs<SteamApiKeyUpdatePageRouteArgs>();
       return _i81.MaterialPageX<dynamic>(
           routeData: routeData,
           child: _i49.SteamApiKeyUpdatePage(
               key: args.key,
+              steamId: args.steamId,
               showDialogWhenResult: args.showDialogWhenResult,
               visible: args.visible));
     },
@@ -1611,11 +1611,15 @@ class SteamTradeOfferUpdatePageRouteArgs {
 class SteamApiKeyUpdatePageRoute
     extends _i81.PageRouteInfo<SteamApiKeyUpdatePageRouteArgs> {
   SteamApiKeyUpdatePageRoute(
-      {_i82.Key? key, bool showDialogWhenResult = true, bool visible = true})
+      {_i82.Key? key,
+      required String steamId,
+      bool showDialogWhenResult = true,
+      bool visible = true})
       : super(SteamApiKeyUpdatePageRoute.name,
             path: '/steam/update_api',
             args: SteamApiKeyUpdatePageRouteArgs(
                 key: key,
+                steamId: steamId,
                 showDialogWhenResult: showDialogWhenResult,
                 visible: visible));
 
@@ -1624,9 +1628,14 @@ class SteamApiKeyUpdatePageRoute
 
 class SteamApiKeyUpdatePageRouteArgs {
   const SteamApiKeyUpdatePageRouteArgs(
-      {this.key, this.showDialogWhenResult = true, this.visible = true});
+      {this.key,
+      required this.steamId,
+      this.showDialogWhenResult = true,
+      this.visible = true});
 
   final _i82.Key? key;
+
+  final String steamId;
 
   final bool showDialogWhenResult;
 
@@ -1634,7 +1643,7 @@ class SteamApiKeyUpdatePageRouteArgs {
 
   @override
   String toString() {
-    return 'SteamApiKeyUpdatePageRouteArgs{key: $key, showDialogWhenResult: $showDialogWhenResult, visible: $visible}';
+    return 'SteamApiKeyUpdatePageRouteArgs{key: $key, steamId: $steamId, showDialogWhenResult: $showDialogWhenResult, visible: $visible}';
   }
 }
 
