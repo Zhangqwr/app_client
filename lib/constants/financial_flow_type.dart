@@ -19,6 +19,9 @@ String getFinancialFlowType(int type) {
     case 5:
       result = S.current.commonBtnTitleWant;
       break;
+    case 7:
+      result = S.current.serviceCharge;
+      break;
     default:
       break;
   }
