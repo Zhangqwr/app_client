@@ -1,8 +1,10 @@
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/myself/message_sublist.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/tab_app_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 // 消息类型
 enum MessageType {
@@ -38,6 +40,7 @@ class _MessagesPageState extends State<MessagesPage>
   @override
   void initState() {
     super.initState();
+    context.read<UserModel>().clearUnreadMessage();
   }
 
   @override
