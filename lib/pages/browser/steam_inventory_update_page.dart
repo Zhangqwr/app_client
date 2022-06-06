@@ -43,7 +43,9 @@ class _SteamInventoryUpdatePageState extends State<SteamInventoryUpdatePage> {
     url: _url,
     listener: BrowserListener.chain([
       SteamInfoUploadGuard(
-          widgetVisible: widget.visible, onReject: _onGuardReject),
+        shouldReject: (url) => widget.visible ? false : !url.contains(_url),
+        onReject: _onGuardReject,
+      ),
       SteamRememberMeRobot(),
       SteamCookiesUploader(),
       SteamInventoryUploader(

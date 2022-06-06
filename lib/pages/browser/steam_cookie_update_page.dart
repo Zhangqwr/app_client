@@ -3,8 +3,8 @@ import 'package:cs2go_app/widgets/browser/browser_widget.dart';
 import 'package:flutter/material.dart';
 
 /// 让用户登录steam，更新其登陆cookie页面
-class SteamCookiePage extends StatefulWidget {
-  const SteamCookiePage({
+class SteamCookieUpdatePage extends StatefulWidget {
+  const SteamCookieUpdatePage({
     Key? key,
     this.autoPopWhenSuccess = true,
     this.showDialogWhenSuccess = true,
@@ -20,10 +20,10 @@ class SteamCookiePage extends StatefulWidget {
   final bool visible;
 
   @override
-  State<SteamCookiePage> createState() => _SteamCookiePageState();
+  State<SteamCookieUpdatePage> createState() => _SteamCookieUpdatePageState();
 }
 
-class _SteamCookiePageState extends State<SteamCookiePage> {
+class _SteamCookieUpdatePageState extends State<SteamCookieUpdatePage> {
   String get _url =>
       "https://steamcommunity.com/login/home/?from=need_steam_login";
 

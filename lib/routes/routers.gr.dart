@@ -20,10 +20,10 @@ import '../pages/browser/browser_page.dart' as _i75;
 import '../pages/browser/browser_test_page.dart' as _i76;
 import '../pages/browser/invisible_paysolution_webview_page.dart' as _i53;
 import '../pages/browser/invisible_steam_webview_page.dart' as _i52;
-import '../pages/browser/steam_apikey_page.dart' as _i49;
+import '../pages/browser/steam_apikey_update_page.dart' as _i49;
 import '../pages/browser/steam_inventory_update_page.dart' as _i50;
 import '../pages/browser/steam_login_browser_page.dart' as _i47;
-import '../pages/browser/steam_tradeoffer_page.dart' as _i48;
+import '../pages/browser/steam_tradeoffer_update_page.dart' as _i48;
 import '../pages/browser/steam_webview_page.dart' as _i51;
 import '../pages/demo/demo_custom_tab_bar.dart' as _i8;
 import '../pages/demo/demo_intl_page.dart' as _i15;
@@ -386,22 +386,22 @@ class AppRouter extends _i81.RootStackRouter {
       return _i81.MaterialPageX<dynamic>(
           routeData: routeData, child: const _i47.SteamLoginBrowserPage());
     },
-    SteamUpdateTradeOfferPageRoute.name: (routeData) {
-      final args = routeData.argsAs<SteamUpdateTradeOfferPageRouteArgs>();
+    SteamTradeOfferUpdatePageRoute.name: (routeData) {
+      final args = routeData.argsAs<SteamTradeOfferUpdatePageRouteArgs>();
       return _i81.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i48.SteamUpdateTradeOfferPage(
+          child: _i48.SteamTradeOfferUpdatePage(
               key: args.key,
               steamId: args.steamId,
               showDialogWhenResult: args.showDialogWhenResult,
               visible: args.visible));
     },
-    SteamApiKeyPageRoute.name: (routeData) {
-      final args = routeData.argsAs<SteamApiKeyPageRouteArgs>(
-          orElse: () => const SteamApiKeyPageRouteArgs());
+    SteamApiKeyUpdatePageRoute.name: (routeData) {
+      final args = routeData.argsAs<SteamApiKeyUpdatePageRouteArgs>(
+          orElse: () => const SteamApiKeyUpdatePageRouteArgs());
       return _i81.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i49.SteamApiKeyPage(
+          child: _i49.SteamApiKeyUpdatePage(
               key: args.key,
               showDialogWhenResult: args.showDialogWhenResult,
               visible: args.visible));
@@ -729,9 +729,10 @@ class AppRouter extends _i81.RootStackRouter {
             path: '/my/wallet/addBankCard', guards: [authGuard]),
         _i81.RouteConfig(SteamLoginBrowserPageRoute.name,
             path: '/browsers/login_by_steam'),
-        _i81.RouteConfig(SteamUpdateTradeOfferPageRoute.name,
+        _i81.RouteConfig(SteamTradeOfferUpdatePageRoute.name,
             path: '/steam/update_trade_offer_link'),
-        _i81.RouteConfig(SteamApiKeyPageRoute.name, path: '/steam/update_api'),
+        _i81.RouteConfig(SteamApiKeyUpdatePageRoute.name,
+            path: '/steam/update_api'),
         _i81.RouteConfig(SteamInventoryUpdatePageRoute.name,
             path: '/steam/update_inventory'),
         _i81.RouteConfig(SteamWebViewPageRoute.name, path: '/steamWebView'),
@@ -1565,27 +1566,27 @@ class SteamLoginBrowserPageRoute extends _i81.PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [_i48.SteamUpdateTradeOfferPage]
-class SteamUpdateTradeOfferPageRoute
-    extends _i81.PageRouteInfo<SteamUpdateTradeOfferPageRouteArgs> {
-  SteamUpdateTradeOfferPageRoute(
+/// [_i48.SteamTradeOfferUpdatePage]
+class SteamTradeOfferUpdatePageRoute
+    extends _i81.PageRouteInfo<SteamTradeOfferUpdatePageRouteArgs> {
+  SteamTradeOfferUpdatePageRoute(
       {_i82.Key? key,
       required String steamId,
       bool showDialogWhenResult = true,
       bool visible = true})
-      : super(SteamUpdateTradeOfferPageRoute.name,
+      : super(SteamTradeOfferUpdatePageRoute.name,
             path: '/steam/update_trade_offer_link',
-            args: SteamUpdateTradeOfferPageRouteArgs(
+            args: SteamTradeOfferUpdatePageRouteArgs(
                 key: key,
                 steamId: steamId,
                 showDialogWhenResult: showDialogWhenResult,
                 visible: visible));
 
-  static const String name = 'SteamUpdateTradeOfferPageRoute';
+  static const String name = 'SteamTradeOfferUpdatePageRoute';
 }
 
-class SteamUpdateTradeOfferPageRouteArgs {
-  const SteamUpdateTradeOfferPageRouteArgs(
+class SteamTradeOfferUpdatePageRouteArgs {
+  const SteamTradeOfferUpdatePageRouteArgs(
       {this.key,
       required this.steamId,
       this.showDialogWhenResult = true,
@@ -1601,28 +1602,28 @@ class SteamUpdateTradeOfferPageRouteArgs {
 
   @override
   String toString() {
-    return 'SteamUpdateTradeOfferPageRouteArgs{key: $key, steamId: $steamId, showDialogWhenResult: $showDialogWhenResult, visible: $visible}';
+    return 'SteamTradeOfferUpdatePageRouteArgs{key: $key, steamId: $steamId, showDialogWhenResult: $showDialogWhenResult, visible: $visible}';
   }
 }
 
 /// generated route for
-/// [_i49.SteamApiKeyPage]
-class SteamApiKeyPageRoute
-    extends _i81.PageRouteInfo<SteamApiKeyPageRouteArgs> {
-  SteamApiKeyPageRoute(
+/// [_i49.SteamApiKeyUpdatePage]
+class SteamApiKeyUpdatePageRoute
+    extends _i81.PageRouteInfo<SteamApiKeyUpdatePageRouteArgs> {
+  SteamApiKeyUpdatePageRoute(
       {_i82.Key? key, bool showDialogWhenResult = true, bool visible = true})
-      : super(SteamApiKeyPageRoute.name,
+      : super(SteamApiKeyUpdatePageRoute.name,
             path: '/steam/update_api',
-            args: SteamApiKeyPageRouteArgs(
+            args: SteamApiKeyUpdatePageRouteArgs(
                 key: key,
                 showDialogWhenResult: showDialogWhenResult,
                 visible: visible));
 
-  static const String name = 'SteamApiKeyPageRoute';
+  static const String name = 'SteamApiKeyUpdatePageRoute';
 }
 
-class SteamApiKeyPageRouteArgs {
-  const SteamApiKeyPageRouteArgs(
+class SteamApiKeyUpdatePageRouteArgs {
+  const SteamApiKeyUpdatePageRouteArgs(
       {this.key, this.showDialogWhenResult = true, this.visible = true});
 
   final _i82.Key? key;
@@ -1633,7 +1634,7 @@ class SteamApiKeyPageRouteArgs {
 
   @override
   String toString() {
-    return 'SteamApiKeyPageRouteArgs{key: $key, showDialogWhenResult: $showDialogWhenResult, visible: $visible}';
+    return 'SteamApiKeyUpdatePageRouteArgs{key: $key, showDialogWhenResult: $showDialogWhenResult, visible: $visible}';
   }
 }
 

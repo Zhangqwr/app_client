@@ -11,8 +11,8 @@ import 'package:flutter/material.dart';
 
 /// steam 交易链接更新页面。
 /// 该页面会自动pop并携带 SteamInfoPageResult 类型数据
-class SteamUpdateTradeOfferPage extends StatefulWidget {
-  const SteamUpdateTradeOfferPage({
+class SteamTradeOfferUpdatePage extends StatefulWidget {
+  const SteamTradeOfferUpdatePage({
     Key? key,
     required this.steamId,
     this.showDialogWhenResult = true,
@@ -29,11 +29,11 @@ class SteamUpdateTradeOfferPage extends StatefulWidget {
   final bool visible;
 
   @override
-  State<SteamUpdateTradeOfferPage> createState() =>
-      _SteamUpdateTradeOfferPageState();
+  State<SteamTradeOfferUpdatePage> createState() =>
+      _SteamTradeOfferUpdatePageState();
 }
 
-class _SteamUpdateTradeOfferPageState extends State<SteamUpdateTradeOfferPage> {
+class _SteamTradeOfferUpdatePageState extends State<SteamTradeOfferUpdatePage> {
   String get _url =>
       "https://steamcommunity.com/profiles/${widget.steamId}/tradeoffers/privacy";
 
@@ -41,7 +41,9 @@ class _SteamUpdateTradeOfferPageState extends State<SteamUpdateTradeOfferPage> {
     url: _url,
     listener: BrowserListener.chain([
       SteamInfoUploadGuard(
-          widgetVisible: widget.visible, onReject: _onGuardReject),
+        shouldReject: (url) => widget.visible ? false : !url.contains(_url),
+        onReject: _onGuardReject,
+      ),
       SteamRememberMeRobot(),
       SteamCookiesUploader(),
       SteamTradeOfferURLUploader(

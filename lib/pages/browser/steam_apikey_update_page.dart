@@ -11,8 +11,8 @@ import 'package:flutter/material.dart';
 
 /// 获取steam api key 页面。
 /// 该页面会自动pop并携带 SteamInfoPageResult 类型数据
-class SteamApiKeyPage extends StatefulWidget {
-  const SteamApiKeyPage({
+class SteamApiKeyUpdatePage extends StatefulWidget {
+  const SteamApiKeyUpdatePage({
     Key? key,
     this.showDialogWhenResult = true,
     this.visible = true,
@@ -25,16 +25,18 @@ class SteamApiKeyPage extends StatefulWidget {
   final bool visible;
 
   @override
-  State<SteamApiKeyPage> createState() => _SteamApiKeyPageState();
+  State<SteamApiKeyUpdatePage> createState() => _SteamApiKeyUpdatePageState();
 }
 
-class _SteamApiKeyPageState extends State<SteamApiKeyPage> {
+class _SteamApiKeyUpdatePageState extends State<SteamApiKeyUpdatePage> {
   final _url = "https://steamcommunity.com/dev/apikey";
   late final Widget _cachedBrowser = BrowserWidget(
     url: _url,
     listener: BrowserListener.chain([
       SteamInfoUploadGuard(
-          widgetVisible: widget.visible, onReject: _onGuardReject),
+        shouldReject: (url) => widget.visible ? false : !url.contains(_url),
+        onReject: _onGuardReject,
+      ),
       SteamRememberMeRobot(),
       SteamCookiesUploader(),
       SteamApiKeyUploader(

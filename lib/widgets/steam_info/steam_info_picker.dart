@@ -5,10 +5,10 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/pages/browser/steam_apikey_page.dart';
+import 'package:cs2go_app/pages/browser/steam_apikey_update_page.dart';
 import 'package:cs2go_app/pages/browser/steam_info_page_result.dart';
 import 'package:cs2go_app/pages/browser/steam_inventory_update_page.dart';
-import 'package:cs2go_app/pages/browser/steam_tradeoffer_page.dart';
+import 'package:cs2go_app/pages/browser/steam_tradeoffer_update_page.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/button/button.dart';
@@ -83,13 +83,14 @@ class _SteamInfoPickerState extends State<SteamInfoPicker> {
 
     final result = await NavigatorUtils.pushTransparentPage(
       context: context,
-      page: SteamUpdateTradeOfferPage(
+      page: SteamTradeOfferUpdatePage(
         steamId: context.read<UserModel>().user!.steamId,
         visible: visible,
       ),
     );
 
-    _tradeOfferTask.state = result is SteamInfoPageSuccessResult<String>
+    _tradeOfferTask.state = result is SteamInfoPageSuccessResult<String> ||
+            defaultUserModel.steamTradeUrlIsEffective
         ? SteamInfoPickerTaskState.finished
         : SteamInfoPickerTaskState.idle;
     if (result is SteamInfoPageFailResult) {
@@ -120,10 +121,11 @@ class _SteamInfoPickerState extends State<SteamInfoPicker> {
 
     final result = await NavigatorUtils.pushTransparentPage(
       context: context,
-      page: SteamApiKeyPage(visible: visible),
+      page: SteamApiKeyUpdatePage(visible: visible),
     );
 
-    _apiKeyTask.state = result is SteamInfoPageSuccessResult<String>
+    _apiKeyTask.state = result is SteamInfoPageSuccessResult<String> ||
+            defaultUserModel.steamApiKeyIsEffective
         ? SteamInfoPickerTaskState.finished
         : SteamInfoPickerTaskState.idle;
     if (result is SteamInfoPageFailResult) {
@@ -158,7 +160,8 @@ class _SteamInfoPickerState extends State<SteamInfoPicker> {
         visible: visible,
       ),
     );
-    _inventoryTask.state = result is SteamInfoPageSuccessResult<bool>
+    _inventoryTask.state = result is SteamInfoPageSuccessResult<bool> ||
+            defaultUserModel.steamInventoryVisibilityIsEffective
         ? SteamInfoPickerTaskState.finished
         : SteamInfoPickerTaskState.idle;
     if (result is SteamInfoPageFailResult) {
