@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/steam_link.dart';
 import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/extensions/object.dart';
@@ -19,9 +20,8 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
-import 'package:cs2go_app/widgets/button/button.dart';
+import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_marquee.dart';
-import 'package:cs2go_app/widgets/steam_info/steam_info_picker.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -527,7 +527,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                   height: 90,
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: Dimens.screenPadding,
+                      horizontal: Dimens.gap15,
                       vertical: Dimens.gap10,
                     ),
                     child: Row(
@@ -626,32 +626,57 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                 ),
                 // 交易链接、API KEY等表单信息
 
-                // Padding(
-                //   padding: EdgeInsets.symmetric(horizontal: 30.w, vertical: 20),
-                //   child: buildFormWidget(context),
-                // ),
-                SteamInfoPicker(
-                  onStateChange: (state, visible) {
-                    setState(() {
-                      isBusy = state == SteamInfoPickerTaskState.busy;
-                    });
-                  },
-                )
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 30.w, vertical: 20),
+                  child: buildFormWidget(context),
+                ),
               ],
             ),
           ),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 70.w, vertical: 30),
-            child: AppButton.positive(
-              onPressed: () {
-                setState(() {
-                  isBusy = true;
-                });
-              },
-              text: S.current.oneKeySet,
-              alignment: Alignment.center,
-              height: 40,
-              enabled: !isBusy,
+            child: Column(
+              children: <Widget>[
+                BtnCustomWidget(
+                    title: S.current.oneKeySet,
+                    titleColor: AppColors.colorFFF,
+                    titleSize: duSetFontSize(28),
+                    height: 40,
+                    radius: 6,
+                    titleFontWeight: fontWeightMedium,
+                    onPressed: () async {
+                      // 对三个设置按顺序轮流判断进行抓取
+                      isBusy = loadings[0] || loadings[1] || loadings[2];
+                      if (!isBusy) {
+                        var currentSettingStatusReady = [
+                          (user.user!.steamTradeUrl != null &&
+                              user.user!.steamTradeUrl != ""),
+                          (user.user!.steamApiKey != null &&
+                              user.user!.steamApiKey != ""),
+                          (user.user!.steamInventoryVisibility != null &&
+                              user.user!.steamInventoryVisibility == 3)
+                        ];
+                        int tempCurrentStage = (!currentSettingStatusReady[0])
+                            ? 0
+                            : (!currentSettingStatusReady[1])
+                                ? 1
+                                : (!currentSettingStatusReady[2])
+                                    ? 2
+                                    : 0;
+                        setState(() {
+                          settingStatusReady = currentSettingStatusReady;
+                          currentStage = tempCurrentStage;
+                        });
+
+                        // 循环检测当前环节，直到环节结束
+                        doCheck(user);
+                        countdownTimer =
+                            Timer.periodic(const Duration(seconds: 3), (timer) {
+                          doCheck(user);
+                        });
+                      }
+                    }),
+              ],
             ),
           ),
         ],
@@ -659,49 +684,3 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
     );
   }
 }
-
-/**
-    Column(
-    children: <Widget>[
-    BtnCustomWidget(
-    title: S.current.oneKeySet,
-    titleColor: AppColors.colorFFF,
-    titleSize: duSetFontSize(28),
-    height: 40,
-    radius: 6,
-    titleFontWeight: fontWeightMedium,
-    onPressed: () async {
-    // 对三个设置按顺序轮流判断进行抓取
-    isBusy = loadings[0] || loadings[1] || loadings[2];
-    if (!isBusy) {
-    var currentSettingStatusReady = [
-    (user.user!.steamTradeUrl != null &&
-    user.user!.steamTradeUrl != ""),
-    (user.user!.steamApiKey != null &&
-    user.user!.steamApiKey != ""),
-    (user.user!.steamInventoryVisibility != null &&
-    user.user!.steamInventoryVisibility == 3)
-    ];
-    int tempCurrentStage = (!currentSettingStatusReady[0])
-    ? 0
-    : (!currentSettingStatusReady[1])
-    ? 1
-    : (!currentSettingStatusReady[2])
-    ? 2
-    : 0;
-    setState(() {
-    settingStatusReady = currentSettingStatusReady;
-    currentStage = tempCurrentStage;
-    });
-
-    // 循环检测当前环节，直到环节结束
-    doCheck(user);
-    countdownTimer =
-    Timer.periodic(const Duration(seconds: 3), (timer) {
-    doCheck(user);
-    });
-    }
-    }),
-    ],
-    )
- */
