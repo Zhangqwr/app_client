@@ -1,3 +1,4 @@
+import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/api/api_config.dart';
 import 'package:cs2go_app/api/cookie_jar.dart';
@@ -17,7 +18,7 @@ import 'package:sp_util/sp_util.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 /// 全局公用的用户模型
-late UserModel defaultUserModel = UserModel();
+UserModel defaultUserModel = UserModel();
 
 class UserModel extends ChangeNotifier {
   static const String profile = 'profile';
@@ -317,19 +318,39 @@ class UserModel extends ChangeNotifier {
       }
     }
   }
-}
 
-String currencySymbol(String currency) {
-  if (currency == 'thb') {
-    return "฿";
+  /// 未读消息数量
+  int get unreadMessageCount => _unreadMessageCount;
+  int _unreadMessageCount = 0;
+  updateUnreadMessage() async {
+    if (_user == null) {
+      _unreadMessageCount = 0;
+      notifyListeners();
+      return;
+    }
+    try {
+      final response =
+          await BaseNetWork.instance.openapi.getMeApi().unreadMessageCount();
+      _unreadMessageCount = response.data?.data ?? 0;
+      notifyListeners();
+    } catch (_) {}
   }
-  if (currency == 'cny') {
-    return "￥";
+
+  clearUnreadMessage() async {
+    if (_user == null) {
+      _unreadMessageCount = 0;
+      notifyListeners();
+      return;
+    }
+    try {
+      await BaseNetWork.instance.openapi.getMeApi().readMessage(
+          identifiers: Identifiers((i) {
+        i.identifiers = ListBuilder<int>([-1]);
+      }));
+      _unreadMessageCount = 0;
+      notifyListeners();
+    } catch (_) {}
   }
-  if (currency == 'usd') {
-    return "\$";
-  }
-  return "";
 }
 
 /// 关于Steam信息的用户扩展
