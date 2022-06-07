@@ -358,7 +358,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                     child: Stack(children: [
                       Center(
                           child: ExtendedImage.network(
-                        model.viewUrl.toString(),
+                        model.viewUrl.toString() + '?' + DateTime.now().millisecondsSinceEpoch.toString(),
                         fit: BoxFit.contain,
                         mode: ExtendedImageMode.gesture,
                         initGestureConfigHandler: (state) {

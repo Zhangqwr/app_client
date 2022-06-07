@@ -2,7 +2,6 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/pages/stocks/model/selling_inventory.dart';
 import 'package:cs2go_app/pages/stocks/widgets/count_value.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
-import 'package:cs2go_app/utils/calculator.dart';
 import 'package:dio/dio.dart';
 import 'package:openapi/openapi.dart';
 
@@ -39,9 +38,7 @@ class SellingStockPageModel
         final item = value.data!.data!.firstWhere((p0) => p0.status == 1,
             orElse: () => MarketSummary((m) => m..count = 0));
         return CountValueData(
-            count: item.count,
-            value: Calculator.calcSellEarnings([item.amount?.toDouble() ?? 0])
-                .doubleValue);
+            count: item.count, value: item.amount?.toDouble() ?? 0);
       }
       return CountValueData.empty();
     }
