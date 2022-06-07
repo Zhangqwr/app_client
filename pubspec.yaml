@@ -135,7 +135,7 @@ dev_dependencies:
   auto_route_generator:
   #  analyzer: ^1.4.0
   flutter_lints:
-  flutter_gen_runner: ^4.2.1
+  flutter_gen_runner: 4.1.6
   build_runner:
   built_value_generator:
   #  chopper_generator:
