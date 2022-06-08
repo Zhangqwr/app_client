@@ -77,5 +77,5 @@ class SellingInventory implements SteamStockData, ModifyPriceStockDate {
   List<SteamInventorySticker> get stickers => base.stickerJson.toList();
 
   @override
-  bool get unavailable => base.tradable == 0;
+  bool get unavailable => base.tradable == 0 || base.marketable == 0;
 }

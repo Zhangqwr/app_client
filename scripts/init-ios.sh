@@ -4,6 +4,9 @@
 
 echo "executing $0"
 
+# 复制配置文件
+cp ./ios/project.pbxproj.dev ./ios/Runner.xcodeproj/project.pbxproj
+
 # Podfile
 ## 支持的最小版本号
 MINI_VERSION="11.0"
