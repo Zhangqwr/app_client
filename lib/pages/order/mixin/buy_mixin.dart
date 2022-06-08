@@ -299,7 +299,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
         }
       }
 
-      /// 根据用户选择是否重试
+      /// 根据用户选择是否重试（重试？）
       final retry =
           await presentFailedRequireTryDialog(context, e.asErrorString());
       if (retry == true) {
