@@ -39,12 +39,12 @@ import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/slivers.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
+import 'package:extended_image/extended_image.dart';
 import 'package:flutter/material.dart';
+import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:openapi/openapi.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
-import 'package:extended_image/extended_image.dart';
-import 'package:image_gallery_saver/image_gallery_saver.dart';
 
 /// 统一跳转物品详情页面
 /// context 上下文
@@ -358,7 +358,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                     child: Stack(children: [
                       Center(
                           child: ExtendedImage.network(
-                        model.viewUrl.toString() + '?' + DateTime.now().millisecondsSinceEpoch.toString(),
+                        model.viewUrl.toString() +
+                            '?' +
+                            DateTime.now().millisecondsSinceEpoch.toString(),
                         fit: BoxFit.contain,
                         mode: ExtendedImageMode.gesture,
                         initGestureConfigHandler: (state) {

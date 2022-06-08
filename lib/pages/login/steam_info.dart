@@ -92,24 +92,22 @@ class _SteamInfoPageState extends State<SteamInfoPage>
     super.dispose();
   }
 
-  Future<void> triggerManualGetSetting(UserModel _userModel, int index) async {
-    String title = Uri.encodeComponent(S.current.loginOrRegister + "CS2GO");
+  Future<void> triggerManualGetSetting(UserModel userModel, int index) async {
+    String title = Uri.encodeComponent("${S.current.loginOrRegister}CS2GO");
     String url2 = "";
-    String? token = await _userModel.getToken();
+    String? token = await userModel.getToken();
     switch (index) {
       case 0:
-        String url = 'https://steamcommunity.com/profiles/' +
-            _userModel.user!.steamId +
-            '/tradeoffers/privacy';
+        String url =
+            'https://steamcommunity.com/profiles/${userModel.user!.steamId}/tradeoffers/privacy';
         url2 = Uri.encodeComponent(url);
         break;
       case 1:
         url2 = Uri.encodeComponent('https://steamcommunity.com/dev/apikey');
         break;
       case 2:
-        url2 = Uri.encodeComponent('https://steamcommunity.com/profiles/' +
-            _userModel.user!.steamId +
-            '/edit/settings');
+        url2 = Uri.encodeComponent(
+            'https://steamcommunity.com/profiles/${userModel.user!.steamId}/edit/settings');
         break;
       default:
         break;
@@ -134,7 +132,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                 initialCookies: initialCookies))
         .then((data) async {
       if (data == 'refresh') {
-        Account? user = await _userModel.refreshUserInfoWithNotLogin();
+        Account? user = await userModel.refreshUserInfoWithNotLogin();
         if (user != null) {
           setState(() {
             loadings[index] = false;
@@ -246,28 +244,26 @@ class _SteamInfoPageState extends State<SteamInfoPage>
     }
   }
 
-  Future<void> triggerGetSetting(UserModel _userModel, int index) async {
-    String title = Uri.encodeComponent(S.current.loginOrRegister + "CS2GO");
+  Future<void> triggerGetSetting(UserModel userModel, int index) async {
+    String title = Uri.encodeComponent("${S.current.loginOrRegister}CS2GO");
     setState(() {
       loadings[index] = true;
       isBusy = true;
     });
     String url2 = "";
-    String? token = await _userModel.getToken();
+    String? token = await userModel.getToken();
     switch (index) {
       case 0:
-        String url = 'https://steamcommunity.com/profiles/' +
-            _userModel.user!.steamId +
-            '/tradeoffers/privacy';
+        String url =
+            'https://steamcommunity.com/profiles/${userModel.user!.steamId}/tradeoffers/privacy';
         url2 = Uri.encodeComponent(url);
         break;
       case 1:
         url2 = Uri.encodeComponent(SteamLink.apikey);
         break;
       case 2:
-        url2 = Uri.encodeComponent('https://steamcommunity.com/profiles/' +
-            _userModel.user!.steamId +
-            '/edit/settings');
+        url2 = Uri.encodeComponent(
+            'https://steamcommunity.com/profiles/${userModel.user!.steamId}/edit/settings');
         break;
       default:
         break;
@@ -290,7 +286,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
               InvisibleSteamWebViewPage(token, title, url2, initialCookies),
         )).then((data) async {
       if (data == 'refresh') {
-        Account? user = await _userModel.refreshUserInfoWithNotLogin();
+        Account? user = await userModel.refreshUserInfoWithNotLogin();
         if (user != null) {
           if (countdownTimer == null) {
             setState(() {

@@ -54,7 +54,6 @@ Widget buildAppBarActionBtnMessage(BuildContext context) {
           ),
         ),
       );
-      ;
     },
   );
 }

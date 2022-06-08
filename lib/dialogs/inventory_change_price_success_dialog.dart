@@ -11,7 +11,7 @@ Future<bool?> presentInventoryChangePriceSuccessDialog(
   return AppDialog<bool>(
     title: S.current.commonBtnTitleChangePrice,
     content: success == expect
-        ? S.current.priceModified + "（$success）" + S.current.piece
+        ? "${S.current.priceModified}（$success）${S.current.piece}"
         : S.current.changePriceResultNumberNotice(success, expect - success),
     delayed: AppDialog.defaultDelay,
     actions: [

@@ -59,12 +59,12 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     }
 
     /// 若为余额支付，检查余额是否充足
-    if(payArgs.function=="callBalancePay"){
-        final balanceEnough = await _checkIfBalanceEnough(payArgs, price);
-        if (!balanceEnough) {
-          context.hideLoading();
-          return;
-        }
+    if (payArgs.function == "callBalancePay") {
+      final balanceEnough = await _checkIfBalanceEnough(payArgs, price);
+      if (!balanceEnough) {
+        context.hideLoading();
+        return;
+      }
     }
 
     /// 创建订单
@@ -116,21 +116,23 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
 
               /// 显示二维码页面
               NavigatorUtils.push(
-                  context,
-                  PromptPayPageRoute(
-                      qrcode: qrdata,
-                      url: ret,
-                      currency: currency, businessType: 6)).then((data) async{
-                        /// 支付成功回调
-                 if((data as String).isNotEmpty){
-                   eventBusUtil.emit(BuySuccessEvent(
-                     isDQF: true,
-                     marketHashName: marketHashName,
-                     orderId: data,
-                   ));
-                   await presentDQFBuySuccessDialog(context);
-                 }
-                 context.hideLoading();
+                      context,
+                      PromptPayPageRoute(
+                          qrcode: qrdata,
+                          url: ret,
+                          currency: currency,
+                          businessType: 6))
+                  .then((data) async {
+                /// 支付成功回调
+                if ((data as String).isNotEmpty) {
+                  eventBusUtil.emit(BuySuccessEvent(
+                    isDQF: true,
+                    marketHashName: marketHashName,
+                    orderId: data,
+                  ));
+                  await presentDQFBuySuccessDialog(context);
+                }
+                context.hideLoading();
               });
             });
           } else {
@@ -232,7 +234,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
                   .then((data) async {
                 /// 支付成功回调
                 context.hideLoading();
-                if((data as String).isNotEmpty){
+                if ((data as String).isNotEmpty) {
                   eventBusUtil.emit(
                     BuySuccessEvent(
                         isDQF: false, orderId: ret, appAsset: asset),

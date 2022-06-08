@@ -33,11 +33,11 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color _backgroundColor = backgroundColor ?? AppColors.appBackground;
+    final Color backgroundColor =
+        this.backgroundColor ?? AppColors.appBackground;
 
-    final SystemUiOverlayStyle _overlayStyle =
-        ThemeData.estimateBrightnessForColor(_backgroundColor) ==
-                Brightness.dark
+    final SystemUiOverlayStyle overlayStyle =
+        ThemeData.estimateBrightnessForColor(backgroundColor) == Brightness.dark
             ? SystemUiOverlayStyle.light
             : SystemUiOverlayStyle.dark;
 
@@ -86,18 +86,18 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
         alignment:
             centerTitle.isEmpty ? Alignment.centerLeft : Alignment.center,
         width: duSetWidth(101.2),
+        margin: const EdgeInsets.symmetric(horizontal: 48.0),
         child: Text(
           title.isEmpty ? centerTitle : title,
           style: Style.font18,
         ),
-        margin: const EdgeInsets.symmetric(horizontal: 48.0),
       ),
     );
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: _overlayStyle,
+      value: overlayStyle,
       child: Material(
-        color: _backgroundColor,
+        color: backgroundColor,
         child: SafeArea(
           child: Stack(
             alignment: Alignment.centerLeft,

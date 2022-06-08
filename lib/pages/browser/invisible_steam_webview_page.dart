@@ -155,11 +155,11 @@ class _InvisibleSteamWebViewPageState extends State<InvisibleSteamWebViewPage> {
         st = st.replaceAll("\"", "");
         if (st.isNotEmpty && js.contains("bodyContents_ex")) {
           List<String> stArr = st.split(": ");
-          if(stArr.length<2){
+          if (stArr.length < 2) {
             toastInfo(S.current.pleaseManualSettingAPIKey);
             setWebViewDead();
             Navigator.of(context).pop("failed");
-            return ;
+            return;
           }
           st = st.split(": ")[1];
           if (st.length != 32) {

@@ -174,8 +174,8 @@ abstract class SteamUtils {
         await BaseNetWork.instance.openapi
             .getTradeOfferApi()
             .tradeOfferUploadResponse(
-            tradeUploadResponse: TradeUploadResponse(
-                  (b) => b
+                tradeUploadResponse: TradeUploadResponse(
+              (b) => b
                 ..response = jsonStr
                 ..clientType = 2
                 ..tradeOfferType = tradeOfferType
@@ -192,8 +192,8 @@ abstract class SteamUtils {
         await BaseNetWork.instance.openapi
             .getTradeOfferApi()
             .tradeOfferUploadResponse(
-            tradeUploadResponse: TradeUploadResponse(
-                  (b) => b
+                tradeUploadResponse: TradeUploadResponse(
+              (b) => b
                 ..response = jsonStr
                 ..clientType = 2
                 ..tradeOfferType = tradeOfferType

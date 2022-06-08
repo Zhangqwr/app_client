@@ -170,7 +170,7 @@ class AppColors {
     String colorStr = colorString;
     // colorString未带0xff前缀并且长度为6
     if (!colorStr.startsWith('0xff') && colorStr.length == 6) {
-      colorStr = '0xff' + colorStr;
+      colorStr = '0xff$colorStr';
     }
     // colorString为8位，如0x000000
     if (colorStr.startsWith('0x') && colorStr.length == 8) {
