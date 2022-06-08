@@ -167,6 +167,17 @@ class _MyselfState extends State<Myself> {
 
   // 钱包组件高度
   double walletHeight = 70;
+  UserModel model = UserModel();
+
+
+  @override
+  void initState() {
+    super.initState();
+    setState(() {
+      model = context.read<UserModel>();
+    });
+
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -283,7 +294,7 @@ class _MyselfState extends State<Myself> {
 
   /// 创建用户基本信息视图。包含头像、昵称
   Widget buildBaseInfoWidget(BuildContext context) {
-    var model = context.read<UserModel>();
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       height: avatarHeight,
@@ -306,13 +317,7 @@ class _MyselfState extends State<Myself> {
                   ),
                   Gaps.vGap5,
 
-                  /// sh用，tf暂时无需sh
-                  (false &&
-                          (!model.hasUser ||
-                              model.user!.id == 27 ||
-                              model.user!.id == 30))
-                      ? Container()
-                      : CustomGestureDetector(
+                  CustomGestureDetector(
                           onTap: () {
                             NavigatorUtils.pushNamed(
                                 context, RouteName.myWallet);
