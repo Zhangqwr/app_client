@@ -32,9 +32,9 @@ class Env {
   static final EnvConfig _debugConfig = EnvConfig(
     appTitle: "CS2GO",
     appMode: "debug",
-    apiBaseUrl: "https://durian.test.vs-n.cn",
-    domain: "vs-n.cn",
-    webBaseUrl: "https://ppe.cs2go.com",
+    apiBaseUrl: "https://testapi.cs2go.com",
+    domain: "cs2go.com",
+    webBaseUrl: "https://test.cs2go.com",
     ossUrl: "https://cs2go.oss-cn-hongkong.aliyuncs.com",
   );
 
