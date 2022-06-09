@@ -503,14 +503,14 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
           if (item.type == 1) {
             // dqf购买
             buyDQFMarket(item.marketHashName!, item.sellPrice.toDouble(),
-                item.currency!);
+                "thb");
             return;
           }
           // spuDetail
           buyMarket(
               asset: item.appAsset,
               price: item.sellPrice.toDouble(),
-              currency: item.currency.toString());
+              currency: "thb");
         },
       );
     } else {
