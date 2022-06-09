@@ -6,13 +6,13 @@ import 'package:cs2go_app/dialogs/want_offer_confirm_token_dialog.dart';
 import 'package:cs2go_app/dialogs/want_offer_fail_dialog.dart';
 import 'package:cs2go_app/events/want_not_exist_event.dart';
 import 'package:cs2go_app/events/want_offer_success_event.dart';
+import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/level_details/widgets/ready_want_page.dart';
 import 'package:cs2go_app/pages/order/order_service.dart';
 import 'package:cs2go_app/pages/stocks/model/steam_inventory_wrapper.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
-import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/modal_bottom_sheet.dart';
@@ -78,7 +78,7 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
     final orderId = orderIds.join(",");
 
     /// 开始发送报价流程
-    context.showLoading();
+    context.presentLoading();
 
     /// 检查是否需要客户端发送。❗️ 供应只支持客户端发送报价
     // bool needsSendTradeOffer = true;
@@ -129,7 +129,7 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
     try {
       tradeOfferRequest = await OrderService.prepareSendingTradeOffer(orderId);
     } catch (e) {
-      context.hideLoading();
+      context.dismissLoading();
       if (e is Response<dynamic>) {
         final checker = RequirementChecker.only(
           items: [
@@ -163,7 +163,7 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
     try {
       final success =
           await OrderService.sendOrderTradeOffer(orderId, tradeOfferRequest);
-      context.hideLoading();
+      context.dismissLoading();
       if (success) {
         eventBusUtil.emit(WantOfferSuccessEvent());
         return true;
@@ -175,7 +175,7 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
       if (!mounted) {
         return false;
       }
-      context.hideLoading();
+      context.dismissLoading();
       await presentWantOfferFailDialog(context, message: e.asErrorString());
       return false;
     }
@@ -184,7 +184,7 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
   /// 向服务器确认供应. 返回成功的订单id以及物品id
   Future<List<String>?> _confirmSellToServer(
       Wanted item, List<SteamInventoryWrapper> items) async {
-    context.showLoading();
+    context.presentLoading();
     try {
       final offerResp = await BaseNetWork.instance.openapi
           .getWantedApi()
@@ -195,7 +195,7 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
                 ..appAssets = ListBuilder<String>(items.map((e) => e.appAsset)),
             ),
           );
-      context.hideLoading();
+      context.dismissLoading();
       if (offerResp.data!.code != 0) {
         final checker = RequirementChecker.only(items: [
           RequirementItem.account,
@@ -219,7 +219,7 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
 
       return offerResp.data!.data!.orderIds!.toList();
     } catch (e) {
-      context.hideLoading();
+      context.dismissLoading();
 
       /// 根据用户选择是否重试
       final retry =
