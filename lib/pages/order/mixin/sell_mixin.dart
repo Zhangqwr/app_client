@@ -161,8 +161,11 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
 
     /// 开始发送报价
     try {
-      final success =
-          await OrderService.sendOrderTradeOffer(orderId, tradeOfferRequest);
+      final success = await OrderService.sendOrderTradeOffer(
+        orderId: orderId,
+        metaData: tradeOfferRequest,
+        isBuy: false,
+      );
       context.dismissLoading();
       if (success) {
         eventBusUtil.emit(WantOfferSuccessEvent());
