@@ -34,7 +34,7 @@ class _BrowserTestPageState extends State<BrowserTestPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: widget.buildAppbarTitle('WebViewJavaScriptBridge'),
+        title: widget.buildAppbarTitle('$_title'),
         actions: [
           widget.buildAppbarTextAction(
             title: 'call js',

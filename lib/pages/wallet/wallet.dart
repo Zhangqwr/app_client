@@ -28,6 +28,7 @@ import 'package:flutter/services.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:decimal/decimal.dart';
 
 /// 我的钱包页面
 class WalletPage extends StatefulWidget with AppbarBuilder {
@@ -50,7 +51,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
     super.dispose();
   }
 
-  Future<String> recharge(int amount, int payType, int paymentChannelId) async {
+  Future<String> recharge(String amount, int payType, int paymentChannelId) async {
     final api = BaseNetWork.instance.openapi.getAccountApi();
     try {
       Response<PackStr> resp = await api.recharge(
@@ -307,7 +308,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                     String currency) async {
                   context.showLoading();
                   String? ret = await recharge(
-                      (double.parse(_rechargeController.text) * 100).toInt(),
+                      _rechargeController.text,
                       payType,
                       paymentChannelId);
                   switch (payFunction) {
@@ -411,8 +412,10 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           ),
           items: [
             S.current.rechargeNote1,
-            S.current.rechargeNote2(ConfigStore.instance.rechargeMinAmount,
-                ConfigStore.instance.rechargeMaxAmount),
+            S.current.rechargeNote2(
+              ConfigStore.instance.rechargeMinAmountString,
+              ConfigStore.instance.rechargeMaxAmountString.insertSymbolAtEnd(),
+            ),
             S.current.rechargeNote3,
           ],
           itemStyle: const TextStyle(
@@ -463,9 +466,10 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           ),
           items: [
             S.current.withdrawNote1(
-              ConfigStore.instance.withdrawMinAmount,
-              ConfigStore.instance.withdrawMaxAmount,
-            ),
+                "฿"+ConfigStore.instance.withdrawMinAmount.toString(),
+                "฿"+ConfigStore.instance.withdrawMaxAmount.toString(),
+                ConfigStore.instance.withdrawRate * 100,
+                "฿"+ConfigStore.instance.withdrawRateMinFee.toString()),
             S.current.withdrawNote2(3, 5),
             S.current.withdrawNote3 + S.current.contactCustomerService
           ],

@@ -8,7 +8,7 @@ Future<bool?> presentFailedRequireTryDialog(BuildContext context,
   return AppDialog<bool?>(
     content: detail == null
         ? S.current.failedPleaseTryOrNot
-        : S.current.failedPleaseTryOrNot + "($detail)",
+        : "${S.current.failedPleaseTryOrNot}($detail)",
     actions: [
       AppDialogAction.cancel(
         onTap: () {

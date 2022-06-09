@@ -78,8 +78,7 @@ class UserModel extends ChangeNotifier {
   /// 账户总额 = 可提现余额+不可提现余额
   String get allBalance {
     if (login()) {
-      var ret = (_user!.balance ?? 0) +
-          (_user!.cashBalance ?? 0);
+      var ret = (_user!.balance ?? 0) + (_user!.cashBalance ?? 0);
       return ret.toStringAsFixed(2);
     } else {
       return "0";
@@ -324,8 +323,6 @@ class UserModel extends ChangeNotifier {
   int _unreadMessageCount = 0;
   updateUnreadMessage() async {
     if (_user == null) {
-      _unreadMessageCount = 0;
-      notifyListeners();
       return;
     }
     try {
@@ -337,9 +334,9 @@ class UserModel extends ChangeNotifier {
   }
 
   clearUnreadMessage() async {
+    _unreadMessageCount = 0;
+    notifyListeners();
     if (_user == null) {
-      _unreadMessageCount = 0;
-      notifyListeners();
       return;
     }
     try {
@@ -347,8 +344,6 @@ class UserModel extends ChangeNotifier {
           identifiers: Identifiers((i) {
         i.identifiers = ListBuilder<int>([-1]);
       }));
-      _unreadMessageCount = 0;
-      notifyListeners();
     } catch (_) {}
   }
 }

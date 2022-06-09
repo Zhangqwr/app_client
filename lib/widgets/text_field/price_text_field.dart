@@ -1,5 +1,3 @@
-import 'dart:ffi';
-
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/utils/regs.dart';
 import 'package:cs2go_app/utils/text_field/currency_text_input_formatter.dart';

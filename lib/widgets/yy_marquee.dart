@@ -55,7 +55,7 @@ class MarqueeWidgetState extends State<MarqueeWidget>
     super.initState();
     scrollController = ScrollController();
     Log.d(123);
-    WidgetsBinding.instance?.addPostFrameCallback((callback) {
+    WidgetsBinding.instance.addPostFrameCallback((callback) {
       Log.d(456);
       setState(() {
         startTimer();
@@ -156,7 +156,7 @@ Size calculateTextHeight(String value, double? fontSize, FontWeight? fontWeight,
   TextPainter painter = TextPainter(
 
       ///AUTO：华为手机如果不指定locale的时候，该方法算出来的文字高度是比系统计算偏小的。
-      locale: WidgetsBinding.instance!.window.locale,
+      locale: WidgetsBinding.instance.window.locale,
       maxLines: maxLines,
       textDirection: TextDirection.ltr,
 // textScaleFactor: textScaleFactor //字体缩放大小

@@ -1,4 +1,6 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:flutter/cupertino.dart';
 
@@ -15,10 +17,17 @@ presentWantOfferFailDialog(BuildContext context, {String? message}) {
       )
     ],
     actions: [
-      AppDialogAction.confirm(
+      AppDialogAction.border(
         title: S.current.commonBtnTitleSure,
         onTap: () async {
-          Navigator.pop(context, false);
+          AppDialog.dismiss(context, false);
+        },
+      ),
+      AppDialogAction.confirm(
+        title: S.current.lookOrder,
+        onTap: () async {
+          AppDialog.dismiss(context, false);
+          context.router.push(const SellOrderPageRoute());
         },
       ),
     ],

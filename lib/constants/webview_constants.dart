@@ -19,7 +19,6 @@ abstract class WebViewConstants {
   static String inventoryJson2 =
       "window.document.getElementsByClassName('contextMenuItem')[0].click()";
   static String inventoryJson3 =
-
       "window.document.getElementsByClassName('ProfilePrivacyDropDown')[4].click()";
 
   static String webTradeEligibilityPrefix =

@@ -169,14 +169,12 @@ class _MyselfState extends State<Myself> {
   double walletHeight = 70;
   UserModel model = UserModel();
 
-
   @override
   void initState() {
     super.initState();
     setState(() {
       model = context.read<UserModel>();
     });
-
   }
 
   @override
@@ -294,7 +292,6 @@ class _MyselfState extends State<Myself> {
 
   /// 创建用户基本信息视图。包含头像、昵称
   Widget buildBaseInfoWidget(BuildContext context) {
-
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       height: avatarHeight,
@@ -337,46 +334,44 @@ class _MyselfState extends State<Myself> {
                         fontSize: Dimens.font18, fontWeight: FontWeight.bold),
                   ),
                   Gaps.vGap5,
-
                   CustomGestureDetector(
-                          onTap: () {
-                            NavigatorUtils.pushNamed(
-                                context, RouteName.myWallet).then((value){
-                                defaultUserModel.refreshUserInfo();
-                                setState(() {
-                                  model = context.read<UserModel>();
-                                });
-                            });
-                          },
-                          child: Row(
-                            children: [
-                              Text(
-                                model.allBalance.insertSymbolAtStart(),
-                                softWrap: false,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(fontSize: 19),
-                              ),
-                              const SizedBox(
-                                width: 20,
-                              ),
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 14, vertical: 2),
-                                decoration: const BoxDecoration(
-                                  color: AppColors.color000,
-                                  borderRadius:
-                                      BorderRadius.all(Radius.circular(30)),
-                                ),
-                                child: Text(
-                                  S.current.walletOrderRecharge,
-                                  style: TextStyle(
-                                      color: AppColors.fromHex('0xFE9B32'),
-                                      fontSize: 14),
-                                ),
-                              )
-                            ],
+                    onTap: () {
+                      NavigatorUtils.pushNamed(context, RouteName.myWallet)
+                          .then((value) {
+                        defaultUserModel.refreshUserInfo();
+                        setState(() {
+                          model = context.read<UserModel>();
+                        });
+                      });
+                    },
+                    child: Row(
+                      children: [
+                        Text(
+                          model.allBalance.insertSymbolAtStart(),
+                          softWrap: false,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(fontSize: 19),
+                        ),
+                        const SizedBox(
+                          width: 20,
+                        ),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 14, vertical: 2),
+                          decoration: const BoxDecoration(
+                            color: AppColors.color000,
+                            borderRadius: BorderRadius.all(Radius.circular(30)),
+                          ),
+                          child: Text(
+                            S.current.walletOrderRecharge,
+                            style: TextStyle(
+                                color: AppColors.fromHex('0xFE9B32'),
+                                fontSize: 14),
                           ),
                         )
+                      ],
+                    ),
+                  )
                 ],
               ),
             ),
@@ -510,8 +505,8 @@ class _MyselfState extends State<Myself> {
                 ? Assets.images.my.iconMenuSteamSet
                 : Assets.images.my.iconMenuSteamSetWarn,
             command: (BuildContext context) {
-              NavigatorUtils.push(
-                  context, const SteamSettingPageRoute()).then((value){
+              NavigatorUtils.push(context, const SteamSettingPageRoute())
+                  .then((value) {
                 defaultUserModel.refreshUserInfo();
                 setState(() {
                   model = context.read<UserModel>();
