@@ -78,8 +78,7 @@ class UserModel extends ChangeNotifier {
   /// 账户总额 = 可提现余额+不可提现余额
   String get allBalance {
     if (login()) {
-      var ret = (_user!.balance ?? 0) +
-          (_user!.cashBalance ?? 0);
+      var ret = (_user!.balance ?? 0) + (_user!.cashBalance ?? 0);
       return ret.toStringAsFixed(2);
     } else {
       return "0";

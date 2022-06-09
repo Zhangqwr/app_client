@@ -168,7 +168,7 @@ abstract class SteamUtils {
             ));
         return true;
       } else {
-        if(!result.contains("strError")){
+        if (!result.contains("strError")) {
           jsonStr = "{\"strError\":\"unknown error\"}";
         }
         await BaseNetWork.instance.openapi
@@ -186,7 +186,7 @@ abstract class SteamUtils {
     } catch (e) {
       if (e is DioError) {
         String jsonStr = json.encode(e.response?.data);
-        if(!jsonStr.contains("strError")){
+        if (!jsonStr.contains("strError")) {
           jsonStr = "{\"strError\":\"network error\"}";
         }
         await BaseNetWork.instance.openapi
