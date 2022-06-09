@@ -90,7 +90,7 @@ class _SwiperPageState extends State<SwiperPage> {
           // 单纯的http或者https  跳转app内部webView
           // /开够的跳转app内部页面
           final urlLink = widget.data[index].jumpTo;
-          if (urlLink == null) {
+          if (urlLink == null || urlLink == "null") {
             return;
           }
 

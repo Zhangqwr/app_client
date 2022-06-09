@@ -57,5 +57,5 @@ class WantAccessoryPickerItemModel
   List<SteamInventorySticker> get stickers => [];
 
   @override
-  bool get unavailable => base.tradable == 0;
+  bool get unavailable => base.tradable == 0 || base.marketable == 0;
 }
