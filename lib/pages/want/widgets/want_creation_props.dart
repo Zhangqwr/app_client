@@ -27,7 +27,6 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:openapi/openapi.dart';
-import 'package:provider/provider.dart';
 
 /// 发起求购页面功能视图
 class WantCreationProps extends StatefulWidget {
@@ -179,8 +178,6 @@ class _WantCreationPropsState extends State<WantCreationProps> {
 
   @override
   Widget build(BuildContext context) {
-    final user = context.read<UserModel>();
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

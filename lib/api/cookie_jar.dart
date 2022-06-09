@@ -15,7 +15,7 @@ class MyCookie {
 
     /// path
     Directory appDocDir = await getApplicationDocumentsDirectory();
-    String path = appDocDir.path + '/.cookies/';
+    String path = '${appDocDir.path}/.cookies/';
 
     /// jar
     _cookieJar = PersistCookieJar(storage: FileStorage(path));

@@ -30,7 +30,6 @@ import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/custom_refresh_header.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:openapi/openapi.dart';
 import 'package:openapi/openapi.dart' as swiper_model;
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
@@ -354,7 +353,7 @@ class _HomePageState extends State<HomePage>
 // 精选饰品
   Future<List<MarketListItemModel>> getMarketList() async {
     final api = BaseNetWork.instance.openapi.getMarketApi();
-    Response<PageSteamItem> resp = await api.recommendItem(size: 10);
+    final resp = await api.recommendItem(size: 10);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       final result = resp.data!.items.asList();
       List<MarketListItemModel> realResult =
@@ -388,8 +387,7 @@ class HomeRecommendListModel
   @override
   Future<List<MarketListItemModel>> loadData({int pageNum = 1}) async {
     final api = BaseNetWork.instance.openapi.getMarketApi();
-    Response<PageSteamItem> resp =
-        await api.recommendItem(page: pageNum, size: pageSize);
+    final resp = await api.recommendItem(page: pageNum, size: pageSize);
     if (resp.data!.code == 0) {
       final result = resp.data!.items.asList();
       List<MarketListItemModel> realResult =

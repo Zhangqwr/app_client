@@ -16,6 +16,7 @@ import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/rich_text_builder.dart';
 import 'package:cs2go_app/widgets/safe_area_bottom_single_button.dart';
+import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:rxdart/rxdart.dart';
@@ -171,6 +172,10 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
             title: S.of(context).supplyAndSendOffer,
             backgroundColor: AppColors.appBackground,
             onPressed: () {
+              if (_pocket.isEmpty) {
+                toastInfo(S.current.selectSupplyGoods);
+                return;
+              }
               if (widget.onFinished != null) {
                 widget.onFinished!(
                     _pocket.isNotEmpty ? List.from(_pocket.items) : null);

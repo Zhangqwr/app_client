@@ -7,13 +7,13 @@ import 'package:flutter/material.dart';
 import 'package:keyboard_actions/keyboard_actions_config.dart';
 import 'package:keyboard_actions/keyboard_actions_item.dart';
 import 'package:sp_util/sp_util.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 class Utils {
   /// 打开链接
   static Future<void> launchWebURL(String url) async {
-    if (await canLaunch(url)) {
-      await launch(url);
+    if (await canLaunchUrlString(url)) {
+      await launchUrlString(url);
     } else {
       toastInfo('打开链接失败！');
     }
@@ -21,9 +21,9 @@ class Utils {
 
   /// 调起拨号页
   static Future<void> launchTelURL(String phone) async {
-    final String url = 'tel:' + phone;
-    if (await canLaunch(url)) {
-      await launch(url);
+    final String url = 'tel:$phone';
+    if (await canLaunchUrlString(url)) {
+      await launchUrlString(url);
     } else {
       toastInfo('拨号失败！');
     }

@@ -68,6 +68,14 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
   String selectedText = "";
   bool bankLoaded = false;
 
+  bool validateForm() {
+    bool rs = false;
+
+    /// 校验银行卡号位数为10位
+    rs = _cardNumberController.text.length == 10;
+    return rs;
+  }
+
   Widget _buildGenderPicker() {
     return CupertinoPicker(
       itemExtent: 40,
@@ -309,7 +317,9 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                          (widget.type == 1 ? S.current.add : "修改") +
+                          (widget.type == 1
+                                  ? S.current.add
+                                  : S.current.modify) +
                               S.current.bankCard,
                           textAlign: TextAlign.center,
                           style: const TextStyle(
@@ -343,6 +353,12 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
                       titleColor: AppColors.colorFFF,
                       height: 42,
                       onPressed: () async {
+                        /// 校验输入
+                        if (!validateForm()) {
+                          toastInfo(S.current
+                              .pleaseInputBankCardNumberWithLength(10));
+                          return;
+                        }
                         final api =
                             BaseNetWork.instance.openapi.getAccountApi();
                         context.showLoading();

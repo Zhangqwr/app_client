@@ -16,7 +16,6 @@ import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/toast.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
@@ -28,8 +27,7 @@ class TransactionHistoryModel extends ViewStateRefreshListModel<Order> {
   @override
   Future<List<Order>> loadData({int pageNum = 1}) async {
     final api = BaseNetWork.instance.openapi.getOrderApi();
-    Response<PageOrder> resp =
-        await api.orderLog(marketHashName: marketHashName, size: 10);
+    final resp = await api.orderLog(marketHashName: marketHashName, size: 10);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.toList();
     }

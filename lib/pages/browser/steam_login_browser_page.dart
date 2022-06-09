@@ -24,6 +24,7 @@ class _SteamLoginBrowserPageState extends State<SteamLoginBrowserPage> {
           SteamLoginCookiesProvider(),
         ]),
         navigationResolver: SteamLoginRedirectResolver(),
+        // listener: ErrorPresenter(),
       ),
     );
   }

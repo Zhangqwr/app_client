@@ -5,9 +5,9 @@ import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/custom_marquee.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
+
 import '../../../generated/l10n.dart';
 
 class BuyOfferModel extends ViewStateRefreshListModel<Order> {
@@ -17,7 +17,7 @@ class BuyOfferModel extends ViewStateRefreshListModel<Order> {
 
     /// int | null/不传:全部,1待支付,等待,2待发货，待打款,3待收货,4已完成,5发货失败，打款失败,6超时取消
     // const int status = 2;
-    Response<PageOrder> resp =
+    final resp =
         await api.buyOrderLog(page: pageNum, size: pageSize, status: null);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();

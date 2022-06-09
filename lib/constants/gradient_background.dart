@@ -26,8 +26,8 @@ class GradientBackground extends StatelessWidget {
             colors: getColorList(leftTopColor, rightBottomColor)),
       ),
       curve: Curves.linear,
-      child: child,
       duration: const Duration(milliseconds: 500),
+      child: child,
     );
   }
 

@@ -18,7 +18,6 @@ import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
@@ -32,7 +31,7 @@ class FollowClassModel extends ViewStateRefreshListModel<FollowClass> {
   @override
   Future<List<FollowClass>> loadData({int pageNum = 1}) async {
     final api = BaseNetWork.instance.openapi.getMeApi();
-    Response<PageFollowClass> resp = await api.followClassList(
+    final resp = await api.followClassList(
         page: pageNum, size: pageSize, keyword: keyword);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();

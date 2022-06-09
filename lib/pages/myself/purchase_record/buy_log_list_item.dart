@@ -263,6 +263,12 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
           },
         );
         break;
+      case OrderStatusActionType.fillInfo:
+        // TODO: Handle this case.
+        break;
+      case OrderStatusActionType.confirmToken:
+        // TODO: Handle this case.
+        break;
     }
 
     if (btnAction != null) {
