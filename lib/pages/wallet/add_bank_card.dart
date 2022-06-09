@@ -309,7 +309,9 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                          (widget.type == 1 ? S.current.add : "修改") +
+                          (widget.type == 1
+                                  ? S.current.add
+                                  : S.current.modify) +
                               S.current.bankCard,
                           textAlign: TextAlign.center,
                           style: const TextStyle(
