@@ -14,7 +14,7 @@ class WantDoingModel extends ViewStateRefreshListModel<Wanted> {
   @override
   Future<List<Wanted>> loadData({int pageNum = 1}) async {
     final api = BaseNetWork.instance.openapi.getWantedApi();
-    Response<PageWanted> resp =
+    final resp =
         await api.wantedMine(status: 1, keyword: keyword, page: pageNum);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();

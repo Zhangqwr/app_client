@@ -21,7 +21,6 @@ import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
@@ -35,8 +34,7 @@ class WantToBuyModel extends ViewStateRefreshListModel<Wanted> {
   @override
   Future<List<Wanted>> loadData({int pageNum = 1}) async {
     final api = BaseNetWork.instance.openapi.getWantedApi();
-    Response<PageWanted> resp =
-        await api.openWanted(marketHashName: marketHashName, size: 10);
+    final resp = await api.openWanted(marketHashName: marketHashName, size: 10);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.toList();
     }

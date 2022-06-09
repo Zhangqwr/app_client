@@ -1,7 +1,6 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/pages/order/list/model/order_list_filter.dart';
 import 'package:cs2go_app/pages/order/list/model/order_list_model.dart';
-import 'package:dio/dio.dart';
 import 'package:openapi/openapi.dart';
 
 /// 所有订单记录
@@ -10,11 +9,10 @@ class AllOrderListModel extends OrderListModel {
 
   @override
   Future<List<Order>> loadData({int pageNum = 1}) async {
-    Response<PageOrder> resp =
-        await BaseNetWork.instance.openapi.getOrderApi().allOrderLog(
-              // status: filter.toServerStatus,
-              page: pageNum,
-            );
+    final resp = await BaseNetWork.instance.openapi.getOrderApi().allOrderLog(
+          // status: filter.toServerStatus,
+          page: pageNum,
+        );
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();
     }

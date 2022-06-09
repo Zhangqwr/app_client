@@ -4,8 +4,6 @@ import 'package:cs2go_app/pages/want/model/want_accessory_picker_item_model.dart
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
-import 'package:dio/dio.dart';
-import 'package:openapi/openapi.dart';
 
 class WantAccessoryPickerModel
     extends ViewStateRefreshListModel<WantAccessoryPickerItemModel> {
@@ -52,7 +50,7 @@ class WantAccessoryPickerModel
   Future<List<WantAccessoryPickerItemModel>> loadData({int pageNum = 1}) async {
     List<WantAccessoryPickerItemModel> ret = [];
     final api = BaseNetWork.instance.openapi.getSteamInventoryApi();
-    Response<PageSteamItem> response = await api.steamAllItem(
+    final response = await api.steamAllItem(
         page: pageNum,
         size: pageSize,
         orderBy: _filterParameter.orderBy,

@@ -10,7 +10,7 @@ class SellOrderListModel extends OrderListModel {
 
   @override
   Future<List<Order>> loadData({int pageNum = 1}) async {
-    Response<PageOrder> resp =
+    Response<ApiPageOrder> resp =
         await BaseNetWork.instance.openapi.getOrderApi().sellOrderLog(
               status: filter.toServerStatus,
               page: pageNum,
@@ -31,7 +31,7 @@ class NeedSendSellOrderListModel extends OrderListModel {
   @override
   Future<List<Order>> loadData({int pageNum = 1}) async {
     // TODO：根据状态调用不同接口
-    Response<PageOrder> resp =
+    final resp =
         await BaseNetWork.instance.openapi.getOrderApi().allSellOrderLog(
               // status: filter.toServerStatus,
               page: pageNum,

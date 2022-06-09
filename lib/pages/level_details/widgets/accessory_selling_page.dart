@@ -38,7 +38,6 @@ import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
@@ -96,7 +95,7 @@ class SellListModel extends ViewStateRefreshListModel<Market> {
   Future<List<Market>> loadData({int pageNum = 1}) async {
     List<Market> ret = [];
     final api = BaseNetWork.instance.openapi.getMarketApi();
-    Response<PageMarket> resp = await api.filterMarket(
+    final resp = await api.filterMarket(
         marketHashName: marketHashName,
         page: pageNum,
         size: pageSize,
