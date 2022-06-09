@@ -270,6 +270,12 @@ class _MyselfState extends State<Myself> {
         collapseMode: CollapseMode.pin, //视差效果
         stretchModes: const [StretchMode.zoomBackground],
         background: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Color(0xFFFFDFCF), Color(0xFFF6F7FA)]),
+          ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
@@ -280,12 +286,6 @@ class _MyselfState extends State<Myself> {
               buildBaseInfoWidget(context),
               buildWalletWidget(context)
             ],
-          ),
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [Color(0xFFFFDFCF), Color(0xFFF6F7FA)]),
           ),
         ),
       ),
@@ -303,6 +303,27 @@ class _MyselfState extends State<Myself> {
           Expanded(
             child: Visibility(
               visible: model.hasUser,
+              // 未登录视图
+              replacement: Column(
+                children: [
+                  Gaps.vGap10,
+                  Row(
+                    children: [
+                      BtnCustomWidget(
+                        title: S.current.loginOrRegister,
+                        titleColor: AppColors.colorFFF,
+                        titleSize: 12,
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 5, horizontal: 10),
+                        onPressed: () {
+                          //去登录
+                          NavigatorUtils.pushNamed(context, RouteName.login);
+                        },
+                      )
+                    ],
+                  )
+                ],
+              ),
               // 已登录视图
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -320,7 +341,12 @@ class _MyselfState extends State<Myself> {
                   CustomGestureDetector(
                           onTap: () {
                             NavigatorUtils.pushNamed(
-                                context, RouteName.myWallet);
+                                context, RouteName.myWallet).then((value){
+                                defaultUserModel.refreshUserInfo();
+                                setState(() {
+                                  model = context.read<UserModel>();
+                                });
+                            });
                           },
                           child: Row(
                             children: [
@@ -351,27 +377,6 @@ class _MyselfState extends State<Myself> {
                             ],
                           ),
                         )
-                ],
-              ),
-              // 未登录视图
-              replacement: Column(
-                children: [
-                  Gaps.vGap10,
-                  Row(
-                    children: [
-                      BtnCustomWidget(
-                        title: S.current.loginOrRegister,
-                        titleColor: AppColors.colorFFF,
-                        titleSize: 12,
-                        padding: const EdgeInsets.symmetric(
-                            vertical: 5, horizontal: 10),
-                        onPressed: () {
-                          //去登录
-                          NavigatorUtils.pushNamed(context, RouteName.login);
-                        },
-                      )
-                    ],
-                  )
                 ],
               ),
             ),
@@ -452,6 +457,7 @@ class _MyselfState extends State<Myself> {
       required String subtitle,
       required GestureTapCallback onTap}) {
     return CustomGestureDetector(
+      onTap: onTap,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -473,7 +479,6 @@ class _MyselfState extends State<Myself> {
           ),
         ],
       ),
-      onTap: onTap,
     );
   }
 
@@ -505,7 +510,13 @@ class _MyselfState extends State<Myself> {
                 ? Assets.images.my.iconMenuSteamSet
                 : Assets.images.my.iconMenuSteamSetWarn,
             command: (BuildContext context) {
-              NavigatorUtils.pushNamed(context, RouteName.steamSetting);
+              NavigatorUtils.push(
+                  context, const SteamSettingPageRoute()).then((value){
+                defaultUserModel.refreshUserInfo();
+                setState(() {
+                  model = context.read<UserModel>();
+                });
+              });
             },
           );
           break;
@@ -545,6 +556,7 @@ class _MyselfState extends State<Myself> {
     final realMenu = transformMenuMeta(menu);
     return CustomGestureDetector(
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
         children: [
           Image(
             image: realMenu.icon.toImageProvider,
@@ -560,7 +572,6 @@ class _MyselfState extends State<Myself> {
             ),
           )
         ],
-        mainAxisAlignment: MainAxisAlignment.start,
       ),
       onTap: () {
         if (realMenu.command != null) {

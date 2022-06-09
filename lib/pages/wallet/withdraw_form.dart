@@ -43,6 +43,9 @@ class _WithdrawFormState extends State<WithdrawForm> {
 
   // Bank? currentBank;
   late Future<List<Bank>> _futureBankList;
+  double serviceFeeRate = 0.01;
+  double withdrawMinFee = 2;
+  UserModel userModel = UserModel();
 
   @override
   void initState() {
@@ -50,6 +53,11 @@ class _WithdrawFormState extends State<WithdrawForm> {
     _futureBankList = _getBankList();
     _amountController.addListener(() {
       setState(() {});
+    });
+    setState((){
+      serviceFeeRate = ConfigStore.instance.withdrawRate;
+      withdrawMinFee = ConfigStore.instance.withdrawRateMinFee;
+      userModel = defaultUserModel;
     });
   }
 
@@ -76,11 +84,11 @@ class _WithdrawFormState extends State<WithdrawForm> {
   }
 
   Widget buildBankCard(
-      BuildContext context, UserModel user, List<Bank> bankList) {
+      BuildContext context, List<Bank> bankList) {
     Bank? currentBank;
-    if (user.user!.bankCardNumber != null) {
+    if (userModel.user!.bankCardNumber != null) {
       for (var element in bankList) {
-        if (element.id == user.user!.bankId) {
+        if (element.id == userModel.user!.bankId) {
           currentBank = element;
         }
       }
@@ -108,7 +116,7 @@ class _WithdrawFormState extends State<WithdrawForm> {
               color: '#424242',
               size: 12,
             )),
-        title: Text(bankName + "(${user.user!.bankCardNumber!.substring(6)})",
+        title: Text("$bankName(${userModel.user!.bankCardNumber!.substring(6)})",
             style: const TextStyle(
               fontSize: 12,
               color: Colors.black,
@@ -117,12 +125,19 @@ class _WithdrawFormState extends State<WithdrawForm> {
             height: 30, width: 30, child: NetImage(url: currentBank.icon)),
         onTap: () {
           NavigatorUtils.push(
-              context, AddBankCardPageRoute(type: 2, bankList: bankList));
+              context, AddBankCardPageRoute(type: 2, bankList: bankList)).then((value) {
+            userModel.refreshUserInfo();
+            setState((){
+              userModel = defaultUserModel;
+            });
+          });
         },
       );
     } else {
       return Row(children: [
         Flexible(
+          flex: 5,
+          fit: FlexFit.tight,
           child: SelectableText(
             S.current.pleaseAdd + S.current.withdrawIncomeAccount,
             style: const TextStyle(
@@ -131,23 +146,38 @@ class _WithdrawFormState extends State<WithdrawForm> {
             ),
             onTap: () {
               NavigatorUtils.push(
-                  context, AddBankCardPageRoute(type: 1, bankList: bankList));
+                  context, AddBankCardPageRoute(type: 1, bankList: bankList)).then((value) {
+                userModel.refreshUserInfo();
+                setState((){
+                  userModel = defaultUserModel;
+                });
+              });
             },
           ),
-          flex: 5,
-          fit: FlexFit.tight,
         ),
         Flexible(
+          flex: 1,
+          fit: FlexFit.tight,
           child: IconFont(
             IconNames.icon_details,
             color: '#424242',
             size: 12,
           ),
-          flex: 1,
-          fit: FlexFit.tight,
         ),
       ]);
     }
+  }
+
+  double calServiceFee(String? moneyStr, double rate){
+    if(moneyStr==null||moneyStr.isEmpty){
+      return 0.00;
+    }
+    double money = double.parse(moneyStr);
+    double fee = money * rate;
+    if(fee<withdrawMinFee){
+      fee = withdrawMinFee;
+    }
+    return fee;
   }
 
   @override
@@ -187,7 +217,7 @@ class _WithdrawFormState extends State<WithdrawForm> {
                           ),
                           decoration: InputDecoration(
                             hintText: S.current.maxWithdraw +
-                                widget.user.cashBalance
+                                userModel.cashBalance
                                     .toString()
                                     .insertSymbolAtStart(),
                             hintMaxLines: 1,
@@ -196,38 +226,38 @@ class _WithdrawFormState extends State<WithdrawForm> {
                         );
                       })),
               Flexible(
+                flex: 2,
+                fit: FlexFit.tight,
                 child: SelectableText(
                   S.current.all,
                   style: const TextStyle(color: AppColors.primaryYellow),
                   onTap: () {
-                    _amountController.text = widget.user.cashBalance;
+                    _amountController.text = userModel.cashBalance;
                   },
                 ),
-                flex: 2,
-                fit: FlexFit.tight,
               ),
             ])),
+        // Container(
+        //     margin: const EdgeInsets.only(top: 20),
+        //     child: Row(children: [
+        //       AppButton.positive(
+        //         height: 42,
+        //         alignment: Alignment.center,
+        //         text: S.current.bankCard,
+        //         onPressed: () async {},
+        //       ),
+        //       Container(
+        //         margin: const EdgeInsets.only(left: 20),
+        //         child: AppButton.negative(
+        //           height: 42,
+        //           alignment: Alignment.center,
+        //           text: S.current.pleaseWaitForComming,
+        //           onPressed: () async {},
+        //         ),
+        //       ),
+        //     ])),
         Container(
-            margin: const EdgeInsets.only(top: 20),
-            child: Row(children: [
-              AppButton.positive(
-                height: 42,
-                alignment: Alignment.center,
-                text: S.current.bankCard,
-                onPressed: () async {},
-              ),
-              Container(
-                margin: const EdgeInsets.only(left: 20),
-                child: AppButton.negative(
-                  height: 42,
-                  alignment: Alignment.center,
-                  text: S.current.pleaseWaitForComming,
-                  onPressed: () async {},
-                ),
-              ),
-            ])),
-        Container(
-            margin: const EdgeInsets.only(top: 20, bottom: 20),
+            margin: const EdgeInsets.only(top: 0, bottom: 0),
             child: WithdrawFormItem(
               left: WithdrawFormItemTitle(
                 S.current.withdrawIncomeAccount,
@@ -235,11 +265,11 @@ class _WithdrawFormState extends State<WithdrawForm> {
               right: StateFutureBuilder<List<Bank>>(
                 future: _futureBankList,
                 builder: (BuildContext context, List<Bank> data) {
-                  return buildBankCard(context, widget.user, data);
+                  return buildBankCard(context, data);
                 },
                 errorWidgetBuilder: (BuildContext context, Object error) {
                   return SelectableText(
-                    error.asErrorString() + "," + S.current.pleaseRetry,
+                    "${error.asErrorString()},${S.current.pleaseRetry}",
                     onTap: () {
                       setState(() {
                         _futureBankList = _getBankList();
@@ -247,6 +277,16 @@ class _WithdrawFormState extends State<WithdrawForm> {
                     },
                   );
                 },
+              ),
+            )),
+        Container(
+            margin: const EdgeInsets.only(top: 0, bottom: 0),
+            child: WithdrawFormItem(
+              left: WithdrawFormItemTitle(
+                S.current.serviceFee,
+              ),
+              right: Text(calServiceFee(_amountController.text,serviceFeeRate).toString().insertSymbolAtStart(),
+                style: const TextStyle(color: AppColors.primaryYellow),
               ),
             )),
         AppButton.positive(
@@ -283,9 +323,9 @@ class _WithdrawFormState extends State<WithdrawForm> {
 
               /// 延迟3秒确保更新余额
               // Timer(const Duration(milliseconds: 3000), () async {
-              await widget.user.refreshUserInfo();
+              await userModel.refreshUserInfo();
               widget.onChanged(
-                  double.parse(_amountController.text), widget.user);
+                  double.parse(_amountController.text), userModel);
               _amountController.clear();
               context.hideLoading();
               // });
@@ -296,6 +336,7 @@ class _WithdrawFormState extends State<WithdrawForm> {
           },
         ),
       ],
+
     );
   }
 }
