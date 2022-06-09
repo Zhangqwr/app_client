@@ -263,7 +263,7 @@ class _WithdrawFormState extends State<WithdrawForm> {
                           keyboardType: const TextInputType.numberWithOptions(
                               signed: false, decimal: false),
                           style: const TextStyle(
-                            color: Colors.black,
+                            color: AppColors.primaryYellow,
                             fontSize: 15,
                           ),
                           decoration: InputDecoration(
@@ -299,6 +299,18 @@ class _WithdrawFormState extends State<WithdrawForm> {
             margin: const EdgeInsets.only(top: 0, bottom: 0),
             child: WithdrawFormItem(
               left: WithdrawFormItemTitle(
+                S.current.estimatedWithdraw,
+              ),
+              right: Text(
+                calServiceFee(_amountController.text, serviceFeeRate)
+                    .insertSymbolAtStart(),
+                style: const TextStyle(color: AppColors.primaryYellow),
+              ),
+            )),
+        Container(
+            margin: const EdgeInsets.only(top: 0, bottom: 0),
+            child: WithdrawFormItem(
+              left: WithdrawFormItemTitle(
                 S.current.withdrawIncomeAccount,
               ),
               right: StateFutureBuilder<List<Bank>>(
@@ -318,23 +330,11 @@ class _WithdrawFormState extends State<WithdrawForm> {
                 },
               ),
             )),
-        Container(
-            margin: const EdgeInsets.only(top: 0, bottom: 0),
-            child: WithdrawFormItem(
-              left: WithdrawFormItemTitle(
-                S.current.serviceFee,
-              ),
-              right: Text(
-                calServiceFee(_amountController.text, serviceFeeRate)
-                    .insertSymbolAtStart(),
-                style: const TextStyle(color: AppColors.primaryYellow),
-              ),
-            )),
         AppButton.positive(
           height: 42,
           enabled: validateForm(),
           alignment: Alignment.center,
-          text: S.of(context).commonBtnTitleConfirm,
+          text: S.of(context).confirmToWithdraw,
           onPressed: () async {
             await context.hideKeyboard();
             if (!validateForm()) {

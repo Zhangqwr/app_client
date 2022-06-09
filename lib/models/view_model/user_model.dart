@@ -323,8 +323,6 @@ class UserModel extends ChangeNotifier {
   int _unreadMessageCount = 0;
   updateUnreadMessage() async {
     if (_user == null) {
-      _unreadMessageCount = 0;
-      notifyListeners();
       return;
     }
     try {
@@ -336,9 +334,9 @@ class UserModel extends ChangeNotifier {
   }
 
   clearUnreadMessage() async {
+    _unreadMessageCount = 0;
+    notifyListeners();
     if (_user == null) {
-      _unreadMessageCount = 0;
-      notifyListeners();
       return;
     }
     try {
@@ -346,8 +344,6 @@ class UserModel extends ChangeNotifier {
           identifiers: Identifiers((i) {
         i.identifiers = ListBuilder<int>([-1]);
       }));
-      _unreadMessageCount = 0;
-      notifyListeners();
     } catch (_) {}
   }
 }

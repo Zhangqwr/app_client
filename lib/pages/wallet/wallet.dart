@@ -411,8 +411,10 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           ),
           items: [
             S.current.rechargeNote1,
-            S.current.rechargeNote2(ConfigStore.instance.rechargeMinAmount,
-                ConfigStore.instance.rechargeMaxAmount),
+            S.current.rechargeNote2(
+              ConfigStore.instance.rechargeMinAmountString,
+              ConfigStore.instance.rechargeMaxAmountString.insertSymbolAtEnd(),
+            ),
             S.current.rechargeNote3,
           ],
           itemStyle: const TextStyle(
@@ -463,10 +465,10 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           ),
           items: [
             S.current.withdrawNote1(
-                ConfigStore.instance.withdrawMinAmount,
-                ConfigStore.instance.withdrawMaxAmount,
+                "฿"+ConfigStore.instance.withdrawMinAmount.toString(),
+                "฿"+ConfigStore.instance.withdrawMaxAmount.toString(),
                 ConfigStore.instance.withdrawRate * 100,
-                ConfigStore.instance.withdrawRateMinFee),
+                "฿"+ConfigStore.instance.withdrawRateMinFee.toString()),
             S.current.withdrawNote2(3, 5),
             S.current.withdrawNote3 + S.current.contactCustomerService
           ],

@@ -128,7 +128,8 @@ class _RootTabsPageState extends State<RootTabsPage> with UserObserverMixin {
 
   @override
   onUserLogout() {
-    _updateUserData();
+    context.read<UserModel>().updateUserRelationData();
+    context.read<UserModel>().clearUnreadMessage();
   }
 
   @override
