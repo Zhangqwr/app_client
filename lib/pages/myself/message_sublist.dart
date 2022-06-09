@@ -143,7 +143,7 @@ class _MessageSublistPageState extends State<MessageSublistPage>
           ),
           Gaps.vGap8,
           Text(
-            item.modifyTime.formattedByYYYYMMDDHHMM,
+            item.createTime.formattedByYYYYMMDDHHMM,
             style: TextStyle(color: AppColors.color999, fontSize: 20.customFit),
           ),
         ],
