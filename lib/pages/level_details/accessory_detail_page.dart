@@ -393,6 +393,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                               // TODO: Handle this case.
                               break;
                           }
+                          return null;
                         },
                       )),
                       // 下载图片

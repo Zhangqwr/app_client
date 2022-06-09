@@ -1,37 +1,26 @@
 import 'dart:async';
 
-import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
-import 'package:cs2go_app/dialogs/want_offer_confirm_dialog.dart';
-import 'package:cs2go_app/dialogs/want_offer_confirm_token_dialog.dart';
-import 'package:cs2go_app/dialogs/want_offer_fail_dialog.dart';
 import 'package:cs2go_app/events/want_creation_event.dart';
 import 'package:cs2go_app/events/want_not_exist_event.dart';
 import 'package:cs2go_app/events/want_offer_success_event.dart';
-import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/pages/level_details/widgets/ready_want_page.dart';
 import 'package:cs2go_app/pages/order/mixin/sell_mixin.dart';
 import 'package:cs2go_app/pages/want/want_terminal_mixin.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
-import 'package:cs2go_app/utils/extension_context_loading.dart';
-import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
-import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
-import 'package:cs2go_app/widgets/modal_bottom_sheet.dart';
-import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -117,124 +106,6 @@ class _WantToBuyState extends State<WantToBuy>
       _model.list.clear();
       _model.initData();
     }
-  }
-
-  /// 供应流程
-  _startOfferTransaction(Wanted item) async {
-    EventTrackerSelling.clickMallSellingSupplyBtn();
-
-    /// 前置条件
-    final checker = RequirementChecker.only(items: [
-      RequirementItem.account,
-      RequirementItem.offer,
-    ]);
-    final anyChecker = await checker.check();
-    if (anyChecker != null) {
-      anyChecker.process(context);
-      return;
-    }
-
-    // 打点供应弹窗展示
-    EventTrackerSelling.supplyPanelShow();
-    ModalBottomSheet(
-      heightFactor: 0.8,
-      builder: (BuildContext sheetContext) => ReadyWantPage(
-        item: item,
-        marketHashName: widget.marketHashName,
-        onFinished: (items) async {
-          // 点击供应按钮
-          if (items == null) {
-            toastInfo(S.current.selectSupplyGoods);
-            return;
-          }
-          ModalBottomSheet.dismiss(sheetContext);
-
-          final confirm =
-              await presentWantOfferConfirmDialog(context, selected: items);
-          if (confirm == null || confirm == false) {
-            return;
-          }
-
-          // 确认供应
-          EventTrackerSelling.supplyPanelConfirm(
-              hashName: item.marketHashName,
-              price: item.localUnitPrice.toDouble(),
-              pieces: item.remainNum ?? 0);
-          context.showLoading();
-          try {
-            /// 向服务器确认供应. 返回成功的订单id以及物品id
-            final offerResp =
-                await BaseNetWork.instance.openapi.getWantedApi().supplyWanted(
-                      wantedSupplyParams: WantedSupplyParams(
-                        (b) => b
-                          ..wantedId = item.id
-                          ..appAssets =
-                              ListBuilder<String>(items.map((e) => e.appAsset)),
-                      ),
-                    );
-
-            if (offerResp.data!.code != 0) {
-              context.hideLoading();
-
-              final checker = RequirementChecker.only(items: [
-                RequirementItem.account,
-                RequirementItem.offer,
-                RequirementItem.steamCookie,
-                RequirementItem.steamApiKey,
-                RequirementItem.steamInventoryPublic,
-                RequirementItem.wantNotExist,
-              ]);
-              final anyChecker = await checker.check(response: offerResp);
-              if (anyChecker != null) {
-                await anyChecker.process(context);
-                if (anyChecker is WantNotExistChecker) {
-                  eventBusUtil.emit(WantNotExistEvent());
-                }
-                return;
-              }
-              toastInfo(offerResp.data!.msg ?? S.current.unknownError);
-              return;
-            }
-
-            /// 进入前端发报价流程
-            /// 获取报价所需信息
-            List<String> orderIds =
-                offerResp.data!.data!.orderIds?.toList() ?? [];
-            final response = await BaseNetWork.instance.openapi
-                .getTradeOfferApi()
-                .tradeOfferRequestByOrder(
-                    orderId: orderIds.join(","), clientType: 2);
-
-            if (response.data!.code != 0) {
-              context.hideLoading();
-              toastInfo(response.data!.msg ?? S.current.unknownError);
-              return;
-            }
-
-            /// 发送报价
-            bool rs = await SteamUtils.sendSteamTradeOfferByRequest(
-                orderIds, 2, response.data!.data!);
-            context.hideLoading();
-            if (rs) {
-              // 供应成功，去令牌确认
-              EventTrackerSelling.supplyGuideTokenConfirm(
-                  hashName: item.marketHashName,
-                  price: item.localUnitPrice.toDouble(),
-                  pieces: item.remainNum ?? 0);
-              eventBusUtil.emit(WantOfferSuccessEvent());
-              presentSteamConfirmTokenDialog(context,
-                  total: items.length,
-                  success: offerResp.data!.data!.succAppAssets?.length ?? 0);
-            } else {
-              presentWantOfferFailDialog(context);
-            }
-          } catch (e) {
-            context.hideLoading();
-            presentWantOfferFailDialog(context, message: e.asErrorString());
-          }
-        },
-      ),
-    ).present(context);
   }
 
   @override

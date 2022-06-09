@@ -4,7 +4,6 @@ import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'accessory_image.dart';
 

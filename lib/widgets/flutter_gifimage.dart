@@ -252,9 +252,6 @@ Future<List<ImageInfo>> fetchGif(ImageProvider provider) async {
 }
 
 Future<List<ImageInfo>> _decodeImageInfo({required Uint8List from}) async {
-  if (PaintingBinding.instance == null) {
-    return [];
-  }
   List<ImageInfo> ret = [];
   PaintingBinding instance = PaintingBinding.instance;
   ui.Codec codec = await instance.instantiateImageCodec(from);

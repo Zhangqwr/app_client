@@ -9,7 +9,6 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
-import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:flutter/material.dart';
 
 /// 饰品目录、热门推荐入口卡片
