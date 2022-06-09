@@ -4410,13 +4410,13 @@ class S {
     );
   }
 
-  /// `1. Withdrawal limit {min}~{max}$, withdrawal rate 1% minimum 1$, rounded up；`
-  String withdrawNote1(Object min, Object max) {
+  /// `1. Withdrawal limit {min}~{max}, withdrawal rate {rate}% minimum  {min_fee}, rounded up;`
+  String withdrawNote1(Object min, Object max, Object rate, Object min_fee) {
     return Intl.message(
-      '1. Withdrawal limit $min~$max\$, withdrawal rate 1% minimum 1\$, rounded up；',
+      '1. Withdrawal limit $min~$max, withdrawal rate $rate% minimum  $min_fee, rounded up;',
       name: 'withdrawNote1',
       desc: '',
-      args: [min, max],
+      args: [min, max, rate, min_fee],
     );
   }
 
@@ -5670,7 +5670,15 @@ class S {
     );
   }
 
-  // skipped getter for the '无' key
+  /// `预计到账`
+  String get estimatedWithdraw {
+    return Intl.message(
+      '预计到账',
+      name: 'estimatedWithdraw',
+      desc: '',
+      args: [],
+    );
+  }
 
   /// `保存成功`
   String get saveSuccess {
@@ -5697,6 +5705,16 @@ class S {
     return Intl.message(
       '图片加载失败...',
       name: 'imageLoadingFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `页面加载出错，是否重试？en`
+  String get pageErrorRetryOrNot {
+    return Intl.message(
+      '页面加载出错，是否重试？en',
+      name: 'pageErrorRetryOrNot',
       desc: '',
       args: [],
     );

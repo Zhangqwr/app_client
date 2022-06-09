@@ -52,7 +52,8 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m15(number) => "您已累计获取 ${number} 次抽奖机会";
 
-  static String m16(min, max) => "1.提现限额 ${min}~${max}¥，提现费率 1% 最低 1¥，向上取整；";
+  static String m16(min, max, rate, min_fee) =>
+      "1. 提现限额 ${min}~${max}，提现费率 ${rate}% 最低  ${min_fee}，向上取整；";
 
   static String m17(count, day) => "2.单日最多提现  ${count} 次，提现后  ${day} 日内到账；";
 
@@ -192,6 +193,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "estimatePrice": MessageLookupByLibrary.simpleMessage("估值"),
         "estimatedUnfreezingBalance":
             MessageLookupByLibrary.simpleMessage("预计解冻余额："),
+        "estimatedWithdraw": MessageLookupByLibrary.simpleMessage("预计到账"),
         "expiresTime": MessageLookupByLibrary.simpleMessage("过期时间"),
         "fail": MessageLookupByLibrary.simpleMessage("失败"),
         "failedPleaseTryOrNot":
@@ -382,6 +384,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "other": MessageLookupByLibrary.simpleMessage("其他"),
         "otherPartyJoinSteamTime":
             MessageLookupByLibrary.simpleMessage("对方加入Steam日期："),
+        "pageErrorRetryOrNot":
+            MessageLookupByLibrary.simpleMessage("页面加载出错，是否重试？"),
         "pageInitError": MessageLookupByLibrary.simpleMessage("页面初始化错误"),
         "paintSeed": MessageLookupByLibrary.simpleMessage("图案模板"),
         "parsingOngoing": MessageLookupByLibrary.simpleMessage("解析中"),

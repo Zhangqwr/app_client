@@ -57,8 +57,8 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m15(number) => "คุณได้สะสมโอกาสจับฉลาก ${number} ครั้ง";
 
-  static String m16(min, max) =>
-      "1.ขีดจำกัด การถอน ${min}~${max}฿，อัตราการถอน 1% ขั้นต่ำ 1฿， ปัดเศษขึ้น；";
+  static String m16(min, max, rate, min_fee) =>
+      "1.ขีดจำกัด การถอน ${min}~${max}，อัตราการถอน ${rate}% ขั้นต่ำ ${min_fee}， ปัดเศษขึ้น;";
 
   static String m17(count, day) =>
       "2.ถอนได้สูงสุด  ${count}  ครั้งในวันเดียว และได้รับเงินภายใน ${day}  วันหลังจากถอนออก；";
@@ -239,10 +239,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "estimatePrice": MessageLookupByLibrary.simpleMessage("ประเมินราคา"),
         "estimatedUnfreezingBalance":
             MessageLookupByLibrary.simpleMessage("คาดว่าจะยกเลิกการตรึงยอด:"),
+        "estimatedWithdraw":
+            MessageLookupByLibrary.simpleMessage("คาดว่าเข้าบัญชี"),
         "expiresTime": MessageLookupByLibrary.simpleMessage("เกินวันที่ระบุ"),
         "fail": MessageLookupByLibrary.simpleMessage("ไม่สำเร็จ"),
-        "failedPleaseTryOrNot":
-            MessageLookupByLibrary.simpleMessage("操作失败，是否再次尝试th"),
+        "failedPleaseTryOrNot": MessageLookupByLibrary.simpleMessage(
+            "การดำเนินการไม่สำเร็จ อยากลองอีกครั้งหรือไม่"),
         "failedToGetPleaseTryAgain": MessageLookupByLibrary.simpleMessage(
             "ได้รับล้มเหลวโปรดลองใหม่อีกครั้ง"),
         "fillInfo":
@@ -377,8 +379,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "lookWant": MessageLookupByLibrary.simpleMessage("ดูการซื้อ"),
         "makeSteamInventoryVisible":
             MessageLookupByLibrary.simpleMessage("สินค้าคงคลัง Steam สาธารณะ"),
-        "marketItemNotExist":
-            MessageLookupByLibrary.simpleMessage("饰品异常，请重试th"),
+        "marketItemNotExist": MessageLookupByLibrary.simpleMessage(
+            "อุปกรณ์เสริมมีความผิดปกติ โปรดลองอีกครั้ง"),
         "maxPrice": MessageLookupByLibrary.simpleMessage("ราคาสูงสุด"),
         "maxWantPrice":
             MessageLookupByLibrary.simpleMessage("อยากได้ราคาสูงสุด"),
@@ -478,12 +480,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "other": MessageLookupByLibrary.simpleMessage("อื่นๆ"),
         "otherPartyJoinSteamTime": MessageLookupByLibrary.simpleMessage(
             "วันที่ด้านอื่นเข้าร่วม Steam:"),
+        "pageErrorRetryOrNot":
+            MessageLookupByLibrary.simpleMessage("页面加载出错，是否重试？thai"),
         "pageInitError":
             MessageLookupByLibrary.simpleMessage("หน้าเริ่มต้นข้อผิดพลาด"),
         "paintSeed": MessageLookupByLibrary.simpleMessage("แม่แบบรูปแบบ"),
         "parsingOngoing":
             MessageLookupByLibrary.simpleMessage("การแยกวิเคราะห์"),
-        "parsingToPrepare": MessageLookupByLibrary.simpleMessage("解析th"),
+        "parsingToPrepare": MessageLookupByLibrary.simpleMessage("พาร์ส"),
         "pay": MessageLookupByLibrary.simpleMessage("ชำระเงิน"),
         "paySolution": MessageLookupByLibrary.simpleMessage("Pay Solution"),
         "paySucSendOfferNotice": MessageLookupByLibrary.simpleMessage(
@@ -510,12 +514,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "pleaseAdd": MessageLookupByLibrary.simpleMessage("กรุณาเพิ่มเติม"),
         "pleaseBindOwnerBankCard": MessageLookupByLibrary.simpleMessage(
             "กรุณาผูกบัตรธนาคารของผู้ถือบัตรเอง"),
-        "pleaseCheckOrderStatus":
-            MessageLookupByLibrary.simpleMessage("该订单无需操作，请确认状态"),
+        "pleaseCheckOrderStatus": MessageLookupByLibrary.simpleMessage(
+            "คำสั่งซื้อนี้ไม่ต้องดำเนินการใดๆ โปรดยืนยันสถานะ"),
         "pleaseConfirmAllPrice":
             MessageLookupByLibrary.simpleMessage("กรุณายืนยันราคาทั้งหมด"),
-        "pleaseConfirmToken":
-            MessageLookupByLibrary.simpleMessage("请前往Steam令牌确认th"),
+        "pleaseConfirmToken": MessageLookupByLibrary.simpleMessage(
+            "โปรดไปที่ Steam Token เพื่อยืนยัน"),
         "pleaseFillSteamBeforeOperation": MessageLookupByLibrary.simpleMessage(
             "ก่อนที่คุณจะดำเนินการ โปรดปรับปรุงข้อมูล Steam"),
         "pleaseFillYourInfos":
