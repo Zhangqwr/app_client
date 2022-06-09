@@ -565,5 +565,6 @@
   "saveSuccess":"บันทึกสำเร็จแล้ว",
   "saveFailed":"บันทึกไม่สำเร็จ",
   "imageLoadingFailed":"โหลดรูปภาพไม่สำเร็จ",
-  "pageErrorRetryOrNot":"页面加载出错，是否重试？thai"
+  "pageErrorRetryOrNot":"เกิดข้อผิดพลาดในการโหลดหน้า  อยากลองอีกครั้งหรือ",
+  "cashBalanceOutRange":"ยอดที่ถอนได้ไม่อยู่ในช่วง"
 }

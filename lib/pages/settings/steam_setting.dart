@@ -489,12 +489,11 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
     final model = context.read<UserModel>();
 
     return Scaffold(
-        backgroundColor: Colors.white,
-        key: scaffoldKey,
-        appBar:
-            widget.buildAppbar(context, S.current.mineMenuItemTitleSteamSet),
-        body: buildBody(context, model),
-      );
+      backgroundColor: Colors.white,
+      key: scaffoldKey,
+      appBar: widget.buildAppbar(context, S.current.mineMenuItemTitleSteamSet),
+      body: buildBody(context, model),
+    );
   }
 
   ImageProvider avatarUrl(String url) {

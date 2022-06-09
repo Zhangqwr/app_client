@@ -5719,6 +5719,16 @@ class S {
       args: [],
     );
   }
+
+  /// `可提现余额不在范围内`
+  String get cashBalanceOutRange {
+    return Intl.message(
+      '可提现余额不在范围内',
+      name: 'cashBalanceOutRange',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

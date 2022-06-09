@@ -150,6 +150,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "carefullyOrnaments": MessageLookupByLibrary.simpleMessage("ยอดนิดยอม"),
         "carefullyOrnamentsTitle":
             MessageLookupByLibrary.simpleMessage("เลือกไอเท็ม"),
+        "cashBalanceOutRange":
+            MessageLookupByLibrary.simpleMessage("ยอดที่ถอนได้ไม่อยู่ในช่วง"),
         "changePriceResultNumberNotice": m0,
         "checkBuyerMsgAndWaitBuyerReceive": MessageLookupByLibrary.simpleMessage(
             "สังเกตการตรวจสอบข้อมูลsteamของผู้ซื้อ หลังจากการยืนยัน โปรดรอให้ผู้ซื้อยอมรับราคาเสนอ"),
@@ -480,8 +482,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "other": MessageLookupByLibrary.simpleMessage("อื่นๆ"),
         "otherPartyJoinSteamTime": MessageLookupByLibrary.simpleMessage(
             "วันที่ด้านอื่นเข้าร่วม Steam:"),
-        "pageErrorRetryOrNot":
-            MessageLookupByLibrary.simpleMessage("页面加载出错，是否重试？thai"),
+        "pageErrorRetryOrNot": MessageLookupByLibrary.simpleMessage(
+            "เกิดข้อผิดพลาดในการโหลดหน้า  อยากลองอีกครั้งหรือ"),
         "pageInitError":
             MessageLookupByLibrary.simpleMessage("หน้าเริ่มต้นข้อผิดพลาด"),
         "paintSeed": MessageLookupByLibrary.simpleMessage("แม่แบบรูปแบบ"),

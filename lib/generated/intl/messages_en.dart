@@ -130,6 +130,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "carefullyOrnaments": MessageLookupByLibrary.simpleMessage("精选饰品en"),
         "carefullyOrnamentsTitle":
             MessageLookupByLibrary.simpleMessage("饰品筛选en"),
+        "cashBalanceOutRange":
+            MessageLookupByLibrary.simpleMessage("可提现余额不在范围内"),
         "changePriceResultNumberNotice": m0,
         "checkBuyerMsgAndWaitBuyerReceive":
             MessageLookupByLibrary.simpleMessage(
