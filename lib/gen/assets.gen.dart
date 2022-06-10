@@ -202,6 +202,10 @@ class $AssetImagesHomeGen {
   /// File path: asset/images/home/recommend.png
   AssetGenImage get recommend =>
       const AssetGenImage('asset/images/home/recommend.png');
+
+  /// File path: asset/images/home/swiperPascalCase.png
+  AssetGenImage get swiperPascalCase =>
+      const AssetGenImage('asset/images/home/swiperPascalCase.png');
 }
 
 class $AssetImagesMyGen {
