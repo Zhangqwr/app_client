@@ -9,6 +9,7 @@ import 'package:cs2go_app/utils/http_proxy.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:rangers_applog_flutter_plugin/rangers_applog_flutter_plugin.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:sp_util/sp_util.dart';
 import 'package:system_proxy/system_proxy.dart';
 
@@ -18,12 +19,17 @@ void main() {
     final end = DateTime.now();
     Log.d(
         '⚠️⚠️本次启动前任务耗时：${end.millisecondsSinceEpoch - start.millisecondsSinceEpoch}毫秒⚠️⚠️');
-    runApp(const MyApp());
+    SentryFlutter.init(
+      (options) {
+        options.dsn =
+            'https://1aec7df440814e82af275b2811c81489@o1282825.ingest.sentry.io/6491997';
+        // Set tracesSampleRate to 1.0 to capture 100% of transactions for performance monitoring.
+        // We recommend adjusting this value in production.
+        options.tracesSampleRate = 1.0;
+      },
+      appRunner: () => runApp(const MyApp()),
+    );
   });
-
-  // _beforeRunApp().then((value) {
-  //   handleError(runApp(const MyApp()));
-  // });
 }
 
 /// 启动app之前的必要初始化工作。注意：
