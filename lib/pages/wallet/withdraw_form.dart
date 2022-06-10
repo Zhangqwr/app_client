@@ -293,7 +293,7 @@ class _WithdrawFormState extends State<WithdrawForm> {
                   style: const TextStyle(color: AppColors.primaryYellow),
                   onTap: () {
                     if (Decimal.parse(userModel.cashBalance)
-                        .compareTo(Decimal.parse(ConfigStore.instance.withdrawMinAmountString))>0
+                        .compareTo(Decimal.parse(ConfigStore.instance.withdrawMinAmountString))>=0
                              &&
                         Decimal.parse(userModel.cashBalance)
                             .compareTo(Decimal.parse(ConfigStore.instance.withdrawMaxAmountString)) <= 0
