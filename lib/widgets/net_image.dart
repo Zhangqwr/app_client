@@ -11,19 +11,33 @@ class NetImage extends StatelessWidget {
   final AssetImage? placeholder;
   final double? width;
   final double? height;
-  final double fontSize;
 
-  const NetImage(
-      {Key? key,
-      this.url,
-      this.corner = 0,
-      this.fit = BoxFit.contain,
-      this.alignment = Alignment.center,
-      this.placeholder,
-      this.width,
-      this.height,
-      this.fontSize = 23})
-      : super(key: key);
+  const NetImage({
+    Key? key,
+    this.url,
+    this.corner = 0,
+    this.fit = BoxFit.contain,
+    this.alignment = Alignment.center,
+    this.placeholder,
+    this.width,
+    this.height,
+  }) : super(key: key);
+
+  Widget _placeholder() {
+    return Container(
+      width: width,
+      height: height,
+      alignment: alignment,
+      decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(corner),
+          image: placeholder != null
+              ? DecorationImage(
+                  image: placeholder!,
+                  fit: fit,
+                )
+              : null),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -47,25 +61,14 @@ class NetImage extends StatelessWidget {
           ),
         ),
         errorWidget: (context, url, error) {
-          return placeholder == null ? Container() : Image(image: placeholder!);
+          return _placeholder();
         },
         placeholder: (context, url) {
-          return placeholder == null ? Container() : Image(image: placeholder!);
+          return _placeholder();
         },
       );
     } else {
-      if (placeholder != null) {
-        return Image(
-          image: placeholder!,
-          width: width,
-          height: height,
-        );
-      } else {
-        return SizedBox(
-          width: width,
-          height: height,
-        );
-      }
+      return _placeholder();
     }
   }
 }

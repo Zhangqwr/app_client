@@ -38,6 +38,7 @@ Future<void> openPaySelectView(
         paymentResp = await BaseNetWork.instance.openapi
             .getPaymentChannelApi()
             .paymentChannelAvailableList(
+                amount: amount,
                 clientType: clientType, businessType: businessType);
     context.hideLoading();
     if (paymentResp.data!.code == 0) {

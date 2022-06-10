@@ -202,6 +202,10 @@ class $AssetImagesHomeGen {
   /// File path: asset/images/home/recommend.png
   AssetGenImage get recommend =>
       const AssetGenImage('asset/images/home/recommend.png');
+
+  /// File path: asset/images/home/swiperPascalCase.png
+  AssetGenImage get swiperPascalCase =>
+      const AssetGenImage('asset/images/home/swiperPascalCase.png');
 }
 
 class $AssetImagesMyGen {
@@ -355,7 +359,7 @@ class AssetGenImage {
     ImageErrorWidgetBuilder? errorBuilder,
     String? semanticLabel,
     bool excludeFromSemantics = false,
-    double? scale = 1.0,
+    double? scale,
     double? width,
     double? height,
     Color? color,
@@ -402,4 +406,6 @@ class AssetGenImage {
   }
 
   String get path => _assetName;
+
+  String get keyName => _assetName;
 }

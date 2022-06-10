@@ -70,6 +70,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
+
     setState(() {
       user = context.read<UserModel>();
     });

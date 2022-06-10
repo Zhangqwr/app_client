@@ -559,6 +559,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       final paymentResp = await BaseNetWork.instance.openapi
           .getPaymentChannelApi()
           .paymentChannelAvailableList(
+            amount: amount,
             clientType: Platform.isAndroid ? 4 : (Platform.isIOS ? 3 : 2),
             businessType: businessType,
           );
