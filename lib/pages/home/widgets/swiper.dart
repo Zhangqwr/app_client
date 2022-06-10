@@ -40,29 +40,21 @@ class _SwiperPageState extends State<SwiperPage> {
       child: swiper_ui.Swiper(
         autoplayDelay: 5000,
         itemBuilder: (BuildContext context, int index) {
-          return ClipRRect(
-            borderRadius: BorderRadius.circular(6), // 圆角半径
-            child: Container(
-              margin: const EdgeInsets.only(
-                left: Dimens.gap15,
-                right: Dimens.gap15,
+          return Container(
+            margin: const EdgeInsets.only(
+              left: Dimens.gap15,
+              right: Dimens.gap15,
+            ),
+            decoration: ShapeDecoration(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(6),
               ),
-              decoration: ShapeDecoration(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(6),
-                ),
-                image: DecorationImage(
-                  image: Assets.images.home.swiperPascalCase.toImageProvider,
-                  fit: BoxFit.cover,
-                ),
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(6), // 圆角半径
-                child: NetImage(
-                  fit: BoxFit.cover,
-                  url: widget.data[index].imageUrl.toString(),
-                ),
-              )
+            ),
+            child: NetImage(
+              url: widget.data[index].imageUrl,
+              placeholder: Assets.images.home.swiperPascalCase.toImageProvider,
+              corner: 6,
+              fit: BoxFit.cover,
             ),
           );
         },

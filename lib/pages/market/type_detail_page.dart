@@ -372,7 +372,6 @@ class _TypeDetailPageState extends State<TypeDetailPage>
                 child: NetImage(
                   url: itemModel.icon,
                   fit: BoxFit.contain,
-                  fontSize: 12,
                 ),
               ),
               SizedBox(
