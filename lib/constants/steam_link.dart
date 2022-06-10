@@ -2,11 +2,11 @@ import 'package:cs2go_app/api/api_config.dart';
 
 abstract class SteamLink {
   /// 登陆入口页
-  static String login = ApiConfig.baseURL + "/api/login/steam";
+  static String login = "${ApiConfig.baseURL}/api/login/steam";
 
   /// 处理登陆页
   static String processLogin =
-      ApiConfig.baseURL + "/api/login/steam/processlogin";
+      "${ApiConfig.baseURL}/api/login/steam/processlogin";
 
   /// steam web登陆页
   static String steamWebLoginPrefix = "https://steamcommunity.com/login/home";

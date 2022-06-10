@@ -5,11 +5,10 @@ import 'package:cs2go_app/pages/stocks/widgets/count_value.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
-import 'package:dio/dio.dart';
 import 'package:openapi/openapi.dart';
 
 typedef SteamInventoryPickerModelChanged = Function(
-    PageSteamInventory inventory);
+    ApiPageSteamInventory inventory);
 
 class SteamInventoryPickerModel
     extends ViewStateRefreshListModel<SteamInventoryWrapper> {
@@ -71,7 +70,7 @@ class SteamInventoryPickerModel
   Future<List<SteamInventoryWrapper>> loadData({int pageNum = 1}) async {
     List<SteamInventoryWrapper> ret = [];
     final api = BaseNetWork.instance.openapi.getSteamInventoryApi();
-    Response<PageSteamInventory> response = await api.getSteamInventory(
+    final response = await api.getSteamInventory(
         marketHashName: filterName,
         page: pageNum,
         size: pageSize,

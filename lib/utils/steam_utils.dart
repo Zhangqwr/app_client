@@ -168,11 +168,14 @@ abstract class SteamUtils {
             ));
         return true;
       } else {
+        if (!result.contains("strError")) {
+          jsonStr = "{\"strError\":\"unknown error\"}";
+        }
         await BaseNetWork.instance.openapi
             .getTradeOfferApi()
             .tradeOfferUploadResponse(
-            tradeUploadResponse: TradeUploadResponse(
-                  (b) => b
+                tradeUploadResponse: TradeUploadResponse(
+              (b) => b
                 ..response = jsonStr
                 ..clientType = 2
                 ..tradeOfferType = tradeOfferType
@@ -183,11 +186,14 @@ abstract class SteamUtils {
     } catch (e) {
       if (e is DioError) {
         String jsonStr = json.encode(e.response?.data);
+        if (!jsonStr.contains("strError")) {
+          jsonStr = "{\"strError\":\"network error\"}";
+        }
         await BaseNetWork.instance.openapi
             .getTradeOfferApi()
             .tradeOfferUploadResponse(
-            tradeUploadResponse: TradeUploadResponse(
-                  (b) => b
+                tradeUploadResponse: TradeUploadResponse(
+              (b) => b
                 ..response = jsonStr
                 ..clientType = 2
                 ..tradeOfferType = tradeOfferType

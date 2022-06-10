@@ -167,6 +167,15 @@ class _MyselfState extends State<Myself> {
 
   // 钱包组件高度
   double walletHeight = 70;
+  UserModel model = UserModel();
+
+  @override
+  void initState() {
+    super.initState();
+    setState(() {
+      model = context.read<UserModel>();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -259,6 +268,12 @@ class _MyselfState extends State<Myself> {
         collapseMode: CollapseMode.pin, //视差效果
         stretchModes: const [StretchMode.zoomBackground],
         background: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Color(0xFFFFDFCF), Color(0xFFF6F7FA)]),
+          ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
@@ -270,12 +285,6 @@ class _MyselfState extends State<Myself> {
               buildWalletWidget(context)
             ],
           ),
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [Color(0xFFFFDFCF), Color(0xFFF6F7FA)]),
-          ),
         ),
       ),
     );
@@ -283,7 +292,6 @@ class _MyselfState extends State<Myself> {
 
   /// 创建用户基本信息视图。包含头像、昵称
   Widget buildBaseInfoWidget(BuildContext context) {
-    var model = context.read<UserModel>();
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       height: avatarHeight,
@@ -292,62 +300,6 @@ class _MyselfState extends State<Myself> {
           Expanded(
             child: Visibility(
               visible: model.hasUser,
-              // 已登录视图
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Gaps.vGap10,
-                  Text(
-                    model.showName,
-                    softWrap: false,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                        fontSize: Dimens.font18, fontWeight: FontWeight.bold),
-                  ),
-                  Gaps.vGap5,
-
-                  /// sh用，tf暂时无需sh
-                  (false &&
-                          (!model.hasUser ||
-                              model.user!.id == 27 ||
-                              model.user!.id == 30))
-                      ? Container()
-                      : CustomGestureDetector(
-                          onTap: () {
-                            NavigatorUtils.pushNamed(
-                                context, RouteName.myWallet);
-                          },
-                          child: Row(
-                            children: [
-                              Text(
-                                model.allBalance.insertSymbolAtStart(),
-                                softWrap: false,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(fontSize: 19),
-                              ),
-                              const SizedBox(
-                                width: 20,
-                              ),
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 14, vertical: 2),
-                                decoration: const BoxDecoration(
-                                  color: AppColors.color000,
-                                  borderRadius:
-                                      BorderRadius.all(Radius.circular(30)),
-                                ),
-                                child: Text(
-                                  S.current.walletOrderRecharge,
-                                  style: TextStyle(
-                                      color: AppColors.fromHex('0xFE9B32'),
-                                      fontSize: 14),
-                                ),
-                              )
-                            ],
-                          ),
-                        )
-                ],
-              ),
               // 未登录视图
               replacement: Column(
                 children: [
@@ -366,6 +318,59 @@ class _MyselfState extends State<Myself> {
                         },
                       )
                     ],
+                  )
+                ],
+              ),
+              // 已登录视图
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Gaps.vGap10,
+                  Text(
+                    model.showName,
+                    softWrap: false,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                        fontSize: Dimens.font18, fontWeight: FontWeight.bold),
+                  ),
+                  Gaps.vGap5,
+                  CustomGestureDetector(
+                    onTap: () {
+                      NavigatorUtils.pushNamed(context, RouteName.myWallet)
+                          .then((value) {
+                        defaultUserModel.refreshUserInfo();
+                        setState(() {
+                          model = context.read<UserModel>();
+                        });
+                      });
+                    },
+                    child: Row(
+                      children: [
+                        Text(
+                          model.allBalance.insertSymbolAtStart(),
+                          softWrap: false,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(fontSize: 19),
+                        ),
+                        const SizedBox(
+                          width: 20,
+                        ),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 14, vertical: 2),
+                          decoration: const BoxDecoration(
+                            color: AppColors.color000,
+                            borderRadius: BorderRadius.all(Radius.circular(30)),
+                          ),
+                          child: Text(
+                            S.current.walletOrderRecharge,
+                            style: TextStyle(
+                                color: AppColors.fromHex('0xFE9B32'),
+                                fontSize: 14),
+                          ),
+                        )
+                      ],
+                    ),
                   )
                 ],
               ),
@@ -447,6 +452,7 @@ class _MyselfState extends State<Myself> {
       required String subtitle,
       required GestureTapCallback onTap}) {
     return CustomGestureDetector(
+      onTap: onTap,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -468,7 +474,6 @@ class _MyselfState extends State<Myself> {
           ),
         ],
       ),
-      onTap: onTap,
     );
   }
 
@@ -500,7 +505,13 @@ class _MyselfState extends State<Myself> {
                 ? Assets.images.my.iconMenuSteamSet
                 : Assets.images.my.iconMenuSteamSetWarn,
             command: (BuildContext context) {
-              NavigatorUtils.pushNamed(context, RouteName.steamSetting);
+              NavigatorUtils.push(context, const SteamSettingPageRoute())
+                  .then((value) {
+                defaultUserModel.refreshUserInfo();
+                setState(() {
+                  model = context.read<UserModel>();
+                });
+              });
             },
           );
           break;
@@ -540,6 +551,7 @@ class _MyselfState extends State<Myself> {
     final realMenu = transformMenuMeta(menu);
     return CustomGestureDetector(
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
         children: [
           Image(
             image: realMenu.icon.toImageProvider,
@@ -555,7 +567,6 @@ class _MyselfState extends State<Myself> {
             ),
           )
         ],
-        mainAxisAlignment: MainAxisAlignment.start,
       ),
       onTap: () {
         if (realMenu.command != null) {

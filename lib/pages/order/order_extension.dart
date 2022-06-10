@@ -117,6 +117,9 @@ extension OrderExtension on Order {
             : OrderStatusTips(hintLabel: S.current.waitBuyerPay);
       case OrderStatusEnum.waitSend:
       case OrderStatusEnum.waitReceive:
+        if (isWaitingCheck) {
+          return OrderStatusTips(hintLabel: S.current.pleaseWaitOfferCheck);
+        }
         if (isBuyer) {
           /// 买家状态
           final status = getOrderBuyerStatus(receiverStatus);

@@ -181,7 +181,7 @@ class MockSimpleDialog extends StatelessWidget {
 
     /// 改变盒子大小看这里
     double width = MediaQuery.of(context).size.width * 0.85;
-    double maxHeight = MediaQuery.of(context).size.width * 0.65;
+    double maxHeight = MediaQuery.of(context).size.height * 0.65;
     Widget dialogChild = ConstrainedBox(
       constraints: BoxConstraints(
         maxWidth: width,

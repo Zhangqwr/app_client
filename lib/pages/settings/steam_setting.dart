@@ -488,25 +488,11 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
   Widget build(BuildContext context) {
     final model = context.read<UserModel>();
 
-    return WillPopScope(
-      child: Scaffold(
-        backgroundColor: Colors.white,
-        key: scaffoldKey,
-        appBar:
-            widget.buildAppbar(context, S.current.mineMenuItemTitleSteamSet),
-        body: buildBody(context, model),
-      ),
-      onWillPop: () async {
-        context.showLoading();
-        try {
-          await model.refreshUserInfo();
-          context.hideLoading();
-          return true;
-        } catch (_) {
-          context.hideLoading();
-          return true;
-        }
-      },
+    return Scaffold(
+      backgroundColor: Colors.white,
+      key: scaffoldKey,
+      appBar: widget.buildAppbar(context, S.current.mineMenuItemTitleSteamSet),
+      body: buildBody(context, model),
     );
   }
 

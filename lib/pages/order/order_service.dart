@@ -39,9 +39,12 @@ abstract class OrderService {
 
   /// 发送报价。
   /// 使用之前先通过[prepareSendingTradeOffer]获取参数
-  static Future<bool> sendOrderTradeOffer(
-      String orderId, TradeOfferRequest metaData) {
+  static Future<bool> sendOrderTradeOffer({
+    required String orderId,
+    required TradeOfferRequest metaData,
+    required bool isBuy,
+  }) {
     return SteamUtils.sendSteamTradeOfferByRequest(
-        orderId.split(','), 1, metaData);
+        orderId.split(','), isBuy ? 1 : 2, metaData);
   }
 }

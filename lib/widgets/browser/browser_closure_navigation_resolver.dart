@@ -10,9 +10,6 @@ typedef BrowserClosureNavigationResolve = FutureOr<NavigationDecision> Function(
     BuildContext context);
 
 class BrowserClosureNavigationResolver implements BrowserNavigationResolver {
-  @override
-  BrowserNavigationResolverListener? listener;
-
   final BrowserClosureNavigationResolve resolver;
 
   BrowserClosureNavigationResolver({required this.resolver});

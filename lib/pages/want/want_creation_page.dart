@@ -14,7 +14,6 @@ import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart'
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 
 /// 发起求购页面

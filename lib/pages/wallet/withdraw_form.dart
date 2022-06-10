@@ -23,6 +23,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:openapi/openapi.dart';
+import 'package:decimal/decimal.dart';
 
 typedef WithdrawFormValueChanged = Function(double amount, UserModel user);
 
@@ -43,6 +44,28 @@ class _WithdrawFormState extends State<WithdrawForm> {
 
   // Bank? currentBank;
   late Future<List<Bank>> _futureBankList;
+  Decimal serviceFeeRate = Decimal.parse("0.01");
+  Decimal withdrawMinFee = Decimal.parse("2");
+  UserModel userModel = UserModel();
+
+  bool validateForm() {
+    bool rs = false;
+
+    /// 验证提现金额和收款账号
+    rs = _amountController.text.isNotEmpty &&
+        Decimal.parse(_amountController.text).compareTo(Decimal.zero) > 0 &&
+        userModel.user!.bankCardNumber != null &&
+        Decimal.parse(_amountController.text).compareTo(
+                Decimal.parse(ConfigStore.instance.withdrawMinAmountString)) >=
+            0 &&
+        Decimal.parse(_amountController.text).compareTo(
+                Decimal.parse(ConfigStore.instance.withdrawMaxAmountString)) <=
+            0 &&
+        Decimal.parse(userModel.cashBalance)
+                .compareTo(Decimal.parse(_amountController.text)) >
+            0;
+    return rs;
+  }
 
   @override
   void initState() {
@@ -50,6 +73,12 @@ class _WithdrawFormState extends State<WithdrawForm> {
     _futureBankList = _getBankList();
     _amountController.addListener(() {
       setState(() {});
+    });
+    setState(() {
+      serviceFeeRate = Decimal.parse(ConfigStore.instance.withdrawRateString);
+      withdrawMinFee =
+          Decimal.parse(ConfigStore.instance.withdrawRateMinFeeString);
+      userModel = defaultUserModel;
     });
   }
 
@@ -75,12 +104,11 @@ class _WithdrawFormState extends State<WithdrawForm> {
     }
   }
 
-  Widget buildBankCard(
-      BuildContext context, UserModel user, List<Bank> bankList) {
+  Widget buildBankCard(BuildContext context, List<Bank> bankList) {
     Bank? currentBank;
-    if (user.user!.bankCardNumber != null) {
+    if (userModel.user!.bankCardNumber != null) {
       for (var element in bankList) {
-        if (element.id == user.user!.bankId) {
+        if (element.id == userModel.user!.bankId) {
           currentBank = element;
         }
       }
@@ -108,7 +136,8 @@ class _WithdrawFormState extends State<WithdrawForm> {
               color: '#424242',
               size: 12,
             )),
-        title: Text(bankName + "(${user.user!.bankCardNumber!.substring(6)})",
+        title: Text(
+            "$bankName(${userModel.user!.bankCardNumber!.length >= 6 ? userModel.user!.bankCardNumber!.substring(6) : "***"})",
             style: const TextStyle(
               fontSize: 12,
               color: Colors.black,
@@ -117,12 +146,20 @@ class _WithdrawFormState extends State<WithdrawForm> {
             height: 30, width: 30, child: NetImage(url: currentBank.icon)),
         onTap: () {
           NavigatorUtils.push(
-              context, AddBankCardPageRoute(type: 2, bankList: bankList));
+                  context, AddBankCardPageRoute(type: 2, bankList: bankList))
+              .then((value) {
+            userModel.refreshUserInfo();
+            setState(() {
+              userModel = defaultUserModel;
+            });
+          });
         },
       );
     } else {
       return Row(children: [
         Flexible(
+          flex: 5,
+          fit: FlexFit.tight,
           child: SelectableText(
             S.current.pleaseAdd + S.current.withdrawIncomeAccount,
             style: const TextStyle(
@@ -130,30 +167,69 @@ class _WithdrawFormState extends State<WithdrawForm> {
               fontSize: 15,
             ),
             onTap: () {
-              NavigatorUtils.push(
-                  context, AddBankCardPageRoute(type: 1, bankList: bankList));
+              NavigatorUtils.push(context,
+                      AddBankCardPageRoute(type: 1, bankList: bankList))
+                  .then((value) {
+                userModel.refreshUserInfo();
+                setState(() {
+                  userModel = defaultUserModel;
+                });
+              });
             },
           ),
-          flex: 5,
-          fit: FlexFit.tight,
         ),
         Flexible(
+          flex: 1,
+          fit: FlexFit.tight,
           child: IconFont(
             IconNames.icon_details,
             color: '#424242',
             size: 12,
           ),
-          flex: 1,
-          fit: FlexFit.tight,
         ),
       ]);
     }
+  }
+
+  String calServiceFee(String? moneyStr, Decimal rate) {
+    if (moneyStr == null || moneyStr.isEmpty) {
+      return "0.00";
+    }
+    Decimal money = Decimal.parse(moneyStr);
+    Decimal fee = money * rate;
+    if (fee < withdrawMinFee) {
+      fee = withdrawMinFee;
+    }
+
+    /// 精度处理：保留两位小数，第3位小数之后大于0则第二位小数+1
+    int dotIndex = fee.toString().lastIndexOf(".");
+    if (dotIndex >= 0) {
+      String fee1 = fee.toString().substring(0, dotIndex + 3);
+      if ((Decimal.parse(fee.toString()) - Decimal.parse(fee1))
+              .compareTo(Decimal.zero) >
+          0) {
+        fee = Decimal.parse(fee1) + Decimal.parse("0.01");
+      }
+    }
+
+    String feeStr = fee.toStringAsFixed(2);
+    return feeStr;
   }
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
+        Container(
+            margin: const EdgeInsets.only(top: 0),
+            child: Row(children: [
+              AppButton.positive(
+                height: 42,
+                alignment: Alignment.center,
+                text: S.current.bankCard,
+                onPressed: () async {},
+              ),
+            ])),
         WithdrawFormItem(
             left: WithdrawFormItemTitle(
               S.current.withdrawAmount,
@@ -163,11 +239,16 @@ class _WithdrawFormState extends State<WithdrawForm> {
                   flex: 6,
                   fit: FlexFit.tight,
                   child: PriceTextField(
-                      min: ConfigStore.instance.withdrawMinAmount
-                          .toStringAsFixed(0),
-                      max: ConfigStore.instance.withdrawMaxAmount
-                          .toStringAsFixed(0),
+                      min: "0.00",
+                      max: Decimal.parse(userModel.cashBalance).compareTo(
+                                  Decimal.parse(ConfigStore
+                                      .instance.withdrawMaxAmountString)) <
+                              0
+                          ? userModel.cashBalance
+                          : ConfigStore.instance.withdrawMaxAmount
+                              .toStringAsFixed(0),
                       editingController: _amountController,
+                      keepEmptyValue: true,
                       builder: (
                         BuildContext context,
                         TextEditingController? editingController,
@@ -182,12 +263,12 @@ class _WithdrawFormState extends State<WithdrawForm> {
                           keyboardType: const TextInputType.numberWithOptions(
                               signed: false, decimal: false),
                           style: const TextStyle(
-                            color: Colors.black,
+                            color: AppColors.primaryYellow,
                             fontSize: 15,
                           ),
                           decoration: InputDecoration(
                             hintText: S.current.maxWithdraw +
-                                widget.user.cashBalance
+                                userModel.cashBalance
                                     .toString()
                                     .insertSymbolAtStart(),
                             hintMaxLines: 1,
@@ -196,38 +277,38 @@ class _WithdrawFormState extends State<WithdrawForm> {
                         );
                       })),
               Flexible(
+                flex: 2,
+                fit: FlexFit.tight,
                 child: SelectableText(
                   S.current.all,
                   style: const TextStyle(color: AppColors.primaryYellow),
                   onTap: () {
-                    _amountController.text = widget.user.cashBalance;
+                    if (double.parse(userModel.cashBalance) >=
+                            ConfigStore.instance.withdrawMinAmount &&
+                        double.parse(userModel.cashBalance) <=
+                            ConfigStore.instance.withdrawMaxAmount) {
+                      _amountController.text = userModel.cashBalance;
+                    } else {
+                      toastInfo(S.current.cashBalanceOutRange);
+                    }
                   },
                 ),
-                flex: 2,
-                fit: FlexFit.tight,
               ),
             ])),
         Container(
-            margin: const EdgeInsets.only(top: 20),
-            child: Row(children: [
-              AppButton.positive(
-                height: 42,
-                alignment: Alignment.center,
-                text: S.current.bankCard,
-                onPressed: () async {},
+            margin: const EdgeInsets.only(top: 0, bottom: 0),
+            child: WithdrawFormItem(
+              left: WithdrawFormItemTitle(
+                S.current.estimatedWithdraw,
               ),
-              Container(
-                margin: const EdgeInsets.only(left: 20),
-                child: AppButton.negative(
-                  height: 42,
-                  alignment: Alignment.center,
-                  text: S.current.pleaseWaitForComming,
-                  onPressed: () async {},
-                ),
+              right: Text(
+                calServiceFee(_amountController.text, serviceFeeRate)
+                    .insertSymbolAtStart(),
+                style: const TextStyle(color: AppColors.primaryYellow),
               ),
-            ])),
+            )),
         Container(
-            margin: const EdgeInsets.only(top: 20, bottom: 20),
+            margin: const EdgeInsets.only(top: 0, bottom: 0),
             child: WithdrawFormItem(
               left: WithdrawFormItemTitle(
                 S.current.withdrawIncomeAccount,
@@ -235,11 +316,11 @@ class _WithdrawFormState extends State<WithdrawForm> {
               right: StateFutureBuilder<List<Bank>>(
                 future: _futureBankList,
                 builder: (BuildContext context, List<Bank> data) {
-                  return buildBankCard(context, widget.user, data);
+                  return buildBankCard(context, data);
                 },
                 errorWidgetBuilder: (BuildContext context, Object error) {
                   return SelectableText(
-                    error.asErrorString() + "," + S.current.pleaseRetry,
+                    "${error.asErrorString()},${S.current.pleaseRetry}",
                     onTap: () {
                       setState(() {
                         _futureBankList = _getBankList();
@@ -251,19 +332,22 @@ class _WithdrawFormState extends State<WithdrawForm> {
             )),
         AppButton.positive(
           height: 42,
+          enabled: validateForm(),
           alignment: Alignment.center,
-          text: S.of(context).commonBtnTitleConfirm,
+          text: S.of(context).confirmToWithdraw,
           onPressed: () async {
             await context.hideKeyboard();
+            if (!validateForm()) {
+              // toastInfo("");
+              return;
+            }
             context.showLoading();
             try {
               final api = BaseNetWork.instance.openapi.getAccountApi();
-
-              Response<PackBool> resp = await api.withdraw(
-                  amount: (double.parse(_amountController.text) * 100).toInt());
+              Response<PackBool> resp =
+                  await api.withdraw(amount: _amountController.text);
 
               /// 弹窗提示
-
               final checker = RequirementChecker.only(items: [
                 RequirementItem.account,
                 RequirementItem.cashBalance,
@@ -281,14 +365,10 @@ class _WithdrawFormState extends State<WithdrawForm> {
                 toastInfo(S.current.submittedAndWillTransferredAfterDays(5));
               }
 
-              /// 延迟3秒确保更新余额
-              // Timer(const Duration(milliseconds: 3000), () async {
-              await widget.user.refreshUserInfo();
-              widget.onChanged(
-                  double.parse(_amountController.text), widget.user);
+              await userModel.refreshUserInfo();
+              widget.onChanged(double.parse(_amountController.text), userModel);
               _amountController.clear();
               context.hideLoading();
-              // });
             } catch (e) {
               context.hideLoading();
               toastInfo(e.asErrorString());

@@ -62,4 +62,7 @@ abstract class ServerErrorCode {
 
   /// 求购不存在
   static int wantNotExist = 40002;
+
+  /// 订单不存在
+  static int orderNotExist = 41003;
 }

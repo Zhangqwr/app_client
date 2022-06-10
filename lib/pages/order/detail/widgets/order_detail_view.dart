@@ -167,10 +167,10 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
 
   /// 待发报价的需要发报价
   _deliverOrder(Order order) async {
-    final success = await sendTradeOfferForOrder(order.orderId, false);
-    if (success) {
-      _reloadOrder();
-    }
+    await sendTradeOfferForOrder(order.orderId, false);
+
+    /// 发送报价之后，不管结果如何都刷新一次订单信息
+    _reloadOrder();
   }
 
   /// 确认令牌。只提醒

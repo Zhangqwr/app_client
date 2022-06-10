@@ -28,8 +28,8 @@ class _ChangeNickNamePageState extends State<ChangeNickNamePage> {
   void initState() {
     super.initState();
 
-    var _userModel = Provider.of<UserModel>(context, listen: false);
-    lastedNickName = _userModel.showName;
+    var userModel = Provider.of<UserModel>(context, listen: false);
+    lastedNickName = userModel.showName;
     _textFieldController = TextEditingController(text: lastedNickName);
   }
 

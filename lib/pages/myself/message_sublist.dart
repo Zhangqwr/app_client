@@ -11,7 +11,6 @@ import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
@@ -22,8 +21,7 @@ class MessageSublistModel extends ViewStateRefreshListModel<MessagePush> {
   @override
   Future<List<MessagePush>> loadData({int pageNum = 1}) async {
     final api = BaseNetWork.instance.openapi.getMeApi();
-    Response<PageMessagePush> resp =
-        await api.messages(page: pageNum, size: pageSize);
+    final resp = await api.messages(page: pageNum, size: pageSize);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();
     }
@@ -145,7 +143,7 @@ class _MessageSublistPageState extends State<MessageSublistPage>
           ),
           Gaps.vGap8,
           Text(
-            item.modifyTime.formattedByYYYYMMDDHHMM,
+            item.createTime.formattedByYYYYMMDDHHMM,
             style: TextStyle(color: AppColors.color999, fontSize: 20.customFit),
           ),
         ],

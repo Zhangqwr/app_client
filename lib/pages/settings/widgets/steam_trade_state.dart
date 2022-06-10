@@ -25,13 +25,13 @@ class SteamTradeState extends StatelessWidget {
           IconFont(IconNames.icon_normal, size: 11, color: '#fff'),
           Container(
             width: 120.w,
-            margin: const EdgeInsets.only(left:Dimens.gap4),
-            child:Text(
+            margin: const EdgeInsets.only(left: Dimens.gap4),
+            child: Text(
               type == SteamTradeStateType.normal
                   ? S.current.normalTransaction
                   : (type == SteamTradeStateType.error
-                  ? S.current.noneTransaction
-                  : ""),
+                      ? S.current.noneTransaction
+                      : ""),
               style: const TextStyle(
                 fontSize: 12,
                 color: Colors.white,

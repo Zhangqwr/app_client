@@ -92,7 +92,7 @@ class _CustomRefreshNeedLoginFooterState
   }
 
   @override
-  Future endLoading() {
+  Future<Duration> endLoading() {
     // TODO: implement endLoading
     return Future.delayed(widget.completeDuration);
   }

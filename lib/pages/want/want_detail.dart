@@ -20,7 +20,6 @@ import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/safe_area_bottom_single_button.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
@@ -31,7 +30,7 @@ class WantDetailModel extends ViewStateRefreshListModel<Order> {
   @override
   Future<List<Order>> loadData({int pageNum = 1}) async {
     final api = BaseNetWork.instance.openapi.getOrderApi();
-    Response<PageOrder> resp = await api.wantedOrderLog(
+    final resp = await api.wantedOrderLog(
         wantedId: wantedId, page: pageNum, size: pageSize);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();

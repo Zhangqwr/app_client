@@ -53,5 +53,5 @@ class LoginExpiredInterceptor extends Interceptor {
   }
 }
 
-late final LoginExpiredInterceptor loginExpiredInterceptor =
+final LoginExpiredInterceptor loginExpiredInterceptor =
     LoginExpiredInterceptor();
