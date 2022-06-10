@@ -1,5 +1,6 @@
 import UIKit
 import Flutter
+import RangersAppLog
 
 @UIApplicationMain
 @objc class AppDelegate: FlutterAppDelegate {
@@ -16,5 +17,13 @@ import Flutter
     }
     override func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
         return .portrait;
+    }
+    
+    override func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any] = [:]) -> Bool {
+        // 参数APPID: 参考2.1节获取
+        if(BDAutoTrackSchemeHandler.shared().handle(url, appID: "340133", scene: nil)) {
+           return true
+        }
+        return false
     }
 }

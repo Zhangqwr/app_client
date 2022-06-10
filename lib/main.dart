@@ -31,8 +31,16 @@ void main() {
 Future<void> _beforeRunApp() async {
   WidgetsFlutterBinding.ensureInitialized();
   try {
+    // 初始化SDK
+    String appId = '340133'; // appId
+    String channel = 'local_test'; // 填写App下载/分发渠道，例如iOS一般是'App Store'
+    bool enableEncrypt = true; // 加密开关
+    bool enableDebugLog = false; // 原生端日志开关
+    bool enableAB = false; // AB测试
+    String? host = null; // SaaS版本使用默认的数据上送地址
+
     RangersApplogFlutterPlugin.initRangersAppLog(
-        "340133", "local_test", true, true, true, null);
+        appId, channel, enableAB, enableEncrypt, enableDebugLog, host);
   } on Exception {
     Log.d("rangers app log init error");
   }

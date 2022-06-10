@@ -38,7 +38,14 @@ target 'Runner' do
 
   flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
 
-  pod 'RangersAppLog', '~> 6.3.2', :subspecs => ['Core', 'Log', 'Host/CN']  # 中国区上报
+  pod 'RangersAppLog', '~> 6.3.2',
+  :subspecs => [
+  'Host/CN', #SaaS版本需引入，私有化版本无需引入
+  'Core',
+  'UITracker',
+  'OneKit',
+  'Log',  #无需圈选和实时埋点检测可以移除
+  ]  # 中国区上报
 end
 
 post_install do |installer|
