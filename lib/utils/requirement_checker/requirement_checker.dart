@@ -35,6 +35,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:openapi/openapi.dart';
 
+import '../../dialogs/too_much_withdraw_dialog.dart';
+
 part './items/accessory_want_buffer_checker.dart';
 part './items/account_checker.dart';
 part './items/balance_checker.dart';
@@ -45,6 +47,7 @@ part './items/login_checker.dart';
 part './items/market_not_exist_checker.dart';
 part './items/offer_checker.dart';
 part './items/order_buffer_checker.dart';
+part './items/withdraw_buffer_checker.dart';
 part './items/payment_buffer_checker.dart';
 part './items/requirement_item_checker.dart';
 part './items/shop_checker.dart';

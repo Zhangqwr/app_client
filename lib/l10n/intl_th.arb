@@ -566,5 +566,6 @@
   "saveFailed":"บันทึกไม่สำเร็จ",
   "imageLoadingFailed":"โหลดรูปภาพไม่สำเร็จ",
   "pageErrorRetryOrNot":"เกิดข้อผิดพลาดในการโหลดหน้า  อยากลองอีกครั้งหรือ",
-  "cashBalanceOutRange":"ยอดที่ถอนได้ไม่อยู่ในช่วง"
+  "cashBalanceOutRange":"ยอดที่ถอนได้ไม่อยู่ในช่วง",
+  "tooManyWithdraw":"ถึงจำนวนการถอนสูงสุดในวันนั้นแล"
 }

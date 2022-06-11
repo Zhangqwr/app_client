@@ -202,7 +202,7 @@ class _WithdrawFormState extends State<WithdrawForm> {
 
   String calServiceFee(String? moneyStr, Decimal rate) {
     if (moneyStr == null || moneyStr.isEmpty) {
-      return "0.00";
+      return "0";
     }
     Decimal money = Decimal.parse(moneyStr);
     Decimal fee = money * rate;
@@ -210,18 +210,18 @@ class _WithdrawFormState extends State<WithdrawForm> {
       fee = withdrawMinFee;
     }
 
-    /// 精度处理：保留两位小数，第3位小数之后大于0则第二位小数+1
+    /// 精度处理：保留0位小数，第1位小数之后大于0则第个位小数+1
     int dotIndex = fee.toString().lastIndexOf(".");
     if (dotIndex >= 0) {
-      String fee1 = fee.toString().substring(0, dotIndex + 3);
+      String fee1 = fee.toString().substring(0, dotIndex);
       if ((Decimal.parse(fee.toString()) - Decimal.parse(fee1))
           .compareTo(Decimal.zero) >
           0) {
-        fee = Decimal.parse(fee1) + Decimal.parse("0.01");
+        fee = Decimal.parse(fee1) + Decimal.parse("1");
       }
     }
 
-    String feeStr = fee.toStringAsFixed(2);
+    String feeStr = fee.toStringAsFixed(0);
     return feeStr;
   }
 
@@ -370,6 +370,7 @@ class _WithdrawFormState extends State<WithdrawForm> {
               /// 弹窗提示
               final checker = RequirementChecker.only(items: [
                 RequirementItem.account,
+                RequirementItem.withdrawCountBuffer,
                 RequirementItem.cashBalance,
               ]);
               final processor = await checker.check(response: resp);
