@@ -155,14 +155,16 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       required String currency}) async {
     /// 购买权限
     final haveBuyPermission = await _checkIfHaveBuyPermission();
-    context.hideLoading();
+
     if (!haveBuyPermission) {
+      context.hideLoading();
       return;
     }
 
     /// 支付方式
     final payArgs = await _choosePayment(price.toString(), 2);
     if (payArgs == null) {
+      context.hideLoading();
       return;
     }
 
@@ -170,6 +172,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     if (payArgs.function == "callBalancePay") {
       final balanceEnough = await _checkIfBalanceEnough(payArgs, price);
       if (!balanceEnough) {
+        context.hideLoading();
         return;
       }
     }
@@ -234,7 +237,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
                   .then((data) async {
                 /// 支付成功回调
                 context.hideLoading();
-                if ((data as String).isNotEmpty) {
+                if (data !=null && (data as String).isNotEmpty) {
                   eventBusUtil.emit(
                     BuySuccessEvent(
                         isDQF: false, orderId: ret, appAsset: asset),
@@ -559,6 +562,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       final paymentResp = await BaseNetWork.instance.openapi
           .getPaymentChannelApi()
           .paymentChannelAvailableList(
+            amount: amount,
             clientType: Platform.isAndroid ? 4 : (Platform.isIOS ? 3 : 2),
             businessType: businessType,
           );

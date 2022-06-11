@@ -1,7 +1,10 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/extensions/asset_gen_image.dart';
+import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/pages/browser/message_handler/page_switcher.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_swiper/flutter_swiper.dart';
 import 'package:flutter_swiper/flutter_swiper.dart' as swiper_ui;
@@ -35,25 +38,23 @@ class _SwiperPageState extends State<SwiperPage> {
     return AspectRatio(
       aspectRatio: 375.0 / 160.0,
       child: swiper_ui.Swiper(
+        autoplayDelay: 5000,
         itemBuilder: (BuildContext context, int index) {
-          return ClipRRect(
-            borderRadius: BorderRadius.circular(6), // 圆角半径
-            // 斜切角形状示例
-            child: Container(
-              margin: const EdgeInsets.only(
-                left: Dimens.gap15,
-                right: Dimens.gap15,
+          return Container(
+            margin: const EdgeInsets.only(
+              left: Dimens.gap15,
+              right: Dimens.gap15,
+            ),
+            decoration: ShapeDecoration(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(6),
               ),
-              decoration: ShapeDecoration(
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(6)),
-                image: DecorationImage(
-                  fit: BoxFit.cover,
-                  image: NetworkImage(
-                    widget.data[index].imageUrl.toString(),
-                  ),
-                ),
-              ),
+            ),
+            child: NetImage(
+              url: widget.data[index].imageUrl,
+              placeholder: Assets.images.home.swiperPascalCase.toImageProvider,
+              corner: 6,
+              fit: BoxFit.cover,
             ),
           );
         },

@@ -406,7 +406,6 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                               height: itemIconHeight,
                               url: model.icon,
                               fit: BoxFit.contain,
-                              fontSize: 12,
                             ),
                           Expanded(
                             child: Text(

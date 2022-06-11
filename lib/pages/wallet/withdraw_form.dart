@@ -14,6 +14,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
+import 'package:cs2go_app/utils/utils.dart';
 import 'package:cs2go_app/widgets/button/button.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
@@ -24,6 +25,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:openapi/openapi.dart';
 import 'package:decimal/decimal.dart';
+import 'package:cs2go_app/utils/screen.dart';
 
 typedef WithdrawFormValueChanged = Function(double amount, UserModel user);
 
@@ -56,14 +58,11 @@ class _WithdrawFormState extends State<WithdrawForm> {
         Decimal.parse(_amountController.text).compareTo(Decimal.zero) > 0 &&
         userModel.user!.bankCardNumber != null &&
         Decimal.parse(_amountController.text).compareTo(
-                Decimal.parse(ConfigStore.instance.withdrawMinAmountString)) >=
-            0 &&
+                Decimal.parse(ConfigStore.instance.withdrawMinAmountString)) >= 0 &&
         Decimal.parse(_amountController.text).compareTo(
-                Decimal.parse(ConfigStore.instance.withdrawMaxAmountString)) <=
-            0 &&
+                Decimal.parse(ConfigStore.instance.withdrawMaxAmountString)) <= 0 &&
         Decimal.parse(userModel.cashBalance)
-                .compareTo(Decimal.parse(_amountController.text)) >
-            0;
+                .compareTo(Decimal.parse(_amountController.text)) >= 0;
     return rs;
   }
 
@@ -191,9 +190,19 @@ class _WithdrawFormState extends State<WithdrawForm> {
     }
   }
 
-  String calServiceFee(String? moneyStr, Decimal rate) {
+  String estimatedWithdrawAmount(String? moneyStr, String feeStr) {
     if (moneyStr == null || moneyStr.isEmpty) {
       return "0.00";
+    }
+    Decimal money = Decimal.parse(moneyStr);
+    Decimal fee = Decimal.parse(feeStr);
+
+    return (money-fee).toString();
+  }
+
+  String calServiceFee(String? moneyStr, Decimal rate) {
+    if (moneyStr == null || moneyStr.isEmpty) {
+      return "0";
     }
     Decimal money = Decimal.parse(moneyStr);
     Decimal fee = money * rate;
@@ -201,18 +210,18 @@ class _WithdrawFormState extends State<WithdrawForm> {
       fee = withdrawMinFee;
     }
 
-    /// 精度处理：保留两位小数，第3位小数之后大于0则第二位小数+1
+    /// 精度处理：保留0位小数，第1位小数之后大于0则第个位小数+1
     int dotIndex = fee.toString().lastIndexOf(".");
     if (dotIndex >= 0) {
-      String fee1 = fee.toString().substring(0, dotIndex + 3);
+      String fee1 = fee.toString().substring(0, dotIndex);
       if ((Decimal.parse(fee.toString()) - Decimal.parse(fee1))
-              .compareTo(Decimal.zero) >
+          .compareTo(Decimal.zero) >
           0) {
-        fee = Decimal.parse(fee1) + Decimal.parse("0.01");
+        fee = Decimal.parse(fee1) + Decimal.parse("1");
       }
     }
 
-    String feeStr = fee.toStringAsFixed(2);
+    String feeStr = fee.toStringAsFixed(0);
     return feeStr;
   }
 
@@ -283,10 +292,12 @@ class _WithdrawFormState extends State<WithdrawForm> {
                   S.current.all,
                   style: const TextStyle(color: AppColors.primaryYellow),
                   onTap: () {
-                    if (double.parse(userModel.cashBalance) >=
-                            ConfigStore.instance.withdrawMinAmount &&
-                        double.parse(userModel.cashBalance) <=
-                            ConfigStore.instance.withdrawMaxAmount) {
+                    if (Decimal.parse(userModel.cashBalance)
+                        .compareTo(Decimal.parse(ConfigStore.instance.withdrawMinAmountString))>=0
+                             &&
+                        Decimal.parse(userModel.cashBalance)
+                            .compareTo(Decimal.parse(ConfigStore.instance.withdrawMaxAmountString)) <= 0
+                            ) {
                       _amountController.text = userModel.cashBalance;
                     } else {
                       toastInfo(S.current.cashBalanceOutRange);
@@ -301,11 +312,20 @@ class _WithdrawFormState extends State<WithdrawForm> {
               left: WithdrawFormItemTitle(
                 S.current.estimatedWithdraw,
               ),
-              right: Text(
-                calServiceFee(_amountController.text, serviceFeeRate)
-                    .insertSymbolAtStart(),
-                style: const TextStyle(color: AppColors.primaryYellow),
-              ),
+              right: Row(children:[
+                Text(
+                  estimatedWithdrawAmount(_amountController.text, calServiceFee(_amountController.text, serviceFeeRate))
+                      .toString()
+                      .insertSymbolAtStart(),
+                  style: const TextStyle(color: AppColors.primaryYellow),
+                ),
+                Text(
+                  "("+S.current.serviceCharge+calServiceFee(_amountController.text, serviceFeeRate)
+                      .insertSymbolAtStart()+")",
+                  style: TextStyle(color: Colors.grey, fontSize: duSetFontSize(24)),
+                ),
+    ]),
+              
             )),
         Container(
             margin: const EdgeInsets.only(top: 0, bottom: 0),
@@ -350,6 +370,7 @@ class _WithdrawFormState extends State<WithdrawForm> {
               /// 弹窗提示
               final checker = RequirementChecker.only(items: [
                 RequirementItem.account,
+                RequirementItem.withdrawCountBuffer,
                 RequirementItem.cashBalance,
               ]);
               final processor = await checker.check(response: resp);

@@ -11,7 +11,7 @@ description: CS2GO饰品交易平台
 # In iOS, build-name is used as CFBundleShortVersionString while build-number used as CFBundleVersion.
 # Read more about iOS versioning at
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
-version: 1.0.2+4
+version: 1.0.2+5
 publish_to: none
 
 environment:
@@ -22,6 +22,7 @@ dependencies:
     sdk: flutter
   flutter_localizations: # 国际化
     sdk: flutter
+  sentry_flutter: ^6.5.1
   provider: ^6.0.1  # 状态管理
   event_bus: ^2.0.0 # 通知管理
   flutter_screenutil: ^5.1.1 # 屏幕适配
@@ -132,6 +133,8 @@ dependency_overrides:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+
+  sentry_dart_plugin: ^1.0.0-beta.1
   auto_route_generator:
   #  analyzer: ^1.4.0
   flutter_lints:
@@ -206,3 +209,10 @@ flutter_icons:
   image_path_android: "asset/images/logo.png"   # android icon源文件
   adaptive_icon_background: "#FFBB34"
   adaptive_icon_foreground: "asset/images/logo_rounded.png"
+
+sentry:
+  upload_native_symbols: true
+  project: "cs2go"
+  org: "topgamers"
+  auth_token: "0dd31216fed44a8d89973acbcf039a2bf406df2679ad40648a730245f4d01c4d"
+  log_level: "info"

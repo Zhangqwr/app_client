@@ -16,6 +16,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:cs2go_app/widgets/toast.dart';
 
 import '../../api/api.dart';
 
@@ -41,6 +42,8 @@ class PromptPayPage extends StatefulWidget {
 class _PromptPayPageState extends State<PromptPayPage> {
   String amount = "-";
   Timer? checkStatusTimer;
+  int countDownSeconds = 900;
+  DateTime initialDate =  DateTime.now();
 
   /// 从url中截取金额
   void getAmount() {
@@ -112,6 +115,7 @@ class _PromptPayPageState extends State<PromptPayPage> {
             .split("%2C")[0];
         Order? ret = await getOrderInfo(encodedOrderId);
         if (ret?.orderStatus == OrderStatusEnum.waitSend ||
+            ret?.orderStatus == OrderStatusEnum.successful ||
             ret?.orderStatus == OrderStatusEnum.waitReceive) {
           checkStatusTimer?.cancel();
           Navigator.of(context).pop(ret!.orderId);
@@ -123,8 +127,10 @@ class _PromptPayPageState extends State<PromptPayPage> {
             .split("/")[1]
             .split("%2C")[0];
         Order? ret = await getOrderInfo(encodedOrderId);
-        if (ret?.orderStatus == OrderStatusEnum.waitSend ||
-            ret?.orderStatus == OrderStatusEnum.waitReceive) {
+        if (ret?.orderStatus == OrderStatusEnum.waitReceive ||
+            ret?.orderStatus == OrderStatusEnum.successful ||
+            ret?.orderStatus == OrderStatusEnum.waitSend
+        ) {
           checkStatusTimer?.cancel();
           Navigator.of(context).pop(ret?.orderId);
         }
@@ -171,10 +177,12 @@ class _PromptPayPageState extends State<PromptPayPage> {
                           style: const TextStyle(
                               color: Colors.grey, fontSize: 12)),
                       Counter(
-                        times: 900,
+                        times: countDownSeconds,
+                        baseDate: initialDate,
                         builder: counterBuilder,
                         onFinished: () {
                           checkStatusTimer?.cancel();
+                          toastInfo(S.current.payTimeout);
                         },
                       ),
                     ],

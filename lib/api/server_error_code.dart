@@ -65,4 +65,7 @@ abstract class ServerErrorCode {
 
   /// 订单不存在
   static int orderNotExist = 41003;
+
+  /// 当日提现订单过多
+  static int withdrawTooMany = 41009;
 }

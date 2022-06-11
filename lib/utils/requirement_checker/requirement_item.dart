@@ -34,6 +34,9 @@ enum RequirementItem {
   /// 允许下的订单数量是否充足
   orderCountBuffer,
 
+  /// 当日允许的提现订单数量是否充足
+  withdrawCountBuffer,
+
   /// 允许存在的等待报价数量是否充足
   tradeOfferBuffer,
 
