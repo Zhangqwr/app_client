@@ -23,6 +23,8 @@ extension Mapper on RequirementItem {
         return InventoryBufferChecker();
       case RequirementItem.orderCountBuffer:
         return OrderBufferChecker();
+      case RequirementItem.withdrawCountBuffer:
+        return WithdrawBufferChecker();
       case RequirementItem.tradeOfferBuffer:
         return TradeOfferBufferChecker();
       case RequirementItem.accessoryWantBuffer:

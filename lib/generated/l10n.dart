@@ -5729,6 +5729,16 @@ class S {
       args: [],
     );
   }
+
+  /// `当日提现次数已达上限`
+  String get tooManyWithdraw {
+    return Intl.message(
+      '当日提现次数已达上限',
+      name: 'tooManyWithdraw',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

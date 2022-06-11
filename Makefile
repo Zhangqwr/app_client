@@ -1,4 +1,4 @@
-.PHONY: api gen watch format icon build intl
+.PHONY: api gen watch format icon build intl symbol
 
 # 更新openapi
 api:
@@ -35,3 +35,6 @@ build_ios_ppe:
 # android ppe环境打包
 build_android_ppe:
 	flutter build appbundle --dart-define=DART_DEFINE_APP_ENV=preRelease
+
+symbol:
+	flutter packages pub run sentry_dart_plugin

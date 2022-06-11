@@ -566,5 +566,6 @@
   "saveFailed":"保存失败",
   "imageLoadingFailed":"图片加载失败...",
   "pageErrorRetryOrNot":"页面加载出错，是否重试？en",
-  "cashBalanceOutRange":"可提现余额不在范围内"
+  "cashBalanceOutRange":"可提现余额不在范围内",
+  "tooManyWithdraw":"当日提现次数已达上限"
 }

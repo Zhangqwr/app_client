@@ -137,6 +137,7 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
                       backgroundColor: Colors.black.withOpacity(0.5),
                       textColor: Colors.white,
                       arrowColor: '#FFFFFF',
+                      textFontSize: 6,
                     ),
                   ),
 

@@ -740,6 +740,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "toTheShelvesConfirm":
             MessageLookupByLibrary.simpleMessage("ยืนยันวางขายสินค้า"),
         "toTheShelvesResultNumberNotice": m12,
+        "tooManyWithdraw": MessageLookupByLibrary.simpleMessage(
+            "ถึงจำนวนการถอนสูงสุดในวันนั้นแล"),
         "tooMuchBuyOrderPleaseTryAgainLater":
             MessageLookupByLibrary.simpleMessage(
                 "ขณะนี้มีคำสั่งซื้อมากเกินไป โปรดลองอีกครั้งในภายหลัง"),
