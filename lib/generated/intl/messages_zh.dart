@@ -88,6 +88,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "appearance": MessageLookupByLibrary.simpleMessage("外观"),
         "applePay": MessageLookupByLibrary.simpleMessage("苹果支付"),
         "avatar": MessageLookupByLibrary.simpleMessage("头像"),
+        "award": MessageLookupByLibrary.simpleMessage("奖励"),
         "backToPreviousStep": MessageLookupByLibrary.simpleMessage("返回上一步"),
         "balanceNotEnough": MessageLookupByLibrary.simpleMessage("余额不足"),
         "balancePay": MessageLookupByLibrary.simpleMessage("余额支付"),

@@ -5759,6 +5759,16 @@ class S {
       args: [],
     );
   }
+
+  /// `award`
+  String get award {
+    return Intl.message(
+      'award',
+      name: 'award',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
