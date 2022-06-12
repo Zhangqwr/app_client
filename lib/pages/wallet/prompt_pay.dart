@@ -114,9 +114,9 @@ class _PromptPayPageState extends State<PromptPayPage> {
             .split("/")[1]
             .split("%2C")[0];
         Order? ret = await getOrderInfo(encodedOrderId);
-        if (ret?.orderStatus == OrderStatusEnum.waitSend ||
-            ret?.orderStatus == OrderStatusEnum.successful ||
-            ret?.orderStatus == OrderStatusEnum.waitReceive) {
+        if (ret?.orderStatus == OrderStatusEnum.waitSend.statusCode ||
+            ret?.orderStatus == OrderStatusEnum.successful.statusCode ||
+            ret?.orderStatus == OrderStatusEnum.waitReceive.statusCode) {
           checkStatusTimer?.cancel();
           Navigator.of(context).pop(ret!.orderId);
         }
@@ -127,9 +127,9 @@ class _PromptPayPageState extends State<PromptPayPage> {
             .split("/")[1]
             .split("%2C")[0];
         Order? ret = await getOrderInfo(encodedOrderId);
-        if (ret?.orderStatus == OrderStatusEnum.waitReceive ||
-            ret?.orderStatus == OrderStatusEnum.successful ||
-            ret?.orderStatus == OrderStatusEnum.waitSend) {
+        if (ret?.orderStatus == OrderStatusEnum.waitReceive.statusCode ||
+            ret?.orderStatus == OrderStatusEnum.successful.statusCode ||
+            ret?.orderStatus == OrderStatusEnum.waitSend.statusCode) {
           checkStatusTimer?.cancel();
           Navigator.of(context).pop(ret?.orderId);
         }
@@ -182,6 +182,7 @@ class _PromptPayPageState extends State<PromptPayPage> {
                         onFinished: () {
                           checkStatusTimer?.cancel();
                           toastInfo(S.current.payTimeout);
+                          Navigator.of(context).pop();
                         },
                       ),
                     ],

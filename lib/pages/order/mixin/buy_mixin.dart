@@ -233,18 +233,18 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
                           qrcode: qrdata,
                           url: ret,
                           currency: currency,
-                          businessType: 6))
+                          businessType: 2))
                   .then((data) async {
                 /// 支付成功回调
                 context.hideLoading();
                 if (data != null && (data as String).isNotEmpty) {
                   eventBusUtil.emit(
                     BuySuccessEvent(
-                        isDQF: false, orderId: ret, appAsset: asset),
+                        isDQF: false, orderId: data, appAsset: asset),
                   );
 
                   /// 发送报价流程。无论是否需要客户端发送报价，都显示弹窗。
-                  final success = await sendTradeOfferForOrder(ret);
+                  final success = await sendTradeOfferForOrder(data);
                   if (success) {
                     context.router.replaceNamed(BuyOrderPage.routeName);
                   }
