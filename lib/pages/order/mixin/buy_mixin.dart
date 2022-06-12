@@ -237,7 +237,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
                   .then((data) async {
                 /// 支付成功回调
                 context.hideLoading();
-                if (data !=null && (data as String).isNotEmpty) {
+                if (data != null && (data as String).isNotEmpty) {
                   eventBusUtil.emit(
                     BuySuccessEvent(
                         isDQF: false, orderId: ret, appAsset: asset),
@@ -522,6 +522,53 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
         return null;
       }
       return buyResp.data!.data!;
+    } catch (e) {
+      context.hideLoading();
+      toastInfo(e.asErrorString());
+      return null;
+    }
+  }
+
+  /// 根据order_id获取订单信息
+  Future<String?> getPayInfo(String orderId) async {
+    context.showLoading();
+    try {
+      final resp =
+      await BaseNetWork.instance.openapiLongTime.getMarketApi().payInfo(orderId:orderId);
+
+      if (resp.data!.code != 0) {
+        /// 校验特殊错误类型
+        final checker = RequirementChecker.only(
+          items: [
+            RequirementItem.account,
+            RequirementItem.buy,
+            RequirementItem.marketNotExist,
+            RequirementItem.steamCookie,
+            RequirementItem.inventoryBuffer,
+            RequirementItem.steamInventoryPublic,
+            RequirementItem.orderCountBuffer,
+            RequirementItem.tradeOfferBuffer,
+            RequirementItem.waitingPayBuffer,
+          ],
+        );
+        final anyChecker = await checker.check(response: resp);
+        context.hideLoading();
+        if (anyChecker != null) {
+          return null;
+        }
+
+        /// 其他错误默认弹窗
+        presentBuyFailDialog(
+          context,
+          onConfirm: () {
+            /// 关闭当前弹窗
+            AppDialog.dismiss(context);
+          },
+        );
+        return null;
+      }
+      context.hideLoading();
+      return resp.data!.data;
     } catch (e) {
       context.hideLoading();
       toastInfo(e.asErrorString());

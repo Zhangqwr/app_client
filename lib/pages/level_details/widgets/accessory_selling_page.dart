@@ -502,8 +502,8 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
               item.marketHashName, item.categoryType, defaultUserModel.hasUser);
           if (item.type == 1) {
             // dqf购买
-            buyDQFMarket(item.marketHashName!, item.sellPrice.toDouble(),
-                "thb");
+            buyDQFMarket(
+                item.marketHashName!, item.sellPrice.toDouble(), "thb");
             return;
           }
           // spuDetail

@@ -1,15 +1,22 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/dialogs/dqf_buy_success_dialog.dart';
+import 'package:cs2go_app/events/buy_success_event.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/browser/invisible_paysolution_webview_page.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/join_steam_time.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/order_props.dart';
+import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
 import 'package:cs2go_app/pages/order/mixin/buy_mixin.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/pages/order/order_status_action_enum.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/debounce_throttle.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
+import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
@@ -161,8 +168,64 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
   }
 
   /// 未支付的需要支付
-  _payOrder(Order data) {
-    toastInfo('立即支付');
+  _payOrder(Order order) async {
+    context.showLoading();
+    switch (order.payType) {
+      case 4:
+        /// 请求支付信息
+        final ret = await getPayInfo(order.orderId);
+        if(ret!=null){
+          String url = ret;
+          Navigator.push(
+              context,
+              PageRouteBuilder(
+                opaque: false,
+                pageBuilder: (_, __, ___) =>
+                    InvisiblePaySolutionWebViewPage(url),
+              )).then((data) async {
+            context.hideLoading();
+            if (data == "failed") {
+              toastInfo(S.current.fail);
+              return;
+            }
+            String qrData = (data as String?)!.replaceAll("\"", "");
+
+            /// 显示二维码页面
+            NavigatorUtils.push(
+                context,
+                PromptPayPageRoute(
+                    qrcode: qrData,
+                    url: url,
+                    currency: order.buyerCurrency,
+                    businessType: order.type))
+                .then((data) async {
+              /// 支付成功回调
+              if ((data as String).isNotEmpty) {
+                eventBusUtil.emit(BuySuccessEvent(
+                  isDQF: order.type==6,
+                  marketHashName: order.marketHashName,
+                  orderId: data,
+                ));
+                if(order.type==6){
+                  await presentDQFBuySuccessDialog(context);
+                }else{
+                  /// 发送报价流程。无论是否需要客户端发送报价，都显示弹窗。
+                  final success = await sendTradeOfferForOrder(data);
+                  if (success) {
+                    context.router.replaceNamed(BuyOrderPage.routeName);
+                  }
+                }
+              }
+              context.hideLoading();
+            });
+          });
+        }
+        break;
+      default:
+        toastInfo(S.current.fail);
+        context.hideLoading();
+        break;
+    }
   }
 
   /// 待发报价的需要发报价

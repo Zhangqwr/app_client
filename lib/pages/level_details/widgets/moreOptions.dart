@@ -47,7 +47,6 @@ class _MoreOptionsState extends State<MoreOptions> {
             arrowHeight: 15.customFit,
             arrowWidth: 20.customFit,
             radius: 6.customFit,
-
           );
         },
       ),
@@ -56,49 +55,53 @@ class _MoreOptionsState extends State<MoreOptions> {
 
   Widget ListItems() {
     return Container(
-      height: 170.customFit,
-      child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-          TextButton.icon(
-            icon: IconFont(
-              IconNames.icon_steam,
-              size: 30.customFit,
-              color: '#333333',
-            ),
-            label: Text(S.current.goSteam, style: TextStyle(color: AppColors.color000),),
-            onPressed: () {
-              final url =
-                  "https://steamcommunity.com/market/listings/730/${Uri.encodeFull(widget.marketHashName)}";
-              NavigatorUtils.push(
-                context,
-                BrowserPageRoute(
-                  title: S.current.steamMarket,
-                  url: url,
+        height: 170.customFit,
+        child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              TextButton.icon(
+                icon: IconFont(
+                  IconNames.icon_steam,
+                  size: 30.customFit,
+                  color: '#333333',
                 ),
-              );
-              // 关闭弹框
-              Navigator.of(context).pop();
-            },
-          ),
-          TextButton.icon(
-            icon: IconFont(
-              IconNames.icon_help,
-              size: 30.customFit,
-              color: '#333333',
-            ),
-            label: Container(
-              width: 200.customFit,
-              child: Text(S.current.help, style: TextStyle(color: AppColors.color000),),
-            ),
-            onPressed: () {
-              NavigatorUtils.turnToHelpCenter(context);
-              // 关闭弹框
-              Navigator.of(context).pop();
-            },
-          ),
-        ]
-      )
-    );
+                label: Text(
+                  S.current.goSteam,
+                  style: TextStyle(color: AppColors.color000),
+                ),
+                onPressed: () {
+                  final url =
+                      "https://steamcommunity.com/market/listings/730/${Uri.encodeFull(widget.marketHashName)}";
+                  NavigatorUtils.push(
+                    context,
+                    BrowserPageRoute(
+                      title: S.current.steamMarket,
+                      url: url,
+                    ),
+                  );
+                  // 关闭弹框
+                  Navigator.of(context).pop();
+                },
+              ),
+              TextButton.icon(
+                icon: IconFont(
+                  IconNames.icon_help,
+                  size: 30.customFit,
+                  color: '#333333',
+                ),
+                label: Container(
+                  width: 200.customFit,
+                  child: Text(
+                    S.current.help,
+                    style: TextStyle(color: AppColors.color000),
+                  ),
+                ),
+                onPressed: () {
+                  NavigatorUtils.turnToHelpCenter(context);
+                  // 关闭弹框
+                  Navigator.of(context).pop();
+                },
+              ),
+            ]));
   }
 }
