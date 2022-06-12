@@ -168,6 +168,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "continueLearning": MessageLookupByLibrary.simpleMessage("继续学习"),
         "continueOnSell": MessageLookupByLibrary.simpleMessage("继续上架"),
         "continuePay": MessageLookupByLibrary.simpleMessage("继续支付"),
+        "contractDamage": MessageLookupByLibrary.simpleMessage("违约金"),
         "cookieClause": MessageLookupByLibrary.simpleMessage("cookie条款"),
         "copy": MessageLookupByLibrary.simpleMessage("复制"),
         "copyFail": MessageLookupByLibrary.simpleMessage("复制失败"),
@@ -476,6 +477,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "rechargeNote3":
             MessageLookupByLibrary.simpleMessage("3.充值退款将收取充值金额的1%作为退款服务费。"),
         "referencePrice": MessageLookupByLibrary.simpleMessage("参考价："),
+        "refund": MessageLookupByLibrary.simpleMessage("退款"),
         "registrationTimeSteam":
             MessageLookupByLibrary.simpleMessage("Steam注册时间："),
         "releaseWantSuc": MessageLookupByLibrary.simpleMessage("发布求购成功"),

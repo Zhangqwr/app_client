@@ -210,6 +210,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "continueOnSell":
             MessageLookupByLibrary.simpleMessage("วางขายสินค้าต่อ"),
         "continuePay": MessageLookupByLibrary.simpleMessage("จ่ายต่อ"),
+        "contractDamage":
+            MessageLookupByLibrary.simpleMessage("ความเสียหายจากการชำระบัญชี"),
         "cookieClause":
             MessageLookupByLibrary.simpleMessage("เงื่อนไขคุกกี้คุกกี้"),
         "copy": MessageLookupByLibrary.simpleMessage("คัดลอก"),
@@ -589,6 +591,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "rechargeNote3": MessageLookupByLibrary.simpleMessage(
             "3.การขอคืนเงินจะถูกหัก 1% ของจำนวนเงินที่เติมเงินเป็นค่าบริการคืน。th"),
         "referencePrice": MessageLookupByLibrary.simpleMessage("ราคาอ้างอิง："),
+        "refund": MessageLookupByLibrary.simpleMessage("คืนเงิน"),
         "registrationTimeSteam":
             MessageLookupByLibrary.simpleMessage("เวลาลงทะเบียน Steam："),
         "releaseWantSuc":
