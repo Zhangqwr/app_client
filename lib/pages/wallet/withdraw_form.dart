@@ -58,11 +58,14 @@ class _WithdrawFormState extends State<WithdrawForm> {
         Decimal.parse(_amountController.text).compareTo(Decimal.zero) > 0 &&
         userModel.user!.bankCardNumber != null &&
         Decimal.parse(_amountController.text).compareTo(
-                Decimal.parse(ConfigStore.instance.withdrawMinAmountString)) >= 0 &&
+                Decimal.parse(ConfigStore.instance.withdrawMinAmountString)) >=
+            0 &&
         Decimal.parse(_amountController.text).compareTo(
-                Decimal.parse(ConfigStore.instance.withdrawMaxAmountString)) <= 0 &&
+                Decimal.parse(ConfigStore.instance.withdrawMaxAmountString)) <=
+            0 &&
         Decimal.parse(userModel.cashBalance)
-                .compareTo(Decimal.parse(_amountController.text)) >= 0;
+                .compareTo(Decimal.parse(_amountController.text)) >=
+            0;
     return rs;
   }
 
@@ -196,8 +199,10 @@ class _WithdrawFormState extends State<WithdrawForm> {
     }
     Decimal money = Decimal.parse(moneyStr);
     Decimal fee = Decimal.parse(feeStr);
-
-    return (money-fee).toString();
+    if ((money - fee).compareTo(Decimal.parse("0.00")) < 0) {
+      return "0.00";
+    }
+    return (money - fee).toString();
   }
 
   String calServiceFee(String? moneyStr, Decimal rate) {
@@ -215,7 +220,7 @@ class _WithdrawFormState extends State<WithdrawForm> {
     if (dotIndex >= 0) {
       String fee1 = fee.toString().substring(0, dotIndex);
       if ((Decimal.parse(fee.toString()) - Decimal.parse(fee1))
-          .compareTo(Decimal.zero) >
+              .compareTo(Decimal.zero) >
           0) {
         fee = Decimal.parse(fee1) + Decimal.parse("1");
       }
@@ -292,12 +297,14 @@ class _WithdrawFormState extends State<WithdrawForm> {
                   S.current.all,
                   style: const TextStyle(color: AppColors.primaryYellow),
                   onTap: () {
-                    if (Decimal.parse(userModel.cashBalance)
-                        .compareTo(Decimal.parse(ConfigStore.instance.withdrawMinAmountString))>=0
-                             &&
-                        Decimal.parse(userModel.cashBalance)
-                            .compareTo(Decimal.parse(ConfigStore.instance.withdrawMaxAmountString)) <= 0
-                            ) {
+                    if (Decimal.parse(userModel.cashBalance).compareTo(
+                                Decimal.parse(ConfigStore
+                                    .instance.withdrawMinAmountString)) >=
+                            0 &&
+                        Decimal.parse(userModel.cashBalance).compareTo(
+                                Decimal.parse(ConfigStore
+                                    .instance.withdrawMaxAmountString)) <=
+                            0) {
                       _amountController.text = userModel.cashBalance;
                     } else {
                       toastInfo(S.current.cashBalanceOutRange);
@@ -312,20 +319,24 @@ class _WithdrawFormState extends State<WithdrawForm> {
               left: WithdrawFormItemTitle(
                 S.current.estimatedWithdraw,
               ),
-              right: Row(children:[
+              right: Row(children: [
                 Text(
-                  estimatedWithdrawAmount(_amountController.text, calServiceFee(_amountController.text, serviceFeeRate))
+                  estimatedWithdrawAmount(_amountController.text,
+                          calServiceFee(_amountController.text, serviceFeeRate))
                       .toString()
                       .insertSymbolAtStart(),
                   style: const TextStyle(color: AppColors.primaryYellow),
                 ),
                 Text(
-                  "("+S.current.serviceCharge+calServiceFee(_amountController.text, serviceFeeRate)
-                      .insertSymbolAtStart()+")",
-                  style: TextStyle(color: Colors.grey, fontSize: duSetFontSize(24)),
+                  "(" +
+                      S.current.serviceCharge +
+                      calServiceFee(_amountController.text, serviceFeeRate)
+                          .insertSymbolAtStart() +
+                      ")",
+                  style: TextStyle(
+                      color: Colors.grey, fontSize: duSetFontSize(24)),
                 ),
-    ]),
-              
+              ]),
             )),
         Container(
             margin: const EdgeInsets.only(top: 0, bottom: 0),

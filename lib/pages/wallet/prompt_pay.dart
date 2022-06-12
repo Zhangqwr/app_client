@@ -43,7 +43,7 @@ class _PromptPayPageState extends State<PromptPayPage> {
   String amount = "-";
   Timer? checkStatusTimer;
   int countDownSeconds = 900;
-  DateTime initialDate =  DateTime.now();
+  DateTime initialDate = DateTime.now();
 
   /// 从url中截取金额
   void getAmount() {
@@ -129,8 +129,7 @@ class _PromptPayPageState extends State<PromptPayPage> {
         Order? ret = await getOrderInfo(encodedOrderId);
         if (ret?.orderStatus == OrderStatusEnum.waitReceive ||
             ret?.orderStatus == OrderStatusEnum.successful ||
-            ret?.orderStatus == OrderStatusEnum.waitSend
-        ) {
+            ret?.orderStatus == OrderStatusEnum.waitSend) {
           checkStatusTimer?.cancel();
           Navigator.of(context).pop(ret?.orderId);
         }
