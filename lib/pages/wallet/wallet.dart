@@ -51,7 +51,8 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
     super.dispose();
   }
 
-  Future<String> recharge(String amount, int payType, int paymentChannelId) async {
+  Future<String> recharge(
+      String amount, int payType, int paymentChannelId) async {
     final api = BaseNetWork.instance.openapi.getAccountApi();
     try {
       Response<PackStr> resp = await api.recharge(
@@ -70,7 +71,6 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-
     setState(() {
       user = context.read<UserModel>();
     });
@@ -145,8 +145,12 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
               children: [
                 Text(user!.balance.insertSymbolAtStart(),
                     style: const TextStyle(color: Colors.white, fontSize: 15)),
-                Text(S.of(context).walletOrderNoWithdrawalBalance,
-                    style: const TextStyle(color: Colors.white, fontSize: 15)),
+                Container(
+                    width: double.infinity,
+                    child: Text(S.of(context).walletOrderNoWithdrawalBalance,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                            color: Colors.white, fontSize: 15))),
               ],
             ),
           ),
@@ -157,8 +161,12 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
               children: [
                 Text(user!.cashBalance.insertSymbolAtStart(),
                     style: const TextStyle(color: Colors.white, fontSize: 15)),
-                Text(S.of(context).walletOrderWithdrawalBalance,
-                    style: const TextStyle(color: Colors.white, fontSize: 15)),
+                Container(
+                    width: double.infinity,
+                    child: Text(S.of(context).walletOrderWithdrawalBalance,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                            color: Colors.white, fontSize: 15))),
               ],
             ),
           ),
@@ -169,8 +177,12 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
               children: [
                 Text(user!.freezeBalance.insertSymbolAtStart(),
                     style: const TextStyle(color: Colors.white, fontSize: 15)),
-                Text(S.of(context).walletOrderFrozenBalance,
-                    style: const TextStyle(color: Colors.white, fontSize: 15)),
+                Container(
+                    width: double.infinity,
+                    child: Text(S.of(context).walletOrderFrozenBalance,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                            color: Colors.white, fontSize: 15))),
               ],
             ),
           ),
@@ -309,9 +321,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                     String currency) async {
                   context.showLoading();
                   String? ret = await recharge(
-                      _rechargeController.text,
-                      payType,
-                      paymentChannelId);
+                      _rechargeController.text, payType, paymentChannelId);
                   switch (payFunction) {
                     case "callBalancePay":
                       if (ret == "success") {
@@ -467,10 +477,10 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           ),
           items: [
             S.current.withdrawNote1(
-                "฿"+ConfigStore.instance.withdrawMinAmount.toString(),
-                "฿"+ConfigStore.instance.withdrawMaxAmount.toString(),
+                "฿" + ConfigStore.instance.withdrawMinAmount.toString(),
+                "฿" + ConfigStore.instance.withdrawMaxAmount.toString(),
                 ConfigStore.instance.withdrawRate * 100,
-                "฿"+ConfigStore.instance.withdrawRateMinFee.toString()),
+                "฿" + ConfigStore.instance.withdrawRateMinFee.toString()),
             S.current.withdrawNote2(3, 5),
             S.current.withdrawNote3 + S.current.contactCustomerService
           ],

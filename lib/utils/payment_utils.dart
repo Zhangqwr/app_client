@@ -39,7 +39,8 @@ Future<void> openPaySelectView(
             .getPaymentChannelApi()
             .paymentChannelAvailableList(
                 amount: amount,
-                clientType: clientType, businessType: businessType);
+                clientType: clientType,
+                businessType: businessType);
     context.hideLoading();
     if (paymentResp.data!.code == 0) {
       paymentChannels = paymentResp.data!.data!.toList();

@@ -114,7 +114,7 @@ Widget buildNode(BuildContext context, AccountingFlow item) {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            getFinancialFlowType(item.type),
+            getFinancialFlowType(item.type, item.amount),
             overflow: TextOverflow.ellipsis,
             maxLines: 2,
             style: TextStyle(

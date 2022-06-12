@@ -46,19 +46,21 @@ class _CounterState extends State<Counter> {
   Stream<int>? _ticker;
 
   _rebuildTicker() {
-    if(widget.baseDate!=null){
+    if (widget.baseDate != null) {
       _ticker = Stream.periodic(
         const Duration(seconds: 1),
-            (count) => widget.times - (
-                DateTime.now().millisecondsSinceEpoch/1000 - widget.baseDate!.millisecondsSinceEpoch/1000).toInt(),
+        (count) =>
+            widget.times -
+            (DateTime.now().millisecondsSinceEpoch / 1000 -
+                    widget.baseDate!.millisecondsSinceEpoch / 1000)
+                .toInt(),
       ).take(widget.times);
-    }else{
+    } else {
       _ticker = Stream.periodic(
         const Duration(seconds: 1),
-            (count) => widget.times - count - 1,
+        (count) => widget.times - count - 1,
       ).take(widget.times);
     }
-
   }
 
   @override
