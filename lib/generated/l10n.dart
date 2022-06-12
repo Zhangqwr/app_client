@@ -5739,6 +5739,36 @@ class S {
       args: [],
     );
   }
+
+  /// `contract damage`
+  String get contractDamage {
+    return Intl.message(
+      'contract damage',
+      name: 'contractDamage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `refund`
+  String get refund {
+    return Intl.message(
+      'refund',
+      name: 'refund',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `award`
+  String get award {
+    return Intl.message(
+      'award',
+      name: 'award',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

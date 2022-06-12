@@ -28,6 +28,15 @@ String getFinancialFlowType(int type, num amount) {
     case 7:
       result = S.current.serviceCharge;
       break;
+    case 8:
+      result = S.current.refund;
+      break;
+    case 9:
+      result = S.current.award;
+      break;
+    case 10:
+      result = S.current.contractDamage;
+      break;
     default:
       break;
   }

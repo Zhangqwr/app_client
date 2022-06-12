@@ -567,5 +567,8 @@
   "imageLoadingFailed":"图片加载失败...",
   "pageErrorRetryOrNot":"页面加载出错，是否重试？",
   "cashBalanceOutRange":"可提现余额不在范围内",
-  "tooManyWithdraw":"当日提现次数已达上限"
+  "tooManyWithdraw":"当日提现次数已达上限",
+  "contractDamage":"违约金",
+  "refund":"退款",
+  "award":"奖励"
 }
