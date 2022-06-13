@@ -73,7 +73,7 @@ class NavigatorUtils {
   static Future<T?> push<T extends Object?>(
       BuildContext context, PageRouteInfo<dynamic> routeInfo) async {
     unfocus();
-    return AutoRouter.of(context).push(routeInfo);
+    return AutoRouter.of(context).push<T>(routeInfo);
   }
 
   /// 返回

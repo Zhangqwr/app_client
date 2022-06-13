@@ -1111,19 +1111,16 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                 titleColor: AppColors.colorFFF,
                 padding:
                     const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
-                onPressed: () {
+                onPressed: () async {
                   /// sku
-                  buyMarket(
+                  await buyMarket(
                     asset: model.appAsset,
                     price: model.price?.toDouble() ?? 0,
                     currency: "thb",
-                    buildContext: context,
-                    onRefresh:(){
-                      setState(() {
-                        _calculation = _initPageData();
-                      });
-                    }
                   );
+                  setState(() {
+                    _calculation = _initPageData();
+                  });
                 },
               ),
               // 按钮_改价

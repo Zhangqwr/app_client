@@ -488,7 +488,8 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
   // }
 
   /// 物品状态
-  Widget itemOperationButton(BuildContext buildContext, int? accountId, Market item) {
+  Widget itemOperationButton(
+      BuildContext buildContext, int? accountId, Market item) {
     var isMe = context.read<UserModel>().isMe(accountId);
 
     if (!isMe) {
@@ -502,26 +503,21 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
         onPressed: () async {
           EventTrackerSelling.clickMallSellingBuyBtn(
               item.marketHashName, item.categoryType, defaultUserModel.hasUser);
-          context.showLoading();
           if (item.type == 1) {
             // dqf购买
-            await buyDQFMarket(
-                item.marketHashName!, item.sellPrice.toDouble(), "thb");
-            context.hideLoading();
+            await buyDQFMarket(item.marketHashName!, item.sellPrice.toDouble(),
+                item.currencyLocal);
             return;
           }
 
           // spuDetail
           await buyMarket(
-              asset: item.appAsset,
-              price: item.sellPrice.toDouble(),
-              currency: "thb",
-              buildContext: buildContext,
-              onRefresh:(){
-                _model.refresh();
-                context.hideLoading();
-              }
+            asset: item.appAsset,
+            price: item.sellPrice.toDouble(),
+            currency: item.currencyLocal,
           );
+          _model.refresh();
+          context.hideLoading();
         },
       );
     } else {

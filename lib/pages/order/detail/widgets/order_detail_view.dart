@@ -185,79 +185,31 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
             final payCode = await cache.getString(order.orderId);
             if (payCode as String != "") {
               /// 显示二维码页面
-              NavigatorUtils.push(
+              final payRet = NavigatorUtils.push(
                   context,
                   PromptPayPageRoute(
                       qrcode: payCode,
                       url: url,
                       currency: order.buyerCurrency,
-                      businessType: order.type))
-                  .then((data) async {
-                /// 支付成功回调
-                if ((data as String).isNotEmpty) {
-                  eventBusUtil.emit(BuySuccessEvent(
-                    isDQF: order.type == 6,
-                    marketHashName: order.marketHashName,
-                    orderId: data,
-                  ));
-                  if (order.type == 6) {
-                    await presentDQFBuySuccessDialog(context);
-                  } else {
-                    /// 发送报价流程。无论是否需要客户端发送报价，都显示弹窗。
-                    final success = await sendTradeOfferForOrder(data);
-                    if (success) {
-                      context.router.replaceNamed(BuyOrderPage.routeName);
-                    }
-                  }
-                }
-                context.hideLoading();
-              });
-            }
-          }else{
-            /// 缓存中无有效验证码 TODO: 理论上已不可继续支付，为以后过期时间不同步保留
-            Navigator.push(
-                context,
-                PageRouteBuilder(
-                  opaque: false,
-                  pageBuilder: (_, __, ___) =>
-                      InvisiblePaySolutionWebViewPage(url),
-                )).then((data) async {
+                      businessType: order.type));
               context.hideLoading();
-              if (data == "failed") {
-                toastInfo(S.current.fail);
-                return;
-              }
-              String qrData = (data as String?)!.replaceAll("\"", "");
-              await cache.setStringWithTimeout(order.orderId, qrData, Duration(minutes: 15));
-              /// 显示二维码页面
-              NavigatorUtils.push(
-                  context,
-                  PromptPayPageRoute(
-                      qrcode: qrData,
-                      url: url,
-                      currency: order.buyerCurrency,
-                      businessType: order.type))
-                  .then((data) async {
-                /// 支付成功回调
-                if ((data as String).isNotEmpty) {
-                  eventBusUtil.emit(BuySuccessEvent(
-                    isDQF: order.type==6,
-                    marketHashName: order.marketHashName,
-                    orderId: data,
-                  ));
-                  if(order.type==6){
-                    await presentDQFBuySuccessDialog(context);
-                  }else{
-                    /// 发送报价流程。无论是否需要客户端发送报价，都显示弹窗。
-                    final success = await sendTradeOfferForOrder(data);
-                    if (success) {
-                      context.router.replaceNamed(BuyOrderPage.routeName);
-                    }
+              if(payRet != null && payRet!=""){
+                eventBusUtil.emit(BuySuccessEvent(
+                  isDQF: order.type == 6,
+                  marketHashName: order.marketHashName,
+                  orderId: payRet.toString(),
+                ));
+                if (order.type == 6) {
+                  await presentDQFBuySuccessDialog(context);
+                } else {
+                  /// 发送报价流程。无论是否需要客户端发送报价，都显示弹窗。
+                  final success = await sendTradeOfferForOrder(payRet.toString());
+                  if (success) {
+                    context.router.replaceNamed(BuyOrderPage.routeName);
                   }
                 }
-                context.hideLoading();
-              });
-            });
+              }
+            }
           }
         }
         break;

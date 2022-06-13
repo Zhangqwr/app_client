@@ -24,7 +24,7 @@ class SteamTradeState extends StatelessWidget {
         children: [
           IconFont(IconNames.icon_normal, size: 11, color: '#fff'),
           Container(
-            margin: const EdgeInsets.only(left                            : Dimens.gap4),
+            margin: const EdgeInsets.only(left: Dimens.gap4),
             child: Text(
               type == SteamTradeStateType.normal
                   ? S.current.normalTransaction
