@@ -400,6 +400,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
           i.paymentChannelId = paymentChannelId;
         }),
       );
+      context.dismissLoading();
 
       if (buyResp.data!.code != 0) {
         /// 校验特殊错误类型
@@ -418,7 +419,6 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
           ],
         );
         final anyChecker = await checker.check(response: buyResp);
-        context.dismissLoading();
         if (anyChecker != null) {
           final ret = await anyChecker.process(context);
           if (anyChecker is BalanceChecker && ret is DialogPopValueNavigate) {
