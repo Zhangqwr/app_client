@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
@@ -22,6 +23,7 @@ import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
+import 'package:cs2go_app/utils/reconnective_mixin.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/widget_utils.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
@@ -48,7 +50,10 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage>
-    with AutomaticKeepAliveClientMixin, UserObserverMixin {
+    with
+        AutomaticKeepAliveClientMixin,
+        UserObserverMixin,
+        NetworkAutoReconnectMixin {
   final _scrollController = ScrollController();
 
   // 背景视图透明度
@@ -77,6 +82,13 @@ class _HomePageState extends State<HomePage>
   @override
   onUserLogin(LoginData user) {
     _onRefresh();
+  }
+
+  @override
+  onNetworkConnectionChanged(from, to) {
+    if (from == ConnectivityResult.none && to != ConnectivityResult.none) {
+      _onRefresh();
+    }
   }
 
   // 改变状态
