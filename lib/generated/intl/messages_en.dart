@@ -89,6 +89,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "appearance": MessageLookupByLibrary.simpleMessage("外观en"),
         "applePay": MessageLookupByLibrary.simpleMessage("Apple Pay"),
         "avatar": MessageLookupByLibrary.simpleMessage("头像en"),
+        "award": MessageLookupByLibrary.simpleMessage("award"),
         "backToPreviousStep": MessageLookupByLibrary.simpleMessage("返回上一步en"),
         "balanceNotEnough": MessageLookupByLibrary.simpleMessage("余额不足en"),
         "balancePay": MessageLookupByLibrary.simpleMessage("余额支付en"),
@@ -181,6 +182,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "continueLearning": MessageLookupByLibrary.simpleMessage("继续学习en"),
         "continueOnSell": MessageLookupByLibrary.simpleMessage("继续上架en"),
         "continuePay": MessageLookupByLibrary.simpleMessage("继续支付en"),
+        "contractDamage":
+            MessageLookupByLibrary.simpleMessage("contract damage"),
         "cookieClause": MessageLookupByLibrary.simpleMessage("cookie条款en"),
         "copy": MessageLookupByLibrary.simpleMessage("复制en"),
         "copyFail": MessageLookupByLibrary.simpleMessage("复制失败en"),
@@ -473,6 +476,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("API KEY未设置，请手动设置en"),
         "pleaseOperationManual":
             MessageLookupByLibrary.simpleMessage("请手动设置en"),
+        "pleaseReTryBuy": MessageLookupByLibrary.simpleMessage("请重新购买"),
         "pleaseRetry": MessageLookupByLibrary.simpleMessage("please retry"),
         "pleaseSelectBankAgent":
             MessageLookupByLibrary.simpleMessage("Please select bank agent"),
@@ -509,6 +513,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "rechargeNote3":
             MessageLookupByLibrary.simpleMessage("3.充值退款将收取充值金额的1%作为退款服务费。en"),
         "referencePrice": MessageLookupByLibrary.simpleMessage("参考价：en"),
+        "refund": MessageLookupByLibrary.simpleMessage("refund"),
         "registrationTimeSteam":
             MessageLookupByLibrary.simpleMessage("Steam注册时间：en"),
         "releaseWantSuc": MessageLookupByLibrary.simpleMessage("发布求购成功en"),
@@ -691,10 +696,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "waitYourSend": MessageLookupByLibrary.simpleMessage("等待您发货en"),
         "waitingBuyerResponseOffer": MessageLookupByLibrary.simpleMessage(
             "Waiting for the buyer to respond to the offer"),
+        "waitingForPayCode": MessageLookupByLibrary.simpleMessage("等待获取付款码"),
         "waitingSellerOffer":
             MessageLookupByLibrary.simpleMessage("Waiting for seller\'s offer"),
         "waitingSellerResponseOffer": MessageLookupByLibrary.simpleMessage(
             "Waiting for the seller to respond to the offer"),
+        "waitingToPay": MessageLookupByLibrary.simpleMessage("等待您支付"),
         "waitingYouConfirmToken": MessageLookupByLibrary.simpleMessage(
             "Waiting for you to confirm the token"),
         "waitingYouResponseOffer": MessageLookupByLibrary.simpleMessage(

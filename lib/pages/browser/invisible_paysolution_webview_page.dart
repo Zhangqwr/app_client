@@ -106,6 +106,7 @@ class _InvisiblePaySolutionWebViewPageState
                         _controller.complete(webViewController);
                       },
                       onProgress: (int progress) {
+
                         setState(() {
                           _progressValue = progress;
                         });

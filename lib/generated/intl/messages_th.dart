@@ -98,6 +98,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "appearance": MessageLookupByLibrary.simpleMessage("ภายนอก"),
         "applePay": MessageLookupByLibrary.simpleMessage("Apple Pay"),
         "avatar": MessageLookupByLibrary.simpleMessage("รูปโปรไฟล์"),
+        "award": MessageLookupByLibrary.simpleMessage("รางวัล"),
         "backToPreviousStep":
             MessageLookupByLibrary.simpleMessage("กลับไปที่ขั้นตอนก่อนหน้า"),
         "balanceNotEnough":
@@ -210,6 +211,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "continueOnSell":
             MessageLookupByLibrary.simpleMessage("วางขายสินค้าต่อ"),
         "continuePay": MessageLookupByLibrary.simpleMessage("จ่ายต่อ"),
+        "contractDamage":
+            MessageLookupByLibrary.simpleMessage("ความเสียหายจากการชำระบัญชี"),
         "cookieClause":
             MessageLookupByLibrary.simpleMessage("เงื่อนไขคุกกี้คุกกี้"),
         "copy": MessageLookupByLibrary.simpleMessage("คัดลอก"),
@@ -546,6 +549,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "API คีย์ไม่ได้ตั้งค่ากรุณาตั้งค่าด้วยตนเอง"),
         "pleaseOperationManual":
             MessageLookupByLibrary.simpleMessage("โปรดตั้งค่าด้วยตนเอง"),
+        "pleaseReTryBuy":
+            MessageLookupByLibrary.simpleMessage("กรุณาสั่งซื้อไหม"),
         "pleaseRetry": MessageLookupByLibrary.simpleMessage("กรุณาลองอีกครั้ง"),
         "pleaseSelectBankAgent":
             MessageLookupByLibrary.simpleMessage("กรุณาเลือกสถาบันการธนาคาร"),
@@ -589,6 +594,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "rechargeNote3": MessageLookupByLibrary.simpleMessage(
             "3.การขอคืนเงินจะถูกหัก 1% ของจำนวนเงินที่เติมเงินเป็นค่าบริการคืน。th"),
         "referencePrice": MessageLookupByLibrary.simpleMessage("ราคาอ้างอิง："),
+        "refund": MessageLookupByLibrary.simpleMessage("คืนเงิน"),
         "registrationTimeSteam":
             MessageLookupByLibrary.simpleMessage("เวลาลงทะเบียน Steam："),
         "releaseWantSuc":
@@ -815,10 +821,13 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("รอการจัดส่งของคุณ"),
         "waitingBuyerResponseOffer":
             MessageLookupByLibrary.simpleMessage("รอให้ผู้ซื้อตอบรับข้อเสนอ"),
+        "waitingForPayCode":
+            MessageLookupByLibrary.simpleMessage("รอรับรหัสการชำระเงิน"),
         "waitingSellerOffer":
             MessageLookupByLibrary.simpleMessage("กำลังรอข้อเสนอจากผู้ขาย"),
         "waitingSellerResponseOffer":
             MessageLookupByLibrary.simpleMessage("รอให้ผู้ขายตอบกลับข้อเสนอ"),
+        "waitingToPay": MessageLookupByLibrary.simpleMessage("รอคุณชำระเงิน"),
         "waitingYouConfirmToken": MessageLookupByLibrary.simpleMessage(
             "กำลังรอโทเค็นการยืนยันของคุณ"),
         "waitingYouResponseOffer":

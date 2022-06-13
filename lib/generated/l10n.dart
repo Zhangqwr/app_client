@@ -5739,6 +5739,66 @@ class S {
       args: [],
     );
   }
+
+  /// `contract damage`
+  String get contractDamage {
+    return Intl.message(
+      'contract damage',
+      name: 'contractDamage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `refund`
+  String get refund {
+    return Intl.message(
+      'refund',
+      name: 'refund',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `award`
+  String get award {
+    return Intl.message(
+      'award',
+      name: 'award',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请重新购买`
+  String get pleaseReTryBuy {
+    return Intl.message(
+      '请重新购买',
+      name: 'pleaseReTryBuy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `等待您支付`
+  String get waitingToPay {
+    return Intl.message(
+      '等待您支付',
+      name: 'waitingToPay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `等待获取付款码`
+  String get waitingForPayCode {
+    return Intl.message(
+      '等待获取付款码',
+      name: 'waitingForPayCode',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -567,5 +567,11 @@
   "imageLoadingFailed":"โหลดรูปภาพไม่สำเร็จ",
   "pageErrorRetryOrNot":"เกิดข้อผิดพลาดในการโหลดหน้า  อยากลองอีกครั้งหรือ",
   "cashBalanceOutRange":"ยอดที่ถอนได้ไม่อยู่ในช่วง",
-  "tooManyWithdraw":"ถึงจำนวนการถอนสูงสุดในวันนั้นแล"
+  "tooManyWithdraw":"ถึงจำนวนการถอนสูงสุดในวันนั้นแล",
+  "contractDamage":"ความเสียหายจากการชำระบัญชี",
+  "refund":"คืนเงิน",
+  "award":"รางวัล",
+  "pleaseReTryBuy":"กรุณาสั่งซื้อไหม",
+  "waitingToPay":"รอคุณชำระเงิน",
+  "waitingForPayCode":"รอรับรหัสการชำระเงิน"
 }

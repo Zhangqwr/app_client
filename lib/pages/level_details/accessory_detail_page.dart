@@ -1117,6 +1117,12 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                     asset: model.appAsset,
                     price: model.price?.toDouble() ?? 0,
                     currency: "thb",
+                    buildContext: context,
+                    onRefresh:(){
+                      setState(() {
+                        _calculation = _initPageData();
+                      });
+                    }
                   );
                 },
               ),
