@@ -1,5 +1,6 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/dialogs/failed_require_try_dialog.dart';
+import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/pages/browser/steam_info_page_result.dart';
 import 'package:cs2go_app/widgets/browser/browser_widget.dart';
 import 'package:flutter/cupertino.dart';
@@ -42,7 +43,8 @@ class SteamTradeOfferURLUploader extends BrowserListener {
       _callback(SteamInfoPageFailResult(reason: response.data!));
     } catch (e) {
       if (widgetVisible) {
-        final retry = await presentFailedRequireTryDialog(context);
+        final retry =
+            await presentFailedRequireTryDialog(context, e.asErrorString());
         if (retry == true) {
           return _fetchTradeOfferURL(controller, context);
         }

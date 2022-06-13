@@ -186,7 +186,7 @@
   "referencePrice":"ราคาอ้างอิง：",
   "currentSelling":"การขาย",
   "currentWanting":"ประกาศซื้อ",
-  "wantToBuy":"ฉันอยากซื้อ",
+  "wantToBuy":"ฉันต้องการซื้อ",
   "commonBtnTitleHistoricalTrend":"ราคาที่ผ่านมา",
   "commonBtnTitleDealHistory":"ประวัติธุรกรรม",
   "commonBtnTitleChangePrice":"เปลี่ยนราคา",
@@ -253,7 +253,7 @@
   "toTheShelvesConfirm":"ยืนยันวางขายสินค้า",
   "downTheShelves":"เอาสินค้าออก",
   "downTheShelvesConfirm":"ยืนยันเอาสินค้าออก",
-  "oneKeyFixPrice":"ปุ่มเดียวตกลงราคา",
+  "oneKeyFixPrice":"ปุ่มเดียวตั่งราคา",
   "pleaseConfirmAllPrice":"กรุณายืนยันราคาทั้งหมด",
   "toTheShelvesResultNumberNotice":"วางขายสินค้า สำเร็จ {param1} ชิ้น ไม่สำเร็จ {param2} ชิ้น",
   "goodsChangePrice":"เปลี่ยนแปลงราคา",
@@ -426,7 +426,7 @@
   "sellerAccountError":"บัญชีผู้ขายผิดปกติ",
   "clothChapter":"แพตช์ปัก",
   "rechargeNote":"คำแนะนำในการเติมเงิน",
-  "rechargeNote1":"1.ยอดเติมเงินเป็นยอดใช้สำหรับการซื้อและประกาศคำสั่งซื้อไอเทมเท่านั้น  ไม่สามารถใช้สำหรับการถอนเงินสดได้",
+  "rechargeNote1":"1.ยอดเติมเงินเป็นยอดใช้สำหรับการซื้อและประกาศคำสั่งซื้อไอเท็มหรือสกินเท่านั้น  ไม่สามารถใช้สำหรับการถอนเงินสดได้",
   "rechargeNote2":"2.จำนวนเงินที่เติมคือ {min}~{max}",
   "rechargeNote3":"3.การขอคืนเงินจะถูกหัก 1% ของจำนวนเงินที่เติมเงินเป็นค่าบริการคืน。th",
   "withdrawAmount":"จำนวนเงินที่ถอน",
@@ -573,5 +573,6 @@
   "award":"รางวัล",
   "pleaseReTryBuy":"กรุณาสั่งซื้อไหม",
   "waitingToPay":"รอคุณชำระเงิน",
-  "waitingForPayCode":"รอรับรหัสการชำระเงิน"
+  "waitingForPayCode":"รอรับรหัสการชำระเงิน",
+  "sendTradeOfferFailedRetryOrNot":"ส่งข้อเสนอไม่สำเร็จ จะลองอีกครั้งหรือไม่"
 }
