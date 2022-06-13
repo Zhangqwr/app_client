@@ -1114,16 +1114,15 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                 onPressed: () {
                   /// sku
                   buyMarket(
-                    asset: model.appAsset,
-                    price: model.price?.toDouble() ?? 0,
-                    currency: "thb",
-                    buildContext: context,
-                    onRefresh:(){
-                      setState(() {
-                        _calculation = _initPageData();
+                      asset: model.appAsset,
+                      price: model.price?.toDouble() ?? 0,
+                      currency: "thb",
+                      buildContext: context,
+                      onRefresh: () {
+                        setState(() {
+                          _calculation = _initPageData();
+                        });
                       });
-                    }
-                  );
                 },
               ),
               // 按钮_改价

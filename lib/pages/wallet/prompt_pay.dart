@@ -48,7 +48,9 @@ class _PromptPayPageState extends State<PromptPayPage> {
   Timer? checkStatusTimer;
   int countDownSeconds = 900;
   DateTime? initialDate = DateTime.now();
-  int status = 0; /// 当前状态：
+  int status = 0;
+
+  /// 当前状态：
   late Future<Order?> order;
   late Future<Recharge?> recharge;
   late String encodedOrderId;
@@ -72,24 +74,27 @@ class _PromptPayPageState extends State<PromptPayPage> {
     );
   }
 
-  int calSecondsLeft(DateTime? expireTime){
-    if(expireTime==null){
+  int calSecondsLeft(DateTime? expireTime) {
+    if (expireTime == null) {
       return 0;
     }
     DateTime? currentTime = DateTime.now();
-    int millisecondsLeft = expireTime.millisecondsSinceEpoch - currentTime.millisecondsSinceEpoch;
-    int secondsLeft = millisecondsLeft<=0?0:millisecondsLeft~/1000;
+    int millisecondsLeft =
+        expireTime.millisecondsSinceEpoch - currentTime.millisecondsSinceEpoch;
+    int secondsLeft = millisecondsLeft <= 0 ? 0 : millisecondsLeft ~/ 1000;
     return secondsLeft;
   }
 
   /// 倒计时
   Widget futureCounter(BuildContext context) {
-    if(widget.businessType == 3 || widget.businessType == 6){
+    if (widget.businessType == 3 || widget.businessType == 6) {
       return StateFutureBuilder<Order?>(
         future: order,
         builder: (BuildContext context, Order? order) {
           return Counter(
-            times: order!.orderStatus==OrderStatusEnum.waitPay.statusCode?calSecondsLeft(order.expireTime):0,
+            times: order!.orderStatus == OrderStatusEnum.waitPay.statusCode
+                ? calSecondsLeft(order.expireTime)
+                : 0,
             builder: counterBuilder,
             onFinished: () {
               // toastInfo(S.current.payTimeout);
@@ -107,12 +112,14 @@ class _PromptPayPageState extends State<PromptPayPage> {
           );
         },
       );
-    }else if(widget.businessType == 1){
+    } else if (widget.businessType == 1) {
       return StateFutureBuilder<Recharge?>(
         future: recharge,
         builder: (BuildContext context, Recharge? recharge) {
           return Counter(
-            times: recharge!.orderStatus==OrderStatusEnum.waitPay.statusCode?calSecondsLeft(recharge.expireTime):0,
+            times: recharge!.orderStatus == OrderStatusEnum.waitPay.statusCode
+                ? calSecondsLeft(recharge.expireTime)
+                : 0,
             builder: counterBuilder,
             onFinished: () {
               // toastInfo(S.current.payTimeout);
@@ -132,7 +139,6 @@ class _PromptPayPageState extends State<PromptPayPage> {
       );
     }
     return Text("-");
-
   }
 
   Future<Recharge?> getRechargeInfo(String orderId) async {
@@ -172,9 +178,9 @@ class _PromptPayPageState extends State<PromptPayPage> {
           checkStatusTimer?.cancel();
           NavigatorUtils.replaceRoute(
               context, PayResultPageRoute(rechargeInfo: ret));
-        }else if(ret?.orderStatus == OrderStatusEnum.failed.statusCode){
+        } else if (ret?.orderStatus == OrderStatusEnum.failed.statusCode) {
           checkStatusTimer?.cancel();
-          setState((){
+          setState(() {
             status = OrderStatusEnum.failed.statusCode;
           });
         }
@@ -186,9 +192,9 @@ class _PromptPayPageState extends State<PromptPayPage> {
             ret?.orderStatus == OrderStatusEnum.waitReceive.statusCode) {
           checkStatusTimer?.cancel();
           Navigator.of(context).pop(ret!.orderId);
-        }else if(ret?.orderStatus == OrderStatusEnum.failed.statusCode){
+        } else if (ret?.orderStatus == OrderStatusEnum.failed.statusCode) {
           checkStatusTimer?.cancel();
-          setState((){
+          setState(() {
             status = OrderStatusEnum.failed.statusCode;
           });
         }
@@ -200,9 +206,9 @@ class _PromptPayPageState extends State<PromptPayPage> {
             ret?.orderStatus == OrderStatusEnum.waitSend.statusCode) {
           checkStatusTimer?.cancel();
           Navigator.of(context).pop(ret?.orderId);
-        }else if(ret?.orderStatus == OrderStatusEnum.failed.statusCode){
+        } else if (ret?.orderStatus == OrderStatusEnum.failed.statusCode) {
           checkStatusTimer?.cancel();
-          setState((){
+          setState(() {
             status = OrderStatusEnum.failed.statusCode;
           });
         }
@@ -217,15 +223,15 @@ class _PromptPayPageState extends State<PromptPayPage> {
     super.initState();
     getAmount();
 
-    setState((){
+    setState(() {
       encodedOrderId = widget.url!
           .replaceAll("https://pay.sn/cs2go/", "")
           .split("/")[1]
           .split("%2C")[0];
     });
-    if(widget.businessType == 3 || widget.businessType == 6){
+    if (widget.businessType == 3 || widget.businessType == 6) {
       order = getOrderInfo(encodedOrderId);
-    }else if(widget.businessType == 1){
+    } else if (widget.businessType == 1) {
       recharge = getRechargeInfo(encodedOrderId);
     }
     checkStatusTimer ??= Timer.periodic(const Duration(seconds: 3), (timer) {
@@ -261,7 +267,6 @@ class _PromptPayPageState extends State<PromptPayPage> {
                           style: const TextStyle(
                               color: Colors.grey, fontSize: 12)),
                       futureCounter(context),
-
                     ],
                   ),
                 ),
@@ -310,29 +315,26 @@ class _PromptPayPageState extends State<PromptPayPage> {
                     margin: const EdgeInsets.only(top: 20),
                     child: SelectableText(S.current.whatIs + " prompt pay ?",
                         textAlign: TextAlign.center, onTap: () {
-                          launch(
-                            "https://promptpay.scb/home",
-                            forceSafariVC: false,
-                            forceWebView: false,
-                          );
-                        },
+                      launch(
+                        "https://promptpay.scb/home",
+                        forceSafariVC: false,
+                        forceWebView: false,
+                      );
+                    },
                         style: const TextStyle(
                             color: AppColors.color666,
-                            decoration: TextDecoration.underline)
-                    )
-                ),
-                Expanded(
-                    child: ListView()
-                ),
+                            decoration: TextDecoration.underline))),
+                Expanded(child: ListView()),
                 SafeAreaBottomSingleButton(
-                  title: status == OrderStatusEnum.failed.statusCode ?
-                    S.of(context).commonBtnTitleBack:
-                    S.of(context).waitingToPay,
-                  // buttonBackgroundColor: Colors.red,
-                  onPressed: status == OrderStatusEnum.failed.statusCode ?() async {
-                    NavigatorUtils.goBack(context);
-                  }:null
-                ),
+                    title: status == OrderStatusEnum.failed.statusCode
+                        ? S.of(context).commonBtnTitleBack
+                        : S.of(context).waitingToPay,
+                    // buttonBackgroundColor: Colors.red,
+                    onPressed: status == OrderStatusEnum.failed.statusCode
+                        ? () async {
+                            NavigatorUtils.goBack(context);
+                          }
+                        : null),
               ])),
             ])),
       ),

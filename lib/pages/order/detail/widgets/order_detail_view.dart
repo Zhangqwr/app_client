@@ -172,9 +172,10 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
     context.showLoading();
     switch (order.payType) {
       case 4:
+
         /// 请求支付信息
         final ret = await getPayInfo(order.orderId);
-        if(ret!=null){
+        if (ret != null) {
           String url = ret;
           Navigator.push(
               context,
@@ -192,23 +193,23 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
 
             /// 显示二维码页面
             NavigatorUtils.push(
-                context,
-                PromptPayPageRoute(
-                    qrcode: qrData,
-                    url: url,
-                    currency: order.buyerCurrency,
-                    businessType: order.type))
+                    context,
+                    PromptPayPageRoute(
+                        qrcode: qrData,
+                        url: url,
+                        currency: order.buyerCurrency,
+                        businessType: order.type))
                 .then((data) async {
               /// 支付成功回调
               if ((data as String).isNotEmpty) {
                 eventBusUtil.emit(BuySuccessEvent(
-                  isDQF: order.type==6,
+                  isDQF: order.type == 6,
                   marketHashName: order.marketHashName,
                   orderId: data,
                 ));
-                if(order.type==6){
+                if (order.type == 6) {
                   await presentDQFBuySuccessDialog(context);
-                }else{
+                } else {
                   /// 发送报价流程。无论是否需要客户端发送报价，都显示弹窗。
                   final success = await sendTradeOfferForOrder(data);
                   if (success) {

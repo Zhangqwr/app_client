@@ -488,7 +488,8 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
   // }
 
   /// 物品状态
-  Widget itemOperationButton(BuildContext buildContext, int? accountId, Market item) {
+  Widget itemOperationButton(
+      BuildContext buildContext, int? accountId, Market item) {
     var isMe = context.read<UserModel>().isMe(accountId);
 
     if (!isMe) {
@@ -517,11 +518,10 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
               price: item.sellPrice.toDouble(),
               currency: "thb",
               buildContext: buildContext,
-              onRefresh:(){
+              onRefresh: () {
                 _model.refresh();
                 context.hideLoading();
-              }
-          );
+              });
         },
       );
     } else {

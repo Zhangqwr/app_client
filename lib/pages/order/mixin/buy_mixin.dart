@@ -105,7 +105,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
                   pageBuilder: (_, __, ___) =>
                       InvisiblePaySolutionWebViewPage(ret),
                 )).then((data) async {
-              if (data==null || data=="" || data == "failed") {
+              if (data == null || data == "" || data == "failed") {
                 context.hideLoading();
                 toastInfo(S.current.fail);
                 return;
@@ -150,13 +150,11 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
 
   /// 购买一个商城物品
   buyMarket(
-      {
-        required String asset,
-        required double price,
-        required String currency,
-        required BuildContext buildContext,
-        required Function() onRefresh
-      }) async {
+      {required String asset,
+      required double price,
+      required String currency,
+      required BuildContext buildContext,
+      required Function() onRefresh}) async {
     /// 购买权限
     final haveBuyPermission = await _checkIfHaveBuyPermission();
 
@@ -252,7 +250,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
                   if (success) {
                     context.router.replaceNamed(BuyOrderPage.routeName);
                   }
-                }else{
+                } else {
                   onRefresh();
                 }
                 buildContext.hideLoading();
@@ -539,8 +537,9 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
   Future<String?> getPayInfo(String orderId) async {
     context.showLoading();
     try {
-      final resp =
-      await BaseNetWork.instance.openapiLongTime.getMarketApi().payInfo(orderId:orderId);
+      final resp = await BaseNetWork.instance.openapiLongTime
+          .getMarketApi()
+          .payInfo(orderId: orderId);
 
       if (resp.data!.code != 0) {
         /// 校验特殊错误类型
