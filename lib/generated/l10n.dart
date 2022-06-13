@@ -5769,6 +5769,36 @@ class S {
       args: [],
     );
   }
+
+  /// `请重新购买`
+  String get pleaseReTryBuy {
+    return Intl.message(
+      '请重新购买',
+      name: 'pleaseReTryBuy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `等待您支付`
+  String get waitingToPay {
+    return Intl.message(
+      '等待您支付',
+      name: 'waitingToPay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `等待获取付款码`
+  String get waitingForPayCode {
+    return Intl.message(
+      '等待获取付款码',
+      name: 'waitingForPayCode',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

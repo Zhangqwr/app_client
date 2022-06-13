@@ -105,7 +105,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
                   pageBuilder: (_, __, ___) =>
                       InvisiblePaySolutionWebViewPage(ret),
                 )).then((data) async {
-              if (data == "failed") {
+              if (data==null || data=="" || data == "failed") {
                 context.hideLoading();
                 toastInfo(S.current.fail);
                 return;
@@ -150,21 +150,25 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
 
   /// 购买一个商城物品
   buyMarket(
-      {required String asset,
-      required double price,
-      required String currency}) async {
+      {
+        required String asset,
+        required double price,
+        required String currency,
+        required BuildContext buildContext,
+        required Function() onRefresh
+      }) async {
     /// 购买权限
     final haveBuyPermission = await _checkIfHaveBuyPermission();
 
     if (!haveBuyPermission) {
-      context.hideLoading();
+      buildContext.hideLoading();
       return;
     }
 
     /// 支付方式
     final payArgs = await _choosePayment(price.toString(), 2);
     if (payArgs == null) {
-      context.hideLoading();
+      buildContext.hideLoading();
       return;
     }
 
@@ -172,7 +176,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     if (payArgs.function == "callBalancePay") {
       final balanceEnough = await _checkIfBalanceEnough(payArgs, price);
       if (!balanceEnough) {
-        context.hideLoading();
+        buildContext.hideLoading();
         return;
       }
     }
@@ -208,9 +212,9 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
           break;
         case "callPaySolution":
           if (ret.isNotEmpty && ret != "failed") {
-            context.showLoading();
+            buildContext.showLoading();
             // 打开webview
-            Navigator.push(
+            await Navigator.push(
                 context,
                 PageRouteBuilder(
                   opaque: false,
@@ -218,7 +222,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
                       InvisiblePaySolutionWebViewPage(ret),
                 )).then((data) async {
               if (data == "failed") {
-                context.hideLoading();
+                buildContext.hideLoading();
                 toastInfo(S.current.fail);
                 return;
               }
@@ -226,17 +230,17 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
               String qrdata = (data as String?)!.replaceAll("\"", "");
 
               /// 显示二维码页面
-              context.hideLoading();
+              buildContext.hideLoading();
               NavigatorUtils.push(
                       context,
                       PromptPayPageRoute(
                           qrcode: qrdata,
                           url: ret,
                           currency: currency,
-                          businessType: 2))
+                          businessType: 3))
                   .then((data) async {
                 /// 支付成功回调
-                context.hideLoading();
+                buildContext.hideLoading();
                 if (data != null && (data as String).isNotEmpty) {
                   eventBusUtil.emit(
                     BuySuccessEvent(
@@ -248,13 +252,15 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
                   if (success) {
                     context.router.replaceNamed(BuyOrderPage.routeName);
                   }
+                }else{
+                  onRefresh();
                 }
-                context.hideLoading();
+                buildContext.hideLoading();
               });
             });
           } else {
             toastInfo(S.current.fail);
-            context.hideLoading();
+            buildContext.hideLoading();
           }
           break;
         default:

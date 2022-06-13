@@ -570,5 +570,8 @@
   "tooManyWithdraw":"当日提现次数已达上限",
   "contractDamage":"违约金",
   "refund":"退款",
-  "award":"奖励"
+  "award":"奖励",
+  "pleaseReTryBuy":"请重新购买",
+  "waitingToPay":"等待您支付",
+  "waitingForPayCode":"等待获取付款码"
 }

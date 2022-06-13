@@ -115,7 +115,7 @@ class _PaySelection extends State<PaySelection> {
             ),
             child: Stack(
               children: [
-                widget.businessType == 2 || widget.businessType == 6
+                widget.businessType == 3 || widget.businessType == 6
                     ? Center(
                         child: Text(
                           S.current.payment,
@@ -144,7 +144,7 @@ class _PaySelection extends State<PaySelection> {
               ],
             ),
           ),
-          widget.businessType == 2 || widget.businessType == 6
+          widget.businessType == 3 || widget.businessType == 6
               ? Container(
                   padding:
                       const EdgeInsets.symmetric(vertical: 8, horizontal: 16),

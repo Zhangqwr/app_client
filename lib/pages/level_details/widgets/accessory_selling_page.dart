@@ -28,6 +28,7 @@ import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_context.dart';
@@ -367,6 +368,7 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                   ),
                 ),
                 itemOperationButton(
+                  context,
                   item.accountId,
                   item,
                 ),
@@ -486,7 +488,7 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
   // }
 
   /// 物品状态
-  Widget itemOperationButton(int? accountId, Market item) {
+  Widget itemOperationButton(BuildContext buildContext, int? accountId, Market item) {
     var isMe = context.read<UserModel>().isMe(accountId);
 
     if (!isMe) {
@@ -500,17 +502,26 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
         onPressed: () async {
           EventTrackerSelling.clickMallSellingBuyBtn(
               item.marketHashName, item.categoryType, defaultUserModel.hasUser);
+          context.showLoading();
           if (item.type == 1) {
             // dqf购买
-            buyDQFMarket(
+            await buyDQFMarket(
                 item.marketHashName!, item.sellPrice.toDouble(), "thb");
+            context.hideLoading();
             return;
           }
+
           // spuDetail
-          buyMarket(
+          await buyMarket(
               asset: item.appAsset,
               price: item.sellPrice.toDouble(),
-              currency: "thb");
+              currency: "thb",
+              buildContext: buildContext,
+              onRefresh:(){
+                _model.refresh();
+                context.hideLoading();
+              }
+          );
         },
       );
     } else {

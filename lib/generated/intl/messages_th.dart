@@ -549,6 +549,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "API คีย์ไม่ได้ตั้งค่ากรุณาตั้งค่าด้วยตนเอง"),
         "pleaseOperationManual":
             MessageLookupByLibrary.simpleMessage("โปรดตั้งค่าด้วยตนเอง"),
+        "pleaseReTryBuy":
+            MessageLookupByLibrary.simpleMessage("กรุณาสั่งซื้อไหม"),
         "pleaseRetry": MessageLookupByLibrary.simpleMessage("กรุณาลองอีกครั้ง"),
         "pleaseSelectBankAgent":
             MessageLookupByLibrary.simpleMessage("กรุณาเลือกสถาบันการธนาคาร"),
@@ -819,10 +821,13 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("รอการจัดส่งของคุณ"),
         "waitingBuyerResponseOffer":
             MessageLookupByLibrary.simpleMessage("รอให้ผู้ซื้อตอบรับข้อเสนอ"),
+        "waitingForPayCode":
+            MessageLookupByLibrary.simpleMessage("รอรับรหัสการชำระเงิน"),
         "waitingSellerOffer":
             MessageLookupByLibrary.simpleMessage("กำลังรอข้อเสนอจากผู้ขาย"),
         "waitingSellerResponseOffer":
             MessageLookupByLibrary.simpleMessage("รอให้ผู้ขายตอบกลับข้อเสนอ"),
+        "waitingToPay": MessageLookupByLibrary.simpleMessage("รอคุณชำระเงิน"),
         "waitingYouConfirmToken": MessageLookupByLibrary.simpleMessage(
             "กำลังรอโทเค็นการยืนยันของคุณ"),
         "waitingYouResponseOffer":

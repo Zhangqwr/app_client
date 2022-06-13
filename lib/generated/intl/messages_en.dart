@@ -476,6 +476,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("API KEY未设置，请手动设置en"),
         "pleaseOperationManual":
             MessageLookupByLibrary.simpleMessage("请手动设置en"),
+        "pleaseReTryBuy": MessageLookupByLibrary.simpleMessage("请重新购买"),
         "pleaseRetry": MessageLookupByLibrary.simpleMessage("please retry"),
         "pleaseSelectBankAgent":
             MessageLookupByLibrary.simpleMessage("Please select bank agent"),
@@ -695,10 +696,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "waitYourSend": MessageLookupByLibrary.simpleMessage("等待您发货en"),
         "waitingBuyerResponseOffer": MessageLookupByLibrary.simpleMessage(
             "Waiting for the buyer to respond to the offer"),
+        "waitingForPayCode": MessageLookupByLibrary.simpleMessage("等待获取付款码"),
         "waitingSellerOffer":
             MessageLookupByLibrary.simpleMessage("Waiting for seller\'s offer"),
         "waitingSellerResponseOffer": MessageLookupByLibrary.simpleMessage(
             "Waiting for the seller to respond to the offer"),
+        "waitingToPay": MessageLookupByLibrary.simpleMessage("等待您支付"),
         "waitingYouConfirmToken": MessageLookupByLibrary.simpleMessage(
             "Waiting for you to confirm the token"),
         "waitingYouResponseOffer": MessageLookupByLibrary.simpleMessage(
