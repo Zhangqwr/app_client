@@ -28,7 +28,6 @@ import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_context.dart';
@@ -517,7 +516,6 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
             currency: item.currencyLocal,
           );
           _model.refresh();
-          context.hideLoading();
         },
       );
     } else {

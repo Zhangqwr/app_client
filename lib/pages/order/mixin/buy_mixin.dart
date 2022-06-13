@@ -127,7 +127,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     if (paySuccess == false) {
       return false;
     }
-    String orderId = "";
+    String orderId = orderIdOrUrl;
     if (orderIdOrUrl.startsWith("https://pay.sn/cs2go/")) {
       orderId = orderIdOrUrl
           .replaceAll("https://pay.sn/cs2go/", "")
