@@ -31,6 +31,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:ffcache/ffcache.dart';
 
 mixin BuyMixin<T extends StatefulWidget> on State<T> {
   BuildContext? _contextOfReadProvider;
@@ -107,18 +109,24 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       }
     }
 
-    /// 创建购买订单
-    final orderId = await _createOrder(payArgs, asset, payArgs.channelId);
-    if (orderId == null) {
+    /// 创建购买订单 * 此处如果是三方支付，返回的不是orderId，是请求支付二维码的url
+    String? orderIdOrUrl = await _createOrder(payArgs, asset, payArgs.channelId);
+    if (orderIdOrUrl == null) {
       return false;
     }
 
     /// 支付
-    final paySuccess = await payOrder(payArgs.function, orderId);
+    final paySuccess = await payOrder(payArgs.function, orderIdOrUrl);
     if (paySuccess == false) {
       return false;
     }
-
+    String orderId = "";
+    if(orderIdOrUrl.startsWith("https://pay.sn/cs2go/")){
+      orderId = orderIdOrUrl
+          .replaceAll("https://pay.sn/cs2go/", "")
+          .split("/")[1]
+          .split("%2C")[0];
+    }
     /// 发送购买成功通知，刷新数据
     eventBusUtil.emit(
       BuySuccessEvent(isDQF: false, orderId: orderId, appAsset: asset),
@@ -241,10 +249,9 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
   }
 
   /// 支付订单。错误情况已处理
-  Future<bool> payOrder(String payType, String orderId) async {
+  Future<bool> payOrder(String payType, String orderIdOrUrl) async {
     switch (payType) {
       case "callBalancePay":
-
         /// 余额支付的，后台在购买接口会直接扣费，不在进行处理
         return true;
       case "callAlipay":
@@ -256,11 +263,18 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       case "callPaySolution":
         context.presentLoading();
         String? qrcode = await NavigatorUtils.pushTransparentPage<String>(
-            context: context, page: InvisiblePaySolutionWebViewPage(orderId));
+            context: context, page: InvisiblePaySolutionWebViewPage(orderIdOrUrl));
         if (qrcode == null || qrcode.isEmpty || qrcode == "failed") {
           return false;
         }
         qrcode = qrcode.replaceAll("\"", "");
+        String orderId = orderIdOrUrl
+            .replaceAll("https://pay.sn/cs2go/", "")
+            .split("/")[1]
+            .split("%2C")[0];
+        final cache = FFCache(name: 'pay_code');
+        await cache.init();
+        await cache.setStringWithTimeout(orderId, qrcode, Duration(minutes: 15));
         context.dismissLoading();
 
         /// 显示二维码页面
@@ -268,14 +282,11 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             context,
             PromptPayPageRoute(
               qrcode: qrcode,
-              url: orderId,
+              url: orderIdOrUrl,
               currency: "thb",
               businessType: 3,
             ));
         final success = payRet != null && (payRet as String).isNotEmpty;
-        if (!success) {
-          toastInfo(S.current.pay + S.current.fail);
-        }
         return success;
     }
     return false;

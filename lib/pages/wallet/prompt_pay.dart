@@ -19,8 +19,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:cs2go_app/widgets/toast.dart';
-import 'package:flutter/material.dart';
 
 import '../../api/api.dart';
 
@@ -88,57 +86,66 @@ class _PromptPayPageState extends State<PromptPayPage> {
   /// 倒计时
   Widget futureCounter(BuildContext context) {
     if (widget.businessType == 3 || widget.businessType == 6) {
-      return StateFutureBuilder<Order?>(
-        future: order,
-        builder: (BuildContext context, Order? order) {
-          return Counter(
-            times: order!.orderStatus == OrderStatusEnum.waitPay.statusCode
-                ? calSecondsLeft(order.expireTime)
-                : 0,
-            builder: counterBuilder,
-            onFinished: () {
-              // toastInfo(S.current.payTimeout);
+      return Container(
+          alignment: Alignment.center,
+          width: 40,
+          height: 15,
+          child: StateFutureBuilder<Order?>(
+            future: order,
+            builder: (BuildContext context, Order? order) {
+              return Counter(
+                times: order!.orderStatus == OrderStatusEnum.waitPay.statusCode
+                    ? calSecondsLeft(order.expireTime)
+                    : 0,
+                builder: counterBuilder,
+                onFinished: () {
+                  // toastInfo(S.current.payTimeout);
+                },
+              );
             },
-          );
-        },
-        errorWidgetBuilder: (BuildContext context, Object error) {
-          return SelectableText(
-            "${error.asErrorString()},${S.current.pleaseRetry}",
-            onTap: () {
-              setState(() {
-                order = getOrderInfo(encodedOrderId);
-              });
+            errorWidgetBuilder: (BuildContext context, Object error) {
+              return SelectableText(
+                "${error.asErrorString()},${S.current.pleaseRetry}",
+                onTap: () {
+                  setState(() {
+                    order = getOrderInfo(encodedOrderId);
+                  });
+                },
+              );
             },
-          );
-        },
-      );
+          ));
     } else if (widget.businessType == 1) {
-      return StateFutureBuilder<Recharge?>(
-        future: recharge,
-        builder: (BuildContext context, Recharge? recharge) {
-          return Counter(
-            times: recharge!.orderStatus == OrderStatusEnum.waitPay.statusCode
-                ? calSecondsLeft(recharge.expireTime)
-                : 0,
-            builder: counterBuilder,
-            onFinished: () {
-              // toastInfo(S.current.payTimeout);
+      return Container(
+          alignment: Alignment.center,
+          width: 40,
+          height: 15,
+          child: StateFutureBuilder<Recharge?>(
+            future: recharge,
+            builder: (BuildContext context, Recharge? recharge) {
+              return Counter(
+                times:
+                    recharge!.orderStatus == OrderStatusEnum.waitPay.statusCode
+                        ? calSecondsLeft(recharge.expireTime)
+                        : 0,
+                builder: counterBuilder,
+                onFinished: () {
+                  // toastInfo(S.current.payTimeout);
+                },
+              );
             },
-          );
-        },
-        errorWidgetBuilder: (BuildContext context, Object error) {
-          return SelectableText(
-            "${error.asErrorString()},${S.current.pleaseRetry}",
-            onTap: () {
-              setState(() {
-                recharge = getRechargeInfo(encodedOrderId);
-              });
+            errorWidgetBuilder: (BuildContext context, Object error) {
+              return SelectableText(
+                "${error.asErrorString()},${S.current.pleaseRetry}",
+                onTap: () {
+                  setState(() {
+                    recharge = getRechargeInfo(encodedOrderId);
+                  });
+                },
+              );
             },
-          );
-        },
-      );
+          ));
     }
-    return Text("-");
+    return Container(width: 20, height: 15);
   }
 
   Future<Recharge?> getRechargeInfo(String orderId) async {
@@ -247,6 +254,7 @@ class _PromptPayPageState extends State<PromptPayPage> {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
     return MyWrap.myScaffold(
       "Prompt Pay",
       context,
@@ -257,7 +265,7 @@ class _PromptPayPageState extends State<PromptPayPage> {
               Expanded(
                   child: Column(children: [
                 Container(
-                  width: double.infinity,
+                  width: size.width,
                   margin: const EdgeInsets.only(top: 20),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -271,7 +279,7 @@ class _PromptPayPageState extends State<PromptPayPage> {
                   ),
                 ),
                 Container(
-                  width: double.infinity,
+                  width: size.width,
                   margin: const EdgeInsets.only(top: 0),
                   child: Text(
                       amount.insertSymbolAtStart(currency: widget.currency),
@@ -280,7 +288,7 @@ class _PromptPayPageState extends State<PromptPayPage> {
                           const TextStyle(color: Colors.black, fontSize: 40)),
                 ),
                 Container(
-                  width: double.infinity,
+                  width: size.width,
                   margin: const EdgeInsets.only(top: 0),
                   child: Text(
                       S.current.totalToPay +
@@ -304,14 +312,14 @@ class _PromptPayPageState extends State<PromptPayPage> {
                       )),
                 ),
                 Container(
-                  width: double.infinity,
+                  width: size.width,
                   margin: const EdgeInsets.only(top: 20),
                   child: Text(S.current.promptPayTip,
                       textAlign: TextAlign.center,
                       style: const TextStyle(color: Colors.black)),
                 ),
                 Container(
-                    width: double.infinity,
+                    width: size.width,
                     margin: const EdgeInsets.only(top: 20),
                     child: SelectableText(S.current.whatIs + " prompt pay ?",
                         textAlign: TextAlign.center, onTap: () {
