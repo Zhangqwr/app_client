@@ -111,7 +111,7 @@ extension OrderExtension on Order {
         /// 待支付状态
         return isBuyer
             ? OrderStatusTips(
-                hintLabel: S.current.continuePay,
+                hintLabel: S.current.waitPay,
                 actionLabel: S.current.continuePay,
                 action: OrderStatusActionType.continueToPay)
             : OrderStatusTips(hintLabel: S.current.waitBuyerPay);

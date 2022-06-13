@@ -177,7 +177,7 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
         final ret = await getPayInfo(order.orderId);
         if (ret != null) {
           String url = ret;
-          Navigator.push(
+          Navigator.push<String>(
               context,
               PageRouteBuilder(
                 opaque: false,
@@ -185,14 +185,14 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
                     InvisiblePaySolutionWebViewPage(url),
               )).then((data) async {
             context.hideLoading();
-            if (data == "failed") {
+            if (data == null || data == "failed") {
               toastInfo(S.current.fail);
               return;
             }
-            String qrData = (data as String?)!.replaceAll("\"", "");
+            String qrData = data.replaceAll("\"", "");
 
             /// 显示二维码页面
-            NavigatorUtils.push(
+            NavigatorUtils.push<String>(
                     context,
                     PromptPayPageRoute(
                         qrcode: qrData,
@@ -201,7 +201,7 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
                         businessType: order.type))
                 .then((data) async {
               /// 支付成功回调
-              if ((data as String).isNotEmpty) {
+              if (data != null && data.isNotEmpty) {
                 eventBusUtil.emit(BuySuccessEvent(
                   isDQF: order.type == 6,
                   marketHashName: order.marketHashName,
