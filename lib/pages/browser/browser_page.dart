@@ -126,7 +126,8 @@ class _BrowserPageState extends State<BrowserPage>
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: widget.useNavigationBar
-          ? AppBar(centerTitle: true, title: widget.buildAppbarTitle(_displayTitle))
+          ? AppBar(
+              centerTitle: true, title: widget.buildAppbarTitle(_displayTitle))
           : null,
       body: _cachedBrowser,
     );

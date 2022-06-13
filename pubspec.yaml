@@ -126,6 +126,8 @@ dependencies:
 
   # 外部跳转
   app_links: ^3.0.1
+  ffcache: ^1.1.0
+  connectivity_plus: ^2.3.3
 
 dependency_overrides:
 #  decimal: 1.5.0
@@ -205,10 +207,12 @@ flutter_intl:
 flutter_icons:
   android: "launcher_icon"
   ios: true
-  image_path_ios: "asset/images/icon_ios.png"   # ios icon源文件
-  image_path_android: "asset/images/logo.png"   # android icon源文件
-  adaptive_icon_background: "#FFBB34"
-  adaptive_icon_foreground: "asset/images/logo_rounded.png"
+  # 安卓 & iOS通用icon
+  image_path: "asset/images/ic_launcher/icon.png"
+  # 安卓适用于Android 8.0（API 级别 26）引入了自适应启动器图标（前景层即图标层的图标主体部分应居中且不应超过图层大小的66.6%）
+  adaptive_icon_background: "asset/images/ic_launcher/android_adaptive_icon_background.png"
+  # 前景图主体内容保持在50%以内比较好
+  adaptive_icon_foreground: "asset/images/ic_launcher/android_adaptive_icon_foreground.png"
 
 sentry:
   upload_native_symbols: true
