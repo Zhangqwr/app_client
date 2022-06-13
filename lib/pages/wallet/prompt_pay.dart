@@ -47,11 +47,12 @@ class _PromptPayPageState extends State<PromptPayPage> {
   int countDownSeconds = 900;
   DateTime? initialDate = DateTime.now();
   int status = 0;
+  DateTime? expireTime = DateTime.now();
 
-  /// 当前状态：
   late Future<Order?> order;
   late Future<Recharge?> recharge;
   late String encodedOrderId;
+  late String qrCodeImg;
 
   /// 从url中截取金额
   void getAmount() {
@@ -93,9 +94,11 @@ class _PromptPayPageState extends State<PromptPayPage> {
           child: StateFutureBuilder<Order?>(
             future: order,
             builder: (BuildContext context, Order? order) {
+              expireTime = order?.expireTime;
+              status = order?.orderStatus ?? 1;
               return Counter(
-                times: order!.orderStatus == OrderStatusEnum.waitPay.statusCode
-                    ? calSecondsLeft(order.expireTime)
+                times: status == OrderStatusEnum.waitPay.statusCode
+                    ? calSecondsLeft(expireTime)
                     : 0,
                 builder: counterBuilder,
                 onFinished: () {
@@ -122,11 +125,12 @@ class _PromptPayPageState extends State<PromptPayPage> {
           child: StateFutureBuilder<Recharge?>(
             future: recharge,
             builder: (BuildContext context, Recharge? recharge) {
+              expireTime = recharge?.expireTime;
+              status = recharge?.orderStatus ?? 1;
               return Counter(
-                times:
-                    recharge!.orderStatus == OrderStatusEnum.waitPay.statusCode
-                        ? calSecondsLeft(recharge.expireTime)
-                        : 0,
+                times: status == OrderStatusEnum.waitPay.statusCode
+                    ? calSecondsLeft(expireTime)
+                    : 0,
                 builder: counterBuilder,
                 onFinished: () {
                   // toastInfo(S.current.payTimeout);
@@ -190,6 +194,8 @@ class _PromptPayPageState extends State<PromptPayPage> {
           setState(() {
             status = OrderStatusEnum.failed.statusCode;
           });
+        } else {
+          setState(() {});
         }
         break;
       case 3:
@@ -204,6 +210,8 @@ class _PromptPayPageState extends State<PromptPayPage> {
           setState(() {
             status = OrderStatusEnum.failed.statusCode;
           });
+        } else {
+          setState(() {});
         }
         break;
       case 6:
@@ -218,6 +226,8 @@ class _PromptPayPageState extends State<PromptPayPage> {
           setState(() {
             status = OrderStatusEnum.failed.statusCode;
           });
+        } else {
+          setState(() {});
         }
         break;
       default:
@@ -241,7 +251,7 @@ class _PromptPayPageState extends State<PromptPayPage> {
     } else if (widget.businessType == 1) {
       recharge = getRechargeInfo(encodedOrderId);
     }
-    checkStatusTimer ??= Timer.periodic(const Duration(seconds: 3), (timer) {
+    checkStatusTimer ??= Timer.periodic(const Duration(seconds: 5), (timer) {
       doCheck();
     });
   }

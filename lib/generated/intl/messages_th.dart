@@ -457,7 +457,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("วางขายสินค้าไม่สำเร็จ"),
         "onSelling": MessageLookupByLibrary.simpleMessage("วางขายสินค้าสำเร็จ"),
         "oneKeyFixPrice":
-            MessageLookupByLibrary.simpleMessage("ปุ่มเดียวตกลงราคา"),
+            MessageLookupByLibrary.simpleMessage("ปุ่มเดียวตั่งราคา"),
         "oneKeySet": MessageLookupByLibrary.simpleMessage("ตั้งค่าปุ่มเดียว"),
         "openDate": MessageLookupByLibrary.simpleMessage("กำหนดเวลา"),
         "openInventoryVisibleFail": MessageLookupByLibrary.simpleMessage(
@@ -589,7 +589,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "rechargeNote":
             MessageLookupByLibrary.simpleMessage("คำแนะนำในการเติมเงิน"),
         "rechargeNote1": MessageLookupByLibrary.simpleMessage(
-            "1.ยอดเติมเงินเป็นยอดใช้สำหรับการซื้อและประกาศคำสั่งซื้อไอเทมเท่านั้น  ไม่สามารถใช้สำหรับการถอนเงินสดได้"),
+            "1.ยอดเติมเงินเป็นยอดใช้สำหรับการซื้อและประกาศคำสั่งซื้อไอเท็มหรือสกินเท่านั้น  ไม่สามารถใช้สำหรับการถอนเงินสดได้"),
         "rechargeNote2": m8,
         "rechargeNote3": MessageLookupByLibrary.simpleMessage(
             "3.การขอคืนเงินจะถูกหัก 1% ของจำนวนเงินที่เติมเงินเป็นค่าบริการคืน。th"),
@@ -646,6 +646,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage(
                 "ส่งข้อเสนอราคามากเกินไปหรือข้อเสนอที่รอดำเนินการมากเกินไป โปรดลองอีกครั้งในภายหลัง"),
         "sendTradeOffer": MessageLookupByLibrary.simpleMessage("ส่งใบเสนอราคา"),
+        "sendTradeOfferFailedRetryOrNot": MessageLookupByLibrary.simpleMessage(
+            "ส่งข้อเสนอไม่สำเร็จ จะลองอีกครั้งหรือไม่"),
         "sendTradeOfferTimeout":
             MessageLookupByLibrary.simpleMessage("เลยเวลากำหนดเริ่มข้อเสนอ"),
         "sendTradeSuccess":
@@ -873,7 +875,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "คืนเงินแล้ว - ชดเชย2% ให้กับผู้จัดหาไอเท็ม"),
         "wantSuc": MessageLookupByLibrary.simpleMessage("ประกาศซื้อสำเร็จ"),
         "wantSupply": MessageLookupByLibrary.simpleMessage("สินขาที่จัดหา"),
-        "wantToBuy": MessageLookupByLibrary.simpleMessage("ฉันอยากซื้อ"),
+        "wantToBuy": MessageLookupByLibrary.simpleMessage("ฉันต้องการซื้อ"),
         "wantTotalPrice":
             MessageLookupByLibrary.simpleMessage("จำนวนเงินทั้งหมด"),
         "wantUnitPrice": MessageLookupByLibrary.simpleMessage("ราคาอยากได้"),

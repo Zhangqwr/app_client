@@ -5799,6 +5799,16 @@ class S {
       args: [],
     );
   }
+
+  /// `报价发送失败，是否重试？th`
+  String get sendTradeOfferFailedRetryOrNot {
+    return Intl.message(
+      '报价发送失败，是否重试？th',
+      name: 'sendTradeOfferFailedRetryOrNot',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -555,6 +555,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("发送报价过于频繁或待处理报价过多，请稍后再试。en"),
         "sendTradeOffer":
             MessageLookupByLibrary.simpleMessage("sending trade offer"),
+        "sendTradeOfferFailedRetryOrNot":
+            MessageLookupByLibrary.simpleMessage("报价发送失败，是否重试？th"),
         "sendTradeOfferTimeout":
             MessageLookupByLibrary.simpleMessage("发起报价超时en"),
         "sendTradeSuccess": MessageLookupByLibrary.simpleMessage("发送报价成功en"),

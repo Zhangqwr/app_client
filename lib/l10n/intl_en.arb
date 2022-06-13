@@ -573,5 +573,6 @@
   "award":"award",
   "pleaseReTryBuy":"请重新购买",
   "waitingToPay":"等待您支付",
-  "waitingForPayCode":"等待获取付款码"
+  "waitingForPayCode":"等待获取付款码",
+  "sendTradeOfferFailedRetryOrNot":"报价发送失败，是否重试？th"
 }
