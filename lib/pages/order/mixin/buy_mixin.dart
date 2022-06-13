@@ -32,6 +32,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:ffcache/ffcache.dart';
 
 mixin BuyMixin<T extends StatefulWidget> on State<T> {
   BuildContext? _contextOfReadProvider;
@@ -228,7 +229,13 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
               }
 
               String qrdata = (data as String?)!.replaceAll("\"", "");
-
+              String encodedOrderId = ret
+                  .replaceAll("https://pay.sn/cs2go/", "")
+                  .split("/")[1]
+                  .split("%2C")[0];
+              final cache = FFCache(name: 'pay_code');
+              await cache.init();
+              await cache.setStringWithTimeout(encodedOrderId, qrdata, Duration(minutes: 15));
               /// 显示二维码页面
               buildContext.hideLoading();
               NavigatorUtils.push(

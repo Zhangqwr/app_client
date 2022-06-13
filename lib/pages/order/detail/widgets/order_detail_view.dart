@@ -27,6 +27,7 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
+import 'package:ffcache/ffcache.dart';
 
 import 'header.dart';
 import 'order_accessory.dart';
@@ -173,52 +174,91 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
     switch (order.payType) {
       case 4:
         /// 请求支付信息
+        String url = "";
         final ret = await getPayInfo(order.orderId);
-        if(ret!=null){
-          String url = ret;
-          Navigator.push(
-              context,
-              PageRouteBuilder(
-                opaque: false,
-                pageBuilder: (_, __, ___) =>
-                    InvisiblePaySolutionWebViewPage(url),
-              )).then((data) async {
-            context.hideLoading();
-            if (data == "failed") {
-              toastInfo(S.current.fail);
-              return;
-            }
-            String qrData = (data as String?)!.replaceAll("\"", "");
-
-            /// 显示二维码页面
-            NavigatorUtils.push(
-                context,
-                PromptPayPageRoute(
-                    qrcode: qrData,
-                    url: url,
-                    currency: order.buyerCurrency,
-                    businessType: order.type))
-                .then((data) async {
-              /// 支付成功回调
-              if ((data as String).isNotEmpty) {
-                eventBusUtil.emit(BuySuccessEvent(
-                  isDQF: order.type==6,
-                  marketHashName: order.marketHashName,
-                  orderId: data,
-                ));
-                if(order.type==6){
-                  await presentDQFBuySuccessDialog(context);
-                }else{
-                  /// 发送报价流程。无论是否需要客户端发送报价，都显示弹窗。
-                  final success = await sendTradeOfferForOrder(data);
-                  if (success) {
-                    context.router.replaceNamed(BuyOrderPage.routeName);
+        if(ret!=null) {
+          url = ret;
+          final cache = FFCache(name: 'pay_code');
+          await cache.init();
+          /// 先判断缓存中是否存在有效二维码
+          if (await cache.has(order.orderId)) {
+            final payCode = await cache.getString(order.orderId);
+            if (payCode as String != "") {
+              /// 显示二维码页面
+              NavigatorUtils.push(
+                  context,
+                  PromptPayPageRoute(
+                      qrcode: payCode,
+                      url: url,
+                      currency: order.buyerCurrency,
+                      businessType: order.type))
+                  .then((data) async {
+                /// 支付成功回调
+                if ((data as String).isNotEmpty) {
+                  eventBusUtil.emit(BuySuccessEvent(
+                    isDQF: order.type == 6,
+                    marketHashName: order.marketHashName,
+                    orderId: data,
+                  ));
+                  if (order.type == 6) {
+                    await presentDQFBuySuccessDialog(context);
+                  } else {
+                    /// 发送报价流程。无论是否需要客户端发送报价，都显示弹窗。
+                    final success = await sendTradeOfferForOrder(data);
+                    if (success) {
+                      context.router.replaceNamed(BuyOrderPage.routeName);
+                    }
                   }
                 }
-              }
+                context.hideLoading();
+              });
+            }
+          }else{
+            /// 缓存中无有效验证码 TODO: 理论上已不可继续支付，为以后过期时间不同步保留
+            Navigator.push(
+                context,
+                PageRouteBuilder(
+                  opaque: false,
+                  pageBuilder: (_, __, ___) =>
+                      InvisiblePaySolutionWebViewPage(url),
+                )).then((data) async {
               context.hideLoading();
+              if (data == "failed") {
+                toastInfo(S.current.fail);
+                return;
+              }
+              String qrData = (data as String?)!.replaceAll("\"", "");
+              await cache.setStringWithTimeout(order.orderId, qrData, Duration(minutes: 15));
+              /// 显示二维码页面
+              NavigatorUtils.push(
+                  context,
+                  PromptPayPageRoute(
+                      qrcode: qrData,
+                      url: url,
+                      currency: order.buyerCurrency,
+                      businessType: order.type))
+                  .then((data) async {
+                /// 支付成功回调
+                if ((data as String).isNotEmpty) {
+                  eventBusUtil.emit(BuySuccessEvent(
+                    isDQF: order.type==6,
+                    marketHashName: order.marketHashName,
+                    orderId: data,
+                  ));
+                  if(order.type==6){
+                    await presentDQFBuySuccessDialog(context);
+                  }else{
+                    /// 发送报价流程。无论是否需要客户端发送报价，都显示弹窗。
+                    final success = await sendTradeOfferForOrder(data);
+                    if (success) {
+                      context.router.replaceNamed(BuyOrderPage.routeName);
+                    }
+                  }
+                }
+                context.hideLoading();
+              });
             });
-          });
+          }
         }
         break;
       default:

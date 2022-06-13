@@ -126,6 +126,7 @@ dependencies:
 
   # 外部跳转
   app_links: ^3.0.1
+  ffcache: ^1.1.0
 
 dependency_overrides:
 #  decimal: 1.5.0
