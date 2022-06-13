@@ -185,7 +185,7 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
             final payCode = await cache.getString(order.orderId);
             if (payCode as String != "") {
               /// 显示二维码页面
-              final payRet = NavigatorUtils.push(
+              final payRet = await NavigatorUtils.push(
                   context,
                   PromptPayPageRoute(
                       qrcode: payCode,
@@ -193,6 +193,7 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
                       currency: order.buyerCurrency,
                       businessType: order.type));
               context.hideLoading();
+              _reloadOrder();
               if(payRet != null && payRet!=""){
                 eventBusUtil.emit(BuySuccessEvent(
                   isDQF: order.type == 6,
