@@ -570,5 +570,8 @@
   "tooManyWithdraw":"ถึงจำนวนการถอนสูงสุดในวันนั้นแล",
   "contractDamage":"ความเสียหายจากการชำระบัญชี",
   "refund":"คืนเงิน",
-  "award":"รางวัล"
+  "award":"รางวัล",
+  "pleaseReTryBuy":"กรุณาสั่งซื้อไหม",
+  "waitingToPay":"รอคุณชำระเงิน",
+  "waitingForPayCode":"รอรับรหัสการชำระเงิน"
 }
