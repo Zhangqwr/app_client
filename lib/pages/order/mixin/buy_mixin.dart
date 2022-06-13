@@ -73,10 +73,17 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
 
     final paySuccess = await payOrder(payArgs.function, orderId);
     if (paySuccess) {
+      String orderIdStr = orderId;
+      if(orderId.startsWith("https://pay.sn/cs2go/")){
+        orderIdStr = orderId
+            .replaceAll("https://pay.sn/cs2go/", "")
+            .split("/")[1]
+            .split("%2C")[0];
+      }
       eventBusUtil.emit(BuySuccessEvent(
         isDQF: true,
         marketHashName: marketHashName,
-        orderId: orderId,
+        orderId: orderIdStr,
       ));
       await presentDQFBuySuccessDialog(context);
     }
