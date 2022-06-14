@@ -82,8 +82,8 @@
   "hadFollow":"已关注en",
   "sellerMsg":"卖家信息en",
   "appearance":"外观en",
-  "paintSeed":"图案模板：{code}",
-  "skinNumber":"皮肤编号：{code}",
+  "webPaintSeed":"图案模板：{code}",
+  "webSkinNumber":"皮肤编号：{code}",
   "stickers":"印花en",
   "stickersAbrasion":"印花磨损en",
   "piece":"piece",
@@ -269,7 +269,7 @@
   "steamIncompleteInformation":"Steam信息不完善en",
   "steamPerfectInformation":"完善Steam信息en",
   "searchHistory":"搜索历史en",
-  "abrasion":"磨损：{code}",
+  "webAbrasion":"磨损：{code}",
   "monetaryUnit":"baht",
   "selectSupplyGoods":"请选择供应的物品en",
   "hadInvalid":"已失效en",
@@ -576,5 +576,8 @@
   "waitingForPayCode":"等待获取付款码",
   "sendTradeOfferFailedRetryOrNot":"报价发送失败，是否重试？th",
   "webDownloadNow":"立即下载",
-  "webDownloadApp":"下载"
+  "webDownloadApp":"扫码下载",
+  "abrasion":"磨损",
+  "paintSeed":"图案模板",
+  "skinNumber":"皮肤编号"
 }

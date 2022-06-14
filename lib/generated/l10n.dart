@@ -881,20 +881,20 @@ class S {
   }
 
   /// `图案模板：{code}`
-  String paintSeed(Object code) {
+  String webPaintSeed(Object code) {
     return Intl.message(
       '图案模板：$code',
-      name: 'paintSeed',
+      name: 'webPaintSeed',
       desc: '',
       args: [code],
     );
   }
 
   /// `皮肤编号：{code}`
-  String skinNumber(Object code) {
+  String webSkinNumber(Object code) {
     return Intl.message(
       '皮肤编号：$code',
-      name: 'skinNumber',
+      name: 'webSkinNumber',
       desc: '',
       args: [code],
     );
@@ -2751,10 +2751,10 @@ class S {
   }
 
   /// `磨损：{code}`
-  String abrasion(Object code) {
+  String webAbrasion(Object code) {
     return Intl.message(
       '磨损：$code',
-      name: 'abrasion',
+      name: 'webAbrasion',
       desc: '',
       args: [code],
     );
@@ -5820,11 +5820,41 @@ class S {
     );
   }
 
-  /// `下载`
+  /// `扫码下载`
   String get webDownloadApp {
     return Intl.message(
-      '下载',
+      '扫码下载',
       name: 'webDownloadApp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `磨损`
+  String get abrasion {
+    return Intl.message(
+      '磨损',
+      name: 'abrasion',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `图案模板`
+  String get paintSeed {
+    return Intl.message(
+      '图案模板',
+      name: 'paintSeed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `皮肤编号`
+  String get skinNumber {
+    return Intl.message(
+      '皮肤编号',
+      name: 'skinNumber',
       desc: '',
       args: [],
     );

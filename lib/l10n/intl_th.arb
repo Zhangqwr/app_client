@@ -82,8 +82,8 @@
   "hadFollow":"ติดตามแล้ว",
   "sellerMsg":"ข้อมูลผู้ขาย",
   "appearance":"ภายนอก",
-  "paintSeed":"แม่แบบรูปแบบ：{code}",
-  "skinNumber":"สกินนัมเบอร์：{code}",
+  "webPaintSeed":"แม่แบบรูปแบบ：{code}",
+  "webSkinNumber":"สกินนัมเบอร์：{code}",
   "stickers":"สติกเกอร์",
   "stickersAbrasion":"สติกเกอร์รอยขีด",
   "piece":"ชิ้น",
@@ -269,7 +269,7 @@
   "steamIncompleteInformation":"Steam ข้อมูลไม่ครบ",
   "steamPerfectInformation":"ปรับปรุงข้อมูล Steam",
   "searchHistory":"ประวัติการค้นหา",
-  "abrasion":"รอยขีด：{code}",
+  "webAbrasion":"รอยขีด：{code}",
   "monetaryUnit":"บาท",
   "selectSupplyGoods":"กรุณาเลือกไอเท็มที่อยากจัดหา",
   "hadInvalid":"หมดเวลา",
@@ -576,5 +576,8 @@
   "waitingForPayCode":"รอรับรหัสการชำระเงิน",
   "sendTradeOfferFailedRetryOrNot":"ส่งข้อเสนอไม่สำเร็จ จะลองอีกครั้งหรือไม่",
   "webDownloadNow":"ดาวน์โหลดทันที",
-  "webDownloadApp":"ดาวน์โหลด"
+  "webDownloadApp":"ดาวน์โหลด",
+  "abrasion":"รอยขีด",
+  "paintSeed":"แม่แบบรูปแบบ",
+  "skinNumber":"สกินนัมเบอร์"
 }
