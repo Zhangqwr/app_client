@@ -66,6 +66,10 @@ class $AssetImagesGen {
   $AssetImagesPlaceholderGen get placeholder =>
       const $AssetImagesPlaceholderGen();
 
+  /// File path: asset/images/steam_setting_header.png
+  AssetGenImage get steamSettingHeader =>
+      const AssetGenImage('asset/images/steam_setting_header.png');
+
   /// File path: asset/images/switcher-close.png
   AssetGenImage get switcherClose =>
       const AssetGenImage('asset/images/switcher-close.png');

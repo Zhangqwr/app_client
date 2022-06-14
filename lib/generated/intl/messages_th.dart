@@ -51,22 +51,28 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m12(param1, param2) =>
       "วางขายสินค้า สำเร็จ ${param1} ชิ้น ไม่สำเร็จ ${param2} ชิ้น";
 
-  static String m13(code) => "รหัสเชิญเพื่อนของคุณ：${code}";
+  static String m13(code) => "รอยขีด：${code}";
 
-  static String m14(code) => "รหัสเชิญของคุณ：${code}";
+  static String m14(code) => "แม่แบบรูปแบบ：${code}";
 
-  static String m15(number) => "คุณได้สะสมโอกาสจับฉลาก ${number} ครั้ง";
+  static String m15(code) => "สกินนัมเบอร์：${code}";
 
-  static String m16(min, max, rate, min_fee) =>
-      "1.ขีดจำกัด การถอน ${min}~${max}，อัตราการถอน ${rate}% ขั้นต่ำ ${min_fee}， ปัดเศษขึ้น;";
+  static String m16(code) => "รหัสเชิญเพื่อนของคุณ：${code}";
 
-  static String m17(count, day) =>
+  static String m17(code) => "รหัสเชิญของคุณ：${code}";
+
+  static String m18(number) => "คุณได้สะสมโอกาสจับฉลาก ${number} ครั้ง";
+
+  static String m19(min, max, rate, min_fee) =>
+      "1.ขีดจำกัด การถอน ${min}~${max}， คิดค่าธรรมเนียม ${rate}% ของยอดถอนต่อครั้ง  ขั้นต่ำ ${min_fee} ปัดเศษขึ้น";
+
+  static String m20(count, day) =>
       "2.ถอนได้สูงสุด  ${count}  ครั้งในวันเดียว และได้รับเงินภายใน ${day}  วันหลังจากถอนออก；";
 
-  static String m18(time) =>
+  static String m21(time) =>
       "หลังจากที่ผู้ซื้อกดซื้อแล้้ว คุณต้องตอบกลับใบเสนอราคาภายใน ${time} ชั่วโมง";
 
-  static String m19(account) =>
+  static String m22(account) =>
       "ตรวจพบไอดี Steam ของคุณ [${account}] ไม่สามารถใช้ฟังก์ชันการซื้อขายและวางขายสินค้า หรือจัดหาไอมเป็นชั่วคราว";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -592,7 +598,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "1.ยอดเติมเงินเป็นยอดใช้สำหรับการซื้อและประกาศคำสั่งซื้อไอเท็มหรือสกินเท่านั้น  ไม่สามารถใช้สำหรับการถอนเงินสดได้"),
         "rechargeNote2": m8,
         "rechargeNote3": MessageLookupByLibrary.simpleMessage(
-            "3.การขอคืนเงินจะถูกหัก 1% ของจำนวนเงินที่เติมเงินเป็นค่าบริการคืน。th"),
+            "3.การขอคืนเงินจะถูกหัก 1% ของจำนวนเงินที่เติมเงินเป็นค่าบริการคืน。"),
         "referencePrice": MessageLookupByLibrary.simpleMessage("ราคาอ้างอิง："),
         "refund": MessageLookupByLibrary.simpleMessage("คืนเงิน"),
         "registrationTimeSteam":
@@ -881,6 +887,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "wantUnitPrice": MessageLookupByLibrary.simpleMessage("ราคาอยากได้"),
         "wanting": MessageLookupByLibrary.simpleMessage("กำลังประกาศซื้อ"),
         "weaponMall": MessageLookupByLibrary.simpleMessage("ตลาดไอเท็ม"),
+        "webAbrasion": m13,
         "webActivityCumulativeRecharge":
             MessageLookupByLibrary.simpleMessage("รางวัลเติมเงินสะสม"),
         "webActivityFreeLottery":
@@ -906,8 +913,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "webCopy": MessageLookupByLibrary.simpleMessage("คัดลอก"),
         "webCopyFail": MessageLookupByLibrary.simpleMessage("คัดลอกไม่สำเร็จ"),
         "webCopySuccess": MessageLookupByLibrary.simpleMessage("คัดลอกสำเร็จ"),
+        "webDownloadApp": MessageLookupByLibrary.simpleMessage("ดาวน์โหลด"),
         "webDownloadLotteryPrizeAtNow": MessageLookupByLibrary.simpleMessage(
             "ดาวน์โหลด CS2GO ได้รับของขวัญฟรี"),
+        "webDownloadNow":
+            MessageLookupByLibrary.simpleMessage("ดาวน์โหลดทันที"),
         "webFinishedText":
             MessageLookupByLibrary.simpleMessage("ไม่มีข้อมูลอีกต่อไป"),
         "webGetItByCumulativeRechargeTen":
@@ -939,6 +949,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "webLotteryTimes":
             MessageLookupByLibrary.simpleMessage("จำนวนที่เหลือ"),
         "webOk": MessageLookupByLibrary.simpleMessage("ตกลง"),
+        "webPaintSeed": m14,
         "webPleaseInputInviteCode":
             MessageLookupByLibrary.simpleMessage("กรุณาใส่รหัสเชิญ"),
         "webPleaseLogin":
@@ -964,6 +975,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "โปรโมชั่นแรง!! ของแถมเพียบ!!"),
         "webShareGoodNewsToFriend": MessageLookupByLibrary.simpleMessage(
             "รีบแชร์ข่าวดีนี้กับเพื่อนๆนะ"),
+        "webSkinNumber": m15,
         "webSteamMsgDefect":
             MessageLookupByLibrary.simpleMessage("ข้อมูล Steam ไม่สมบูรณ์"),
         "webSteamMsgDefectUnableToCollect": MessageLookupByLibrary.simpleMessage(
@@ -973,9 +985,9 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ขอบคุณการเข้าร่วม"),
         "webYouHavRecharge":
             MessageLookupByLibrary.simpleMessage("คุณได้เติมเงิน"),
-        "webYourFriendInviteCode": m13,
-        "webYourInviteCode": m14,
-        "webYourTotalLotteryTimes": m15,
+        "webYourFriendInviteCode": m16,
+        "webYourInviteCode": m17,
+        "webYourTotalLotteryTimes": m18,
         "wechatPay": MessageLookupByLibrary.simpleMessage("จ่ายโด้ย WeChat"),
         "whatIs": MessageLookupByLibrary.simpleMessage("คืออะไร"),
         "withdrawAmount":
@@ -986,16 +998,16 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("บันทึกรายการถอนเงิน"),
         "withdrawNote":
             MessageLookupByLibrary.simpleMessage("คำแนะนำในการถอนเงิน"),
-        "withdrawNote1": m16,
-        "withdrawNote2": m17,
+        "withdrawNote1": m19,
+        "withdrawNote2": m20,
         "withdrawNote3": MessageLookupByLibrary.simpleMessage(
             "3.สำหรับการถอนเงินจำนวนมาก โปรด"),
         "wrongSteamAccountError": MessageLookupByLibrary.simpleMessage(
             "บัญชี Steam ไม่ตรงกัน กรุณาเข้าสู่ระบบอีกครั้ง"),
-        "youShouldResponseInTimeAfterBuy": m18,
+        "youShouldResponseInTimeAfterBuy": m21,
         "yourAccountBuyForbidden": MessageLookupByLibrary.simpleMessage(
             "ตรวจพบว่าไอดีของคุณละเมิดกฎและฟังก์ชั่นการซื้อถูกบล็อก โปรดลองอีกครั้งในภายหลัง"),
-        "yourAccountForbidden": m19,
+        "yourAccountForbidden": m22,
         "yourSteamInventoryInvisiblePleaseOpenIt":
             MessageLookupByLibrary.simpleMessage(
                 "ตรวจพบว่าช่องเก็บของ Steam ของคุณไม่ได้เปิดเผย โปรดตั้งค่าให้เป็นแบบสาธารณะ (จะมีความล่าช้าหลังจากการตั้งค่า)")

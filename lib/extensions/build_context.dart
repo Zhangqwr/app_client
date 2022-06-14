@@ -22,7 +22,7 @@ extension BuildContextExtension on BuildContext {
 
   /// 显示loading。
   /// 返回是否显示成功。true 表示显示成功，false 表示已经有loading
-  Future<bool?> presentLoading() {
+  Future<bool?> showLoading() {
     if (_dialogRoute != null) {
       return Future.value(false);
     }
@@ -48,7 +48,7 @@ extension BuildContextExtension on BuildContext {
     return Navigator.of(this, rootNavigator: true).push<bool>(_dialogRoute!);
   }
 
-  dismissLoading() {
+  hideLoading() {
     if (_dialogRoute == null) {
       return;
     }

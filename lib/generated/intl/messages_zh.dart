@@ -46,20 +46,26 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m12(param1, param2) => "成功上架 ${param1} 件，失败 ${param2} 件";
 
-  static String m13(code) => "您朋友的邀请码：${code}";
+  static String m13(code) => "磨损：${code}";
 
-  static String m14(code) => "您的邀请码：${code}";
+  static String m14(code) => "图案模板：${code}";
 
-  static String m15(number) => "您已累计获取 ${number} 次抽奖机会";
+  static String m15(code) => "皮肤编号：${code}";
 
-  static String m16(min, max, rate, min_fee) =>
-      "1. 提现限额 ${min}~${max}，提现费率 ${rate}% 最低  ${min_fee}，向上取整；";
+  static String m16(code) => "您朋友的邀请码：${code}";
 
-  static String m17(count, day) => "2.单日最多提现  ${count} 次，提现后  ${day} 日内到账；";
+  static String m17(code) => "您的邀请码：${code}";
 
-  static String m18(time) => "买家购买后，需要您在${time}回应报价";
+  static String m18(number) => "您已累计获取 ${number} 次抽奖机会";
 
-  static String m19(account) =>
+  static String m19(min, max, rate, min_fee) =>
+      "1. 提现限额 ${min}~${max}，提现手续费 ${rate}% 最低  ${min_fee}，向上取整；";
+
+  static String m20(count, day) => "2.单日最多提现  ${count} 次，提现后  ${day} 日内到账；";
+
+  static String m21(time) => "买家购买后，需要您在${time}回应报价";
+
+  static String m22(account) =>
       "检测到您绑定的steam账号【${account}】暂不能交易。无法使用购买，上架，求购，供应功能";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -707,6 +713,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "wantUnitPrice": MessageLookupByLibrary.simpleMessage("求购单价"),
         "wanting": MessageLookupByLibrary.simpleMessage("正在求购"),
         "weaponMall": MessageLookupByLibrary.simpleMessage("饰品商城"),
+        "webAbrasion": m13,
         "webActivityCumulativeRecharge":
             MessageLookupByLibrary.simpleMessage("累计充值奖"),
         "webActivityFreeLottery":
@@ -732,8 +739,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "webCopy": MessageLookupByLibrary.simpleMessage("复制"),
         "webCopyFail": MessageLookupByLibrary.simpleMessage("复制失败"),
         "webCopySuccess": MessageLookupByLibrary.simpleMessage("复制成功"),
+        "webDownloadApp": MessageLookupByLibrary.simpleMessage("扫码下载"),
         "webDownloadLotteryPrizeAtNow":
             MessageLookupByLibrary.simpleMessage("下载CS2GO，立刻抽取免费奖品"),
+        "webDownloadNow": MessageLookupByLibrary.simpleMessage("立即下载"),
         "webFinishedText": MessageLookupByLibrary.simpleMessage("没有更多数据了"),
         "webGetItByCumulativeRechargeTen":
             MessageLookupByLibrary.simpleMessage("累计充值＞฿10 即可领取"),
@@ -758,6 +767,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "webLotteryNoMoreTimes": MessageLookupByLibrary.simpleMessage("次数已用尽"),
         "webLotteryTimes": MessageLookupByLibrary.simpleMessage("剩余次数"),
         "webOk": MessageLookupByLibrary.simpleMessage("好的"),
+        "webPaintSeed": m14,
         "webPleaseInputInviteCode":
             MessageLookupByLibrary.simpleMessage("请输入邀请码"),
         "webPleaseLogin": MessageLookupByLibrary.simpleMessage("请登录"),
@@ -777,6 +787,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "webSendWelfare": MessageLookupByLibrary.simpleMessage("福利大放送!!"),
         "webShareGoodNewsToFriend":
             MessageLookupByLibrary.simpleMessage("快把这个好消息分享给朋友吧"),
+        "webSkinNumber": m15,
         "webSteamMsgDefect": MessageLookupByLibrary.simpleMessage("Steam信息不完整"),
         "webSteamMsgDefectUnableToCollect":
             MessageLookupByLibrary.simpleMessage("您的Steam信息不完整，无法领取，请前往补全"),
@@ -784,24 +795,24 @@ class MessageLookup extends MessageLookupByLibrary {
         "webThankYouForYourPatronage":
             MessageLookupByLibrary.simpleMessage("谢谢惠顾"),
         "webYouHavRecharge": MessageLookupByLibrary.simpleMessage("您已充值"),
-        "webYourFriendInviteCode": m13,
-        "webYourInviteCode": m14,
-        "webYourTotalLotteryTimes": m15,
+        "webYourFriendInviteCode": m16,
+        "webYourInviteCode": m17,
+        "webYourTotalLotteryTimes": m18,
         "wechatPay": MessageLookupByLibrary.simpleMessage("微信支付"),
         "whatIs": MessageLookupByLibrary.simpleMessage("什么是"),
         "withdrawAmount": MessageLookupByLibrary.simpleMessage("提现金额"),
         "withdrawIncomeAccount": MessageLookupByLibrary.simpleMessage("收款账号"),
         "withdrawLog": MessageLookupByLibrary.simpleMessage("提现记录"),
         "withdrawNote": MessageLookupByLibrary.simpleMessage("提现须知："),
-        "withdrawNote1": m16,
-        "withdrawNote2": m17,
+        "withdrawNote1": m19,
+        "withdrawNote2": m20,
         "withdrawNote3": MessageLookupByLibrary.simpleMessage("3.如需大额提现，请"),
         "wrongSteamAccountError":
             MessageLookupByLibrary.simpleMessage("Steam账号不符，请重新登录"),
-        "youShouldResponseInTimeAfterBuy": m18,
+        "youShouldResponseInTimeAfterBuy": m21,
         "yourAccountBuyForbidden":
             MessageLookupByLibrary.simpleMessage("检测到您的账号已违规，已禁封购买功能，请稍后再试"),
-        "yourAccountForbidden": m19,
+        "yourAccountForbidden": m22,
         "yourSteamInventoryInvisiblePleaseOpenIt":
             MessageLookupByLibrary.simpleMessage(
                 "检测到您的steam库存没有公开，请先设置为公开（设置生效后存在延迟）")
