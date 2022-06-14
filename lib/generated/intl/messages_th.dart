@@ -64,7 +64,7 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m18(number) => "คุณได้สะสมโอกาสจับฉลาก ${number} ครั้ง";
 
   static String m19(min, max, rate, min_fee) =>
-      "1.ขีดจำกัด การถอน ${min}~${max}，อัตราการถอน ${rate}% ขั้นต่ำ ${min_fee}， ปัดเศษขึ้น;";
+      "1.ขีดจำกัด การถอน ${min}~${max}， คิดค่าธรรมเนียม ${rate}% ของยอดถอนต่อครั้ง  ขั้นต่ำ ${min_fee} ปัดเศษขึ้น";
 
   static String m20(count, day) =>
       "2.ถอนได้สูงสุด  ${count}  ครั้งในวันเดียว และได้รับเงินภายใน ${day}  วันหลังจากถอนออก；";
@@ -598,7 +598,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "1.ยอดเติมเงินเป็นยอดใช้สำหรับการซื้อและประกาศคำสั่งซื้อไอเท็มหรือสกินเท่านั้น  ไม่สามารถใช้สำหรับการถอนเงินสดได้"),
         "rechargeNote2": m8,
         "rechargeNote3": MessageLookupByLibrary.simpleMessage(
-            "3.การขอคืนเงินจะถูกหัก 1% ของจำนวนเงินที่เติมเงินเป็นค่าบริการคืน。th"),
+            "3.การขอคืนเงินจะถูกหัก 1% ของจำนวนเงินที่เติมเงินเป็นค่าบริการคืน。"),
         "referencePrice": MessageLookupByLibrary.simpleMessage("ราคาอ้างอิง："),
         "refund": MessageLookupByLibrary.simpleMessage("คืนเงิน"),
         "registrationTimeSteam":

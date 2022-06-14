@@ -515,7 +515,12 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
               children: [
                 /// 基本信息
                 Container(
-                  color: AppColors.settingCardBackground,
+                  decoration: BoxDecoration(
+                    image: DecorationImage(
+                      image: Assets.images.steamSettingHeader.toImageProvider,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
                   height: 90,
                   child: Padding(
                     padding: const EdgeInsets.symmetric(

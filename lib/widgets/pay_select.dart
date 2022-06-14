@@ -100,6 +100,24 @@ class _PaySelection extends State<PaySelection> {
       color: Colors.transparent,
     ));
 
+    String payNotice(int businessType){
+      String rs = "";
+      switch(businessType){
+        case 2:
+          rs = S.current.buyPaymentNotice;
+          break;
+        case 3:
+          rs = "";
+          break;
+        case 6:
+          rs = "";
+          break;
+        default:
+          break;
+      }
+      return rs;
+    }
+
     return Container(
       padding: EdgeInsets.only(bottom: duPaddingBottom(context)),
       child: Column(
@@ -142,7 +160,8 @@ class _PaySelection extends State<PaySelection> {
               ],
             ),
           ),
-          widget.businessType == 3 || widget.businessType == 6
+          /// || widget.businessType == 6 || widget.businessType == 3 TODO: 待泰文文案补全
+          widget.businessType == 2
               ? Container(
                   padding:
                       const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
@@ -151,7 +170,7 @@ class _PaySelection extends State<PaySelection> {
                   color: AppColors.fromHex('#14191E'),
                   child: Center(
                     child: Text(
-                      S.current.buyPaymentNotice,
+                      payNotice(widget.businessType),
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                         fontSize: 11,

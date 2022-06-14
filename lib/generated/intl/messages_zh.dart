@@ -59,7 +59,7 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m18(number) => "您已累计获取 ${number} 次抽奖机会";
 
   static String m19(min, max, rate, min_fee) =>
-      "1. 提现限额 ${min}~${max}，提现费率 ${rate}% 最低  ${min_fee}，向上取整；";
+      "1. 提现限额 ${min}~${max}，提现手续费 ${rate}% 最低  ${min_fee}，向上取整；";
 
   static String m20(count, day) => "2.单日最多提现  ${count} 次，提现后  ${day} 日内到账；";
 
