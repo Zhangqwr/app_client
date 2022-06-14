@@ -1,4 +1,4 @@
-.PHONY: api gen watch format icon build intl symbol staging
+.PHONY: api gen watch format icon build intl symbol staging release
 
 # 更新openapi
 api:
@@ -42,6 +42,15 @@ symbol:
 # 发布测试包
 staging:
 	./scripts/release-ios.sh
+
+	./scripts/upload-pgyer.sh /Users/stormyang/Code/topgamers/cs2go-app/build/ios/ipa/app_client.ipa
+
+	flutter pub get
+	flutter packages pub run sentry_dart_plugin
+
+# 发布测试包
+release:
+	./scripts/release-ios.sh release
 
 	./scripts/upload-pgyer.sh /Users/stormyang/Code/topgamers/cs2go-app/build/ios/ipa/app_client.ipa
 
