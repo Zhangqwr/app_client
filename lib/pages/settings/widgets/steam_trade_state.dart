@@ -2,7 +2,6 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 enum SteamTradeStateType { normal, error, placeholder }
 

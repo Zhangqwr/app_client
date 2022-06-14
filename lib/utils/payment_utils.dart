@@ -2,9 +2,9 @@
 import 'dart:io';
 
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/widgets/bank_card_select.dart';
 import 'package:cs2go_app/widgets/pay_select.dart';
 import 'package:cs2go_app/widgets/toast.dart';

@@ -12,7 +12,6 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
-import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/payment_utils.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/screen.dart';
@@ -87,7 +86,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
       openPaySelectView(
           context: context,
           amount: totalPrice,
-          businessType: 3,
+          businessType: 5,
           onPay: (int payType, String payFunction, int paymentChannelId,
               String currency) async {
             EventTrackerBuy.payPanelConfirm(
@@ -130,7 +129,11 @@ class _WantCreationPropsState extends State<WantCreationProps> {
               ]);
               final processor = await checker.check(response: resp);
               if (processor != null) {
-                processor.process(context);
+                final ret = await processor.process(context);
+                if (processor is BalanceChecker &&
+                    ret is DialogPopValueNavigate) {
+                  context.router.pushNamed(RouteName.myWallet);
+                }
                 return;
               }
 

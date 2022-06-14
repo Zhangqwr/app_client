@@ -3,7 +3,6 @@ import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/utils/debounce_throttle.dart';
-import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -59,7 +58,6 @@ class _PaySelection extends State<PaySelection> {
     if (widget.channels.isEmpty) {
       /// 没有合适的渠道时，提示当前无法购买
       toastInfo(S.current.buyError);
-      context.hideLoading();
       Navigator.pop(context, false);
     } else {
       for (PaymentChannelInfo channel in widget.channels) {

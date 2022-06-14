@@ -1,7 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/utils/int_format.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:openapi/openapi.dart';
 
 typedef CounterLabelBuilder = Widget Function(BuildContext context, int count);
 typedef CounterLabelFinished = Function();

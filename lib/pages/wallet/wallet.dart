@@ -3,6 +3,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/extensions/asset_gen_image.dart';
+import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -14,7 +15,6 @@ import 'package:cs2go_app/pages/wallet/withdraw_form.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/payment_utils.dart';
 import 'package:cs2go_app/widgets/button/button.dart';
@@ -28,7 +28,6 @@ import 'package:flutter/services.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:decimal/decimal.dart';
 
 /// 我的钱包页面
 class WalletPage extends StatefulWidget with AppbarBuilder {
@@ -319,21 +318,12 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                 businessType: 1,
                 onPay: (int payType, String payFunction, int paymentChannelId,
                     String currency) async {
-                  context.showLoading();
-                  String? ret = await recharge(
-                      _rechargeController.text, payType, paymentChannelId);
                   switch (payFunction) {
-                    case "callBalancePay":
-                      if (ret == "success") {
-                        user!.refreshUserInfo();
-                        Navigator.pop(context);
-                        setState(() {});
-                      } else {
-                        toastInfo(S.current.success);
-                      }
-                      context.hideLoading();
-                      break;
                     case "callAlipay":
+                      context.showLoading();
+                      String? ret = await recharge(
+                          _rechargeController.text, payType, paymentChannelId);
+                      context.hideLoading();
                       if (ret.isNotEmpty) {
                         // 打开浏览器
                         await launch(
@@ -346,15 +336,15 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                       } else {
                         toastInfo(S.current.success);
                       }
-                      context.hideLoading();
                       break;
                     case "callApplePay":
-                      context.hideLoading();
                       break;
                     case "callWechatPay":
-                      context.hideLoading();
                       break;
                     case "callPaySolution":
+                      context.showLoading();
+                      String? ret = await recharge(
+                          _rechargeController.text, payType, paymentChannelId);
                       if (ret.isNotEmpty && ret != "failed") {
                         // 从url中解析出orderId
 
@@ -386,13 +376,12 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                                   businessType: 1));
                         });
                       } else {
-                        toastInfo(S.current.fail);
                         context.hideLoading();
+                        toastInfo(S.current.fail);
                       }
                       break;
                     default:
                       toastInfo(S.current.fail);
-                      context.hideLoading();
                       break;
                   }
                 });
