@@ -55,9 +55,11 @@ class _MoreOptionsState extends State<MoreOptions> {
 
   Widget ListItems() {
     return Container(
-        height: 170.customFit,
+        padding: EdgeInsets.symmetric(horizontal: 5),
         child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               TextButton.icon(
                 icon: IconFont(

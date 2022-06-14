@@ -880,23 +880,23 @@ class S {
     );
   }
 
-  /// `图案模板en`
-  String get paintSeed {
+  /// `图案模板：{code}`
+  String paintSeed(Object code) {
     return Intl.message(
-      '图案模板en',
+      '图案模板：$code',
       name: 'paintSeed',
       desc: '',
-      args: [],
+      args: [code],
     );
   }
 
-  /// `皮肤编号en`
-  String get skinNumber {
+  /// `皮肤编号：{code}`
+  String skinNumber(Object code) {
     return Intl.message(
-      '皮肤编号en',
+      '皮肤编号：$code',
       name: 'skinNumber',
       desc: '',
-      args: [],
+      args: [code],
     );
   }
 
@@ -2750,13 +2750,13 @@ class S {
     );
   }
 
-  /// `磨损en`
-  String get abrasion {
+  /// `磨损：{code}`
+  String abrasion(Object code) {
     return Intl.message(
-      '磨损en',
+      '磨损：$code',
       name: 'abrasion',
       desc: '',
-      args: [],
+      args: [code],
     );
   }
 
@@ -5805,6 +5805,26 @@ class S {
     return Intl.message(
       '报价发送失败，是否重试？th',
       name: 'sendTradeOfferFailedRetryOrNot',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `立即下载`
+  String get webDownloadNow {
+    return Intl.message(
+      '立即下载',
+      name: 'webDownloadNow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `下载`
+  String get webDownloadApp {
+    return Intl.message(
+      '下载',
+      name: 'webDownloadApp',
       desc: '',
       args: [],
     );
