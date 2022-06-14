@@ -2,9 +2,9 @@
 import 'dart:io';
 
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/widgets/bank_card_select.dart';
 import 'package:cs2go_app/widgets/pay_select.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -19,7 +19,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 context 上下文
 amount 价格字符串
 OnPay 点击支付按钮的回调
-businessType:业务场景 1-充值 2-购买 3-求购 4-供应 5-取现 6-dqf购买
+businessType:业务场景 1-充值 2-提现 3-购买 4-售卖 5-求购 6-dqf订单
 clientType:客户端类型 1-pc web 2-h5 web 3-ios app 4-android app 5-api
  */
 Future<void> openPaySelectView(
@@ -39,7 +39,8 @@ Future<void> openPaySelectView(
             .getPaymentChannelApi()
             .paymentChannelAvailableList(
                 amount: amount,
-                clientType: clientType, businessType: businessType);
+                clientType: clientType,
+                businessType: businessType);
     context.hideLoading();
     if (paymentResp.data!.code == 0) {
       paymentChannels = paymentResp.data!.data!.toList();

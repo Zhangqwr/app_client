@@ -880,23 +880,23 @@ class S {
     );
   }
 
-  /// `图案模板en`
-  String get paintSeed {
+  /// `图案模板：{code}`
+  String webPaintSeed(Object code) {
     return Intl.message(
-      '图案模板en',
-      name: 'paintSeed',
+      '图案模板：$code',
+      name: 'webPaintSeed',
       desc: '',
-      args: [],
+      args: [code],
     );
   }
 
-  /// `皮肤编号en`
-  String get skinNumber {
+  /// `皮肤编号：{code}`
+  String webSkinNumber(Object code) {
     return Intl.message(
-      '皮肤编号en',
-      name: 'skinNumber',
+      '皮肤编号：$code',
+      name: 'webSkinNumber',
       desc: '',
-      args: [],
+      args: [code],
     );
   }
 
@@ -2750,13 +2750,13 @@ class S {
     );
   }
 
-  /// `磨损en`
-  String get abrasion {
+  /// `磨损：{code}`
+  String webAbrasion(Object code) {
     return Intl.message(
-      '磨损en',
-      name: 'abrasion',
+      '磨损：$code',
+      name: 'webAbrasion',
       desc: '',
-      args: [],
+      args: [code],
     );
   }
 
@@ -5735,6 +5735,126 @@ class S {
     return Intl.message(
       '当日提现次数已达上限',
       name: 'tooManyWithdraw',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `contract damage`
+  String get contractDamage {
+    return Intl.message(
+      'contract damage',
+      name: 'contractDamage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `refund`
+  String get refund {
+    return Intl.message(
+      'refund',
+      name: 'refund',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `award`
+  String get award {
+    return Intl.message(
+      'award',
+      name: 'award',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请重新购买`
+  String get pleaseReTryBuy {
+    return Intl.message(
+      '请重新购买',
+      name: 'pleaseReTryBuy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `等待您支付`
+  String get waitingToPay {
+    return Intl.message(
+      '等待您支付',
+      name: 'waitingToPay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `等待获取付款码`
+  String get waitingForPayCode {
+    return Intl.message(
+      '等待获取付款码',
+      name: 'waitingForPayCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `报价发送失败，是否重试？th`
+  String get sendTradeOfferFailedRetryOrNot {
+    return Intl.message(
+      '报价发送失败，是否重试？th',
+      name: 'sendTradeOfferFailedRetryOrNot',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `立即下载`
+  String get webDownloadNow {
+    return Intl.message(
+      '立即下载',
+      name: 'webDownloadNow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `扫码下载`
+  String get webDownloadApp {
+    return Intl.message(
+      '扫码下载',
+      name: 'webDownloadApp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `磨损`
+  String get abrasion {
+    return Intl.message(
+      '磨损',
+      name: 'abrasion',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `图案模板`
+  String get paintSeed {
+    return Intl.message(
+      '图案模板',
+      name: 'paintSeed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `皮肤编号`
+  String get skinNumber {
+    return Intl.message(
+      '皮肤编号',
+      name: 'skinNumber',
       desc: '',
       args: [],
     );

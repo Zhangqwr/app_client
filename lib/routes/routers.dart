@@ -13,7 +13,6 @@ import 'package:cs2go_app/pages/login/verify_code.dart';
 import 'package:cs2go_app/pages/myself/buy_pay.dart';
 import 'package:cs2go_app/pages/myself/collection_page.dart';
 import 'package:cs2go_app/pages/myself/messages.dart';
-import 'package:cs2go_app/pages/myself/purchase_record/buy_log.dart';
 import 'package:cs2go_app/pages/search/search_index_page.dart';
 import 'package:cs2go_app/pages/settings/api_key.dart';
 import 'package:cs2go_app/pages/settings/change_nickname.dart';
@@ -90,7 +89,6 @@ import '../pages/browser/steam_webview_page.dart';
     AutoRoute(
         path: RouteName.myMessages, guards: [AuthGuard], page: MessagesPage),
     AutoRoute(path: RouteName.myBuyPay, guards: [AuthGuard], page: BuyPayPage),
-    AutoRoute(path: RouteName.myBuyLog, guards: [AuthGuard], page: BuyLogPage),
     AutoRoute(
         path: RouteName.myWantTabs, guards: [AuthGuard], page: WantTabsPage),
     AutoRoute(

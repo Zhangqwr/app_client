@@ -2,12 +2,12 @@ import 'dart:async';
 
 import 'package:auto_route/annotations.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/wallet/withdraw_form.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
-import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/text_field_util.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';

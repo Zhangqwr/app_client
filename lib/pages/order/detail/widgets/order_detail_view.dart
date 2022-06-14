@@ -1,15 +1,21 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/dialogs/dqf_buy_success_dialog.dart';
+import 'package:cs2go_app/events/buy_success_event.dart';
+import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/join_steam_time.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/order_props.dart';
+import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
 import 'package:cs2go_app/pages/order/mixin/buy_mixin.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/pages/order/order_status_action_enum.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/debounce_throttle.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
@@ -17,6 +23,7 @@ import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/safe_area_bottom_single_button.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:cs2go_app/widgets/toast.dart';
+import 'package:ffcache/ffcache.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
@@ -161,8 +168,59 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
   }
 
   /// 未支付的需要支付
-  _payOrder(Order data) {
-    toastInfo('立即支付');
+  _payOrder(Order order) async {
+    context.showLoading();
+    switch (order.payType) {
+      case 4:
+
+        /// 请求支付信息
+        String url = "";
+        final ret = await getPayInfo(order.orderId);
+        if (ret != null) {
+          url = ret;
+          final cache = FFCache(name: 'pay_code');
+          await cache.init();
+
+          /// 先判断缓存中是否存在有效二维码
+          if (await cache.has(order.orderId)) {
+            final payCode = await cache.getString(order.orderId);
+            if (payCode as String != "") {
+              /// 显示二维码页面
+              final payRet = await NavigatorUtils.push(
+                  context,
+                  PromptPayPageRoute(
+                      qrcode: payCode,
+                      url: url,
+                      currency: order.buyerCurrency,
+                      businessType: order.type));
+              context.hideLoading();
+              _reloadOrder();
+              if (payRet != null && payRet != "") {
+                eventBusUtil.emit(BuySuccessEvent(
+                  isDQF: order.type == 6,
+                  marketHashName: order.marketHashName,
+                  orderId: payRet.toString(),
+                ));
+                if (order.type == 6) {
+                  await presentDQFBuySuccessDialog(context);
+                } else {
+                  /// 发送报价流程。无论是否需要客户端发送报价，都显示弹窗。
+                  final success =
+                      await sendTradeOfferForOrder(payRet.toString());
+                  if (success) {
+                    context.router.replaceNamed(BuyOrderPage.routeName);
+                  }
+                }
+              }
+            }
+          }
+        }
+        break;
+      default:
+        toastInfo(S.current.fail);
+        context.hideLoading();
+        break;
+    }
   }
 
   /// 待发报价的需要发报价

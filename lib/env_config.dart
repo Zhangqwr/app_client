@@ -5,6 +5,10 @@ class EnvConfig {
   final String appMode;
   final String domain;
 
+  bool get isDebugMode => appMode == EnvName.debug;
+  bool get isPreReleaseMode => appMode == EnvName.preRelease;
+  bool get isReleaseMode => appMode == EnvName.release;
+
   /// 域名
   final String webBaseUrl;
 

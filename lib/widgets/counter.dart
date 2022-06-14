@@ -1,7 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/utils/int_format.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:openapi/openapi.dart';
 
 typedef CounterLabelBuilder = Widget Function(BuildContext context, int count);
 typedef CounterLabelFinished = Function();
@@ -46,19 +45,21 @@ class _CounterState extends State<Counter> {
   Stream<int>? _ticker;
 
   _rebuildTicker() {
-    if(widget.baseDate!=null){
+    if (widget.baseDate != null) {
       _ticker = Stream.periodic(
         const Duration(seconds: 1),
-            (count) => widget.times - (
-                DateTime.now().millisecondsSinceEpoch/1000 - widget.baseDate!.millisecondsSinceEpoch/1000).toInt(),
+        (count) =>
+            widget.times -
+            (DateTime.now().millisecondsSinceEpoch / 1000 -
+                    widget.baseDate!.millisecondsSinceEpoch / 1000)
+                .toInt(),
       ).take(widget.times);
-    }else{
+    } else {
       _ticker = Stream.periodic(
         const Duration(seconds: 1),
-            (count) => widget.times - count - 1,
+        (count) => widget.times - count - 1,
       ).take(widget.times);
     }
-
   }
 
   @override

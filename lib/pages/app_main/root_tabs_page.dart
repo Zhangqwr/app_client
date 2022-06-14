@@ -14,6 +14,7 @@ import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
+import 'package:sentry/sentry.dart';
 
 class RootTabsPage extends StatefulWidget {
   const RootTabsPage({Key? key}) : super(key: key);
@@ -118,18 +119,35 @@ class _RootTabsPageState extends State<RootTabsPage> with UserObserverMixin {
     context.read<UserModel>().updateUnreadMessage();
   }
 
+  /// 绑定用户信息到sentry
+  _setupSentry() {
+    if (defaultUserModel.login()) {
+      final account = defaultUserModel.user!;
+      Sentry.configureScope(
+        (scope) => scope.user = SentryUser(
+            id: account.id.toString(),
+            email: account.email,
+            extras: {"nickname": account.nickname}),
+      );
+    }
+  }
+
   @override
   onUserLogin(LoginData data) {
     if (data.regedit?.newAccount == 1) {
       context.router.push(const SteamInfoPageRoute());
     }
     _updateUserData();
+    _setupSentry();
   }
 
   @override
   onUserLogout() {
     context.read<UserModel>().updateUserRelationData();
     context.read<UserModel>().clearUnreadMessage();
+    Sentry.configureScope(
+      (scope) => scope.clear(),
+    );
   }
 
   @override
@@ -139,6 +157,7 @@ class _RootTabsPageState extends State<RootTabsPage> with UserObserverMixin {
       _changeActiveTabByName(event.tab);
     });
     _updateUserData();
+    _setupSentry();
   }
 
   @override

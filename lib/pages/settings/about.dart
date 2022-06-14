@@ -24,7 +24,8 @@ class _AboutPageState extends State<AboutPage> {
   Future<String> getVersion() async {
     PackageInfo packageInfo = await PackageInfo.fromPlatform();
     setState(() {
-      versionText = "Version " + packageInfo.version;
+      versionText =
+          "Version " + packageInfo.version + "（${packageInfo.buildNumber}）";
     });
     return packageInfo.version;
   }

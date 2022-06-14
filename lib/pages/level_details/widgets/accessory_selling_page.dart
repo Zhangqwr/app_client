@@ -367,6 +367,7 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                   ),
                 ),
                 itemOperationButton(
+                  context,
                   item.accountId,
                   item,
                 ),
@@ -486,7 +487,8 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
   // }
 
   /// 物品状态
-  Widget itemOperationButton(int? accountId, Market item) {
+  Widget itemOperationButton(
+      BuildContext buildContext, int? accountId, Market item) {
     var isMe = context.read<UserModel>().isMe(accountId);
 
     if (!isMe) {
@@ -502,15 +504,18 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
               item.marketHashName, item.categoryType, defaultUserModel.hasUser);
           if (item.type == 1) {
             // dqf购买
-            buyDQFMarket(item.marketHashName!, item.sellPrice.toDouble(),
-                "thb");
+            await buyDQFMarket(item.marketHashName!, item.sellPrice.toDouble(),
+                item.currencyLocal);
             return;
           }
+
           // spuDetail
-          buyMarket(
-              asset: item.appAsset,
-              price: item.sellPrice.toDouble(),
-              currency: "thb");
+          await buyMarket(
+            asset: item.appAsset,
+            price: item.sellPrice.toDouble(),
+            currency: item.currencyLocal,
+          );
+          _model.refresh();
         },
       );
     } else {

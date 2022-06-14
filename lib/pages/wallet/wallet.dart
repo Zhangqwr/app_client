@@ -3,6 +3,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/extensions/asset_gen_image.dart';
+import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -14,7 +15,6 @@ import 'package:cs2go_app/pages/wallet/withdraw_form.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/payment_utils.dart';
 import 'package:cs2go_app/widgets/button/button.dart';
@@ -51,7 +51,26 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
     super.dispose();
   }
 
-  Future<String> recharge(String amount, int payType, int paymentChannelId) async {
+  bool rechargeEnabled() {
+    bool rs = false;
+    if (_rechargeController.text == null || _rechargeController.text.isEmpty) {
+      return rs;
+    } else {
+      Decimal money = Decimal.parse(_rechargeController.text);
+      rs = money.compareTo(Decimal.parse(
+                      ConfigStore.instance.rechargeMinAmountString)) <
+                  0 ||
+              money.compareTo(Decimal.parse(
+                      ConfigStore.instance.rechargeMaxAmountString)) >
+                  0
+          ? false
+          : true;
+    }
+    return rs;
+  }
+
+  Future<String> recharge(
+      String amount, int payType, int paymentChannelId) async {
     final api = BaseNetWork.instance.openapi.getAccountApi();
     try {
       Response<PackStr> resp = await api.recharge(
@@ -70,7 +89,6 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-
     setState(() {
       user = context.read<UserModel>();
     });
@@ -144,9 +162,14 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(user!.balance.insertSymbolAtStart(),
-                    style: const TextStyle(color: Colors.white, fontSize: 15)),
-                Text(S.of(context).walletOrderNoWithdrawalBalance,
-                    style: const TextStyle(color: Colors.white, fontSize: 15)),
+                    style: const TextStyle(color: Colors.white, fontSize: 17)),
+                Container(
+                    width: double.infinity,
+                    child: Text(S.of(context).walletOrderNoWithdrawalBalance,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            color: Colors.white.withOpacity(0.8),
+                            fontSize: 13))),
               ],
             ),
           ),
@@ -156,9 +179,14 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(user!.cashBalance.insertSymbolAtStart(),
-                    style: const TextStyle(color: Colors.white, fontSize: 15)),
-                Text(S.of(context).walletOrderWithdrawalBalance,
-                    style: const TextStyle(color: Colors.white, fontSize: 15)),
+                    style: const TextStyle(color: Colors.white, fontSize: 17)),
+                Container(
+                    width: double.infinity,
+                    child: Text(S.of(context).walletOrderWithdrawalBalance,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            color: Colors.white.withOpacity(0.8),
+                            fontSize: 13))),
               ],
             ),
           ),
@@ -168,9 +196,14 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(user!.freezeBalance.insertSymbolAtStart(),
-                    style: const TextStyle(color: Colors.white, fontSize: 15)),
-                Text(S.of(context).walletOrderFrozenBalance,
-                    style: const TextStyle(color: Colors.white, fontSize: 15)),
+                    style: const TextStyle(color: Colors.white, fontSize: 17)),
+                Container(
+                    width: double.infinity,
+                    child: Text(S.of(context).walletOrderFrozenBalance,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            color: Colors.white.withOpacity(0.8),
+                            fontSize: 13))),
               ],
             ),
           ),
@@ -251,10 +284,12 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
               Gaps.hGap5,
               Expanded(
                 child: PriceTextField(
-                  min:
-                      ConfigStore.instance.rechargeMinAmount.toStringAsFixed(0),
-                  max:
-                      ConfigStore.instance.rechargeMaxAmount.toStringAsFixed(0),
+                  min: Decimal.parse(
+                          ConfigStore.instance.rechargeMinAmountString)
+                      .toString(),
+                  max: Decimal.parse(
+                          ConfigStore.instance.rechargeMaxAmountString)
+                      .toString(),
                   editingController: _rechargeController,
                   builder: (
                     BuildContext context,
@@ -299,31 +334,24 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           height: 42,
           alignment: Alignment.center,
           text: S.current.commonBtnTitleSure,
+          enabled: rechargeEnabled(),
           onPressed: () {
             /// TODO: 条件校验
+            if (!rechargeEnabled()) {
+              return;
+            }
             openPaySelectView(
                 context: context,
                 amount: _rechargeController.text,
                 businessType: 1,
                 onPay: (int payType, String payFunction, int paymentChannelId,
                     String currency) async {
-                  context.showLoading();
-                  String? ret = await recharge(
-                      _rechargeController.text,
-                      payType,
-                      paymentChannelId);
                   switch (payFunction) {
-                    case "callBalancePay":
-                      if (ret == "success") {
-                        user!.refreshUserInfo();
-                        Navigator.pop(context);
-                        setState(() {});
-                      } else {
-                        toastInfo(S.current.success);
-                      }
-                      context.hideLoading();
-                      break;
                     case "callAlipay":
+                      context.showLoading();
+                      String? ret = await recharge(
+                          _rechargeController.text, payType, paymentChannelId);
+                      context.hideLoading();
                       if (ret.isNotEmpty) {
                         // 打开浏览器
                         await launch(
@@ -336,18 +364,16 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                       } else {
                         toastInfo(S.current.success);
                       }
-                      context.hideLoading();
                       break;
                     case "callApplePay":
-                      context.hideLoading();
                       break;
                     case "callWechatPay":
-                      context.hideLoading();
                       break;
                     case "callPaySolution":
+                      context.showLoading();
+                      String? ret = await recharge(
+                          _rechargeController.text, payType, paymentChannelId);
                       if (ret.isNotEmpty && ret != "failed") {
-                        // 从url中解析出orderId
-
                         // 打开webview
                         Navigator.push(
                             context,
@@ -368,21 +394,27 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                           /// 打开二维码页面
                           Navigator.pop(context);
                           NavigatorUtils.push(
-                              context,
-                              PromptPayPageRoute(
-                                  qrcode: qrdata,
-                                  url: ret,
-                                  currency: currency,
-                                  businessType: 1));
+                                  context,
+                                  PromptPayPageRoute(
+                                      qrcode: qrdata,
+                                      url: ret,
+                                      currency: currency,
+                                      businessType: 1))
+                              .then((data) async {
+                            /// 刷新
+                            await user?.refreshUserInfo();
+                            setState(() {
+                              user = context.read<UserModel>();
+                            });
+                          });
                         });
                       } else {
-                        toastInfo(S.current.fail);
                         context.hideLoading();
+                        toastInfo(S.current.fail);
                       }
                       break;
                     default:
                       toastInfo(S.current.fail);
-                      context.hideLoading();
                       break;
                   }
                 });
@@ -467,10 +499,10 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           ),
           items: [
             S.current.withdrawNote1(
-                "฿"+ConfigStore.instance.withdrawMinAmount.toString(),
-                "฿"+ConfigStore.instance.withdrawMaxAmount.toString(),
+                "฿" + ConfigStore.instance.withdrawMinAmount.toString(),
+                "฿" + ConfigStore.instance.withdrawMaxAmount.toString(),
                 ConfigStore.instance.withdrawRate * 100,
-                "฿"+ConfigStore.instance.withdrawRateMinFee.toString()),
+                "฿" + ConfigStore.instance.withdrawRateMinFee.toString()),
             S.current.withdrawNote2(3, 5),
             S.current.withdrawNote3 + S.current.contactCustomerService
           ],

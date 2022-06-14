@@ -3,12 +3,10 @@ import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:flutter/cupertino.dart';
 
 /// 操作失败，询问是否再次尝试
-Future<bool?> presentFailedRequireTryDialog(BuildContext context,
-    [String? detail]) {
+Future<bool?> presentFailedRequireTryDialog(
+    BuildContext context, String? message) {
   return AppDialog<bool?>(
-    content: detail == null
-        ? S.current.failedPleaseTryOrNot
-        : "${S.current.failedPleaseTryOrNot}($detail)",
+    content: message ?? S.current.failedPleaseTryOrNot,
     actions: [
       AppDialogAction.cancel(
         onTap: () {

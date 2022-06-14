@@ -31,9 +31,6 @@ class $AssetImagesGen {
   AssetGenImage get homeGradientBackground =>
       const AssetGenImage('asset/images/home_gradient_background.png');
 
-  /// File path: asset/images/icon_ios.png
-  AssetGenImage get iconIos => const AssetGenImage('asset/images/icon_ios.png');
-
   /// File path: asset/images/levelDetailAppBarLogo.png
   AssetGenImage get levelDetailAppBarLogo =>
       const AssetGenImage('asset/images/levelDetailAppBarLogo.png');
@@ -64,18 +61,14 @@ class $AssetImagesGen {
   /// File path: asset/images/logo.png
   AssetGenImage get logo => const AssetGenImage('asset/images/logo.png');
 
-  /// File path: asset/images/logo_rounded.png
-  AssetGenImage get logoRounded =>
-      const AssetGenImage('asset/images/logo_rounded.png');
-
   $AssetImagesMyGen get my => const $AssetImagesMyGen();
   $AssetImagesOrderGen get order => const $AssetImagesOrderGen();
   $AssetImagesPlaceholderGen get placeholder =>
       const $AssetImagesPlaceholderGen();
 
-  /// File path: asset/images/printing.png
-  AssetGenImage get printing =>
-      const AssetGenImage('asset/images/printing.png');
+  /// File path: asset/images/steam_setting_header.png
+  AssetGenImage get steamSettingHeader =>
+      const AssetGenImage('asset/images/steam_setting_header.png');
 
   /// File path: asset/images/switcher-close.png
   AssetGenImage get switcherClose =>

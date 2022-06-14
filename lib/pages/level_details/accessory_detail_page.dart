@@ -7,8 +7,10 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/env_config.dart';
 import 'package:cs2go_app/events/modify_price_event.dart';
 import 'package:cs2go_app/extensions/asset_gen_image.dart';
+import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -25,7 +27,6 @@ import 'package:cs2go_app/pages/stocks/model/selling_inventory.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
-import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/screen.dart';
@@ -531,8 +532,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                   NavigatorUtils.push(
                     context,
                     BrowserPageRoute(
-                      url:
-                          'https://ppe.cs2go.com/3d?appAsset=${model.appAsset}',
+                      url: Env.envConfig.webBaseUrl + '/3d?appAsset=${model.appAsset}',
                       title: model.name,
                     ),
                   );
@@ -1111,13 +1111,16 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                 titleColor: AppColors.colorFFF,
                 padding:
                     const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
-                onPressed: () {
+                onPressed: () async {
                   /// sku
-                  buyMarket(
+                  await buyMarket(
                     asset: model.appAsset,
                     price: model.price?.toDouble() ?? 0,
                     currency: "thb",
                   );
+                  setState(() {
+                    _calculation = _initPageData();
+                  });
                 },
               ),
               // 按钮_改价

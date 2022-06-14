@@ -12,20 +12,19 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/utils.dart';
 import 'package:cs2go_app/widgets/button/button.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:cs2go_app/widgets/text_field/price_text_field.dart';
 import 'package:cs2go_app/widgets/toast.dart';
+import 'package:decimal/decimal.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:openapi/openapi.dart';
-import 'package:decimal/decimal.dart';
-import 'package:cs2go_app/utils/screen.dart';
 
 typedef WithdrawFormValueChanged = Function(double amount, UserModel user);
 
@@ -58,11 +57,14 @@ class _WithdrawFormState extends State<WithdrawForm> {
         Decimal.parse(_amountController.text).compareTo(Decimal.zero) > 0 &&
         userModel.user!.bankCardNumber != null &&
         Decimal.parse(_amountController.text).compareTo(
-                Decimal.parse(ConfigStore.instance.withdrawMinAmountString)) >= 0 &&
+                Decimal.parse(ConfigStore.instance.withdrawMinAmountString)) >=
+            0 &&
         Decimal.parse(_amountController.text).compareTo(
-                Decimal.parse(ConfigStore.instance.withdrawMaxAmountString)) <= 0 &&
+                Decimal.parse(ConfigStore.instance.withdrawMaxAmountString)) <=
+            0 &&
         Decimal.parse(userModel.cashBalance)
-                .compareTo(Decimal.parse(_amountController.text)) >= 0;
+                .compareTo(Decimal.parse(_amountController.text)) >=
+            0;
     return rs;
   }
 
@@ -196,8 +198,10 @@ class _WithdrawFormState extends State<WithdrawForm> {
     }
     Decimal money = Decimal.parse(moneyStr);
     Decimal fee = Decimal.parse(feeStr);
-
-    return (money-fee).toString();
+    if ((money - fee).compareTo(Decimal.parse("0.00")) < 0) {
+      return "0.00";
+    }
+    return (money - fee).toString();
   }
 
   String calServiceFee(String? moneyStr, Decimal rate) {
@@ -215,7 +219,7 @@ class _WithdrawFormState extends State<WithdrawForm> {
     if (dotIndex >= 0) {
       String fee1 = fee.toString().substring(0, dotIndex);
       if ((Decimal.parse(fee.toString()) - Decimal.parse(fee1))
-          .compareTo(Decimal.zero) >
+              .compareTo(Decimal.zero) >
           0) {
         fee = Decimal.parse(fee1) + Decimal.parse("1");
       }
@@ -292,12 +296,14 @@ class _WithdrawFormState extends State<WithdrawForm> {
                   S.current.all,
                   style: const TextStyle(color: AppColors.primaryYellow),
                   onTap: () {
-                    if (Decimal.parse(userModel.cashBalance)
-                        .compareTo(Decimal.parse(ConfigStore.instance.withdrawMinAmountString))>=0
-                             &&
-                        Decimal.parse(userModel.cashBalance)
-                            .compareTo(Decimal.parse(ConfigStore.instance.withdrawMaxAmountString)) <= 0
-                            ) {
+                    if (Decimal.parse(userModel.cashBalance).compareTo(
+                                Decimal.parse(ConfigStore
+                                    .instance.withdrawMinAmountString)) >=
+                            0 &&
+                        Decimal.parse(userModel.cashBalance).compareTo(
+                                Decimal.parse(ConfigStore
+                                    .instance.withdrawMaxAmountString)) <=
+                            0) {
                       _amountController.text = userModel.cashBalance;
                     } else {
                       toastInfo(S.current.cashBalanceOutRange);
@@ -312,20 +318,24 @@ class _WithdrawFormState extends State<WithdrawForm> {
               left: WithdrawFormItemTitle(
                 S.current.estimatedWithdraw,
               ),
-              right: Row(children:[
+              right: Row(children: [
                 Text(
-                  estimatedWithdrawAmount(_amountController.text, calServiceFee(_amountController.text, serviceFeeRate))
+                  estimatedWithdrawAmount(_amountController.text,
+                          calServiceFee(_amountController.text, serviceFeeRate))
                       .toString()
                       .insertSymbolAtStart(),
                   style: const TextStyle(color: AppColors.primaryYellow),
                 ),
                 Text(
-                  "("+S.current.serviceCharge+calServiceFee(_amountController.text, serviceFeeRate)
-                      .insertSymbolAtStart()+")",
-                  style: TextStyle(color: Colors.grey, fontSize: duSetFontSize(24)),
+                  "(" +
+                      S.current.serviceCharge +
+                      calServiceFee(_amountController.text, serviceFeeRate)
+                          .insertSymbolAtStart() +
+                      ")",
+                  style: TextStyle(
+                      color: Colors.grey, fontSize: duSetFontSize(24)),
                 ),
-    ]),
-              
+              ]),
             )),
         Container(
             margin: const EdgeInsets.only(top: 0, bottom: 0),
@@ -366,6 +376,7 @@ class _WithdrawFormState extends State<WithdrawForm> {
               final api = BaseNetWork.instance.openapi.getAccountApi();
               Response<PackBool> resp =
                   await api.withdraw(amount: _amountController.text);
+              context.hideLoading();
 
               /// 弹窗提示
               final checker = RequirementChecker.only(items: [
@@ -375,9 +386,7 @@ class _WithdrawFormState extends State<WithdrawForm> {
               ]);
               final processor = await checker.check(response: resp);
               if (processor != null) {
-                processor.process(context).then((data) async {
-                  context.hideLoading();
-                });
+                processor.process(context);
                 return;
               }
               if (resp.statusCode == 200 &&
@@ -389,7 +398,6 @@ class _WithdrawFormState extends State<WithdrawForm> {
               await userModel.refreshUserInfo();
               widget.onChanged(double.parse(_amountController.text), userModel);
               _amountController.clear();
-              context.hideLoading();
             } catch (e) {
               context.hideLoading();
               toastInfo(e.asErrorString());
