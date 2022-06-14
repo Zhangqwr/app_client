@@ -42,5 +42,8 @@ symbol:
 # 发布测试包
 staging:
 	./scripts/release-ios.sh
+
 	./scripts/upload-pgyer.sh /Users/stormyang/Code/topgamers/cs2go-app/build/ios/ipa/app_client.ipa
+
+	flutter pub get
 	flutter packages pub run sentry_dart_plugin
