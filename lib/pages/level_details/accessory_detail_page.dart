@@ -7,6 +7,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/env_config.dart';
 import 'package:cs2go_app/events/modify_price_event.dart';
 import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
@@ -531,8 +532,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                   NavigatorUtils.push(
                     context,
                     BrowserPageRoute(
-                      url:
-                          'https://ppe.cs2go.com/3d?appAsset=${model.appAsset}',
+                      url: Env.envConfig.webBaseUrl + '/3d?appAsset=${model.appAsset}',
                       title: model.name,
                     ),
                   );
