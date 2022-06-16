@@ -279,11 +279,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "fromSteamRelease":
             MessageLookupByLibrary.simpleMessage("วางขายสินค้าจาก Steam"),
         "getApiKeyFail":
-            MessageLookupByLibrary.simpleMessage("获取 API KEY 失败th"),
+            MessageLookupByLibrary.simpleMessage("ไม่สามารถรับ API KEY"),
         "getApiKeyReasonTips": MessageLookupByLibrary.simpleMessage(
             "ผู้ขายจำเป็นต้องเปิดเผยช่องเก็บของและจัดเตรียม Steam API KEY สำหรับการตรวจจับใบเสนอราคาธุรกรรม คีย์ API สามารถสอบถามและยกเลิกใบเสนอราคา แต่ไม่สามารถสร้างและรับข้อเสนอ"),
         "getApiKeySuccess":
-            MessageLookupByLibrary.simpleMessage("获取 API KEY 成功th"),
+            MessageLookupByLibrary.simpleMessage("รับ API KEY สำเร็จ"),
         "getCodeVerification":
             MessageLookupByLibrary.simpleMessage("รับรหัส OTP"),
         "getSteamInfoRemindFirst": MessageLookupByLibrary.simpleMessage(
@@ -293,9 +293,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "getSteamInfoRemindSecond": MessageLookupByLibrary.simpleMessage(
             "2.Steam ไอดีจะต้องผูกกับโทเค็นและผ่านไปมากกว่า 7 วัน"),
         "getTradeOfferLinkFail":
-            MessageLookupByLibrary.simpleMessage("获取交易链接失败th"),
+            MessageLookupByLibrary.simpleMessage("ไม่สามารถรับลิงก์ธุรกรรม"),
         "getTradeOfferLinkSuccess":
-            MessageLookupByLibrary.simpleMessage("获取交易链接成功th"),
+            MessageLookupByLibrary.simpleMessage("รับลิงก์ธุรกรรมสำเร็จ"),
         "goLogin": MessageLookupByLibrary.simpleMessage("เข้าระบบ"),
         "goRecharge": MessageLookupByLibrary.simpleMessage("ไปเติมเงิน"),
         "goSteam": MessageLookupByLibrary.simpleMessage("ตรวจสอบตลาด Steam"),
