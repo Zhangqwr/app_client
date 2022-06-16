@@ -74,7 +74,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     final paySuccess = await payOrder(payArgs.function, orderId);
     if (paySuccess) {
       String orderIdStr = orderId;
-      if(orderId.startsWith("https://pay.sn/cs2go/")){
+      if (orderId.startsWith("https://pay.sn/cs2go/")) {
         orderIdStr = orderId
             .replaceAll("https://pay.sn/cs2go/", "")
             .split("/")[1]
@@ -164,7 +164,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     }
 
     /// 开始发送报价流程
-    context.presentLoading();
+    context.showLoading();
 
     /// 检查是否需要客户端发送
     bool needsSendTradeOffer = false;
@@ -173,7 +173,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
           await OrderService.getOrderTradeOfferSender(orderId) ==
               OrderTradeOfferSender.client;
     } catch (e) {
-      context.dismissLoading();
+      context.hideLoading();
 
       /// 处理特殊情况
       if (e is Response<dynamic>) {
@@ -204,7 +204,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
 
     /// 服务器返回不需要客户端发送报价，直接提示成功
     if (!needsSendTradeOffer) {
-      context.dismissLoading();
+      context.hideLoading();
       await _promptSendTradeOfferSuccess();
       return true;
     }
@@ -214,7 +214,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     try {
       tradeOfferRequest = await OrderService.prepareSendingTradeOffer(orderId);
     } catch (e) {
-      context.dismissLoading();
+      context.hideLoading();
       if (e is Response<dynamic>) {
         final checker = RequirementChecker.only(
           items: [
@@ -242,7 +242,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
         metaData: tradeOfferRequest,
         isBuy: true,
       );
-      context.dismissLoading();
+      context.hideLoading();
       if (success) {
         await _promptSendTradeOfferSuccess();
         return true;
@@ -250,7 +250,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       await _promptSendTradeOfferFailed();
       return false;
     } catch (e) {
-      context.dismissLoading();
+      context.hideLoading();
       await _promptSendTradeOfferFailed();
       return false;
     }
@@ -270,7 +270,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       case "callWechatPay":
         return false;
       case "callPaySolution":
-        context.presentLoading();
+        context.showLoading();
         String? qrcode = await NavigatorUtils.pushTransparentPage<String>(
             context: context,
             page: InvisiblePaySolutionWebViewPage(orderIdOrUrl));
@@ -286,7 +286,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
         await cache.init();
         await cache.setStringWithTimeout(
             orderId, qrcode, Duration(minutes: 15));
-        context.dismissLoading();
+        context.hideLoading();
 
         /// 显示二维码页面
         final payRet = await NavigatorUtils.push<dynamic>(
@@ -340,7 +340,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
   /// 创建订单。返回order id
   Future<String?> _createOrder(
       PayArgs args, String asset, int paymentChannelId) async {
-    context.presentLoading();
+    context.showLoading();
     final AppAssetBuyIn appAssetBuyIn = AppAssetBuyIn(
       (b) => b
         ..payType = args.type
@@ -351,7 +351,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       final resp = await BaseNetWork.instance.openapi
           .getMarketApi()
           .buy(appAssetBuyIn: appAssetBuyIn);
-      context.dismissLoading();
+      context.hideLoading();
 
       if (resp.data!.code != 0) {
         /// 校验特殊错误类型
@@ -388,7 +388,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
 
       return resp.data!.data!;
     } catch (e) {
-      context.dismissLoading();
+      context.hideLoading();
       toastInfo(e.asErrorString());
       return null;
     }
@@ -397,7 +397,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
   /// 创建订单。返回order id
   Future<String?> _createDQFOrder(
       String marketHashName, double price, int paymentChannelId) async {
-    context.presentLoading();
+    context.showLoading();
     try {
       final buyResp =
           await BaseNetWork.instance.openapiLongTime.getMarketApi().dQFBuy(
@@ -407,7 +407,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
           i.paymentChannelId = paymentChannelId;
         }),
       );
-      context.dismissLoading();
+      context.hideLoading();
 
       if (buyResp.data!.code != 0) {
         /// 校验特殊错误类型
@@ -451,7 +451,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       }
       return buyResp.data!.data!;
     } catch (e) {
-      context.dismissLoading();
+      context.hideLoading();
       toastInfo(e.asErrorString());
       return null;
     }
@@ -459,12 +459,12 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
 
   /// 根据order_id获取订单信息
   Future<String?> getPayInfo(String orderId) async {
-    context.presentLoading();
+    context.showLoading();
     try {
       final resp = await BaseNetWork.instance.openapiLongTime
           .getMarketApi()
           .payInfo(orderId: orderId);
-      context.dismissLoading();
+      context.hideLoading();
 
       if (resp.data!.code != 0) {
         /// 校验特殊错误类型
@@ -498,7 +498,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       }
       return resp.data!.data;
     } catch (e) {
-      context.dismissLoading();
+      context.hideLoading();
       toastInfo(e.asErrorString());
       return null;
     }
@@ -532,7 +532,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     String amount,
     int businessType,
   ) async {
-    context.presentLoading();
+    context.showLoading();
     try {
       final paymentResp = await BaseNetWork.instance.openapi
           .getPaymentChannelApi()
@@ -541,7 +541,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             clientType: Platform.isAndroid ? 4 : (Platform.isIOS ? 3 : 2),
             businessType: businessType,
           );
-      context.dismissLoading();
+      context.hideLoading();
       if (paymentResp.data!.code != 0) {
         toastInfo(paymentResp.data!.msg ?? S.current.unknownError);
         return null;
@@ -568,7 +568,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
         height: 450,
       ).present(context);
     } catch (_) {
-      context.dismissLoading();
+      context.hideLoading();
 
       /// 获取支付方式出错，直接提示网络错误
       toastInfo(S.current.networkError + " " + S.current.pleaseRetry);

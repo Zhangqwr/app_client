@@ -78,7 +78,7 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
     final orderId = orderIds.join(",");
 
     /// 开始发送报价流程
-    context.presentLoading();
+    context.showLoading();
 
     /// 检查是否需要客户端发送。❗️ 供应只支持客户端发送报价
     // bool needsSendTradeOffer = true;
@@ -129,7 +129,7 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
     try {
       tradeOfferRequest = await OrderService.prepareSendingTradeOffer(orderId);
     } catch (e) {
-      context.dismissLoading();
+      context.hideLoading();
       if (e is Response<dynamic>) {
         final checker = RequirementChecker.only(
           items: [
@@ -166,7 +166,7 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
         metaData: tradeOfferRequest,
         isBuy: false,
       );
-      context.dismissLoading();
+      context.hideLoading();
       if (success) {
         eventBusUtil.emit(WantOfferSuccessEvent());
         return true;
@@ -178,7 +178,7 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
       if (!mounted) {
         return false;
       }
-      context.dismissLoading();
+      context.hideLoading();
       await presentWantOfferFailDialog(context, message: e.asErrorString());
       return false;
     }
@@ -187,7 +187,7 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
   /// 向服务器确认供应. 返回成功的订单id以及物品id
   Future<List<String>?> _confirmSellToServer(
       Wanted item, List<SteamInventoryWrapper> items) async {
-    context.presentLoading();
+    context.showLoading();
     try {
       final offerResp = await BaseNetWork.instance.openapi
           .getWantedApi()
@@ -198,7 +198,7 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
                 ..appAssets = ListBuilder<String>(items.map((e) => e.appAsset)),
             ),
           );
-      context.dismissLoading();
+      context.hideLoading();
       if (offerResp.data!.code != 0) {
         final checker = RequirementChecker.only(items: [
           RequirementItem.account,
@@ -222,7 +222,7 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
 
       return offerResp.data!.data!.orderIds!.toList();
     } catch (e) {
-      context.dismissLoading();
+      context.hideLoading();
 
       /// 根据用户选择是否重试
       final retry =

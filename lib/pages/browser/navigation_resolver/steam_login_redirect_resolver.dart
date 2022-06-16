@@ -4,13 +4,13 @@ import 'dart:convert';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/api/cookie_jar.dart';
 import 'package:cs2go_app/events/login_process_done_event.dart';
+import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_cookies_uploader.dart';
 import 'package:cs2go_app/pages/login/model/login_data.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
-import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/widgets/browser/browser_navigation_resolver.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/cupertino.dart';
@@ -31,22 +31,27 @@ class SteamLoginRedirectResolver implements BrowserNavigationResolver {
             await BaseNetWork.instance.openapi.dio.get(request.url);
         PackAccountRegedit? model = standardSerializers.fromJson(
             PackAccountRegedit.serializer, json.encode(response.data));
+        if (model == null || model.code != 0 || model.data == null) {
+          context.hideLoading();
+          return NavigationDecision.prevent;
+        }
 
         /// 成功的情况，刷新用户信息。若刷新失败，认为登陆失败
-        if (model != null && model.code == 0 && model.data != null) {
-          Account? account =
-              await defaultUserModel.refreshUserInfoWithNotLogin();
-          if (account != null) {
-            /// 向服务器刷新steam的cookie
-            await SteamCookiesUploader().perform();
-            eventBusUtil.emit(LoginProcessSuccessfulEvent(
-                user: LoginData(account: account, regedit: model.data)));
-          } else {
-            /// 移除token
-            await MyCookie.removeAuthorizationCookie();
-            toastInfo("${S.current.fail} ${S.current.pleaseRetry}");
-          }
+        Account? account = await defaultUserModel.refreshUserInfoWithNotLogin();
+        if (account == null) {
+          context.hideLoading();
+          await MyCookie.removeAuthorizationCookie();
+          toastInfo("${S.current.fail} ${S.current.pleaseRetry}");
+          return NavigationDecision.prevent;
         }
+
+        /// 向服务器刷新steam的cookie
+        await SteamCookiesUploader().perform();
+        context.hideLoading();
+
+        eventBusUtil.emit(LoginProcessSuccessfulEvent(
+            user: LoginData(account: account, regedit: model.data)));
+
         return NavigationDecision.prevent;
       } catch (e) {
         context.hideLoading();

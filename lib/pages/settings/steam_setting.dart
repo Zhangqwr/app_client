@@ -18,7 +18,6 @@ import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/date.dart';
-import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
@@ -516,7 +515,12 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
               children: [
                 /// 基本信息
                 Container(
-                  color: AppColors.settingCardBackground,
+                  decoration: BoxDecoration(
+                    image: DecorationImage(
+                      image: Assets.images.steamSettingHeader.toImageProvider,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
                   height: 90,
                   child: Padding(
                     padding: const EdgeInsets.symmetric(

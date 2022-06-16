@@ -3,7 +3,6 @@ import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/utils/debounce_throttle.dart';
-import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -59,7 +58,6 @@ class _PaySelection extends State<PaySelection> {
     if (widget.channels.isEmpty) {
       /// 没有合适的渠道时，提示当前无法购买
       toastInfo(S.current.buyError);
-      context.hideLoading();
       Navigator.pop(context, false);
     } else {
       for (PaymentChannelInfo channel in widget.channels) {
@@ -101,6 +99,24 @@ class _PaySelection extends State<PaySelection> {
       height: 20,
       color: Colors.transparent,
     ));
+
+    String payNotice(int businessType){
+      String rs = "";
+      switch(businessType){
+        case 2:
+          rs = S.current.buyPaymentNotice;
+          break;
+        case 3:
+          rs = "";
+          break;
+        case 6:
+          rs = "";
+          break;
+        default:
+          break;
+      }
+      return rs;
+    }
 
     return Container(
       padding: EdgeInsets.only(bottom: duPaddingBottom(context)),
@@ -144,7 +160,8 @@ class _PaySelection extends State<PaySelection> {
               ],
             ),
           ),
-          widget.businessType == 3 || widget.businessType == 6
+          /// || widget.businessType == 6 || widget.businessType == 3 TODO: 待泰文文案补全
+          widget.businessType == 2
               ? Container(
                   padding:
                       const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
@@ -153,7 +170,7 @@ class _PaySelection extends State<PaySelection> {
                   color: AppColors.fromHex('#14191E'),
                   child: Center(
                     child: Text(
-                      S.current.buyPaymentNotice,
+                      payNotice(widget.businessType),
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                         fontSize: 11,
