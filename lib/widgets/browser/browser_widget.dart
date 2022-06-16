@@ -10,6 +10,7 @@ import 'package:cs2go_app/widgets/browser/browser_navigation_resolver.dart';
 import 'package:cs2go_app/widgets/browser/progress_bar.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -27,6 +28,7 @@ class BrowserWidget extends StatefulWidget {
     this.javascriptBridge,
     this.javascriptChannels,
     this.navigationResolver,
+    this.webViewController,
   }) : super(key: key);
 
   /// 加载的地址
@@ -47,6 +49,9 @@ class BrowserWidget extends StatefulWidget {
   /// 导航决策
   final BrowserNavigationResolver? navigationResolver;
 
+  /// 控制器
+  final Completer<WebViewController>? webViewController;
+
   @override
   State<BrowserWidget> createState() => _BrowserWidgetState();
 }
@@ -56,9 +61,12 @@ class _BrowserWidgetState extends State<BrowserWidget> {
   final StreamController<int> _progressController =
       StreamController<int>.broadcast();
 
-  /// WebView的控制器，异步获取
-  final Completer<WebViewController> _webViewController =
+  late final Completer<WebViewController> _innerWebViewController =
       Completer<WebViewController>();
+
+  /// WebView的控制器，异步获取
+  Completer<WebViewController> get _webViewController =>
+      widget.webViewController ?? _innerWebViewController;
 
   late final WebViewJavaScriptBridge _defaultBridge = WebViewJavaScriptBridge();
   WebViewJavaScriptBridge get _bridge =>
