@@ -13,7 +13,7 @@
 import 'package:auto_route/auto_route.dart' as _i80;
 import 'package:flutter/material.dart' as _i81;
 import 'package:openapi/openapi.dart' as _i83;
-import 'package:webview_flutter/platform_interface.dart' as _i86;
+import 'package:webview_flutter/webview_flutter.dart' as _i86;
 
 import '../pages/app_main/root_tabs_page.dart' as _i1;
 import '../pages/browser/browser_page.dart' as _i74;

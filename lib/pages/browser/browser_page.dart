@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:auto_route/annotations.dart';
 import 'package:cs2go_app/api/cookie_jar.dart';
 import 'package:cs2go_app/env_config.dart';
 import 'package:cs2go_app/extensions/string.dart';
+import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/mixins/user_observer_mixin.dart';
 import 'package:cs2go_app/packages/webview_javascript_bridge/webview_javascript_bridge.dart';
 import 'package:cs2go_app/pages/browser/dependency_provider/app_version_provider.dart';
@@ -19,7 +22,7 @@ import 'package:cs2go_app/pages/login/model/login_data.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/widgets/browser/browser_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:webview_flutter/platform_interface.dart';
+import 'package:webview_flutter/webview_flutter.dart';
 
 import 'listeners/user_agent_modifier.dart';
 import 'message_handler/update_document_title_handler.dart';
@@ -31,6 +34,7 @@ class BrowserPage extends StatefulWidget with AppbarBuilder {
     this.title,
     this.useDocumentTitle = true,
     this.useNavigationBar = true,
+    this.useShortcutCloseButton = true,
   }) : super(key: key);
 
   /// 加载的地址
@@ -44,6 +48,9 @@ class BrowserPage extends StatefulWidget with AppbarBuilder {
 
   /// 是否开启导航栏。默认true。若关闭，[title]将不会显示，[useDocumentTitle]也会失效。
   final bool useNavigationBar;
+
+  /// 是否开启多次跳转页面后的快速关闭按钮。默认true。若为false，返回按钮会直接关闭页面
+  final bool useShortcutCloseButton;
 
   @override
   State<BrowserPage> createState() => _BrowserPageState();
@@ -69,9 +76,30 @@ class _BrowserPageState extends State<BrowserPage>
     });
   }
 
+  /// 网页是否可以返回
+  bool _canGoBack = false;
+  _checkIfCanGoBack({Duration? delay}) async {
+    if (delay != null) {
+      await Future.delayed(delay);
+    }
+    final controller = await _webViewController.future;
+    final canGoBack = await controller.canGoBack();
+    if (_canGoBack == canGoBack) {
+      return;
+    }
+
+    setState(() {
+      _canGoBack = canGoBack;
+    });
+  }
+
+  /// 控制器
+  final _webViewController = Completer<WebViewController>();
+
   late final Widget _cachedBrowser = BrowserWidget(
     url: widget.url,
     listener: listener,
+    webViewController: _webViewController,
     dependencyProvider: BrowserDependencyProvider.reverseChain([
       TokenProvider(),
       AppVersionProvider(),
@@ -93,6 +121,21 @@ class _BrowserPageState extends State<BrowserPage>
       ),
     },
   );
+
+  _onAppBarBackButtonClick() async {
+    if (widget.useShortcutCloseButton == false) {
+      Navigator.of(context).pop();
+      return;
+    }
+    final controller = await _webViewController.future;
+    bool canBack = await controller.canGoBack();
+    if (canBack == false) {
+      Navigator.of(context).pop();
+      return;
+    }
+    await controller.goBack();
+    _checkIfCanGoBack();
+  }
 
   @override
   onUserLogin(LoginData user) async {
@@ -123,13 +166,69 @@ class _BrowserPageState extends State<BrowserPage>
   }
 
   @override
+  void dispose() {
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: widget.useNavigationBar
-          ? AppBar(
-              centerTitle: true, title: widget.buildAppbarTitle(_displayTitle))
-          : null,
-      body: _cachedBrowser,
+      appBar: _buildAppBar(),
+      body: widget.useShortcutCloseButton
+          ? Listener(
+              child: _cachedBrowser,
+              onPointerUp: (e) {
+                _checkIfCanGoBack(delay: Duration(milliseconds: 400));
+              },
+            )
+          : _cachedBrowser,
+    );
+  }
+
+  AppBar? _buildAppBar() {
+    return widget.useNavigationBar
+        ? AppBar(
+            centerTitle: true,
+            title: widget.buildAppbarTitle(_displayTitle),
+            leading: _buildAppBarLeftActions(),
+            leadingWidth: _canGoBack ? 88 : null,
+          )
+        : null;
+  }
+
+  Widget _buildAppBarLeftActions() {
+    if (_canGoBack) {
+      return Row(
+        children: [
+          IconButton(
+            padding: EdgeInsets.only(left: 15),
+            alignment: Alignment.centerLeft,
+            constraints: BoxConstraints(maxWidth: 44),
+            icon: IconFont(
+              IconNames.icon_return,
+              size: 14,
+            ),
+            onPressed: _onAppBarBackButtonClick,
+          ),
+          IconButton(
+            icon: const Icon(Icons.clear, color: Colors.black),
+            constraints: BoxConstraints(maxWidth: 44),
+            onPressed: () {
+              Navigator.of(context).pop();
+            },
+          ),
+        ],
+      );
+    }
+    return IconButton(
+      padding: EdgeInsets.only(left: 15),
+      alignment: Alignment.centerLeft,
+      constraints: BoxConstraints(maxWidth: 44),
+      icon: IconFont(
+        IconNames.icon_return,
+        size: 14,
+      ),
+      onPressed: _onAppBarBackButtonClick,
     );
   }
 }
