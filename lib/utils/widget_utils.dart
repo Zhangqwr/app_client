@@ -46,13 +46,14 @@ Widget getPriceShowWidget(num? price, String currency) {
   return RichText(
     text: TextSpan(
       style: TextStyle(
-          fontSize: 18.customFit,
+          fontSize: 23.customFit,
           fontWeight: fontWeightBold,
           letterSpacing: -0.5,
           color: AppColors.primaryYellow),
       children: [
         TextSpan(
           text: currency.toCurrencySymbol(),
+          style: TextStyle(letterSpacing: 1.0.customFit)
         ),
         TextSpan(
           text: '${price ?? 0}',
