@@ -129,6 +129,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "มีปัญหาในการผูกมัดกับ Steam หรือไม่? โปรดไปที่ “ศูนย์ช่วยเหลือ” “คำติชม” เพื่อให้ข้อเสนอแนะ"),
         "bindSteamTradeLink":
             MessageLookupByLibrary.simpleMessage("ผูกลิงก์ธุรกรรม Steam"),
+        "buyDqfPaymentNotice": MessageLookupByLibrary.simpleMessage(
+            "หลังจากที่คุณจ่ายเงินสำเร็จผู้ขายจะจัดส่งสินค้าภายในชั่วโมงคุณจะต้องได้รับสินค้าภายใน 12 ชั่วโมง"),
         "buyError": MessageLookupByLibrary.simpleMessage("การซื้อไม่สำเร็จ"),
         "buyForbidden": MessageLookupByLibrary.simpleMessage("การซื้อถูกบล็อก"),
         "buyOrder": MessageLookupByLibrary.simpleMessage("ออเดอร์ซื้อ"),
@@ -154,7 +156,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "canSeeInSellList": MessageLookupByLibrary.simpleMessage(
             "สามารถตรวจสอบที่ใบออเดอร์การขาย"),
         "cancel": MessageLookupByLibrary.simpleMessage("ยกเลิก"),
-        "carefullyOrnaments": MessageLookupByLibrary.simpleMessage("ยอดนิดยอม"),
+        "carefullyOrnaments": MessageLookupByLibrary.simpleMessage("ยอดนิดยม"),
         "carefullyOrnamentsTitle":
             MessageLookupByLibrary.simpleMessage("เลือกไอเท็ม"),
         "cashBalanceOutRange":

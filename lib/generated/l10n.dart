@@ -5859,6 +5859,16 @@ class S {
       args: [],
     );
   }
+
+  /// `您支付成功后，卖家12小时内发货，您需要在12小时内收货en`
+  String get buyDqfPaymentNotice {
+    return Intl.message(
+      '您支付成功后，卖家12小时内发货，您需要在12小时内收货en',
+      name: 'buyDqfPaymentNotice',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

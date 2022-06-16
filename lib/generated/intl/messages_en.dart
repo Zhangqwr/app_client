@@ -114,6 +114,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "绑定Steam遇到问题？请前往“帮助中心”“问题反馈”进行反馈en"),
         "bindSteamTradeLink":
             MessageLookupByLibrary.simpleMessage("绑定steam 交易链接en"),
+        "buyDqfPaymentNotice": MessageLookupByLibrary.simpleMessage(
+            "您支付成功后，卖家12小时内发货，您需要在12小时内收货en"),
         "buyError": MessageLookupByLibrary.simpleMessage("购买失败en"),
         "buyForbidden": MessageLookupByLibrary.simpleMessage("购买禁封en"),
         "buyOrder": MessageLookupByLibrary.simpleMessage("购买订单en"),
