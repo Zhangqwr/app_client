@@ -226,8 +226,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "flowDetails": MessageLookupByLibrary.simpleMessage("流水明细"),
         "follow": MessageLookupByLibrary.simpleMessage("关注"),
         "fromSteamRelease": MessageLookupByLibrary.simpleMessage("从Steam上架"),
+        "getApiKeyFail": MessageLookupByLibrary.simpleMessage("获取 API KEY 失败"),
         "getApiKeyReasonTips": MessageLookupByLibrary.simpleMessage(
             "需要卖家公开库存并提供Steam API KEY 进行交易报价检测，API KEY可以查询和取消交易报价，但不能创建和接受报价。"),
+        "getApiKeySuccess":
+            MessageLookupByLibrary.simpleMessage("获取 API KEY 成功"),
         "getCodeVerification": MessageLookupByLibrary.simpleMessage("获取验证码"),
         "getSteamInfoRemindFirst": MessageLookupByLibrary.simpleMessage(
             "1.如果您未创建过 API KEY，点击获取前往设置（需开通Steam市场功能 充值5美元）"),
@@ -235,6 +238,10 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("也请您注意请勿乱点击外展链接，防止API KEY被劫持"),
         "getSteamInfoRemindSecond":
             MessageLookupByLibrary.simpleMessage("2.Steam账号需绑定令牌，并超过7天"),
+        "getTradeOfferLinkFail":
+            MessageLookupByLibrary.simpleMessage("获取交易链接失败"),
+        "getTradeOfferLinkSuccess":
+            MessageLookupByLibrary.simpleMessage("获取交易链接成功"),
         "goLogin": MessageLookupByLibrary.simpleMessage("前往登录"),
         "goRecharge": MessageLookupByLibrary.simpleMessage("前往充值"),
         "goSteam": MessageLookupByLibrary.simpleMessage("查看Steam市场"),

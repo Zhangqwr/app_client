@@ -1,6 +1,6 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:cs2go_app/dialogs/steam_set_inventory_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/steam_set_inventory_success_dialog.dart';
-import 'package:cs2go_app/dialogs/steam_set_key_fail_dialog.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_cookies_uploader.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_info_upload_guard.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_inventory_uploader.dart';
@@ -67,7 +67,7 @@ class _SteamInventoryUpdatePageState extends State<SteamInventoryUpdatePage> {
     }
     if (widget.visible && widget.showDialogWhenResult) {
       if (result is SteamInfoPageFailResult) {
-        await presentSteamSetKeyFailDialog(context);
+        await presentSteamSetInventoryFailDialog(context);
       } else if (result is SteamInfoPageSuccessResult) {
         await presentSteamSetInventorySuccessDialog(context);
       } else {

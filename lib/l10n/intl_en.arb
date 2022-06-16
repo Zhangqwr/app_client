@@ -580,5 +580,9 @@
   "abrasion":"磨损",
   "paintSeed":"图案模板",
   "skinNumber":"皮肤编号",
-  "buyDqfPaymentNotice":"您支付成功后，卖家12小时内发货，您需要在12小时内收货en"
+  "buyDqfPaymentNotice":"您支付成功后，卖家12小时内发货，您需要在12小时内收货en",
+  "getTradeOfferLinkSuccess":"获取交易链接成功en",
+  "getTradeOfferLinkFail":"获取交易链接失败en",
+  "getApiKeySuccess":"获取 API KEY 成功en",
+  "getApiKeyFail":"获取 API KEY 失败en"
 }

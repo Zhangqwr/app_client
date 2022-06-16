@@ -5869,6 +5869,46 @@ class S {
       args: [],
     );
   }
+
+  /// `获取交易链接成功en`
+  String get getTradeOfferLinkSuccess {
+    return Intl.message(
+      '获取交易链接成功en',
+      name: 'getTradeOfferLinkSuccess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `获取交易链接失败en`
+  String get getTradeOfferLinkFail {
+    return Intl.message(
+      '获取交易链接失败en',
+      name: 'getTradeOfferLinkFail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `获取 API KEY 成功en`
+  String get getApiKeySuccess {
+    return Intl.message(
+      '获取 API KEY 成功en',
+      name: 'getApiKeySuccess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `获取 API KEY 失败en`
+  String get getApiKeyFail {
+    return Intl.message(
+      '获取 API KEY 失败en',
+      name: 'getApiKeyFail',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

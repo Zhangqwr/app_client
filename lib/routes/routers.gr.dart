@@ -575,7 +575,8 @@ class AppRouter extends _i80.RootStackRouter {
               url: args.url,
               title: args.title,
               useDocumentTitle: args.useDocumentTitle,
-              useNavigationBar: args.useNavigationBar));
+              useNavigationBar: args.useNavigationBar,
+              useShortcutCloseButton: args.useShortcutCloseButton));
     },
     BrowserTestPageRoute.name: (routeData) {
       return _i80.MaterialPageX<dynamic>(
@@ -2132,7 +2133,8 @@ class BrowserPageRoute extends _i80.PageRouteInfo<BrowserPageRouteArgs> {
       required String url,
       String? title,
       bool useDocumentTitle = true,
-      bool useNavigationBar = true})
+      bool useNavigationBar = true,
+      bool useShortcutCloseButton = true})
       : super(BrowserPageRoute.name,
             path: '/browser/:url',
             args: BrowserPageRouteArgs(
@@ -2140,7 +2142,8 @@ class BrowserPageRoute extends _i80.PageRouteInfo<BrowserPageRouteArgs> {
                 url: url,
                 title: title,
                 useDocumentTitle: useDocumentTitle,
-                useNavigationBar: useNavigationBar),
+                useNavigationBar: useNavigationBar,
+                useShortcutCloseButton: useShortcutCloseButton),
             rawPathParams: {'url': url});
 
   static const String name = 'BrowserPageRoute';
@@ -2152,7 +2155,8 @@ class BrowserPageRouteArgs {
       required this.url,
       this.title,
       this.useDocumentTitle = true,
-      this.useNavigationBar = true});
+      this.useNavigationBar = true,
+      this.useShortcutCloseButton = true});
 
   final _i81.Key? key;
 
@@ -2164,9 +2168,11 @@ class BrowserPageRouteArgs {
 
   final bool useNavigationBar;
 
+  final bool useShortcutCloseButton;
+
   @override
   String toString() {
-    return 'BrowserPageRouteArgs{key: $key, url: $url, title: $title, useDocumentTitle: $useDocumentTitle, useNavigationBar: $useNavigationBar}';
+    return 'BrowserPageRouteArgs{key: $key, url: $url, title: $title, useDocumentTitle: $useDocumentTitle, useNavigationBar: $useNavigationBar, useShortcutCloseButton: $useShortcutCloseButton}';
   }
 }
 

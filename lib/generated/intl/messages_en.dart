@@ -244,8 +244,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "follow": MessageLookupByLibrary.simpleMessage("关注en"),
         "fromSteamRelease":
             MessageLookupByLibrary.simpleMessage("Sale from Steam"),
+        "getApiKeyFail":
+            MessageLookupByLibrary.simpleMessage("获取 API KEY 失败en"),
         "getApiKeyReasonTips": MessageLookupByLibrary.simpleMessage(
             "需要卖家公开库存并提供Steam API KEY 进行交易报价检测，API KEY可以查询和取消交易报价，但不能创建和接受报价。en"),
+        "getApiKeySuccess":
+            MessageLookupByLibrary.simpleMessage("获取 API KEY 成功en"),
         "getCodeVerification":
             MessageLookupByLibrary.simpleMessage("send verification code"),
         "getSteamInfoRemindFirst": MessageLookupByLibrary.simpleMessage(
@@ -254,6 +258,10 @@ class MessageLookup extends MessageLookupByLibrary {
             "也请您注意请勿乱点击外展链接，防止API KEY被劫持en"),
         "getSteamInfoRemindSecond":
             MessageLookupByLibrary.simpleMessage("2.Steam账号需绑定令牌，并超过7天en"),
+        "getTradeOfferLinkFail":
+            MessageLookupByLibrary.simpleMessage("获取交易链接失败en"),
+        "getTradeOfferLinkSuccess":
+            MessageLookupByLibrary.simpleMessage("获取交易链接成功en"),
         "goLogin": MessageLookupByLibrary.simpleMessage("前往登录"),
         "goRecharge": MessageLookupByLibrary.simpleMessage("前往充值en"),
         "goSteam": MessageLookupByLibrary.simpleMessage("查看Steam市场"),

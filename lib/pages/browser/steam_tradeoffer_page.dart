@@ -60,9 +60,9 @@ class _SteamUpdateTradeOfferPageState extends State<SteamUpdateTradeOfferPage> {
   _onResult(SteamInfoPageResult result) async {
     if (widget.visible && widget.showDialogWhenResult) {
       if (result is SteamInfoPageFailResult) {
-        await presentSteamSetKeyFailDialog(context);
+        await presentSteamSetKeyFailDialog(context, isTradeOffer: true);
       } else if (result is SteamInfoPageSuccessResult) {
-        await presentSteamSetKeySuccessDialog(context);
+        await presentSteamSetKeySuccessDialog(context, isTradeOffer: true);
       } else {
         throw "unhandled Result type";
       }

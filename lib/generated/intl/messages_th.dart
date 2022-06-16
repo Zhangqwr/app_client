@@ -278,8 +278,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "follow": MessageLookupByLibrary.simpleMessage("ติดตาม"),
         "fromSteamRelease":
             MessageLookupByLibrary.simpleMessage("วางขายสินค้าจาก Steam"),
+        "getApiKeyFail":
+            MessageLookupByLibrary.simpleMessage("获取 API KEY 失败th"),
         "getApiKeyReasonTips": MessageLookupByLibrary.simpleMessage(
             "ผู้ขายจำเป็นต้องเปิดเผยช่องเก็บของและจัดเตรียม Steam API KEY สำหรับการตรวจจับใบเสนอราคาธุรกรรม คีย์ API สามารถสอบถามและยกเลิกใบเสนอราคา แต่ไม่สามารถสร้างและรับข้อเสนอ"),
+        "getApiKeySuccess":
+            MessageLookupByLibrary.simpleMessage("获取 API KEY 成功th"),
         "getCodeVerification":
             MessageLookupByLibrary.simpleMessage("รับรหัส OTP"),
         "getSteamInfoRemindFirst": MessageLookupByLibrary.simpleMessage(
@@ -288,6 +292,10 @@ class MessageLookup extends MessageLookupByLibrary {
             "โปรดใช้ความระมัดระวังอย่าคลิกลิงก์เผยแพร่ตามอำเภอใจเพื่อป้องกันไม่ให้คีย์ API ถูกแย่งชิง"),
         "getSteamInfoRemindSecond": MessageLookupByLibrary.simpleMessage(
             "2.Steam ไอดีจะต้องผูกกับโทเค็นและผ่านไปมากกว่า 7 วัน"),
+        "getTradeOfferLinkFail":
+            MessageLookupByLibrary.simpleMessage("获取交易链接失败th"),
+        "getTradeOfferLinkSuccess":
+            MessageLookupByLibrary.simpleMessage("获取交易链接成功th"),
         "goLogin": MessageLookupByLibrary.simpleMessage("เข้าระบบ"),
         "goRecharge": MessageLookupByLibrary.simpleMessage("ไปเติมเงิน"),
         "goSteam": MessageLookupByLibrary.simpleMessage("ตรวจสอบตลาด Steam"),
@@ -897,7 +905,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "webActivityLotteryRulesFifth": MessageLookupByLibrary.simpleMessage(
             "5.สิทธิ์การตีความขั้นสุดท้ายของกิจกรรมนี้เป็นของ CS2GO"),
         "webActivityLotteryRulesFirst": MessageLookupByLibrary.simpleMessage(
-            "แต่ละคนสามารถรจับรางฟรีหนึ่งครั้งต้อวันต้อคน"),
+            "1.แต่ละคนสามารถรจับรางฟรีหนึ่งครั้งต้อวันต้อคน"),
         "webActivityLotteryRulesFourth": MessageLookupByLibrary.simpleMessage(
             "4.รางวัลที่ชนะใช้ได้เฉพาะในช่วงระยะเวลาของกิจกรรม"),
         "webActivityLotteryRulesSecond": MessageLookupByLibrary.simpleMessage(
