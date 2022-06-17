@@ -5909,6 +5909,46 @@ class S {
       args: [],
     );
   }
+
+  /// `收藏成功`
+  String get webCollectionSuccess {
+    return Intl.message(
+      '收藏成功',
+      name: 'webCollectionSuccess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `取消收藏成功`
+  String get webCancelCollection {
+    return Intl.message(
+      '取消收藏成功',
+      name: 'webCancelCollection',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `关注成功`
+  String get webFocusSuccess {
+    return Intl.message(
+      '关注成功',
+      name: 'webFocusSuccess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `取消关注成功`
+  String get webCancelFocus {
+    return Intl.message(
+      '取消关注成功',
+      name: 'webCancelFocus',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

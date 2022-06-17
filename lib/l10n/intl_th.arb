@@ -584,5 +584,9 @@
   "getTradeOfferLinkSuccess":"รับลิงก์ธุรกรรมสำเร็จ",
   "getTradeOfferLinkFail":"ไม่สามารถรับลิงก์ธุรกรรม",
   "getApiKeySuccess":"รับ API KEY สำเร็จ",
-  "getApiKeyFail":"ไม่สามารถรับ API KEY"
+  "getApiKeyFail":"ไม่สามารถรับ API KEY",
+  "webCollectionSuccess":"收藏成功",
+  "webCancelCollection":"取消收藏成功",
+  "webFocusSuccess":"关注成功",
+  "webCancelFocus":"取消关注成功"
 }

@@ -785,7 +785,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "webActivityRules": MessageLookupByLibrary.simpleMessage("活动规则"),
         "webAwardRecord": MessageLookupByLibrary.simpleMessage("中奖记录"),
         "webBind": MessageLookupByLibrary.simpleMessage("绑定"),
+        "webCancelCollection": MessageLookupByLibrary.simpleMessage("取消收藏成功"),
+        "webCancelFocus": MessageLookupByLibrary.simpleMessage("取消关注成功"),
         "webClose": MessageLookupByLibrary.simpleMessage("Close"),
+        "webCollectionSuccess": MessageLookupByLibrary.simpleMessage("收藏成功"),
         "webComeBackTomorrowGetOnceTime":
             MessageLookupByLibrary.simpleMessage("明天再来吧，每日1次哟"),
         "webCongratulationsOnGetting":
@@ -798,6 +801,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("下载CS2GO，立刻抽取免费奖品"),
         "webDownloadNow": MessageLookupByLibrary.simpleMessage("立即下载"),
         "webFinishedText": MessageLookupByLibrary.simpleMessage("没有更多数据了"),
+        "webFocusSuccess": MessageLookupByLibrary.simpleMessage("关注成功"),
         "webGetItByCumulativeRechargeTen":
             MessageLookupByLibrary.simpleMessage("累计充值＞฿10 即可领取"),
         "webGetItByShare": MessageLookupByLibrary.simpleMessage("分享领取"),

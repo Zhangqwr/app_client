@@ -582,6 +582,11 @@ class _AccessoryCategoryDetailPageState
           overallFollowClassIdsModel.uploadClassCollectState(
               marketHashName, flag);
           EventTrackerSelling.spuCollect(marketHashName, flag);
+          if (flag) {
+            toastInfo(S.current.webCollectionSuccess);
+          } else {
+            toastInfo(S.current.webCancelCollection);
+          }
         }
       } else {
         final showMsg = resp.data?.msg;

@@ -178,6 +178,10 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
           if (result != null && result.id > 0) {
             initDataSuc = true;
             model = GoodsDetailDataSteamInventory(result);
+            /// 解析状态：0-未解析 1-3d解析中 2-3d解析完成 3-2d解析中 4-2d解析完成 5-全部解析完成
+            if (model.viewStatus == 1) {
+              resolveAccept = S.current.parsingOngoing;
+            }
           } else {
             throw ErrorCustomInit(S.current.invalidGoods);
           }
@@ -459,28 +463,6 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
               }
             },
           ),
-          if (model.viewUvUrl == 'ing')
-            Positioned(
-              top: 8,
-              left: 8,
-              child: GestureDetector(
-                onTap: () async {
-                  //
-                },
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: AppColors.fromHex('#000000', alpha: 0.5),
-                    borderRadius: const BorderRadius.all(Radius.circular(2)),
-                  ),
-                  padding:
-                      const EdgeInsets.symmetric(vertical: 4, horizontal: 15),
-                  child: Text(
-                    S.current.decoding2D3D,
-                    style: const TextStyle(fontSize: 11, color: Colors.white),
-                  ),
-                ),
-              ),
-            ),
           // 屏蔽解析功能
           if (model.exteriorValue != null &&
               model.viewObjUrl == null &&
@@ -490,6 +472,10 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
               left: 8,
               child: GestureDetector(
                 onTap: () async {
+                  /// 解析状态：0-未解析 1-3d解析中 2-3d解析完成 3-2d解析中 4-2d解析完成 5-全部解析完成
+                  if (model.viewStatus == 1 || resolveAccept == S.current.parsingOngoing) {
+                    return;
+                  }
                   resolveAccept = S.current.parsingOngoing;
                   toastInfo(S.current.waitAMoment);
                   setState(() {});
@@ -525,8 +511,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
               model.viewStatus == 2 ||
               model.viewStatus == 5)
             Positioned(
-              top: 0,
-              right: 0,
+              top: 3.customFit,
+              right: 3.customFit,
               child: GestureDetector(
                 onTap: () async {
                   NavigatorUtils.push(
@@ -544,7 +530,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                   ),
                   child: IconFont(
                     IconNames.icon_s_3_d,
-                    size: 18,
+                    size: 37.customFit,
                     color: '#FFFFFF',
                   ),
                 ),
@@ -1168,6 +1154,11 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
         if (resp.data?.data == true) {
           overallFollowMarketIdsModel.uploadMarketCollectState(
               model.appAsset, flag);
+        }
+        if (flag) {
+          toastInfo(S.current.webFocusSuccess);
+        } else {
+          toastInfo(S.current.webCancelFocus);
         }
       } else {
         final showMsg = resp.data?.msg;

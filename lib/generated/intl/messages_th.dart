@@ -915,7 +915,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "webActivityRules": MessageLookupByLibrary.simpleMessage("กฎกิจกรรม"),
         "webAwardRecord": MessageLookupByLibrary.simpleMessage("บันทึกการชนะ"),
         "webBind": MessageLookupByLibrary.simpleMessage("ผูก"),
+        "webCancelCollection": MessageLookupByLibrary.simpleMessage("取消收藏成功"),
+        "webCancelFocus": MessageLookupByLibrary.simpleMessage("取消关注成功"),
         "webClose": MessageLookupByLibrary.simpleMessage("ปิด"),
+        "webCollectionSuccess": MessageLookupByLibrary.simpleMessage("收藏成功"),
         "webComeBackTomorrowGetOnceTime": MessageLookupByLibrary.simpleMessage(
             "พรุ่งนี้มาใหม่นะ วันละ1ครั้งนะะ"),
         "webCongratulationsOnGetting":
@@ -930,6 +933,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ดาวน์โหลดทันที"),
         "webFinishedText":
             MessageLookupByLibrary.simpleMessage("ไม่มีข้อมูลอีกต่อไป"),
+        "webFocusSuccess": MessageLookupByLibrary.simpleMessage("关注成功"),
         "webGetItByCumulativeRechargeTen":
             MessageLookupByLibrary.simpleMessage("เติมเงินสะสม＞฿10 ได้รับ"),
         "webGetItByShare":
