@@ -915,10 +915,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "webActivityRules": MessageLookupByLibrary.simpleMessage("กฎกิจกรรม"),
         "webAwardRecord": MessageLookupByLibrary.simpleMessage("บันทึกการชนะ"),
         "webBind": MessageLookupByLibrary.simpleMessage("ผูก"),
-        "webCancelCollection": MessageLookupByLibrary.simpleMessage("取消收藏成功"),
-        "webCancelFocus": MessageLookupByLibrary.simpleMessage("取消关注成功"),
+        "webCancelCollection":
+            MessageLookupByLibrary.simpleMessage("ลบออกจากสินค้าที่ถูกใจแล้ว"),
+        "webCancelFocus":
+            MessageLookupByLibrary.simpleMessage("เลิกติดตามไปแล้ว"),
         "webClose": MessageLookupByLibrary.simpleMessage("ปิด"),
-        "webCollectionSuccess": MessageLookupByLibrary.simpleMessage("收藏成功"),
+        "webCollectionSuccess": MessageLookupByLibrary.simpleMessage(
+            "เพิ่มไปยังสินค้าที่ถูกใจแล้ว"),
         "webComeBackTomorrowGetOnceTime": MessageLookupByLibrary.simpleMessage(
             "พรุ่งนี้มาใหม่นะ วันละ1ครั้งนะะ"),
         "webCongratulationsOnGetting":
@@ -933,7 +936,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ดาวน์โหลดทันที"),
         "webFinishedText":
             MessageLookupByLibrary.simpleMessage("ไม่มีข้อมูลอีกต่อไป"),
-        "webFocusSuccess": MessageLookupByLibrary.simpleMessage("关注成功"),
+        "webFocusSuccess": MessageLookupByLibrary.simpleMessage("ติดตามแล้ว"),
         "webGetItByCumulativeRechargeTen":
             MessageLookupByLibrary.simpleMessage("เติมเงินสะสม＞฿10 ได้รับ"),
         "webGetItByShare":
