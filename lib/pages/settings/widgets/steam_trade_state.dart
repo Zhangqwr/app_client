@@ -20,23 +20,22 @@ class SteamTradeState extends StatelessWidget {
         borderRadius: const BorderRadius.all(Radius.circular(2)),
         color:type == SteamTradeStateType.error ? Colors.redAccent : Colors.green,
       ),
-      padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 4),
+      padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 6),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           IconFont(IconNames.icon_normal, size: 11, color: '#fff'),
-          Container(
-              padding: EdgeInsets.all(1.0),
-              child: ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: 200.0,minWidth: 55),
-                child: Text(stateText,
-                  style: const TextStyle(
-                    fontSize: 10,
-                    color: Colors.white,
-                  ),
-                  softWrap: true,
-                ),
-              ),),
+          Padding(
+            padding: EdgeInsets.only(left: 5),
+            child: Text(
+              stateText,
+              style: const TextStyle(
+                fontSize: 10,
+                color: Colors.white,
+              ),
+              softWrap: true,
+            ),
+          )
         ],
       ),
     );

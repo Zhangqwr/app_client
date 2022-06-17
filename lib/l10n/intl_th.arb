@@ -294,7 +294,7 @@
   "goodsUnavailable":"ไอเท็มชิ้นนี้ไม่สามารถค้าขาย",
   "goodsSelling":"ไอเท็มชิ้นนี้กำลังวางขายอยู่",
   "goodsCDing":"ไอเท็มนี้อยู่ในระยะเวลารอคอย",
-  "pleaseFinishSetBeforeTransaction":"โปรดตั้งค่าต่อไปนี้ให้เสร็จก่อนทำการซื้อขาย",
+  "pleaseFinishSetBeforeTransaction":"โปรดทำการตั้งค่าต่อไปนี้",
   "inventoryDisclosureSteam":"เปิดเผย คงคลัง Steam",
   "published":"เปิดเผยคงคลังแล้ว",
   "unpublished":"ไม่ได้เปิดเผย",

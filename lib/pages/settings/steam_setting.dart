@@ -539,9 +539,11 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                             borderRadius:
                                 const BorderRadius.all(Radius.circular(10)),
                           ),
+                          width: 70,
+                          height: 70,
                           child: ClipRRect(
                             borderRadius:
-                                const BorderRadius.all(Radius.circular(10)),
+                                const BorderRadius.all(Radius.circular(7)),
                             child: SizedBox(
                               width: 70,
                               height: 70,
