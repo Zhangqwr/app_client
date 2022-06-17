@@ -797,7 +797,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
               ),
               Text(S.current.pleaseFinishSetBeforeTransaction,
                   style: TextStyle(
-                      fontSize: duSetFontSize(60),
+                      fontSize: duSetFontSize(46),
                       fontWeight: FontWeight.bold)),
               const SizedBox(
                 height: 16,
@@ -829,7 +829,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                         titleColor: AppColors.colorFFF,
                         // 背景
                         titleSize: duSetFontSize(28),
-                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        padding: const EdgeInsets.symmetric(vertical: 13),
                         radius: 6,
                         titleFontWeight: fontWeightMedium,
                         onPressed: isBusy
