@@ -1,4 +1,4 @@
-.PHONY: api gen watch format icon build intl symbol staging release
+.PHONY: api gen watch format icon build intl symbol staging release firebase
 
 # 更新openapi
 api:
@@ -56,3 +56,6 @@ release:
 
 	flutter pub get
 	flutter packages pub run sentry_dart_plugin
+
+firebase:
+	flutterfire configure -i "com.cs2go.thai"

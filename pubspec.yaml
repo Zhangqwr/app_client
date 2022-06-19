@@ -128,6 +128,8 @@ dependencies:
   app_links: ^3.0.1
   ffcache: ^1.1.0
   connectivity_plus: ^2.3.3
+  firebase_core: ^1.18.0
+  firebase_messaging: ^11.4.2
 
 dependency_overrides:
 #  decimal: 1.5.0
