@@ -5949,6 +5949,16 @@ class S {
       args: [],
     );
   }
+
+  /// `上架饰品请先完善以下信息en`
+  String get pleaseFillNextInfoBeforeSell {
+    return Intl.message(
+      '上架饰品请先完善以下信息en',
+      name: 'pleaseFillNextInfoBeforeSell',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

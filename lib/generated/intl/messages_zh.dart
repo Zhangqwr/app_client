@@ -436,6 +436,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("请确认全部价格"),
         "pleaseConfirmToken":
             MessageLookupByLibrary.simpleMessage("请前往Steam令牌确认"),
+        "pleaseFillNextInfoBeforeSell":
+            MessageLookupByLibrary.simpleMessage("上架饰品请先完善以下信息"),
         "pleaseFillSteamBeforeOperation":
             MessageLookupByLibrary.simpleMessage("您在操作前请先完善Steam信息"),
         "pleaseFillYourInfos": MessageLookupByLibrary.simpleMessage("请完善资料"),

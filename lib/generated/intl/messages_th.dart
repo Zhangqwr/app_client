@@ -130,7 +130,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "bindSteamTradeLink":
             MessageLookupByLibrary.simpleMessage("ผูกลิงก์ธุรกรรม Steam"),
         "buyDqfPaymentNotice": MessageLookupByLibrary.simpleMessage(
-            "หลังจากที่คุณจ่ายเงินสำเร็จผู้ขายจะจัดส่งสินค้าภายในชั่วโมงคุณจะต้องได้รับสินค้าภายใน 12 ชั่วโมง"),
+            "หลังจากที่คุณจ่ายเงินสำเร็จผู้ขายจะจัดส่งสินค้าภายใน12ชั่วโมงคุณต้องไปกดรับสินค้าภายใน 12 ชั่วโมง"),
         "buyError": MessageLookupByLibrary.simpleMessage("การซื้อไม่สำเร็จ"),
         "buyForbidden": MessageLookupByLibrary.simpleMessage("การซื้อถูกบล็อก"),
         "buyOrder": MessageLookupByLibrary.simpleMessage("ออเดอร์ซื้อ"),
@@ -401,7 +401,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "makeSteamInventoryVisible":
             MessageLookupByLibrary.simpleMessage("สินค้าคงคลัง Steam สาธารณะ"),
         "marketItemNotExist": MessageLookupByLibrary.simpleMessage(
-            "อุปกรณ์เสริมมีความผิดปกติ โปรดลองอีกครั้ง"),
+            "สกินมีความผิดปกติ โปรดลองอีกครั้ง"),
         "maxPrice": MessageLookupByLibrary.simpleMessage("ราคาสูงสุด"),
         "maxWantPrice":
             MessageLookupByLibrary.simpleMessage("อยากได้ราคาสูงสุด"),
@@ -541,6 +541,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("กรุณายืนยันราคาทั้งหมด"),
         "pleaseConfirmToken": MessageLookupByLibrary.simpleMessage(
             "โปรดไปที่ Steam Token เพื่อยืนยัน"),
+        "pleaseFillNextInfoBeforeSell":
+            MessageLookupByLibrary.simpleMessage("上架饰品请先完善以下信息th"),
         "pleaseFillSteamBeforeOperation": MessageLookupByLibrary.simpleMessage(
             "ก่อนที่คุณจะดำเนินการ โปรดปรับปรุงข้อมูล Steam"),
         "pleaseFillYourInfos":
@@ -565,7 +567,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "pleaseOperationManual":
             MessageLookupByLibrary.simpleMessage("โปรดตั้งค่าด้วยตนเอง"),
         "pleaseReTryBuy":
-            MessageLookupByLibrary.simpleMessage("กรุณาสั่งซื้อไหม"),
+            MessageLookupByLibrary.simpleMessage("กรุณาสั่งซื้อไหม่"),
         "pleaseRetry": MessageLookupByLibrary.simpleMessage("กรุณาลองอีกครั้ง"),
         "pleaseSelectBankAgent":
             MessageLookupByLibrary.simpleMessage("กรุณาเลือกสถาบันการธนาคาร"),
@@ -815,7 +817,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ถอนเงินสดด้วยบัตรใหม่ของคุณ"),
         "userAgreement": MessageLookupByLibrary.simpleMessage("ข้อตกลงผู้ใช้"),
         "waitAMoment": MessageLookupByLibrary.simpleMessage(
-            "คำขอดูได้เริ่มต้นแล้ว โปรดอดทนรอ"),
+            "คำขอดูมุมมองได้เริ่มต้นแล้ว โปรดอดทนรอ"),
         "waitBuyerOffer":
             MessageLookupByLibrary.simpleMessage("กำลังรอใบเสนอราคาของผู้ซื้อ"),
         "waitBuyerPay":

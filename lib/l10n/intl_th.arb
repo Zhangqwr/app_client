@@ -552,10 +552,10 @@
   "failedPleaseTryOrNot":"การดำเนินการไม่สำเร็จ อยากลองอีกครั้งหรือไม่",
   "pleaseCheckOrderStatus":"คำสั่งซื้อนี้ไม่ต้องดำเนินการใดๆ โปรดยืนยันสถานะ",
   "pleaseConfirmToken":"โปรดไปที่ Steam Token เพื่อยืนยัน",
-  "marketItemNotExist":"อุปกรณ์เสริมมีความผิดปกติ โปรดลองอีกครั้ง",
+  "marketItemNotExist":"สกินมีความผิดปกติ โปรดลองอีกครั้ง",
   "parsingToPrepare":"พาร์ส",
   "parsingOngoing":"การแยกวิเคราะห์",
-  "waitAMoment":"คำขอดูได้เริ่มต้นแล้ว โปรดอดทนรอ",
+  "waitAMoment":"คำขอดูมุมมองได้เริ่มต้นแล้ว โปรดอดทนรอ",
   "shareActiveLink":"คัดลอก URL ไปยังแผ่นแปะแล้ว",
   "cancel":"ยกเลิก",
   "goSteam":"ตรวจสอบตลาด Steam",
@@ -571,7 +571,7 @@
   "contractDamage":"ความเสียหายจากการชำระบัญชี",
   "refund":"คืนเงิน",
   "award":"รางวัล",
-  "pleaseReTryBuy":"กรุณาสั่งซื้อไหม",
+  "pleaseReTryBuy":"กรุณาสั่งซื้อไหม่",
   "waitingToPay":"รอคุณชำระเงิน",
   "waitingForPayCode":"รอรับรหัสการชำระเงิน",
   "sendTradeOfferFailedRetryOrNot":"ส่งข้อเสนอไม่สำเร็จ จะลองอีกครั้งหรือไม่",
@@ -580,7 +580,7 @@
   "abrasion":"รอยขีด",
   "paintSeed":"แม่แบบรูปแบบ",
   "skinNumber":"สกินนัมเบอร์",
-  "buyDqfPaymentNotice":"หลังจากที่คุณจ่ายเงินสำเร็จผู้ขายจะจัดส่งสินค้าภายในชั่วโมงคุณจะต้องได้รับสินค้าภายใน 12 ชั่วโมง",
+  "buyDqfPaymentNotice":"หลังจากที่คุณจ่ายเงินสำเร็จผู้ขายจะจัดส่งสินค้าภายใน12ชั่วโมงคุณต้องไปกดรับสินค้าภายใน 12 ชั่วโมง",
   "getTradeOfferLinkSuccess":"รับลิงก์ธุรกรรมสำเร็จ",
   "getTradeOfferLinkFail":"ไม่สามารถรับลิงก์ธุรกรรม",
   "getApiKeySuccess":"รับ API KEY สำเร็จ",
@@ -588,5 +588,6 @@
   "webCollectionSuccess":"เพิ่มไปยังสินค้าที่ถูกใจแล้ว",
   "webCancelCollection":"ลบออกจากสินค้าที่ถูกใจแล้ว",
   "webFocusSuccess":"ติดตามแล้ว",
-  "webCancelFocus":"เลิกติดตามไปแล้ว"
+  "webCancelFocus":"เลิกติดตามไปแล้ว",
+  "pleaseFillNextInfoBeforeSell":"上架饰品请先完善以下信息th"
 }
