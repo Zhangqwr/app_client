@@ -16,6 +16,9 @@ class FontFamily {
   /// Font family: DINMedium
   static const String dINMedium = 'DINMedium';
 
+  /// Font family: DINPrice
+  static const String dINPrice = 'DINPrice';
+
   /// Font family: Iconfont
   static const String iconfont = 'Iconfont';
 }

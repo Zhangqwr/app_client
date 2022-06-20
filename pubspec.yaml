@@ -193,6 +193,9 @@ flutter:
     - family: DINMedium
       fonts:
         - asset: asset/fonts/DIN-Medium-2.ttf
+    - family: DINPrice
+      fonts:
+        - asset: asset/fonts/DIN-Price.ttf
   #   - family: Trajan Pro
   #     fonts:
   #       - asset: fonts/TrajanPro.ttf

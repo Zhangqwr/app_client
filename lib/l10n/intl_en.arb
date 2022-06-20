@@ -588,5 +588,6 @@
   "webCollectionSuccess":"收藏成功",
   "webCancelCollection":"取消收藏成功",
   "webFocusSuccess":"关注成功",
-  "webCancelFocus":"取消关注成功"
+  "webCancelFocus":"取消关注成功",
+  "pleaseFillNextInfoBeforeSell":"上架饰品请先完善以下信息en"
 }

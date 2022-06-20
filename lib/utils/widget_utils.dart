@@ -46,10 +46,11 @@ Widget getPriceShowWidget(num? price, String currency) {
   return RichText(
     text: TextSpan(
       style: TextStyle(
-          fontSize: 23.customFit,
-          fontWeight: fontWeightBold,
-          letterSpacing: -0.5,
-          color: AppColors.primaryYellow),
+        fontSize: 23.customFit,
+        fontWeight: fontWeightBold,
+        letterSpacing: -0.5,
+        color: AppColors.primaryYellow,
+      ),
       children: [
         TextSpan(
           text: currency.toCurrencySymbol(),
@@ -57,7 +58,7 @@ Widget getPriceShowWidget(num? price, String currency) {
         ),
         TextSpan(
           text: '${price ?? 0}',
-          style: TextStyle(fontSize: 28.customFit, fontWeight: fontWeightBold),
+          style: TextStyle(fontSize: 28.customFit, fontWeight: fontWeightBold, fontFamily: 'DINPrice'),
         ),
       ],
     ),
