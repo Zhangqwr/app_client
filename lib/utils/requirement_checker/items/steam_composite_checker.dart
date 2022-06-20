@@ -16,13 +16,10 @@ class SteamCompositeChecker implements RequirementItemChecker<DialogPopValue?> {
         return false;
       }
     }
-    final user = defaultUserModel.user;
-    return user != null &&
-        (user.steamApiKey == null ||
-            user.steamApiKey!.isEmpty ||
-            user.steamTradeUrl == null ||
-            user.steamTradeUrl!.isEmpty ||
-            user.steamInventoryVisibility != 3);
+    return defaultUserModel.login() &&
+        (!defaultUserModel.steamInventoryVisibilityIsEffective ||
+            !defaultUserModel.steamApiKeyIsEffective ||
+            !defaultUserModel.steamTradeUrlIsEffective);
   }
 
   @override

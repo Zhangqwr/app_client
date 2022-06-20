@@ -493,6 +493,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     final checker = RequirementChecker.only(items: [
       RequirementItem.account,
       RequirementItem.shop,
+      RequirementItem.steamAllInfo,
       RequirementItem.shopOffline,
     ]);
     context.showLoading();

@@ -56,6 +56,9 @@ class _ShoppingMallState extends State<ShoppingMall>
 
   double _searchBarHeight = 0;
 
+  // 菜单栏高度
+  double _menuBarHeight = 38;
+
   // 用于处理leading Icon的位置
   // final double _iconLeftMargin = Dimens.screenPadding;
   // final double _iconOtherMargin = 10;
@@ -127,9 +130,9 @@ class _ShoppingMallState extends State<ShoppingMall>
                   } else {
                     _searchBarHeight = navBarHeight(context);
                     // 计算中间筛选TabBar高度
-                    _allTabBarHeight = 45;
+                    _allTabBarHeight = _menuBarHeight;
                     if (_filterModel.selectedItems.isNotEmpty) {
-                      _allTabBarHeight += 45;
+                      _allTabBarHeight += _menuBarHeight;
                     }
                     // 计算顶部内容区域高度
                     _allHeight = navBarHeight(context) +
@@ -283,13 +286,20 @@ class _ShoppingMallState extends State<ShoppingMall>
   /// 可用于[body]的item
   Widget _initTabBar() {
     return Container(
-      color: AppColors.mainBackground,
+      decoration: BoxDecoration(
+          color: AppColors.mainBackground,
+          border: Border(
+            bottom: BorderSide(
+              width: 0.5, //宽度
+              color: AppColors.dividingGrayLine, //边框颜色
+            ),
+          )),
       child: Stack(alignment: Alignment.center, children: <Widget>[
         Column(
           children: [
             // 排序筛选项
             Container(
-              height: 45,
+              height: _menuBarHeight,
               width: double.infinity,
               color: Colors.transparent,
               child: Stack(
@@ -335,8 +345,6 @@ class _ShoppingMallState extends State<ShoppingMall>
     return Container(
         margin: const EdgeInsets.only(right: 50),
         child: CustomTabBar(
-          indicator: const CustomUnderlineTabIndicator(
-              insets: EdgeInsets.only(bottom: 16)),
           controller: _tabController,
           onTap: (tab) {
             final item = _listSortData[tab];
@@ -353,7 +361,10 @@ class _ShoppingMallState extends State<ShoppingMall>
     if (_contentList == null) {
       _listModel = MarketHomeDataListModel(pageName: currentPageName());
       _listModel.belongToCommonFilter = true;
-      _contentList = GoodsFilterListView(model: _listModel);
+      _contentList = GoodsFilterListView(
+        model: _listModel,
+        paddingTap: 8,
+      );
     }
     return _contentList!;
   }

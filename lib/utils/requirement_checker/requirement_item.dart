@@ -22,6 +22,9 @@ enum RequirementItem {
   /// steam库存是否公开
   steamInventoryPublic,
 
+  /// steam的三大信息
+  steamAllInfo,
+
   /// steam cookie是否处于有效期
   steamCookie,
 

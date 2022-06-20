@@ -21,7 +21,7 @@ TabBar(
 class CustomUnderlineTabIndicator extends Decoration {
   const CustomUnderlineTabIndicator({
     this.borderSide =
-        const BorderSide(width: 4.0, color: AppColors.primaryYellow),
+        const BorderSide(width: 2.0, color: AppColors.primaryYellow),
     this.insets = EdgeInsets.zero,
     this.labelPadding,
   });
@@ -84,7 +84,7 @@ class CustomUnderlineTabIndicator extends Decoration {
     }
 
     // 希望的宽度
-    double horizontalWidth = 6; // 两侧间距
+    double horizontalWidth = 0; // 两侧间距
     double wantWidth = (indicator.right - indicator.left) - horizontalWidth * 2;
     // 防止过短
     if (wantWidth < 10) {
@@ -95,8 +95,8 @@ class CustomUnderlineTabIndicator extends Decoration {
         indicator.left +
         offset;
 
-    return Rect.fromLTWH(left, indicator.bottom - borderSide.width + 2,
-        wantWidth, borderSide.width);
+    return Rect.fromLTWH(
+        left, indicator.bottom - borderSide.width, wantWidth, borderSide.width);
   }
 
 /*
@@ -136,8 +136,8 @@ class _UnderlinePainter extends BoxPainter {
         .deflate(decoration.borderSide.width / 2.0);
 
     /// 自定义：指示器定义成圆角
-    final Paint paint = decoration.borderSide.toPaint()
-      ..strokeCap = StrokeCap.round;
+    final Paint paint = decoration.borderSide.toPaint();
+    // ..strokeCap = StrokeCap.round;
     canvas.drawLine(indicator.bottomLeft, indicator.bottomRight, paint);
   }
 }
