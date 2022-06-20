@@ -285,17 +285,17 @@ class _SearchGoodsState extends State<SearchWidget> {
   Timer? timer;
 
   _startTimer(String value) {
-    if (timer != null) {
-      timer!.cancel();
-    }
-    timer = Timer(Duration(milliseconds: widget.textChangeDuration), () {
-      setState(() {
-        // _textFieldController.text = value.trim();
-        if (widget.onValueChangedCallBack != null) {
-          widget.onValueChangedCallBack!(textFieldController.text);
-        }
-      });
+    // if (timer != null) {
+    //   timer!.cancel();
+    // }
+    // timer = Timer(Duration(milliseconds: widget.textChangeDuration), () {
+    setState(() {
+      // _textFieldController.text = value.trim();
+      if (widget.onValueChangedCallBack != null) {
+        widget.onValueChangedCallBack!(textFieldController.text);
+      }
     });
+    // });
   }
 
   @override
