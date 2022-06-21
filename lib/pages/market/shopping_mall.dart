@@ -3,6 +3,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/mixins/user_observer_mixin.dart';
+import 'package:cs2go_app/models/error_custom_init.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/login/model/login_data.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_item.dart';
@@ -27,8 +28,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
-
-import '../../widgets/custom_tab_bar/custom_tab_indicator.dart';
 import 'model/gridview_calculate_size_msg.dart';
 
 class ShoppingMall extends StatefulWidget {
@@ -124,9 +123,7 @@ class _ShoppingMallState extends State<ShoppingMall>
                   return showPlaceholderLoading(context: context);
                 } else {
                   if (snapshot.hasError) {
-                    return Center(
-                      child: Text(S.of(context).pageInitError),
-                    );
+                    return _showInitErrorWidget(snapshot.error);
                   } else {
                     _searchBarHeight = navBarHeight(context);
                     // 计算中间筛选TabBar高度
@@ -186,39 +183,42 @@ class _ShoppingMallState extends State<ShoppingMall>
       Response<PackListAppModelsSchemasSteamFilterFilterItem> resp =
           await api.topFilter();
 
-      if (resp.data != null && resp.data!.code == 0) {
-        List<FilterItem> resourceList = resp.data!.data?.toList() ?? [];
-        if (resourceList.isNotEmpty) {
-          for (var item in resourceList) {
-            final itemName = item.name;
-            final itemValue = item.value;
-            if (itemName != null && itemValue != null) {
-              _typeEntranceData.add(GoodsFilterSectionItem(
-                  title: itemName, value: itemValue, icon: item.icon ?? ''));
+      if (resp.data!.code == 0) {
+        if (resp.data != null) {
+          List<FilterItem> resourceList = resp.data!.data?.toList() ?? [];
+          if (resourceList.isNotEmpty) {
+            for (var item in resourceList) {
+              final itemName = item.name;
+              final itemValue = item.value;
+              if (itemName != null && itemValue != null) {
+                _typeEntranceData.add(GoodsFilterSectionItem(
+                    title: itemName, value: itemValue, icon: item.icon ?? ''));
+              }
             }
           }
         }
+
+        // 解析排序选项
+        Future<List<GoodsFilterSort>> filterSortLoadStr =
+            generateMarketHomeSortFilter();
+        // 初始化筛选项信息
+        _filterModel = MarketFilterModel(context);
+        Future<void> loadFilterData = _filterModel.initData();
+
+        await Future.wait([filterSortLoadStr, loadFilterData]).then((value) {
+          try {
+            _listSortData = value[0] as List<GoodsFilterSort>;
+            _tabController =
+                TabController(length: _listSortData.length, vsync: this);
+          } catch (e) {
+            Log.e('筛选类型解析报错 $e');
+          }
+        });
       }
     } catch (e) {
       Log.d(e);
+      throw ErrorCustomInit(S.current.placeholderErrorMsg);
     }
-
-    // 解析排序选项
-    Future<List<GoodsFilterSort>> filterSortLoadStr =
-        generateMarketHomeSortFilter();
-    // 初始化筛选项信息
-    _filterModel = MarketFilterModel(context);
-    Future<void> loadFilterData = _filterModel.initData();
-
-    await Future.wait([filterSortLoadStr, loadFilterData]).then((value) {
-      try {
-        _listSortData = value[0] as List<GoodsFilterSort>;
-        _tabController =
-            TabController(length: _listSortData.length, vsync: this);
-      } catch (e) {
-        Log.e('筛选类型解析报错 $e');
-      }
-    });
   }
 
   // 设置搜索框Controller
@@ -230,6 +230,26 @@ class _ShoppingMallState extends State<ShoppingMall>
         // 保持光标在最后
         selection: TextSelection.fromPosition(TextPosition(
             affinity: TextAffinity.downstream, offset: textValue.length))));
+  }
+
+  /**
+   * 展示加载错误的Widget
+   * error 错误信息
+   */
+  Widget _showInitErrorWidget(Object? error) {
+    String? errorTitle;
+    if (error != null && error is ErrorCustomInit) {
+      final realError = error;
+      errorTitle = realError.message;
+    }
+    return showPlaceholderError(
+        context: context,
+        showText: errorTitle,
+        onTap: () {
+          setState(() {
+            _calculation = _initPageData();
+          });
+        });
   }
 
   // 创建AppBar
