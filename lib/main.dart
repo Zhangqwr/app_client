@@ -17,16 +17,17 @@ import 'package:system_proxy/system_proxy.dart';
 void main() async {
   final start = DateTime.now();
   await _beforeRunApp();
-  await SentryFlutter.init(
-    (options) {
-      options.dsn =
-          'https://1aec7df440814e82af275b2811c81489@o1282825.ingest.sentry.io/6491997';
-      // Set tracesSampleRate to 1.0 to capture 100% of transactions for performance monitoring.
-      // We recommend adjusting this value in production.
-      options.tracesSampleRate = 1.0;
-    },
-    appRunner: () => runApp(const MyApp()),
-  );
+  // await SentryFlutter.init(
+  //   (options) {
+  //     options.dsn =
+  //         'https://1aec7df440814e82af275b2811c81489@o1282825.ingest.sentry.io/6491997';
+  //     // Set tracesSampleRate to 1.0 to capture 100% of transactions for performance monitoring.
+  //     // We recommend adjusting this value in production.
+  //     options.tracesSampleRate = 1.0;
+  //   },
+  //   appRunner: () => runApp(const MyApp()),
+  // );
+  runApp(const MyApp());
   final end = DateTime.now();
   Log.d(
       '⚠️⚠️本次启动前任务耗时：${end.millisecondsSinceEpoch - start.millisecondsSinceEpoch}毫秒⚠️⚠️');
