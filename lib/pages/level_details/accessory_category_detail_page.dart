@@ -39,6 +39,7 @@ import 'package:cs2go_app/widgets/convenient_button.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_controller.dart';
+import 'package:cs2go_app/widgets/getPriceShow.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:dio/dio.dart';
@@ -405,7 +406,8 @@ class _AccessoryCategoryDetailPageState
                             fontSize: 24.customFit,
                           ),
                         ),
-                        getPriceShowWidget(detailItem?.localReferencePrice, detailItem!.currencyLocal),
+                        GetPriceShowWidget(price: detailItem?.localReferencePrice, currency: detailItem!.currencyLocal),
+                        // getPriceShowWidget(detailItem?.localReferencePrice, detailItem!.currencyLocal),
                       ],
                     )
                   ],
@@ -482,7 +484,6 @@ class _AccessoryCategoryDetailPageState
             height: 30,
             onPressed: () async {
               EventTrackerSelling.clickMallSellingWantBtn();
-
               /// 条件检查
               final checker = RequirementChecker.only(items: [
                 RequirementItem.account,

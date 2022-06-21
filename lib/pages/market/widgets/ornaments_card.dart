@@ -7,6 +7,7 @@ import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/widget_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
+import 'package:cs2go_app/widgets/getPriceShow.dart';
 import 'package:flutter/material.dart';
 
 /*
@@ -71,10 +72,10 @@ class OrnamentsCard extends StatelessWidget {
               softWrap: false,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                color: AppColors.fromHex("#14191E"),
+                color: AppColors.fromHex("#333333"),
                 fontSize: 26.customFit,
                 height: 1.1,
-                fontWeight: FontWeight.w500,
+                fontWeight: FontWeight.w600,
               ),
             ),
           ),
@@ -93,10 +94,13 @@ class OrnamentsCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        getPriceShowWidget(
-            item.base.localMinSellPrice, item.base.currencyLocal),
+        // 价格（左侧）
+        // getPriceShowWidget(
+        //     item.base.localMinSellPrice, item.base.currencyLocal),
+        GetPriceShowWidget(price: item.base.localMinSellPrice, currency: item.base.currencyLocal),
         Gaps.hGap8,
         // 价格百分比，暂时不需要
+        // 在售数量
         if (item.pricePercentageStr != null)
           Flexible(
             child: Container(

@@ -1,7 +1,10 @@
+import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:cs2go_app/utils/utils.dart';
+import 'package:cs2go_app/widgets/getPriceShow.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
@@ -163,8 +166,8 @@ class _ItemAppearanceState extends State<ItemAppearance> {
                               switchingState
                                   ? S.current.ordinary
                                   : defaultCategory,
-                              style: const TextStyle(
-                                fontSize: 12,
+                              style: TextStyle(
+                                fontSize: 24.customFit,
                                 color: Color(0xFF999999),
                               ),
                             ),
@@ -174,20 +177,30 @@ class _ItemAppearanceState extends State<ItemAppearance> {
                     ),
                     Padding(
                       padding: const EdgeInsets.only(top: 2.0),
-                      child: Text(
-                        childIndexLowPrice
-                            .toString()
-                            .insertSymbolAtStart(currency: widget.currency),
-                        style: const TextStyle(
-                          fontSize: 10,
-                          color: Color(0xFF999999),
-                          fontWeight: FontWeight.w400,
-                        ),
+                      child: GetPriceShowWidget(
+                        lowPrice: childIndexLowPrice,
+                        currency: 'thb',
+                        currencySize: 20.0,
+                        priceSize: 22.0,
+                        fontFamily: 'DINXPrice',
+                        color: Color(0xFF999999),
+                        fontWeight: fontWeightRegular
                       ),
+                      // Text(
+                      //   childIndexLowPrice
+                      //       .toString()
+                      //       .insertSymbolAtStart(currency: widget.currency),
+                      //   style: const TextStyle(
+                      //     fontSize: 10,
+                      //     color: Color(0xFF999999),
+                      //     fontWeight: FontWeight.w400,
+                      //   ),
+                      // ),
                     ),
                   ],
                 ),
               )),
+        // 磨损列表
         Expanded(
           child: buildBody(),
         )
@@ -231,26 +244,39 @@ class _ItemAppearanceState extends State<ItemAppearance> {
                   Text(
                     item.exterior != null ? item.exterior! : '-',
                     style: TextStyle(
-                      fontSize: 12,
+                      fontSize: 24.customFit,
+                      fontFamily: 'DINCPrice',
                       color: switchStatusColor(item.marketHashName.toString())
                           ? const Color(0xFFFF6B10)
                           : const Color(0xFF999999),
                       fontWeight: FontWeight.w400,
                     ),
                   ),
-                  Text(
-                    item.lowPrice != null
-                        ? item.lowPrice!
-                            .insertSymbolAtStart(currency: widget.currency)
-                        : '--',
-                    style: TextStyle(
-                      fontSize: 10,
-                      color: switchStatusColor(item.marketHashName.toString())
+                  GetPriceShowWidget(
+                    lowPrice: item.lowPrice,
+                    currency: 'thb',
+                    currencySize: 20.0,
+                    priceSize: 22.0,
+                    fontFamily: 'DINXPrice',
+                    color: switchStatusColor(item.marketHashName.toString())
                           ? const Color(0xFFFF6B10)
                           : const Color(0xFF999999),
-                      fontWeight: FontWeight.w400,
-                    ),
+                    fontWeight: fontWeightRegular
                   ),
+                  // Text(
+                  //   item.lowPrice != null
+                  //       ? item.lowPrice!
+                  //           .insertSymbolAtStart(currency: widget.currency)
+                  //       : '--',
+                  //   style: TextStyle(
+                  //     fontSize: 24.customFit,
+                  //     fontFamily: 'DINXPrice',
+                  //     color: switchStatusColor(item.marketHashName.toString())
+                  //         ? const Color(0xFFFF6B10)
+                  //         : const Color(0xFF999999),
+                  //     fontWeight: FontWeight.w400,
+                  //   ),
+                  // ),
                 ],
               ),
             ),

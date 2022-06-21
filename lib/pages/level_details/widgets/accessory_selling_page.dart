@@ -38,6 +38,7 @@ import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
+import 'package:cs2go_app/widgets/getPriceShow.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -326,7 +327,8 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       // 价格
-                      getPriceShowWidget(item.sellPrice, item.currencyLocal),
+                      // getPriceShowWidget(item.sellPrice, item.currencyLocal),
+                      GetPriceShowWidget(price: item.sellPrice, currency: item.currencyLocal),
                       Gaps.vGap5,
                       // 商家信息
                       Row(

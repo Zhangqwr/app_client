@@ -13,11 +13,14 @@ class FontFamily {
   /// Font family: DINBlack
   static const String dINBlack = 'DINBlack';
 
+  /// Font family: DINCPrice
+  static const String dINCPrice = 'DINCPrice';
+
   /// Font family: DINMedium
   static const String dINMedium = 'DINMedium';
 
-  /// Font family: DINPrice
-  static const String dINPrice = 'DINPrice';
+  /// Font family: DINXPrice
+  static const String dINXPrice = 'DINXPrice';
 
   /// Font family: Iconfont
   static const String iconfont = 'Iconfont';
