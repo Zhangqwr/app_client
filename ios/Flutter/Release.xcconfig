@@ -2,5 +2,5 @@
 #include "Generated.xcconfig"
 PRODUCT_BUNDLE_IDENTIFIER = com.cs2go.thai
 PRODUCT_BUNDLE_NAME = CS2GO
-FIREBASE_CONFIG_FILENAME = GoogleService-Info
+FIREBASE_CONFIG_FILENAME = firebase_app_id_file
 FLUTTER_BUILD_MODE = release

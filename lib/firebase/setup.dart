@@ -1,11 +1,16 @@
+import 'package:cs2go_app/env_config.dart';
 import 'package:cs2go_app/firebase/background_messaging_handler.dart';
-import 'package:cs2go_app/firebase_options.dart';
+import 'package:cs2go_app/firebase/firebase_options.dart' as FirebaseOptions;
+import 'package:cs2go_app/firebase/firebase_options_dev.dart'
+    as DevFirebaseOptions;
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 
 Future<Null> setupFirebase() async {
   await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
+    options: Env.envConfig.isDebugMode
+        ? DevFirebaseOptions.DefaultFirebaseOptions.currentPlatform
+        : FirebaseOptions.DefaultFirebaseOptions.currentPlatform,
   );
   FirebaseMessaging messaging = FirebaseMessaging.instance;
   NotificationSettings settings = await messaging.requestPermission(

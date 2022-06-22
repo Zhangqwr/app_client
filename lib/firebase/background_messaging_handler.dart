@@ -1,4 +1,4 @@
-import 'package:cs2go_app/firebase_options.dart';
+import 'package:cs2go_app/firebase/firebase_options_dev.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 
