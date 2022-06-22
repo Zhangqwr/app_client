@@ -114,7 +114,10 @@ class AppRouter extends _i80.RootStackRouter {
           routeData: routeData, child: const _i1.RootTabsPage());
     },
     TypeDetailPageRoute.name: (routeData) {
-      final args = routeData.argsAs<TypeDetailPageRouteArgs>();
+      final queryParams = routeData.queryParams;
+      final args = routeData.argsAs<TypeDetailPageRouteArgs>(
+          orElse: () => TypeDetailPageRouteArgs(
+              shortcutsValue: queryParams.optString('name')));
       return _i80.MaterialPageX<dynamic>(
           routeData: routeData,
           child: _i2.TypeDetailPage(
@@ -771,11 +774,12 @@ class RootTabsPageRoute extends _i80.PageRouteInfo<void> {
 /// generated route for
 /// [_i2.TypeDetailPage]
 class TypeDetailPageRoute extends _i80.PageRouteInfo<TypeDetailPageRouteArgs> {
-  TypeDetailPageRoute({_i81.Key? key, required String shortcutsValue})
+  TypeDetailPageRoute({_i81.Key? key, required String? shortcutsValue})
       : super(TypeDetailPageRoute.name,
             path: '/market/type_detail',
             args: TypeDetailPageRouteArgs(
-                key: key, shortcutsValue: shortcutsValue));
+                key: key, shortcutsValue: shortcutsValue),
+            rawQueryParams: {'name': shortcutsValue});
 
   static const String name = 'TypeDetailPageRoute';
 }
@@ -785,7 +789,7 @@ class TypeDetailPageRouteArgs {
 
   final _i81.Key? key;
 
-  final String shortcutsValue;
+  final String? shortcutsValue;
 
   @override
   String toString() {

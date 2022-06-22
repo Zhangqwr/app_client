@@ -114,7 +114,6 @@ class _ShoppingMallState extends State<ShoppingMall>
               scaffoldBackgroundColor: Colors.transparent,
             ),
             child: Scaffold(
-                // appBar: _buildAppBar(context, model),
                 body: FutureBuilder(
               future: _calculation,
               builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
