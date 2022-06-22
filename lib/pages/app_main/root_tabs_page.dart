@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/events/tabbar_select_change_event.dart';
+import 'package:cs2go_app/firebase/firebase_messaging_receiver.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/mixins/user_observer_mixin.dart';
@@ -23,7 +24,8 @@ class RootTabsPage extends StatefulWidget {
   State<RootTabsPage> createState() => _RootTabsPageState();
 }
 
-class _RootTabsPageState extends State<RootTabsPage> with UserObserverMixin {
+class _RootTabsPageState extends State<RootTabsPage>
+    with UserObserverMixin, FirebaseMessagingReceiver {
   late final _tabBarItems = [
     _TabBarItemData(
       title: S.current.tabBarItemHome,
