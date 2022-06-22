@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "601360214560",
+    "project_id": "cs2go-346009",
+    "storage_bucket": "cs2go-346009.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:601360214560:android:8221e855e86ed5d5e42a45",
+        "android_client_info": {
+          "package_name": "com.cs2go.thai"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "601360214560-8hftlhnh2nd9rlbmpe63ubhtj5vd56ri.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAzr2kRl8xwgRwhOZhGXu-mPZZNj0cRLE8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "601360214560-8hftlhnh2nd9rlbmpe63ubhtj5vd56ri.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "601360214560-sl15un5m15e3uq8dd1mgur85lmet0tq0.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.appClient"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

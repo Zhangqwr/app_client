@@ -57,7 +57,7 @@ class SystemSettingPage extends StatelessWidget {
                   // }),
                   /// 获取FCM TOKEN，前往下面链接进行单个推送测试
                   /// https://console.firebase.google.com/project/cs2go-346009/notification/compose?campaignId=3271791258933316654&dupe=true
-                  if (Env.envConfig.isDebugMode)
+                  if (!Env.envConfig.isReleaseMode)
                     settingItemWidget('获取FCM TOKEN', '', true, true, () async {
                       context.showLoading();
                       try {

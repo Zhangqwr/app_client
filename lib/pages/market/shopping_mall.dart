@@ -115,59 +115,59 @@ class _ShoppingMallState extends State<ShoppingMall>
             ),
             child: Scaffold(
                 body: FutureBuilder(
-              future: _calculation,
-              builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
-                if (snapshot.connectionState == ConnectionState.none ||
-                    snapshot.connectionState == ConnectionState.waiting) {
-                  return showPlaceholderLoading(context: context);
-                } else {
-                  if (snapshot.hasError) {
-                    return _showInitErrorWidget(snapshot.error);
-                  } else {
-                    _searchBarHeight = navBarHeight(context);
-                    // 计算中间筛选TabBar高度
-                    _allTabBarHeight = _menuBarHeight;
-                    if (_filterModel.selectedItems.isNotEmpty) {
-                      _allTabBarHeight += _menuBarHeight;
-                    }
-                    // 计算顶部内容区域高度
-                    _allHeight = navBarHeight(context) +
-                        MediaQuery.of(context).padding.top +
-                        _searchBarHeight +
-                        _topTypeEntranceViewHeight() +
-                        _allTabBarHeight;
-                    return Stack(
-                      children: [
-                        NestedScrollView(
-                          headerSliverBuilder:
-                              (BuildContext context, bool innerBoxIsScrolled) =>
-                                  [
-                            SliverPersistentHeader(
-                              pinned: true,
-                              delegate: ShoppingMallHeader(
-                                  title: '',
-                                  collapsedHeight:
+                  future: _calculation,
+                  builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
+                    if (snapshot.connectionState == ConnectionState.none ||
+                        snapshot.connectionState == ConnectionState.waiting) {
+                      return showPlaceholderLoading(context: context);
+                    } else {
+                      if (snapshot.hasError) {
+                        return _showInitErrorWidget(snapshot.error);
+                      } else {
+                        _searchBarHeight = navBarHeight(context);
+                        // 计算中间筛选TabBar高度
+                        _allTabBarHeight = _menuBarHeight;
+                        if (_filterModel.selectedItems.isNotEmpty) {
+                          _allTabBarHeight += _menuBarHeight;
+                        }
+                        // 计算顶部内容区域高度
+                        _allHeight = navBarHeight(context) +
+                            MediaQuery.of(context).padding.top +
+                            _searchBarHeight +
+                            _topTypeEntranceViewHeight() +
+                            _allTabBarHeight;
+                        return Stack(
+                          children: [
+                            NestedScrollView(
+                              headerSliverBuilder:
+                                  (BuildContext context, bool innerBoxIsScrolled) =>
+                              [
+                                SliverPersistentHeader(
+                                  pinned: true,
+                                  delegate: ShoppingMallHeader(
+                                      title: '',
+                                      collapsedHeight:
                                       MediaQuery.of(context).padding.top +
                                           navBarHeight(context) +
                                           _allTabBarHeight,
-                                  expandedHeight: _allHeight,
-                                  paddingTop: 0,
-                                  bottom: CustomPreferredSizeWidget(
-                                    child: _initTabBar(),
-                                    height: _allTabBarHeight,
-                                  ),
-                                  child: _buildTopTypeEntranceView(),
-                                  searchBarHeight: _searchBarHeight),
+                                      expandedHeight: _allHeight,
+                                      paddingTop: 0,
+                                      bottom: CustomPreferredSizeWidget(
+                                        child: _initTabBar(),
+                                        height: _allTabBarHeight,
+                                      ),
+                                      child: _buildTopTypeEntranceView(),
+                                      searchBarHeight: _searchBarHeight),
+                                )
+                              ],
+                              body: _buildTabBarView(),
                             )
                           ],
-                          body: _buildTabBarView(),
-                        )
-                      ],
-                    );
-                  }
-                }
-              },
-            )),
+                        );
+                      }
+                    }
+                  },
+                )),
           );
         })
       ],
@@ -180,7 +180,7 @@ class _ShoppingMallState extends State<ShoppingMall>
     final api = BaseNetWork.instance.openapi.getFilterApi();
     try {
       Response<PackListAppModelsSchemasSteamFilterFilterItem> resp =
-          await api.topFilter();
+      await api.topFilter();
 
       if (resp.data!.code == 0) {
         if (resp.data != null) {
@@ -199,7 +199,7 @@ class _ShoppingMallState extends State<ShoppingMall>
 
         // 解析排序选项
         Future<List<GoodsFilterSort>> filterSortLoadStr =
-            generateMarketHomeSortFilter();
+        generateMarketHomeSortFilter();
         // 初始化筛选项信息
         _filterModel = MarketFilterModel(context);
         Future<void> loadFilterData = _filterModel.initData();
@@ -224,7 +224,7 @@ class _ShoppingMallState extends State<ShoppingMall>
   _setTextEditingController() {
     String textValue = "";
     _controller = TextEditingController.fromValue(TextEditingValue(
-        // 设置内容
+      // 设置内容
         text: textValue,
         // 保持光标在最后
         selection: TextSelection.fromPosition(TextPosition(
@@ -398,12 +398,12 @@ class _ShoppingMallState extends State<ShoppingMall>
           itemCount: _typeEntranceData.length,
           scrollDirection: Axis.vertical,
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              //网格代理：定交叉轴数目
+            //网格代理：定交叉轴数目
               crossAxisCount: _typeEntranceSizeMsg.crossAxisCount, //条目个数
               mainAxisSpacing: _typeEntranceSizeMsg.mainAxisSpacing, //主轴间距
               crossAxisSpacing: _typeEntranceSizeMsg.crossAxisSpacing, //交叉轴间距
               childAspectRatio: _typeEntranceSizeMsg.childAspectRatio // 宽高比
-              ),
+          ),
           itemBuilder: (_, int position) =>
               _buildEntranceItem(_typeEntranceData[position])),
     );
@@ -421,10 +421,10 @@ class _ShoppingMallState extends State<ShoppingMall>
   /// 计算顶部分类入口高度
   double _topTypeEntranceViewHeight() {
     final double itemWidth = (MediaQuery.of(context).size.width -
-            _typeEntranceSizeMsg.padding.left -
-            _typeEntranceSizeMsg.padding.right -
-            (_typeEntranceSizeMsg.crossAxisSpacing *
-                (_typeEntranceSizeMsg.crossAxisCount - 1))) /
+        _typeEntranceSizeMsg.padding.left -
+        _typeEntranceSizeMsg.padding.right -
+        (_typeEntranceSizeMsg.crossAxisSpacing *
+            (_typeEntranceSizeMsg.crossAxisCount - 1))) /
         _typeEntranceSizeMsg.crossAxisCount;
 
     // 根据名称高度，重新计算比例
@@ -435,7 +435,7 @@ class _ShoppingMallState extends State<ShoppingMall>
 
     final double itemHeight = itemWidth / _typeEntranceSizeMsg.childAspectRatio;
     final int row =
-        (_typeEntranceData.length / _typeEntranceSizeMsg.crossAxisCount).ceil();
+    (_typeEntranceData.length / _typeEntranceSizeMsg.crossAxisCount).ceil();
     // 防止没有数据，计算出负值
     if (row < 1) {
       return 0;

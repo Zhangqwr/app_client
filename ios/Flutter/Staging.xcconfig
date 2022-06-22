@@ -1,0 +1,6 @@
+#include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"
+#include "Generated.xcconfig"
+PRODUCT_BUNDLE_IDENTIFIER = com.cs2go.thai
+PRODUCT_BUNDLE_NAME = CS2GO PPE
+FIREBASE_CONFIG_FILENAME = GoogleService-Info
+FLUTTER_BUILD_MODE = release

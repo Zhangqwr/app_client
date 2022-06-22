@@ -6,32 +6,6 @@ if (localPropertiesFile.exists()) {
     }
 }
 
-/// 设置默认配置参数
-def dartDefine = [
-        DARTDEFINE_APP_ENV: 'debug',
-]
-def appName = new String()
-def appId = new String()
-if (project.hasProperty('dart-defines')) {
-    dartDefine = dartDefine + project.property('dart-defines')
-            .split(',')
-            .collectEntries { entry ->
-                def pair = new String(entry.decodeBase64(), 'UTF-8').split('=')
-                [(pair.first()): pair.last()]
-            }
-}
-
-if(dartDefine.DART_DEFINE_APP_ENV=='release'){
-    appName = "CS2GO"
-    appId = "com.cs2go.thai"
-}else if(dartDefine.DART_DEFINE_APP_ENV=='preRelease'){
-    appName = "CS2GO(${dartDefine.DART_DEFINE_APP_ENV})"
-    appId = "com.cs2go.thai"
-}else{
-    appName = "CS2GO(${dartDefine.DART_DEFINE_APP_ENV})"
-    appId = "com.cs2go.dev"
-}
-
 def keystorePropertiesFile = rootProject.file("key.properties")
 
 def keystoreProperties = new Properties()
@@ -78,17 +52,22 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId appId
+        applicationId "com.cs2go"
         minSdkVersion 19
         targetSdkVersion 30
         multiDexEnabled true
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
-        resValue "string","app_name","${appName}"
 
         manifestPlaceholders += [
                 APPLOG_SCHEME: "rangersapplog.8cb35d42c97d0b44".toLowerCase()
         ]
+    }
+
+    // TODO: Remove when below fix is available in stable channel.
+    // https://github.com/flutter/flutter/pull/82309
+    lintOptions {
+        checkReleaseBuilds false
     }
 
     signingConfigs {
@@ -110,6 +89,33 @@ android {
 //            proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
             // 开发时可打开
             // signingConfig signingConfigs.debug
+        }
+    }
+
+    flavorDimensions "phase"
+    productFlavors {
+        develop {
+            dimension "phase"
+            applicationIdSuffix ".dev"
+            manifestPlaceholders = [
+                    appName: "CS2GO DEV",
+            ]
+        }
+
+        staging {
+            dimension "phase"
+            applicationIdSuffix ".thai"
+            manifestPlaceholders = [
+                    appName: "CS2GO PPE",
+            ]
+        }
+
+        production {
+            dimension "phase"
+            applicationIdSuffix ".thai"
+            manifestPlaceholders = [
+                    appName: "CS2GO",
+            ]
         }
     }
 }

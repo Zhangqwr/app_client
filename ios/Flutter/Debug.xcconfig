@@ -1,2 +1,6 @@
 #include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"
 #include "Generated.xcconfig"
+PRODUCT_BUNDLE_IDENTIFIER = com.cs2go.dev
+PRODUCT_BUNDLE_NAME = CS2GO DEV
+FIREBASE_CONFIG_FILENAME = GoogleService-Info-Dev
+FLUTTER_BUILD_MODE = debug
