@@ -13,5 +13,5 @@ const shopRoutes = <AutoRoute>[
 
 abstract class ShopRoutesName {
   /// 店铺设置
-  static const String shopSetting = "shop/setting";
+  static const String shopSetting = "/shop/setting";
 }

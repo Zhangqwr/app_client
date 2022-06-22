@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 
 /// 购买订单-等待付款
 class BuyOrderWaitingPayPage extends StatefulWidget with AppbarBuilder {
-  static const String routeName = "orders/buy/waiting_pay";
+  static const String routeName = "/orders/buy/waiting_pay";
 
   const BuyOrderWaitingPayPage({Key? key}) : super(key: key);
 
