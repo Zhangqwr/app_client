@@ -565,7 +565,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             channels: paymentResp.data!.data!.toList(),
           );
         },
-        height: 450,
+        height: 400,
       ).present(context);
     } catch (_) {
       context.hideLoading();
