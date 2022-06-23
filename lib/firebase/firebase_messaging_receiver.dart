@@ -9,10 +9,31 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 mixin FirebaseMessagingReceiver<T extends StatefulWidget> on State<T> {
   StreamSubscription<dynamic>? _foregroundSubscription;
   StreamSubscription<dynamic>? _openAppSubscription;
+
   @override
   void initState() {
     super.initState();
+    _setupFirebaseMessaging();
+  }
 
+  void dispose() {
+    _foregroundSubscription?.cancel();
+    _openAppSubscription?.cancel();
+    super.dispose();
+  }
+
+  _setupFirebaseMessaging() async {
+    await setupFirebase();
+    _setupMessageHandler();
+  }
+
+  _setupMessageHandler() async {
+    final hasPermission = await checkIfHasPushPermission();
+    if (!hasPermission) {
+      return;
+    }
+
+    /// 历史消息暂时不处理
     // FirebaseMessaging.instance
     //     .getInitialMessage()
     //     .then((RemoteMessage? message) {
@@ -26,15 +47,17 @@ mixin FirebaseMessagingReceiver<T extends StatefulWidget> on State<T> {
         FirebaseMessaging.onMessage.listen((RemoteMessage message) {
       RemoteNotification? notification = message.notification;
       AndroidNotification? android = message.notification?.android;
-      if (notification != null && android != null) {
+      if (notification != null &&
+          android != null &&
+          androidNotificationChannel != null) {
         flutterLocalNotificationsPlugin.show(
           notification.hashCode,
           notification.title,
           notification.body,
           NotificationDetails(
             android: AndroidNotificationDetails(
-              channel.id,
-              channel.name,
+              androidNotificationChannel!.id,
+              androidNotificationChannel!.name,
               icon: '@mipmap/launcher_icon',
             ),
           ),
@@ -46,12 +69,6 @@ mixin FirebaseMessagingReceiver<T extends StatefulWidget> on State<T> {
         FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
       handleMessage(message);
     });
-  }
-
-  void dispose() {
-    _foregroundSubscription?.cancel();
-    _openAppSubscription?.cancel();
-    super.dispose();
   }
 
   handleMessage(RemoteMessage message) {

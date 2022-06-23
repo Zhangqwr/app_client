@@ -10,7 +10,6 @@ import 'package:cs2go_app/utils/http_proxy.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:rangers_applog_flutter_plugin/rangers_applog_flutter_plugin.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:sp_util/sp_util.dart';
 import 'package:system_proxy/system_proxy.dart';
 
@@ -76,7 +75,7 @@ Future<void> _beforeRunApp() async {
     SystemChrome.setSystemUIOverlayStyle(style);
   }
 
-  await setupFirebase();
+  await initFirebase();
 }
 
 _afterRunApp() async {}

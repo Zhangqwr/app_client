@@ -8,8 +8,8 @@ import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, TargetPlatform;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
+/// 配置firebase，会阻塞APP，请在页面绘制之后调用
 Future<Null> setupFirebase() async {
-  await _init();
   final hasPermission = await _requirePushPermission();
   if (!hasPermission) {
     return;
@@ -21,15 +21,16 @@ Future<Null> setupFirebase() async {
 }
 
 /// Create a [AndroidNotificationChannel] for heads up notifications
-late AndroidNotificationChannel channel;
+AndroidNotificationChannel? androidNotificationChannel;
 
 /// Initialize the [FlutterLocalNotificationsPlugin] package.
 late FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin;
 _setupAndroid() async {
-  if (TargetPlatform.android != defaultTargetPlatform) {
+  if (TargetPlatform.android != defaultTargetPlatform ||
+      androidNotificationChannel != null) {
     return;
   }
-  channel = const AndroidNotificationChannel(
+  androidNotificationChannel = const AndroidNotificationChannel(
     'high_importance_channel', // id
     'High Importance Notifications', // title
     importance: Importance.high,
@@ -43,7 +44,7 @@ _setupAndroid() async {
   await flutterLocalNotificationsPlugin
       .resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin>()
-      ?.createNotificationChannel(channel);
+      ?.createNotificationChannel(androidNotificationChannel!);
 }
 
 Future<void> _setupIOS() async {
@@ -71,7 +72,7 @@ Future<void> _setupBackgroundMessagingHandler() async {
 Future<void> _backgroundMessagingHandler(RemoteMessage message) async {
   // If you're going to use other Firebase services in the background, such as Firestore,
   // make sure you call `initializeApp` before using other Firebase services.
-  await _init();
+  await initFirebase();
   print('Handling a background message ${message.messageId}');
 }
 
@@ -94,7 +95,14 @@ Future<bool> _requirePushPermission() async {
   }
 }
 
-Future<FirebaseApp> _init() async {
+/// 检查授权状态
+Future<bool> checkIfHasPushPermission() async {
+  final settings = await FirebaseMessaging.instance.getNotificationSettings();
+  return settings.authorizationStatus == AuthorizationStatus.authorized;
+}
+
+/// 初始化框架，不进行具体配置。配置延迟到APP进入主页
+Future<FirebaseApp> initFirebase() async {
   return Firebase.initializeApp(
     options: Env.envConfig.isDebugMode
         ? DevFirebaseOptions.DefaultFirebaseOptions.currentPlatform
