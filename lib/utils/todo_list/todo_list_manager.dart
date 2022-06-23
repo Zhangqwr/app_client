@@ -2,7 +2,9 @@ import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
 import 'package:cs2go_app/routes/route_name.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
@@ -143,7 +145,7 @@ class TodoListManager {
             // TODO: Handle this case.
             break;
           case TodoListType.waitSendOffer:
-            // TODO: Handle this case.
+            showWaitSendTradeOffer(context!);
             break;
           case TodoListType.invalidApiKey:
             showPerfectSteamMsg(context!);
@@ -175,7 +177,7 @@ class TodoListManager {
       // 待支付订单数量
       // final payBill = result.payBill ?? 0;
       // 待发送的订单数量
-      // final sendTradeOffer = result.sendTradeOffer ?? 0;
+      final sendTradeOffer = result.sendTradeOffer ?? 0;
       // 待回应的订单数量
       // final recvTradeOffer = result.recvTradeOffer ?? 0;
       // 需要令牌确认的订单数量
@@ -189,52 +191,56 @@ class TodoListManager {
       if (publicInfo > 0) {
         resultList.add(TodoListItem(TodoListType.invalidPublicInfo));
       }
-      // if (sendTradeOffer > 0) {
-      //   resultList.add(TodoListItem(TodoListType.waitSendOffer));
-      // }
+      if (sendTradeOffer > 0) {
+        resultList.add(TodoListItem(TodoListType.waitSendOffer));
+      }
       return resultList;
     }
     return [];
   }
 
-  /// 展示待收货弹窗
-  void showWaitReceiveGood(BuildContext context) {
+  /// 展示待发送报价弹窗
+  void showWaitSendTradeOffer(BuildContext context) {
+    String title = S.current.tradeOfferWaitSend;
+    String content = S.current.tradeOfferWaitSendDescribe;
+    if (handlingItem == null) {
+      return;
+    }
     AppDialog<DialogPopValue?>(
-      title: "购买待收货",
+      title: title,
       contentWidgets: [
         Center(
           child: Text(
-            "您当前有购买待接收报价\n请前往「待收货」接收报价",
+            content,
             textAlign: TextAlign.center,
           ),
         )
       ],
       actions: [
         AppDialogAction.cancel(
-          title: "确认",
+          title: S.current.cancel,
           onTap: () {
             AppDialog.dismiss(context, DialogPopValueCancel());
           },
         ),
         AppDialogAction.confirm(
-          title: "前往查看",
+          title: S.current.sendTradeOffer,
           onTap: () {
             AppDialog.dismiss(context, DialogPopValueOk());
-            context.router.pushNamed(RouteName.mySetting).then((value) {
-              print(888888);
-              print(value);
-            });
+            final targetRouteName = BuyOrderPage.routeName;
+            if (context.router.current.path != targetRouteName) {
+              context.router
+                  .push(BuyOrderPageRoute(sendAllTradeOffer: true))
+                  .then((value) {
+                Log.d("结束此次处理流程");
+                dealWithTodoList();
+              });
+            }
           },
         ),
       ],
     ).present(context).then((value) {
-      print(99999);
-      // print(value);
-      if (value is DialogPopValueCancel) {
-        print("执行下一个");
-      } else if (value is DialogPopValueOk) {
-        print("进入处理流程");
-      }
+      closeDialog(value);
     });
   }
 
