@@ -65,7 +65,9 @@ class SystemSettingPage extends StatelessWidget {
                             await FirebaseMessaging.instance.getToken();
                         await Clipboard.setData(ClipboardData(text: token));
                         toastInfo('FCM TOKEN 已经复制到剪切板');
-                      } catch (_) {}
+                      } catch (e) {
+                        toastInfo(e.toString());
+                      }
                       context.hideLoading();
                     }),
                   Gaps.vGap8,
