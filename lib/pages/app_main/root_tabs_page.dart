@@ -13,6 +13,8 @@ import 'package:cs2go_app/pages/login/model/login_data.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/routes/routes_root.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/todo_list/todo_list_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
@@ -25,7 +27,7 @@ class RootTabsPage extends StatefulWidget {
 }
 
 class _RootTabsPageState extends State<RootTabsPage>
-    with UserObserverMixin, FirebaseMessagingReceiver {
+    with UserObserverMixin, FirebaseMessagingReceiver, WidgetsBindingObserver {
   late final _tabBarItems = [
     _TabBarItemData(
       title: S.current.tabBarItemHome,
@@ -147,12 +149,51 @@ class _RootTabsPageState extends State<RootTabsPage>
       _changeActiveTabByName(event.tab);
     });
     _updateUserData();
+    _setupSentry();
+    // 页面初始化的时候，添加一个状态的监听者
+    WidgetsBinding.instance.addObserver(this);
+    Future.delayed(const Duration(milliseconds: 1000)).then((_) async {
+      TodoListManager().context = context;
+      TodoListManager().getData();
+    });
   }
 
   @override
   void dispose() {
     _subscription?.cancel();
+    // 页面销毁时，移出监听者
+    WidgetsBinding.instance.removeObserver(this);
     super.dispose();
+  }
+
+  //一些状态改变监听方法
+
+  //监听程序进入前后台的状态改变的方法
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // TODO: implement didChangeAppLifecycleState
+    super.didChangeAppLifecycleState(state);
+    switch (state) {
+      // 进入应用时候不会触发该状态 应用程序处于可见状态，并且可以响应用户的输入事件。它相当于 Android 中Activity的onResume
+      case AppLifecycleState.resumed:
+        Log.d("应用进入前台======");
+        TodoListManager().context = context;
+        TodoListManager().getData();
+        break;
+      // 应用状态处于闲置状态，并且没有用户的输入事件，
+      // 注意：这个状态切换到 前后台 会触发，所以流程应该是先冻结窗口，然后停止UI
+      case AppLifecycleState.inactive:
+        Log.d("应用处于闲置状态，这种状态的应用应该假设他们可能在任何时候暂停 切换到后台会触发======");
+        break;
+      // 当前页面即将退出
+      case AppLifecycleState.detached:
+        Log.d("当前页面即将退出======");
+        break;
+      // 应用程序处于不可见状态
+      case AppLifecycleState.paused:
+        Log.d("应用处于不可见状态 后台======");
+        break;
+    }
   }
 
   @override
