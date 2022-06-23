@@ -288,7 +288,7 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
               js.contains("bodyContents_ex")) {
             st = st.split(": ")[1];
             bool rs = await SteamUtils.modifyApiKey(st);
-            await presentSteamSetKeySuccessDialog(context);
+            await presentSteamSetKeySuccessDialog(context, isTradeOffer: false);
             if (rs) {
               setWebViewDead();
               Navigator.of(context).pop("refresh");
@@ -297,7 +297,7 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
                 manualGet = true;
                 setStage = 2;
               });
-              presentSteamSetKeyFailDialog(context);
+              presentSteamSetKeyFailDialog(context, isTradeOffer: false);
             }
             return;
           }
@@ -306,7 +306,8 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
               js.contains("trade_offer_access_url")) {
             bool rs = await SteamUtils.modifyTradeUrl(st);
             if (rs) {
-              await presentSteamSetKeySuccessDialog(context);
+              await presentSteamSetKeySuccessDialog(context,
+                  isTradeOffer: true);
               setWebViewDead();
               Navigator.of(context).pop("refresh");
             } else {
@@ -314,7 +315,7 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
                 manualGet = true;
                 setStage = 1;
               });
-              presentSteamSetKeyFailDialog(context);
+              presentSteamSetKeyFailDialog(context, isTradeOffer: true);
             }
             return;
           }

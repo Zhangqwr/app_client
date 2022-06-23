@@ -1,6 +1,8 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/models/error_custom_init.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_sort.dart';
 import 'package:cs2go_app/pages/market/widgets/common_filter_mixin.dart';
 import 'package:cs2go_app/pages/market/widgets/goods_filter_list_view.dart';
@@ -23,9 +25,10 @@ import 'model/gridview_calculate_size_msg.dart';
 
 /// 物品分类详情页面
 class TypeDetailPage extends StatefulWidget {
-  const TypeDetailPage({Key? key, required this.shortcutsValue})
+  const TypeDetailPage(
+      {Key? key, @QueryParam("name") required this.shortcutsValue})
       : super(key: key);
-  final String shortcutsValue;
+  final String? shortcutsValue;
 
   @override
   _TypeDetailPageState createState() => _TypeDetailPageState();
@@ -126,10 +129,21 @@ class _TypeDetailPageState extends State<TypeDetailPage>
               );
             } else {
               if (snapshot.hasError) {
+                if (snapshot.error is ErrorCustomInit) {
+                  final error = snapshot.error as ErrorCustomInit;
+                  return Expanded(
+                    child: showPlaceholderInvalidData(
+                        context: context, showText: error.message),
+                  );
+                }
                 return Expanded(
-                  child: Center(
-                    child: Text(S.of(context).pageInitError),
-                  ),
+                  child: showPlaceholderError(
+                      context: context,
+                      onTap: () {
+                        setState(() {
+                          _calculation = _initPageData();
+                        });
+                      }),
                 );
               } else {
                 // 计算顶部内容区域高度(如果内容没有初始化出来，不显示高度)
@@ -178,32 +192,37 @@ class _TypeDetailPageState extends State<TypeDetailPage>
   }
 
   Future<void> _initPageData() async {
-    // 解析排序选项
-    Future<List<GoodsFilterSort>> filterSortLoadStr =
-        generateMarketTypePageSortFilter();
+    if (widget.shortcutsValue != null) {
+      // 解析排序选项
+      Future<List<GoodsFilterSort>> filterSortLoadStr =
+          generateMarketTypePageSortFilter();
 
-    // 初始化筛选器数据
-    _filterModel =
-        MarketFilterModel(context, initialValue: widget.shortcutsValue);
-    Future<void> loadFilterData = _filterModel.initData();
+      // 初始化筛选器数据
+      _filterModel =
+          MarketFilterModel(context, initialValue: widget.shortcutsValue);
+      Future<void> loadFilterData = _filterModel.initData();
 
-    await Future.wait([filterSortLoadStr, loadFilterData]).then((value) {
-      try {
-        _listSortData = value[0] as List<GoodsFilterSort>;
-        _tabController =
-            TabController(length: _listSortData.length, vsync: this);
-        // 给接口请求更新筛选参数，不进行刷新
-        reloadDataWithFilterChangedCustom(unRefresh: true);
-        initializeSuc = true;
+      await Future.wait([filterSortLoadStr, loadFilterData]).then((value) {
+        try {
+          _listSortData = value[0] as List<GoodsFilterSort>;
+          _tabController =
+              TabController(length: _listSortData.length, vsync: this);
+          // 给接口请求更新筛选参数，不进行刷新
+          reloadDataWithFilterChangedCustom(unRefresh: true);
+          initializeSuc = true;
 
-        // 布局完成，更新到选中位置
-        WidgetsBinding.instance.addPostFrameCallback((callback) {
-          topFilterScrollToTargetItem(false);
-        });
-      } catch (e) {
-        Log.e('筛选类型解析报错 $e');
-      }
-    });
+          // 布局完成，更新到选中位置
+          WidgetsBinding.instance.addPostFrameCallback((callback) {
+            topFilterScrollToTargetItem(false);
+          });
+        } catch (e) {
+          Log.e('筛选类型解析报错 $e');
+          throw ErrorCustomInit(S.current.placeholderInvalidDataMsg);
+        }
+      });
+    } else {
+      throw ErrorCustomInit(S.current.placeholderInvalidDataMsg);
+    }
   }
 
   _setTextEditingController() {

@@ -114,7 +114,10 @@ class AppRouter extends _i80.RootStackRouter {
           routeData: routeData, child: const _i1.RootTabsPage());
     },
     TypeDetailPageRoute.name: (routeData) {
-      final args = routeData.argsAs<TypeDetailPageRouteArgs>();
+      final queryParams = routeData.queryParams;
+      final args = routeData.argsAs<TypeDetailPageRouteArgs>(
+          orElse: () => TypeDetailPageRouteArgs(
+              shortcutsValue: queryParams.optString('name')));
       return _i80.MaterialPageX<dynamic>(
           routeData: routeData,
           child: _i2.TypeDetailPage(
@@ -575,7 +578,8 @@ class AppRouter extends _i80.RootStackRouter {
               url: args.url,
               title: args.title,
               useDocumentTitle: args.useDocumentTitle,
-              useNavigationBar: args.useNavigationBar));
+              useNavigationBar: args.useNavigationBar,
+              useShortcutCloseButton: args.useShortcutCloseButton));
     },
     BrowserTestPageRoute.name: (routeData) {
       return _i80.MaterialPageX<dynamic>(
@@ -647,36 +651,36 @@ class AppRouter extends _i80.RootStackRouter {
         _i80.RouteConfig(DemoIntlPageRoute.name, path: '/demo/demoIntlPage'),
         _i80.RouteConfig(DemoPlaceholderPageRoute.name,
             path: '/demo/demoPlaceholderPage'),
-        _i80.RouteConfig(AsyncWidgetDemoPageRoute.name, path: 'demos/async'),
+        _i80.RouteConfig(AsyncWidgetDemoPageRoute.name, path: '/demos/async'),
         _i80.RouteConfig(LoginRoute.name, path: '/login'),
         _i80.RouteConfig(LoginByPasswordPageRoute.name,
             path: '/loginByPassword'),
         _i80.RouteConfig(TransactionQuotationAssistantPageRoute.name,
             path: '/tool/transactionQuotationAssistant', guards: [authGuard]),
         _i80.RouteConfig(SteamToSellPageRoute.name,
-            path: 'stocks/steam', guards: [authGuard]),
+            path: '/stocks/steam', guards: [authGuard]),
         _i80.RouteConfig(ConfirmPricePageRoute.name,
-            path: 'stocks/steam/sell/confirm', guards: [authGuard]),
+            path: '/stocks/steam/sell/confirm', guards: [authGuard]),
         _i80.RouteConfig(SellingStockPageRoute.name,
-            path: 'stocks/selling', guards: [authGuard]),
+            path: '/stocks/selling', guards: [authGuard]),
         _i80.RouteConfig(ModifyPricePageRoute.name,
-            path: 'stocks/steam/sell/modify', guards: [authGuard]),
+            path: '/stocks/steam/sell/modify', guards: [authGuard]),
         _i80.RouteConfig(ShopSettingPageRoute.name,
-            path: 'shop/setting', guards: [authGuard]),
+            path: '/shop/setting', guards: [authGuard]),
         _i80.RouteConfig(BuyOrderPageRoute.name,
-            path: 'orders/buy', guards: [authGuard]),
+            path: '/orders/buy', guards: [authGuard]),
         _i80.RouteConfig(BuyOrderWaitingPayPageRoute.name,
-            path: 'orders/buy/waiting_pay', guards: [authGuard]),
+            path: '/orders/buy/waiting_pay', guards: [authGuard]),
         _i80.RouteConfig(BuyOrderWaitingReceivePageRoute.name,
-            path: 'orders/buy/waiting_receive', guards: [authGuard]),
+            path: '/orders/buy/waiting_receive', guards: [authGuard]),
         _i80.RouteConfig(BuyOrderWaitingSendTradePageRoute.name,
-            path: 'orders/buy/waiting_send_trade', guards: [authGuard]),
+            path: '/orders/buy/waiting_send_trade', guards: [authGuard]),
         _i80.RouteConfig(SellOrderPageRoute.name,
-            path: 'orders/sell', guards: [authGuard]),
+            path: '/orders/sell', guards: [authGuard]),
         _i80.RouteConfig(SellOrderWaitingDeliverPageRoute.name,
-            path: 'orders/sell/waiting_deliver', guards: [authGuard]),
+            path: '/orders/sell/waiting_deliver', guards: [authGuard]),
         _i80.RouteConfig(OrderDetailPageRoute.name,
-            path: 'orders/:id', guards: [authGuard]),
+            path: '/orders/:id', guards: [authGuard]),
         _i80.RouteConfig(SystemSettingPageRoute.name, path: '/setting'),
         _i80.RouteConfig(AccountSettingPageRoute.name,
             path: '/setting/account', guards: [authGuard]),
@@ -770,11 +774,12 @@ class RootTabsPageRoute extends _i80.PageRouteInfo<void> {
 /// generated route for
 /// [_i2.TypeDetailPage]
 class TypeDetailPageRoute extends _i80.PageRouteInfo<TypeDetailPageRouteArgs> {
-  TypeDetailPageRoute({_i81.Key? key, required String shortcutsValue})
+  TypeDetailPageRoute({_i81.Key? key, required String? shortcutsValue})
       : super(TypeDetailPageRoute.name,
             path: '/market/type_detail',
             args: TypeDetailPageRouteArgs(
-                key: key, shortcutsValue: shortcutsValue));
+                key: key, shortcutsValue: shortcutsValue),
+            rawQueryParams: {'name': shortcutsValue});
 
   static const String name = 'TypeDetailPageRoute';
 }
@@ -784,7 +789,7 @@ class TypeDetailPageRouteArgs {
 
   final _i81.Key? key;
 
-  final String shortcutsValue;
+  final String? shortcutsValue;
 
   @override
   String toString() {
@@ -984,7 +989,7 @@ class DemoPlaceholderPageRoute extends _i80.PageRouteInfo<void> {
 /// [_i16.AsyncWidgetDemoPage]
 class AsyncWidgetDemoPageRoute extends _i80.PageRouteInfo<void> {
   const AsyncWidgetDemoPageRoute()
-      : super(AsyncWidgetDemoPageRoute.name, path: 'demos/async');
+      : super(AsyncWidgetDemoPageRoute.name, path: '/demos/async');
 
   static const String name = 'AsyncWidgetDemoPageRoute';
 }
@@ -1059,7 +1064,7 @@ class TransactionQuotationAssistantPageRoute extends _i80.PageRouteInfo<void> {
 /// [_i20.SteamToSellPage]
 class SteamToSellPageRoute extends _i80.PageRouteInfo<void> {
   const SteamToSellPageRoute()
-      : super(SteamToSellPageRoute.name, path: 'stocks/steam');
+      : super(SteamToSellPageRoute.name, path: '/stocks/steam');
 
   static const String name = 'SteamToSellPageRoute';
 }
@@ -1073,7 +1078,7 @@ class ConfirmPricePageRoute
       required List<_i84.ModifyPriceStockDate> items,
       void Function()? onSuccess})
       : super(ConfirmPricePageRoute.name,
-            path: 'stocks/steam/sell/confirm',
+            path: '/stocks/steam/sell/confirm',
             args: ConfirmPricePageRouteArgs(
                 key: key, items: items, onSuccess: onSuccess));
 
@@ -1102,7 +1107,7 @@ class SellingStockPageRoute
     extends _i80.PageRouteInfo<SellingStockPageRouteArgs> {
   SellingStockPageRoute({_i81.Key? key, bool enableNavigationBar = false})
       : super(SellingStockPageRoute.name,
-            path: 'stocks/selling',
+            path: '/stocks/selling',
             args: SellingStockPageRouteArgs(
                 key: key, enableNavigationBar: enableNavigationBar));
 
@@ -1129,7 +1134,7 @@ class ModifyPricePageRoute
   ModifyPricePageRoute(
       {_i81.Key? key, required List<_i84.ModifyPriceStockDate> items})
       : super(ModifyPricePageRoute.name,
-            path: 'stocks/steam/sell/modify',
+            path: '/stocks/steam/sell/modify',
             args: ModifyPricePageRouteArgs(key: key, items: items));
 
   static const String name = 'ModifyPricePageRoute';
@@ -1154,7 +1159,7 @@ class ShopSettingPageRoute
     extends _i80.PageRouteInfo<ShopSettingPageRouteArgs> {
   ShopSettingPageRoute({_i81.Key? key, _i85.PageNameEnum? fromPage})
       : super(ShopSettingPageRoute.name,
-            path: 'shop/setting',
+            path: '/shop/setting',
             args: ShopSettingPageRouteArgs(key: key, fromPage: fromPage));
 
   static const String name = 'ShopSettingPageRoute';
@@ -1176,7 +1181,8 @@ class ShopSettingPageRouteArgs {
 /// generated route for
 /// [_i25.BuyOrderPage]
 class BuyOrderPageRoute extends _i80.PageRouteInfo<void> {
-  const BuyOrderPageRoute() : super(BuyOrderPageRoute.name, path: 'orders/buy');
+  const BuyOrderPageRoute()
+      : super(BuyOrderPageRoute.name, path: '/orders/buy');
 
   static const String name = 'BuyOrderPageRoute';
 }
@@ -1185,7 +1191,8 @@ class BuyOrderPageRoute extends _i80.PageRouteInfo<void> {
 /// [_i26.BuyOrderWaitingPayPage]
 class BuyOrderWaitingPayPageRoute extends _i80.PageRouteInfo<void> {
   const BuyOrderWaitingPayPageRoute()
-      : super(BuyOrderWaitingPayPageRoute.name, path: 'orders/buy/waiting_pay');
+      : super(BuyOrderWaitingPayPageRoute.name,
+            path: '/orders/buy/waiting_pay');
 
   static const String name = 'BuyOrderWaitingPayPageRoute';
 }
@@ -1195,7 +1202,7 @@ class BuyOrderWaitingPayPageRoute extends _i80.PageRouteInfo<void> {
 class BuyOrderWaitingReceivePageRoute extends _i80.PageRouteInfo<void> {
   const BuyOrderWaitingReceivePageRoute()
       : super(BuyOrderWaitingReceivePageRoute.name,
-            path: 'orders/buy/waiting_receive');
+            path: '/orders/buy/waiting_receive');
 
   static const String name = 'BuyOrderWaitingReceivePageRoute';
 }
@@ -1205,7 +1212,7 @@ class BuyOrderWaitingReceivePageRoute extends _i80.PageRouteInfo<void> {
 class BuyOrderWaitingSendTradePageRoute extends _i80.PageRouteInfo<void> {
   const BuyOrderWaitingSendTradePageRoute()
       : super(BuyOrderWaitingSendTradePageRoute.name,
-            path: 'orders/buy/waiting_send_trade');
+            path: '/orders/buy/waiting_send_trade');
 
   static const String name = 'BuyOrderWaitingSendTradePageRoute';
 }
@@ -1214,7 +1221,7 @@ class BuyOrderWaitingSendTradePageRoute extends _i80.PageRouteInfo<void> {
 /// [_i29.SellOrderPage]
 class SellOrderPageRoute extends _i80.PageRouteInfo<void> {
   const SellOrderPageRoute()
-      : super(SellOrderPageRoute.name, path: 'orders/sell');
+      : super(SellOrderPageRoute.name, path: '/orders/sell');
 
   static const String name = 'SellOrderPageRoute';
 }
@@ -1224,7 +1231,7 @@ class SellOrderPageRoute extends _i80.PageRouteInfo<void> {
 class SellOrderWaitingDeliverPageRoute extends _i80.PageRouteInfo<void> {
   const SellOrderWaitingDeliverPageRoute()
       : super(SellOrderWaitingDeliverPageRoute.name,
-            path: 'orders/sell/waiting_deliver');
+            path: '/orders/sell/waiting_deliver');
 
   static const String name = 'SellOrderWaitingDeliverPageRoute';
 }
@@ -1236,7 +1243,7 @@ class OrderDetailPageRoute
   OrderDetailPageRoute(
       {_i81.Key? key, required String orderId, _i85.PageNameEnum? pageFrom})
       : super(OrderDetailPageRoute.name,
-            path: 'orders/:id',
+            path: '/orders/:id',
             args: OrderDetailPageRouteArgs(
                 key: key, orderId: orderId, pageFrom: pageFrom),
             rawPathParams: {'id': orderId});
@@ -2132,7 +2139,8 @@ class BrowserPageRoute extends _i80.PageRouteInfo<BrowserPageRouteArgs> {
       required String url,
       String? title,
       bool useDocumentTitle = true,
-      bool useNavigationBar = true})
+      bool useNavigationBar = true,
+      bool useShortcutCloseButton = true})
       : super(BrowserPageRoute.name,
             path: '/browser/:url',
             args: BrowserPageRouteArgs(
@@ -2140,7 +2148,8 @@ class BrowserPageRoute extends _i80.PageRouteInfo<BrowserPageRouteArgs> {
                 url: url,
                 title: title,
                 useDocumentTitle: useDocumentTitle,
-                useNavigationBar: useNavigationBar),
+                useNavigationBar: useNavigationBar,
+                useShortcutCloseButton: useShortcutCloseButton),
             rawPathParams: {'url': url});
 
   static const String name = 'BrowserPageRoute';
@@ -2152,7 +2161,8 @@ class BrowserPageRouteArgs {
       required this.url,
       this.title,
       this.useDocumentTitle = true,
-      this.useNavigationBar = true});
+      this.useNavigationBar = true,
+      this.useShortcutCloseButton = true});
 
   final _i81.Key? key;
 
@@ -2164,9 +2174,11 @@ class BrowserPageRouteArgs {
 
   final bool useNavigationBar;
 
+  final bool useShortcutCloseButton;
+
   @override
   String toString() {
-    return 'BrowserPageRouteArgs{key: $key, url: $url, title: $title, useDocumentTitle: $useDocumentTitle, useNavigationBar: $useNavigationBar}';
+    return 'BrowserPageRouteArgs{key: $key, url: $url, title: $title, useDocumentTitle: $useDocumentTitle, useNavigationBar: $useNavigationBar, useShortcutCloseButton: $useShortcutCloseButton}';
   }
 }
 

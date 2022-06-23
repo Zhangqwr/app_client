@@ -168,11 +168,12 @@ class _InvisibleSteamWebViewPageState extends State<InvisibleSteamWebViewPage> {
           } else {
             bool rs = await SteamUtils.modifyApiKey(st);
             if (rs) {
-              await presentSteamSetKeySuccessDialog(context);
+              await presentSteamSetKeySuccessDialog(context,
+                  isTradeOffer: false);
               setWebViewDead();
               Navigator.of(context).pop("refresh");
             } else {
-              await presentSteamSetKeyFailDialog(context);
+              await presentSteamSetKeyFailDialog(context, isTradeOffer: false);
               setWebViewDead();
               Navigator.of(context).pop("failed");
             }
@@ -185,11 +186,12 @@ class _InvisibleSteamWebViewPageState extends State<InvisibleSteamWebViewPage> {
           } else {
             bool rs = await SteamUtils.modifyTradeUrl(st);
             if (rs) {
-              await presentSteamSetKeySuccessDialog(context);
+              await presentSteamSetKeySuccessDialog(context,
+                  isTradeOffer: true);
               setWebViewDead();
               Navigator.of(context).pop("refresh");
             } else {
-              await presentSteamSetKeyFailDialog(context);
+              await presentSteamSetKeyFailDialog(context, isTradeOffer: true);
               setWebViewDead();
               Navigator.of(context).pop("failed");
             }

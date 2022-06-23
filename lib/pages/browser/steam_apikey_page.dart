@@ -53,9 +53,9 @@ class _SteamApiKeyPageState extends State<SteamApiKeyPage> {
   _onResult(SteamInfoPageResult result) async {
     if (widget.visible && widget.showDialogWhenResult) {
       if (result is SteamInfoPageFailResult) {
-        await presentSteamSetKeyFailDialog(context);
+        await presentSteamSetKeyFailDialog(context, isTradeOffer: false);
       } else if (result is SteamInfoPageSuccessResult) {
-        await presentSteamSetKeySuccessDialog(context);
+        await presentSteamSetKeySuccessDialog(context, isTradeOffer: false);
       } else {
         throw "unhandled Result type";
       }

@@ -1,13 +1,20 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
+import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/market/widgets/goods_filter_list_view.dart';
+import 'package:cs2go_app/pages/search/components/light_text.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/local_storage.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:openapi/openapi.dart';
 
 import 'components/search_widget.dart';
 
@@ -25,6 +32,9 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
   late TextEditingController _textFieldController;
   late FocusNode? _focus;
   String? _textValue = '';
+
+  ///搜索提示
+  List<String> _searchTipsData = [];
 
   /// 关键字列表
   List<String> _keywordList = [];
@@ -234,9 +244,59 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
       return _searchInitWidget(context);
     } else if (currentShowIndex == 1) {
       return _buildContentListWidget();
+    } else if (currentShowIndex == 2) {
+      return _buildSearchTipsWidget();
     } else {
       return Container();
     }
+  }
+
+  /// 创建搜索提示列表
+  Widget _buildSearchTipsWidget() {
+    return Container(
+        color: Colors.white,
+        child: ListView.separated(
+            padding: EdgeInsets.zero,
+            itemCount: _searchTipsData.length,
+            separatorBuilder: (context, index) => const Divider(
+                  height: 1,
+                  indent: Dimens.screenPadding,
+                  endIndent: Dimens.screenPadding,
+                ),
+            itemBuilder: (context, index) {
+              var item = _searchTipsData[index];
+              return InkWell(
+                onTap: () {
+                  _textFieldController.text = item;
+                  _getTipsResult();
+                },
+                child: Container(
+                  padding: EdgeInsets.symmetric(
+                      horizontal: Dimens.screenPadding, vertical: 12),
+                  child: Row(
+                    children: [
+                      IconFont(
+                        IconNames.icon_search,
+                        color: '#999999',
+                        size: 14,
+                      ),
+                      Gaps.hGap10,
+                      Expanded(
+                        child: LightText(
+                            text: item,
+                            lightText: _textValue ?? '',
+                            textStyle: TextStyle(
+                                fontSize: 24.customFit,
+                                color: AppColors.color333),
+                            lightStyle: TextStyle(
+                                fontSize: 24.customFit,
+                                color: AppColors.primaryYellow)),
+                      )
+                    ],
+                  ),
+                ),
+              );
+            }));
   }
 
   /// 获取搜索结果内容视图
@@ -337,22 +397,22 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
 
   /// 获取关联搜索结果
   void _getSearchTips() async {
-    // Map<String, dynamic> params = {'keywordPrefix': _textValue};
-    // var responseData = await searchTips(params);
-    // if (mounted) {
-    //   if (responseData.data != null) {
-    //     setState(() {
-    //       _searchTipsData = responseData.data;
-    //       _isSearchResult = false;
-    //       _hasMore = false;
-    //       if (_searchTipsData.length == 0) {
-    //         _bottomTipsText = '暂时没有您想要的内容';
-    //       } else {
-    //         _bottomTipsText = '123';
-    //       }
-    //     });
-    //   }
-    // }
+    final api = BaseNetWork.instance.openapi.getFilterApi();
+    try {
+      Response<PackListStr> resp =
+          await api.searchAssociate(keyword: _textValue);
+      if (mounted) {
+        if (resp.data != null && resp.data!.code == 0) {
+          var resourceList = resp.data!.data?.asList() ?? [];
+          setState(() {
+            _searchTipsData = resourceList;
+            currentShowIndex = 2;
+          });
+        }
+      }
+    } catch (e) {
+      Log.d(e);
+    }
   }
 
   /// 回车，触发后续操作

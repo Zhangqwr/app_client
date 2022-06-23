@@ -5859,6 +5859,106 @@ class S {
       args: [],
     );
   }
+
+  /// `您支付成功后，卖家12小时内发货，您需要在12小时内收货en`
+  String get buyDqfPaymentNotice {
+    return Intl.message(
+      '您支付成功后，卖家12小时内发货，您需要在12小时内收货en',
+      name: 'buyDqfPaymentNotice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `获取交易链接成功en`
+  String get getTradeOfferLinkSuccess {
+    return Intl.message(
+      '获取交易链接成功en',
+      name: 'getTradeOfferLinkSuccess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `获取交易链接失败en`
+  String get getTradeOfferLinkFail {
+    return Intl.message(
+      '获取交易链接失败en',
+      name: 'getTradeOfferLinkFail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `获取 API KEY 成功en`
+  String get getApiKeySuccess {
+    return Intl.message(
+      '获取 API KEY 成功en',
+      name: 'getApiKeySuccess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `获取 API KEY 失败en`
+  String get getApiKeyFail {
+    return Intl.message(
+      '获取 API KEY 失败en',
+      name: 'getApiKeyFail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `收藏成功`
+  String get webCollectionSuccess {
+    return Intl.message(
+      '收藏成功',
+      name: 'webCollectionSuccess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `取消收藏成功`
+  String get webCancelCollection {
+    return Intl.message(
+      '取消收藏成功',
+      name: 'webCancelCollection',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `关注成功`
+  String get webFocusSuccess {
+    return Intl.message(
+      '关注成功',
+      name: 'webFocusSuccess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `取消关注成功`
+  String get webCancelFocus {
+    return Intl.message(
+      '取消关注成功',
+      name: 'webCancelFocus',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `上架饰品请先完善以下信息en`
+  String get pleaseFillNextInfoBeforeSell {
+    return Intl.message(
+      '上架饰品请先完善以下信息en',
+      name: 'pleaseFillNextInfoBeforeSell',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
