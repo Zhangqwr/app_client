@@ -6,7 +6,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class AsyncWidgetDemoPage extends StatefulWidget {
-  static const String routeName = "demos/async";
+  static const String routeName = "/demos/async";
+
   const AsyncWidgetDemoPage({Key? key}) : super(key: key);
 
   @override

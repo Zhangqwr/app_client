@@ -31,17 +31,17 @@ const stocksRoutes = <AutoRoute>[
 
 abstract class StocksRoutesName {
   /// steam库存列表
-  static const String stocksSteam = "stocks/steam";
+  static const String stocksSteam = "/stocks/steam";
 
   /// steam库存上架确认价格
-  static const String stocksConfirmPrice = "stocks/steam/sell/confirm";
+  static const String stocksConfirmPrice = "/stocks/steam/sell/confirm";
 
   /// 正在售卖
-  static const String stocksSelling = "stocks/selling";
+  static const String stocksSelling = "/stocks/selling";
 
   /// 正在售卖
-  static const String stocksModifyPrice = "stocks/steam/sell/modify";
+  static const String stocksModifyPrice = "/stocks/steam/sell/modify";
 
   /// 库存管理界面
-  static const String stocksManager = "stocks/manager";
+  static const String stocksManager = "/stocks/manager";
 }

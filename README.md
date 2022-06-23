@@ -65,3 +65,15 @@ flutter pub run flutter_launcher_icons:main
 手动修改Podfile文件：  
 
 platform :ios, '11.0'
+
+# 关于构建模式
+编译选项（build）有：debug、release。影响源码编译模式，如：是否剔除调试符号。
+开发环境 (env)有：develop、staging、production。影响最终APP的运行环境，链接正式服还是测试服，正式包名还是测试包名。
+Profile构建时，都会使用debug模式编译，再根据env决定分析那个环境。
+
+## Android Studio 的 Configurations说明
+Android Studio下根据env分别生成了Configuration，这里不同的Configuration不仅指定了env，
+还隐藏了build的配置，以及匹配iOS、Android端的多环境
+develop：debug(build) | Debug-develop(ios project configuration) | DevelopDebug(android productFlavors+buildTypes)
+staging：debug | Debug-staging | StagingDebug
+production：release | Release-production | ProductionRelease

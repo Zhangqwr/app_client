@@ -1,2 +1,7 @@
-#include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"
+#include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.debug-develop.xcconfig"
+#include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.profile-develop.xcconfig"
 #include "Generated.xcconfig"
+PRODUCT_BUNDLE_IDENTIFIER = com.cs2go.dev
+PRODUCT_BUNDLE_NAME = CS2GO DEV
+FIREBASE_CONFIG_FILENAME = firebase_app_id_file_dev
+FLUTTER_BUILD_MODE = debug
