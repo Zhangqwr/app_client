@@ -1,7 +1,10 @@
 import 'dart:async';
 
+import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/firebase/setup.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/browser/message_handler/page_switcher.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -69,6 +72,10 @@ mixin FirebaseMessagingReceiver<T extends StatefulWidget> on State<T> {
         FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
       handleMessage(message);
     });
+
+    FirebaseMessaging.instance.onTokenRefresh.listen((event) {
+      checkIfNeedsUpdateUserPushToken(event);
+    });
   }
 
   handleMessage(RemoteMessage message) {
@@ -77,5 +84,27 @@ mixin FirebaseMessagingReceiver<T extends StatefulWidget> on State<T> {
       return;
     }
     PageSwitcher(context).switchByStringMessage(action);
+  }
+
+  /// 更新用户的推送token
+  /// 若 [token] 为空，会从FirebaseMessaging拉取最新的
+  checkIfNeedsUpdateUserPushToken(String? token) async {
+    if (!defaultUserModel.login() || defaultUserModel.user?.fcmToken == token) {
+      return;
+    }
+    String? uploadToken = token;
+    if (uploadToken == null) {
+      try {
+        uploadToken = await FirebaseMessaging.instance.getToken();
+      } catch (e) {
+        Log.e(e);
+      }
+    }
+    if (uploadToken == null) {
+      return;
+    }
+    BaseNetWork.instance.openapi
+        .getAccountApi()
+        .modifyFCMToken(fcmToken: uploadToken);
   }
 }

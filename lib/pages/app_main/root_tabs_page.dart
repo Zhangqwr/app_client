@@ -141,6 +141,7 @@ class _RootTabsPageState extends State<RootTabsPage>
     }
     _updateUserData();
     _setupSentry();
+    checkIfNeedsUpdateUserPushToken(null);
   }
 
   @override
