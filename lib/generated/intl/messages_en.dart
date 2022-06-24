@@ -119,6 +119,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "buyError": MessageLookupByLibrary.simpleMessage("购买失败en"),
         "buyForbidden": MessageLookupByLibrary.simpleMessage("购买禁封en"),
         "buyOrder": MessageLookupByLibrary.simpleMessage("购买订单en"),
+        "buyOrderWaitPay": MessageLookupByLibrary.simpleMessage("购买待付款"),
+        "buyOrderWaitPayDesc":
+            MessageLookupByLibrary.simpleMessage("您当前有购买待付款的物品，请前往付款"),
         "buyPaymentNotice": MessageLookupByLibrary.simpleMessage(
             "您支付成功后，5分钟请发送Steam报价，卖家将在12小时内发货en"),
         "buyPrice": MessageLookupByLibrary.simpleMessage("购买价格en"),
@@ -267,6 +270,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "goSteam": MessageLookupByLibrary.simpleMessage("查看Steam市场"),
         "goToGet": MessageLookupByLibrary.simpleMessage("前往获取en"),
         "goToInventory": MessageLookupByLibrary.simpleMessage("前往库存"),
+        "goToLook": MessageLookupByLibrary.simpleMessage("前往查看"),
         "goToPublic": MessageLookupByLibrary.simpleMessage("前往公开en"),
         "goToSet": MessageLookupByLibrary.simpleMessage("go to set"),
         "goodsCDing": MessageLookupByLibrary.simpleMessage("该物品冷却中en"),
@@ -347,8 +351,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "lookWant": MessageLookupByLibrary.simpleMessage("查看求购en"),
         "makeSteamInventoryVisible":
             MessageLookupByLibrary.simpleMessage("公开steam 库存en"),
-        "marketItemNotExist":
-            MessageLookupByLibrary.simpleMessage("饰品异常，请重试en"),
+        "marketItemNotExist": MessageLookupByLibrary.simpleMessage("饰品已售出"),
         "maxPrice": MessageLookupByLibrary.simpleMessage("最高价格en"),
         "maxWantPrice": MessageLookupByLibrary.simpleMessage("求购最高en"),
         "maxWithdraw": MessageLookupByLibrary.simpleMessage("最多可提现"),
@@ -389,6 +392,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "more": MessageLookupByLibrary.simpleMessage("更多en"),
         "myInventory": MessageLookupByLibrary.simpleMessage("我的库存en"),
         "nameTags": MessageLookupByLibrary.simpleMessage("名称标签en"),
+        "needBuyOrderHandle":
+            MessageLookupByLibrary.simpleMessage("您购买的物品，需要处理报价"),
+        "needGuardConfirmDesc":
+            MessageLookupByLibrary.simpleMessage("您有交易等待令牌确认"),
+        "needSellOrderHandle":
+            MessageLookupByLibrary.simpleMessage("您出售的物品，需要处理报价"),
         "needVerify": MessageLookupByLibrary.simpleMessage("需要验证"),
         "needVerifyYourSteamAccount":
             MessageLookupByLibrary.simpleMessage("需要验证您绑定的Steam账号，请登录完成验证"),
@@ -607,6 +616,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "skipSteamSetting": MessageLookupByLibrary.simpleMessage("跳过Steam设置en"),
         "steamAccountError":
             MessageLookupByLibrary.simpleMessage("steam账号无法交易en"),
+        "steamAccountNotTrade":
+            MessageLookupByLibrary.simpleMessage("您的Steam账号无法交易"),
+        "steamAccountNotTradeDesc":
+            MessageLookupByLibrary.simpleMessage("您的Steam账号无法交易，点击查看详情"),
         "steamApiKeyError":
             MessageLookupByLibrary.simpleMessage("steam api key 失效en"),
         "steamApiKeyErrorDescribe": MessageLookupByLibrary.simpleMessage(

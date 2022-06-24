@@ -552,7 +552,7 @@
   "failedPleaseTryOrNot":"操作失败，是否再次尝试",
   "pleaseCheckOrderStatus":"该订单无需操作，请确认状态",
   "pleaseConfirmToken":"请前往Steam令牌确认",
-  "marketItemNotExist":"饰品异常，请重试",
+  "marketItemNotExist":"饰品已售出",
   "parsingToPrepare":"解析",
   "parsingOngoing":"解析中",
   "waitAMoment":"检视图请求已发起，请耐心等待",
@@ -595,5 +595,13 @@
   "steamApiKeyErrorDescribe":"你的API KEY已失效，请及时更新 API KEY，避免交易失败",
   "steamTradeUrlErrorDescribe":"你的交易链接已失效，请及时更新交易链接，避免交易失败",
   "tradeOfferWaitSend":"报价待发送",
-  "tradeOfferWaitSendDescribe":"当前有购买报价待发送，是否发起报价？"
+  "tradeOfferWaitSendDescribe":"当前有购买报价待发送，是否发起报价？",
+  "steamAccountNotTrade":"您的Steam账号无法交易",
+  "steamAccountNotTradeDesc":"您的Steam账号无法交易，点击查看详情",
+  "goToLook":"前往查看",
+  "needBuyOrderHandle":"您购买的物品，需要处理报价",
+  "needSellOrderHandle":"您出售的物品，需要处理报价",
+  "buyOrderWaitPay":"购买待付款",
+  "buyOrderWaitPayDesc":"您当前有购买待付款的物品，请前往付款",
+  "needGuardConfirmDesc":"您有交易等待令牌确认"
 }

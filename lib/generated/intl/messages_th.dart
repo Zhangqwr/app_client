@@ -135,6 +135,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "buyError": MessageLookupByLibrary.simpleMessage("การซื้อไม่สำเร็จ"),
         "buyForbidden": MessageLookupByLibrary.simpleMessage("การซื้อถูกบล็อก"),
         "buyOrder": MessageLookupByLibrary.simpleMessage("ออเดอร์ซื้อ"),
+        "buyOrderWaitPay": MessageLookupByLibrary.simpleMessage("购买待付款"),
+        "buyOrderWaitPayDesc":
+            MessageLookupByLibrary.simpleMessage("您当前有购买待付款的物品，请前往付款"),
         "buyPaymentNotice": MessageLookupByLibrary.simpleMessage(
             "หลังจากท่านชำระเงินเร็จ โปรดส่งใบเสนอราคา Steam ภายใน 5 นาที และผู้ขายจะจัดส่งให้ภายใน 12 ชั่วโมง"),
         "buyPrice": MessageLookupByLibrary.simpleMessage("ราคาซื้อ"),
@@ -301,10 +304,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "goSteam": MessageLookupByLibrary.simpleMessage("ตรวจสอบตลาด Steam"),
         "goToGet": MessageLookupByLibrary.simpleMessage("ไปรับ"),
         "goToInventory": MessageLookupByLibrary.simpleMessage("ไปที่สต็อก"),
+        "goToLook": MessageLookupByLibrary.simpleMessage("ไปตรวจสอบ"),
         "goToPublic": MessageLookupByLibrary.simpleMessage("เปิดเผย"),
         "goToSet": MessageLookupByLibrary.simpleMessage("ไปที่การตั้งค่า"),
-        "goodsCDing": MessageLookupByLibrary.simpleMessage(
-            "ไอเท็มนี้อยู่ในระยะเวลารอคอย"),
+        "goodsCDing":
+            MessageLookupByLibrary.simpleMessage("ไอเท็มชิ้นนี้ติดเทรดอยู่"),
         "goodsChangePrice":
             MessageLookupByLibrary.simpleMessage("เปลี่ยนแปลงราคา"),
         "goodsDetail": MessageLookupByLibrary.simpleMessage("รายละเอียดสินค้า"),
@@ -400,8 +404,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "lookWant": MessageLookupByLibrary.simpleMessage("ดูการซื้อ"),
         "makeSteamInventoryVisible":
             MessageLookupByLibrary.simpleMessage("สินค้าคงคลัง Steam สาธารณะ"),
-        "marketItemNotExist": MessageLookupByLibrary.simpleMessage(
-            "ตลาดมีความผิดปกติ โปรดลองอีกครั้ง"),
+        "marketItemNotExist":
+            MessageLookupByLibrary.simpleMessage("สกินชิ้นนี้มีคนสั่งไปแล้ว"),
         "maxPrice": MessageLookupByLibrary.simpleMessage("ราคาสูงสุด"),
         "maxWantPrice":
             MessageLookupByLibrary.simpleMessage("ราคาสูงสุดที่คาดหวัง"),
@@ -446,6 +450,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "myInventory":
             MessageLookupByLibrary.simpleMessage("ช่องเก็บของของฉัน"),
         "nameTags": MessageLookupByLibrary.simpleMessage("ป้ายชื่อ"),
+        "needBuyOrderHandle": MessageLookupByLibrary.simpleMessage(
+            "กรุณาไปกดยืนยันตามข้อเสนอคำสั่งซื้อ"),
+        "needGuardConfirmDesc":
+            MessageLookupByLibrary.simpleMessage("您有交易等待令牌确认"),
+        "needSellOrderHandle": MessageLookupByLibrary.simpleMessage(
+            "กรุณาไปกดยืนยันตามข้อเสนอสินค้าที่คุณวางขาย"),
         "needVerify": MessageLookupByLibrary.simpleMessage("ต้องยืนยันไอดี"),
         "needVerifyYourSteamAccount": MessageLookupByLibrary.simpleMessage(
             "คุณต้องยืนยันไอดี Steam ของคุณ โปรดเข้าสู่ระบบเพื่อทำการยืนยันให้เสร็จสิ้น"),
@@ -710,6 +720,10 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ข้ามการตั้งค่า Steam"),
         "steamAccountError": MessageLookupByLibrary.simpleMessage(
             "บัญชี Steam ไม่สามารถแลกเปลี่ยน"),
+        "steamAccountNotTrade": MessageLookupByLibrary.simpleMessage(
+            "บัญชี Steam ของคุณไม่สามารถแลกเปลี่ยนได้"),
+        "steamAccountNotTradeDesc": MessageLookupByLibrary.simpleMessage(
+            "บัญชี Steam ของคุณไม่สามารถแลกเปลี่ยนได้ คลิกเพื่อดูรายละเอียด"),
         "steamApiKeyError":
             MessageLookupByLibrary.simpleMessage("Steam API key ไม่ถูกต้อง"),
         "steamApiKeyErrorDescribe": MessageLookupByLibrary.simpleMessage(
