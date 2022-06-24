@@ -120,15 +120,10 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
                 /// 图片
                 AccessoryCover(
                   data: data.coverData,
-                  enabledMarkers: [], // 隐藏左上角饰品品质
+                  // enabledMarkers: [], // 隐藏左上角饰品品质
                   borderRadius: SteamStock.topBorderRadius(),
                 ),
 
-                Positioned(
-                  left: 0,
-                  top: 0,
-                  child: Text('data')
-                ),
 
                 /// 磨损
                 if (data.abrasion > 0)
