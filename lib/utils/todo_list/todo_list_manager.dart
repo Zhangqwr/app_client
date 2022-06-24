@@ -178,57 +178,61 @@ class TodoListManager {
   /// 加载待完成数据
   /// 第一次启动
   Future<List<TodoListItem>> loadData(bool firstLaunch) async {
-    final api = BaseNetWork.instance.openapi.getMeApi();
-    Response<PackToDoList> resp =
-        await api.todoList(loc: firstLaunch == true ? "startup" : "front");
-    if (resp.statusCode == 200 && resp.data!.code == 0) {
-      final result = resp.data!.data!;
-      List<TodoListItem> resultList = [];
+    try {
+      final api = BaseNetWork.instance.openapi.getMeApi();
+      Response<PackToDoList> resp =
+          await api.todoList(loc: firstLaunch == true ? "startup" : "front");
+      if (resp.statusCode == 200 && resp.data!.code == 0) {
+        final result = resp.data!.data!;
+        List<TodoListItem> resultList = [];
 
-      // 1、填写或者更正交易链接
-      final steamTradeUrl = result.steamTradeUrl ?? 0;
-      if (steamTradeUrl > 0) {
-        resultList.add(TodoListItem(TodoListType.invalidTradeUrl));
-      }
-      // 2、填写或者更正key
-      final steamApiKey = result.steamApiKey ?? 0;
-      if (steamApiKey > 0) {
-        resultList.add(TodoListItem(TodoListType.invalidApiKey));
-      }
-      // 3、公开资料
-      final publicInfo = result.publicInfo ?? 0;
-      if (publicInfo > 0) {
-        resultList.add(TodoListItem(TodoListType.invalidPublicInfo));
-      }
-      // 4、待支付数量
-      final payBill = result.payBill ?? 0;
-      if (payBill > 0) {
-        resultList.add(TodoListItem(TodoListType.buyOrderWaitPay));
-      }
-      // 5、待发货数量
-      final sendOrder = result.sendOrder ?? 0;
-      if (sendOrder > 0) {
-        resultList.add(TodoListItem(TodoListType.waitSendGood));
-      }
-      // 6、待收货数量
-      final recvOrder = result.recvOrder ?? 0;
-      if (recvOrder > 0) {
-        resultList.add(TodoListItem(TodoListType.waitReceiveGood));
-      }
-      // 7、需要令牌确认
-      final guard = result.guard ?? 0;
-      if (guard > 0) {
-        resultList.add(TodoListItem(TodoListType.orderNeedSteamConfirm));
-      }
-      // 8、Steam无法交易
-      final trade = result.trade ?? 0;
-      if (trade > 0) {
-        resultList.add(TodoListItem(TodoListType.steamUnableToTrade));
-      }
+        // 1、填写或者更正交易链接
+        final steamTradeUrl = result.steamTradeUrl ?? 0;
+        if (steamTradeUrl > 0) {
+          resultList.add(TodoListItem(TodoListType.invalidTradeUrl));
+        }
+        // 2、填写或者更正key
+        final steamApiKey = result.steamApiKey ?? 0;
+        if (steamApiKey > 0) {
+          resultList.add(TodoListItem(TodoListType.invalidApiKey));
+        }
+        // 3、公开资料
+        final publicInfo = result.publicInfo ?? 0;
+        if (publicInfo > 0) {
+          resultList.add(TodoListItem(TodoListType.invalidPublicInfo));
+        }
+        // 4、待支付数量
+        final payBill = result.payBill ?? 0;
+        if (payBill > 0) {
+          resultList.add(TodoListItem(TodoListType.buyOrderWaitPay));
+        }
+        // 5、待发货数量
+        final sendOrder = result.sendOrder ?? 0;
+        if (sendOrder > 0) {
+          resultList.add(TodoListItem(TodoListType.waitSendGood));
+        }
+        // 6、待收货数量
+        final recvOrder = result.recvOrder ?? 0;
+        if (recvOrder > 0) {
+          resultList.add(TodoListItem(TodoListType.waitReceiveGood));
+        }
+        // 7、需要令牌确认
+        final guard = result.guard ?? 0;
+        if (guard > 0) {
+          resultList.add(TodoListItem(TodoListType.orderNeedSteamConfirm));
+        }
+        // 8、Steam无法交易
+        final trade = result.trade ?? 0;
+        if (trade > 0) {
+          resultList.add(TodoListItem(TodoListType.steamUnableToTrade));
+        }
 
-      return resultList;
+        return resultList;
+      }
+      return [];
+    } catch (_) {
+      return [];
     }
-    return [];
   }
 
   /// 展示待收货弹窗
