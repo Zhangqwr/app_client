@@ -103,7 +103,7 @@ mixin FirebaseMessagingReceiver<T extends StatefulWidget> on State<T> {
     if (uploadToken == null) {
       return;
     }
-    BaseNetWork.instance.openapi
+    await BaseNetWork.instance.openapi
         .getAccountApi()
         .modifyFCMToken(fcmToken: uploadToken);
   }
