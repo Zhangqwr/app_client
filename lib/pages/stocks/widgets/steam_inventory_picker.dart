@@ -1,13 +1,11 @@
 import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
-import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/events/hidden_overlay_event.dart';
 import 'package:cs2go_app/events/offline_selling_event.dart';
 import 'package:cs2go_app/events/online_selling_event.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
-import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -492,47 +490,27 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
       toastInfo(S.current.selectGoodsToSell);
       return;
     }
+    final checker = RequirementChecker.only(items: [
+      RequirementItem.account,
+      RequirementItem.shop,
+      RequirementItem.steamAllInfo,
+      RequirementItem.shopOffline,
+    ]);
     context.showLoading();
+    final anyChecker = await checker.check();
+    context.hideLoading();
+    if (anyChecker != null) {
+      final ret = await anyChecker.process(context);
 
-    /// 上架前的检查
-    bool hasSellPermission = false;
-    try {
-      final response = await BaseNetWork.instance.openapi
-          .getAccountApi()
-          .accountCheck(businessType: 4);
-      context.hideLoading();
-      hasSellPermission = response.data!.code == 0;
-
-      /// 根据错误弹窗提示
-      if (!hasSellPermission) {
-        final checker = RequirementChecker.only(items: [
-          RequirementItem.account,
-          RequirementItem.shop,
-          RequirementItem.steamAllInfo,
-          RequirementItem.shopOffline,
-        ]);
-        final anyChecker = await checker.check(response: response);
-        if (anyChecker != null) {
-          final ret = await anyChecker.process(context);
-
-          /// 店铺离线，可以上架，特殊处理
-          if (anyChecker is ShopOfflineChecker) {
-            if (ret is DialogPopValueNavigate) {
-              context.router.push(
-                  ShopSettingPageRoute(fromPage: PageNameEnum.myInventory));
-            } else if (ret is DialogPopValueOk) {
-              hasSellPermission = true;
-            }
-          }
-        } else {
-          toastInfo(response.data!.msg ?? S.current.unknownError);
+      /// 店铺离线，可以上架，特殊处理
+      if (anyChecker is ShopOfflineChecker) {
+        if (ret is DialogPopValueNavigate) {
+          context.router
+              .push(ShopSettingPageRoute(fromPage: PageNameEnum.myInventory));
+        } else if (ret is DialogPopValueOk) {
+          _navigateToConfirmPrice(context);
         }
       }
-    } catch (e) {
-      context.hideLoading();
-      toastInfo(e.asErrorString());
-    }
-    if (!hasSellPermission) {
       return;
     }
     _navigateToConfirmPrice(context);

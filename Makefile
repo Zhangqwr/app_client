@@ -36,26 +36,27 @@ build_ios_ppe:
 build_android_ppe:
 	flutter build appbundle --dart-define=DART_DEFINE_APP_ENV=preRelease
 
-symbol:
-	flutter packages pub run sentry_dart_plugin
+
+# 发布测试包
+develop:
+	./scripts/release-ios.sh debug
+	./scripts/upload-pgyer.sh ./build/app/outputs/ipa/app_client.ipa
+	./scripts/release-android.sh debug
+	./scripts/upload-pgyer.sh ./build/app/outputs/flutter-apk/app-develop-debug.apk
 
 # 发布测试包
 staging:
-	./scripts/release-ios.sh
-
-	./scripts/upload-pgyer.sh build/ios/ipa/app_client.ipa
-
-	flutter pub get
-	flutter packages pub run sentry_dart_plugin
+	./scripts/release-ios.sh preRelease
+	./scripts/upload-pgyer.sh ./build/app/outputs/ipa/app_client.ipa
+	./scripts/release-android.sh preRelease
+	./scripts/upload-pgyer.sh ./build/app/outputs/flutter-apk/app-staging-debug.apk
 
 # 发布测试包
 release:
 	./scripts/release-ios.sh release
-
-	./scripts/upload-pgyer.sh build/ios/ipa/app_client.ipa
-
-	flutter pub get
-	flutter packages pub run sentry_dart_plugin
+	./scripts/upload-pgyer.sh ./build/app/outputs/ipa/app_client.ipa
+	./scripts/release-android.sh release
+	./scripts/upload-pgyer.sh ./build/app/outputs/flutter-apk/app-production-release.apk
 
 firebase:
 	flutterfire configure -i "com.cs2go.thai"
