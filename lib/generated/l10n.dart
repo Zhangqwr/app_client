@@ -3080,10 +3080,10 @@ class S {
     );
   }
 
-  /// `也请您注意请勿乱点击外展链接，防止API KEY被劫持en`
+  /// `也请您注意请勿乱点击外站链接，防止API KEY被劫持en`
   String get getSteamInfoRemindHighlight {
     return Intl.message(
-      '也请您注意请勿乱点击外展链接，防止API KEY被劫持en',
+      '也请您注意请勿乱点击外站链接，防止API KEY被劫持en',
       name: 'getSteamInfoRemindHighlight',
       desc: '',
       args: [],
@@ -5955,6 +5955,66 @@ class S {
     return Intl.message(
       '上架饰品请先完善以下信息en',
       name: 'pleaseFillNextInfoBeforeSell',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Steam 信息未公开`
+  String get steamInfoNoPublic {
+    return Intl.message(
+      'Steam 信息未公开',
+      name: 'steamInfoNoPublic',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `你的Steam 信息未公开，请及时更新公开设置，避免交易失败`
+  String get steamInfoNoPublicDescribe {
+    return Intl.message(
+      '你的Steam 信息未公开，请及时更新公开设置，避免交易失败',
+      name: 'steamInfoNoPublicDescribe',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `你的API KEY已失效，请及时更新 API KEY，避免交易失败`
+  String get steamApiKeyErrorDescribe {
+    return Intl.message(
+      '你的API KEY已失效，请及时更新 API KEY，避免交易失败',
+      name: 'steamApiKeyErrorDescribe',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `你的交易链接已失效，请及时更新交易链接，避免交易失败`
+  String get steamTradeUrlErrorDescribe {
+    return Intl.message(
+      '你的交易链接已失效，请及时更新交易链接，避免交易失败',
+      name: 'steamTradeUrlErrorDescribe',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `报价待发送`
+  String get tradeOfferWaitSend {
+    return Intl.message(
+      '报价待发送',
+      name: 'tradeOfferWaitSend',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `当前有购买报价待发送，是否发起报价？`
+  String get tradeOfferWaitSendDescribe {
+    return Intl.message(
+      '当前有购买报价待发送，是否发起报价？',
+      name: 'tradeOfferWaitSendDescribe',
       desc: '',
       args: [],
     );

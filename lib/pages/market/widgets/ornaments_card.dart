@@ -1,10 +1,13 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/gen/fonts.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/widget_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
+import 'package:cs2go_app/widgets/getPriceShow.dart';
 import 'package:flutter/material.dart';
 
 /*
@@ -30,9 +33,9 @@ class OrnamentsCard extends StatelessWidget {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(borderRadius),
         child: Container(
-          decoration: const BoxDecoration(
-            color: Colors.white, // 底色
-          ),
+          // decoration: const BoxDecoration(
+          //   color: Colors.white, // 底色
+          // ),
           child: Stack(
             children: [
               Column(
@@ -40,6 +43,7 @@ class OrnamentsCard extends StatelessWidget {
                   // 封面组件
                   AccessoryCover(
                     data: item,
+                    borderRadius: BorderRadius.all(Radius.circular(6))
                   ),
                   // 标题、价格内容显示
                   _buildItemInfo(context),
@@ -57,7 +61,7 @@ class OrnamentsCard extends StatelessWidget {
   */
   Widget _buildItemInfo(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.all(6),
+      margin: const EdgeInsets.only(left: 6, right: 6, bottom: 10, top: 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -68,12 +72,14 @@ class OrnamentsCard extends StatelessWidget {
               softWrap: false,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                  color: AppColors.fromHex("#14191E"),
-                  fontSize: 24.customFit,
-                  height: 1.1),
+                color: AppColors.fromHex("#333333"),
+                fontSize: 26.customFit,
+                height: 1.1,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 5),
           _buildPrice(context)
         ],
       ),
@@ -88,10 +94,13 @@ class OrnamentsCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        getPriceShowWidget(
-            item.base.localMinSellPrice, item.base.currencyLocal),
+        // 价格（左侧）
+        // getPriceShowWidget(
+        //     item.base.localMinSellPrice, item.base.currencyLocal),
+        GetPriceShowWidget(price: item.base.localMinSellPrice, currency: item.base.currencyLocal),
         Gaps.hGap8,
         // 价格百分比，暂时不需要
+        // 在售数量
         if (item.pricePercentageStr != null)
           Flexible(
             child: Container(
@@ -105,10 +114,11 @@ class OrnamentsCard extends StatelessWidget {
                 softWrap: false,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                    // decoration: TextDecoration.lineThrough,
-                    color: AppColors.fromHex(item.pricePercentageColor),
-                    fontSize: 14.customFit,
-                    fontFamily: 'DINAlternateBold'),
+                  // decoration: TextDecoration.lineThrough,
+                  color: AppColors.fromHex(item.pricePercentageColor),
+                  fontSize: 14.customFit,
+                  fontFamily: 'DINAlternateBold',
+                ),
               ),
             ),
           ),

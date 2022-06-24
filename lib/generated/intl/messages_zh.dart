@@ -235,7 +235,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "getSteamInfoRemindFirst": MessageLookupByLibrary.simpleMessage(
             "1.如果您未创建过 API KEY，点击获取前往设置（需开通Steam市场功能 充值5美元）"),
         "getSteamInfoRemindHighlight":
-            MessageLookupByLibrary.simpleMessage("也请您注意请勿乱点击外展链接，防止API KEY被劫持"),
+            MessageLookupByLibrary.simpleMessage("也请您注意请勿乱点击外站链接，防止API KEY被劫持"),
         "getSteamInfoRemindSecond":
             MessageLookupByLibrary.simpleMessage("2.Steam账号需绑定令牌，并超过7天"),
         "getTradeOfferLinkFail":
@@ -568,11 +568,17 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("steam账号无法交易"),
         "steamApiKeyError":
             MessageLookupByLibrary.simpleMessage("steam api key 失效"),
+        "steamApiKeyErrorDescribe": MessageLookupByLibrary.simpleMessage(
+            "你的API KEY已失效，请及时更新 API KEY，避免交易失败"),
         "steamConfig": MessageLookupByLibrary.simpleMessage("设置 Steam"),
         "steamCookieExpiredError":
             MessageLookupByLibrary.simpleMessage("Steam登录已过期，请重新登录"),
         "steamIncompleteInformation":
             MessageLookupByLibrary.simpleMessage("Steam信息不完善"),
+        "steamInfoNoPublic":
+            MessageLookupByLibrary.simpleMessage("Steam 信息未公开"),
+        "steamInfoNoPublicDescribe": MessageLookupByLibrary.simpleMessage(
+            "你的Steam 信息未公开，请及时更新公开设置，避免交易失败"),
         "steamInventoryNotExists":
             MessageLookupByLibrary.simpleMessage("steam饰品不存在"),
         "steamInventoryPrivate":
@@ -582,6 +588,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("完善Steam信息"),
         "steamTradeUrlError":
             MessageLookupByLibrary.simpleMessage("steam 交易链接失效"),
+        "steamTradeUrlErrorDescribe":
+            MessageLookupByLibrary.simpleMessage("你的交易链接已失效，请及时更新交易链接，避免交易失败"),
         "steamUnableToTradeShowMsg":
             MessageLookupByLibrary.simpleMessage("Steam无法交易/未绑定令牌，无法开启店铺"),
         "stickers": MessageLookupByLibrary.simpleMessage("印花"),
@@ -632,6 +640,9 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("获取交易链接 / API KEy失败"),
         "tradeLinkApiKeySuccess":
             MessageLookupByLibrary.simpleMessage("获取交易链接 / API KEy 成功"),
+        "tradeOfferWaitSend": MessageLookupByLibrary.simpleMessage("报价待发送"),
+        "tradeOfferWaitSendDescribe":
+            MessageLookupByLibrary.simpleMessage("当前有购买报价待发送，是否发起报价？"),
         "tradeSuc": MessageLookupByLibrary.simpleMessage("交易成功"),
         "tradeUrlSteam": MessageLookupByLibrary.simpleMessage("Steam 交易链接"),
         "transactionBasicProcess":

@@ -20,6 +20,7 @@ import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
+import 'package:cs2go_app/widgets/getPriceShow.dart';
 import 'package:cs2go_app/widgets/number_controller.dart';
 import 'package:cs2go_app/widgets/text_field/price_text_field.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -196,10 +197,9 @@ class _WantCreationPropsState extends State<WantCreationProps> {
             direction: Axis.horizontal,
             children: [
               getShowPriceItem(
-                  prefixStr: S.current.minSellPrice,
-                  price: widget.detailItem?.localMinSellPrice
-                      .toStringAsFixed(2)
-                      .insertSymbolAtStart()),
+                prefixStr: S.current.minSellPrice,
+                price: widget.detailItem?.localMinSellPrice,
+              ),
               const SizedBox(
                 width: 1,
                 height: 15,
@@ -208,10 +208,9 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                 ),
               ),
               getShowPriceItem(
-                  prefixStr: S.current.maxWantPrice,
-                  price: widget.detailItem?.localMaxWantedPrice
-                      .toStringAsFixed(2)
-                      .insertSymbolAtStart()),
+                prefixStr: S.current.maxWantPrice,
+                price: widget.detailItem?.localMaxWantedPrice,
+              ),
             ],
           ),
         ),
@@ -372,18 +371,19 @@ class _WantCreationPropsState extends State<WantCreationProps> {
   /*
   生成最低售价、求购最高组件
    */
-  Widget getShowPriceItem({required String prefixStr, String? price}) {
+  Widget getShowPriceItem({required String prefixStr, num? price}) {
     return Expanded(
       child: Column(
         // mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text(
-            ' ${price ?? '-'}',
-            style: const TextStyle(
-                color: AppColors.primaryYellow,
-                fontSize: 14.0,
-                fontWeight: fontWeightMedium),
-          ),
+          // Text(
+          //   ' ${price ?? '-'}',
+          //   style: const TextStyle(
+          //       color: AppColors.primaryYellow,
+          //       fontSize: 14.0,
+          //       fontWeight: fontWeightMedium),
+          // ),
+          GetPriceShowWidget(price: price, currency: widget.detailItem?.currencyLocal),
           Text(
             prefixStr,
             style: const TextStyle(

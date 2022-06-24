@@ -8,7 +8,6 @@ import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/events/buy_success_event.dart';
 import 'package:cs2go_app/events/market_not_exist_event.dart';
 import 'package:cs2go_app/extensions/asset_gen_image.dart';
-import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -32,12 +31,12 @@ import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_context.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
-import 'package:cs2go_app/utils/widget_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
+import 'package:cs2go_app/widgets/getPriceShow.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -326,7 +325,8 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       // 价格
-                      getPriceShowWidget(item.sellPrice, item.currencyLocal),
+                      // getPriceShowWidget(item.sellPrice, item.currencyLocal),
+                      GetPriceShowWidget(price: item.sellPrice, currency: item.currencyLocal),
                       Gaps.vGap5,
                       // 商家信息
                       Row(

@@ -9,7 +9,6 @@ import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/events/buy_success_event.dart';
 import 'package:cs2go_app/events/market_not_exist_event.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
-import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -33,12 +32,12 @@ import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
-import 'package:cs2go_app/utils/widget_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_controller.dart';
+import 'package:cs2go_app/widgets/getPriceShow.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:dio/dio.dart';
@@ -405,7 +404,8 @@ class _AccessoryCategoryDetailPageState
                             fontSize: 24.customFit,
                           ),
                         ),
-                        getPriceShowWidget(detailItem?.localReferencePrice, detailItem!.currencyLocal),
+                        GetPriceShowWidget(price: detailItem?.localReferencePrice, currency: detailItem!.currencyLocal),
+                        // getPriceShowWidget(detailItem?.localReferencePrice, detailItem!.currencyLocal),
                       ],
                     )
                   ],
@@ -482,7 +482,6 @@ class _AccessoryCategoryDetailPageState
             height: 30,
             onPressed: () async {
               EventTrackerSelling.clickMallSellingWantBtn();
-
               /// 条件检查
               final checker = RequirementChecker.only(items: [
                 RequirementItem.account,
