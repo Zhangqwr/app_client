@@ -7,6 +7,7 @@ import 'package:cs2go_app/pages/app_main/my_app.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/http_proxy.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:rangers_applog_flutter_plugin/rangers_applog_flutter_plugin.dart';
@@ -14,22 +15,13 @@ import 'package:sp_util/sp_util.dart';
 import 'package:system_proxy/system_proxy.dart';
 
 void main() async {
-  final start = DateTime.now();
   await _beforeRunApp();
-  // await SentryFlutter.init(
-  //   (options) {
-  //     options.dsn =
-  //         'https://1aec7df440814e82af275b2811c81489@o1282825.ingest.sentry.io/6491997';
-  //     // Set tracesSampleRate to 1.0 to capture 100% of transactions for performance monitoring.
-  //     // We recommend adjusting this value in production.
-  //     options.tracesSampleRate = 1.0;
-  //   },
-  //   appRunner: () => runApp(const MyApp()),
-  // );
-  runApp(const MyApp());
-  final end = DateTime.now();
-  Log.d(
-      '⚠️⚠️本次启动前任务耗时：${end.millisecondsSinceEpoch - start.millisecondsSinceEpoch}毫秒⚠️⚠️');
+  runZonedGuarded<Future<void>>(() async {
+    FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
+    runApp(const MyApp());
+  }, (error, stack) {
+    FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+  });
   _afterRunApp();
 }
 
