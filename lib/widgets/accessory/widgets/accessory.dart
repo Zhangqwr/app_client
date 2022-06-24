@@ -1,5 +1,4 @@
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/getPriceShow.dart';
 import 'package:flutter/material.dart';
@@ -21,13 +20,13 @@ mixin AccessoryBuilder {
   }
 
   /// 名称
-  Widget buildNameText({required String text}) {
+  Widget buildNameText({required String text, required double opacity}) {
     return Text(
       text,
       softWrap: false,
       overflow: TextOverflow.ellipsis,
       style: TextStyle(
-        color: AppColors.color333,
+        color: AppColors.color333.withOpacity(opacity),
         fontSize: 28.customFit,
         fontWeight: FontWeight.w500,
       ),
@@ -35,8 +34,12 @@ mixin AccessoryBuilder {
   }
 
   /// 粗体价格
-  Widget buildBoldPriceText({required num? text, required String currency}) {
-    return GetPriceShowWidget(price: text, currency: currency);
+  Widget buildBoldPriceText(
+      {required num? text, required String currency, required double opacity}) {
+    return Opacity(
+      opacity: opacity,
+      child: GetPriceShowWidget(price: text, currency: currency),
+    );
 
     // return RichText(
     //   text: TextSpan(
