@@ -149,6 +149,7 @@ class ShoppingMallHeader extends SliverPersistentHeaderDelegate {
   // 创建搜索框
   Widget _searchWidget(BuildContext context) {
     return SearchWidget(
+      showBorder: true,
       searchHeight: searchBarHeight,
       controller: _controller,
       onEditingClick: (value) {

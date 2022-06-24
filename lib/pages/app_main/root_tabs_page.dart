@@ -149,7 +149,6 @@ class _RootTabsPageState extends State<RootTabsPage>
       _changeActiveTabByName(event.tab);
     });
     _updateUserData();
-    _setupSentry();
     // 页面初始化的时候，添加一个状态的监听者
     WidgetsBinding.instance.addObserver(this);
     Future.delayed(const Duration(milliseconds: 1000)).then((_) async {

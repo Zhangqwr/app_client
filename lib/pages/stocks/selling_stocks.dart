@@ -211,11 +211,10 @@ class _SellingStockPageState extends State<SellingStockPage>
         appBar: widget.enableNavigationBar
             ? widget.buildAppbar(context, S.current.selling)
             : null,
-        backgroundColor: AppColors.appBackground,
+        backgroundColor: Colors.white,
         body: Column(
           children: [
             Container(
-              color: AppColors.colorFFF,
               height: Dimens.toolbarHeight,
               child: Row(
                 children: [
