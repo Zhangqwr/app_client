@@ -11,6 +11,7 @@ String getFinancialFlowType(int type, num amount) {
       result = S.current.walletOrderWithdrawal;
       break;
     case 3:
+    case 6:
       result = S.current.commonBtnTitleBuy;
       if (amount > 0) {
         result = S.current.commonBtnTitleSell;

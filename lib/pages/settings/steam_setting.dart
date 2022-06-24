@@ -116,6 +116,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
   @override
   void dispose() {
     countdownTimer?.cancel();
+    countdownTimer = null;
     super.dispose();
   }
 
@@ -469,7 +470,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
         !loadings[1] &&
         !loadings[2]) {
       triggerGetSetting(_userModel, currentStage);
-    } else {
+    } else if(mounted){
       setState(() {
         currentStage++;
       });
@@ -477,9 +478,12 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
     if ((currentStage < 0 || currentStage > 2) && countdownTimer != null) {
       countdownTimer?.cancel();
       countdownTimer = null;
-      setState(() {
-        currentStage = -1;
-      });
+      if(mounted){
+        setState(() {
+          currentStage = 0;
+        });
+      }
+
     }
   }
 

@@ -65,7 +65,7 @@ class _InvisibleSteamWebViewPageState extends State<InvisibleSteamWebViewPage> {
   /// 初始化后续操作（js）
   Map<String, Object> initOperations(String url) {
     Map<String, Object> result = {"js": "", "noAction": false};
-    if (url.contains(SteamLink.apikey)) {
+    if (url.contains(SteamLink.apikey) || url.contains(SteamLink.registerApiKey)) {
       result["js"] = WebViewConstants.getApiKeyJs;
     }
     if (url.contains(SteamLink.tradeOfferLink) ||
@@ -150,14 +150,26 @@ class _InvisibleSteamWebViewPageState extends State<InvisibleSteamWebViewPage> {
           Navigator.of(context).pop("failed");
         }
       } else {
+        /// 获取apikey
         st = st.replaceAll("steamproxy.net", "steamcommunity.com");
         st = st.replaceAll("\"", "");
         if (st.isNotEmpty && js.contains("bodyContents_ex")) {
           List<String> stArr = st.split(": ");
           if (stArr.length < 2) {
-            toastInfo(S.current.pleaseManualSettingAPIKey);
-            setWebViewDead();
-            Navigator.of(context).pop("failed");
+            /// 视为未设置apikey，执行设置apikey的方法（js）
+            String revokeApiKeyJs1 = 'document.getElementById("domain").value="csgo"';
+            String revokeApiKeyJs2 = 'document.getElementById("agreeToTerms").click()';
+            String revokeApiKeyJs3 = 'document.getElementsByName("Submit")[0].click()';
+            String? jsRet = "";
+            try {
+              jsRet = await controller.runJavascriptReturningResult(revokeApiKeyJs1);
+              jsRet = await controller.runJavascriptReturningResult(revokeApiKeyJs2);
+              jsRet = await controller.runJavascriptReturningResult(revokeApiKeyJs3);
+            } catch (e) {
+              Log.d(e);
+              Log.d(jsRet.toString());
+              Navigator.of(context).pop("failed");
+            }
             return;
           }
           st = st.split(": ")[1];

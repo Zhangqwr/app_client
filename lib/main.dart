@@ -27,6 +27,12 @@ void main() async {
 Future<void> _beforeRunApp() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initFirebase();
+  await SystemChrome.setPreferredOrientations(
+    [
+      DeviceOrientation.portraitUp,
+      DeviceOrientation.portraitDown,
+    ],
+  );
   listenFlutterError();
   try {
     // 初始化SDK
