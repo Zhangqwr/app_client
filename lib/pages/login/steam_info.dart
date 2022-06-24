@@ -272,7 +272,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
       countdownTimer?.cancel();
       countdownTimer = null;
       setState(() {
-        currentStage = -1;
+        currentStage = 0;
       });
     }
     setState(() {
@@ -318,7 +318,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
         }
         setState(() {
           loadings[index] = false;
-          currentStage = -1;
+          currentStage = 0;
           isBusy = false;
           needManualSettings[index] = false;
           initialCookies = SteamUtils.getFakedSteamCookies();
@@ -408,7 +408,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
         }
         setState(() {
           loadings[index] = false;
-          currentStage = -1;
+          currentStage = 0;
           isBusy = false;
           needManualSettings[index] = false;
           initialCookies = SteamUtils.getFakedSteamCookies();

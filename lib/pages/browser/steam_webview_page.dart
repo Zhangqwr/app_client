@@ -460,6 +460,10 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
                                       d["time_checked"] =
                                           DateTime.now().millisecondsSinceEpoch;
                                       String r = json.encode(d);
+                                      /// 去重
+                                      if(tempCookies.contains("webTradeEligibility")){
+                                        continue;
+                                      }
                                       Cookie tc = Cookie(
                                           a.name, Uri.encodeComponent(r));
                                       tc.domain = a.domain;
@@ -470,6 +474,9 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
                                           Uri.encodeComponent(r) +
                                           ";";
                                     } else {
+                                      if(a.value =="" || tempCookies.contains(a.name)){
+                                        continue;
+                                      }
                                       Cookie tc = Cookie(a.name, a.value);
                                       tc.domain = a.domain;
                                       tc.path = a.path;
