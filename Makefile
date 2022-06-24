@@ -40,23 +40,23 @@ build_android_ppe:
 # 发布测试包
 develop:
 	./scripts/release-ios.sh debug
-	./scripts/upload-pgyer.sh /Users/stormyang/Code/topgamers/cs2go-app/build/app/outputs/ipa/app_client.ipa
+	./scripts/upload-pgyer.sh ./build/app/outputs/ipa/app_client.ipa
 	./scripts/release-android.sh debug
-	./scripts/upload-pgyer.sh /Users/stormyang/Code/topgamers/cs2go-app/build/app/outputs/flutter-apk/app-develop-debug.apk
+	./scripts/upload-pgyer.sh ./build/app/outputs/flutter-apk/app-develop-debug.apk
 
 # 发布测试包
 staging:
 	./scripts/release-ios.sh preRelease
-	./scripts/upload-pgyer.sh /Users/stormyang/Code/topgamers/cs2go-app/build/app/outputs/ipa/app_client.ipa
+	./scripts/upload-pgyer.sh ./build/app/outputs/ipa/app_client.ipa
 	./scripts/release-android.sh preRelease
-	./scripts/upload-pgyer.sh /Users/stormyang/Code/topgamers/cs2go-app/build/app/outputs/flutter-apk/app-staging-debug.apk
+	./scripts/upload-pgyer.sh ./build/app/outputs/flutter-apk/app-staging-debug.apk
 
 # 发布测试包
 release:
 	./scripts/release-ios.sh release
-	./scripts/upload-pgyer.sh /Users/stormyang/Code/topgamers/cs2go-app/build/app/outputs/ipa/app_client.ipa
+	./scripts/upload-pgyer.sh ./build/app/outputs/ipa/app_client.ipa
 	./scripts/release-android.sh release
-	./scripts/upload-pgyer.sh /Users/stormyang/Code/topgamers/cs2go-app/build/app/outputs/flutter-apk/app-production-release.apk
+	./scripts/upload-pgyer.sh ./build/app/outputs/flutter-apk/app-production-release.apk
 
 firebase:
 	flutterfire configure -i "com.cs2go.thai"
