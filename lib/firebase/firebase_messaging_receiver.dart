@@ -5,6 +5,7 @@ import 'package:cs2go_app/firebase/setup.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/browser/message_handler/page_switcher.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -97,14 +98,28 @@ mixin FirebaseMessagingReceiver<T extends StatefulWidget> on State<T> {
       try {
         uploadToken = await FirebaseMessaging.instance.getToken();
       } catch (e) {
+        EventTracker.unifiedReporting(
+            "fetch_fcm_token_fail", {"error": e.toString(), "phase": "fetch"});
         Log.e(e);
       }
     }
     if (uploadToken == null) {
       return;
     }
-    await BaseNetWork.instance.openapi
-        .getAccountApi()
-        .modifyFCMToken(fcmToken: uploadToken);
+    try {
+      final resp = await BaseNetWork.instance.openapi
+          .getAccountApi()
+          .modifyFCMToken(fcmToken: uploadToken);
+      if (resp.data!.code == 0) {
+        EventTracker.unifiedReporting(
+            "fetch_fcm_token_success", {"token": token});
+      } else {
+        EventTracker.unifiedReporting("fetch_fcm_token_fail",
+            {"error": resp.data!.msg, "phase": "server"});
+      }
+    } catch (e) {
+      EventTracker.unifiedReporting(
+          "fetch_fcm_token_fail", {"error": e.toString(), "phase": "upload"});
+    }
   }
 }
