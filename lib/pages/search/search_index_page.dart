@@ -35,7 +35,10 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
   late FocusNode? _focus;
   String? _textValue = '';
 
-  ///搜索提示
+  /// 可以展示搜索提示（防止点完搜索按钮，搜索提示的结果回来了，造成显示异常）
+  bool canShowTips = false;
+
+  /// 搜索提示
   List<Suggestion> _searchTipsData = [];
 
   /// 关键字列表
@@ -87,6 +90,14 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
   /// 初始化输入框Controller
   _setTextEditingController() {
     _focus = FocusNode();
+    // 给输入框添加监听
+    _focus?.addListener(() {
+      if (!_focus!.hasFocus) {
+        canShowTips = false;
+      } else {
+        canShowTips = true;
+      }
+    });
     _textFieldController = TextEditingController.fromValue(TextEditingValue(
         // 设置内容
         text: _textValue!,
@@ -408,7 +419,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
     try {
       Response<PackListAppModelsSchemasMarketSuggestion> resp =
           await api.suggestions(keyword: _textValue);
-      if (mounted) {
+      if (mounted && canShowTips == true) {
         if (resp.data != null && resp.data!.code == 0) {
           var resourceList = resp.data!.data?.asList() ?? [];
           setState(() {
