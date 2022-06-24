@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data';
+import 'dart:ui' as ui;
 
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:auto_route/auto_route.dart';
@@ -17,6 +19,7 @@ import 'package:cs2go_app/widgets/safe_area_bottom_single_button.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:openapi/openapi.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -53,6 +56,8 @@ class _PromptPayPageState extends State<PromptPayPage> {
   late Future<Recharge?> recharge;
   late String encodedOrderId;
   late String qrCodeImg;
+
+  GlobalKey _repaintKey = GlobalKey();
 
   /// 从url中截取金额
   void getAmount() {
@@ -235,6 +240,30 @@ class _PromptPayPageState extends State<PromptPayPage> {
     }
   }
 
+
+  /// 截图
+  Future<Uint8List?> _getImageData() async{
+    BuildContext? buildContext = _repaintKey.currentContext;
+    if(buildContext != null){
+      RenderRepaintBoundary? boundary = buildContext.findRenderObject() as RenderRepaintBoundary?;
+      if(boundary!.debugNeedsPaint){
+        await Future.delayed(Duration(milliseconds: 20));
+        return _getImageData();
+      }
+      double dpr =  MediaQuery.of(context).devicePixelRatio;
+      ui.Image image = await boundary.toImage(pixelRatio: dpr);
+      ByteData? byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+      Uint8List imageBytes = byteData!.buffer.asUint8List();
+      return imageBytes;
+    }
+  }
+
+  /// 点击保存图片
+  void _doScreenShot() async{
+    Uint8List? data = await _getImageData();
+    // _images.add(data);
+  }
+
   @override
   initState() {
     super.initState();
@@ -269,92 +298,96 @@ class _PromptPayPageState extends State<PromptPayPage> {
       "Prompt Pay",
       context,
       SafeArea(
-        child: Container(
-            margin: const EdgeInsets.symmetric(horizontal: 20),
-            child: Column(children: [
-              Expanded(
-                  child: Column(children: [
-                Container(
-                  width: size.width,
-                  margin: const EdgeInsets.only(top: 20),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(S.current.leftTimeToPay + "  ",
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                              color: Colors.grey, fontSize: 12)),
-                      futureCounter(context),
-                    ],
-                  ),
-                ),
-                Container(
-                  width: size.width,
-                  margin: const EdgeInsets.only(top: 0),
-                  child: Text(
-                      amount.insertSymbolAtStart(currency: widget.currency),
-                      textAlign: TextAlign.center,
-                      style:
-                          const TextStyle(color: Colors.black, fontSize: 40)),
-                ),
-                Container(
-                  width: size.width,
-                  margin: const EdgeInsets.only(top: 0),
-                  child: Text(
-                      S.current.totalToPay +
-                          amount.insertSymbolAtStart(
-                              currency: widget.currency) +
-                          "\n" +
-                          S.current.noFeeInPromotionPeriod,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(color: Colors.grey, fontSize: 12)),
-                ),
-                Container(
-                  width: 200,
-                  margin: const EdgeInsets.only(top: 20),
-                  child: ClipRRect(
-                      borderRadius: BorderRadius.circular(10), //圆角度数
-                      child: Image.memory(
-                        const Base64Decoder()
-                            .convert(widget.qrcode!.split(',')[1]),
+        child: RepaintBoundary(
+          key: _repaintKey,
+          child: Container(
+              margin: const EdgeInsets.symmetric(horizontal: 20),
+              child: Column(children: [
+                Expanded(
+                    child: Column(children: [
+                      Container(
+                        width: size.width,
+                        margin: const EdgeInsets.only(top: 20),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(S.current.leftTimeToPay + "  ",
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                    color: Colors.grey, fontSize: 12)),
+                            futureCounter(context),
+                          ],
+                        ),
+                      ),
+                      Container(
+                        width: size.width,
+                        margin: const EdgeInsets.only(top: 0),
+                        child: Text(
+                            amount.insertSymbolAtStart(currency: widget.currency),
+                            textAlign: TextAlign.center,
+                            style:
+                            const TextStyle(color: Colors.black, fontSize: 40)),
+                      ),
+                      Container(
+                        width: size.width,
+                        margin: const EdgeInsets.only(top: 0),
+                        child: Text(
+                            S.current.totalToPay +
+                                amount.insertSymbolAtStart(
+                                    currency: widget.currency) +
+                                "\n" +
+                                S.current.noFeeInPromotionPeriod,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(color: Colors.grey, fontSize: 12)),
+                      ),
+                      Container(
                         width: 200,
-                        height: 200,
-                      )),
-                ),
-                Container(
-                  width: size.width,
-                  margin: const EdgeInsets.only(top: 20),
-                  child: Text(S.current.promptPayTip,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(color: Colors.black)),
-                ),
-                Container(
-                    width: size.width,
-                    margin: const EdgeInsets.only(top: 20),
-                    child: SelectableText(S.current.whatIs + " prompt pay ?",
-                        textAlign: TextAlign.center, onTap: () {
-                      launch(
-                        "https://promptpay.scb/home",
-                        forceSafariVC: false,
-                        forceWebView: false,
-                      );
-                    },
-                        style: const TextStyle(
-                            color: AppColors.color666,
-                            decoration: TextDecoration.underline))),
-                Expanded(child: ListView()),
-                SafeAreaBottomSingleButton(
-                    title: status == OrderStatusEnum.failed.statusCode
-                        ? S.of(context).commonBtnTitleBack
-                        : S.of(context).waitingToPay,
-                    // buttonBackgroundColor: Colors.red,
-                    onPressed: status == OrderStatusEnum.failed.statusCode
-                        ? () async {
+                        margin: const EdgeInsets.only(top: 20),
+                        child: ClipRRect(
+                            borderRadius: BorderRadius.circular(10), //圆角度数
+                            child: Image.memory(
+                              const Base64Decoder()
+                                  .convert(widget.qrcode!.split(',')[1]),
+                              width: 200,
+                              height: 200,
+                            )),
+                      ),
+                      Container(
+                        width: size.width,
+                        margin: const EdgeInsets.only(top: 20),
+                        child: Text(S.current.promptPayTip,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(color: Colors.black)),
+                      ),
+                      Container(
+                          width: size.width,
+                          margin: const EdgeInsets.only(top: 20),
+                          child: SelectableText(S.current.whatIs + " prompt pay ?",
+                              textAlign: TextAlign.center, onTap: () {
+                                launch(
+                                  "https://promptpay.scb/home",
+                                  forceSafariVC: false,
+                                  forceWebView: false,
+                                );
+                              },
+                              style: const TextStyle(
+                                  color: AppColors.color666,
+                                  decoration: TextDecoration.underline))),
+                      Expanded(child: ListView()),
+                      SafeAreaBottomSingleButton(
+                          title: status == OrderStatusEnum.failed.statusCode
+                              ? S.of(context).commonBtnTitleBack
+                              : S.of(context).waitingToPay,
+                          // buttonBackgroundColor: Colors.red,
+                          onPressed: status == OrderStatusEnum.failed.statusCode
+                              ? () async {
                             NavigatorUtils.goBack(context);
                           }
-                        : null),
+                              : null),
+                    ])),
               ])),
-            ])),
+        )
+
       ),
     );
   }

@@ -31,6 +31,42 @@
               "client_type": 3
             },
             {
+              "client_id": "601360214560-duq13o82he30t5ikdlkif50t69381i2l.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.cs2go.dev"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:601360214560:android:e313b3f9e8e86411e42a45",
+        "android_client_info": {
+          "package_name": "com.cs2go.thai"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "601360214560-8hftlhnh2nd9rlbmpe63ubhtj5vd56ri.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAzr2kRl8xwgRwhOZhGXu-mPZZNj0cRLE8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "601360214560-8hftlhnh2nd9rlbmpe63ubhtj5vd56ri.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
               "client_id": "601360214560-84ut4e5ejvon7rcg6k26n78hqvjqtvh3.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/events/tabbar_select_change_event.dart';
+import 'package:cs2go_app/firebase/crash.dart';
 import 'package:cs2go_app/firebase/firebase_messaging_receiver.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -15,7 +16,6 @@ import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
-import 'package:sentry/sentry.dart';
 
 class RootTabsPage extends StatefulWidget {
   const RootTabsPage({Key? key}) : super(key: key);
@@ -121,35 +121,23 @@ class _RootTabsPageState extends State<RootTabsPage>
     context.read<UserModel>().updateUnreadMessage();
   }
 
-  /// 绑定用户信息到sentry
-  _setupSentry() {
-    if (defaultUserModel.login()) {
-      final account = defaultUserModel.user!;
-      Sentry.configureScope(
-        (scope) => scope.user = SentryUser(
-            id: account.id.toString(),
-            email: account.email,
-            extras: {"nickname": account.nickname}),
-      );
-    }
-  }
-
   @override
   onUserLogin(LoginData data) {
     if (data.regedit?.newAccount == 1) {
       context.router.push(const SteamInfoPageRoute());
     }
     _updateUserData();
-    _setupSentry();
+    checkIfNeedsUpdateUserPushToken(null);
+    bindCrashUserIdentifier(data.account.id.toString());
+    bindCrashUserNickName(data.account.nickname);
   }
 
   @override
   onUserLogout() {
     context.read<UserModel>().updateUserRelationData();
     context.read<UserModel>().clearUnreadMessage();
-    Sentry.configureScope(
-      (scope) => scope.clear(),
-    );
+    bindCrashUserIdentifier(null);
+    bindCrashUserNickName(null);
   }
 
   @override
@@ -159,7 +147,6 @@ class _RootTabsPageState extends State<RootTabsPage>
       _changeActiveTabByName(event.tab);
     });
     _updateUserData();
-    _setupSentry();
   }
 
   @override
