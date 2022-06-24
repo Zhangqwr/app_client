@@ -43,7 +43,7 @@ symbol:
 staging:
 	./scripts/release-ios.sh
 
-	./scripts/upload-pgyer.sh /Users/stormyang/Code/topgamers/cs2go-app/build/ios/ipa/app_client.ipa
+	./scripts/upload-pgyer.sh build/ios/ipa/app_client.ipa
 
 	flutter pub get
 	flutter packages pub run sentry_dart_plugin
@@ -52,7 +52,7 @@ staging:
 release:
 	./scripts/release-ios.sh release
 
-	./scripts/upload-pgyer.sh /Users/stormyang/Code/topgamers/cs2go-app/build/ios/ipa/app_client.ipa
+	./scripts/upload-pgyer.sh build/ios/ipa/app_client.ipa
 
 	flutter pub get
 	flutter packages pub run sentry_dart_plugin
