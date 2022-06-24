@@ -47,6 +47,8 @@ extension Mapper on RequirementItem {
         return WantNotExistChecker();
       case RequirementItem.steamAllInfo:
         return SteamAllInfoChecker();
+      case RequirementItem.shopSellingBuffer:
+        return ShopSellingBufferChecker();
     }
   }
 }

@@ -36,6 +36,9 @@ abstract class DefaultConfig {
 
   /// 提现最小手续费
   static double withdrawRateMinFee = 2;
+
+  /// 在售最大数量
+  static int maxOnSell = 200;
 }
 
 /// 后台配置
@@ -165,4 +168,10 @@ class ConfigStore {
       '${DefaultConfig.withdrawRateMinFee}';
   double get withdrawRateMinFee =>
       withdrawRateMinFeeString.toDoubleOr(DefaultConfig.withdrawRateMinFee);
+
+  /// 在售最大数量
+  String get maxOnSellString =>
+      _configs?.firstWhere((element) => element.key == 'max-on-sale').value ??
+      '${DefaultConfig.maxOnSell}';
+  int get maxOnSell => maxOnSellString.toIntOr(DefaultConfig.maxOnSell);
 }

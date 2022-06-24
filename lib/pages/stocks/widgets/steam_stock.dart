@@ -104,6 +104,7 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
   @override
   Widget build(BuildContext context) {
     return Card(
+      color: Colors.transparent,
       borderOnForeground: true,
       elevation: 0,
       margin: EdgeInsets.zero,
@@ -158,7 +159,7 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
             ),
             Container(
               padding: const EdgeInsets.symmetric(
-                horizontal: Dimens.gap8,
+                // horizontal: Dimens.gap8,
                 vertical: Dimens.gap6,
               ),
               child: Column(

@@ -55,6 +55,9 @@ enum RequirementItem {
   /// 店铺是否离线。⚠️ 通过接口验证
   shopOffline,
 
+  /// 在售的数量buffer
+  shopSellingBuffer,
+
   /// 钱包余额
   balance,
 
