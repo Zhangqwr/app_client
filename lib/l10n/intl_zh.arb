@@ -302,7 +302,7 @@
   "getApiKeyReasonTips":"需要卖家公开库存并提供Steam API KEY 进行交易报价检测，API KEY可以查询和取消交易报价，但不能创建和接受报价。",
   "getSteamInfoRemindFirst":"1.如果您未创建过 API KEY，点击获取前往设置（需开通Steam市场功能 充值5美元）",
   "getSteamInfoRemindSecond":"2.Steam账号需绑定令牌，并超过7天",
-  "getSteamInfoRemindHighlight":"也请您注意请勿乱点击外展链接，防止API KEY被劫持",
+  "getSteamInfoRemindHighlight":"也请您注意请勿乱点击外站链接，防止API KEY被劫持",
   "oneKeySet":"一键设置",
   "completeSetup":"完成设置",
   "skip":"跳过",
@@ -589,5 +589,11 @@
   "webCancelCollection":"取消收藏成功",
   "webFocusSuccess":"关注成功",
   "webCancelFocus":"取消关注成功",
-  "pleaseFillNextInfoBeforeSell":"上架饰品请先完善以下信息"
+  "pleaseFillNextInfoBeforeSell":"上架饰品请先完善以下信息",
+  "steamInfoNoPublic":"Steam 信息未公开",
+  "steamInfoNoPublicDescribe":"你的Steam 信息未公开，请及时更新公开设置，避免交易失败",
+  "steamApiKeyErrorDescribe":"你的API KEY已失效，请及时更新 API KEY，避免交易失败",
+  "steamTradeUrlErrorDescribe":"你的交易链接已失效，请及时更新交易链接，避免交易失败",
+  "tradeOfferWaitSend":"报价待发送",
+  "tradeOfferWaitSendDescribe":"当前有购买报价待发送，是否发起报价？"
 }
