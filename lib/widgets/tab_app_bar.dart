@@ -24,7 +24,7 @@ class TabAppBar extends AppBar {
                   child: CustomTabBar(
                     padding: padding,
                     indicator: const CustomUnderlineTabIndicator(
-                      insets: EdgeInsets.only(bottom: 17),
+                      insets: EdgeInsets.only(bottom: 1),
                       labelPadding: EdgeInsets.only(
                         right: 20,
                       ),

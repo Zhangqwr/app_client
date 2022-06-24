@@ -28,7 +28,7 @@ class SteamLoginRedirectResolver implements BrowserNavigationResolver {
       context.showLoading();
       try {
         final response =
-            await BaseNetWork.instance.openapi.dio.get(request.url);
+            await BaseNetWork.instance.openapiLongTime.dio.get(request.url);
         PackAccountRegedit? model = standardSerializers.fromJson(
             PackAccountRegedit.serializer, json.encode(response.data));
         if (model == null || model.code != 0 || model.data == null) {

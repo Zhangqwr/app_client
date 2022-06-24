@@ -114,6 +114,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "绑定Steam遇到问题？请前往“帮助中心”“问题反馈”进行反馈en"),
         "bindSteamTradeLink":
             MessageLookupByLibrary.simpleMessage("绑定steam 交易链接en"),
+        "buyDqfPaymentNotice": MessageLookupByLibrary.simpleMessage(
+            "您支付成功后，卖家12小时内发货，您需要在12小时内收货en"),
         "buyError": MessageLookupByLibrary.simpleMessage("购买失败en"),
         "buyForbidden": MessageLookupByLibrary.simpleMessage("购买禁封en"),
         "buyOrder": MessageLookupByLibrary.simpleMessage("购买订单en"),
@@ -242,8 +244,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "follow": MessageLookupByLibrary.simpleMessage("关注en"),
         "fromSteamRelease":
             MessageLookupByLibrary.simpleMessage("Sale from Steam"),
+        "getApiKeyFail":
+            MessageLookupByLibrary.simpleMessage("获取 API KEY 失败en"),
         "getApiKeyReasonTips": MessageLookupByLibrary.simpleMessage(
             "需要卖家公开库存并提供Steam API KEY 进行交易报价检测，API KEY可以查询和取消交易报价，但不能创建和接受报价。en"),
+        "getApiKeySuccess":
+            MessageLookupByLibrary.simpleMessage("获取 API KEY 成功en"),
         "getCodeVerification":
             MessageLookupByLibrary.simpleMessage("send verification code"),
         "getSteamInfoRemindFirst": MessageLookupByLibrary.simpleMessage(
@@ -252,6 +258,10 @@ class MessageLookup extends MessageLookupByLibrary {
             "也请您注意请勿乱点击外展链接，防止API KEY被劫持en"),
         "getSteamInfoRemindSecond":
             MessageLookupByLibrary.simpleMessage("2.Steam账号需绑定令牌，并超过7天en"),
+        "getTradeOfferLinkFail":
+            MessageLookupByLibrary.simpleMessage("获取交易链接失败en"),
+        "getTradeOfferLinkSuccess":
+            MessageLookupByLibrary.simpleMessage("获取交易链接成功en"),
         "goLogin": MessageLookupByLibrary.simpleMessage("前往登录"),
         "goRecharge": MessageLookupByLibrary.simpleMessage("前往充值en"),
         "goSteam": MessageLookupByLibrary.simpleMessage("查看Steam市场"),
@@ -459,6 +469,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("请确认全部价格en"),
         "pleaseConfirmToken":
             MessageLookupByLibrary.simpleMessage("请前往Steam令牌确认"),
+        "pleaseFillNextInfoBeforeSell":
+            MessageLookupByLibrary.simpleMessage("上架饰品请先完善以下信息en"),
         "pleaseFillSteamBeforeOperation":
             MessageLookupByLibrary.simpleMessage("您在操作前请先完善Steam信息en"),
         "pleaseFillYourInfos": MessageLookupByLibrary.simpleMessage(
@@ -775,7 +787,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "webActivityRules": MessageLookupByLibrary.simpleMessage("活动规则"),
         "webAwardRecord": MessageLookupByLibrary.simpleMessage("中奖记录"),
         "webBind": MessageLookupByLibrary.simpleMessage("绑定"),
+        "webCancelCollection": MessageLookupByLibrary.simpleMessage("取消收藏成功"),
+        "webCancelFocus": MessageLookupByLibrary.simpleMessage("取消关注成功"),
         "webClose": MessageLookupByLibrary.simpleMessage("Close"),
+        "webCollectionSuccess": MessageLookupByLibrary.simpleMessage("收藏成功"),
         "webComeBackTomorrowGetOnceTime":
             MessageLookupByLibrary.simpleMessage("明天再来吧，每日1次哟"),
         "webCongratulationsOnGetting":
@@ -788,6 +803,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("下载CS2GO，立刻抽取免费奖品"),
         "webDownloadNow": MessageLookupByLibrary.simpleMessage("立即下载"),
         "webFinishedText": MessageLookupByLibrary.simpleMessage("没有更多数据了"),
+        "webFocusSuccess": MessageLookupByLibrary.simpleMessage("关注成功"),
         "webGetItByCumulativeRechargeTen":
             MessageLookupByLibrary.simpleMessage("累计充值＞฿10 即可领取"),
         "webGetItByShare": MessageLookupByLibrary.simpleMessage("分享领取"),

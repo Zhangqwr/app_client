@@ -32,6 +32,7 @@ import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_context.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
+import 'package:cs2go_app/utils/widget_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
@@ -325,22 +326,14 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       // 价格
-                      Text(
-                        item.sellPrice
-                            .toString()
-                            .insertSymbolAtStart(currency: item.currencyLocal),
-                        style: TextStyle(
-                          color: AppColors.primaryYellow,
-                          fontSize: 22.customFit,
-                        ),
-                      ),
+                      getPriceShowWidget(item.sellPrice, item.currencyLocal),
                       Gaps.vGap5,
                       // 商家信息
                       Row(
                         children: [
                           SizedBox(
-                            width: 34.customFit,
-                            height: 34.customFit,
+                            width: 28.customFit,
+                            height: 28.customFit,
                             child: ClipOval(
                               child: NetImage(
                                 fit: BoxFit.cover,
@@ -357,8 +350,9 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                               softWrap: false,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                  fontSize: 24.customFit,
-                                  color: AppColors.color666),
+                                fontSize: 24.customFit,
+                                color: AppColors.color666,
+                              ),
                             ),
                           )
                         ],

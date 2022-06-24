@@ -7,8 +7,8 @@ abstract class RichTextBuilder {
     String string, {
     Color color = AppColors.color333,
     Color highlightColor = AppColors.primaryYellow,
-    double fontSize = 12,
-    double highlightFontSize = 12,
+    double fontSize = 14,
+    double highlightFontSize = 14,
     bool bold = false,
     bool highlightBold = false,
   }) =>

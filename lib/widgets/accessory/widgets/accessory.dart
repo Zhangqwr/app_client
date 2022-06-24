@@ -27,7 +27,7 @@ mixin AccessoryBuilder {
       overflow: TextOverflow.ellipsis,
       style: TextStyle(
         color: AppColors.color333,
-        fontSize: 24.customFit,
+        fontSize: 28.customFit,
         fontWeight: FontWeight.w500,
       ),
     );

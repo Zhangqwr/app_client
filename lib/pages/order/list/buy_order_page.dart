@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 
 /// 所有购买订单列表
 class BuyOrderPage extends StatefulWidget with AppbarBuilder {
-  static const String routeName = "orders/buy";
+  static const String routeName = "/orders/buy";
 
   const BuyOrderPage({Key? key}) : super(key: key);
 

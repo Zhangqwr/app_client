@@ -168,7 +168,7 @@ class AccessoryCover extends StatelessWidget {
                           child: Container(
                             color: data.abrasionColor,
                             padding: EdgeInsets.symmetric(
-                                horizontal: 6.customFit, vertical: 6.customFit),
+                                horizontal: 6.customFit, vertical: 5.customFit),
                             child: Text(
                               "${data.abrasionText}",
                               softWrap: false,
