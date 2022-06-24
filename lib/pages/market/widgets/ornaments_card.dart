@@ -61,7 +61,7 @@ class OrnamentsCard extends StatelessWidget {
   */
   Widget _buildItemInfo(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(left: 6, right: 6, bottom: 10, top: 10),
+      margin: const EdgeInsets.only(bottom: 10, top: 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
