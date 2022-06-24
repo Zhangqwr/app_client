@@ -251,8 +251,14 @@ class AppRouter extends _i80.RootStackRouter {
           child: _i24.ShopSettingPage(key: args.key, fromPage: args.fromPage));
     },
     BuyOrderPageRoute.name: (routeData) {
+      final queryParams = routeData.queryParams;
+      final args = routeData.argsAs<BuyOrderPageRouteArgs>(
+          orElse: () => BuyOrderPageRouteArgs(
+              sendAllTradeOffer: queryParams.optBool('send_all_trade_offer')));
       return _i80.MaterialPageX<dynamic>(
-          routeData: routeData, child: const _i25.BuyOrderPage());
+          routeData: routeData,
+          child: _i25.BuyOrderPage(
+              key: args.key, sendAllTradeOffer: args.sendAllTradeOffer));
     },
     BuyOrderWaitingPayPageRoute.name: (routeData) {
       return _i80.MaterialPageX<dynamic>(
@@ -1180,11 +1186,28 @@ class ShopSettingPageRouteArgs {
 
 /// generated route for
 /// [_i25.BuyOrderPage]
-class BuyOrderPageRoute extends _i80.PageRouteInfo<void> {
-  const BuyOrderPageRoute()
-      : super(BuyOrderPageRoute.name, path: '/orders/buy');
+class BuyOrderPageRoute extends _i80.PageRouteInfo<BuyOrderPageRouteArgs> {
+  BuyOrderPageRoute({_i81.Key? key, bool? sendAllTradeOffer})
+      : super(BuyOrderPageRoute.name,
+            path: '/orders/buy',
+            args: BuyOrderPageRouteArgs(
+                key: key, sendAllTradeOffer: sendAllTradeOffer),
+            rawQueryParams: {'send_all_trade_offer': sendAllTradeOffer});
 
   static const String name = 'BuyOrderPageRoute';
+}
+
+class BuyOrderPageRouteArgs {
+  const BuyOrderPageRouteArgs({this.key, this.sendAllTradeOffer});
+
+  final _i81.Key? key;
+
+  final bool? sendAllTradeOffer;
+
+  @override
+  String toString() {
+    return 'BuyOrderPageRouteArgs{key: $key, sendAllTradeOffer: $sendAllTradeOffer}';
+  }
 }
 
 /// generated route for

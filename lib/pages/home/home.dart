@@ -336,7 +336,7 @@ class _HomePageState extends State<HomePage>
             Expanded(
               child: SearchWidget(
                 controller: _controller,
-                hiddenBorder: true,
+                inputBgColor: Colors.white,
                 onEditingClick: (value) {
                   NavigatorUtils.push(context, SearchIndexPageRoute());
                 },

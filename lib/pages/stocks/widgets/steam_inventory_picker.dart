@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
+import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/events/hidden_overlay_event.dart';
 import 'package:cs2go_app/events/offline_selling_event.dart';
@@ -266,82 +267,87 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    return AbsorbPointer(
-      absorbing: _model.isBusy,
-      child: Column(
-        children: [
-          /// 搜索
-          if (widget.enableSearch)
-            Container(
-              color: Colors.white,
-              child: SearchWidget(
-                controller: _searchController,
-                onValueChangedCallBack: (value) {
-                  _onSearchKeywordChanged(value);
+    return Container(
+      color: Colors.white,
+      child: AbsorbPointer(
+        absorbing: _model.isBusy,
+        child: Column(
+          children: [
+            /// 搜索
+            if (widget.enableSearch)
+              Container(
+                padding: EdgeInsets.only(top: 5),
+                child: SearchWidget(
+                  controller: _searchController,
+                  onValueChangedCallBack: (value) {
+                    _onSearchKeywordChanged(value);
+                  },
+                  onEditingClick: (value) {
+                    _checkIfNeedsDismissOverlay();
+                    NavigatorUtils.push<String>(context,
+                            SearchIndexPageRoute(getKeyWorkResult: true))
+                        .then(_onSearchKeywordChanged);
+                  },
+                ),
+              ),
+
+            /// 库存总览
+            if (widget.enableSummary)
+              Column(
+                children: [
+                  FutureBuilder<CountValueData>(
+                    future: _summaryFuture,
+                    builder: _buildStocksSummary,
+                  ),
+                  // 筛选结果
+                  showFilterResult(filterModel: _filterModel)
+                ],
+              ),
+            Expanded(
+              child:
+                  Refresher<SteamInventoryWrapper, SteamInventoryPickerModel>(
+                model: _model,
+                builder:
+                    (BuildContext context, SteamInventoryPickerModel model) {
+                  return AlignedGridView.count(
+                    crossAxisCount: 2,
+                    itemCount: model.list.length,
+                    padding: EdgeInsets.only(
+                      left: widget.padding.left,
+                      right: widget.padding.right,
+                      bottom: widget.padding.bottom >= 0
+                          ? widget.padding.bottom
+                          : MediaQuery.of(context).padding.bottom,
+                    ),
+                    crossAxisSpacing: Dimens.gap8,
+                    mainAxisSpacing: Dimens.gap8,
+                    itemBuilder: _buildItemWidget,
+                  );
                 },
-                onEditingClick: (value) {
-                  _checkIfNeedsDismissOverlay();
-                  NavigatorUtils.push<String>(
-                          context, SearchIndexPageRoute(getKeyWorkResult: true))
-                      .then(_onSearchKeywordChanged);
-                },
+                onRefresh: _onRefresh,
               ),
             ),
 
-          /// 库存总览
-          if (widget.enableSummary)
-            Column(
-              children: [
-                FutureBuilder<CountValueData>(
-                  future: _summaryFuture,
-                  builder: _buildStocksSummary,
-                ),
-                // 筛选结果
-                showFilterResult(filterModel: _filterModel)
-              ],
-            ),
-          Expanded(
-            child: Refresher<SteamInventoryWrapper, SteamInventoryPickerModel>(
-              model: _model,
-              builder: (BuildContext context, SteamInventoryPickerModel model) {
-                return AlignedGridView.count(
-                  crossAxisCount: 2,
-                  itemCount: model.list.length,
-                  padding: EdgeInsets.only(
-                    left: widget.padding.left,
-                    right: widget.padding.right,
-                    bottom: widget.padding.bottom >= 0
-                        ? widget.padding.bottom
-                        : MediaQuery.of(context).padding.bottom,
-                  ),
-                  crossAxisSpacing: Dimens.gap8,
-                  mainAxisSpacing: Dimens.gap8,
-                  itemBuilder: _buildItemWidget,
-                );
-              },
-              onRefresh: _onRefresh,
-            ),
-          ),
-
-          /// 选中概览
-          if (widget.enablePickSummary)
-            ProviderWidget<SteamInventoryPickerModel>(
-              model: _model,
-              onModelReady: (ChangeNotifier model) {},
-              builder: (BuildContext context, SteamInventoryPickerModel value,
-                  Widget? child) {
-                if (_pocket.isNotEmpty) {
-                  return SafeAreaBar(children: [
-                    _buildPickSummary(context),
-                    const Divider(
-                      height: 1,
-                    ),
-                  ]);
-                }
-                return Container();
-              },
-            ),
-        ],
+            /// 选中概览
+            if (widget.enablePickSummary)
+              ProviderWidget<SteamInventoryPickerModel>(
+                model: _model,
+                onModelReady: (ChangeNotifier model) {},
+                builder: (BuildContext context, SteamInventoryPickerModel value,
+                    Widget? child) {
+                  if (_pocket.isNotEmpty) {
+                    return SafeAreaBar(children: [
+                      _buildPickSummary(context),
+                      const Divider(
+                        height: 1,
+                      ),
+                    ]);
+                  }
+                  return Container();
+                },
+              ),
+          ],
+        ),
       ),
     );
   }

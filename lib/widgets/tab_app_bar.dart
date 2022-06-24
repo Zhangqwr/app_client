@@ -1,3 +1,7 @@
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/fonts.dart';
+import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_header_indicator.dart';
 import 'package:flutter/material.dart';
 
 import 'custom_tab_bar/custom_tab_bar.dart';
@@ -23,15 +27,21 @@ class TabAppBar extends AppBar {
                   width: double.infinity, // TabBar内容少时，保持左对齐
                   child: CustomTabBar(
                     padding: padding,
-                    indicator: const CustomUnderlineTabIndicator(
+                    indicator: const CustomHeaderUnderlineTabIndicator(
                       insets: EdgeInsets.only(bottom: 1),
                       labelPadding: EdgeInsets.only(
                         right: 20,
                       ),
+                      indicatorWidth: 20,
                     ),
                     labelPadding: const EdgeInsets.only(
                       right: 20,
                     ),
+                    labelColor: AppColors.color333,
+                    labelStyle: TextStyle(
+                        fontSize: 32.customFit, fontWeight: fontWeightBold),
+                    unselectedLabelColor: AppColors.color666,
+                    unselectedLabelStyle: TextStyle(fontSize: 30.customFit),
                     isScrollable: true,
                     controller: tabController,
                     tabs: tabs.map((e) => Tab(text: e)).toList(),
