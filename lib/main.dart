@@ -27,6 +27,12 @@ void main() async {
   //   },
   //   appRunner: () => runApp(const MyApp()),
   // );
+  await SystemChrome.setPreferredOrientations(
+    [
+      DeviceOrientation.portraitUp,
+      DeviceOrientation.portraitDown,
+    ],
+  );
   runApp(const MyApp());
   final end = DateTime.now();
   Log.d(

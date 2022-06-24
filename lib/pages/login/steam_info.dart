@@ -116,7 +116,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
       countdownTimer?.cancel();
       countdownTimer = null;
       setState(() {
-        currentStage = -1;
+        currentStage = 0;
       });
     }
     setState(() {
@@ -157,7 +157,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
         }
         setState(() {
           loadings[index] = false;
-          currentStage = -1;
+          currentStage = 0;
           initialCookies = SteamUtils.getFakedSteamCookies();
         });
         String msg = data.toString().split(":")[1];
@@ -733,7 +733,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
       countdownTimer = null;
       setState(() {
         isBusy = false;
-        currentStage = -1;
+        currentStage = 0;
       });
     } else {
       var settingStatusReady = [
@@ -741,16 +741,15 @@ class _SteamInfoPageState extends State<SteamInfoPage>
         steamApiKeyIsEffective(),
         steamInventoryVisibilityIsEffective()
       ];
-      if (currentStage >= 0 &&
-          !settingStatusReady[currentStage] &&
+      if(settingStatusReady[currentStage]){
+          setState(() {
+            currentStage++;
+          });
+      }else if (currentStage >= 0 &&
           !loadings[0] &&
           !loadings[1] &&
           !loadings[2]) {
         triggerGetSetting(_userModel, currentStage);
-      } else {
-        setState(() {
-          currentStage++;
-        });
       }
     }
   }
@@ -777,12 +776,12 @@ class _SteamInfoPageState extends State<SteamInfoPage>
   @override
   Widget build(BuildContext context) {
     final user = context.read<UserModel>();
-    // 自动触发一次设置交易链接
+    // 自动触发一次一键设置
     if (!initialed) {
       setState(() {
         initialed = true;
       });
-      doCheck(user);
+      oneKeySetMethod(user);
     }
     return Scaffold(
       resizeToAvoidBottomInset: false,
