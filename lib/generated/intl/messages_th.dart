@@ -135,9 +135,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "buyError": MessageLookupByLibrary.simpleMessage("การซื้อไม่สำเร็จ"),
         "buyForbidden": MessageLookupByLibrary.simpleMessage("การซื้อถูกบล็อก"),
         "buyOrder": MessageLookupByLibrary.simpleMessage("ออเดอร์ซื้อ"),
-        "buyOrderWaitPay": MessageLookupByLibrary.simpleMessage("购买待付款"),
-        "buyOrderWaitPayDesc":
-            MessageLookupByLibrary.simpleMessage("您当前有购买待付款的物品，请前往付款"),
+        "buyOrderWaitPay":
+            MessageLookupByLibrary.simpleMessage("สินค้าที่ซื้อรอการชำระเงิน"),
+        "buyOrderWaitPayDesc": MessageLookupByLibrary.simpleMessage(
+            "คุณมีรายการที่ต้องชำระเงิน โปรดไปที่การชำระเงิน"),
         "buyPaymentNotice": MessageLookupByLibrary.simpleMessage(
             "หลังจากท่านชำระเงินเร็จ โปรดส่งใบเสนอราคา Steam ภายใน 5 นาที และผู้ขายจะจัดส่งให้ภายใน 12 ชั่วโมง"),
         "buyPrice": MessageLookupByLibrary.simpleMessage("ราคาซื้อ"),
@@ -452,8 +453,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "nameTags": MessageLookupByLibrary.simpleMessage("ป้ายชื่อ"),
         "needBuyOrderHandle": MessageLookupByLibrary.simpleMessage(
             "กรุณาไปกดยืนยันตามข้อเสนอคำสั่งซื้อ"),
-        "needGuardConfirmDesc":
-            MessageLookupByLibrary.simpleMessage("您有交易等待令牌确认"),
+        "needGuardConfirmDesc": MessageLookupByLibrary.simpleMessage(
+            "คุณมีธุรกรรมที่รอการยืนยัน Steam Guard"),
         "needSellOrderHandle": MessageLookupByLibrary.simpleMessage(
             "กรุณาไปกดยืนยันตามข้อเสนอสินค้าที่คุณวางขาย"),
         "needVerify": MessageLookupByLibrary.simpleMessage("ต้องยืนยันไอดี"),
