@@ -5580,10 +5580,10 @@ class S {
     );
   }
 
-  /// `饰品异常，请重试en`
+  /// `饰品已售出`
   String get marketItemNotExist {
     return Intl.message(
-      '饰品异常，请重试en',
+      '饰品已售出',
       name: 'marketItemNotExist',
       desc: '',
       args: [],
@@ -6015,6 +6015,86 @@ class S {
     return Intl.message(
       '当前有购买报价待发送，是否发起报价？',
       name: 'tradeOfferWaitSendDescribe',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `您的Steam账号无法交易`
+  String get steamAccountNotTrade {
+    return Intl.message(
+      '您的Steam账号无法交易',
+      name: 'steamAccountNotTrade',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `您的Steam账号无法交易，点击查看详情`
+  String get steamAccountNotTradeDesc {
+    return Intl.message(
+      '您的Steam账号无法交易，点击查看详情',
+      name: 'steamAccountNotTradeDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `前往查看`
+  String get goToLook {
+    return Intl.message(
+      '前往查看',
+      name: 'goToLook',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `您购买的物品，需要处理报价`
+  String get needBuyOrderHandle {
+    return Intl.message(
+      '您购买的物品，需要处理报价',
+      name: 'needBuyOrderHandle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `您出售的物品，需要处理报价`
+  String get needSellOrderHandle {
+    return Intl.message(
+      '您出售的物品，需要处理报价',
+      name: 'needSellOrderHandle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `购买待付款`
+  String get buyOrderWaitPay {
+    return Intl.message(
+      '购买待付款',
+      name: 'buyOrderWaitPay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `您当前有购买待付款的物品，请前往付款`
+  String get buyOrderWaitPayDesc {
+    return Intl.message(
+      '您当前有购买待付款的物品，请前往付款',
+      name: 'buyOrderWaitPayDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `您有交易等待令牌确认`
+  String get needGuardConfirmDesc {
+    return Intl.message(
+      '您有交易等待令牌确认',
+      name: 'needGuardConfirmDesc',
       desc: '',
       args: [],
     );

@@ -153,7 +153,7 @@ class _RootTabsPageState extends State<RootTabsPage>
     WidgetsBinding.instance.addObserver(this);
     Future.delayed(const Duration(milliseconds: 1000)).then((_) async {
       TodoListManager().context = context;
-      TodoListManager().getData();
+      TodoListManager().getData(true);
     });
   }
 
@@ -177,7 +177,7 @@ class _RootTabsPageState extends State<RootTabsPage>
       case AppLifecycleState.resumed:
         Log.d("应用进入前台======");
         TodoListManager().context = context;
-        TodoListManager().getData();
+        TodoListManager().getData(false);
         break;
       // 应用状态处于闲置状态，并且没有用户的输入事件，
       // 注意：这个状态切换到 前后台 会触发，所以流程应该是先冻结窗口，然后停止UI

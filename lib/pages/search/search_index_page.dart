@@ -8,6 +8,8 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/market/widgets/goods_filter_list_view.dart';
 import 'package:cs2go_app/pages/search/components/light_text.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/local_storage.dart';
 import 'package:cs2go_app/utils/screen.dart';
@@ -34,7 +36,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
   String? _textValue = '';
 
   ///搜索提示
-  List<String> _searchTipsData = [];
+  List<Suggestion> _searchTipsData = [];
 
   /// 关键字列表
   List<String> _keywordList = [];
@@ -267,8 +269,13 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
               var item = _searchTipsData[index];
               return InkWell(
                 onTap: () {
-                  _textFieldController.text = item;
-                  _getTipsResult();
+                  _focus?.unfocus();
+                  NavigatorUtils.push(
+                    context,
+                    AccessoryCategoryDetailPageRoute(
+                      marketHashName: item.marketHashName,
+                    ),
+                  );
                 },
                 child: Container(
                   padding: EdgeInsets.symmetric(
@@ -283,7 +290,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
                       Gaps.hGap10,
                       Expanded(
                         child: LightText(
-                            text: item,
+                            text: item.marketName,
                             lightText: _textValue ?? '',
                             textStyle: TextStyle(
                                 fontSize: 24.customFit,
@@ -399,8 +406,8 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
   void _getSearchTips() async {
     final api = BaseNetWork.instance.openapi.getFilterApi();
     try {
-      Response<PackListStr> resp =
-          await api.searchAssociate(keyword: _textValue);
+      Response<PackListAppModelsSchemasMarketSuggestion> resp =
+          await api.suggestions(keyword: _textValue);
       if (mounted) {
         if (resp.data != null && resp.data!.code == 0) {
           var resourceList = resp.data!.data?.asList() ?? [];

@@ -293,7 +293,7 @@
   "selectGoodsToSell":"โปรดเลือกไอเท็มที่อยากวางขาย",
   "goodsUnavailable":"ไอเท็มชิ้นนี้ไม่สามารถค้าขาย",
   "goodsSelling":"ไอเท็มชิ้นนี้กำลังวางขายอยู่",
-  "goodsCDing":"ไอเท็มนี้อยู่ในระยะเวลารอคอย",
+  "goodsCDing":"ไอเท็มชิ้นนี้ติดเทรดอยู่",
   "pleaseFinishSetBeforeTransaction":"โปรดทำการตั้งค่าต่อไปนี้",
   "inventoryDisclosureSteam":"เปิดเผย คงคลัง Steam",
   "published":"เปิดเผยคงคลังแล้ว",
@@ -552,7 +552,7 @@
   "failedPleaseTryOrNot":"ดำเนินการไม่สำเร็จ ลองอีกครั้งหรือไม่",
   "pleaseCheckOrderStatus":"กรุณาตรวจคำสั่งซื้อ โปรดยืนยันสถานะ",
   "pleaseConfirmToken":"กรุณาไปที่ Steam Token เพื่อยืนยัน",
-  "marketItemNotExist":"ตลาดมีความผิดปกติ โปรดลองอีกครั้ง",
+  "marketItemNotExist":"สกินชิ้นนี้มีคนสั่งไปแล้ว",
   "parsingToPrepare":"การเตรียมข้อมูลเพื่อแยกวิเคราะห์",
   "parsingOngoing":"การแยกวิเคราะห์",
   "waitAMoment":"กรุณารอสักครู่",
@@ -595,5 +595,13 @@
   "steamApiKeyErrorDescribe":"API KEY ของคุณหมดอายุแล้ว โปรดอัปเดต API KEY ให้ทันเวลาเพื่อหลีกเลี่ยงธุรกรรมไม่สำเร็จ",
   "steamTradeUrlErrorDescribe":"ลิงก์ธุรกรรมของคุณหมดอายุแล้ว โปรดอัปเดตลิงก์ธุรกรรมให้ทันเวลาเพื่อหลีกเลี่ยงธุรกรรมไม่สำเร็จ",
   "tradeOfferWaitSend":"ใบข้อเสนอราคาจะส่ง",
-  "tradeOfferWaitSendDescribe":"ขณะนี้มีการส่งข้อเสนอการซื้อ คุณต้องการเริ่มต้นข้อเสนอหรือไม่"
+  "tradeOfferWaitSendDescribe":"ขณะนี้มีการส่งข้อเสนอการซื้อ คุณต้องการเริ่มต้นข้อเสนอหรือไม่",
+  "steamAccountNotTrade":"บัญชี Steam ของคุณไม่สามารถแลกเปลี่ยนได้",
+  "steamAccountNotTradeDesc":"บัญชี Steam ของคุณไม่สามารถแลกเปลี่ยนได้ คลิกเพื่อดูรายละเอียด",
+  "goToLook":"ไปตรวจสอบ",
+  "needBuyOrderHandle":"กรุณาไปกดยืนยันตามข้อเสนอคำสั่งซื้อ",
+  "needSellOrderHandle":"กรุณาไปกดยืนยันตามข้อเสนอสินค้าที่คุณวางขาย",
+  "buyOrderWaitPay":"สินค้าที่ซื้อรอการชำระเงิน",
+  "buyOrderWaitPayDesc":"คุณมีรายการที่ต้องชำระเงิน โปรดไปที่การชำระเงิน",
+  "needGuardConfirmDesc":"คุณมีธุรกรรมที่รอการยืนยัน Steam Guard"
 }

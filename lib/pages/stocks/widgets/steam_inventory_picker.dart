@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
-import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/events/hidden_overlay_event.dart';
 import 'package:cs2go_app/events/offline_selling_event.dart';
@@ -426,7 +425,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     return SteamStockSelectable(
       data: item,
       initValue: _pocket.include(item),
-      willConfirm: (select) {
+      selectResolver: (select) {
         if (item.locking) {
           toastInfo(S.current.goodsCDing);
           return false;
