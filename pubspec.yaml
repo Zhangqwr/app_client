@@ -22,7 +22,6 @@ dependencies:
     sdk: flutter
   flutter_localizations: # 国际化
     sdk: flutter
-  sentry_flutter: ^6.5.1
   provider: ^6.0.1  # 状态管理
   event_bus: ^2.0.0 # 通知管理
   flutter_screenutil: ^5.1.1 # 屏幕适配
@@ -43,7 +42,6 @@ dependencies:
   sprintf: ^6.0.0
   common_utils: ^2.0.2
   keyboard_actions: ^4.0.0 # 键盘上边增加工具栏
-  sentry: ^6.0.1
   oktoast: ^3.0.0
   easy_dialog: ^1.0.5
   logging: ^1.0.1
@@ -131,6 +129,7 @@ dependencies:
   firebase_core: ^1.18.0
   firebase_messaging: ^11.4.2
   flutter_local_notifications: 9.6.1
+  firebase_crashlytics: ^2.8.2
 
 dependency_overrides:
 #  decimal: 1.5.0
@@ -139,7 +138,6 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
 
-  sentry_dart_plugin: ^1.0.0-beta.1
   auto_route_generator:
   #  analyzer: ^1.4.0
   flutter_lints:
@@ -216,10 +214,3 @@ flutter_icons:
   adaptive_icon_background: "asset/images/ic_launcher/android_adaptive_icon_background.png"
   # 前景图主体内容保持在50%以内比较好
   adaptive_icon_foreground: "asset/images/ic_launcher/android_adaptive_icon_foreground.png"
-
-sentry:
-  upload_native_symbols: true
-  project: "cs2go"
-  org: "topgamers"
-  auth_token: "0dd31216fed44a8d89973acbcf039a2bf406df2679ad40648a730245f4d01c4d"
-  log_level: "info"

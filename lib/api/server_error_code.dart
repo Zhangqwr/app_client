@@ -45,6 +45,9 @@ abstract class ServerErrorCode {
   /// steam api key 错误
   static int invalidSteamApiKey = 30006;
 
+  /// steam 3 大项信息是否完整
+  static int invalidSteamInfo = 10009;
+
   /// 购买失败：商品不存在
   static int marketNotExist = 31001;
 
