@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/events/tabbar_select_change_event.dart';
+import 'package:cs2go_app/firebase/crash.dart';
 import 'package:cs2go_app/firebase/firebase_messaging_receiver.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -127,12 +128,16 @@ class _RootTabsPageState extends State<RootTabsPage>
     }
     _updateUserData();
     checkIfNeedsUpdateUserPushToken(null);
+    bindCrashUserIdentifier(data.account.id.toString());
+    bindCrashUserNickName(data.account.nickname);
   }
 
   @override
   onUserLogout() {
     context.read<UserModel>().updateUserRelationData();
     context.read<UserModel>().clearUnreadMessage();
+    bindCrashUserIdentifier(null);
+    bindCrashUserNickName(null);
   }
 
   @override

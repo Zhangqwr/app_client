@@ -2,12 +2,12 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:cs2go_app/api/cookie_jar.dart';
+import 'package:cs2go_app/firebase/crash.dart';
 import 'package:cs2go_app/firebase/setup.dart';
 import 'package:cs2go_app/pages/app_main/my_app.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/http_proxy.dart';
-import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:rangers_applog_flutter_plugin/rangers_applog_flutter_plugin.dart';
@@ -15,20 +15,19 @@ import 'package:sp_util/sp_util.dart';
 import 'package:system_proxy/system_proxy.dart';
 
 void main() async {
-  await _beforeRunApp();
   runZonedGuarded<Future<void>>(() async {
-    FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
+    await _beforeRunApp();
     runApp(const MyApp());
-  }, (error, stack) {
-    FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
-  });
-  _afterRunApp();
+    _afterRunApp();
+  }, onZoneError);
 }
 
 /// 启动app之前的必要初始化工作。注意：
 /// 1. 不要使用Api接口
 Future<void> _beforeRunApp() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await initFirebase();
+  listenFlutterError();
   try {
     // 初始化SDK
     String appId = '340133'; // appId
@@ -66,8 +65,6 @@ Future<void> _beforeRunApp() async {
         statusBarIconBrightness: Brightness.dark);
     SystemChrome.setSystemUIOverlayStyle(style);
   }
-
-  await initFirebase();
 }
 
 _afterRunApp() async {}
