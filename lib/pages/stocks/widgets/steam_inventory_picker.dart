@@ -424,6 +424,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     SteamInventoryWrapper item = _model.list[index];
     return SteamStockSelectable(
       data: item,
+      usable: !item.selling && !item.locking && !item.unavailable,
       initValue: _pocket.include(item),
       selectResolver: (select) {
         if (item.locking) {
