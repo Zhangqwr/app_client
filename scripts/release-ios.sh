@@ -32,10 +32,10 @@ case $MODE in
     ;;
 esac
 
-XCONFIGURATION="Debug-develop"
+XCONFIGURATION="Release-develop"
 case $MODE in
   "preRelease")
-  XCONFIGURATION="Debug-staging"
+  XCONFIGURATION="Release-staging"
     ;;
   "release")
   XCONFIGURATION="Release-production"
