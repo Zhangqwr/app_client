@@ -106,8 +106,8 @@
 			children = (
 				3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */,
 				9740EEB21CF90195004384FC /* Develop.xcconfig */,
-				7AFA3C8E1D35360C0083082E /* Release.xcconfig */,
 				5E3F7D042861B8C800388AD6 /* Staging.xcconfig */,
+				7AFA3C8E1D35360C0083082E /* Release.xcconfig */,
 				9740EEB31CF90195004384FC /* Generated.xcconfig */,
 			);
 			name = Flutter;

@@ -2,7 +2,15 @@
 #include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.profile-production.xcconfig"
 #include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.release-production.xcconfig"
 #include "Generated.xcconfig"
+
 PRODUCT_BUNDLE_IDENTIFIER = com.cs2go.thai
 PRODUCT_BUNDLE_NAME = CS2GO
+
 FIREBASE_CONFIG_FILENAME = firebase_app_id_file
 UPLOAD_SYMBOL_TO_FIREBASE = 1
+
+FACEBOOK_SCHEME = fb667829541104258
+FACEBOOK_APP_ID = 667829541104258
+FACEBOOK_CLIENT_TOKEN = 52c9f9ef7c534891c3d0db27fbadd98d
+FACEBOOK_DISPLAY_NAME = cs2go
+
