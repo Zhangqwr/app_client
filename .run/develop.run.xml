@@ -1,6 +1,6 @@
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="develop" type="FlutterRunConfigurationType" factoryName="Flutter">
-    <option name="additionalArgs" value="--flavor develop --debug" />
+    <option name="additionalArgs" value="--dart-define=DART_DEFINE_APP_ENV=debug" />
     <option name="buildFlavor" value="develop" />
     <option name="filePath" value="$PROJECT_DIR$/lib/main.dart" />
     <method v="2" />

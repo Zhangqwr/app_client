@@ -82,7 +82,7 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
   final bool selected;
 
   /// 是否可用，不可用的图片会变黑，文字会变半透明
-  final bool usable = true;
+  final bool usable;
 
   /// 是否允许显示正在售卖、冷却的标志
   final bool enableStatusTag;
@@ -107,6 +107,7 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
     required this.data,
     this.enableStatusTag = true,
     this.selected = false,
+    required this.usable,
   }) : super(key: key);
 
   @override
@@ -273,6 +274,7 @@ typedef SteamStockSelectableConfirm = Function(bool value);
 class SteamStockSelectable extends StatefulWidget {
   final SteamStockData data;
   final bool initValue;
+  final bool usable;
 
   /// 是否允许显示正在售卖的标志
   final bool enableSellingMarker;
@@ -282,6 +284,7 @@ class SteamStockSelectable extends StatefulWidget {
   const SteamStockSelectable({
     Key? key,
     required this.data,
+    required this.usable,
     this.onValueChange,
     this.initValue = false,
     this.selectResolver,
@@ -314,6 +317,7 @@ class _SteamStockSelectableState extends State<SteamStockSelectable> {
         data: widget.data,
         enableStatusTag: widget.enableSellingMarker,
         selected: _selected,
+        usable: widget.usable,
       ),
       onTap: () {
         bool value = !_selected;
