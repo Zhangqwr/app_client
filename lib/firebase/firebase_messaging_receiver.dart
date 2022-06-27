@@ -90,7 +90,8 @@ mixin FirebaseMessagingReceiver<T extends StatefulWidget> on State<T> {
   /// 更新用户的推送token
   /// 若 [token] 为空，会从FirebaseMessaging拉取最新的
   checkIfNeedsUpdateUserPushToken(String? token) async {
-    if (!defaultUserModel.login() || defaultUserModel.user?.fcmToken == token) {
+    if (!defaultUserModel.login() ||
+        (token != null && defaultUserModel.user?.fcmToken == token)) {
       return;
     }
     String? uploadToken = token;
@@ -112,7 +113,7 @@ mixin FirebaseMessagingReceiver<T extends StatefulWidget> on State<T> {
           .modifyFCMToken(fcmToken: uploadToken);
       if (resp.data!.code == 0) {
         EventTracker.unifiedReporting(
-            "fetch_fcm_token_success", {"token": token});
+            "fetch_fcm_token_success", {"token": uploadToken});
       } else {
         EventTracker.unifiedReporting("fetch_fcm_token_fail",
             {"error": resp.data!.msg, "phase": "server"});
