@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/firebase/messaging_decoder.dart';
 import 'package:cs2go_app/firebase/setup.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/browser/message_handler/page_switcher.dart';
@@ -12,7 +13,9 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 mixin FirebaseMessagingReceiver<T extends StatefulWidget> on State<T> {
   StreamSubscription<dynamic>? _foregroundSubscription;
-  StreamSubscription<dynamic>? _openAppSubscription;
+  StreamSubscription<dynamic>? _tokenRefreshSubscription;
+  StreamSubscription<dynamic>? _firebaseMessagingTapSubscription;
+  StreamSubscription<dynamic>? _localMessagingTapSubscription;
 
   @override
   void initState() {
@@ -22,7 +25,9 @@ mixin FirebaseMessagingReceiver<T extends StatefulWidget> on State<T> {
 
   void dispose() {
     _foregroundSubscription?.cancel();
-    _openAppSubscription?.cancel();
+    _firebaseMessagingTapSubscription?.cancel();
+    _tokenRefreshSubscription?.cancel();
+    _localMessagingTapSubscription?.cancel();
     super.dispose();
   }
 
@@ -62,29 +67,37 @@ mixin FirebaseMessagingReceiver<T extends StatefulWidget> on State<T> {
             android: AndroidNotificationDetails(
               androidNotificationChannel!.id,
               androidNotificationChannel!.name,
+              channelDescription: androidNotificationChannel!.description,
               icon: '@mipmap/launcher_icon',
             ),
           ),
+          payload: MessagingDecoder().decode(message.data),
         );
       }
     });
 
-    _openAppSubscription =
+    /// firebase_messaging 框架点击推送回调
+    _firebaseMessagingTapSubscription =
         FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
-      handleMessage(message);
+      handleMessage(MessagingDecoder().decode(message.data));
     });
 
-    FirebaseMessaging.instance.onTokenRefresh.listen((event) {
+    /// Android依赖的前台推送
+    _localMessagingTapSubscription = selectNotificationSubject.listen((value) {
+      handleMessage(value);
+    });
+
+    _tokenRefreshSubscription =
+        FirebaseMessaging.instance.onTokenRefresh.listen((event) {
       checkIfNeedsUpdateUserPushToken(event);
     });
   }
 
-  handleMessage(RemoteMessage message) {
-    final action = message.data['action'] as String?;
-    if (action == null) {
+  handleMessage(String? message) {
+    if (message == null) {
       return;
     }
-    PageSwitcher(context).switchByStringMessage(action);
+    PageSwitcher(context).switchByStringMessage(message);
   }
 
   /// 更新用户的推送token

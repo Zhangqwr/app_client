@@ -17,7 +17,6 @@ import 'package:cs2go_app/routes/app_router.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_router_observer.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -64,21 +63,6 @@ class _MyAppState extends State<MyApp> {
 
     _rebootSubscription = eventBusUtil.on<RebootAppEvent>((event) async {
       restartApp();
-    });
-    FirebaseMessaging.instance
-        .getInitialMessage()
-        .then((RemoteMessage? message) {
-      if (message != null) {
-        Log.d('getInitialMessage: ${message.data}');
-      }
-    });
-
-    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-      Log.d('onMessage: ${message.data}');
-    });
-
-    FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
-      Log.d('onMessageOpenedApp: ${message.data}');
     });
   }
 
