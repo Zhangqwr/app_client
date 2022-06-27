@@ -352,6 +352,9 @@ class _SellingStockPageState extends State<SellingStockPage>
     SellingInventory item = _model.list[index];
     return SteamStockSelectable(
       data: item,
+
+      /// 正在售卖的都是可用的
+      usable: true,
       enableSellingMarker: false,
       initValue: _pocket.include(item),
       onValueChange: (value) {

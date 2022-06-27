@@ -31,7 +31,7 @@
 			<string>Facebook</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>fb667829541104258</string>
+				<string>$(FACEBOOK_SCHEME)</string>
 			</array>
 		</dict>
 		<dict>
@@ -56,11 +56,13 @@
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>FacebookAppID</key>
-	<string>667829541104258</string>
+	<string>$(FACEBOOK_APP_ID)</string>
 	<key>FacebookClientToken</key>
-	<string>52c9f9ef7c534891c3d0db27fbadd98d</string>
+	<string>$(FACEBOOK_CLIENT_TOKEN)</string>
+	<key>LSApplicationCategoryType</key>
+	<string></string>
 	<key>FacebookDisplayName</key>
-	<string>cs2go</string>
+	<string>$(FACEBOOK_DISPLAY_NAME)</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>fbauth2</string>

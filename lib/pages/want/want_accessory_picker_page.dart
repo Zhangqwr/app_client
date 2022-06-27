@@ -178,6 +178,7 @@ Widget buildNode(BuildContext context, WantAccessoryPickerItemModel item) {
         SteamStock(
           data: item,
           enableStatusTag: false,
+          usable: !item.selling && !item.locking && !item.unavailable,
         ),
       ],
     ),
