@@ -24,4 +24,6 @@ case $MODE in
 esac
 
 echo "running env => build: $BUILD, DART_DEFINE_APP_ENV: $MODE, flavor: $FLAVOR"
-flutter build apk --$BUILD --flavor $FLAVOR --dart-define=DART_DEFINE_APP_ENV="$MODE"
+#flutter build apk --$BUILD --flavor $FLAVOR --dart-define=DART_DEFINE_APP_ENV="$MODE"
+flutter build appbundle --dart-define=DART_DEFINE_APP_ENV=release
+flutter build appbundle --flavor production --dart-define=DART_DEFINE_APP_ENV=release
