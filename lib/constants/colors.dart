@@ -137,7 +137,7 @@ class AppColors {
   static const Color dividingLine = Color(0xFF3E4058);
 
   // 浅灰色分割线
-  static const Color dividingGrayLine = Color(0xFFF1F1F5);
+  static const Color dividingGrayLine = Color(0xFFE5E5E5);
 
   static const Color tradingSplit = Color(0xFF212234);
 
