@@ -179,6 +179,69 @@ class _MyselfState extends State<Myself> {
 
   @override
   Widget build(BuildContext context) {
+    return Scaffold(
+      body: Consumer<UserModel?>(
+        builder: (context, model, child) {
+          return CustomScrollView(
+            slivers: <Widget>[
+              _buildSliverAppBar(context),
+              ...buildAllComponents()
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  /// 创建头部组件
+  Widget _buildSliverAppBar(BuildContext context) {
+    double toolBarHeight = navBarHeight(context);
+    double navHeight = toolBarHeight + duPaddingTop(context);
+    double headerContentHeight = avatarHeight + walletHeight;
+
+    return SliverAppBar(
+      toolbarHeight: toolBarHeight,
+      expandedHeight: toolBarHeight + headerContentHeight,
+      actions: [
+        buildAppBarActionSet(context),
+        const SizedBox(
+          width: 5,
+        ),
+        buildAppBarActionBtnMessage(context),
+      ],
+      elevation: 5,
+      pinned: true,
+      stretch: true,
+      backgroundColor: Colors.white,
+      flexibleSpace: FlexibleSpaceBar(
+        //伸展处布局
+        collapseMode: CollapseMode.pin, //视差效果
+        stretchModes: const [StretchMode.zoomBackground],
+        background: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Color(0xFFFFDFCF), Color(0xFFF6F7FA)]),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              Container(
+                color: Colors.transparent,
+                height: navHeight,
+              ),
+              buildBaseInfoWidget(context),
+              buildWalletWidget(context)
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// 创建全部菜单
+  List<Widget> buildAllComponents() {
     List<Widget> components = [];
 
     for (int i = 0; i < groupMenus.length; i++) {
@@ -231,63 +294,7 @@ class _MyselfState extends State<Myself> {
         ),
       ));
     }
-
-    return Scaffold(
-      body: Consumer<UserModel?>(
-        builder: (context, model, child) {
-          return CustomScrollView(
-            slivers: <Widget>[_buildSliverAppBar(context), ...components],
-          );
-        },
-      ),
-    );
-  }
-
-  /// 创建头部组件
-  Widget _buildSliverAppBar(BuildContext context) {
-    double toolBarHeight = navBarHeight(context);
-    double navHeight = toolBarHeight + duPaddingTop(context);
-    double headerContentHeight = avatarHeight + walletHeight;
-
-    return SliverAppBar(
-      toolbarHeight: toolBarHeight,
-      expandedHeight: toolBarHeight + headerContentHeight,
-      actions: [
-        buildAppBarActionSet(context),
-        const SizedBox(
-          width: 5,
-        ),
-        buildAppBarActionBtnMessage(context),
-      ],
-      elevation: 5,
-      pinned: true,
-      stretch: true,
-      backgroundColor: Colors.white,
-      flexibleSpace: FlexibleSpaceBar(
-        //伸展处布局
-        collapseMode: CollapseMode.pin, //视差效果
-        stretchModes: const [StretchMode.zoomBackground],
-        background: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [Color(0xFFFFDFCF), Color(0xFFF6F7FA)]),
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              Container(
-                color: Colors.transparent,
-                height: navHeight,
-              ),
-              buildBaseInfoWidget(context),
-              buildWalletWidget(context)
-            ],
-          ),
-        ),
-      ),
-    );
+    return components;
   }
 
   /// 创建用户基本信息视图。包含头像、昵称
