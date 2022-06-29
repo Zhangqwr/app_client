@@ -40,7 +40,9 @@ List<SingleChildWidget> providersConfig = [
 ];
 
 class MyApp extends StatefulWidget {
-  const MyApp({Key? key}) : super(key: key);
+  const MyApp({Key? key, this.routePath}) : super(key: key);
+
+  final String? routePath;
 
   @override
   _MyAppState createState() => _MyAppState();
@@ -64,6 +66,10 @@ class _MyAppState extends State<MyApp> {
     _rebootSubscription = eventBusUtil.on<RebootAppEvent>((event) async {
       restartApp();
     });
+
+    if (widget.routePath != null) {
+      appRouter.pushNamed(widget.routePath!);
+    }
   }
 
   void restartApp() {

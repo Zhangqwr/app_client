@@ -17,7 +17,9 @@ import 'package:system_proxy/system_proxy.dart';
 void main() async {
   runZonedGuarded<Future<void>>(() async {
     await _beforeRunApp();
-    runApp(const MyApp());
+    runApp(const MyApp(
+        // routePath: "/private/page-switcher-test",
+        ));
     _afterRunApp();
   }, onZoneError);
 }
