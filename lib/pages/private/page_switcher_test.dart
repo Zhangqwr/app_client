@@ -7,22 +7,22 @@ class PageSwitcherTest extends StatelessWidget {
   /// 若已经复制网页生成的Model数据，直接删除下面的links变量
   final links = [
     PageSwitcherTestItem(
-      name: "系统浏览器",
+      name: "系统浏览器（已验证）",
       link:
           "cs2go://www.cs2go.com?args=%7B%22channel%22%3A%22redirect%22%2C%22action%22%3A%22window%22%2C%22params%22%3A%7B%22url%22%3A%22https%3A%2F%2Fwww.baidu.com%22%7D%7D",
     ),
     PageSwitcherTestItem(
-      name: "App内部系统浏览器",
+      name: "App内部系统浏览器（已验证）",
       link:
           "cs2go://www.cs2go.com?args=%7B%22channel%22%3A%22redirect%22%2C%22action%22%3A%22embed%22%2C%22params%22%3A%7B%22url%22%3A%22https%3A%2F%2Fwww.baidu.com%22%7D%7D",
     ),
     PageSwitcherTestItem(
-      name: "打开支付宝",
+      name: "打开支付宝（已验证）",
       link:
           "cs2go://www.cs2go.com?args=%7B%22channel%22%3A%22redirect%22%2C%22action%22%3A%22system%22%2C%22params%22%3A%7B%22url%22%3A%22alipay%3A%2F%2F%22%7D%7D",
     ),
     PageSwitcherTestItem(
-      name: "添加 CS2GO Line 客服",
+      name: "添加 CS2GO Line 客服（已验证）",
       link:
           "cs2go://www.cs2go.com?args=%7B%22channel%22%3A%22redirect%22%2C%22action%22%3A%22window%22%2C%22params%22%3A%7B%22url%22%3A%22https%3A%2F%2Fline.me%2Fti%2Fp%2FoQJ343JxY5%22%7D%7D",
     ),
@@ -60,6 +60,11 @@ class PageSwitcherTest extends StatelessWidget {
       name: "登录界面（已验证）",
       link:
           "cs2go://www.cs2go.com?args=%7B%22channel%22%3A%22pages%22%2C%22action%22%3A%22push%22%2C%22params%22%3A%7B%22path%22%3A%22%2Flogin%22%7D%7D",
+    ),
+    PageSwitcherTestItem(
+      name: "商城页（已验证）",
+      link:
+          "cs2go://www.cs2go.com?args=%7B%22channel%22%3A%22pages%22%2C%22action%22%3A%22tab%22%2C%22params%22%3A%7B%22tab%22%3A%22root-tabs-mall%22%7D%7D",
     ),
   ];
   @override
