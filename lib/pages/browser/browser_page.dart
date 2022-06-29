@@ -97,7 +97,7 @@ class _BrowserPageState extends State<BrowserPage>
   final _webViewController = Completer<WebViewController>();
 
   late final Widget _cachedBrowser = BrowserWidget(
-    url: "http://192.168.203.205:4399/tests/device-info",
+    url: widget.url,
     listener: listener,
     webViewController: _webViewController,
     dependencyProvider: BrowserDependencyProvider.reverseChain([
