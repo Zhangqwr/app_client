@@ -6,6 +6,7 @@ import 'package:cs2go_app/firebase/crash.dart';
 import 'package:cs2go_app/firebase/setup.dart';
 import 'package:cs2go_app/pages/app_main/my_app.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
+import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/http_proxy.dart';
 import 'package:flutter/material.dart';
@@ -56,6 +57,8 @@ Future<void> _beforeRunApp() async {
   await MyCookie.initialize();
   // 2. 多语言
   await currentLocale.initDefaultSetting();
+  // 3. 全局配置
+  await GlobalStore.initialize();
 
   /// 不需要io的
   // 1. 屏幕适配

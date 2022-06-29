@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:package_info/package_info.dart';
 
 class GlobalStore extends ChangeNotifier {
+  // 应用程序元数据
+  PackageInfo? packageInfo;
   bool _grayTheme = false;
 
   /// 是否显示灰度模式主题，true为灰度, false显示原有主题颜色
@@ -12,4 +15,16 @@ class GlobalStore extends ChangeNotifier {
 
   /// 是否是灰度模式(一般特殊纪念日使用)
   bool get getGrayTheme => _grayTheme;
+
+  // 初始化一些固定信息
+  static Future<void> initialize() async {
+    if (defaultGlobalStore.packageInfo != null) {
+      return;
+    }
+    PackageInfo packageInfo = await PackageInfo.fromPlatform();
+    defaultGlobalStore.packageInfo = packageInfo;
+    return;
+  }
 }
+
+late final GlobalStore defaultGlobalStore = GlobalStore();

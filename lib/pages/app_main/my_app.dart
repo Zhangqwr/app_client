@@ -26,7 +26,7 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 List<SingleChildWidget> providersConfig = [
   ChangeNotifierProvider<CurrentLocale>.value(value: currentLocale),
-  ChangeNotifierProvider<GlobalStore>.value(value: GlobalStore()),
+  ChangeNotifierProvider<GlobalStore>.value(value: defaultGlobalStore),
   ChangeNotifierProvider<UserModel>.value(value: defaultUserModel),
   ChangeNotifierProvider<ThemeStore>.value(value: ThemeStore()),
   ChangeNotifierProvider<BuyPayModel>.value(value: BuyPayModel()),

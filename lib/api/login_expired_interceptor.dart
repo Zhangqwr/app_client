@@ -1,6 +1,7 @@
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
+import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/routes/app_router.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -14,17 +15,25 @@ class LoginExpiredInterceptor extends Interceptor {
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
-    // 接口赋值语言字段
-    final local = currentLocale.value;
-    if (local != null) {
-      var languageCode = local.languageCode;
-      if (languageCode == 'th') {
-        languageCode = 'thai';
+    try {
+      // 接口赋值语言字段
+      final local = currentLocale.value;
+      if (local != null) {
+        var languageCode = local.languageCode;
+        if (languageCode == 'th') {
+          languageCode = 'thai';
+        }
+        if (languageCode.isNotEmpty) {
+          options.headers['Accept-Language'] = languageCode;
+        }
       }
-      if (languageCode.isNotEmpty) {
-        options.headers['Accept-Language'] = languageCode;
+      // 添加版本号
+      if (defaultGlobalStore.packageInfo != null) {
+        options.headers['ver'] = defaultGlobalStore.packageInfo!.version +
+            "." +
+            defaultGlobalStore.packageInfo!.buildNumber;
       }
-    }
+    } catch (_) {}
     super.onRequest(options, handler);
   }
 
