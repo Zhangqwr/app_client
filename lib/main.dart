@@ -74,6 +74,8 @@ Future<void> _beforeRunApp() async {
         statusBarIconBrightness: Brightness.dark);
     SystemChrome.setSystemUIOverlayStyle(style);
   }
+
+  await GlobalStore.initialize();
 }
 
 _afterRunApp() async {}
