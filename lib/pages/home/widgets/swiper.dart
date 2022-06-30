@@ -8,7 +8,7 @@ import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_swiper/flutter_swiper.dart';
 import 'package:flutter_swiper/flutter_swiper.dart' as swiper_ui;
-import 'package:openapi/openapi.dart' as swiper_model;
+import 'package:openapi/openapi.dart' as openapi;
 
 typedef SuggestionMarketListCallback = Function();
 
@@ -16,7 +16,7 @@ typedef SuggestionMarketListCallback = Function();
 class SwiperPage extends StatefulWidget {
   const SwiperPage({Key? key, required this.data}) : super(key: key);
 
-  final List<swiper_model.Swiper> data;
+  final List<openapi.Swiper> data;
 
   @override
   State<SwiperPage> createState() => _SwiperPageState();

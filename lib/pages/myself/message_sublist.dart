@@ -6,6 +6,7 @@ import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/pages/browser/message_handler/page_switcher.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/utils/date.dart';
@@ -109,44 +110,54 @@ class _MessageSublistPageState extends State<MessageSublistPage>
   创建单个消息item
    */
   Widget buildMessageItem(BuildContext context, MessagePush item) {
-    return Container(
-      color: AppColors.colorFFF,
-      padding: const EdgeInsets.only(
-        left: Dimens.gap16,
-        right: Dimens.gap16,
-        top: Dimens.gap20,
-        bottom: Dimens.gap15,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Badge(
-            showBadge: item.isRead != null ? !item.isRead! : false,
-            toAnimate: false,
-            elevation: 0,
-            shape: BadgeShape.square,
-            borderRadius: BorderRadius.circular(9),
-            position: BadgePosition.topEnd(top: 0, end: -5),
-            padding: const EdgeInsets.all(3),
-            child: Text(
-              item.title ?? '',
-              style: TextStyle(
-                  color: AppColors.color333,
-                  fontSize: 30.customFit,
-                  fontWeight: fontWeightBold),
+    return GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      onTap: () {
+        if (item.jumpTo != null) {
+          PageSwitcher(context).switchByStringMessage(item.jumpTo!);
+        }
+      },
+      child: Container(
+        color: AppColors.colorFFF,
+        padding: const EdgeInsets.only(
+          left: Dimens.gap16,
+          right: Dimens.gap16,
+          top: Dimens.gap20,
+          bottom: Dimens.gap15,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Badge(
+              showBadge: item.isRead != null ? !item.isRead! : false,
+              toAnimate: false,
+              elevation: 0,
+              shape: BadgeShape.square,
+              borderRadius: BorderRadius.circular(9),
+              position: BadgePosition.topEnd(top: 0, end: -5),
+              padding: const EdgeInsets.all(3),
+              child: Text(
+                item.title ?? '',
+                style: TextStyle(
+                    color: AppColors.color333,
+                    fontSize: 30.customFit,
+                    fontWeight: fontWeightBold),
+              ),
             ),
-          ),
-          Gaps.vGap8,
-          Text(
-            item.content ?? '',
-            style: TextStyle(color: AppColors.color666, fontSize: 26.customFit),
-          ),
-          Gaps.vGap8,
-          Text(
-            item.createTime.formattedByYYYYMMDDHHMM,
-            style: TextStyle(color: AppColors.color999, fontSize: 20.customFit),
-          ),
-        ],
+            Gaps.vGap8,
+            Text(
+              item.content ?? '',
+              style:
+                  TextStyle(color: AppColors.color666, fontSize: 26.customFit),
+            ),
+            Gaps.vGap8,
+            Text(
+              item.createTime.formattedByYYYYMMDDHHMM,
+              style:
+                  TextStyle(color: AppColors.color999, fontSize: 20.customFit),
+            ),
+          ],
+        ),
       ),
     );
   }

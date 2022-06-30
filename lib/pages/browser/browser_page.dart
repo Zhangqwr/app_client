@@ -11,11 +11,14 @@ import 'package:cs2go_app/pages/browser/dependency_provider/app_version_provider
 import 'package:cs2go_app/pages/browser/dependency_provider/language_code_provider.dart';
 import 'package:cs2go_app/pages/browser/dependency_provider/token_provider.dart';
 import 'package:cs2go_app/pages/browser/listeners/document_title_fetcher.dart';
+import 'package:cs2go_app/pages/browser/listeners/user_agent_modifier.dart';
 import 'package:cs2go_app/pages/browser/message_handler/a_test_handler.dart';
 import 'package:cs2go_app/pages/browser/message_handler/open_share_handler.dart';
 import 'package:cs2go_app/pages/browser/message_handler/page_pop_handler.dart';
 import 'package:cs2go_app/pages/browser/message_handler/page_push_handler.dart';
 import 'package:cs2go_app/pages/browser/message_handler/page_tab_handler.dart';
+import 'package:cs2go_app/pages/browser/message_handler/redirect_handler.dart';
+import 'package:cs2go_app/pages/browser/message_handler/update_document_title_handler.dart';
 import 'package:cs2go_app/pages/browser/message_handler/user_info_handler.dart';
 import 'package:cs2go_app/pages/browser/mixin/dynamic_token_mixin.dart';
 import 'package:cs2go_app/pages/login/model/login_data.dart';
@@ -23,9 +26,6 @@ import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/widgets/browser/browser_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
-
-import 'listeners/user_agent_modifier.dart';
-import 'message_handler/update_document_title_handler.dart';
 
 class BrowserPage extends StatefulWidget with AppbarBuilder {
   const BrowserPage({
@@ -119,6 +119,12 @@ class _BrowserPageState extends State<BrowserPage>
           _bridge.parseJavascriptMessage(message);
         },
       ),
+      JavascriptChannel(
+        name: "redirect",
+        onMessageReceived: (message) {
+          _bridge.parseJavascriptMessage(message);
+        },
+      ),
     },
   );
 
@@ -161,6 +167,7 @@ class _BrowserPageState extends State<BrowserPage>
     _bridge.addMessageHandler(PageCloseHandler(context: context));
     _bridge.addMessageHandler(PageTabHandler(context: context));
     _bridge.addMessageHandler(PagePushHandler(context: context));
+    _bridge.addMessageHandler(RedirectHandler(context: context));
     _bridge.addMessageHandler(OpenShareHandler(context: context));
     _bridge.addMessageHandler(UpdateDocumentTitleHandler(_updateTitle));
   }

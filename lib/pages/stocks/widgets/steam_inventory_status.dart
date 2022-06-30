@@ -22,8 +22,9 @@ class SteamInventoryStatus extends StatelessWidget {
     switch (type) {
       case SteamInventoryStatusType.unavailable:
         return IconFont(
-          IconNames.icon_prohibit,
+          IconNames.icon_jinzhi,
           size: 15,
+          color: "#F43040",
         );
       case SteamInventoryStatusType.selling:
         return IconFont(

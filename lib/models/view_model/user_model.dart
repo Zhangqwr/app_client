@@ -321,6 +321,7 @@ class UserModel extends ChangeNotifier {
   /// 未读消息数量
   int get unreadMessageCount => _unreadMessageCount;
   int _unreadMessageCount = 0;
+
   updateUnreadMessage() async {
     if (_user == null) {
       return;
@@ -385,8 +386,12 @@ extension UserModelSteamMsg on UserModel {
 
   /// Steam信息是否完整（交易链接有效、API KEY有效、库存公开状态有效）
   bool get steamMsgIsPerfect {
-    return defaultUserModel.steamTradeUrlIsEffective &&
-        defaultUserModel.steamApiKeyIsEffective &&
-        defaultUserModel.steamInventoryVisibilityIsEffective;
+    if (defaultUserModel.login()) {
+      return defaultUserModel.steamTradeUrlIsEffective &&
+          defaultUserModel.steamApiKeyIsEffective &&
+          defaultUserModel.steamInventoryVisibilityIsEffective;
+    }
+    // 未登录，不显示steam状态
+    return true;
   }
 }
