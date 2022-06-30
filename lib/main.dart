@@ -81,6 +81,4 @@ setupOverlayStyle() {
         statusBarIconBrightness: Brightness.dark);
     SystemChrome.setSystemUIOverlayStyle(style);
   }
-
-  await GlobalStore.initialize();
 }
