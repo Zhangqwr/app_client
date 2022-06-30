@@ -13,7 +13,7 @@ class PushTokenInterceptor extends Interceptor {
       try {
         if (defaultGlobalStore.pushToken != null &&
             whiteList.contains(options.uri.path)) {
-          options.headers['fcm_token'] = defaultGlobalStore.pushToken!;
+          options.headers['fcm'] = defaultGlobalStore.pushToken!;
         }
       } catch (_) {}
       super.onRequest(options, handler);

@@ -30,11 +30,11 @@ class GlobalStore extends ChangeNotifier {
     }
     if (defaultGlobalStore.pushToken == null) {
       try {
-        defaultGlobalStore.pushToken =
-            await FirebaseMessaging.instance.getToken();
+        FirebaseMessaging.instance
+            .getToken()
+            .then((value) => defaultGlobalStore.pushToken = value);
       } catch (_) {}
     }
-    return;
   }
 }
 
