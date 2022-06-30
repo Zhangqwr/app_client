@@ -45,6 +45,8 @@ class SteamInventoryForCover implements AccessoryCoverData {
 class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
   final SteamInventory base;
   SteamInventoryExt? ext;
+
+  /// 让每个item显示的固定价格。供应流程，选择库存时，显示该饰品的售出价格
   final num? fixedPrice;
 
   SteamInventoryWrapper({
@@ -66,8 +68,7 @@ class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
 
   @override
   double get price =>
-      fixedPrice?.toDouble() ??
-      (base.estimatePrice ?? base.localReferencePrice).toDouble();
+      fixedPrice?.toDouble() ?? base.localReferencePrice.toDouble();
 
   @override
   String get currency => base.currencyLocal;
