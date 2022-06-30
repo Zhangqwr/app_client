@@ -129,7 +129,6 @@ class _RootTabsPageState extends State<RootTabsPage>
       context.router.push(const SteamInfoPageRoute());
     }
     _updateUserData();
-    checkIfNeedsUpdateUserPushToken(null);
     bindCrashUserIdentifier(data.account.id.toString());
     bindCrashUserNickName(data.account.nickname);
   }
