@@ -8,6 +8,8 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
+import '../api/api.dart';
+
 mixin FirebaseMessagingReceiver<T extends StatefulWidget> on State<T> {
   StreamSubscription<dynamic>? _foregroundSubscription;
   StreamSubscription<dynamic>? _tokenRefreshSubscription;
@@ -85,9 +87,13 @@ mixin FirebaseMessagingReceiver<T extends StatefulWidget> on State<T> {
     });
 
     _tokenRefreshSubscription =
-        FirebaseMessaging.instance.onTokenRefresh.listen((event) {
+        FirebaseMessaging.instance.onTokenRefresh.listen((event) async {
       defaultGlobalStore.pushToken = event;
-    });
+        await BaseNetWork.instance.openapi
+            .getAccountApi()
+            .modifyFCMToken(fcmToken: event);
+      }
+    );
   }
 
   handleMessage(String? message) {
