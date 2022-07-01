@@ -29,11 +29,21 @@ class GlobalStore extends ChangeNotifier {
       } catch (_) {}
     }
     if (defaultGlobalStore.pushToken == null) {
-      try {
-        FirebaseMessaging.instance
-            .getToken()
-            .then((value) => defaultGlobalStore.pushToken = value);
-      } catch (_) {}
+      refreshPushTokenIfNeeds();
+    }
+  }
+
+  /// 刷新推送token
+  static Future<bool> refreshPushTokenIfNeeds() async {
+    if (defaultGlobalStore.pushToken != null) {
+      return true;
+    }
+    try {
+      final token = await FirebaseMessaging.instance.getToken();
+      defaultGlobalStore.pushToken = token;
+      return true;
+    } catch (_) {
+      return false;
     }
   }
 }
