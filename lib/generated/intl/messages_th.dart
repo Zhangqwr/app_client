@@ -116,6 +116,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "bankCard": MessageLookupByLibrary.simpleMessage("บัตรธนาคาร"),
         "bankCardNumber":
             MessageLookupByLibrary.simpleMessage("หมายเลขบัตรธนาคาร"),
+        "bankcardNumberError": MessageLookupByLibrary.simpleMessage(
+            "รูปแบบหมายเลขบัตรธนาคารผิดพลาด"),
         "bindPhoneNumber":
             MessageLookupByLibrary.simpleMessage("ผูกเบอร์มือถือ"),
         "bindPhoneNumberError":
