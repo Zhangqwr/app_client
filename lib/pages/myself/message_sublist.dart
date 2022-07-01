@@ -6,25 +6,36 @@ import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/browser/message_handler/page_switcher.dart';
+import 'package:cs2go_app/pages/myself/model/mutable_message.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:openapi/openapi.dart';
+import 'package:provider/provider.dart';
 
 /*
 消息列表Model（通过类型区分不同类型通知）
  */
-class MessageSublistModel extends ViewStateRefreshListModel<MessagePush> {
+class MessageSublistModel extends ViewStateRefreshListModel<MutableMessage> {
+  readMessageById(int id) {
+    list.where((element) => element.base.id == id).forEach((element) {
+      element.isRead = true;
+    });
+    notifyListeners();
+  }
+
   @override
-  Future<List<MessagePush>> loadData({int pageNum = 1}) async {
+  Future<List<MutableMessage>> loadData({int pageNum = 1}) async {
     final api = BaseNetWork.instance.openapi.getMeApi();
     final resp = await api.messages(page: pageNum, size: pageSize);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
-      return resp.data!.items.asList();
+      return resp.data!.items
+          .map((p0) => MutableMessage(p0))
+          .toList(growable: false);
     }
     return [];
   }
@@ -109,13 +120,15 @@ class _MessageSublistPageState extends State<MessageSublistPage>
   /*
   创建单个消息item
    */
-  Widget buildMessageItem(BuildContext context, MessagePush item) {
+  Widget buildMessageItem(BuildContext context, MutableMessage item) {
     return GestureDetector(
       behavior: HitTestBehavior.translucent,
-      onTap: () {
-        if (item.jumpTo != null) {
-          PageSwitcher(context).switchByStringMessage(item.jumpTo!);
+      onTap: () async {
+        if (item.base.jumpTo != null) {
+          PageSwitcher(context).switchByStringMessage(item.base.jumpTo!);
         }
+        await context.read<UserModel>().readMessageByIds([item.base.id]);
+        model.readMessageById(item.base.id);
       },
       child: Container(
         color: AppColors.colorFFF,
@@ -129,7 +142,7 @@ class _MessageSublistPageState extends State<MessageSublistPage>
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Badge(
-              showBadge: item.isRead != null ? !item.isRead! : false,
+              showBadge: !item.isRead,
               toAnimate: false,
               elevation: 0,
               shape: BadgeShape.square,
@@ -137,7 +150,7 @@ class _MessageSublistPageState extends State<MessageSublistPage>
               position: BadgePosition.topEnd(top: 0, end: -5),
               padding: const EdgeInsets.all(3),
               child: Text(
-                item.title ?? '',
+                item.base.title ?? '',
                 style: TextStyle(
                     color: AppColors.color333,
                     fontSize: 30.customFit,
@@ -146,13 +159,13 @@ class _MessageSublistPageState extends State<MessageSublistPage>
             ),
             Gaps.vGap8,
             Text(
-              item.content ?? '',
+              item.base.content ?? '',
               style:
                   TextStyle(color: AppColors.color666, fontSize: 26.customFit),
             ),
             Gaps.vGap8,
             Text(
-              item.createTime.formattedByYYYYMMDDHHMM,
+              item.base.createTime.formattedByYYYYMMDDHHMM,
               style:
                   TextStyle(color: AppColors.color999, fontSize: 20.customFit),
             ),

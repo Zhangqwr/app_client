@@ -1,9 +1,13 @@
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info/package_info.dart';
 
 class GlobalStore extends ChangeNotifier {
   // 应用程序元数据
   PackageInfo? packageInfo;
+
+  ///
+  String? pushToken;
   bool _grayTheme = false;
 
   /// 是否显示灰度模式主题，true为灰度, false显示原有主题颜色
@@ -18,12 +22,19 @@ class GlobalStore extends ChangeNotifier {
 
   // 初始化一些固定信息
   static Future<void> initialize() async {
-    if (defaultGlobalStore.packageInfo != null) {
-      return;
+    if (defaultGlobalStore.packageInfo == null) {
+      try {
+        PackageInfo packageInfo = await PackageInfo.fromPlatform();
+        defaultGlobalStore.packageInfo = packageInfo;
+      } catch (_) {}
     }
-    PackageInfo packageInfo = await PackageInfo.fromPlatform();
-    defaultGlobalStore.packageInfo = packageInfo;
-    return;
+    if (defaultGlobalStore.pushToken == null) {
+      try {
+        FirebaseMessaging.instance
+            .getToken()
+            .then((value) => defaultGlobalStore.pushToken = value);
+      } catch (_) {}
+    }
   }
 }
 

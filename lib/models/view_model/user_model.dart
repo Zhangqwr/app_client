@@ -347,6 +347,15 @@ class UserModel extends ChangeNotifier {
       }));
     } catch (_) {}
   }
+
+  readMessageByIds(List<int> ids) async {
+    try {
+      await BaseNetWork.instance.openapi.getMeApi().readMessage(
+          identifiers: Identifiers((i) {
+        i.identifiers = ListBuilder<int>(ids);
+      }));
+    } catch (_) {}
+  }
 }
 
 /// 关于Steam信息的用户扩展
