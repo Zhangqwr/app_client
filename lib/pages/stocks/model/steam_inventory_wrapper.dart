@@ -96,5 +96,5 @@ class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
       base.stickerJson != null ? base.stickerJson!.toList(growable: false) : [];
 
   @override
-  DateTime? get lockEndDate => base.lockEndDate;
+  DateTime? get lockEndDate => base.banEndDate ?? base.lockEndDate;
 }
