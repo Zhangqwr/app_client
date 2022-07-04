@@ -179,7 +179,7 @@ class _ItemAppearanceState extends State<ItemAppearance> {
                       padding: const EdgeInsets.only(top: 2.0),
                       child: GetPriceShowWidget(
                         lowPrice: childIndexLowPrice,
-                        currency: 'thb',
+                        currency: widget.currency,
                         currencySize: 20.0,
                         priceSize: 22.0,
                         fontFamily: 'DINXPrice',
@@ -254,7 +254,7 @@ class _ItemAppearanceState extends State<ItemAppearance> {
                   ),
                   GetPriceShowWidget(
                     lowPrice: item.lowPrice,
-                    currency: 'thb',
+                    currency: item.localCurrency,
                     currencySize: 20.0,
                     priceSize: 22.0,
                     fontFamily: 'DINXPrice',
