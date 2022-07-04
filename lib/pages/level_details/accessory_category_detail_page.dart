@@ -404,7 +404,9 @@ class _AccessoryCategoryDetailPageState
                             fontSize: 24.customFit,
                           ),
                         ),
-                        GetPriceShowWidget(price: detailItem?.localReferencePrice, currency: detailItem!.currencyLocal),
+                        GetPriceShowWidget(
+                            price: detailItem?.localSteamPrice,
+                            currency: detailItem!.currencyLocal),
                         // getPriceShowWidget(detailItem?.localReferencePrice, detailItem!.currencyLocal),
                       ],
                     )
@@ -482,6 +484,7 @@ class _AccessoryCategoryDetailPageState
             height: 30,
             onPressed: () async {
               EventTrackerSelling.clickMallSellingWantBtn();
+
               /// 条件检查
               final checker = RequirementChecker.only(items: [
                 RequirementItem.account,

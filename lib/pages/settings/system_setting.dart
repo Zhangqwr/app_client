@@ -1,5 +1,4 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/dialogs/logout_confirm_dialog.dart';
@@ -9,6 +8,7 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/safe_area_bottom_single_button.dart';
@@ -65,11 +65,7 @@ class SystemSettingPage extends StatelessWidget {
                         final token =
                             await FirebaseMessaging.instance.getToken();
                         await Clipboard.setData(ClipboardData(text: token));
-                        if (token != null) {
-                          await BaseNetWork.instance.openapi
-                              .getAccountApi()
-                              .modifyFCMToken(fcmToken: token);
-                        }
+                        Log.d("FCM TOKEN: $token");
                         toastInfo('FCM TOKEN 已经复制到剪切板');
                       } catch (e) {
                         toastInfo(e.toString());

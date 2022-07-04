@@ -603,5 +603,6 @@
   "needSellOrderHandle":"กรุณาไปกดยืนยันตามข้อเสนอสินค้าที่คุณวางขาย",
   "buyOrderWaitPay":"สินค้าที่ซื้อรอการชำระเงิน",
   "buyOrderWaitPayDesc":"คุณมีรายการที่ต้องชำระเงิน โปรดไปที่การชำระเงิน",
-  "needGuardConfirmDesc":"คุณมีธุรกรรมที่รอการยืนยัน Steam Guard"
+  "needGuardConfirmDesc":"คุณมีธุรกรรมที่รอการยืนยัน Steam Guard",
+  "bankcardNumberError":"รูปแบบหมายเลขบัตรธนาคารผิดพลาด"
 }

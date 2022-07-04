@@ -10,6 +10,7 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/mixins/user_observer_mixin.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/login/model/login_data.dart';
+import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/routes/routes_root.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
@@ -124,14 +125,14 @@ class _RootTabsPageState extends State<RootTabsPage>
   }
 
   @override
-  onUserLogin(LoginData data) {
+  onUserLogin(LoginData data) async {
     if (data.regedit?.newAccount == 1) {
       context.router.push(const SteamInfoPageRoute());
     }
-    _updateUserData();
-    checkIfNeedsUpdateUserPushToken(null);
     bindCrashUserIdentifier(data.account.id.toString());
     bindCrashUserNickName(data.account.nickname);
+    await GlobalStore.refreshPushTokenIfNeeds();
+    _updateUserData();
   }
 
   @override

@@ -9,7 +9,6 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/wallet/withdraw_form.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
-import 'package:cs2go_app/utils/text_field_util.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -71,8 +70,9 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
   bool validateForm() {
     bool rs = false;
 
-    /// 校验银行卡号位数为10位
-    rs = _cardNumberController.text.length == 10;
+    /// 校验银行卡号位数为9~20位
+    rs = _cardNumberController.text.length <= 20 &&
+        _cardNumberController.text.length >= 9;
     return rs;
   }
 
@@ -270,9 +270,6 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
             fit: FlexFit.tight,
           ),
         ])));
-    List<TextInputFormatter>? bankCardNumberFormatters =
-        CustomTextFieldDefines.inputFormatterInteger;
-    bankCardNumberFormatters!.add(LengthLimitingTextInputFormatter(10));
     formWidgets.add(WithdrawFormItem(
         left: WithdrawFormItemTitle(
           S.current.bankCardNumber,
@@ -285,10 +282,10 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
                 controller: _cardNumberController,
 
                 /// TODO：具体银行与银行卡号规则的限制
-                inputFormatters: bankCardNumberFormatters,
+                inputFormatters: [LengthLimitingTextInputFormatter(20)],
                 // focusNode: focusNode,
                 keyboardType: const TextInputType.numberWithOptions(
-                    signed: false, decimal: true),
+                    signed: false, decimal: false),
                 style: const TextStyle(
                   color: Colors.black,
                   fontSize: 15,
@@ -355,8 +352,7 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
                       onPressed: () async {
                         /// 校验输入
                         if (!validateForm()) {
-                          toastInfo(S.current
-                              .pleaseInputBankCardNumberWithLength(10));
+                          toastInfo(S.current.bankcardNumberError);
                           return;
                         }
                         final api =

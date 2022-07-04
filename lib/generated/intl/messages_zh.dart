@@ -101,6 +101,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "bankAgent": MessageLookupByLibrary.simpleMessage("银行机构"),
         "bankCard": MessageLookupByLibrary.simpleMessage("银行卡"),
         "bankCardNumber": MessageLookupByLibrary.simpleMessage("银行卡号"),
+        "bankcardNumberError": MessageLookupByLibrary.simpleMessage("银行卡号格式错误"),
         "bindPhoneNumber": MessageLookupByLibrary.simpleMessage("绑定手机号"),
         "bindPhoneNumberError": MessageLookupByLibrary.simpleMessage("绑定手机号失败"),
         "bindPhoneNumberSuc": MessageLookupByLibrary.simpleMessage("绑定手机号成功"),

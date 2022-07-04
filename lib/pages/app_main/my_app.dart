@@ -17,7 +17,6 @@ import 'package:cs2go_app/routes/app_router.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_router_observer.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -27,7 +26,7 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 List<SingleChildWidget> providersConfig = [
   ChangeNotifierProvider<CurrentLocale>.value(value: currentLocale),
-  ChangeNotifierProvider<GlobalStore>.value(value: GlobalStore()),
+  ChangeNotifierProvider<GlobalStore>.value(value: defaultGlobalStore),
   ChangeNotifierProvider<UserModel>.value(value: defaultUserModel),
   ChangeNotifierProvider<ThemeStore>.value(value: ThemeStore()),
   ChangeNotifierProvider<BuyPayModel>.value(value: BuyPayModel()),
@@ -41,7 +40,9 @@ List<SingleChildWidget> providersConfig = [
 ];
 
 class MyApp extends StatefulWidget {
-  const MyApp({Key? key}) : super(key: key);
+  const MyApp({Key? key, this.routePath}) : super(key: key);
+
+  final String? routePath;
 
   @override
   _MyAppState createState() => _MyAppState();
@@ -65,21 +66,10 @@ class _MyAppState extends State<MyApp> {
     _rebootSubscription = eventBusUtil.on<RebootAppEvent>((event) async {
       restartApp();
     });
-    FirebaseMessaging.instance
-        .getInitialMessage()
-        .then((RemoteMessage? message) {
-      if (message != null) {
-        Log.d('getInitialMessage: ${message.data}');
-      }
-    });
 
-    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-      Log.d('onMessage: ${message.data}');
-    });
-
-    FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
-      Log.d('onMessageOpenedApp: ${message.data}');
-    });
+    if (widget.routePath != null) {
+      appRouter.pushNamed(widget.routePath!);
+    }
   }
 
   void restartApp() {

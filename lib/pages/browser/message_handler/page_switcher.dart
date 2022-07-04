@@ -4,6 +4,7 @@ import 'package:cs2go_app/packages/webview_javascript_bridge/webview_javascript_
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 import 'package:webview_flutter/platform_interface.dart';
 
 class PageSwitcher {
@@ -12,33 +13,27 @@ class PageSwitcher {
   PageSwitcher(this.context);
 
   bool switchByStringMessage(String message) {
-    /// http(s) 直接进入webview
-    if (message.startsWith('http')) {
-      context.router.push(BrowserPageRoute(
-        url: message,
-        useDocumentTitle: true,
-        useNavigationBar: true,
-      ));
-      return true;
+    try {
+      const decoder = JSONUriDecoder();
+      final obj = decoder.decode(JavascriptMessage(message));
+      return switchByMessage(obj);
+    } catch (e) {
+      /// http(s) 直接进入webview
+      if (message.startsWith('http')) {
+        context.router.push(BrowserPageRoute(
+          url: message,
+          useDocumentTitle: true,
+          useNavigationBar: true,
+        ));
+        return true;
+      }
+      rethrow;
     }
-    const decoder = JSONUriDecoder();
-    final obj = decoder.decode(JavascriptMessage(message));
-    return switchByMessage(obj);
   }
 
   bool switchByMessage(BridgeMessage message) {
-    /// http(s) 直接进入webview
-    if (message.originMessage.message.startsWith('http')) {
-      context.router.push(BrowserPageRoute(
-        url: message.originMessage.message,
-        useDocumentTitle: true,
-        useNavigationBar: true,
-      ));
-      return true;
-    }
-
-    /// push 页面
     if (message.channel == "pages") {
+      /// push 页面
       final params = message.params;
       if (message.action == "push") {
         if (params == null) {
@@ -50,7 +45,6 @@ class PageSwitcher {
           if (path == null) {
             return false;
           }
-
           try {
             context.router.pushNamed(path);
             return true;
@@ -73,6 +67,22 @@ class PageSwitcher {
           return false;
         }
       }
+    } else if (message.channel == "redirect") {
+      final params = message.params;
+      if (params == null || !(message.params is Map<String, dynamic>)) {
+        return false;
+      }
+      final url = params["url"] as String?;
+      if (url == null) {
+        return false;
+      }
+      Map<String, LaunchMode> mapper = {
+        "embed": LaunchMode.inAppWebView,
+        "window": LaunchMode.externalApplication,
+        "system": LaunchMode.platformDefault,
+      };
+      LaunchMode model = mapper[message.action] ?? LaunchMode.platformDefault;
+      launchUrlString(url, mode: model);
     }
     return false;
   }

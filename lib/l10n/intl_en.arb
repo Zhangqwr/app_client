@@ -603,5 +603,6 @@
   "needSellOrderHandle":"您出售的物品，需要处理报价",
   "buyOrderWaitPay":"购买待付款",
   "buyOrderWaitPayDesc":"您当前有购买待付款的物品，请前往付款",
-  "needGuardConfirmDesc":"您有交易等待令牌确认"
+  "needGuardConfirmDesc":"您有交易等待令牌确认",
+  "bankcardNumberError":"card number error"
 }

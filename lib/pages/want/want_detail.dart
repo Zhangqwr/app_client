@@ -10,6 +10,7 @@ import 'package:cs2go_app/models/model_extension/extension_wanted.dart';
 import 'package:cs2go_app/pages/want/want_terminal_mixin.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
+import 'package:cs2go_app/routes/route_info.dart';
 import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
@@ -41,11 +42,11 @@ class WantDetailModel extends ViewStateRefreshListModel<Order> {
 
 /// 求购详情页面
 class WantDetail extends StatefulWidget {
-  const WantDetail({Key? key, required this.item, required this.pageFrom})
+  const WantDetail({Key? key, required this.item, this.pageFrom})
       : super(key: key);
 
   final Wanted item;
-  final PageNameEnum pageFrom;
+  final PageNameEnum? pageFrom;
 
   @override
   State<WantDetail> createState() => _WantDetailState();
@@ -58,8 +59,13 @@ class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
   void initState() {
     super.initState();
     model.wantedId = widget.item.wantedId.toString();
-    EventTrackerWant.enterWantDetailPage(
-        widget.pageFrom, widget.item.statusTagText);
+    if (widget.pageFrom != null) {
+      EventTrackerWant.enterWantDetailPage(
+          widget.pageFrom!, widget.item.statusTagText);
+    } else {
+      EventTrackerWant.enterWantDetailPageByRoute(
+          context.presenterRoute?.name, widget.item.statusTagText);
+    }
   }
 
   @override

@@ -107,7 +107,8 @@ class _WithdrawFormState extends State<WithdrawForm> {
 
   Widget buildBankCard(BuildContext context, List<Bank> bankList) {
     Bank? currentBank;
-    if (userModel.user!.bankCardNumber != null) {
+    if (userModel.user!.bankCardNumber != null &&
+        (userModel.user?.bankId ?? 0) > 0) {
       for (var element in bankList) {
         if (element.id == userModel.user!.bankId) {
           currentBank = element;

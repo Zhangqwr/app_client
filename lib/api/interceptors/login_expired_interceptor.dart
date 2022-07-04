@@ -1,6 +1,5 @@
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/provider/current_locale.dart';
 import 'package:cs2go_app/routes/app_router.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -8,25 +7,6 @@ import 'package:dio/dio.dart';
 
 class LoginExpiredInterceptor extends Interceptor {
   bool processing = false;
-
-  @override
-  void onRequest(
-    RequestOptions options,
-    RequestInterceptorHandler handler,
-  ) async {
-    // 接口赋值语言字段
-    final local = currentLocale.value;
-    if (local != null) {
-      var languageCode = local.languageCode;
-      if (languageCode == 'th') {
-        languageCode = 'thai';
-      }
-      if (languageCode.isNotEmpty) {
-        options.headers['Accept-Language'] = languageCode;
-      }
-    }
-    super.onRequest(options, handler);
-  }
 
   @override
   void onError(DioError err, ErrorInterceptorHandler handler) async {

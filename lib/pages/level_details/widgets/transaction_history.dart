@@ -84,7 +84,9 @@ class _TransactionHistoryState extends State<TransactionHistory> {
         return ListView.separated(
           itemCount: _model.list.length,
           separatorBuilder: (context, index) => const Divider(
-            height: 1,
+            height: 0,
+            thickness: 0.5,
+            color: AppColors.dividingGrayLine,
             indent: Dimens.screenPadding,
             endIndent: Dimens.screenPadding,
           ),

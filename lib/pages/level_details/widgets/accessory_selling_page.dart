@@ -272,7 +272,9 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
         return ListView.separated(
           itemCount: _model.list.length,
           separatorBuilder: (context, index) => const Divider(
-            height: 1,
+            height: 0,
+            thickness: 0.5,
+            color: AppColors.dividingGrayLine,
             indent: Dimens.screenPadding,
             endIndent: Dimens.screenPadding,
           ),
@@ -326,7 +328,8 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                     children: [
                       // 价格
                       // getPriceShowWidget(item.sellPrice, item.currencyLocal),
-                      GetPriceShowWidget(price: item.sellPrice, currency: item.currencyLocal),
+                      GetPriceShowWidget(
+                          price: item.sellPrice, currency: item.currencyLocal),
                       Gaps.vGap5,
                       // 商家信息
                       Row(

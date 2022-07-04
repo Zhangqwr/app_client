@@ -6099,6 +6099,16 @@ class S {
       args: [],
     );
   }
+
+  /// `card number error`
+  String get bankcardNumberError {
+    return Intl.message(
+      'card number error',
+      name: 'bankcardNumberError',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
