@@ -604,5 +604,11 @@
   "buyOrderWaitPay":"สินค้าที่ซื้อรอการชำระเงิน",
   "buyOrderWaitPayDesc":"คุณมีรายการที่ต้องชำระเงิน โปรดไปที่การชำระเงิน",
   "needGuardConfirmDesc":"คุณมีธุรกรรมที่รอการยืนยัน Steam Guard",
-  "bankcardNumberError":"รูปแบบหมายเลขบัตรธนาคารผิดพลาด"
+  "bankcardNumberError":"รูปแบบหมายเลขบัตรธนาคารผิดพลาด",
+  "recentlySevenDays":"ช่วง7วันที่ผ่านมา",
+  "recentlyThirtyDays":"ช่วง30วันที่ผ่านมา",
+  "recentlySixtyDays":"ช่วง60วันที่ผ่านมา",
+  "loadingWaitMoment":"กำลังโหลด โปรดรอสักครู่",
+  "loadErrorClickRetry":"เกิดข้อผิดพลาดในการโหลด คลิกเพื่อลองอีกครั้ง",
+  "noData":"ไม่มีข้อมูล"
 }

@@ -388,8 +388,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "languageThaiDesc": MessageLookupByLibrary.simpleMessage("ภาษาไทย"),
         "leftTimeToPay":
             MessageLookupByLibrary.simpleMessage("เวลาชำระเงินที่เหลือ"),
+        "loadErrorClickRetry": MessageLookupByLibrary.simpleMessage(
+            "เกิดข้อผิดพลาดในการโหลด คลิกเพื่อลองอีกครั้ง"),
         "loadErrorTryAgainLater":
             MessageLookupByLibrary.simpleMessage("ไม่สำเร็จ,ลองอีกครั้ง"),
+        "loadingWaitMoment":
+            MessageLookupByLibrary.simpleMessage("กำลังโหลด โปรดรอสักครู่"),
         "logOut": MessageLookupByLibrary.simpleMessage("ออกจากระบบ"),
         "logOutError":
             MessageLookupByLibrary.simpleMessage("ออกจากระบบไม่สำเร็จ"),
@@ -469,6 +473,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ยังไม่มีสินค้าที่ถูกใจ"),
         "noCollectItem":
             MessageLookupByLibrary.simpleMessage("ยังไม่ได้ติดตามสินค้า"),
+        "noData": MessageLookupByLibrary.simpleMessage("ไม่มีข้อมูล"),
         "noFeeInPromotionPeriod": MessageLookupByLibrary.simpleMessage(
             "(ระยะเวลาของกิจกรรม ไม่เก็บค่าธรรมเนียม)"),
         "noneTransaction":
@@ -617,6 +622,12 @@ class MessageLookup extends MessageLookupByLibrary {
             "โปรดตรวจสอบข้อมูล Steam ของอีกฝ่ายสำหรับการจัดส่งและการรับไอเทม! ! !"),
         "realIncome": MessageLookupByLibrary.simpleMessage("รายได้จริง"),
         "recently": MessageLookupByLibrary.simpleMessage("ล่าสุด"),
+        "recentlySevenDays":
+            MessageLookupByLibrary.simpleMessage("ช่วง7วันที่ผ่านมา"),
+        "recentlySixtyDays":
+            MessageLookupByLibrary.simpleMessage("ช่วง60วันที่ผ่านมา"),
+        "recentlyThirtyDays":
+            MessageLookupByLibrary.simpleMessage("ช่วง30วันที่ผ่านมา"),
         "rechargeLog":
             MessageLookupByLibrary.simpleMessage("บันทึกการเติมเงิน"),
         "rechargeNote":

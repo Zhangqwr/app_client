@@ -1,7 +1,10 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/level_details/model/price_trend_data.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
@@ -12,6 +15,7 @@ enum PriceTrendDaysType {
   sixtyDay,
 }
 
+/// 价格走势折线图
 class PriceTrendLineChart extends StatefulWidget {
   final String? marketHashName;
   final bool steamPrice;
@@ -39,6 +43,9 @@ class _PriceTrendLineChartState extends State<PriceTrendLineChart> {
 
   late PriceTrendDaysType _daysType;
 
+  /// 加载出错
+  bool? loadError;
+
   List<Color> gradientColors = [
     const Color(0xff23b6e6),
     const Color(0xff02d39a),
@@ -48,7 +55,6 @@ class _PriceTrendLineChartState extends State<PriceTrendLineChart> {
   void initState() {
     super.initState();
     _daysType = widget.daysType;
-    print("折线图创建");
     getPriceData();
   }
 
@@ -59,8 +65,8 @@ class _PriceTrendLineChartState extends State<PriceTrendLineChart> {
     // 监听父组件的数据变化，响应刷新
     if (_daysType != widget.daysType) {
       _daysType = widget.daysType;
+      loadError = false;
       getPriceData();
-      print('历史走势页面刷新');
     }
   }
 
@@ -73,7 +79,7 @@ class _PriceTrendLineChartState extends State<PriceTrendLineChart> {
           aspectRatio: 1.70,
           child: Padding(
             padding: const EdgeInsets.only(
-                right: 18.0, left: 12.0, top: 24, bottom: 12),
+                right: Dimens.screenPadding, left: 5.0, top: 24, bottom: 12),
             child: mainWidget(),
           ),
         ),
@@ -82,9 +88,22 @@ class _PriceTrendLineChartState extends State<PriceTrendLineChart> {
   }
 
   Widget mainWidget() {
+    if (loadError == true) {
+      return CustomGestureDetector(
+        onTap: () {
+          setState(() {
+            loadError = false;
+            getPriceData();
+          });
+        },
+        child: Container(
+          child: Center(child: Text(S.current.loadErrorClickRetry)),
+        ),
+      );
+    }
     if (showData == null) {
       return Container(
-        child: Center(child: Text('加载中，请稍后')),
+        child: Center(child: Text(S.current.loadingWaitMoment)),
       );
     }
     final spots = showData?.spots ?? [];
@@ -93,16 +112,16 @@ class _PriceTrendLineChartState extends State<PriceTrendLineChart> {
         mainData(),
       );
     } else {
-      return Center(child: Text("没有数据"));
+      return Center(child: Text(S.current.noData));
     }
   }
 
   // 底部标题
   Widget bottomTitleWidgets(double value, TitleMeta meta) {
     const style = TextStyle(
-      color: Color(0xff68737d),
+      color: AppColors.color333,
       fontWeight: FontWeight.bold,
-      fontSize: 16,
+      fontSize: 9,
     );
     Widget text;
     final bottomTitles = showData?.bottomTitles ?? [];
@@ -127,19 +146,72 @@ class _PriceTrendLineChartState extends State<PriceTrendLineChart> {
       fontWeight: FontWeight.bold,
       fontSize: 7,
     );
-    String text;
     final leftTitles = showData?.leftTitles ?? [];
     final index = value.toInt();
     if (index < leftTitles.length) {
+      String title = '';
+      if (index == value) {
+        title = leftTitles[index];
+      }
       return SideTitleWidget(
         axisSide: meta.axisSide,
-        space: 8.0,
-        child:
-            Text(leftTitles[index], style: style, textAlign: TextAlign.right),
+        space: 3.0,
+        child: Text(title, style: style, textAlign: TextAlign.right),
       );
     } else {
       return Container();
     }
+  }
+
+  // 点击显示信息
+  LineTouchData lineTouchData() {
+    return LineTouchData(
+        getTouchedSpotIndicator:
+            (LineChartBarData barData, List<int> spotIndexes) {
+          return spotIndexes.map((spotIndex) {
+            return TouchedSpotIndicatorData(
+              FlLine(color: Colors.transparent, strokeWidth: 0),
+              FlDotData(
+                getDotPainter: (spot, percent, barData, index) {
+                  return FlDotCirclePainter(
+                      radius: 2,
+                      color: Colors.white,
+                      strokeWidth: 1,
+                      strokeColor: AppColors.primaryYellow);
+                },
+              ),
+            );
+          }).toList();
+        },
+        touchTooltipData: LineTouchTooltipData(
+            tooltipBgColor: AppColors.grayBackground.withOpacity(0.6),
+            tooltipPadding:
+                const EdgeInsets.symmetric(horizontal: 5, vertical: 5),
+            getTooltipItems: (List<LineBarSpot> touchedBarSpots) {
+              return touchedBarSpots.map((barSpot) {
+                final flSpot = barSpot;
+                String showText = '';
+                final pointX = flSpot.x.toInt();
+                if (showData != null && pointX < showData!.realPrices.length) {
+                  showText = '${showData!.realPrices[pointX]}';
+                } else {
+                  return null;
+                }
+
+                TextAlign textAlign = TextAlign.center;
+
+                return LineTooltipItem(
+                  showText,
+                  const TextStyle(
+                    color: Colors.black,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 10,
+                  ),
+                  textAlign: textAlign,
+                );
+              }).toList();
+            }),
+        touchCallback: (FlTouchEvent event, LineTouchResponse? lineTouch) {});
   }
 
   // 主要内容
@@ -153,8 +225,8 @@ class _PriceTrendLineChartState extends State<PriceTrendLineChart> {
         // 横向网格
         getDrawingHorizontalLine: (value) {
           return FlLine(
-            color: const Color(0xff37434d),
-            strokeWidth: 1,
+            color: AppColors.fromHex('#D8D8D8'),
+            strokeWidth: 0.5,
           );
         },
         // 纵向网格
@@ -184,22 +256,30 @@ class _PriceTrendLineChartState extends State<PriceTrendLineChart> {
           sideTitles: SideTitles(
             showTitles: true,
             getTitlesWidget: leftTitleWidgets,
-            reservedSize: 42,
+            reservedSize: 60,
           ),
         ),
       ),
       borderData: FlBorderData(
-          show: true,
-          border: Border.all(color: const Color(0xff37434d), width: 1)),
+        show: true,
+        border: Border(
+          left: BorderSide(color: AppColors.fromHex('#D8D8D8'), width: 0.5),
+          bottom: BorderSide(color: AppColors.fromHex('#D8D8D8'), width: 0.5),
+          top: BorderSide(color: Colors.transparent),
+          right: BorderSide(color: Colors.transparent),
+        ),
+      ),
       minX: 0,
-      // maxX: (showData?.maxX ?? 0).toDouble(),
-      minY: 0,
+      maxX: showData?.maxX,
+      minY: showData?.minY,
+      // minY: 0,
       // maxY: 2.5,
-      // maxY: (showData?.maxY ?? 0).toDouble(),
+      maxY: showData?.maxY,
+      lineTouchData: lineTouchData(),
       lineBarsData: [
         LineChartBarData(
           spots: showData?.spots ?? [],
-          isCurved: true,
+          isCurved: false,
           gradient: LinearGradient(
             colors: [AppColors.primaryYellow, AppColors.primaryYellow],
             begin: Alignment.centerLeft,
@@ -231,19 +311,27 @@ class _PriceTrendLineChartState extends State<PriceTrendLineChart> {
     final parameterHashName = widget.marketHashName;
     final parameterDaysType = _daysType;
     var parameterDays = 0;
+    bool hadLoad = false;
 
     switch (parameterDaysType) {
       case PriceTrendDaysType.sevenDay:
         parameterDays = 7;
+        hadLoad = sevenDaysData != null;
         break;
       case PriceTrendDaysType.thirtyDay:
         parameterDays = 30;
+        hadLoad = thirtyDaysData != null;
         break;
       case PriceTrendDaysType.sixtyDay:
         parameterDays = 60;
+        hadLoad = sixtyDaysData != null;
         break;
     }
     if (parameterDays == 0) {
+      return;
+    }
+    if (hadLoad) {
+      updateCurrentShowData();
       return;
     }
     try {
@@ -270,24 +358,29 @@ class _PriceTrendLineChartState extends State<PriceTrendLineChart> {
       }
     } catch (e) {
       Log.d(e);
+      setState(() {
+        loadError = true;
+      });
     }
     return;
   }
 
   // 更新当前显示的数据
   void updateCurrentShowData() {
-    setState(() {
-      switch (_daysType) {
-        case PriceTrendDaysType.sevenDay:
-          showData = sevenDaysData ?? showData;
-          break;
-        case PriceTrendDaysType.thirtyDay:
-          showData = thirtyDaysData ?? showData;
-          break;
-        case PriceTrendDaysType.sixtyDay:
-          showData = sixtyDaysData ?? showData;
-          break;
-      }
-    });
+    if (mounted) {
+      setState(() {
+        switch (_daysType) {
+          case PriceTrendDaysType.sevenDay:
+            showData = sevenDaysData ?? showData;
+            break;
+          case PriceTrendDaysType.thirtyDay:
+            showData = thirtyDaysData ?? showData;
+            break;
+          case PriceTrendDaysType.sixtyDay:
+            showData = sixtyDaysData ?? showData;
+            break;
+        }
+      });
+    }
   }
 }

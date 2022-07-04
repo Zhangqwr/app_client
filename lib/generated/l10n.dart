@@ -6109,6 +6109,66 @@ class S {
       args: [],
     );
   }
+
+  /// `最近7天`
+  String get recentlySevenDays {
+    return Intl.message(
+      '最近7天',
+      name: 'recentlySevenDays',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `最近30天`
+  String get recentlyThirtyDays {
+    return Intl.message(
+      '最近30天',
+      name: 'recentlyThirtyDays',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `最近60天`
+  String get recentlySixtyDays {
+    return Intl.message(
+      '最近60天',
+      name: 'recentlySixtyDays',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `加载中，请稍后`
+  String get loadingWaitMoment {
+    return Intl.message(
+      '加载中，请稍后',
+      name: 'loadingWaitMoment',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `加载出错，点击重试`
+  String get loadErrorClickRetry {
+    return Intl.message(
+      '加载出错，点击重试',
+      name: 'loadErrorClickRetry',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `没有数据`
+  String get noData {
+    return Intl.message(
+      '没有数据',
+      name: 'noData',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

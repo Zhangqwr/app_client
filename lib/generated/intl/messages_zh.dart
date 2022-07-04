@@ -310,8 +310,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "languageThai": MessageLookupByLibrary.simpleMessage("ภาษาไทย"),
         "languageThaiDesc": MessageLookupByLibrary.simpleMessage("泰语"),
         "leftTimeToPay": MessageLookupByLibrary.simpleMessage("支付剩余时间"),
+        "loadErrorClickRetry":
+            MessageLookupByLibrary.simpleMessage("加载出错，点击重试"),
         "loadErrorTryAgainLater":
             MessageLookupByLibrary.simpleMessage("请求失败，请稍后重试"),
+        "loadingWaitMoment": MessageLookupByLibrary.simpleMessage("加载中，请稍后"),
         "logOut": MessageLookupByLibrary.simpleMessage("退出登录"),
         "logOutError": MessageLookupByLibrary.simpleMessage("退出失败"),
         "loginAtOnce": MessageLookupByLibrary.simpleMessage("立即登录"),
@@ -378,6 +381,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "nickName": MessageLookupByLibrary.simpleMessage("昵称"),
         "noCollectClass": MessageLookupByLibrary.simpleMessage("暂无收藏"),
         "noCollectItem": MessageLookupByLibrary.simpleMessage("暂无关注饰品"),
+        "noData": MessageLookupByLibrary.simpleMessage("没有数据"),
         "noFeeInPromotionPeriod":
             MessageLookupByLibrary.simpleMessage("（活动期间，暂免手续费）"),
         "noneTransaction": MessageLookupByLibrary.simpleMessage("不可交易"),
@@ -499,6 +503,9 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("发货和收货请核对对方Steam信息一致！！！"),
         "realIncome": MessageLookupByLibrary.simpleMessage("实际收入"),
         "recently": MessageLookupByLibrary.simpleMessage("最近"),
+        "recentlySevenDays": MessageLookupByLibrary.simpleMessage("最近7天"),
+        "recentlySixtyDays": MessageLookupByLibrary.simpleMessage("最近60天"),
+        "recentlyThirtyDays": MessageLookupByLibrary.simpleMessage("最近30天"),
         "rechargeLog": MessageLookupByLibrary.simpleMessage("充值记录"),
         "rechargeNote": MessageLookupByLibrary.simpleMessage("充值须知"),
         "rechargeNote1": MessageLookupByLibrary.simpleMessage(

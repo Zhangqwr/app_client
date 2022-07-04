@@ -1,4 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/level_details/widgets/price_trend_line_chart.dart';
 import 'package:cs2go_app/utils/screen.dart';
@@ -6,6 +7,7 @@ import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:flutter/material.dart';
 import 'package:popover/popover.dart';
 
+/// 价格走势选择时间组件
 class PriceTrendSelectDays extends StatefulWidget {
   const PriceTrendSelectDays({
     Key? key,
@@ -71,7 +73,7 @@ class _PriceTrendSelectDaysState extends State<PriceTrendSelectDays> {
             children: <Widget>[
               TextButton(
                 child: Text(
-                  '最近7天',
+                  S.current.recentlySevenDays,
                   style: widget.selectDays == PriceTrendDaysType.sevenDay
                       ? selectedTextStyle
                       : normalTextStyle,
@@ -84,7 +86,7 @@ class _PriceTrendSelectDaysState extends State<PriceTrendSelectDays> {
               ),
               TextButton(
                 child: Text(
-                  '最近30天',
+                  S.current.recentlyThirtyDays,
                   style: widget.selectDays == PriceTrendDaysType.thirtyDay
                       ? selectedTextStyle
                       : normalTextStyle,
@@ -97,7 +99,7 @@ class _PriceTrendSelectDaysState extends State<PriceTrendSelectDays> {
               ),
               TextButton(
                 child: Text(
-                  '最近60天',
+                  S.current.recentlySixtyDays,
                   style: widget.selectDays == PriceTrendDaysType.sixtyDay
                       ? selectedTextStyle
                       : normalTextStyle,

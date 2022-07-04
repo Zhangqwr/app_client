@@ -70,7 +70,6 @@ class _PriceTrendState extends State<PriceTrend> {
     if (_marketHashName != widget.marketHashName) {
       _marketHashName = widget.marketHashName;
       _lineChartKey = GlobalKey();
-      print('历史走势页面刷新');
     }
   }
 
@@ -90,7 +89,6 @@ class _PriceTrendState extends State<PriceTrend> {
 
   @override
   Widget build(BuildContext context) {
-    print("历史走势页面重建");
     return Container(
       color: Colors.white,
       child: Column(
