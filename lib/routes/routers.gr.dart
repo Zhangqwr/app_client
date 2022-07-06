@@ -1970,9 +1970,7 @@ class WantAccessoryPickerPageRoute extends _i81.PageRouteInfo<void> {
 /// [_i65.WantDetail]
 class WantDetailRoute extends _i81.PageRouteInfo<WantDetailRouteArgs> {
   WantDetailRoute(
-      {_i82.Key? key,
-      required _i84.Wanted item,
-      required _i86.PageNameEnum pageFrom})
+      {_i82.Key? key, required _i84.Wanted item, _i86.PageNameEnum? pageFrom})
       : super(WantDetailRoute.name,
             path: '/want/detail',
             args:
@@ -1982,14 +1980,13 @@ class WantDetailRoute extends _i81.PageRouteInfo<WantDetailRouteArgs> {
 }
 
 class WantDetailRouteArgs {
-  const WantDetailRouteArgs(
-      {this.key, required this.item, required this.pageFrom});
+  const WantDetailRouteArgs({this.key, required this.item, this.pageFrom});
 
   final _i82.Key? key;
 
   final _i84.Wanted item;
 
-  final _i86.PageNameEnum pageFrom;
+  final _i86.PageNameEnum? pageFrom;
 
   @override
   String toString() {
