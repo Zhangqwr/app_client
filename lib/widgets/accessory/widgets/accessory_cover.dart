@@ -25,6 +25,9 @@ abstract class AccessoryCoverData {
 
   /// 品质颜色
   String? get rarityColorStr;
+
+  /// 改名信息
+  String? get nameFlag;
 }
 
 /// 标记种类
@@ -32,6 +35,7 @@ enum AccessoryCoverMarker {
   qualityStr, // 类别文字
   rarity, // 品质颜色
   abrasion, // 磨损度文字
+  nameFlag, // 改名信息
 }
 
 /// 饰品封面组件
@@ -47,55 +51,50 @@ class AccessoryCover extends StatelessWidget {
 
   final double aspectRatio;
 
+  /// 底部内容安全部高度（库存列表内可能会有一个磨损度组件叠加在饰品图片上层，需要留出来安全区）
+  final double? bottomSafeArea;
+
   const AccessoryCover({
     Key? key,
     required this.data,
     this.enabledMarkers = AccessoryCoverMarker.values,
     this.borderRadius,
     this.aspectRatio = AccessoryImageDimens.ratio340_220,
+    this.bottomSafeArea = 0,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    List<Widget> children = [
-      AccessoryImage(
-        url: data.cover,
-        borderRadius: borderRadius,
-      ),
-    ];
+    List<Widget> children = [];
 
-    /// icon和边界的距离
-    // double markerPadding = 6;
-    // double markerSize = 18;
-
-    /// 左上角标志 st或纪念品
-    // Widget? topLeftMarker = null;
-    // if ((data.isStatTrak ?? false) &&
-    //     enabledMarkers.contains(AccessoryCoverMarker.statTrak)) {
-    //   topLeftMarker = Image(
-    //     image: Assets.images.home.st,
-    //     width: markerSize,
-    //     height: markerSize,
-    //   );
-    // } else if ((data.isKeepsake ?? false) &&
-    //     enabledMarkers.contains(AccessoryCoverMarker.keepsake)) {
-    //   topLeftMarker = Image(
-    //     image: Assets.images.home.keepsake,
-    //     width: markerSize,
-    //     height: markerSize,
-    //   );
-    // }
-    // if (topLeftMarker != null) {
-    //   children.add(
-    //     Positioned(
-    //       child: topLeftMarker,
-    //       top: markerPadding,
-    //       left: markerPadding,
-    //     ),
-    //   );
-    // }
+    // 添加饰品图片
+    children.add(AccessoryImage(
+      url: data.cover,
+      borderRadius: borderRadius,
+    ));
 
     /// 右上角质量标志
+    addRarityMsg(children);
+
+    // 添加物品磨损度、纪念品等属性
+    addLeftTopMsg(children);
+
+    // 添加左下角改名标识
+    addLeftBottomMsg(children);
+
+    return AspectRatio(
+      aspectRatio: aspectRatio,
+      child: ClipRRect(
+        borderRadius: borderRadius,
+        child: Stack(
+          children: children,
+        ),
+      ),
+    );
+  }
+
+  /// 添加右上角的质量标志
+  void addRarityMsg(List<Widget> children) {
     if (enabledMarkers.contains(AccessoryCoverMarker.rarity)) {
       final rarityColor = showRarityStrColor(data.rarityColorStr);
       if (data.rarityColorStr != null && rarityColor != null) {
@@ -112,29 +111,10 @@ class AccessoryCover extends StatelessWidget {
         );
       }
     }
+  }
 
-    /// 左下角磨损度
-    // if (enabledMarkers.contains(AccessoryCoverMarker.abrasion) && data.abrasionText != null) {
-    //   children.add(
-    //     Positioned(
-    //       left: markerPadding,
-    //       bottom: markerPadding,
-    //       child: Container(
-    //         padding: EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-    //         decoration: BoxDecoration(
-    //           borderRadius: BorderRadius.all(Radius.circular(20)),
-    //           color: AppColors.fromHex(data.abrasionColor ?? ''),
-    //         ),
-    //         child: Text(
-    //           data.abrasionText ?? '',
-    //           style: TextStyle(color: Colors.white, fontSize: 8.5),
-    //         ),
-    //       ),
-    //     ),
-    //   );
-    // }
-
-    // 添加物品磨损度、纪念品等属性
+  /// 添加物品磨损度、纪念品等属性
+  void addLeftTopMsg(List<Widget> children) {
     const abrasionBorderRadius = BorderRadius.only(
         topLeft: Radius.circular(0),
         topRight: Radius.circular(1),
@@ -202,19 +182,35 @@ class AccessoryCover extends StatelessWidget {
         ],
       ),
     ));
+  }
 
-    return AspectRatio(
-      aspectRatio: aspectRatio,
-      child: Stack(
-        children: children,
-      ),
-    );
+  /// 添加左下角改名标识
+  void addLeftBottomMsg(List<Widget> children) {
+    if (enabledMarkers.contains(AccessoryCoverMarker.nameFlag)) {
+      if (data.nameFlag != null && data.nameFlag!.isNotEmpty) {
+        children.add(
+          Positioned(
+            child: Container(
+              padding: EdgeInsets.all(3),
+              child: IconFont(
+                IconNames.icon_gaiming_01,
+                size: 13,
+              ),
+            ),
+            left: 0,
+            bottom: bottomSafeArea ?? 0,
+          ),
+        );
+      }
+    }
   }
 
   // 获取要展示的类别文字
   String? showQualityStr() {
     // 普通不展示
-    if (data.qualityStr != null && data.qualityStr != '普通') {
+    if (enabledMarkers.contains(AccessoryCoverMarker.qualityStr) &&
+        data.qualityStr != null &&
+        data.qualityStr != '普通') {
       return data.qualityStr;
     }
     return null;

@@ -601,9 +601,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
             fontSize: 15,
             color: AppColors.color333),
       ),
-      // 隐秘等
-      // 名称标签
-      if (model.fraudWarnings != null)
+      // 改名信息
+      if (model.nameFlag != null && model.nameFlag!.isNotEmpty)
         Container(
           width: double.infinity,
           decoration: const BoxDecoration(
@@ -611,10 +610,29 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
             borderRadius: BorderRadius.all(Radius.circular(2)),
           ),
           padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
-          child: Text(
-            '${S.current.nameTags}：“${model.fraudWarnings}”',
-            style: TextStyle(fontSize: 11, color: AppColors.fromHex('#515151')),
-          ),
+          child: Text.rich(
+              TextSpan(children: [
+                WidgetSpan(
+                    child: Container(
+                  height: 15,
+                  width: 15,
+                  child: Center(
+                    child: IconFont(
+                      IconNames.icon_gaiming_02,
+                      size: 12,
+                    ),
+                  ),
+                )),
+                WidgetSpan(
+                    child: SizedBox(
+                  width: 5,
+                )),
+                TextSpan(
+                  text: '${S.current.nameTags}：${model.nameFlag}',
+                )
+              ]),
+              style: TextStyle(
+                  fontSize: 11, color: AppColors.primaryYellow, height: 1.5)),
         ),
       // 磨损度
       if (model.exteriorValue != null)

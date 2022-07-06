@@ -42,9 +42,8 @@ class OrnamentsCard extends StatelessWidget {
                 children: <Widget>[
                   // 封面组件
                   AccessoryCover(
-                    data: item,
-                    borderRadius: BorderRadius.all(Radius.circular(6))
-                  ),
+                      data: item,
+                      borderRadius: BorderRadius.all(Radius.circular(4))),
                   // 标题、价格内容显示
                   _buildItemInfo(context),
                 ],
@@ -97,7 +96,9 @@ class OrnamentsCard extends StatelessWidget {
         // 价格（左侧）
         // getPriceShowWidget(
         //     item.base.localMinSellPrice, item.base.currencyLocal),
-        GetPriceShowWidget(price: item.base.localMinSellPrice, currency: item.base.currencyLocal),
+        GetPriceShowWidget(
+            price: item.base.localMinSellPrice,
+            currency: item.base.currencyLocal),
         Gaps.hGap8,
         // 价格百分比，暂时不需要
         // 在售数量

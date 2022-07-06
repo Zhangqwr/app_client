@@ -32,6 +32,10 @@ class SteamInventoryForCover implements AccessoryCoverData {
   /// 类别颜色
   @override
   String? get qualityColor => base.qualityColor;
+  
+  /// 改名信息
+  @override
+  String? get nameFlag => base.nameFlag;
 }
 
 /// 库存包装器，包装基本数据和其他接口的额外数据
