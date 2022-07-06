@@ -284,7 +284,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
     }
 
     return Container(
-      padding: contentPadding,
+      // padding: contentPadding,
       child: CustomScrollView(
         key: _contentViewKey,
         physics: _scrollPhysics,
@@ -305,6 +305,9 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: <Widget>[
+              SizedBox(
+                width: contentPadding.left,
+              ),
               Text(
                 item.title,
                 style: const TextStyle(
@@ -312,24 +315,20 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                     color: AppColors.color333,
                     fontWeight: FontWeight.w500),
               ),
-              showArrow
-                  ? Expanded(
-                      child: CustomGestureDetector(
-                        onTap: () {
-                          widget.filterModel.changeSectionOpenState(item);
-                        },
-                        // child: Container(
-                        //   // color: Colors.green,
-                        //   height: sectionTitleHeight,
-                        // ),
-                      ),
-                    )
-                  : Container()
+              Expanded(
+                child: CustomGestureDetector(
+                  onTap: () {
+                    if (showArrow) {
+                      widget.filterModel.changeSectionOpenState(item);
+                    }
+                  },
+                ),
+              )
             ],
           ),
           Positioned(
               width: 12,
-              right: 0,
+              right: contentPadding.right,
               top: 0,
               bottom: 0,
               child: showArrow
@@ -339,7 +338,9 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                           ? IconFont(IconNames.icon_a_putaway, color: "#C8CDD2")
                           : IconFont(IconNames.icon_open, color: "#C8CDD2"),
                     ))
-                  : Container())
+                  : IgnorePointer(
+                      ignoring: true, // 忽略点击事件
+                      child: Container()))
         ],
       ),
     );
@@ -357,13 +358,11 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
       showCount = 3;
     }
 
-    final gridSizeMsg = GridViewCalculateSizeMsg(
-        3, 5, 5, 1.0, const EdgeInsets.fromLTRB(0, 0, 0, 0));
+    final gridSizeMsg = GridViewCalculateSizeMsg(3, 5, 5, 1.0,
+        EdgeInsets.fromLTRB(contentPadding.left, 0, contentPadding.right, 0));
     double itemWidth = (MediaQuery.of(context).size.width -
             gridSizeMsg.padding.left -
             gridSizeMsg.padding.right -
-            contentPadding.left -
-            contentPadding.right -
             (gridSizeMsg.crossAxisSpacing * (gridSizeMsg.crossAxisCount - 1))) /
         gridSizeMsg.crossAxisCount;
 
@@ -431,7 +430,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
   /// 价格区间
   Widget _sidePriceItem() {
     return Container(
-      padding: const EdgeInsets.fromLTRB(0, 10, 0, 10),
+      padding: EdgeInsets.fromLTRB(
+          contentPadding.left, 10, contentPadding.right, 10),
       alignment: Alignment.centerRight,
       child: Center(
         child: Row(
@@ -480,7 +480,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
   /// 磨损区间
   Widget _sideExteriorValuePriceItem() {
     return Container(
-      padding: const EdgeInsets.fromLTRB(0, 10, 0, 10),
+      padding: EdgeInsets.fromLTRB(
+          contentPadding.left, 10, contentPadding.right, 10),
       alignment: Alignment.centerRight,
       child: Center(
         child: Row(
@@ -529,7 +530,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
   /// 图案模板
   Widget _sidePaintSeedPriceItem() {
     return Container(
-      padding: const EdgeInsets.fromLTRB(0, 10, 0, 10),
+      padding: EdgeInsets.fromLTRB(
+          contentPadding.left, 10, contentPadding.right, 10),
       alignment: Alignment.centerRight,
       child: Center(
         child: Row(
