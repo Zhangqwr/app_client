@@ -610,5 +610,6 @@
   "recentlySixtyDays":"ช่วง60วันที่ผ่านมา",
   "loadingWaitMoment":"กำลังโหลด โปรดรอสักครู่",
   "loadErrorClickRetry":"เกิดข้อผิดพลาดในการโหลด คลิกเพื่อลองอีกครั้ง",
-  "noData":"ไม่มีข้อมูล"
+  "noData":"ไม่มีข้อมูล",
+  "complete":"เสร็จ"
 }

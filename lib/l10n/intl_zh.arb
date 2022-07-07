@@ -610,5 +610,6 @@
   "recentlySixtyDays":"最近60天",
   "loadingWaitMoment":"加载中，请稍后",
   "loadErrorClickRetry":"加载出错，点击重试",
-  "noData":"没有数据"
+  "noData":"没有数据",
+  "complete":"完成"
 }

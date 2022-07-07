@@ -200,6 +200,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ไปตลาดซื้อขาย"),
         "commonBtnTitleWant":
             MessageLookupByLibrary.simpleMessage("คำสั่งซื้อ"),
+        "complete": MessageLookupByLibrary.simpleMessage("เสร็จ"),
         "completeSetup":
             MessageLookupByLibrary.simpleMessage("ตั้งค่าให้เสร็จสมบูรณ์"),
         "confirmBinding":

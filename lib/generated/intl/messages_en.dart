@@ -177,6 +177,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "commonBtnTitleToMarket":
             MessageLookupByLibrary.simpleMessage("Go to the market"),
         "commonBtnTitleWant": MessageLookupByLibrary.simpleMessage("Purchase"),
+        "complete": MessageLookupByLibrary.simpleMessage("完成"),
         "completeSetup": MessageLookupByLibrary.simpleMessage("完成设置en"),
         "confirmBinding": MessageLookupByLibrary.simpleMessage("确认绑定en"),
         "confirmChangePrice": MessageLookupByLibrary.simpleMessage("确认改价en"),

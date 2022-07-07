@@ -17,6 +17,7 @@ import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/text_field/price_text_field.dart';
+import 'package:keyboard_actions/keyboard_actions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -45,6 +46,14 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
   final _scrollController = ScrollController();
   final _contentViewKey = GlobalKey();
   final contentPadding = const EdgeInsets.only(left: 16, right: 16);
+
+  // 手指移动的位置
+  double _lastMoveY = 0.0;
+
+  // 手指按下的位置
+  // double _downY = 0.0;
+  // 允许收起键盘（控制滑动收起键盘，防止多次触发）
+  bool _allowHiddenKeyboard = false;
 
   @override
   void initState() {
@@ -238,7 +247,10 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
             model.initData();
           });
     }
+    // 视图列表
     List<Widget> tiles = [];
+    // 输入框对应的工具列表
+    List<KeyboardActionsItem> actions = [];
     for (int i = 0; i < model.tabs.length; i++) {
       final classItem = model.tabs[i];
       final mKey = model.widgetKeys[i];
@@ -262,19 +274,26 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
           // Log.d(sectionItem.priceConfig);
 
           // 添加纵向分组内容
+          // 价格组件
           if (sectionItem.priceConfig == true) {
             tiles.add(SliverToBoxAdapter(
-              child: _sidePriceItem(),
+              child: _sidePriceItem(actions),
             ));
-          } else if (sectionItem.exteriorValueConfig == true) {
+          }
+          // 磨损区间组件
+          else if (sectionItem.exteriorValueConfig == true) {
             tiles.add(SliverToBoxAdapter(
-              child: _sideExteriorValuePriceItem(),
+              child: _sideExteriorValuePriceItem(actions),
             ));
-          } else if (sectionItem.paintSpeedConfig == true) {
+          }
+          // 图案模板组件
+          else if (sectionItem.paintSpeedConfig == true) {
             tiles.add(SliverToBoxAdapter(
-              child: _sidePaintSeedPriceItem(),
+              child: _sidePaintSeedPriceItem(actions),
             ));
-          } else {
+          }
+          // 普通点击选择的组件
+          else {
             tiles.add(SliverToBoxAdapter(
               child: _sideSectionItems(sectionItem),
             ));
@@ -284,12 +303,43 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
     }
 
     return Container(
-      // padding: contentPadding,
-      child: CustomScrollView(
-        key: _contentViewKey,
-        physics: _scrollPhysics,
-        controller: _scrollController,
-        slivers: tiles,
+      child: Listener(
+        onPointerDown: (PointerDownEvent event) {
+          // _downY = event.position.distance;
+          _allowHiddenKeyboard = true;
+        },
+        onPointerMove: (PointerMoveEvent event) {
+          // 手指移动距离
+          var position = event.position.distance;
+          // 判断距离差
+          var distance = position - _lastMoveY;
+          // var pos = position - _downY;
+          if (distance > 0) {
+            // 向下移动
+          } else {
+            // 向上移动
+          }
+          _lastMoveY = position;
+
+          // 只要滑动，就收起键盘
+          if (_allowHiddenKeyboard) {
+            widget.filterModel.endEditing();
+            _allowHiddenKeyboard = false;
+          }
+        },
+        child: KeyboardActions(
+          config: KeyboardActionsConfig(
+              defaultDoneWidget: Container(
+                child: Text(S.current.complete),
+              ),
+              actions: actions),
+          child: CustomScrollView(
+            key: _contentViewKey,
+            physics: _scrollPhysics,
+            controller: _scrollController,
+            slivers: tiles,
+          ),
+        ),
       ),
     );
   }
@@ -428,7 +478,11 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
   }
 
   /// 价格区间
-  Widget _sidePriceItem() {
+  Widget _sidePriceItem(List<KeyboardActionsItem> actions) {
+    actions
+        .add(KeyboardActionsItem(focusNode: widget.filterModel.minFocusNode));
+    actions
+        .add(KeyboardActionsItem(focusNode: widget.filterModel.maxFocusNode));
     return Container(
       padding: EdgeInsets.fromLTRB(
           contentPadding.left, 10, contentPadding.right, 10),
@@ -478,7 +532,11 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
   }
 
   /// 磨损区间
-  Widget _sideExteriorValuePriceItem() {
+  Widget _sideExteriorValuePriceItem(List<KeyboardActionsItem> actions) {
+    actions.add(KeyboardActionsItem(
+        focusNode: widget.filterModel.minExteriorValueFocusNode));
+    actions.add(KeyboardActionsItem(
+        focusNode: widget.filterModel.maxExteriorValueFocusNode));
     return Container(
       padding: EdgeInsets.fromLTRB(
           contentPadding.left, 10, contentPadding.right, 10),
@@ -528,7 +586,9 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
   }
 
   /// 图案模板
-  Widget _sidePaintSeedPriceItem() {
+  Widget _sidePaintSeedPriceItem(List<KeyboardActionsItem> actions) {
+    actions.add(
+        KeyboardActionsItem(focusNode: widget.filterModel.paintSeedFocusNode));
     return Container(
       padding: EdgeInsets.fromLTRB(
           contentPadding.left, 10, contentPadding.right, 10),

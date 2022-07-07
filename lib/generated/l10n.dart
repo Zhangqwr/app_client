@@ -6169,6 +6169,16 @@ class S {
       args: [],
     );
   }
+
+  /// `完成`
+  String get complete {
+    return Intl.message(
+      '完成',
+      name: 'complete',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
