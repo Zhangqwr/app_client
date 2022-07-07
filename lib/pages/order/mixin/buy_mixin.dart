@@ -154,8 +154,6 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       if (revealOrder == true) {
         context.router.replaceNamed(BuyOrderPage.routeName);
       }
-    } else {
-      await _promptSendTradeOfferFailed();
     }
     return success;
   }
@@ -230,6 +228,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
           return false;
         }
       }
+      await _promptSendTradeOfferFailed();
       return false;
     }
 
@@ -244,9 +243,11 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       if (success) {
         return true;
       }
+      await _promptSendTradeOfferFailed();
       return false;
     } catch (e) {
       context.hideLoading();
+      await _promptSendTradeOfferFailed();
       return false;
     }
   }
