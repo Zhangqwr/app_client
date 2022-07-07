@@ -156,7 +156,7 @@ class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
             text: TextSpan(
               children: [
                 TextSpan(
-                  text: '${widget.item.itemName}',
+                  text: '${widget.item.localMarket}',
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,

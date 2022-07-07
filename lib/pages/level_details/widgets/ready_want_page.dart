@@ -102,7 +102,7 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  widget.item.itemName.toString(),
+                                  widget.item.localMarket.toString(),
                                   maxLines: 2,
                                   softWrap: false,
                                   overflow: TextOverflow.ellipsis,
