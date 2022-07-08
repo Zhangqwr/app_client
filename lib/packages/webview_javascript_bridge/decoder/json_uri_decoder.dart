@@ -22,6 +22,6 @@ class JSONUriDecoder implements Decoder {
       }
     }
 
-    throw "message format error";
+    throw "message format error (message: ${message.message})";
   }
 }
