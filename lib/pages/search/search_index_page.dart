@@ -281,12 +281,14 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
               return InkWell(
                 onTap: () {
                   _focus?.unfocus();
-                  NavigatorUtils.push(
-                    context,
-                    AccessoryCategoryDetailPageRoute(
-                      marketHashName: item.marketHashName,
-                    ),
-                  );
+                  if (!_shouldGetKeyWorkResult(item.marketName)) {
+                    NavigatorUtils.push(
+                      context,
+                      AccessoryCategoryDetailPageRoute(
+                        marketHashName: item.marketHashName,
+                      ),
+                    );
+                  }
                 },
                 child: Container(
                   padding: EdgeInsets.symmetric(
@@ -439,13 +441,21 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
     _focus?.unfocus();
     if (key.isNotEmpty) {
       _saveKey(key);
-      if (widget.getKeyWorkResult != null && widget.getKeyWorkResult! == true) {
-        AutoRouter.of(context).pop<String>(key);
-      } else {
+      if (!_shouldGetKeyWorkResult(key)) {
         currentShowIndex = 1;
         // 更新关键字
         _listModel.setFilterParameterWithKeyWord(key);
       }
     } else {}
+  }
+
+  /// 是否应该回传关键词
+  /// key 对应的关键词
+  bool _shouldGetKeyWorkResult(String key) {
+    if (widget.getKeyWorkResult != null && widget.getKeyWorkResult! == true) {
+      AutoRouter.of(context).pop<String>(key);
+      return true;
+    }
+    return false;
   }
 }
