@@ -50,20 +50,23 @@ class _WithdrawFormState extends State<WithdrawForm> {
 
   bool validateForm() {
     bool rs = false;
-
-    /// 验证提现金额和收款账号
-    rs = _amountController.text.isNotEmpty &&
-        Decimal.parse(_amountController.text).compareTo(Decimal.zero) > 0 &&
-        userModel.user!.bankCardNumber != null &&
-        Decimal.parse(_amountController.text).compareTo(
-                Decimal.parse(ConfigStore.instance.withdrawMinAmountString)) >=
-            0 &&
-        Decimal.parse(_amountController.text).compareTo(
-                Decimal.parse(ConfigStore.instance.withdrawMaxAmountString)) <=
-            0 &&
-        Decimal.parse(userModel.cashBalance)
-                .compareTo(Decimal.parse(_amountController.text)) >=
-            0;
+    try {
+      /// 验证提现金额和收款账号
+      rs = _amountController.text.isNotEmpty &&
+          Decimal.parse(_amountController.text).compareTo(Decimal.zero) > 0 &&
+          userModel.user!.bankCardNumber != null &&
+          Decimal.parse(_amountController.text).compareTo(Decimal.parse(
+                  ConfigStore.instance.withdrawMinAmountString)) >=
+              0 &&
+          Decimal.parse(_amountController.text).compareTo(Decimal.parse(
+                  ConfigStore.instance.withdrawMaxAmountString)) <=
+              0 &&
+          Decimal.parse(userModel.cashBalance)
+                  .compareTo(Decimal.parse(_amountController.text)) >=
+              0;
+    } catch (e) {
+      return false;
+    }
     return rs;
   }
 
@@ -196,37 +199,45 @@ class _WithdrawFormState extends State<WithdrawForm> {
     if (moneyStr == null || moneyStr.isEmpty) {
       return "0.00";
     }
-    Decimal money = Decimal.parse(moneyStr);
-    Decimal fee = Decimal.parse(feeStr);
-    if ((money - fee).compareTo(Decimal.parse("0.00")) < 0) {
+    try {
+      Decimal money = Decimal.parse(moneyStr);
+      Decimal fee = Decimal.parse(feeStr);
+      if ((money - fee).compareTo(Decimal.parse("0.00")) < 0) {
+        return "0.00";
+      }
+      return (money - fee).toString();
+    } catch (e) {
       return "0.00";
     }
-    return (money - fee).toString();
   }
 
   String calServiceFee(String? moneyStr, Decimal rate) {
     if (moneyStr == null || moneyStr.isEmpty) {
       return "0";
     }
-    Decimal money = Decimal.parse(moneyStr);
-    Decimal fee = money * rate;
-    if (fee < withdrawMinFee) {
-      fee = withdrawMinFee;
-    }
-
-    /// 精度处理：保留0位小数，第1位小数之后大于0则第个位小数+1
-    int dotIndex = fee.toString().lastIndexOf(".");
-    if (dotIndex >= 0) {
-      String fee1 = fee.toString().substring(0, dotIndex);
-      if ((Decimal.parse(fee.toString()) - Decimal.parse(fee1))
-              .compareTo(Decimal.zero) >
-          0) {
-        fee = Decimal.parse(fee1) + Decimal.parse("1");
+    try {
+      Decimal money = Decimal.parse(moneyStr);
+      Decimal fee = money * rate;
+      if (fee < withdrawMinFee) {
+        fee = withdrawMinFee;
       }
-    }
 
-    String feeStr = fee.toStringAsFixed(0);
-    return feeStr;
+      /// 精度处理：保留0位小数，第1位小数之后大于0则第个位小数+1
+      int dotIndex = fee.toString().lastIndexOf(".");
+      if (dotIndex >= 0) {
+        String fee1 = fee.toString().substring(0, dotIndex);
+        if ((Decimal.parse(fee.toString()) - Decimal.parse(fee1))
+                .compareTo(Decimal.zero) >
+            0) {
+          fee = Decimal.parse(fee1) + Decimal.parse("1");
+        }
+      }
+
+      String feeStr = fee.toStringAsFixed(0);
+      return feeStr;
+    } catch (e) {
+      return "0";
+    }
   }
 
   @override
@@ -255,7 +266,9 @@ class _WithdrawFormState extends State<WithdrawForm> {
                   controller: _amountController,
                   inputFormatters: [LengthLimitingTextInputFormatter(5)],
                   keyboardType: const TextInputType.numberWithOptions(
-                      signed: false, decimal: false),
+                    signed: false,
+                    decimal: false,
+                  ),
                   style: const TextStyle(
                     color: AppColors.primaryYellow,
                     fontSize: 15,
