@@ -11,7 +11,7 @@ description: CS2GO饰品交易平台
 # In iOS, build-name is used as CFBundleShortVersionString while build-number used as CFBundleVersion.
 # Read more about iOS versioning at
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
-version: 1.0.4+15
+version: 1.0.6+17
 publish_to: none
 
 environment:
@@ -126,7 +126,7 @@ dependencies:
   app_links: ^3.0.1
   ffcache: ^1.1.0
   connectivity_plus: ^2.3.3
-  firebase_core: ^1.18.0
+  firebase_core: 1.18.0
   firebase_messaging: ^11.4.2
   flutter_local_notifications: 9.6.1
   firebase_crashlytics: ^2.8.2

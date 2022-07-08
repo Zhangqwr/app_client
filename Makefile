@@ -51,7 +51,7 @@ staging:
 	./scripts/release-android.sh preRelease
 	./scripts/upload-pgyer.sh ./build/app/outputs/flutter-apk/app-staging-debug.apk
 
-# 发布测试包
+# 发布正式包
 release:
 	./scripts/release-ios.sh release
 	./scripts/release-android.sh release
