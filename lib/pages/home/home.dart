@@ -32,14 +32,18 @@ import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/custom_refresh_header.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:openapi/openapi.dart' as swiper_model;
+import 'package:openapi/openapi.dart' as openapi;
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
-class HomeDate {
-  final List<swiper_model.Swiper> swiper;
+class HomeData {
+  // 轮播图
+  final List<openapi.Swiper> swiper;
 
-  HomeDate(this.swiper);
+  // 运营位列表
+  List<openapi.Swiper> operationPositionList;
+
+  HomeData({required this.swiper, required this.operationPositionList});
 }
 
 class HomePage extends StatefulWidget {
@@ -63,7 +67,7 @@ class _HomePageState extends State<HomePage>
   final StreamController<double> _streamController = StreamController<double>();
   late TextEditingController _controller;
 
-  HomeDate? homeData;
+  HomeData? homeData;
 
   /// 底部引导登录视图的高度
   final double bottomGuideLoginHeight = 44;
@@ -238,7 +242,9 @@ class _HomePageState extends State<HomePage>
 
                               // 推荐位
                               // 广告推荐位
-                              const AdvertisementPage(),
+                              AdvertisementPage(
+                                data: homeData!.operationPositionList,
+                              ),
                               // 推荐物品
                               SuggestionMarketList(data: listModel.list),
                             ],
@@ -336,7 +342,7 @@ class _HomePageState extends State<HomePage>
             Expanded(
               child: SearchWidget(
                 controller: _controller,
-                hiddenBorder: true,
+                inputBgColor: Colors.white,
                 onEditingClick: (value) {
                   NavigatorUtils.push(context, SearchIndexPageRoute());
                 },
@@ -351,15 +357,44 @@ class _HomePageState extends State<HomePage>
   }
 
 // 轮播图
-  Future<List<swiper_model.Swiper>> getSwiperList() async {
+  Future<void> getSwiperList() async {
     final api = BaseNetWork.instance.openapi.getConfigApi();
-    final Response<swiper_model.PackListAbcSwiper> res =
-        await api.swiperConfig();
+    final Response<openapi.PackListAbcSwiper> res = await api.swiperConfig();
     if (res.statusCode == 200 && res.data!.code == 0) {
+      // **status** | **int** | 状态, 0：enable  1:disable 2:左下侧 3:右下侧 |
       final data = res.data!.data!.toList();
-      return data;
+      final swiperList = data.where((element) => element.status < 2).toList();
+      // 运营位临时列表(筛选出符合条件的)
+      final operationPositionTMPList = data
+          .where((element) => (element.status == 2 || element.status == 3))
+          .toList();
+      // 最终的运营位列表
+      List<openapi.Swiper> operationPositionList = [];
+      // 添加左侧内容
+      for (int i = 0; i < operationPositionTMPList.length; i++) {
+        final element = operationPositionTMPList[i];
+        if (element.status == 2) {
+          operationPositionList.add(element);
+          break;
+        }
+      }
+      // 添加右侧内容
+      for (int i = 0; i < operationPositionTMPList.length; i++) {
+        final element = operationPositionTMPList[i];
+        if (element.status == 3) {
+          operationPositionList.add(element);
+          break;
+        }
+      }
+      // 如果不是2个就不显示
+      if (operationPositionList.length != 2) {
+        operationPositionList.clear();
+      }
+      homeData = HomeData(
+          swiper: swiperList, operationPositionList: operationPositionList);
+      return;
     }
-    return [];
+    return;
   }
 
 // 精选饰品
@@ -376,13 +411,11 @@ class _HomePageState extends State<HomePage>
   }
 
   Future<void> _getAllData() async {
-    final resp = await Future.wait([
+    await Future.wait([
       getSwiperList(),
       listModel.refresh(),
     ]);
-    homeData = HomeDate(
-      resp[0] as List<swiper_model.Swiper>,
-    );
+
     ConfigStore.update();
   }
 

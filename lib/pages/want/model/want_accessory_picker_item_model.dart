@@ -32,6 +32,10 @@ class WantAccessoryPickerItemModel
   @override
   String? get rarityColorStr => base.rarityColor;
 
+  /// 改名信息
+  @override
+  String? get nameFlag => null;
+
   @override
   double get abrasion => 0;
 

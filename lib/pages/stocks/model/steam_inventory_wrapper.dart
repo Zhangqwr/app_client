@@ -32,6 +32,10 @@ class SteamInventoryForCover implements AccessoryCoverData {
   /// 类别颜色
   @override
   String? get qualityColor => base.qualityColor;
+  
+  /// 改名信息
+  @override
+  String? get nameFlag => base.nameFlag;
 }
 
 /// 库存包装器，包装基本数据和其他接口的额外数据
@@ -45,6 +49,8 @@ class SteamInventoryForCover implements AccessoryCoverData {
 class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
   final SteamInventory base;
   SteamInventoryExt? ext;
+
+  /// 让每个item显示的固定价格。供应流程，选择库存时，显示该饰品的售出价格
   final num? fixedPrice;
 
   SteamInventoryWrapper({
@@ -66,8 +72,7 @@ class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
 
   @override
   double get price =>
-      fixedPrice?.toDouble() ??
-      (base.estimatePrice ?? base.localReferencePrice).toDouble();
+      fixedPrice?.toDouble() ?? base.localReferencePrice.toDouble();
 
   @override
   String get currency => base.currencyLocal;
@@ -95,5 +100,5 @@ class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
       base.stickerJson != null ? base.stickerJson!.toList(growable: false) : [];
 
   @override
-  DateTime? get lockEndDate => base.lockEndDate;
+  DateTime? get lockEndDate => base.banEndDate ?? base.lockEndDate;
 }

@@ -75,7 +75,14 @@ extension Convenient on SteamStockData {
 
 /// 用于显示steam库存饰品
 class SteamStock extends StatelessWidget with AccessoryBuilder {
+  /// 依赖数据
   final SteamStockData data;
+
+  /// 是否显示图片四周的选中框
+  final bool selected;
+
+  /// 是否可用，不可用的文字会变半透明
+  final bool usable;
 
   /// 是否允许显示正在售卖、冷却的标志
   final bool enableStatusTag;
@@ -99,11 +106,14 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
     Key? key,
     required this.data,
     this.enableStatusTag = true,
+    this.selected = false,
+    required this.usable,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Card(
+      color: Colors.transparent,
       borderOnForeground: true,
       elevation: 0,
       margin: EdgeInsets.zero,
@@ -115,12 +125,14 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
         borderRadius: SteamStock.allBorderRadius(),
         child: Column(
           children: [
+            /// 图片部分
             Stack(
               children: [
                 /// 图片
                 AccessoryCover(
                   data: data.coverData,
                   borderRadius: SteamStock.topBorderRadius(),
+                  bottomSafeArea: data.abrasion > 0 ? 20 : 0,
                 ),
 
                 /// 磨损
@@ -151,27 +163,60 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
                       enableWear: false,
                       spacing: 0,
                     ),
-                  )
+                  ),
+                if (selected) ...[
+                  Positioned(
+                    top: 0,
+                    left: 0,
+                    bottom: 0,
+                    right: 0,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.only(
+                          topLeft: Radius.circular(defaultRadius),
+                          topRight: Radius.circular(defaultRadius),
+                        ),
+                        border: Border.all(
+                          color: AppColors.primaryAuxiliaryYellow,
+                          width: 2,
+                        ),
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    bottom: data.abrasion > 0 ? Dimens.gap24 : Dimens.gap12,
+                    right: Dimens.gap8,
+                    child: IconFont(
+                      IconNames.icon_select,
+                      size: 12,
+                    ),
+                  ),
+                ],
               ],
             ),
+
+            /// 名称价格部分
             Container(
               padding: const EdgeInsets.symmetric(
-                horizontal: Dimens.gap8,
+                // horizontal: Dimens.gap8,
                 vertical: Dimens.gap6,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  buildNameText(text: data.name ?? ""),
+                  buildNameText(
+                      text: data.name ?? "", opacity: usable ? 1.0 : 0.5),
                   SizedBox(
-                    height: 17,
+                    height: 20,
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         Expanded(
                           child: buildBoldPriceText(
-                              text: data.price.toStringAsFixed(2),
-                              currency: data.currency),
+                            text: data.price,
+                            currency: data.currency,
+                            opacity: usable ? 1.0 : 0.5,
+                          ),
                         ),
                         if (enableStatusTag && (data.selling))
                           const SteamInventoryStatus(
@@ -219,18 +264,20 @@ typedef SteamStockSelectableConfirm = Function(bool value);
 class SteamStockSelectable extends StatefulWidget {
   final SteamStockData data;
   final bool initValue;
+  final bool usable;
 
   /// 是否允许显示正在售卖的标志
   final bool enableSellingMarker;
-  final SteamStockSelectableResolver? willConfirm;
+  final SteamStockSelectableResolver? selectResolver;
   final SteamStockSelectableConfirm? onValueChange;
 
   const SteamStockSelectable({
     Key? key,
     required this.data,
+    required this.usable,
     this.onValueChange,
     this.initValue = false,
-    this.willConfirm,
+    this.selectResolver,
     this.enableSellingMarker = true,
   }) : super(key: key);
 
@@ -256,40 +303,16 @@ class _SteamStockSelectableState extends State<SteamStockSelectable> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      child: Stack(
-        children: [
-          SteamStock(
-            data: widget.data,
-            enableStatusTag: widget.enableSellingMarker,
-          ),
-          if (_selected) ...[
-            Positioned(
-              top: 0,
-              left: 0,
-              bottom: 0,
-              right: 0,
-              child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: SteamStock.allBorderRadius(),
-                  border: Border.all(width: 2, color: AppColors.primaryYellow),
-                ),
-              ),
-            ),
-            Positioned(
-              bottom: Dimens.gap12,
-              right: Dimens.gap8,
-              child: IconFont(
-                IconNames.icon_select,
-                size: 12,
-              ),
-            ),
-          ],
-        ],
+      child: SteamStock(
+        data: widget.data,
+        enableStatusTag: widget.enableSellingMarker,
+        selected: _selected,
+        usable: widget.usable,
       ),
       onTap: () {
         bool value = !_selected;
-        if (widget.willConfirm != null) {
-          value = widget.willConfirm!(_selected);
+        if (widget.selectResolver != null) {
+          value = widget.selectResolver!(_selected);
         }
         if (value == _selected) {
           return;

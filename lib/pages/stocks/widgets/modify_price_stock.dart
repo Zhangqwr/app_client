@@ -113,9 +113,10 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      buildNameText(text: data.name ?? ""),
+                      buildNameText(text: data.name ?? "", opacity: 1.0),
                       RichTextBuilder.build(
-                          '${S.current.referencePrice}{${data.price.toStringAsFixed(2).insertSymbolAtStart()}}'),
+                        '${S.current.referencePrice}{${data.price.toStringAsFixed(2).insertSymbolAtStart()}}',
+                      ),
                     ],
                   ),
                 )

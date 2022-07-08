@@ -18,6 +18,15 @@ else
   echo "upload symbols using GOOGLE_APP_ID: $GOOGLE_APP_ID";
 fi
 
-"$PODS_ROOT"/FirebaseCrashlytics/upload-symbols --build-phase --validate -ai "$GOOGLE_APP_ID"
-"$PODS_ROOT"/FirebaseCrashlytics/upload-symbols --build-phase -ai "$GOOGLE_APP_ID"
-echo "uploading symbols finished."
+if "$PODS_ROOT"/FirebaseCrashlytics/upload-symbols --build-phase --validate -ai "$GOOGLE_APP_ID" ; then
+  echo "validate success.";
+else
+  echo "validate failed.";
+  exit 0;
+fi
+if "$PODS_ROOT"/FirebaseCrashlytics/upload-symbols --build-phase -ai "$GOOGLE_APP_ID" ; then
+  echo "upload success.";
+else
+  echo "upload failed.";
+  exit 0;
+fi

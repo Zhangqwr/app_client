@@ -20,15 +20,14 @@ import 'package:cs2go_app/utils/payment_utils.dart';
 import 'package:cs2go_app/widgets/button/button.dart';
 import 'package:cs2go_app/widgets/my_tab_indicator.dart';
 import 'package:cs2go_app/widgets/note.dart';
-import 'package:cs2go_app/widgets/text_field/price_text_field.dart';
 import 'package:cs2go_app/widgets/toast.dart';
+import 'package:decimal/decimal.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:decimal/decimal.dart';
 
 /// 我的钱包页面
 class WalletPage extends StatefulWidget with AppbarBuilder {
@@ -53,18 +52,22 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
 
   bool rechargeEnabled() {
     bool rs = false;
-    if (_rechargeController.text == null || _rechargeController.text.isEmpty) {
+    if (_rechargeController.text.isEmpty) {
       return rs;
     } else {
-      Decimal money = Decimal.parse(_rechargeController.text);
-      rs = money.compareTo(Decimal.parse(
-                      ConfigStore.instance.rechargeMinAmountString)) <
-                  0 ||
-              money.compareTo(Decimal.parse(
-                      ConfigStore.instance.rechargeMaxAmountString)) >
-                  0
-          ? false
-          : true;
+      try {
+        Decimal money = Decimal.parse(_rechargeController.text);
+        rs = money.compareTo(Decimal.parse(
+                        ConfigStore.instance.rechargeMinAmountString)) <
+                    0 ||
+                money.compareTo(Decimal.parse(
+                        ConfigStore.instance.rechargeMaxAmountString)) >
+                    0
+            ? false
+            : true;
+      } catch (e) {
+        return false;
+      }
     }
     return rs;
   }
@@ -283,43 +286,29 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
               ),
               Gaps.hGap5,
               Expanded(
-                child: PriceTextField(
-                  min: Decimal.parse(
-                          ConfigStore.instance.rechargeMinAmountString)
-                      .toString(),
-                  max: Decimal.parse(
-                          ConfigStore.instance.rechargeMaxAmountString)
-                      .toString(),
-                  editingController: _rechargeController,
-                  builder: (
-                    BuildContext context,
-                    TextEditingController? editingController,
-                    TextInputType keyboardType,
-                    List<TextInputFormatter> inputFormatters,
-                    FocusNode focusNode,
-                  ) {
-                    return TextField(
-                      controller: editingController,
-                      inputFormatters: inputFormatters,
-                      focusNode: focusNode,
-                      onChanged: (value) {
-                        setState(() {
-                          selectedIndex = -1;
-                        });
-                      },
-                      keyboardType: const TextInputType.numberWithOptions(
-                          signed: false, decimal: false),
-                      style: const TextStyle(
-                        color: Colors.black,
-                        fontSize: 15,
-                      ),
-                      decoration: InputDecoration(
-                        hintText: S.of(context).walletOrderInputMoney,
-                        hintMaxLines: 1,
-                        border: InputBorder.none,
-                      ),
-                    );
+                child: TextField(
+                  controller: _rechargeController,
+                  inputFormatters: [LengthLimitingTextInputFormatter(5)],
+                  // focusNode: focusNode,
+                  onChanged: (value) {
+                    setState(() {
+                      selectedIndex = -1;
+                    });
                   },
+                  keyboardType: const TextInputType.numberWithOptions(
+                    signed: false,
+                    decimal: true,
+                  ),
+                  style: const TextStyle(
+                    color: Colors.black,
+                    fontSize: 15,
+                  ),
+                  decoration: InputDecoration(
+                    hintText: S.of(context).walletOrderInputMoney +
+                        "（${ConfigStore.instance.rechargeMinAmountString}~${ConfigStore.instance.rechargeMaxAmountString.insertSymbolAtEnd()}）",
+                    hintMaxLines: 1,
+                    border: InputBorder.none,
+                  ),
                 ),
               ),
             ],

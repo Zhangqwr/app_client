@@ -25,6 +25,13 @@ extension EventTrackerWant on EventTracker {
     });
   }
 
+  /// 求购详情页展示
+  /// [routeName]来源的路由名称
+  static enterWantDetailPageByRoute(String? routeName, String wantState) async {
+    EventTracker.unifiedReporting('enter_want_detail_page',
+        {'from_page': routeName ?? "UNKNOWN", 'want_state': wantState});
+  }
+
   /// 点击确认求购
   /// hashName  物品hashName
   /// weaponType  物品类型

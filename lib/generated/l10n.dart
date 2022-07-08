@@ -3080,10 +3080,10 @@ class S {
     );
   }
 
-  /// `也请您注意请勿乱点击外展链接，防止API KEY被劫持en`
+  /// `也请您注意请勿乱点击外站链接，防止API KEY被劫持en`
   String get getSteamInfoRemindHighlight {
     return Intl.message(
-      '也请您注意请勿乱点击外展链接，防止API KEY被劫持en',
+      '也请您注意请勿乱点击外站链接，防止API KEY被劫持en',
       name: 'getSteamInfoRemindHighlight',
       desc: '',
       args: [],
@@ -5580,10 +5580,10 @@ class S {
     );
   }
 
-  /// `饰品异常，请重试en`
+  /// `饰品已售出`
   String get marketItemNotExist {
     return Intl.message(
-      '饰品异常，请重试en',
+      '饰品已售出',
       name: 'marketItemNotExist',
       desc: '',
       args: [],
@@ -5955,6 +5955,236 @@ class S {
     return Intl.message(
       '上架饰品请先完善以下信息en',
       name: 'pleaseFillNextInfoBeforeSell',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Steam 信息未公开`
+  String get steamInfoNoPublic {
+    return Intl.message(
+      'Steam 信息未公开',
+      name: 'steamInfoNoPublic',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `你的Steam 信息未公开，请及时更新公开设置，避免交易失败`
+  String get steamInfoNoPublicDescribe {
+    return Intl.message(
+      '你的Steam 信息未公开，请及时更新公开设置，避免交易失败',
+      name: 'steamInfoNoPublicDescribe',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `你的API KEY已失效，请及时更新 API KEY，避免交易失败`
+  String get steamApiKeyErrorDescribe {
+    return Intl.message(
+      '你的API KEY已失效，请及时更新 API KEY，避免交易失败',
+      name: 'steamApiKeyErrorDescribe',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `你的交易链接已失效，请及时更新交易链接，避免交易失败`
+  String get steamTradeUrlErrorDescribe {
+    return Intl.message(
+      '你的交易链接已失效，请及时更新交易链接，避免交易失败',
+      name: 'steamTradeUrlErrorDescribe',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `报价待发送`
+  String get tradeOfferWaitSend {
+    return Intl.message(
+      '报价待发送',
+      name: 'tradeOfferWaitSend',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `当前有购买报价待发送，是否发起报价？`
+  String get tradeOfferWaitSendDescribe {
+    return Intl.message(
+      '当前有购买报价待发送，是否发起报价？',
+      name: 'tradeOfferWaitSendDescribe',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `您的Steam账号无法交易`
+  String get steamAccountNotTrade {
+    return Intl.message(
+      '您的Steam账号无法交易',
+      name: 'steamAccountNotTrade',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `您的Steam账号无法交易，点击查看详情`
+  String get steamAccountNotTradeDesc {
+    return Intl.message(
+      '您的Steam账号无法交易，点击查看详情',
+      name: 'steamAccountNotTradeDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `前往查看`
+  String get goToLook {
+    return Intl.message(
+      '前往查看',
+      name: 'goToLook',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `您购买的物品，需要处理报价`
+  String get needBuyOrderHandle {
+    return Intl.message(
+      '您购买的物品，需要处理报价',
+      name: 'needBuyOrderHandle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `您出售的物品，需要处理报价`
+  String get needSellOrderHandle {
+    return Intl.message(
+      '您出售的物品，需要处理报价',
+      name: 'needSellOrderHandle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `购买待付款`
+  String get buyOrderWaitPay {
+    return Intl.message(
+      '购买待付款',
+      name: 'buyOrderWaitPay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `您当前有购买待付款的物品，请前往付款`
+  String get buyOrderWaitPayDesc {
+    return Intl.message(
+      '您当前有购买待付款的物品，请前往付款',
+      name: 'buyOrderWaitPayDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `您有交易等待令牌确认`
+  String get needGuardConfirmDesc {
+    return Intl.message(
+      '您有交易等待令牌确认',
+      name: 'needGuardConfirmDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `card number error`
+  String get bankcardNumberError {
+    return Intl.message(
+      'card number error',
+      name: 'bankcardNumberError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `最近7天`
+  String get recentlySevenDays {
+    return Intl.message(
+      '最近7天',
+      name: 'recentlySevenDays',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `最近30天`
+  String get recentlyThirtyDays {
+    return Intl.message(
+      '最近30天',
+      name: 'recentlyThirtyDays',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `最近60天`
+  String get recentlySixtyDays {
+    return Intl.message(
+      '最近60天',
+      name: 'recentlySixtyDays',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `加载中，请稍后`
+  String get loadingWaitMoment {
+    return Intl.message(
+      '加载中，请稍后',
+      name: 'loadingWaitMoment',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `加载出错，点击重试`
+  String get loadErrorClickRetry {
+    return Intl.message(
+      '加载出错，点击重试',
+      name: 'loadErrorClickRetry',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `没有数据`
+  String get noData {
+    return Intl.message(
+      '没有数据',
+      name: 'noData',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `完成`
+  String get complete {
+    return Intl.message(
+      '完成',
+      name: 'complete',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `数据不存在en`
+  String get dataNotFound {
+    return Intl.message(
+      '数据不存在en',
+      name: 'dataNotFound',
       desc: '',
       args: [],
     );

@@ -32,29 +32,21 @@ case $MODE in
     ;;
 esac
 
-XCONFIGURATION="Debug-develop"
+XCONFIGURATION="Release-develop"
 case $MODE in
   "preRelease")
-  XCONFIGURATION="Debug-staging"
+  XCONFIGURATION="Release-staging"
     ;;
   "release")
   XCONFIGURATION="Release-production"
     ;;
 esac
 
-BUILD="debug"
-case $MODE in
-  "release")
-  BUILD="release"
-    ;;
-esac
 
+echo "running env =》 DART_DEFINE_APP_ENV: $MODE, configuration: $XCONFIGURATION, scheme: $FLAVOR"
 
-echo "running env => build: $BUILD, DART_DEFINE_APP_ENV: $MODE, configuration: $XCONFIGURATION, scheme: $FLAVOR"
-
-#flutter build ios --release
-#flutter build ios --release --dart-define=DART_DEFINE_APP_ENV=preRelease
-flutter build ios --$BUILD --dart-define=DART_DEFINE_APP_ENV="$MODE" --flavor $FLAVOR
+# ios 打包固定使用 release编译flutter，避免无法debug的包无法打开
+flutter build ios --release --dart-define=DART_DEFINE_APP_ENV="$MODE" --flavor $FLAVOR
 
 xcodebuild -verbose \
  -workspace "$WORKSPACE_FILE" \

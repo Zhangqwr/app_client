@@ -15,6 +15,9 @@ extension ObjectExtension on Object {
               ret += "（${S.current.connectServerTimeout}）";
               break;
             case DioErrorType.response:
+              if (dioError.response?.statusCode == 404) {
+                return S.current.dataNotFound;
+              }
               return S.current.serverNoResponse;
             case DioErrorType.cancel:
               return S.current.requestCancelled;

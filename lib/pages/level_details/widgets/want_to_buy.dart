@@ -6,10 +6,9 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/events/want_creation_event.dart';
-import 'package:cs2go_app/events/want_not_exist_event.dart';
-import 'package:cs2go_app/events/want_offer_success_event.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/mixins/supply_transaction_observer_mixin.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/order/mixin/sell_mixin.dart';
 import 'package:cs2go_app/pages/want/want_terminal_mixin.dart';
@@ -53,7 +52,7 @@ class WantToBuy extends StatefulWidget {
 }
 
 class _WantToBuyState extends State<WantToBuy>
-    with WantTerminalMixin, SellMixin {
+    with WantTerminalMixin, SellMixin, SupplyTransactionObserverMixin {
   late WantToBuyModel _model;
 
   late Timer _timer;
@@ -65,22 +64,22 @@ class _WantToBuyState extends State<WantToBuy>
 
   /// 监听求购成功放回详情的操作
   StreamSubscription<WantCreationEvent>? _wantCreationSubscription;
-  StreamSubscription<WantNotExistEvent>? _wantNotExistSubscription;
-  StreamSubscription<WantOfferSuccessEvent>? _wantOfferSuccessSubscription;
+
+  @override
+  onSupplyItemNotFound() {
+    _model.refresh();
+  }
+
+  @override
+  onSupplySuccess() {
+    _model.refresh();
+  }
 
   @override
   void initState() {
     super.initState();
     _wantCreationSubscription = eventBusUtil.on((event) async {
       _model.refresh();
-    });
-    _wantNotExistSubscription = eventBusUtil.on<WantNotExistEvent>((e) {
-      _model.refresh();
-    });
-    _wantOfferSuccessSubscription = eventBusUtil.on<WantOfferSuccessEvent>((e) {
-      setState(() {
-        _model.refresh();
-      });
     });
 
     _model = WantToBuyModel(marketHashName: widget.marketHashName);
@@ -90,8 +89,6 @@ class _WantToBuyState extends State<WantToBuy>
   void dispose() {
     super.dispose();
     _wantCreationSubscription?.cancel();
-    _wantNotExistSubscription?.cancel();
-    _wantOfferSuccessSubscription?.cancel();
   }
 
   @override
@@ -123,7 +120,9 @@ class _WantToBuyState extends State<WantToBuy>
         return ListView.separated(
           itemCount: _model.list.length,
           separatorBuilder: (context, index) => const Divider(
-            height: 1,
+            height: 0,
+            thickness: 0.5,
+            color: AppColors.dividingGrayLine,
             indent: Dimens.screenPadding,
             endIndent: Dimens.screenPadding,
           ),

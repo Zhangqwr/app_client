@@ -6,6 +6,7 @@ import 'package:cs2go_app/firebase/crash.dart';
 import 'package:cs2go_app/firebase/setup.dart';
 import 'package:cs2go_app/pages/app_main/my_app.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
+import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/http_proxy.dart';
 import 'package:flutter/material.dart';
@@ -26,14 +27,37 @@ void main() async {
 /// 1. 不要使用Api接口
 Future<void> _beforeRunApp() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await setupOrientation();
+  await setupNetworkProxy();
   await initFirebase();
+  listenFlutterError();
+  await setupRangersAppLog();
+  await MyCookie.initialize();
+  await currentLocale.initDefaultSetting();
+  await GlobalStore.initialize();
+  await SpUtil.getInstance();
+  await setupOverlayStyle();
+}
+
+_afterRunApp() async {}
+
+setupOrientation() async {
   await SystemChrome.setPreferredOrientations(
     [
       DeviceOrientation.portraitUp,
       DeviceOrientation.portraitDown,
     ],
   );
-  listenFlutterError();
+}
+
+setupNetworkProxy() async {
+  Map<String, String>? proxy = await SystemProxy.getProxySettings();
+  if (proxy != null && proxy['host'] != null && proxy['port'] != null) {
+    HttpOverrides.global = HTTPProxy(proxy['host']!, proxy['port']!);
+  }
+}
+
+setupRangersAppLog() {
   try {
     // 初始化SDK
     String appId = '340133'; // appId
@@ -45,26 +69,12 @@ Future<void> _beforeRunApp() async {
 
     RangersApplogFlutterPlugin.initRangersAppLog(
         appId, channel, enableAB, enableEncrypt, enableDebugLog, host);
-  } on Exception {
+  } catch (e) {
     Log.d("rangers app log init error");
   }
+}
 
-  /// 需要io相关的
-  // 1. cookie
-  await MyCookie.initialize();
-  // 2. 多语言
-  await currentLocale.initDefaultSetting();
-
-  /// 不需要io的
-  // 1. 屏幕适配
-  await SpUtil.getInstance();
-  // 2. 系统代理(正式环境也开启)
-  Map<String, String>? proxy = await SystemProxy.getProxySettings();
-  if (proxy != null && proxy['host'] != null && proxy['port'] != null) {
-    HttpOverrides.global = HTTPProxy(proxy['host']!, proxy['port']!);
-  }
-
-  // 3.android 的状态栏
+setupOverlayStyle() {
   if (Platform.isAndroid) {
     SystemUiOverlayStyle style = const SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
@@ -72,5 +82,3 @@ Future<void> _beforeRunApp() async {
     SystemChrome.setSystemUIOverlayStyle(style);
   }
 }
-
-_afterRunApp() async {}

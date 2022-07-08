@@ -8,6 +8,8 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/market/widgets/goods_filter_list_view.dart';
 import 'package:cs2go_app/pages/search/components/light_text.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/local_storage.dart';
 import 'package:cs2go_app/utils/screen.dart';
@@ -33,8 +35,11 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
   late FocusNode? _focus;
   String? _textValue = '';
 
-  ///搜索提示
-  List<String> _searchTipsData = [];
+  /// 可以展示搜索提示（防止点完搜索按钮，搜索提示的结果回来了，造成显示异常）
+  bool canShowTips = false;
+
+  /// 搜索提示
+  List<Suggestion> _searchTipsData = [];
 
   /// 关键字列表
   List<String> _keywordList = [];
@@ -85,6 +90,14 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
   /// 初始化输入框Controller
   _setTextEditingController() {
     _focus = FocusNode();
+    // 给输入框添加监听
+    _focus?.addListener(() {
+      if (!_focus!.hasFocus) {
+        canShowTips = false;
+      } else {
+        canShowTips = true;
+      }
+    });
     _textFieldController = TextEditingController.fromValue(TextEditingValue(
         // 设置内容
         text: _textValue!,
@@ -267,8 +280,15 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
               var item = _searchTipsData[index];
               return InkWell(
                 onTap: () {
-                  _textFieldController.text = item;
-                  _getTipsResult();
+                  _focus?.unfocus();
+                  if (!_shouldGetKeyWorkResult(item.marketName)) {
+                    NavigatorUtils.push(
+                      context,
+                      AccessoryCategoryDetailPageRoute(
+                        marketHashName: item.marketHashName,
+                      ),
+                    );
+                  }
                 },
                 child: Container(
                   padding: EdgeInsets.symmetric(
@@ -283,7 +303,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
                       Gaps.hGap10,
                       Expanded(
                         child: LightText(
-                            text: item,
+                            text: item.marketName,
                             lightText: _textValue ?? '',
                             textStyle: TextStyle(
                                 fontSize: 24.customFit,
@@ -399,9 +419,9 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
   void _getSearchTips() async {
     final api = BaseNetWork.instance.openapi.getFilterApi();
     try {
-      Response<PackListStr> resp =
-          await api.searchAssociate(keyword: _textValue);
-      if (mounted) {
+      Response<PackListAppModelsSchemasMarketSuggestion> resp =
+          await api.suggestions(keyword: _textValue);
+      if (mounted && canShowTips == true) {
         if (resp.data != null && resp.data!.code == 0) {
           var resourceList = resp.data!.data?.asList() ?? [];
           setState(() {
@@ -421,13 +441,21 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
     _focus?.unfocus();
     if (key.isNotEmpty) {
       _saveKey(key);
-      if (widget.getKeyWorkResult != null && widget.getKeyWorkResult! == true) {
-        AutoRouter.of(context).pop<String>(key);
-      } else {
+      if (!_shouldGetKeyWorkResult(key)) {
         currentShowIndex = 1;
         // 更新关键字
         _listModel.setFilterParameterWithKeyWord(key);
       }
     } else {}
+  }
+
+  /// 是否应该回传关键词
+  /// key 对应的关键词
+  bool _shouldGetKeyWorkResult(String key) {
+    if (widget.getKeyWorkResult != null && widget.getKeyWorkResult! == true) {
+      AutoRouter.of(context).pop<String>(key);
+      return true;
+    }
+    return false;
   }
 }

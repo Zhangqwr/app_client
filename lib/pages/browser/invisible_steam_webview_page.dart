@@ -292,6 +292,10 @@ class _InvisibleSteamWebViewPageState extends State<InvisibleSteamWebViewPage> {
                                     d["time_checked"] =
                                         DateTime.now().millisecondsSinceEpoch;
                                     String r = json.encode(d);
+                                    /// 去重
+                                    if(cookies.contains("webTradeEligibility")){
+                                      continue;
+                                    }
                                     Cookie tc =
                                         Cookie(a.name, Uri.encodeComponent(r));
                                     tc.domain = a.domain;
@@ -302,6 +306,10 @@ class _InvisibleSteamWebViewPageState extends State<InvisibleSteamWebViewPage> {
                                         Uri.encodeComponent(r) +
                                         ";";
                                   } else {
+                                    /// 去重
+                                    if(a.value =="" || cookies.contains(a.name)){
+                                      continue;
+                                    }
                                     Cookie tc = Cookie(a.name, a.value);
                                     tc.domain = a.domain;
                                     tc.path = a.path;

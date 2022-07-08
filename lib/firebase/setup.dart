@@ -7,6 +7,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, TargetPlatform;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:rxdart/subjects.dart';
 
 /// 配置firebase，会阻塞APP，请在页面绘制之后调用
 Future<Null> setupFirebase() async {
@@ -24,18 +25,33 @@ Future<Null> setupFirebase() async {
 AndroidNotificationChannel? androidNotificationChannel;
 
 /// Initialize the [FlutterLocalNotificationsPlugin] package.
-late FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin;
+final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
+    FlutterLocalNotificationsPlugin();
+
+/// Android端的前台推送点击信号
+final BehaviorSubject<String?> selectNotificationSubject =
+    BehaviorSubject<String?>();
 _setupAndroid() async {
   if (TargetPlatform.android != defaultTargetPlatform ||
       androidNotificationChannel != null) {
     return;
   }
+
   androidNotificationChannel = const AndroidNotificationChannel(
     'high_importance_channel', // id
     'High Importance Notifications', // title
+    description: 'This channel is used for important notifications.',
     importance: Importance.high,
   );
-  flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
+
+  await flutterLocalNotificationsPlugin.initialize(
+    InitializationSettings(
+      android: AndroidInitializationSettings("@mipmap/launcher_icon"),
+    ),
+    onSelectNotification: (notification) {
+      selectNotificationSubject.add(notification);
+    },
+  );
 
   /// Create an Android Notification Channel.
   ///

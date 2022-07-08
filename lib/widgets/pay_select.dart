@@ -72,7 +72,7 @@ class _PaySelection extends State<PaySelection> {
                 channel.businessInfo!.currency,
             title: Text(channel.displayInfo!.title!.text,
                 style: TextStyle(
-                  fontSize: 12,
+                  fontSize: 14,
                   color: AppColors.fromHex(channel.displayInfo!.title!.color),
                 )),
             activeColor: AppColors.primaryYellow,
@@ -92,7 +92,8 @@ class _PaySelection extends State<PaySelection> {
             },
           ),
         );
-        channelWidgets.add(const Divider(height: 1, color: Colors.grey));
+        // AppColors.listingSplit
+        channelWidgets.add(const Divider(height: 1, color: AppColors.listingSplit, indent: 72));
       }
     }
     channelWidgets.add(Container(
@@ -122,8 +123,9 @@ class _PaySelection extends State<PaySelection> {
       padding: EdgeInsets.only(bottom: duPaddingBottom(context)),
       child: Column(
         children: [
+          // 弹框title
           Container(
-            height: 40,
+            height: 44,
             width: double.infinity,
             margin: const EdgeInsets.only(
               left: 10,
@@ -160,7 +162,10 @@ class _PaySelection extends State<PaySelection> {
               ],
             ),
           ),
+          // 分割线
+          Divider(height: 1, color: AppColors.listingSplit),
           /// || widget.businessType == 6 || widget.businessType == 3 TODO: 待泰文文案补全
+          /// 黑条文字介绍
           widget.businessType == 2
               ? Container(
                   padding:
@@ -180,8 +185,9 @@ class _PaySelection extends State<PaySelection> {
                   ),
                 )
               : Container(),
+          // 待支付金额
           Container(
-            margin: const EdgeInsets.only(bottom: 20),
+            margin: const EdgeInsets.only(bottom: 20, top: 13),
             child: Center(
               child: Text(
                 widget.amount.insertSymbolAtStart(),
@@ -193,25 +199,23 @@ class _PaySelection extends State<PaySelection> {
               ),
             ),
           ),
+          // 支付方式列表
           Expanded(
               child: ListView(
             physics: const NeverScrollableScrollPhysics(),
             padding: EdgeInsets.zero,
             children: channelWidgets,
           )),
+          // 支付按钮
           Container(
-            height: 60,
+            height: 110.customFit,
             padding: const EdgeInsets.all(10),
             child: YellowButtonWidget(
-              height: 37,
+              height: 110.customFit,
               text: S.current.pay,
               width: double.infinity,
               onPressed: isSelected
                   ? debounce(() async {
-                      // await Future.delayed(const Duration(milliseconds: 2000));
-                      // if (!mounted) {
-                      //   return;
-                      // }
                       widget.onPay(_payType, _groupValue!.split(",")[1],
                           _paymentChannelId, _currency);
                     })

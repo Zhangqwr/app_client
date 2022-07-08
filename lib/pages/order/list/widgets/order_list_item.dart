@@ -82,7 +82,7 @@ class OrderListItem extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        data.itemName ?? '',
+                        data.localMarket ?? '',
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.bold,

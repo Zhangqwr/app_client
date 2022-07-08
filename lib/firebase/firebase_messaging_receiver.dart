@@ -1,17 +1,21 @@
 import 'dart:async';
 
-import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/firebase/messaging_decoder.dart';
 import 'package:cs2go_app/firebase/setup.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/browser/message_handler/page_switcher.dart';
-import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/provider/global.p.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
+import '../api/api.dart';
+
 mixin FirebaseMessagingReceiver<T extends StatefulWidget> on State<T> {
   StreamSubscription<dynamic>? _foregroundSubscription;
-  StreamSubscription<dynamic>? _openAppSubscription;
+  StreamSubscription<dynamic>? _tokenRefreshSubscription;
+  StreamSubscription<dynamic>? _firebaseMessagingTapSubscription;
+  StreamSubscription<dynamic>? _localMessagingTapSubscription;
 
   @override
   void initState() {
@@ -21,7 +25,9 @@ mixin FirebaseMessagingReceiver<T extends StatefulWidget> on State<T> {
 
   void dispose() {
     _foregroundSubscription?.cancel();
-    _openAppSubscription?.cancel();
+    _firebaseMessagingTapSubscription?.cancel();
+    _tokenRefreshSubscription?.cancel();
+    _localMessagingTapSubscription?.cancel();
     super.dispose();
   }
 
@@ -61,50 +67,43 @@ mixin FirebaseMessagingReceiver<T extends StatefulWidget> on State<T> {
             android: AndroidNotificationDetails(
               androidNotificationChannel!.id,
               androidNotificationChannel!.name,
+              channelDescription: androidNotificationChannel!.description,
               icon: '@mipmap/launcher_icon',
             ),
           ),
+          payload: MessagingDecoder().decode(message.data),
         );
       }
     });
 
-    _openAppSubscription =
+    /// firebase_messaging 框架点击推送回调
+    _firebaseMessagingTapSubscription =
         FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
-      handleMessage(message);
+      handleMessage(MessagingDecoder().decode(message.data));
     });
 
-    FirebaseMessaging.instance.onTokenRefresh.listen((event) {
-      checkIfNeedsUpdateUserPushToken(event);
+    /// Android依赖的前台推送
+    _localMessagingTapSubscription = selectNotificationSubject.listen((value) {
+      handleMessage(value);
     });
-  }
 
-  handleMessage(RemoteMessage message) {
-    final action = message.data['action'] as String?;
-    if (action == null) {
-      return;
-    }
-    PageSwitcher(context).switchByStringMessage(action);
-  }
+    _tokenRefreshSubscription =
+        FirebaseMessaging.instance.onTokenRefresh.listen((event) async {
+      defaultGlobalStore.pushToken = event;
 
-  /// 更新用户的推送token
-  /// 若 [token] 为空，会从FirebaseMessaging拉取最新的
-  checkIfNeedsUpdateUserPushToken(String? token) async {
-    if (!defaultUserModel.login() || defaultUserModel.user?.fcmToken == token) {
-      return;
-    }
-    String? uploadToken = token;
-    if (uploadToken == null) {
-      try {
-        uploadToken = await FirebaseMessaging.instance.getToken();
-      } catch (e) {
-        Log.e(e);
+      /// 避免403错误
+      if (defaultUserModel.login()) {
+        await BaseNetWork.instance.openapi
+            .getAccountApi()
+            .modifyFCMToken(fcmToken: event);
       }
-    }
-    if (uploadToken == null) {
+    });
+  }
+
+  handleMessage(String? message) {
+    if (message == null) {
       return;
     }
-    BaseNetWork.instance.openapi
-        .getAccountApi()
-        .modifyFCMToken(fcmToken: uploadToken);
+    PageSwitcher(context).switchByStringMessage(message);
   }
 }

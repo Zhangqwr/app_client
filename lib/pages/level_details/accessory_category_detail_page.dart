@@ -9,7 +9,6 @@ import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/events/buy_success_event.dart';
 import 'package:cs2go_app/events/market_not_exist_event.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
-import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -22,6 +21,7 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/level_details/widgets/accessory_selling_page.dart';
 import 'package:cs2go_app/pages/level_details/widgets/item_appearance.dart';
 import 'package:cs2go_app/pages/level_details/widgets/moreOptions.dart';
+import 'package:cs2go_app/pages/level_details/widgets/price_trend.dart';
 import 'package:cs2go_app/pages/level_details/widgets/transaction_history.dart';
 import 'package:cs2go_app/pages/level_details/widgets/want_to_buy.dart';
 import 'package:cs2go_app/pages/login/model/login_data.dart';
@@ -33,12 +33,12 @@ import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
-import 'package:cs2go_app/utils/widget_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_controller.dart';
+import 'package:cs2go_app/widgets/getPriceShow.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:dio/dio.dart';
@@ -80,7 +80,7 @@ class _AccessoryCategoryDetailPageState
   final _tabContentList = [
     {'key': '出售', 'name': S.current.commonBtnTitleSell},
     {'key': '求购', 'name': S.current.commonBtnTitleWant},
-    // {'key': '历史走势', 'name': S.current.commonBtnTitleHistoricalTrend},
+    {'key': '历史走势', 'name': S.current.commonBtnTitleHistoricalTrend},
     {'key': '成交历史', 'name': S.current.commonBtnTitleDealHistory},
   ];
 
@@ -405,7 +405,10 @@ class _AccessoryCategoryDetailPageState
                             fontSize: 24.customFit,
                           ),
                         ),
-                        getPriceShowWidget(detailItem?.localReferencePrice, detailItem!.currencyLocal),
+                        GetPriceShowWidget(
+                            price: detailItem?.localSteamPrice,
+                            currency: detailItem!.currencyLocal),
+                        // getPriceShowWidget(detailItem?.localReferencePrice, detailItem!.currencyLocal),
                       ],
                     )
                   ],
@@ -517,7 +520,7 @@ class _AccessoryCategoryDetailPageState
           needFilter: detailItem?.isFilter ?? true,
         ),
         WantToBuy(marketHashName: marketHashName),
-        // const StockChartExample(),
+        PriceTrend(marketHashName: marketHashName),
         TransactionHistory(marketHashName: detailItem!.marketHashName),
       ],
     );
