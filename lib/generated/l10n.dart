@@ -6179,6 +6179,16 @@ class S {
       args: [],
     );
   }
+
+  /// `数据不存在en`
+  String get dataNotFound {
+    return Intl.message(
+      '数据不存在en',
+      name: 'dataNotFound',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -197,6 +197,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "currentSelling": MessageLookupByLibrary.simpleMessage("当前在售"),
         "currentSellingNum": MessageLookupByLibrary.simpleMessage("件在售"),
         "currentWanting": MessageLookupByLibrary.simpleMessage("当前求购"),
+        "dataNotFound": MessageLookupByLibrary.simpleMessage("数据不存在"),
         "day": MessageLookupByLibrary.simpleMessage("天"),
         "deSelling": MessageLookupByLibrary.simpleMessage("已下架"),
         "deSellingFail": MessageLookupByLibrary.simpleMessage("下架失败"),

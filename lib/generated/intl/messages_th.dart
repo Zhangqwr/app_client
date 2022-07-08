@@ -245,6 +245,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "currentSelling": MessageLookupByLibrary.simpleMessage("การขาย"),
         "currentSellingNum": MessageLookupByLibrary.simpleMessage("การขาย"),
         "currentWanting": MessageLookupByLibrary.simpleMessage("ประกาศซื้อ"),
+        "dataNotFound": MessageLookupByLibrary.simpleMessage("ไม่มีข้อมูล"),
         "day": MessageLookupByLibrary.simpleMessage("วัน"),
         "deSelling": MessageLookupByLibrary.simpleMessage("เอาสินค้าออกแล้ว"),
         "deSellingFail":

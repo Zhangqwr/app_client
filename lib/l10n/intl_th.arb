@@ -611,5 +611,6 @@
   "loadingWaitMoment":"กำลังโหลด โปรดรอสักครู่",
   "loadErrorClickRetry":"เกิดข้อผิดพลาดในการโหลด คลิกเพื่อลองอีกครั้ง",
   "noData":"ไม่มีข้อมูล",
-  "complete":"เสร็จ"
+  "complete":"เสร็จ",
+  "dataNotFound":"ไม่มีข้อมูล"
 }

@@ -611,5 +611,6 @@
   "loadingWaitMoment":"加载中，请稍后",
   "loadErrorClickRetry":"加载出错，点击重试",
   "noData":"没有数据",
-  "complete":"完成"
+  "complete":"完成",
+  "dataNotFound":"数据不存在"
 }
