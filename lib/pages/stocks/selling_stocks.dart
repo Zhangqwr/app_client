@@ -176,6 +176,9 @@ class _SellingStockPageState extends State<SellingStockPage>
         _summaryWidgetKey.currentContext?.findRenderObject() as RenderBox;
     final offset = renderBox.localToGlobal(Offset.zero);
     _overlay = AppOverlay(
+      onBackgroundTap: () {
+        _checkIfNeedsDismissOverlay();
+      },
       insets: EdgeInsets.only(top: offset.dy),
       builder: (BuildContext context) {
         return SteamInventoryFilter(

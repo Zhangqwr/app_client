@@ -186,6 +186,9 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     final offset = renderBox.localToGlobal(Offset.zero);
     _overlay = AppOverlay(
       insets: EdgeInsets.only(top: offset.dy),
+      onBackgroundTap: () {
+        _checkIfNeedsDismissOverlay();
+      },
       builder: (BuildContext context) {
         return SteamInventoryFilter(
           defaultValue: _model.filterParameter.orderBy ?? 0,
