@@ -18,7 +18,6 @@ import 'package:cs2go_app/utils/utils.dart';
 import 'package:cs2go_app/widgets/button/button.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
-import 'package:cs2go_app/widgets/text_field/price_text_field.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:decimal/decimal.dart';
 import 'package:dio/dio.dart';
@@ -250,46 +249,25 @@ class _WithdrawFormState extends State<WithdrawForm> {
             ),
             right: Row(children: [
               Flexible(
-                  flex: 6,
-                  fit: FlexFit.tight,
-                  child: PriceTextField(
-                      min: "0.00",
-                      max: Decimal.parse(userModel.cashBalance).compareTo(
-                                  Decimal.parse(ConfigStore
-                                      .instance.withdrawMaxAmountString)) <
-                              0
-                          ? userModel.cashBalance
-                          : ConfigStore.instance.withdrawMaxAmount
-                              .toStringAsFixed(0),
-                      editingController: _amountController,
-                      keepEmptyValue: true,
-                      builder: (
-                        BuildContext context,
-                        TextEditingController? editingController,
-                        TextInputType keyboardType,
-                        List<TextInputFormatter> inputFormatters,
-                        FocusNode focusNode,
-                      ) {
-                        return TextField(
-                          controller: editingController,
-                          inputFormatters: inputFormatters,
-                          focusNode: focusNode,
-                          keyboardType: const TextInputType.numberWithOptions(
-                              signed: false, decimal: false),
-                          style: const TextStyle(
-                            color: AppColors.primaryYellow,
-                            fontSize: 15,
-                          ),
-                          decoration: InputDecoration(
-                            hintText: S.current.maxWithdraw +
-                                userModel.cashBalance
-                                    .toString()
-                                    .insertSymbolAtStart(),
-                            hintMaxLines: 1,
-                            border: InputBorder.none,
-                          ),
-                        );
-                      })),
+                flex: 6,
+                fit: FlexFit.tight,
+                child: TextField(
+                  controller: _amountController,
+                  inputFormatters: [LengthLimitingTextInputFormatter(5)],
+                  keyboardType: const TextInputType.numberWithOptions(
+                      signed: false, decimal: false),
+                  style: const TextStyle(
+                    color: AppColors.primaryYellow,
+                    fontSize: 15,
+                  ),
+                  decoration: InputDecoration(
+                    hintText: S.current.maxWithdraw +
+                        userModel.cashBalance.toString().insertSymbolAtStart(),
+                    hintMaxLines: 1,
+                    border: InputBorder.none,
+                  ),
+                ),
+              ),
               Flexible(
                 flex: 2,
                 fit: FlexFit.tight,
@@ -305,7 +283,8 @@ class _WithdrawFormState extends State<WithdrawForm> {
                                 Decimal.parse(ConfigStore
                                     .instance.withdrawMaxAmountString)) <=
                             0) {
-                      _amountController.text = userModel.cashBalance;
+                      _amountController.text =
+                          userModel.cashBalance.split(".")[0];
                     } else {
                       toastInfo(S.current.cashBalanceOutRange);
                     }
