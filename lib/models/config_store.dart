@@ -138,9 +138,9 @@ class ConfigStore {
       _configs
           ?.firstWhere((element) => element.key == 'withdraw-max-amount')
           .value ??
-      '${DefaultConfig.withdrawMinAmount}';
+      '${DefaultConfig.withdrawMaxAmount}';
   double get withdrawMaxAmount =>
-      withdrawMaxAmountString.toDoubleOr(DefaultConfig.withdrawMinAmount);
+      withdrawMaxAmountString.toDoubleOr(DefaultConfig.withdrawMaxAmount);
 
   /// 提现频率
   String get withdrawFrequencyString =>
