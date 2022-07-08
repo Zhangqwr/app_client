@@ -55,15 +55,19 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
     if (_rechargeController.text.isEmpty) {
       return rs;
     } else {
-      Decimal money = Decimal.parse(_rechargeController.text);
-      rs = money.compareTo(Decimal.parse(
-                      ConfigStore.instance.rechargeMinAmountString)) <
-                  0 ||
-              money.compareTo(Decimal.parse(
-                      ConfigStore.instance.rechargeMaxAmountString)) >
-                  0
-          ? false
-          : true;
+      try {
+        Decimal money = Decimal.parse(_rechargeController.text);
+        rs = money.compareTo(Decimal.parse(
+                        ConfigStore.instance.rechargeMinAmountString)) <
+                    0 ||
+                money.compareTo(Decimal.parse(
+                        ConfigStore.instance.rechargeMaxAmountString)) >
+                    0
+            ? false
+            : true;
+      } catch (e) {
+        return false;
+      }
     }
     return rs;
   }
@@ -292,7 +296,9 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                     });
                   },
                   keyboardType: const TextInputType.numberWithOptions(
-                      signed: false, decimal: false),
+                    signed: false,
+                    decimal: true,
+                  ),
                   style: const TextStyle(
                     color: Colors.black,
                     fontSize: 15,
