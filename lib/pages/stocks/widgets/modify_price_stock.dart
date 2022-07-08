@@ -152,6 +152,10 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
             editingController: _priceController,
             focusNode: _priceFocusNode,
             currency: data.currency,
+            max: "99999999",
+
+            /// 要求6位，但由于货币符号，需要多一位
+            maxLength: 7,
             builder: (
               BuildContext context,
               TextEditingController? editingController,

@@ -25,6 +25,7 @@ class PriceTextField extends StatefulWidget {
     this.currency,
     this.currencySymbol,
     this.keepEmptyValue = false,
+    this.maxLength,
   }) : super(key: key);
 
   final PriceTextFieldBuilder builder;
@@ -36,6 +37,9 @@ class PriceTextField extends StatefulWidget {
 
   /// 最大价格。默认 999_999.00
   final String max;
+
+  /// 最大输入位数
+  final int? maxLength;
 
   /// 货币名称。若不为空，会在数字前面添加对应符号。[currency]和[currencySymbol]使用一个就行
   final String? currency;
@@ -64,6 +68,8 @@ class _PriceTextFieldState extends State<PriceTextField> {
 
   /// 其他格式化器
   late final _groupFormatter = [
+    if (widget.maxLength != null)
+      LengthLimitingTextInputFormatter(widget.maxLength),
     FilteringTextInputFormatter.allow(Regs.priceWithCurrencyIdentifier),
     if (_usedCurrencySymbol != null)
       CurrencyTextInputFormatter(currencyIdentifier: _usedCurrencySymbol!),
