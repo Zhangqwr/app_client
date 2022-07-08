@@ -1,7 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/dialogs/want_creation_confirm_dialog.dart';
 import 'package:cs2go_app/events/want_creation_event.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
@@ -15,7 +14,6 @@ import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/payment_utils.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/screen.dart';
-import 'package:cs2go_app/utils/text_field_util.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
@@ -165,11 +163,6 @@ class _WantCreationPropsState extends State<WantCreationProps> {
         _stateSetter!(() {});
       }
     });
-    _priceFocusNode.addListener(() {
-      if (!_priceFocusNode.hasFocus) {
-        CustomTextFieldDefines.verificationEffectivePrice(_priceTextController);
-      }
-    });
   }
 
   @override
@@ -245,6 +238,8 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                       child: Padding(
                         padding: const EdgeInsets.only(left: 5),
                         child: PriceTextField(
+                          max: "999999999",
+                          maxLength: 6,
                           focusNode: _priceFocusNode,
                           editingController: _priceTextController,
                           builder: (BuildContext context,
@@ -383,7 +378,8 @@ class _WantCreationPropsState extends State<WantCreationProps> {
           //       fontSize: 14.0,
           //       fontWeight: fontWeightMedium),
           // ),
-          GetPriceShowWidget(price: price, currency: widget.detailItem?.currencyLocal),
+          GetPriceShowWidget(
+              price: price, currency: widget.detailItem?.currencyLocal),
           Text(
             prefixStr,
             style: const TextStyle(
