@@ -170,6 +170,8 @@ class _NumberControllerWidgetState extends State<NumberControllerWidget> {
               }
               num++;
               textController.text = '$num';
+              textController.selection =
+                  TextSelection.collapsed(offset: textController.text.length);
               widget.onValueChanged(num);
             } else {
               if (num <= widget.minValue) {
@@ -177,10 +179,14 @@ class _NumberControllerWidgetState extends State<NumberControllerWidget> {
               }
               num--;
               textController.text = '$num';
+              textController.selection =
+                  TextSelection.collapsed(offset: textController.text.length);
               widget.onValueChanged(num);
             }
           } catch (_) {
             textController.text = '${widget.minValue}';
+            textController.selection =
+                TextSelection.collapsed(offset: textController.text.length);
             widget.onValueChanged(widget.minValue);
           }
         },

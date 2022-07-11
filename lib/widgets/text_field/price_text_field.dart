@@ -1,6 +1,7 @@
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/utils/regs.dart';
 import 'package:cs2go_app/utils/text_field/currency_text_input_formatter.dart';
+import 'package:cs2go_app/utils/text_field/decimal_text_input_formatter.dart';
 import 'package:cs2go_app/utils/text_field/range_text_input_formatter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -58,15 +59,19 @@ class _PriceTextFieldState extends State<PriceTextField> {
   String? get _usedCurrencySymbol =>
       widget.currencySymbol ?? widget.currency?.toCurrencySymbol();
 
-  /// 单独出来，便于输入失去焦点时的格式化
-  late final _rangeFormatter =
-      RangeTextInputFormatter(from: widget.min, to: widget.max);
-
   /// 其他格式化器
-  late final _groupFormatter = [
-    FilteringTextInputFormatter.allow(Regs.priceWithCurrencyIdentifier),
+  late final _textFormatter = [
+    FilteringTextInputFormatter.allow(
+      _usedCurrencySymbol != null
+          ? Regs.priceWithCurrencyIdentifier
+          : Regs.price,
+    ),
     if (_usedCurrencySymbol != null)
-      CurrencyTextInputFormatter(currencyIdentifier: _usedCurrencySymbol!),
+      PrefixTextInputFormatter(value: _usedCurrencySymbol!, cutMode: true),
+    DecimalTextInputFormatter(maxIntegerLength: 6, maxDecimalLength: 2),
+    RangeTextInputFormatter(from: widget.min, to: widget.max),
+    if (_usedCurrencySymbol != null)
+      PrefixTextInputFormatter(value: _usedCurrencySymbol!),
   ];
 
   /// 内置的controller，若初始化没有提供，则使用
@@ -101,12 +106,18 @@ class _PriceTextFieldState extends State<PriceTextField> {
     final value =
         TextEditingValue.empty.copyWith(text: _usedTextEditingController.text);
 
-    /// 范围格式化
-    final rangeRet = _rangeFormatter.formatValue(value, force: true);
+    final decimalFormatter = _textFormatter
+            .firstWhere((element) => element is DecimalTextInputFormatter)
+        as DecimalTextInputFormatter;
+    final rangeFormatter = _textFormatter
+            .firstWhere((element) => element is RangeTextInputFormatter)
+        as RangeTextInputFormatter;
+    decimalFormatter.enableDotFormatter = true;
+    rangeFormatter.autoFixWhenLessThenFrom = true;
 
     /// 其他格式化
-    TextEditingValue ret = rangeRet;
-    for (final element in _groupFormatter) {
+    TextEditingValue ret = value;
+    for (final element in _textFormatter) {
       ret = element.formatEditUpdate(ret, ret);
     }
 
@@ -118,6 +129,9 @@ class _PriceTextFieldState extends State<PriceTextField> {
     if (apply) {
       _usedTextEditingController.text = ret.text;
     }
+
+    decimalFormatter.enableDotFormatter = false;
+    rangeFormatter.autoFixWhenLessThenFrom = false;
   }
 
   @override
@@ -126,7 +140,7 @@ class _PriceTextFieldState extends State<PriceTextField> {
       context,
       _usedTextEditingController,
       const TextInputType.numberWithOptions(decimal: true),
-      [_rangeFormatter, ..._groupFormatter],
+      _textFormatter,
       _usedFocusNode,
     );
   }
