@@ -39,6 +39,8 @@ import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_controller.dart';
 import 'package:cs2go_app/widgets/getPriceShow.dart';
+import 'package:cs2go_app/widgets/share/share_button.dart';
+import 'package:cs2go_app/widgets/share/share_content.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:dio/dio.dart';
@@ -208,6 +210,14 @@ class _AccessoryCategoryDetailPageState
               );
             },
           ),
+        ShareButton(
+          provider: () {
+            return ShareContent(
+              title: detailItem?.marketHashName,
+              url: "https://www.cs2go.com",
+            );
+          },
+        ),
         MoreOptions(marketHashName: marketHashName),
       ],
     );
