@@ -7,6 +7,7 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_share_me/flutter_share_me.dart';
+import 'package:share_plus/share_plus.dart';
 
 class SharePlatformPicker {
   final String? title;
@@ -68,6 +69,27 @@ class SharePlatformPicker {
                   Clipboard.setData(ClipboardData(text: url));
                   ModalBottomSheet.dismiss(context);
                   toastInfo(S.current.shareActiveLink.toString());
+                },
+              ),
+              InkWell(
+                child: Padding(
+                  padding: const EdgeInsets.only(
+                      top: 26, bottom: 26, left: 21, right: 21),
+                  child: Column(
+                    children: [
+                      IconFont(
+                        IconNames.icon_more_2,
+                        size: 42,
+                      ),
+                      Padding(
+                          padding: const EdgeInsets.only(top: 9.5),
+                          child: Text(S.current.more))
+                    ],
+                  ),
+                ),
+                onTap: () {
+                  ModalBottomSheet.dismiss(context);
+                  Share.share(url ?? '', subject: title ?? '');
                 },
               )
             ],

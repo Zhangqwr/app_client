@@ -1,7 +1,7 @@
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
 import 'package:cs2go_app/widgets/share/share_content.dart';
-import 'package:cs2go_app/widgets/share_platform_picker.dart';
+import 'package:cs2go_app/widgets/share/share_platform_picker.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 

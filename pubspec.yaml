@@ -89,6 +89,8 @@ dependencies:
   webview_cookie_manager: ^2.0.6
   # 外部分享
   flutter_share_me: ^0.11.0
+  # 系统分享
+  share_plus:
   dio_cookie_manager: ^2.0.0
   # 图片预览
   extended_image: ^6.2.1

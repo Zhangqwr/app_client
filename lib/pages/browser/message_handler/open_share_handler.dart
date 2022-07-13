@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:cs2go_app/packages/webview_javascript_bridge/webview_javascript_bridge.dart';
-import 'package:cs2go_app/widgets/share_platform_picker.dart';
+import 'package:cs2go_app/widgets/share/share_platform_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
