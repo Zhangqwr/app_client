@@ -123,7 +123,7 @@ dependencies:
   tobias: ^2.4.0+2
 
   # 外部跳转
-  app_links: ^3.0.1
+  uni_links:
   ffcache: ^1.1.0
   connectivity_plus: ^2.3.3
   firebase_core: ^1.18.0

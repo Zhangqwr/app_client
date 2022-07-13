@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/deeplink/deeplink_handler.dart';
 import 'package:cs2go_app/events/tabbar_select_change_event.dart';
 import 'package:cs2go_app/firebase/crash.dart';
 import 'package:cs2go_app/firebase/firebase_messaging_receiver.dart';
@@ -29,7 +30,11 @@ class RootTabsPage extends StatefulWidget {
 }
 
 class _RootTabsPageState extends State<RootTabsPage>
-    with UserObserverMixin, FirebaseMessagingReceiver, WidgetsBindingObserver {
+    with
+        UserObserverMixin,
+        FirebaseMessagingReceiver,
+        WidgetsBindingObserver,
+        DeepLinkHandler {
   late final _tabBarItems = [
     _TabBarItemData(
       title: S.current.tabBarItemHome,
