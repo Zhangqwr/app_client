@@ -515,7 +515,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "pleaseRetry": MessageLookupByLibrary.simpleMessage("please retry"),
         "pleaseSelectBankAgent":
             MessageLookupByLibrary.simpleMessage("Please select bank agent"),
-        "pleaseWaitForComming": MessageLookupByLibrary.simpleMessage("敬请期待"),
+        "pleaseWaitForComing": MessageLookupByLibrary.simpleMessage("敬请期待"),
         "pleaseWaitOfferCheck":
             MessageLookupByLibrary.simpleMessage("报价状态核查中，请等待"),
         "preIncome": MessageLookupByLibrary.simpleMessage("预收益en"),
@@ -682,6 +682,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "testTwoParameters": m11,
         "thirtySendSucRate": MessageLookupByLibrary.simpleMessage("30天发货成功率en"),
         "thirtySendTime": MessageLookupByLibrary.simpleMessage("30天平均发货时间en"),
+        "timeUnitHour": MessageLookupByLibrary.simpleMessage("小时"),
+        "timeUnitMinute": MessageLookupByLibrary.simpleMessage("分钟"),
+        "timeUnitSecond": MessageLookupByLibrary.simpleMessage("秒"),
         "toSellOrderLookFailReason":
             MessageLookupByLibrary.simpleMessage("请前往出售记录查看订单失败原因。en"),
         "toSteamConfirm": MessageLookupByLibrary.simpleMessage("前往Steam令牌确认en"),

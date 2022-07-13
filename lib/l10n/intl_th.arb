@@ -470,7 +470,7 @@
   "pleaseGotoWalletCheck":"กรุณาไปที่ 「กระเป๋าเงินของฉัน」 เพื่อดู",
   "maxWithdraw":"ถอนได้สูงสุด",
   "bankCard":"บัตรธนาคาร",
-  "pleaseWaitForComming":"โปรดติดตาม",
+  "pleaseWaitForComing":"โปรดติดตาม",
   "pleaseAdd":"กรุณาเพิ่มเติม",
   "withdrawNote3":"3.สำหรับการถอนเงินจำนวนมาก โปรดติดต่อเจ้าหน้าที่",
   "contactCustomerService":"ติดต่อฝ่ายบริการลูกค้า",
@@ -612,5 +612,8 @@
   "loadErrorClickRetry":"เกิดข้อผิดพลาดในการโหลด คลิกเพื่อลองอีกครั้ง",
   "noData":"ไม่มีข้อมูล",
   "complete":"เสร็จ",
-  "dataNotFound":"ไม่มีข้อมูล"
+  "dataNotFound":"ไม่มีข้อมูล",
+  "timeUnitHour":"ชั่วโมง",
+  "timeUnitMinute":"นาที",
+  "timeUnitSecond":"วินาที"
 }
