@@ -3,6 +3,7 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/modal_bottom_sheet.dart';
+import 'package:cs2go_app/widgets/share/line_share.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -47,6 +48,29 @@ class SharePlatformPicker {
                   ModalBottomSheet.dismiss(context);
                 },
               ),
+
+              InkWell(
+                child: Padding(
+                  padding: const EdgeInsets.only(
+                      top: 26, bottom: 26, left: 21, right: 21),
+                  child: Column(
+                    children: [
+                      IconFont(
+                        IconNames.icon_facebook,
+                        size: 42,
+                      ),
+                      const Padding(
+                        padding: EdgeInsets.only(top: 9.5),
+                        child: Text('Line'),
+                      )
+                    ],
+                  ),
+                ),
+                onTap: () {
+                  ModalBottomSheet.dismiss(context);
+                  LineShare.text(url ?? '');
+                },
+              ),
               // 分享选项（链接）
               InkWell(
                 child: Padding(
@@ -71,6 +95,7 @@ class SharePlatformPicker {
                   toastInfo(S.current.shareActiveLink.toString());
                 },
               ),
+              // 系统分享
               InkWell(
                 child: Padding(
                   padding: const EdgeInsets.only(
