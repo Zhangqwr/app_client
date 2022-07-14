@@ -238,7 +238,8 @@ class _HomePageState extends State<HomePage>
                             children: [
                               Gaps.vGap8,
                               // 轮播图
-                              SwiperPage(data: homeData!.swiper),
+                              if (homeData!.swiper.isNotEmpty)
+                                SwiperPage(data: homeData!.swiper),
 
                               // 推荐位
                               // 广告推荐位

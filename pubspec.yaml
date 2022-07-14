@@ -102,9 +102,7 @@ dependencies:
   badges: ^2.0.2  # 角标
   modal_bottom_sheet: ^2.0.0
   flutter_svg: ^1.0.1
-  flutter_swiper:
-    # 轮播图
-    git: git@github.com:ChanceDoor/flutter_swiper.git
+  card_swiper: ^2.0.4 # 轮播图
   transparent_image: ^2.0.0
   # chopper:
   flutter_launcher_icons: "^0.9.2" # 图标生成

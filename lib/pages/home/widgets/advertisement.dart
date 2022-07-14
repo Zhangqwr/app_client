@@ -1,15 +1,5 @@
 import 'package:cs2go_app/constants/dimens.dart';
-import 'package:cs2go_app/env_config.dart';
-import 'package:cs2go_app/events/tabbar_select_change_event.dart';
-import 'package:cs2go_app/extensions/asset_gen_image.dart';
-import 'package:cs2go_app/gen/assets.gen.dart';
-import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/browser/message_handler/page_switcher.dart';
-import 'package:cs2go_app/provider/current_locale.dart';
-import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/route_name.dart';
-import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart' as openapi;

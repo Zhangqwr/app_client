@@ -190,6 +190,13 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "1.0.1"
+  card_swiper:
+    dependency: "direct main"
+    description:
+      name: card_swiper
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "2.0.4"
   characters:
     dependency: transitive
     description:
@@ -662,15 +669,6 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "1.1.0"
-  flutter_swiper:
-    dependency: "direct main"
-    description:
-      path: "."
-      ref: HEAD
-      resolved-ref: e840b4e64c55b1d7ed14e1712c1f9bbc61c91366
-      url: "git@github.com:ChanceDoor/flutter_swiper.git"
-    source: git
-    version: "2.0.0"
   flutter_test:
     dependency: "direct dev"
     description: flutter
