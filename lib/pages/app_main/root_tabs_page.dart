@@ -16,6 +16,7 @@ import 'package:cs2go_app/routes/routes_root.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/todo_list/todo_list_manager.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
@@ -192,6 +193,8 @@ class _RootTabsPageState extends State<RootTabsPage>
       // 应用程序处于不可见状态
       case AppLifecycleState.paused:
         Log.d("应用处于不可见状态 后台======");
+        // 上报应用跳出
+        EventTrackerCommon.appTerminate(context);
         break;
     }
   }
