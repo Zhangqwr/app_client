@@ -124,11 +124,11 @@ class _MessageSublistPageState extends State<MessageSublistPage>
     return GestureDetector(
       behavior: HitTestBehavior.translucent,
       onTap: () async {
+        context.read<UserModel>().readMessageByIds([item.base.id]);
+        model.readMessageById(item.base.id);
         if (item.base.jumpTo != null) {
           PageSwitcher(context).switchByStringMessage(item.base.jumpTo!);
         }
-        await context.read<UserModel>().readMessageByIds([item.base.id]);
-        model.readMessageById(item.base.id);
       },
       child: Container(
         color: AppColors.colorFFF,

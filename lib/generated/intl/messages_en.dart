@@ -177,6 +177,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "commonBtnTitleToMarket":
             MessageLookupByLibrary.simpleMessage("Go to the market"),
         "commonBtnTitleWant": MessageLookupByLibrary.simpleMessage("Purchase"),
+        "complete": MessageLookupByLibrary.simpleMessage("完成"),
         "completeSetup": MessageLookupByLibrary.simpleMessage("完成设置en"),
         "confirmBinding": MessageLookupByLibrary.simpleMessage("确认绑定en"),
         "confirmChangePrice": MessageLookupByLibrary.simpleMessage("确认改价en"),
@@ -212,6 +213,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "currentSelling": MessageLookupByLibrary.simpleMessage("当前在售en"),
         "currentSellingNum": MessageLookupByLibrary.simpleMessage("件在售en"),
         "currentWanting": MessageLookupByLibrary.simpleMessage("当前求购en"),
+        "dataNotFound": MessageLookupByLibrary.simpleMessage("数据不存在en"),
         "day": MessageLookupByLibrary.simpleMessage("天en"),
         "deSelling": MessageLookupByLibrary.simpleMessage("已下架en"),
         "deSellingFail": MessageLookupByLibrary.simpleMessage("下架失败en"),
@@ -337,8 +339,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "languageThai": MessageLookupByLibrary.simpleMessage("ภาษาไทย"),
         "languageThaiDesc": MessageLookupByLibrary.simpleMessage("Thai"),
         "leftTimeToPay": MessageLookupByLibrary.simpleMessage("支付剩余时间"),
+        "loadErrorClickRetry":
+            MessageLookupByLibrary.simpleMessage("加载出错，点击重试"),
         "loadErrorTryAgainLater":
             MessageLookupByLibrary.simpleMessage("请求失败，请稍后重试en"),
+        "loadingWaitMoment": MessageLookupByLibrary.simpleMessage("加载中，请稍后"),
         "logOut": MessageLookupByLibrary.simpleMessage("退出登录en"),
         "logOutError": MessageLookupByLibrary.simpleMessage("退出失败en"),
         "loginAtOnce": MessageLookupByLibrary.simpleMessage("立即登录"),
@@ -409,6 +414,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("No collected classes"),
         "noCollectItem":
             MessageLookupByLibrary.simpleMessage("No followed items"),
+        "noData": MessageLookupByLibrary.simpleMessage("没有数据"),
         "noFeeInPromotionPeriod":
             MessageLookupByLibrary.simpleMessage("（活动期间，暂免手续费）"),
         "noneTransaction": MessageLookupByLibrary.simpleMessage("不可交易en"),
@@ -534,6 +540,9 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("发货和收货请核对对方Steam信息一致！！！en"),
         "realIncome": MessageLookupByLibrary.simpleMessage("实际收入en"),
         "recently": MessageLookupByLibrary.simpleMessage("最近en"),
+        "recentlySevenDays": MessageLookupByLibrary.simpleMessage("最近7天"),
+        "recentlySixtyDays": MessageLookupByLibrary.simpleMessage("最近60天"),
+        "recentlyThirtyDays": MessageLookupByLibrary.simpleMessage("最近30天"),
         "rechargeLog": MessageLookupByLibrary.simpleMessage("Recharge history"),
         "rechargeNote": MessageLookupByLibrary.simpleMessage("充值须知en"),
         "rechargeNote1": MessageLookupByLibrary.simpleMessage(

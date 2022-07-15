@@ -55,7 +55,7 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: AppColors.appBackground,
+      color: AppColors.barBackground,
       child: Column(
         children: [
           Expanded(
@@ -102,7 +102,7 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  widget.item.itemName.toString(),
+                                  widget.item.localMarket.toString(),
                                   maxLines: 2,
                                   softWrap: false,
                                   overflow: TextOverflow.ellipsis,
@@ -170,7 +170,7 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
           ),
           SafeAreaBottomSingleButton(
             title: S.of(context).supplyAndSendOffer,
-            backgroundColor: AppColors.appBackground,
+            backgroundColor: AppColors.barBackground,
             onPressed: () {
               if (_pocket.isEmpty) {
                 toastInfo(S.current.selectSupplyGoods);

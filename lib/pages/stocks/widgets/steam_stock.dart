@@ -81,7 +81,7 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
   /// 是否显示图片四周的选中框
   final bool selected;
 
-  /// 是否可用，不可用的图片会变黑，文字会变半透明
+  /// 是否可用，不可用的文字会变半透明
   final bool usable;
 
   /// 是否允许显示正在售卖、冷却的标志
@@ -131,8 +131,8 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
                 /// 图片
                 AccessoryCover(
                   data: data.coverData,
-                  // enabledMarkers: [], // 隐藏左上角饰品品质
                   borderRadius: SteamStock.topBorderRadius(),
+                  bottomSafeArea: data.abrasion > 0 ? 20 : 0,
                 ),
 
                 /// 磨损
@@ -162,16 +162,6 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
                       urls: data.stickers,
                       enableWear: false,
                       spacing: 0,
-                    ),
-                  ),
-                if (!usable)
-                  Positioned(
-                    top: 0,
-                    left: 0,
-                    bottom: 0,
-                    right: 0,
-                    child: Container(
-                      color: Colors.black45,
                     ),
                   ),
                 if (selected) ...[

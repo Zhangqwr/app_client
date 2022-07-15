@@ -16,6 +16,7 @@ import 'package:cs2go_app/mixins/user_observer_mixin.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/level_details/accessory_detail_page.dart';
+import 'package:cs2go_app/pages/level_details/model/selling_item_model.dart';
 import 'package:cs2go_app/pages/level_details/widgets/sell_price_filter.dart';
 import 'package:cs2go_app/pages/login/model/login_data.dart';
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
@@ -32,6 +33,7 @@ import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_context.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
@@ -44,7 +46,7 @@ import 'package:provider/provider.dart';
 
 import '../../../mixins/buy_transaction_observer_mixin.dart';
 
-class SellListModel extends ViewStateRefreshListModel<Market> {
+class SellListModel extends ViewStateRefreshListModel<SellingItemModel> {
   String? marketHashName;
 
   @override
@@ -92,8 +94,8 @@ class SellListModel extends ViewStateRefreshListModel<Market> {
   int get pageSize => 10;
 
   @override
-  Future<List<Market>> loadData({int pageNum = 1}) async {
-    List<Market> ret = [];
+  Future<List<SellingItemModel>> loadData({int pageNum = 1}) async {
+    List<SellingItemModel> ret = [];
     final api = BaseNetWork.instance.openapi.getMarketApi();
     final resp = await api.filterMarket(
         marketHashName: marketHashName,
@@ -116,7 +118,8 @@ class SellListModel extends ViewStateRefreshListModel<Market> {
         itemset: _filterParameter.itemSet,
         phase: _filterParameter.phase);
     if (resp.data!.code == 0) {
-      final realResult = resp.data!.items.toList();
+      final realResult =
+          resp.data!.items.map((element) => SellingItemModel(element));
       ret.addAll(realResult);
       // 加载第一页时，上报是否加载到在售列表页数据
       if (pageNum == 1) {
@@ -279,7 +282,7 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
             endIndent: Dimens.screenPadding,
           ),
           itemBuilder: (context, index) {
-            Market item = _model.list[index];
+            SellingItemModel item = _model.list[index];
             return buildNode(context, item);
           },
         );
@@ -294,13 +297,13 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
   }
 
   // 单个在售物品
-  Widget buildNode(BuildContext context, Market item) {
+  Widget buildNode(BuildContext context, SellingItemModel item) {
     return InkWell(
       onTap: () {
         turnToSecondaryDetails(
             context: context,
-            isNotUserGoods: item.isNotUserGoods,
-            appAsset: item.appAsset,
+            isNotUserGoods: item.base.isNotUserGoods,
+            appAsset: item.base.appAsset,
             steamAppAsset: null,
             fromMarket: true);
       },
@@ -315,11 +318,11 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                 // 物品图
                 SizedBox(
                   width: AccessoryImageDimens.w152.customFit,
-                  child: AccessoryImage(
-                    url: item.showIconUrl,
-                    borderRadius: const BorderRadius.all(Radius.circular(2)),
-                    aspectRatio: AccessoryImageDimens.ratio152_98,
-                  ),
+                  child: AccessoryCover(
+                      data: item,
+                      enabledMarkers: [AccessoryCoverMarker.nameFlag],
+                      borderRadius:
+                          BorderRadius.all(Radius.circular(4.customFit))),
                 ),
                 Gaps.hGap8,
                 Expanded(
@@ -329,7 +332,8 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                       // 价格
                       // getPriceShowWidget(item.sellPrice, item.currencyLocal),
                       GetPriceShowWidget(
-                          price: item.sellPrice, currency: item.currencyLocal),
+                          price: item.base.sellPrice,
+                          currency: item.base.currencyLocal),
                       Gaps.vGap5,
                       // 商家信息
                       Row(
@@ -342,14 +346,14 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                                 fit: BoxFit.cover,
                                 placeholder: Assets
                                     .images.my.defaultAvatar.toImageProvider,
-                                url: item.userAvatar,
+                                url: item.base.userAvatar,
                               ),
                             ),
                           ),
                           Gaps.hGap5,
                           Expanded(
                             child: Text(
-                              item.userName.toString(),
+                              item.base.userName.toString(),
                               softWrap: false,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
@@ -365,15 +369,15 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                 ),
                 itemOperationButton(
                   context,
-                  item.accountId,
-                  item,
+                  item.base.accountId,
+                  item.base,
                 ),
               ],
             ),
             // 磨损印花信息
             AccessoryAbrasionSticker(
-              exteriorValue: item.exteriorValue,
-              stickerJson: item.stickerJson.toList(),
+              exteriorValue: item.base.exteriorValue,
+              stickerJson: item.base.stickerJson.toList(),
             ),
           ],
         ),

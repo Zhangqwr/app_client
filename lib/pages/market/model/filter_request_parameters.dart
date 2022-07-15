@@ -58,7 +58,7 @@ class FilterRequestParameter {
   bool? filterMine;
 
   // int | 排序方式 null/0:默认 1：价格升序 2:价格降序 3：折扣最大 4：折扣最小
-  int? orderBy = 2;
+  int? orderBy = 0;
 
   // int | 最低价
   String? minPrice;

@@ -53,8 +53,8 @@ staging:
 
 # 发布正式包
 release:
-	./scripts/release-ios.sh release
 	./scripts/release-android.sh release
+	./scripts/release-ios.sh release
 
 firebase:
 	flutterfire configure -i "com.cs2go.thai"

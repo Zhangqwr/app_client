@@ -21,6 +21,7 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/level_details/widgets/accessory_selling_page.dart';
 import 'package:cs2go_app/pages/level_details/widgets/item_appearance.dart';
 import 'package:cs2go_app/pages/level_details/widgets/moreOptions.dart';
+import 'package:cs2go_app/pages/level_details/widgets/price_trend.dart';
 import 'package:cs2go_app/pages/level_details/widgets/transaction_history.dart';
 import 'package:cs2go_app/pages/level_details/widgets/want_to_buy.dart';
 import 'package:cs2go_app/pages/login/model/login_data.dart';
@@ -79,7 +80,7 @@ class _AccessoryCategoryDetailPageState
   final _tabContentList = [
     {'key': '出售', 'name': S.current.commonBtnTitleSell},
     {'key': '求购', 'name': S.current.commonBtnTitleWant},
-    // {'key': '历史走势', 'name': S.current.commonBtnTitleHistoricalTrend},
+    {'key': '历史走势', 'name': S.current.commonBtnTitleHistoricalTrend},
     {'key': '成交历史', 'name': S.current.commonBtnTitleDealHistory},
   ];
 
@@ -519,7 +520,7 @@ class _AccessoryCategoryDetailPageState
           needFilter: detailItem?.isFilter ?? true,
         ),
         WantToBuy(marketHashName: marketHashName),
-        // const StockChartExample(),
+        PriceTrend(marketHashName: marketHashName),
         TransactionHistory(marketHashName: detailItem!.marketHashName),
       ],
     );

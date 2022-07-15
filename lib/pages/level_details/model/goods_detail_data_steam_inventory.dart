@@ -5,6 +5,7 @@ import 'package:openapi/openapi.dart';
 /// 未上架的物品详情
 class GoodsDetailDataSteamInventory with GoodsDetailData {
   final SteamInventory base;
+
   GoodsDetailDataSteamInventory(this.base);
 
   @override
@@ -24,7 +25,7 @@ class GoodsDetailDataSteamInventory with GoodsDetailData {
       base.exteriorValue != null ? base.exteriorValue!.toDouble() : null;
 
   @override
-  String? get fraudWarnings => base.fraudWarnings;
+  String? get nameFlag => base.nameFlag;
 
   @override
   bool get hadSticker => base.stickerJson?.isNotEmpty ?? false;

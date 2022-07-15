@@ -42,7 +42,7 @@ abstract class GoodsDetailData {
   String? get viewUrl;
 
   /// 名称标签
-  String? get fraudWarnings;
+  String? get nameFlag;
 
   /// 印花列表
   List<SteamInventorySticker> get stickerJson;

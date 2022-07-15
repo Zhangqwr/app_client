@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:cs2go_app/firebase/messaging_decoder.dart';
 import 'package:cs2go_app/firebase/setup.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/browser/message_handler/page_switcher.dart';
 import 'package:cs2go_app/provider/global.p.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -89,11 +90,14 @@ mixin FirebaseMessagingReceiver<T extends StatefulWidget> on State<T> {
     _tokenRefreshSubscription =
         FirebaseMessaging.instance.onTokenRefresh.listen((event) async {
       defaultGlobalStore.pushToken = event;
+
+      /// 避免403错误
+      if (defaultUserModel.login()) {
         await BaseNetWork.instance.openapi
             .getAccountApi()
             .modifyFCMToken(fcmToken: event);
       }
-    );
+    });
   }
 
   handleMessage(String? message) {

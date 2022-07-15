@@ -46,7 +46,8 @@ class _OpenCloseSettingState extends State<OpenCloseSetting> {
           CupertinoSwitch(
             value: _value,
             onChanged: _onSwitchClick,
-            activeColor: AppColors.primaryYellow,
+            activeColor: AppColors.okGreen,
+            trackColor: AppColors.alarmRed,
           ),
         ],
       ),

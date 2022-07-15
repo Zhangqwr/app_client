@@ -31,6 +31,10 @@ class SellingInventoryCover implements AccessoryCoverData {
 
   @override
   String? get rarityColorStr => base.rarityColor;
+
+  /// 改名信息
+  @override
+  String? get nameFlag => base.nameFlag;
 }
 
 class SellingInventory implements SteamStockData, ModifyPriceStockDate {
@@ -73,6 +77,7 @@ class SellingInventory implements SteamStockData, ModifyPriceStockDate {
 
   @override
   DateTime? get lockEndDate => null;
+
   @override
   List<SteamInventorySticker> get stickers => base.stickerJson.toList();
 

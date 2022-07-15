@@ -138,6 +138,7 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
             RequirementItem.steamCookie,
             RequirementItem.tradeOfferBuffer,
             RequirementItem.steamTradable,
+            RequirementItem.steamTradeLink,
           ],
         );
         final anyChecker = await checker.check(response: e);

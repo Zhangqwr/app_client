@@ -527,7 +527,7 @@ class TodoListManager {
         )
       ],
       actions: [
-        AppDialogAction.cancel(
+        AppDialogAction.confirm(
           title: S.current.commonBtnTitleSure,
           onTap: () {
             AppDialog.dismiss(context, DialogPopValueCancel());

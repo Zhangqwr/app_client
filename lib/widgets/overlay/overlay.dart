@@ -1,3 +1,4 @@
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:flutter/material.dart';
 
 class AppOverlay {
@@ -6,8 +7,11 @@ class AppOverlay {
 
   final OverlayEntry _entry;
 
+  final GestureTapCallback? onBackgroundTap;
+
   AppOverlay({
     required this.builder,
+    this.onBackgroundTap,
     this.insets = EdgeInsets.zero,
   }) : _entry = OverlayEntry(
           builder: (ctx) {
@@ -16,16 +20,19 @@ class AppOverlay {
               left: insets.left,
               bottom: insets.bottom,
               right: insets.right,
-              child: Material(
-                color: Colors.black.withOpacity(0.5),
-                child: Column(
-                  children: [
-                    SizedBox(
-                      width: MediaQuery.of(ctx).size.width,
-                      child: builder(ctx),
-                    ),
-                    const Spacer(),
-                  ],
+              child: CustomGestureDetector(
+                onTap: onBackgroundTap,
+                child: Material(
+                  color: Colors.black.withOpacity(0.5),
+                  child: Column(
+                    children: [
+                      SizedBox(
+                        width: MediaQuery.of(ctx).size.width,
+                        child: builder(ctx),
+                      ),
+                      const Spacer(),
+                    ],
+                  ),
                 ),
               ),
             );

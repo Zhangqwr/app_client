@@ -604,5 +604,13 @@
   "buyOrderWaitPay":"购买待付款",
   "buyOrderWaitPayDesc":"您当前有购买待付款的物品，请前往付款",
   "needGuardConfirmDesc":"您有交易等待令牌确认",
-  "bankcardNumberError":"银行卡号格式错误"
+  "bankcardNumberError":"银行卡号格式错误",
+  "recentlySevenDays":"最近7天",
+  "recentlyThirtyDays":"最近30天",
+  "recentlySixtyDays":"最近60天",
+  "loadingWaitMoment":"加载中，请稍后",
+  "loadErrorClickRetry":"加载出错，点击重试",
+  "noData":"没有数据",
+  "complete":"完成",
+  "dataNotFound":"数据不存在"
 }
