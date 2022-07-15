@@ -33,6 +33,7 @@ import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/share_link_builder.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/activity/zero_buy.dart';
@@ -43,6 +44,8 @@ import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_controller.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:cs2go_app/widgets/getPriceShow.dart';
+import 'package:cs2go_app/widgets/share/share_button.dart';
+import 'package:cs2go_app/widgets/share/share_content.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:dio/dio.dart';
@@ -254,16 +257,16 @@ class _AccessoryCategoryDetailPageState
               );
             },
           ),
-        // ShareButton(
-        //   provider: () {
-        //     return ShareContent(
-        //       title: detailItem?.marketHashName,
-        //       url: ShareLinkBuilder.buildMarketCategoryLink(
-        //         detailItem?.marketHashName ?? "",
-        //       ),
-        //     );
-        //   },
-        // ),
+        ShareButton(
+          provider: () {
+            return ShareContent(
+              title: detailItem?.marketHashName,
+              url: ShareLinkBuilder.buildMarketCategoryLink(
+                detailItem?.marketHashName ?? "",
+              ),
+            );
+          },
+        ),
         MoreOptions(marketHashName: marketHashName),
       ],
     );
