@@ -1143,7 +1143,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                   await buyMarket(
                     asset: model.appAsset,
                     price: model.price?.toDouble() ?? 0,
-                    currency: "thb",
+                    currency: model.currencyLocal,
                   );
                   context.router.pop();
                 },
