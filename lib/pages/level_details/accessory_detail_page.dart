@@ -39,8 +39,6 @@ import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
-import 'package:cs2go_app/widgets/share/share_button.dart';
-import 'package:cs2go_app/widgets/share/share_content.dart';
 import 'package:cs2go_app/widgets/skeleton/skeleton_accessory_detail.dart';
 import 'package:cs2go_app/widgets/slivers.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -273,15 +271,15 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                       )),
                     ),
                   ),
-                ShareButton(
-                  theme: ShareButtonTheme.dark,
-                  provider: () {
-                    return ShareContent(
-                      title: model.marketHashName,
-                      url: "https://www.cs2go.com",
-                    );
-                  },
-                ),
+                // ShareButton(
+                //   theme: ShareButtonTheme.dark,
+                //   provider: () {
+                //     return ShareContent(
+                //       title: model.marketHashName,
+                //       url: "https://www.cs2go.com",
+                //     );
+                //   },
+                // ),
               ],
             ),
             body: FutureBuilder(
