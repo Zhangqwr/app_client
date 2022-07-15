@@ -506,8 +506,11 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
 
           // 购买dqf物品
           if (item.type == 1) {
-            await buyDQFMarket(item.marketHashName!, item.id,
-                item.sellPrice.toDouble(), item.currencyLocal);
+            await buyDQFMarket(
+                marketHashName: item.marketHashName!,
+                asset: item.appAsset,
+                price: item.sellPrice.toDouble(),
+                currency: item.currencyLocal);
             return;
           }
 
