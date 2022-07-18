@@ -6219,6 +6219,66 @@ class S {
       args: [],
     );
   }
+
+  /// `{num} 年前`
+  String agoYears(Object num) {
+    return Intl.message(
+      '$num 年前',
+      name: 'agoYears',
+      desc: '',
+      args: [num],
+    );
+  }
+
+  /// `{num} 天前`
+  String agoDays(Object num) {
+    return Intl.message(
+      '$num 天前',
+      name: 'agoDays',
+      desc: '',
+      args: [num],
+    );
+  }
+
+  /// `{num} 小时前`
+  String agoHours(Object num) {
+    return Intl.message(
+      '$num 小时前',
+      name: 'agoHours',
+      desc: '',
+      args: [num],
+    );
+  }
+
+  /// `{num} 分钟前`
+  String agoMinutes(Object num) {
+    return Intl.message(
+      '$num 分钟前',
+      name: 'agoMinutes',
+      desc: '',
+      args: [num],
+    );
+  }
+
+  /// `最近交易`
+  String get recentOrders {
+    return Intl.message(
+      '最近交易',
+      name: 'recentOrders',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `总共成交{num}件饰品`
+  String recentOrderNumbers(Object num) {
+    return Intl.message(
+      '总共成交$num件饰品',
+      name: 'recentOrderNumbers',
+      desc: '',
+      args: [num],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -615,5 +615,11 @@
   "dataNotFound":"ไม่มีข้อมูล",
   "timeUnitHour":"ชั่วโมง",
   "timeUnitMinute":"นาที",
-  "timeUnitSecond":"วินาที"
+  "timeUnitSecond":"วินาที",
+  "agoYears":"{num} 年前",
+  "agoDays":"{num} 天前",
+  "agoHours":"{num} 小时前",
+  "agoMinutes":"{num} 分钟前",
+  "recentOrders":"最近交易",
+  "recentOrderNumbers":"总共成交{num}件饰品"
 }
