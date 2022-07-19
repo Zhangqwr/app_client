@@ -319,6 +319,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "hotRecommendTitle": MessageLookupByLibrary.simpleMessage("发现好饰品en"),
         "hour": MessageLookupByLibrary.simpleMessage("hour"),
         "iSee": MessageLookupByLibrary.simpleMessage("我明白了en"),
+        "ignore": MessageLookupByLibrary.simpleMessage("忽略"),
         "imageLoadingFailed": MessageLookupByLibrary.simpleMessage("图片加载失败..."),
         "immediatelyReceive": MessageLookupByLibrary.simpleMessage("立即收货en"),
         "immediatelySendOffer":
@@ -751,9 +752,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "unknownOrderType": MessageLookupByLibrary.simpleMessage("未知订单类型en"),
         "unknownWay": MessageLookupByLibrary.simpleMessage("未知方式en"),
         "unpublished": MessageLookupByLibrary.simpleMessage("未公开en"),
+        "updateNow": MessageLookupByLibrary.simpleMessage("立即更新"),
         "useNewBankCardToWithdraw": MessageLookupByLibrary.simpleMessage(
             "Use new bank card to withdraw"),
         "userAgreement": MessageLookupByLibrary.simpleMessage("用户协议en"),
+        "versionUpdate": MessageLookupByLibrary.simpleMessage("版本更新"),
         "waitAMoment": MessageLookupByLibrary.simpleMessage("检视图请求已发起，请耐心等待en"),
         "waitBuyerOffer": MessageLookupByLibrary.simpleMessage("等待买家报价en"),
         "waitBuyerPay": MessageLookupByLibrary.simpleMessage("等待买家支付en"),

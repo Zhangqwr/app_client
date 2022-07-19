@@ -6279,6 +6279,36 @@ class S {
       args: [num],
     );
   }
+
+  /// `版本更新`
+  String get versionUpdate {
+    return Intl.message(
+      '版本更新',
+      name: 'versionUpdate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `忽略`
+  String get ignore {
+    return Intl.message(
+      '忽略',
+      name: 'ignore',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `立即更新`
+  String get updateNow {
+    return Intl.message(
+      '立即更新',
+      name: 'updateNow',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

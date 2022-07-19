@@ -363,6 +363,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("หัวข้อสินค้ายอดนิยม"),
         "hour": MessageLookupByLibrary.simpleMessage("ชั่วโมง"),
         "iSee": MessageLookupByLibrary.simpleMessage("เข้าใจแล้ว"),
+        "ignore": MessageLookupByLibrary.simpleMessage("忽略"),
         "imageLoadingFailed":
             MessageLookupByLibrary.simpleMessage("โหลดรูปภาพไม่สำเร็จ"),
         "immediatelyReceive":
@@ -878,9 +879,11 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ไม่ทราบประเภทออเดอร์"),
         "unknownWay": MessageLookupByLibrary.simpleMessage("ไม่รู้จักทาง"),
         "unpublished": MessageLookupByLibrary.simpleMessage("ไม่ได้เปิดเผย"),
+        "updateNow": MessageLookupByLibrary.simpleMessage("立即更新"),
         "useNewBankCardToWithdraw":
             MessageLookupByLibrary.simpleMessage("ถอนเงินสดด้วยบัตรใหม่ของคุณ"),
         "userAgreement": MessageLookupByLibrary.simpleMessage("ข้อตกลงผู้ใช้"),
+        "versionUpdate": MessageLookupByLibrary.simpleMessage("版本更新"),
         "waitAMoment": MessageLookupByLibrary.simpleMessage("กรุณารอสักครู่"),
         "waitBuyerOffer":
             MessageLookupByLibrary.simpleMessage("กำลังรอใบเสนอราคาของผู้ซื้อ"),

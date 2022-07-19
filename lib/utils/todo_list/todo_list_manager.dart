@@ -7,6 +7,7 @@ import 'package:cs2go_app/pages/order/list/buy_order_waiting_receive_page.dart';
 import 'package:cs2go_app/pages/order/list/sell_order_waiting_deliver_page.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/app_update.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
@@ -27,6 +28,7 @@ enum TodoListType {
   invalidPublicInfo, // 公开资料 失效
   steamUnableToTrade, // Steam无法交易
   orderNeedSteamConfirm, // 订单需要令牌确认
+  versionUpdate, // 版本更新
 }
 
 extension TodoListTypeExtension on TodoListType {
@@ -170,10 +172,19 @@ class TodoListManager {
           case TodoListType.orderNeedSteamConfirm:
             showOrderNeedSteamConfirmMsg(context!);
             break;
+          case TodoListType.versionUpdate:
+            showVersionUpdateMsg(context!);
+            break;
         }
       }
     }
   }
+
+  // 升级提醒：1:建议升级，可以忽略 2：必须升级 其他：忽略
+  int upGradeType = 0;
+
+  // 升级提示
+  String verNote = '';
 
   /// 加载待完成数据
   /// 第一次启动
@@ -186,42 +197,50 @@ class TodoListManager {
         final result = resp.data!.data!;
         List<TodoListItem> resultList = [];
 
-        // 1、填写或者更正交易链接
+        // 1、版本更新
+        final upGrade = result.upgrade ?? 0;
+        if (upGrade == 1 || upGrade == 2) {
+          upGradeType = upGrade;
+          verNote = result.verNote ?? '';
+          resultList.add(TodoListItem(TodoListType.versionUpdate));
+        }
+
+        // 2、填写或者更正交易链接
         final steamTradeUrl = result.steamTradeUrl ?? 0;
         if (steamTradeUrl > 0) {
           resultList.add(TodoListItem(TodoListType.invalidTradeUrl));
         }
-        // 2、填写或者更正key
+        // 3、填写或者更正key
         final steamApiKey = result.steamApiKey ?? 0;
         if (steamApiKey > 0) {
           resultList.add(TodoListItem(TodoListType.invalidApiKey));
         }
-        // 3、公开资料
+        // 4、公开资料
         final publicInfo = result.publicInfo ?? 0;
         if (publicInfo > 0) {
           resultList.add(TodoListItem(TodoListType.invalidPublicInfo));
         }
-        // 4、待支付数量
+        // 5、待支付数量
         final payBill = result.payBill ?? 0;
         if (payBill > 0) {
           resultList.add(TodoListItem(TodoListType.buyOrderWaitPay));
         }
-        // 5、待发货数量
+        // 6、待发货数量
         final sendOrder = result.sendOrder ?? 0;
         if (sendOrder > 0) {
           resultList.add(TodoListItem(TodoListType.waitSendGood));
         }
-        // 6、待收货数量
-        final recvOrder = result.recvOrder ?? 0;
-        if (recvOrder > 0) {
+        // 7、待收货数量
+        final receiveOrder = result.recvOrder ?? 0;
+        if (receiveOrder > 0) {
           resultList.add(TodoListItem(TodoListType.waitReceiveGood));
         }
-        // 7、需要令牌确认
+        // 8、需要令牌确认
         final guard = result.guard ?? 0;
         if (guard > 0) {
           resultList.add(TodoListItem(TodoListType.orderNeedSteamConfirm));
         }
-        // 8、Steam无法交易
+        // 9、Steam无法交易
         final trade = result.trade ?? 0;
         if (trade > 0) {
           resultList.add(TodoListItem(TodoListType.steamUnableToTrade));
@@ -496,11 +515,60 @@ class TodoListManager {
           title: S.current.goToLook,
           onTap: () {
             AppDialog.dismiss(context, DialogPopValueOk());
-            context.router.push(BrowserPageRoute(
+            context.router
+                .push(BrowserPageRoute(
               url: url,
               useDocumentTitle: true,
               useNavigationBar: true,
-            ));
+            ))
+                .then((value) {
+              Log.d("结束此次处理流程");
+              dealWithTodoList();
+            });
+          },
+        ),
+      ],
+    ).present(context).then((value) {
+      closeDialog(value);
+    });
+  }
+
+  /// 展示版本更新弹窗
+  void showVersionUpdateMsg(BuildContext context) {
+    // 2代表强制更新
+    bool forceUpdate = upGradeType == 2;
+    String title = S.current.versionUpdate;
+    String content = verNote;
+    if (handlingItem == null) {
+      return;
+    }
+    AppDialog<DialogPopValue?>(
+      title: title,
+      barrierDismissible: !forceUpdate,
+      contentWidgets: [
+        Center(
+          child: Text(
+            content,
+            textAlign: TextAlign.left,
+          ),
+        )
+      ],
+      actions: [
+        // 不强制更新时，添加忽略按钮
+        if (!forceUpdate)
+          AppDialogAction.cancel(
+            title: S.current.ignore,
+            onTap: () {
+              AppDialog.dismiss(context, DialogPopValueCancel());
+            },
+          ),
+        AppDialogAction.confirm(
+          title: S.current.updateNow,
+          onTap: () {
+            appUpdate();
+            if (!forceUpdate) {
+              AppDialog.dismiss(context, DialogPopValueCancel());
+            }
           },
         ),
       ],
@@ -548,15 +616,16 @@ class TodoListManager {
   /// 关闭弹窗处理流程
   /// value 关闭携带的值
   void closeDialog(dynamic value) {
-    if (value is DialogPopValueCancel) {
+    if (value is DialogPopValueOk) {
+      Log.d("进入处理流程");
+      list.remove(handlingItem);
+      handlingItem = null;
+    } else {
+      // 点击取消，或者点击空白收起弹窗
       Log.d("执行下一个");
       list.remove(handlingItem);
       handlingItem = null;
       dealWithTodoList();
-    } else if (value is DialogPopValueOk) {
-      Log.d("进入处理流程");
-      list.remove(handlingItem);
-      handlingItem = null;
     }
   }
 }

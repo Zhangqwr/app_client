@@ -621,5 +621,8 @@
   "agoHours":"{num} 小时前",
   "agoMinutes":"{num} 分钟前",
   "recentOrders":"最近交易",
-  "recentOrderNumbers":"总共成交{num}件饰品"
+  "recentOrderNumbers":"总共成交{num}件饰品",
+  "versionUpdate":"版本更新",
+  "ignore":"忽略",
+  "updateNow":"立即更新"
 }
