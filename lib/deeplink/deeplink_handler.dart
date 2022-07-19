@@ -26,6 +26,14 @@ mixin DeepLinkHandler<T extends StatefulWidget> on State<T> {
     }
     try {
       final uri = Uri.parse(link);
+
+      /// cs2go://xxx格式的
+      if (uri.scheme.contains('cs2go')) {
+        PageSwitcher(context).switchByStringMessage(link);
+        return;
+      }
+
+      /// https://www.cs2go.com?jumpTo=xxx格式的
       if (uri.hasQuery) {
         String? jumpTo = uri.queryParameters['jumpTo'];
         if (jumpTo == null) {

@@ -33,6 +33,7 @@ import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/share_link_builder.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_context.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
@@ -285,7 +286,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                   provider: () {
                     return ShareContent(
                       title: model.marketHashName,
-                      url: "https://www.cs2go.com",
+                      url: ShareLinkBuilder.buildMarketItemLink(
+                        widget.appAsset ?? widget.steamAppAsset ?? '',
+                      ),
                     );
                   },
                 ),

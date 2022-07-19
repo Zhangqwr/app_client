@@ -1,7 +1,8 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
-import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
+import 'package:cs2go_app/widgets/button/button.dart';
 import 'package:cs2go_app/widgets/modal_bottom_sheet.dart';
 import 'package:cs2go_app/widgets/share/line_share.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -18,106 +19,95 @@ class SharePlatformPicker {
 
   present(BuildContext context) {
     ModalBottomSheet(
-      heightFactor: 0.24,
+      heightFactor: 0.21,
       builder: (BuildContext sheetContext) => Column(
         children: <Widget>[
-          Row(
-            children: [
-              // 分享选项（facebook）
-              InkWell(
-                child: Padding(
-                  padding: const EdgeInsets.only(
-                      top: 26, bottom: 26, left: 21, right: 21),
-                  child: Column(
-                    children: [
-                      IconFont(
-                        IconNames.icon_facebook,
-                        size: 42,
-                      ),
-                      const Padding(
-                        padding: EdgeInsets.only(top: 9.5),
-                        child: Text('FaceBook'),
-                      )
-                    ],
+          Expanded(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                // 分享选项（facebook）
+                Expanded(
+                  child: InkWell(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        IconFont(
+                          IconNames.icon_facebook,
+                          size: 42,
+                        ),
+                        Text('FaceBook')
+                      ],
+                    ),
+                    onTap: () {
+                      // 分享方法
+                      FlutterShareMe()
+                          .shareToFacebook(url: url ?? '', msg: title ?? '');
+                      ModalBottomSheet.dismiss(context);
+                    },
                   ),
                 ),
-                onTap: () {
-                  // 分享方法
-                  FlutterShareMe()
-                      .shareToFacebook(url: url ?? '', msg: title ?? '');
-                  ModalBottomSheet.dismiss(context);
-                },
-              ),
 
-              InkWell(
-                child: Padding(
-                  padding: const EdgeInsets.only(
-                      top: 26, bottom: 26, left: 21, right: 21),
-                  child: Column(
-                    children: [
-                      IconFont(
-                        IconNames.icon_facebook,
-                        size: 42,
-                      ),
-                      const Padding(
-                        padding: EdgeInsets.only(top: 9.5),
-                        child: Text('Line'),
-                      )
-                    ],
+                Expanded(
+                  child: InkWell(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        IconFont(
+                          IconNames.icon_line,
+                          size: 42,
+                        ),
+                        Text('LINE')
+                      ],
+                    ),
+                    onTap: () {
+                      ModalBottomSheet.dismiss(context);
+                      LineShare.text(url ?? '');
+                    },
                   ),
                 ),
-                onTap: () {
-                  ModalBottomSheet.dismiss(context);
-                  LineShare.text(url ?? '');
-                },
-              ),
-              // 分享选项（链接）
-              InkWell(
-                child: Padding(
-                  padding: const EdgeInsets.only(
-                      top: 26, bottom: 26, left: 21, right: 21),
-                  child: Column(
-                    children: [
-                      IconFont(
-                        IconNames.icon_fuzhi,
-                        size: 42,
-                      ),
-                      Padding(
-                          padding: const EdgeInsets.only(top: 9.5),
-                          child: Text(S.current.webCopy))
-                    ],
+                // 分享选项（链接）
+                Expanded(
+                  child: InkWell(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        IconFont(
+                          IconNames.icon_fuzhi,
+                          size: 42,
+                        ),
+                        Text(S.current.webCopy)
+                      ],
+                    ),
+                    onTap: () {
+                      // 分享方法
+                      Clipboard.setData(ClipboardData(text: url));
+                      ModalBottomSheet.dismiss(context);
+                      toastInfo(S.current.shareActiveLink.toString());
+                    },
                   ),
                 ),
-                onTap: () {
-                  // 分享方法
-                  Clipboard.setData(ClipboardData(text: url));
-                  ModalBottomSheet.dismiss(context);
-                  toastInfo(S.current.shareActiveLink.toString());
-                },
-              ),
-              // 系统分享
-              InkWell(
-                child: Padding(
-                  padding: const EdgeInsets.only(
-                      top: 26, bottom: 26, left: 21, right: 21),
-                  child: Column(
-                    children: [
-                      IconFont(
-                        IconNames.icon_more_2,
-                        size: 42,
-                      ),
-                      Padding(
-                          padding: const EdgeInsets.only(top: 9.5),
-                          child: Text(S.current.more))
-                    ],
+                // 系统分享
+                Expanded(
+                  child: InkWell(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        IconFont(
+                          IconNames.icon_more_2,
+                          size: 42,
+                        ),
+                        Text(S.current.more)
+                      ],
+                    ),
+                    onTap: () {
+                      ModalBottomSheet.dismiss(context);
+                      Share.share(url ?? '', subject: title ?? '');
+                    },
                   ),
-                ),
-                onTap: () {
-                  ModalBottomSheet.dismiss(context);
-                  Share.share(url ?? '', subject: title ?? '');
-                },
-              )
-            ],
+                )
+              ],
+            ),
           ),
           // 分割线
           Container(
@@ -127,25 +117,23 @@ class SharePlatformPicker {
               color: AppColors.disableColor,
             ),
           ),
-          // 取消按钮
-          InkWell(
-            child: SizedBox(
-              width: double.infinity,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.only(top: 20),
-                    child: Text(S.current.cancel,
-                        style: TextStyle(fontSize: 28.customFit)),
-                  )
-                ],
-              ),
-            ),
-            onTap: () {
-              ModalBottomSheet.dismiss(context);
-            },
-          )
+          SafeAreaBar(
+            children: [
+              Container(
+                height: 44,
+                alignment: Alignment.center,
+                child: AppButton(
+                  text: S.current.cancel,
+                  textStyle: TextStyle(
+                    color: AppColors.color333,
+                  ),
+                  onPressed: () {
+                    ModalBottomSheet.dismiss(context);
+                  },
+                ),
+              )
+            ],
+          ),
         ],
       ),
     ).present(context);
