@@ -6,6 +6,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
+import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/events/buy_success_event.dart';
 import 'package:cs2go_app/events/market_not_exist_event.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
@@ -43,6 +44,7 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
@@ -406,20 +408,53 @@ class _AccessoryCategoryDetailPageState
                         fontWeight: fontWeightBold,
                       ),
                     ),
-                    Row(
-                      children: [
-                        Text(
-                          S.current.referencePrice,
-                          style: TextStyle(
-                            color: AppColors.grayText,
-                            fontSize: 24.customFit,
+                    // 防止超出
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: [
+                          IconFont(
+                            IconNames.icon_steam,
+                            size: 11,
+                            color: '#656B70',
                           ),
-                        ),
-                        GetPriceShowWidget(
+                          Gaps.hGap4,
+                          Text(
+                            S.current.referencePrice,
+                            style: TextStyle(
+                              color: AppColors.grayText,
+                              fontSize: 22.customFit,
+                            ),
+                          ),
+                          GetPriceShowWidget(
                             price: detailItem?.localSteamPrice,
-                            currency: detailItem!.currencyLocal),
-                        // getPriceShowWidget(detailItem?.localReferencePrice, detailItem!.currencyLocal),
-                      ],
+                            priceSize: 22,
+                            currency: detailItem!.currencyLocal,
+                            currencySize: 22,
+                          ),
+                          Text(
+                            '  (',
+                            style: TextStyle(
+                                color: AppColors.grayText,
+                                fontSize: 18.customFit,
+                                fontFamily: 'DINCPrice'),
+                          ),
+                          GetPriceShowWidget(
+                            color: AppColors.grayText,
+                            price: detailItem?.steamPrice,
+                            priceSize: 18,
+                            currency: detailItem!.currency,
+                            currencySize: 18,
+                          ),
+                          Text(
+                            ')',
+                            style: TextStyle(
+                                color: AppColors.grayText,
+                                fontSize: 18.customFit,
+                                fontFamily: 'DINCPrice'),
+                          ),
+                        ],
+                      ),
                     )
                   ],
                 ),
