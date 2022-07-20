@@ -1,4 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
@@ -19,23 +20,23 @@ class SharePlatformPicker {
 
   present(BuildContext context) {
     ModalBottomSheet(
-      heightFactor: 0.21,
+      heightFactor: 0.3,
       builder: (BuildContext sheetContext) => Column(
         children: <Widget>[
           Expanded(
             child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 // 分享选项（facebook）
                 Expanded(
                   child: InkWell(
                     child: Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         IconFont(
                           IconNames.icon_facebook,
                           size: 42,
                         ),
+                        Gaps.vGap10,
                         Text('FaceBook')
                       ],
                     ),
@@ -51,12 +52,13 @@ class SharePlatformPicker {
                 Expanded(
                   child: InkWell(
                     child: Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         IconFont(
                           IconNames.icon_line,
                           size: 42,
                         ),
+                        Gaps.vGap10,
                         Text('LINE')
                       ],
                     ),
@@ -70,12 +72,13 @@ class SharePlatformPicker {
                 Expanded(
                   child: InkWell(
                     child: Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         IconFont(
-                          IconNames.icon_fuzhi,
+                          IconNames.icon_copy,
                           size: 42,
                         ),
+                        Gaps.vGap10,
                         Text(S.current.webCopy)
                       ],
                     ),
@@ -91,12 +94,13 @@ class SharePlatformPicker {
                 Expanded(
                   child: InkWell(
                     child: Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         IconFont(
-                          IconNames.icon_more_2,
+                          IconNames.icon_more_1,
                           size: 42,
                         ),
+                        Gaps.vGap10,
                         Text(S.current.more)
                       ],
                     ),

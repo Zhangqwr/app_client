@@ -28,7 +28,7 @@ class ShareButton extends StatelessWidget {
             width: 9.5,
           ),
           IconFont(
-            IconNames.icon_share,
+            IconNames.icon_share_icon,
             size: 18,
             color: theme == ShareButtonTheme.light ? '#fff' : '#000',
           ),
