@@ -6309,6 +6309,46 @@ class S {
       args: [],
     );
   }
+
+  /// `放弃`
+  String get giveUp {
+    return Intl.message(
+      '放弃',
+      name: 'giveUp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `提示`
+  String get tips {
+    return Intl.message(
+      '提示',
+      name: 'tips',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `返回，视为您放弃本次“0元购”活动`
+  String get tipsZeroBuyActivityGiveUp {
+    return Intl.message(
+      '返回，视为您放弃本次“0元购”活动',
+      name: 'tipsZeroBuyActivityGiveUp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `点击购买`
+  String get clickToBuy {
+    return Intl.message(
+      '点击购买',
+      name: 'clickToBuy',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

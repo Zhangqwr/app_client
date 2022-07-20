@@ -5,10 +5,12 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_waiting_receive_page.dart';
 import 'package:cs2go_app/pages/order/list/sell_order_waiting_deliver_page.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/app_update.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/widgets/activity/zero_buy.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:dio/dio.dart';
@@ -29,6 +31,7 @@ enum TodoListType {
   steamUnableToTrade, // Steam无法交易
   orderNeedSteamConfirm, // 订单需要令牌确认
   versionUpdate, // 版本更新
+  zeroBuyActivity, // 0元购活动
 }
 
 extension TodoListTypeExtension on TodoListType {
@@ -80,17 +83,20 @@ class TodoListItem {
 }
 
 class TodoListManager {
-  static final TodoListManager _todoListManager = TodoListManager._internal();
+  static final TodoListManager _instance = TodoListManager._internal();
+
+  static TodoListManager get instance => _instance;
 
   ///工厂构造函数
   factory TodoListManager() {
-    return _todoListManager;
+    return _instance;
   }
 
   ///构造函数私有化，防止被误创建
   TodoListManager._internal();
 
-  BuildContext? context;
+  // 当前使用的Context
+  late BuildContext currentContext;
 
   // 全部待处理内容
   List<TodoListItem> list = <TodoListItem>[];
@@ -101,7 +107,7 @@ class TodoListManager {
   // 正在处理的Item
   TodoListItem? handlingItem;
 
-  void getData(bool firstLaunch) {
+  void getData(BuildContext? context, bool firstLaunch) {
     if (!canDealWith()) {
       return;
     }
@@ -109,6 +115,7 @@ class TodoListManager {
       return;
     }
     if (list.isEmpty) {
+      currentContext = context;
       // 没有数据，请求数据
       if (!loadingData) {
         loadData(firstLaunch).then((value) {
@@ -127,10 +134,18 @@ class TodoListManager {
   bool canDealWith() {
     bool value = UserModel.isLogin();
     if (value == false) {
-      list.clear();
-      handlingItem = null;
+      clearAllData();
     }
     return value;
+  }
+
+  /// 清理全部数据
+  void clearAllData() {
+    list.clear();
+    if (handlingItem != null) {
+      Navigator.of(currentContext).pop();
+      handlingItem = null;
+    }
   }
 
   /// 处理待完成列表
@@ -146,34 +161,37 @@ class TodoListManager {
             // TODO: Handle this case.
             break;
           case TodoListType.waitReceiveGood:
-            showWaitReceiveGoodMsg(context!);
+            showWaitReceiveGoodMsg(currentContext);
             break;
           case TodoListType.waitSendGood:
-            showWaitSendGoodMsg(context!);
+            showWaitSendGoodMsg(currentContext);
             break;
           case TodoListType.waitSendOffer:
-            showWaitSendTradeOffer(context!);
+            showWaitSendTradeOffer(currentContext);
             break;
           case TodoListType.invalidApiKey:
-            showPerfectSteamMsg(context!);
+            showPerfectSteamMsg(currentContext);
             break;
           case TodoListType.invalidTradeUrl:
-            showPerfectSteamMsg(context!);
+            showPerfectSteamMsg(currentContext);
             break;
           case TodoListType.invalidPublicInfo:
-            showPerfectSteamMsg(context!);
+            showPerfectSteamMsg(currentContext);
             break;
           case TodoListType.steamUnableToTrade:
-            showSteamUnableToTradeMsg(context!);
+            showSteamUnableToTradeMsg(currentContext);
             break;
           case TodoListType.buyOrderWaitPay:
-            showWaitPayOffer(context!);
+            showWaitPayOffer(currentContext);
             break;
           case TodoListType.orderNeedSteamConfirm:
-            showOrderNeedSteamConfirmMsg(context!);
+            showOrderNeedSteamConfirmMsg(currentContext);
             break;
           case TodoListType.versionUpdate:
-            showVersionUpdateMsg(context!);
+            showVersionUpdateMsg(currentContext);
+            break;
+          case TodoListType.zeroBuyActivity:
+            showZeroBuyDialog(currentContext);
             break;
         }
       }
@@ -185,6 +203,9 @@ class TodoListManager {
 
   // 升级提示
   String verNote = '';
+
+  // 0元购活动数据
+  BuyExperienceResp? buyExperience;
 
   /// 加载待完成数据
   /// 第一次启动
@@ -244,6 +265,11 @@ class TodoListManager {
         final trade = result.trade ?? 0;
         if (trade > 0) {
           resultList.add(TodoListItem(TodoListType.steamUnableToTrade));
+        }
+        // 10、0元购活动
+        if (result.buyExperience != null) {
+          buyExperience = result.buyExperience;
+          resultList.add(TodoListItem(TodoListType.zeroBuyActivity));
         }
 
         return resultList;
@@ -575,6 +601,37 @@ class TodoListManager {
     ).present(context).then((value) {
       closeDialog(value);
     });
+  }
+
+  /// 展示0元购活动弹窗
+  void showZeroBuyDialog(BuildContext context) {
+    if (buyExperience != null) {
+      ZeroBuy<DialogPopValue?>(buyExperience!, context)
+          .present(context)
+          .then((value) {
+        // 调用关闭流程，继续处理
+        closeDialog(value);
+        if (value is DialogPopValueOk) {
+          // 跳转到对应的页面
+          NavigatorUtils.push(
+            context,
+            AccessoryCategoryDetailPageRoute(
+              marketHashName: buyExperience?.marketHashName ?? '',
+              zeroBuyActivity: true,
+              activityCode: buyExperience?.activityCode,
+            ),
+          ).then((value) {
+            Log.d("结束此次处理流程");
+            dealWithTodoList();
+          });
+        } else {
+          // 普通关闭
+        }
+      });
+    } else {
+      // 数据有误，模拟关闭，继续下一个
+      closeDialog(DialogPopValueCancel());
+    }
   }
 
   /// 展示需要Steam令牌确认的弹窗

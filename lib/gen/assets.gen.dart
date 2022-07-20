@@ -169,6 +169,14 @@ class $AssetImagesFitLanguageGen {
   /// File path: asset/images/fit_language/home_carefully_recommend_zh.png
   AssetGenImage get homeCarefullyRecommendZh => const AssetGenImage(
       'asset/images/fit_language/home_carefully_recommend_zh.png');
+
+  /// File path: asset/images/fit_language/zero_buy_th.webp
+  AssetGenImage get zeroBuyTh =>
+      const AssetGenImage('asset/images/fit_language/zero_buy_th.webp');
+
+  /// File path: asset/images/fit_language/zero_buy_zh.webp
+  AssetGenImage get zeroBuyZh =>
+      const AssetGenImage('asset/images/fit_language/zero_buy_zh.webp');
 }
 
 class $AssetImagesGoodsGen {

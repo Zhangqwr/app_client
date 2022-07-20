@@ -35,10 +35,13 @@ import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
+import 'package:cs2go_app/widgets/activity/zero_buy.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_controller.dart';
+import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
+import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:cs2go_app/widgets/getPriceShow.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
@@ -56,9 +59,17 @@ class AccessoryCategoryDetailPage extends StatefulWidget {
   // 品类唯一名称
   final String? marketHashName;
 
+  // 活动代码（可以适用于所有活动）
+  final String? activityCode;
+
+  // 应用内独享的零元购活动（需要配合活动代码使用）
+  final bool? zeroBuyActivity;
+
   const AccessoryCategoryDetailPage({
     Key? key,
     @QueryParam("name") required this.marketHashName,
+    @QueryParam("activity_code") this.activityCode,
+    this.zeroBuyActivity,
   }) : super(key: key);
 
   @override
@@ -73,6 +84,9 @@ class _AccessoryCategoryDetailPageState
         BuyTransactionObserverMixin,
         SupplyTransactionObserverMixin,
         UserObserverMixin {
+  // 是否允许返回(0元购需要提示之后才可以返回)
+  bool allowPop = true;
+
   // 用于页面数据异步初始化
   late Future<void>? _calculation;
 
@@ -127,6 +141,12 @@ class _AccessoryCategoryDetailPageState
   void initState() {
     super.initState();
     marketHashName = widget.marketHashName ?? '';
+    // 0元购活动有效
+    if (widget.zeroBuyActivity == true &&
+        widget.activityCode != null &&
+        widget.activityCode!.isNotEmpty) {
+      allowPop = false;
+    }
     resetData(false);
     _tabController =
         CustomTabController(vsync: this, length: _tabContentList.length);
@@ -251,9 +271,47 @@ class _AccessoryCategoryDetailPageState
             body = _buildContentDetail(context);
           }
         }
-        return Scaffold(
-          backgroundColor: AppColors.fromHex('#F6F7FA'),
-          body: body,
+        return WillPopScope(
+          onWillPop: () {
+            if (!allowPop) {
+              // 给出放弃0元购活动的提示
+              AppDialog<DialogPopValue?>(
+                title: S.current.tips,
+                contentWidgets: [
+                  Center(
+                    child: Text(
+                      S.current.tipsZeroBuyActivityGiveUp,
+                      textAlign: TextAlign.center,
+                    ),
+                  )
+                ],
+                actions: [
+                  AppDialogAction.cancel(
+                    title: S.current.commonBtnTitleCancel,
+                    onTap: () {
+                      AppDialog.dismiss(context, DialogPopValueCancel());
+                    },
+                  ),
+                  AppDialogAction.confirm(
+                    title: S.current.giveUp,
+                    onTap: () {
+                      AppDialog.dismiss(context, DialogPopValueOk());
+                      allowPop = true;
+                      // 执行放弃操作
+                      ZeroBuy.waiveBuyExperience();
+                      context.router.pop();
+                    },
+                  ),
+                ],
+              ).present(context).then((value) {});
+            }
+            // true 当前路由出栈退出
+            return Future.value(allowPop);
+          },
+          child: Scaffold(
+            backgroundColor: AppColors.fromHex('#F6F7FA'),
+            body: body,
+          ),
         );
       },
     );
@@ -562,6 +620,8 @@ class _AccessoryCategoryDetailPageState
       children: [
         AccessorySellingPage(
           marketHashName: marketHashName,
+          activityCode: widget.activityCode,
+          zeroBuyActivity: widget.zeroBuyActivity,
           needFilter: detailItem?.isFilter ?? true,
         ),
         WantToBuy(marketHashName: marketHashName),

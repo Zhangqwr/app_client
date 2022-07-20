@@ -185,6 +185,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "changePriceResultNumberNotice": m4,
         "checkBuyerMsgAndWaitBuyerReceive": MessageLookupByLibrary.simpleMessage(
             "สังเกตการตรวจสอบข้อมูลsteamของผู้ซื้อ หลังจากการยืนยัน โปรดรอให้ผู้ซื้อยอมรับราคาเสนอ"),
+        "clickToBuy": MessageLookupByLibrary.simpleMessage("点击购买"),
         "close": MessageLookupByLibrary.simpleMessage("ปิด"),
         "clothChapter": MessageLookupByLibrary.simpleMessage("แพทช์"),
         "codeVerification": MessageLookupByLibrary.simpleMessage("รหัส OTP"),
@@ -318,6 +319,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ไม่สามารถรับลิงก์ธุรกรรม"),
         "getTradeOfferLinkSuccess":
             MessageLookupByLibrary.simpleMessage("รับลิงก์ธุรกรรมสำเร็จ"),
+        "giveUp": MessageLookupByLibrary.simpleMessage("放弃"),
         "goLogin": MessageLookupByLibrary.simpleMessage("เข้าระบบ"),
         "goRecharge": MessageLookupByLibrary.simpleMessage("ไปเติมเงิน"),
         "goSteam": MessageLookupByLibrary.simpleMessage("ตรวจสอบตลาด Steam"),
@@ -819,6 +821,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "timeUnitHour": MessageLookupByLibrary.simpleMessage("ชั่วโมง"),
         "timeUnitMinute": MessageLookupByLibrary.simpleMessage("นาที"),
         "timeUnitSecond": MessageLookupByLibrary.simpleMessage("วินาที"),
+        "tips": MessageLookupByLibrary.simpleMessage("提示"),
+        "tipsZeroBuyActivityGiveUp":
+            MessageLookupByLibrary.simpleMessage("返回，视为您放弃本次“0元购”活动"),
         "toSellOrderLookFailReason": MessageLookupByLibrary.simpleMessage(
             "โปรดไปที่บันทึกการขายเพื่อเช็คดูสาเหตุของการขายไม่สำเร็จ"),
         "toSteamConfirm":

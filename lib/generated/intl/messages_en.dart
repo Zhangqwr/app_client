@@ -164,6 +164,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "checkBuyerMsgAndWaitBuyerReceive":
             MessageLookupByLibrary.simpleMessage(
                 "注意核对买家Steam信息，确认后，请等待买家接受报价en"),
+        "clickToBuy": MessageLookupByLibrary.simpleMessage("点击购买"),
         "close": MessageLookupByLibrary.simpleMessage("关闭en"),
         "clothChapter": MessageLookupByLibrary.simpleMessage("布章en"),
         "codeVerification":
@@ -283,6 +284,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("获取交易链接失败en"),
         "getTradeOfferLinkSuccess":
             MessageLookupByLibrary.simpleMessage("获取交易链接成功en"),
+        "giveUp": MessageLookupByLibrary.simpleMessage("放弃"),
         "goLogin": MessageLookupByLibrary.simpleMessage("前往登录"),
         "goRecharge": MessageLookupByLibrary.simpleMessage("前往充值en"),
         "goSteam": MessageLookupByLibrary.simpleMessage("查看Steam市场"),
@@ -702,6 +704,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "timeUnitHour": MessageLookupByLibrary.simpleMessage("小时"),
         "timeUnitMinute": MessageLookupByLibrary.simpleMessage("分钟"),
         "timeUnitSecond": MessageLookupByLibrary.simpleMessage("秒"),
+        "tips": MessageLookupByLibrary.simpleMessage("提示"),
+        "tipsZeroBuyActivityGiveUp":
+            MessageLookupByLibrary.simpleMessage("返回，视为您放弃本次“0元购”活动"),
         "toSellOrderLookFailReason":
             MessageLookupByLibrary.simpleMessage("请前往出售记录查看订单失败原因。en"),
         "toSteamConfirm": MessageLookupByLibrary.simpleMessage("前往Steam令牌确认en"),

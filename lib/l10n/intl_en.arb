@@ -624,5 +624,9 @@
   "recentOrderNumbers":"总共成交{num}件饰品",
   "versionUpdate":"版本更新",
   "ignore":"忽略",
-  "updateNow":"立即更新"
+  "updateNow":"立即更新",
+  "giveUp":"放弃",
+  "tips":"提示",
+  "tipsZeroBuyActivityGiveUp":"返回，视为您放弃本次“0元购”活动",
+  "clickToBuy":"点击购买"
 }

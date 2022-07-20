@@ -122,6 +122,9 @@ dependencies:
   # 支付相关
   tobias: ^2.4.0+2
 
+  # 操作引导
+  showcaseview: ^1.1.7
+
   # 外部跳转
   uni_links:
   ffcache: ^1.1.0
