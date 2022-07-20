@@ -8,6 +8,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/env_config.dart';
+import 'package:cs2go_app/events/buy_success_event.dart';
 import 'package:cs2go_app/events/market_not_exist_event.dart';
 import 'package:cs2go_app/events/modify_price_event.dart';
 import 'package:cs2go_app/extensions/asset_gen_image.dart';
@@ -136,7 +137,13 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
     changeStream.cancel();
   }
 
+  @override
   onPayItemNotFound(MarketNotExistEvent event) {
+    context.router.pop();
+  }
+
+  @override
+  onPaySuccess(BuySuccessEvent event) {
     context.router.pop();
   }
 

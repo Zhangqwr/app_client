@@ -58,7 +58,7 @@ class _PaySelection extends State<PaySelection> {
     if (widget.channels.isEmpty) {
       /// 没有合适的渠道时，提示当前无法购买
       toastInfo(S.current.buyError);
-      Navigator.pop(context, false);
+      Navigator.pop(context, null);
     } else {
       for (PaymentChannelInfo channel in widget.channels) {
         channelWidgets.add(
@@ -93,7 +93,8 @@ class _PaySelection extends State<PaySelection> {
           ),
         );
         // AppColors.listingSplit
-        channelWidgets.add(const Divider(height: 1, color: AppColors.listingSplit, indent: 72));
+        channelWidgets.add(const Divider(
+            height: 1, color: AppColors.listingSplit, indent: 72));
       }
     }
     channelWidgets.add(Container(
@@ -101,9 +102,9 @@ class _PaySelection extends State<PaySelection> {
       color: Colors.transparent,
     ));
 
-    String payNotice(int businessType){
+    String payNotice(int businessType) {
       String rs = "";
-      switch(businessType){
+      switch (businessType) {
         case 2:
           rs = S.current.buyPaymentNotice;
           break;
@@ -164,6 +165,7 @@ class _PaySelection extends State<PaySelection> {
           ),
           // 分割线
           Divider(height: 1, color: AppColors.listingSplit),
+
           /// || widget.businessType == 6 || widget.businessType == 3 TODO: 待泰文文案补全
           /// 黑条文字介绍
           widget.businessType == 2

@@ -92,6 +92,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       eventBusUtil.emit(BuySuccessEvent(
         isDQF: true,
         marketHashName: marketHashName,
+        activityCode: activityCode,
         orderId: orderIdStr,
       ));
       await presentDQFBuySuccessDialog(context);

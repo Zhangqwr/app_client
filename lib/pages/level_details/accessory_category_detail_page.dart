@@ -28,6 +28,7 @@ import 'package:cs2go_app/pages/level_details/widgets/want_to_buy.dart';
 import 'package:cs2go_app/pages/login/model/login_data.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
@@ -87,10 +88,24 @@ class _AccessoryCategoryDetailPageState
   // 是否允许返回(0元购需要提示之后才可以返回)
   bool allowPop = true;
 
+  // 活动代码（可以适用于所有活动）
+  String? _activityCode;
+
+  // 应用内独享的零元购活动（需要配合活动代码使用）
+  bool? _zeroBuyActivity;
+
+  // 判断当前页面的0元购活动是否有效
+  bool get zeroBuyActivityEffective => (_zeroBuyActivity == true &&
+      _activityCode != null &&
+      _activityCode!.isNotEmpty);
+
   // 用于页面数据异步初始化
   late Future<void>? _calculation;
 
   List<LowPriceOut>? appearanceList;
+
+  // 出售列表的Key（用于控制列表是否重建）
+  GlobalKey _sellingListKey = GlobalKey();
 
   /// key用于打点上报
   final _tabContentList = [
@@ -119,6 +134,13 @@ class _AccessoryCategoryDetailPageState
 
   @override
   onPaySuccess(BuySuccessEvent event) {
+    // 0元购活动，购买成功之后，清理当前页面信息
+    if (zeroBuyActivityEffective && _activityCode == event.activityCode) {
+      _activityCode = null;
+      _zeroBuyActivity = null;
+      allowPop = true;
+      _sellingListKey = GlobalKey();
+    }
     resetData(true);
   }
 
@@ -141,12 +163,16 @@ class _AccessoryCategoryDetailPageState
   void initState() {
     super.initState();
     marketHashName = widget.marketHashName ?? '';
+
+    // 0元购逻辑
+    _activityCode = widget.activityCode;
+    _zeroBuyActivity = widget.zeroBuyActivity;
+
     // 0元购活动有效
-    if (widget.zeroBuyActivity == true &&
-        widget.activityCode != null &&
-        widget.activityCode!.isNotEmpty) {
+    if (zeroBuyActivityEffective) {
       allowPop = false;
     }
+
     resetData(false);
     _tabController =
         CustomTabController(vsync: this, length: _tabContentList.length);
@@ -491,11 +517,10 @@ class _AccessoryCategoryDetailPageState
                             currencySize: 22,
                           ),
                           Text(
-                            '  (',
+                            '（',
                             style: TextStyle(
                                 color: AppColors.grayText,
-                                fontSize: 18.customFit,
-                                fontFamily: 'DINCPrice'),
+                                fontSize: 18.customFit),
                           ),
                           GetPriceShowWidget(
                             color: AppColors.grayText,
@@ -503,13 +528,13 @@ class _AccessoryCategoryDetailPageState
                             priceSize: 18,
                             currency: detailItem!.currency,
                             currencySize: 18,
+                            fontFamily: null,
                           ),
                           Text(
-                            ')',
+                            '）',
                             style: TextStyle(
                                 color: AppColors.grayText,
-                                fontSize: 18.customFit,
-                                fontFamily: 'DINCPrice'),
+                                fontSize: 18.customFit),
                           ),
                         ],
                       ),
@@ -619,9 +644,10 @@ class _AccessoryCategoryDetailPageState
       controller: _tabController,
       children: [
         AccessorySellingPage(
+          key: _sellingListKey,
           marketHashName: marketHashName,
-          activityCode: widget.activityCode,
-          zeroBuyActivity: widget.zeroBuyActivity,
+          activityCode: _activityCode,
+          zeroBuyActivity: _zeroBuyActivity,
           needFilter: detailItem?.isFilter ?? true,
         ),
         WantToBuy(marketHashName: marketHashName),

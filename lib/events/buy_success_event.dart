@@ -9,12 +9,17 @@ class BuySuccessEvent {
   /// DQF物品标识
   final String? marketHashName;
 
+  // 活动代码（可以适用于所有活动）
+  final String? activityCode;
+
   /// 订单id
   final String orderId;
+
   BuySuccessEvent({
     required this.isDQF,
     required this.orderId,
     this.appAsset,
     this.marketHashName,
+    this.activityCode,
   });
 }

@@ -8,6 +8,7 @@ import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/events/buy_success_event.dart';
 import 'package:cs2go_app/events/market_not_exist_event.dart';
 import 'package:cs2go_app/extensions/asset_gen_image.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -210,6 +211,7 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
   void initState() {
     super.initState();
     _model.marketHashName = widget.marketHashName;
+    _model.activityCode = widget.activityCode;
 
     // 初始化筛选项信息
     initFilterData();
@@ -236,6 +238,7 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
     // 监听父组件的数据变化，响应刷新
     if (_model.marketHashName != widget.marketHashName) {
       _model.marketHashName = widget.marketHashName;
+      _model.activityCode = widget.activityCode;
       _model.list.clear();
       _model.initData();
 
@@ -379,10 +382,33 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       // 价格
-                      // getPriceShowWidget(item.sellPrice, item.currencyLocal),
-                      GetPriceShowWidget(
-                          price: item.base.sellPrice,
-                          currency: item.base.currencyLocal),
+                      Row(
+                        children: [
+                          GetPriceShowWidget(
+                            price: item.base.sellPrice,
+                            priceSize: 26,
+                            currency: item.base.currencyLocal,
+                            currencySize: 22,
+                          ),
+                          Gaps.hGap5,
+                          // 打折前价格大于0并且比折后价格高时才显示
+                          if (item.base.originalPrice > 0 &&
+                              item.base.originalPrice > item.base.sellPrice)
+                            Expanded(
+                              child: Text(
+                                '${item.base.currencyLocal.toCurrencySymbol()}${item.base.originalPrice ?? ''}',
+                                textAlign: TextAlign.left,
+                                softWrap: false,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                    decoration: TextDecoration.lineThrough,
+                                    fontSize: 22.customFit,
+                                    fontFamily: 'DINCPrice',
+                                    color: AppColors.color999),
+                              ),
+                            ),
+                        ],
+                      ),
                       Gaps.vGap5,
                       // 商家信息
                       Row(
