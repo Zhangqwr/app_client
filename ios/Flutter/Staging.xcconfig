@@ -5,4 +5,6 @@
 
 PRODUCT_BUNDLE_NAME = $(inherited) PPE
 
+CODE_SIGN_ENTITLEMENTS = Runner/RunnerStaging.entitlements
+
 FACEBOOK_DISPLAY_NAME = $(inherited) PPE
