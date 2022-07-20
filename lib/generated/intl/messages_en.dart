@@ -446,6 +446,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "onSelling": MessageLookupByLibrary.simpleMessage("已上架en"),
         "oneKeyFixPrice": MessageLookupByLibrary.simpleMessage("一键定价en"),
         "oneKeySet": MessageLookupByLibrary.simpleMessage("一键设置en"),
+        "open": MessageLookupByLibrary.simpleMessage("open"),
         "openDate": MessageLookupByLibrary.simpleMessage("解封日期en"),
         "openInventoryVisibleFail":
             MessageLookupByLibrary.simpleMessage("设置库存公开失败en"),
@@ -849,6 +850,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "webActivityRules": MessageLookupByLibrary.simpleMessage("活动规则"),
         "webAwardRecord": MessageLookupByLibrary.simpleMessage("中奖记录"),
         "webBind": MessageLookupByLibrary.simpleMessage("绑定"),
+        "webCS2GOPlatform":
+            MessageLookupByLibrary.simpleMessage("CS2GO Steam饰品交易平台 en"),
         "webCancelCollection": MessageLookupByLibrary.simpleMessage("取消收藏成功"),
         "webCancelFocus": MessageLookupByLibrary.simpleMessage("取消关注成功"),
         "webClose": MessageLookupByLibrary.simpleMessage("Close"),
@@ -864,6 +867,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "webDownloadLotteryPrizeAtNow":
             MessageLookupByLibrary.simpleMessage("下载CS2GO，立刻抽取免费奖品"),
         "webDownloadNow": MessageLookupByLibrary.simpleMessage("立即下载"),
+        "webFasterCheaperSafer":
+            MessageLookupByLibrary.simpleMessage("更快、更便宜、更安全en"),
         "webFinishedText": MessageLookupByLibrary.simpleMessage("没有更多数据了"),
         "webFocusSuccess": MessageLookupByLibrary.simpleMessage("关注成功"),
         "webGetItByCumulativeRechargeTen":

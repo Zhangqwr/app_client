@@ -6349,6 +6349,36 @@ class S {
       args: [],
     );
   }
+
+  /// `CS2GO Steam饰品交易平台 en`
+  String get webCS2GOPlatform {
+    return Intl.message(
+      'CS2GO Steam饰品交易平台 en',
+      name: 'webCS2GOPlatform',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `更快、更便宜、更安全en`
+  String get webFasterCheaperSafer {
+    return Intl.message(
+      '更快、更便宜、更安全en',
+      name: 'webFasterCheaperSafer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `open`
+  String get open {
+    return Intl.message(
+      'open',
+      name: 'open',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

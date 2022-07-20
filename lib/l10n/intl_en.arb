@@ -628,5 +628,8 @@
   "giveUp":"放弃",
   "tips":"提示",
   "tipsZeroBuyActivityGiveUp":"返回，视为您放弃本次“0元购”活动",
-  "clickToBuy":"点击购买"
+  "clickToBuy":"点击购买",
+  "webCS2GOPlatform":"CS2GO Steam饰品交易平台 en",
+  "webFasterCheaperSafer":"更快、更便宜、更安全en",
+  "open":"open"
 }
