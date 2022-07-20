@@ -396,7 +396,7 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                               item.base.originalPrice > item.base.sellPrice)
                             Expanded(
                               child: Text(
-                                '${item.base.currencyLocal.toCurrencySymbol()}${item.base.originalPrice ?? ''}',
+                                '${item.base.currencyLocal.toCurrencySymbol()}${item.base.originalPrice}',
                                 textAlign: TextAlign.left,
                                 softWrap: false,
                                 overflow: TextOverflow.ellipsis,

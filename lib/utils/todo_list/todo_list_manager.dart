@@ -182,7 +182,7 @@ class TodoListManager {
     }
   }
 
-  // 升级提醒：1:建议升级，可以忽略 2：必须升级 其他：忽略
+  // 升级提醒：2:建议升级，可以忽略 1：必须升级 其他：忽略
   int upGradeType = 0;
 
   // 升级提示
@@ -546,7 +546,7 @@ class TodoListManager {
   /// 展示版本更新弹窗
   void showVersionUpdateMsg(BuildContext context) {
     // 2代表强制更新
-    bool forceUpdate = upGradeType == 2;
+    bool forceUpdate = upGradeType == 1;
     String title = S.current.versionUpdate;
     String content = verNote;
     if (handlingItem == null) {
