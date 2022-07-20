@@ -545,10 +545,11 @@ class TodoListManager {
 
   /// 展示版本更新弹窗
   void showVersionUpdateMsg(BuildContext context) {
-    // 2代表强制更新
+    // 1代表强制更新
     bool forceUpdate = upGradeType == 1;
     String title = S.current.versionUpdate;
-    String content = verNote;
+    // 换行标识符会被转义
+    String content = verNote.replaceAll("\\n", "\n");
     if (handlingItem == null) {
       return;
     }
@@ -556,7 +557,8 @@ class TodoListManager {
       title: title,
       barrierDismissible: !forceUpdate,
       contentWidgets: [
-        Center(
+        Container(
+          width: double.infinity,
           child: Text(
             content,
             textAlign: TextAlign.left,

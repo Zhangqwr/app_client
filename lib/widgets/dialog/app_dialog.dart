@@ -16,7 +16,9 @@ import 'package:flutter/material.dart';
 import 'package:rxdart/rxdart.dart';
 
 part './dialog.dart';
+
 part './dialog_action.dart';
+
 part './dialog_statistic_item.dart';
 
 const double _defaultSectionMargin = 17;
@@ -50,6 +52,7 @@ class AppDialog<T> {
   /// 处于动作按钮底部的自定义组件。默认为空。
   final Widget? footer;
 
+  /// 点击空白位置消失
   final bool barrierDismissible;
 
   /// 延迟的弹出的时间。默认不延迟
@@ -109,7 +112,10 @@ class AppDialog<T> {
       context: context,
       barrierDismissible: barrierDismissible,
       builder: (context) {
-        return _buildDialog();
+        return WillPopScope(
+          onWillPop: () async => barrierDismissible, // 允许点击空白位置消失，那么就允许返回按钮
+          child: _buildDialog(),
+        );
       },
     );
   }
