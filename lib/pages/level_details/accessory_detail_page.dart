@@ -286,9 +286,14 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                   provider: () {
                     return ShareContent(
                       title: model.marketHashName,
-                      url: ShareLinkBuilder.buildMarketItemLink(
-                        widget.appAsset ?? widget.steamAppAsset ?? '',
-                      ),
+                      url: widget.appAsset != null
+                          ? ShareLinkBuilder.buildMarketAppAssetLink(
+                              widget.appAsset!,
+                            )
+                          : widget.steamAppAsset != null
+                              ? ShareLinkBuilder.buildMarketSteamAssetItemLink(
+                                  widget.steamAppAsset!)
+                              : '',
                     );
                   },
                 ),
