@@ -1,7 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_waiting_receive_page.dart';
 import 'package:cs2go_app/pages/order/list/sell_order_waiting_deliver_page.dart';
@@ -108,9 +107,6 @@ class TodoListManager {
   TodoListItem? handlingItem;
 
   void getData(BuildContext? context, bool firstLaunch) {
-    if (!canDealWith()) {
-      return;
-    }
     if (context == null) {
       return;
     }
@@ -130,15 +126,6 @@ class TodoListManager {
     }
   }
 
-  /// 是否可以进行处理
-  bool canDealWith() {
-    bool value = UserModel.isLogin();
-    if (value == false) {
-      clearAllData();
-    }
-    return value;
-  }
-
   /// 清理全部数据
   void clearAllData() {
     list.clear();
@@ -150,9 +137,6 @@ class TodoListManager {
 
   /// 处理待完成列表
   void dealWithTodoList() {
-    if (!canDealWith()) {
-      return;
-    }
     if (loadingData == false && handlingItem == null && list.isNotEmpty) {
       handlingItem = list.first;
       if (handlingItem != null) {

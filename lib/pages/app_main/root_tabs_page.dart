@@ -150,6 +150,7 @@ class _RootTabsPageState extends State<RootTabsPage>
   onUserLogout() {
     context.read<UserModel>().updateUserRelationData();
     context.read<UserModel>().clearUnreadMessage();
+    TodoListManager.instance.clearAllData();
     bindCrashUserIdentifier(null);
     bindCrashUserNickName(null);
   }
