@@ -337,13 +337,40 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
   // 单个在售物品（0元购引导）
   Widget buildShowCaseNode(
       GlobalKey key, BuildContext context, SellingItemModel item) {
+    // 屏幕宽度，减去组件内置的左侧间距16
+    double guideWidgetWidth = MediaQuery.of(context).size.width - 16;
     return Container(
-      child: Showcase(
+      child: Showcase.withWidget(
         key: key,
-        contentPadding: EdgeInsets.symmetric(vertical: 8, horizontal: 8),
         child: buildNode(context, item),
-        description: S.current.clickToBuy,
-        descTextStyle: TextStyle(fontSize: 20),
+        container: Container(
+          width: guideWidgetWidth,
+          padding: EdgeInsets.only(right: 16 + 15),
+          // height: 100,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: <Widget>[
+              Container(
+                margin: EdgeInsets.only(left: 16),
+                width: 45,
+                height: 45,
+                child: Image(
+                  image: Assets.images.market.guideArrowZeroBuy.toImageProvider,
+                ),
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              Text(
+                S.current.clickToBuy,
+                // "Your sender's profile Your sender's profile Your sender's profile Your sender's profile",
+                style: TextStyle(color: Colors.white, fontSize: 20),
+              )
+            ],
+          ),
+        ),
+        height: 500,
+        width: guideWidgetWidth,
       ),
     );
   }

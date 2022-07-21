@@ -166,6 +166,7 @@ flutter:
     - asset/images/
     - asset/images/home/
     - asset/images/my/
+    - asset/images/market/
     - asset/images/buy/
     - asset/images/goods/
     - asset/images/placeholder/
