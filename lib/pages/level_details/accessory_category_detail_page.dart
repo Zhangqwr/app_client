@@ -56,6 +56,11 @@ import 'package:intl/intl.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
+String AccessoryCategoryDetailPageMenuKeySell = "出售";
+String AccessoryCategoryDetailPageMenuKeyWant = "求购";
+String AccessoryCategoryDetailPageMenuKeyHistoricalTrend = "历史走势";
+String AccessoryCategoryDetailPageMenuKeyDealHistory = "成交历史";
+
 /// 饰品分类详情 - 推荐/商城 点击item后进入
 class AccessoryCategoryDetailPage extends StatefulWidget {
   // 品类唯一名称
@@ -67,11 +72,15 @@ class AccessoryCategoryDetailPage extends StatefulWidget {
   // 应用内独享的零元购活动（需要配合活动代码使用）
   final bool? zeroBuyActivity;
 
+  // 默认选中的菜单Tab
+  final String? defaultShowMenu;
+
   const AccessoryCategoryDetailPage({
     Key? key,
     @QueryParam("name") required this.marketHashName,
     @QueryParam("activity_code") this.activityCode,
     this.zeroBuyActivity,
+    @QueryParam("default_show_menu") this.defaultShowMenu,
   }) : super(key: key);
 
   @override
@@ -108,12 +117,24 @@ class _AccessoryCategoryDetailPageState
   // 出售列表的Key（用于控制列表是否重建）
   GlobalKey _sellingListKey = GlobalKey();
 
-  /// key用于打点上报
+  /// key用于打点上报(selectWant跟第二个标签求购绑定，切换顺序时，需要处理对应逻辑)
   final _tabContentList = [
-    {'key': '出售', 'name': S.current.commonBtnTitleSell},
-    {'key': '求购', 'name': S.current.commonBtnTitleWant},
-    {'key': '历史走势', 'name': S.current.commonBtnTitleHistoricalTrend},
-    {'key': '成交历史', 'name': S.current.commonBtnTitleDealHistory},
+    {
+      'key': AccessoryCategoryDetailPageMenuKeySell,
+      'name': S.current.commonBtnTitleSell
+    },
+    {
+      'key': AccessoryCategoryDetailPageMenuKeyWant,
+      'name': S.current.commonBtnTitleWant
+    },
+    {
+      'key': AccessoryCategoryDetailPageMenuKeyHistoricalTrend,
+      'name': S.current.commonBtnTitleHistoricalTrend
+    },
+    {
+      'key': AccessoryCategoryDetailPageMenuKeyDealHistory,
+      'name': S.current.commonBtnTitleDealHistory
+    },
   ];
 
   // 磨损度数据
@@ -175,8 +196,31 @@ class _AccessoryCategoryDetailPageState
     }
 
     resetData(false);
-    _tabController =
-        CustomTabController(vsync: this, length: _tabContentList.length);
+    initTabController();
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
+
+  void initTabController() {
+    // 处理默认选中的逻辑
+    int initialIndex = 0;
+    if (widget.defaultShowMenu != null) {
+      for (int i = 0; i < _tabContentList.length; i++) {
+        final value = _tabContentList[i];
+        if (value['key'] == widget.defaultShowMenu) {
+          initialIndex = i;
+          break;
+        }
+      }
+    }
+    _tabController = CustomTabController(
+        initialIndex: initialIndex,
+        vsync: this,
+        length: _tabContentList.length);
     _tabController.addListener(() {
       if (!_tabController.indexIsChanging) {
         final currentMenu = _tabContentList[_tabController.index];
@@ -184,12 +228,6 @@ class _AccessoryCategoryDetailPageState
             currentMenu['key'] as String);
       }
     });
-  }
-
-  @override
-  void dispose() {
-    _tabController.dispose();
-    super.dispose();
   }
 
   void resetData(bool needSetState) {
@@ -530,6 +568,7 @@ class _AccessoryCategoryDetailPageState
                             currency: detailItem!.currency,
                             currencySize: 18,
                             fontFamily: null,
+                            fontWeight: null,
                           ),
                           Text(
                             '）',

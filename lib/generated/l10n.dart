@@ -6379,6 +6379,16 @@ class S {
       args: [],
     );
   }
+
+  /// `{num}求购`
+  String currentWantingNum(Object num) {
+    return Intl.message(
+      '$num求购',
+      name: 'currentWantingNum',
+      desc: '',
+      args: [num],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

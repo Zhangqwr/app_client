@@ -135,14 +135,16 @@ class AppRouter extends _i81.RootStackRouter {
       final args = routeData.argsAs<AccessoryCategoryDetailPageRouteArgs>(
           orElse: () => AccessoryCategoryDetailPageRouteArgs(
               marketHashName: queryParams.optString('name'),
-              activityCode: queryParams.optString('activity_code')));
+              activityCode: queryParams.optString('activity_code'),
+              defaultShowMenu: queryParams.optString('default_show_menu')));
       return _i81.MaterialPageX<dynamic>(
           routeData: routeData,
           child: _i4.AccessoryCategoryDetailPage(
               key: args.key,
               marketHashName: args.marketHashName,
               activityCode: args.activityCode,
-              zeroBuyActivity: args.zeroBuyActivity));
+              zeroBuyActivity: args.zeroBuyActivity,
+              defaultShowMenu: args.defaultShowMenu));
     },
     SecondaryDetailsRoute.name: (routeData) {
       final queryParams = routeData.queryParams;
@@ -847,17 +849,20 @@ class AccessoryCategoryDetailPageRoute
       {_i82.Key? key,
       required String? marketHashName,
       String? activityCode,
-      bool? zeroBuyActivity})
+      bool? zeroBuyActivity,
+      String? defaultShowMenu})
       : super(AccessoryCategoryDetailPageRoute.name,
             path: '/market/spu/page',
             args: AccessoryCategoryDetailPageRouteArgs(
                 key: key,
                 marketHashName: marketHashName,
                 activityCode: activityCode,
-                zeroBuyActivity: zeroBuyActivity),
+                zeroBuyActivity: zeroBuyActivity,
+                defaultShowMenu: defaultShowMenu),
             rawQueryParams: {
               'name': marketHashName,
-              'activity_code': activityCode
+              'activity_code': activityCode,
+              'default_show_menu': defaultShowMenu
             });
 
   static const String name = 'AccessoryCategoryDetailPageRoute';
@@ -868,7 +873,8 @@ class AccessoryCategoryDetailPageRouteArgs {
       {this.key,
       required this.marketHashName,
       this.activityCode,
-      this.zeroBuyActivity});
+      this.zeroBuyActivity,
+      this.defaultShowMenu});
 
   final _i82.Key? key;
 
@@ -878,9 +884,11 @@ class AccessoryCategoryDetailPageRouteArgs {
 
   final bool? zeroBuyActivity;
 
+  final String? defaultShowMenu;
+
   @override
   String toString() {
-    return 'AccessoryCategoryDetailPageRouteArgs{key: $key, marketHashName: $marketHashName, activityCode: $activityCode, zeroBuyActivity: $zeroBuyActivity}';
+    return 'AccessoryCategoryDetailPageRouteArgs{key: $key, marketHashName: $marketHashName, activityCode: $activityCode, zeroBuyActivity: $zeroBuyActivity, defaultShowMenu: $defaultShowMenu}';
   }
 }
 

@@ -631,5 +631,6 @@
   "clickToBuy":"点击购买",
   "webCS2GOPlatform":"CS2GO Steam饰品交易平台 en",
   "webFasterCheaperSafer":"更快、更便宜、更安全en",
-  "open":"open"
+  "open":"open",
+  "currentWantingNum":"{num}求购"
 }

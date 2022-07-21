@@ -631,5 +631,6 @@
   "clickToBuy":"คลิกเพื่อซื้อ",
   "webCS2GOPlatform":"CS2GO แพลตฟอร์มการซื้อขายสกิน Steam",
   "webFasterCheaperSafer":"เร็วกว่า ถูกกว่า ปลอดภัยกว่า",
-  "open":"เปิด"
+  "open":"เปิด",
+  "currentWantingNum":"{num}คำสั่งซื้อ"
 }
