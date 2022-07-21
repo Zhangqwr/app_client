@@ -20,7 +20,7 @@ class SharePlatformPicker {
 
   present(BuildContext context) {
     ModalBottomSheet(
-      heightFactor: 0.3,
+      height: 205,
       builder: (BuildContext sheetContext) => Column(
         children: <Widget>[
           Expanded(
