@@ -90,7 +90,10 @@ class OrnamentsCard extends StatelessWidget {
   Widget _buildPrice(BuildContext context) {
     List<Widget> widgets = [];
     widgets.add(GetPriceShowWidget(
-        price: item.base.localMinSellPrice, currency: item.base.currencyLocal));
+        price: want == true
+            ? item.base.localMaxWantedPrice
+            : item.base.localMinSellPrice,
+        currency: item.base.currencyLocal));
     widgets.add(Gaps.hGap8);
     if (want == true) {
       widgets.add(Flexible(
