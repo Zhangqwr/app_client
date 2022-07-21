@@ -7,6 +7,7 @@ import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/utils.dart';
+import 'package:cs2go_app/utils/widget_utils.dart';
 import 'package:cs2go_app/widgets/getPriceShow.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/rich_text_builder.dart';
@@ -42,7 +43,9 @@ class _LastTradeState extends State<LastTrade> {
               Container(
                 width: 4,
                 height: 32.customFit,
-                color: AppColors.primaryYellow,
+                decoration: BoxDecoration(
+                  gradient: primaryVerticalGradient,
+                ),
               ),
               Gaps.hGap8,
               Expanded(

@@ -13,6 +13,7 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/utils.dart';
+import 'package:cs2go_app/utils/widget_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
@@ -24,7 +25,7 @@ class SuggestionMarketList extends StatefulWidget {
   const SuggestionMarketList({Key? key, this.data}) : super(key: key);
 
   final List<MarketListItemModel>? data;
-  
+
   @override
   State<SuggestionMarketList> createState() => _SuggestionMarketListState();
 }
@@ -51,7 +52,9 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
               Container(
                 width: 4,
                 height: 32.customFit,
-                color: AppColors.primaryYellow,
+                decoration: BoxDecoration(
+                  gradient: primaryVerticalGradient,
+                ),
               ),
               Gaps.hGap8,
               Expanded(
