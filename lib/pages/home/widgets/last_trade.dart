@@ -5,8 +5,10 @@ import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/utils.dart';
 import 'package:cs2go_app/widgets/getPriceShow.dart';
+import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/rich_text_builder.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -134,20 +136,20 @@ class LastTradeItem extends StatelessWidget {
                     // 买家信息
                     Row(
                       children: [
-                        // SizedBox(
-                        //   width: 22.customFit,
-                        //   height: 22.customFit,
-                        //   child: ClipOval(
-                        //     child: NetImage(
-                        //       fit: BoxFit.cover,
-                        //       placeholder:
-                        //           Assets.images.my.defaultAvatar.toImageProvider,
-                        //       url:
-                        //           'https://gimg2.baidu.com/image_search/src=http%3A%2F%2Fc-ssl.duitang.com%2Fuploads%2Fblog%2F202111%2F26%2F20211126105820_273b6.thumb.1000_0.jpeg&refer=http%3A%2F%2Fc-ssl.duitang.com&app=2002&size=f9999,10000&q=a80&n=0&g=0n&fmt=auto?sec=1660457771&t=96fe94a92c378cbf6b9db66f7682442b',
-                        //     ),
-                        //   ),
-                        // ),
-                        // Gaps.hGap5,
+                        SizedBox(
+                          width: 22.customFit,
+                          height: 22.customFit,
+                          child: ClipOval(
+                            child: NetImage(
+                              fit: BoxFit.cover,
+                              placeholder: Assets
+                                  .images.my.defaultAvatar.toImageProvider,
+                              url: SteamUtils.buildImage(
+                                  withToken: data.avatarUrl ?? ''),
+                            ),
+                          ),
+                        ),
+                        Gaps.hGap5,
                         Expanded(
                           child: Text(
                             data.name ?? '',

@@ -419,7 +419,7 @@ class _HomePageState extends State<HomePage>
           }
 
           // 解析最近成交订单
-          final recentOrdersList = recentOrdersResp.recent.toList();
+          final recentOrdersList = recentOrdersResp.recent?.toList() ?? [];
 
           homeData = HomeData(
               swiper: swiperList,
@@ -459,19 +459,6 @@ class _HomePageState extends State<HomePage>
     return null;
   }
 
-// 精选饰品
-  Future<List<MarketListItemModel>> getMarketList() async {
-    final api = BaseNetWork.instance.openapi.getMarketApi();
-    final resp = await api.recommendItem(size: 10);
-    if (resp.statusCode == 200 && resp.data!.code == 0) {
-      final result = resp.data!.items.asList();
-      List<MarketListItemModel> realResult =
-          result.map((e) => MarketListItemModel(e)).toList();
-      return realResult;
-    }
-    return [];
-  }
-
   Future<void> _getAllData() async {
     await Future.wait([
       getAdditionalData(),
@@ -494,7 +481,7 @@ class HomeRecommendListModel
   @override
   Future<List<MarketListItemModel>> loadData({int pageNum = 1}) async {
     final api = BaseNetWork.instance.openapi.getMarketApi();
-    final resp = await api.recommendItem(page: pageNum, size: pageSize);
+    final resp = await api.recommendItemV2(page: pageNum, size: pageSize);
     if (resp.data!.code == 0) {
       final result = resp.data!.items.asList();
       List<MarketListItemModel> realResult =
