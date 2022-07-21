@@ -537,8 +537,8 @@ class _AccessoryCategoryDetailPageState
                       child: Row(
                         children: [
                           IconFont(
-                            IconNames.icon_steam,
-                            size: 11,
+                            IconNames.icon_steam_1,
+                            size: 12,
                             color: '#656B70',
                           ),
                           Gaps.hGap4,
@@ -546,27 +546,27 @@ class _AccessoryCategoryDetailPageState
                             S.current.referencePrice,
                             style: TextStyle(
                               color: AppColors.grayText,
-                              fontSize: 22.customFit,
+                              fontSize: 24.customFit,
                             ),
                           ),
                           GetPriceShowWidget(
                             price: detailItem?.localSteamPrice,
-                            priceSize: 22,
+                            priceSize: 24,
                             currency: detailItem!.currencyLocal,
-                            currencySize: 22,
+                            currencySize: 24,
                           ),
                           Text(
                             '（',
                             style: TextStyle(
                                 color: AppColors.grayText,
-                                fontSize: 18.customFit),
+                                fontSize: 20.customFit),
                           ),
                           GetPriceShowWidget(
                             color: AppColors.grayText,
                             price: detailItem?.steamPrice,
-                            priceSize: 18,
+                            priceSize: 20,
                             currency: detailItem!.currency,
-                            currencySize: 18,
+                            currencySize: 20,
                             fontFamily: null,
                             fontWeight: null,
                           ),
@@ -574,7 +574,7 @@ class _AccessoryCategoryDetailPageState
                             '）',
                             style: TextStyle(
                                 color: AppColors.grayText,
-                                fontSize: 18.customFit),
+                                fontSize: 20.customFit),
                           ),
                         ],
                       ),

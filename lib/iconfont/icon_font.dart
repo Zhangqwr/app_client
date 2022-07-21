@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_svg/svg.dart';
 
 enum IconNames {
-  icon_download_1, icon_more_1, icon_facebook_1, icon_share_icon, icon_line, icon_copy, icon_shop_off_1, icon_shop_on, icon_gaiming_01, icon_gaiming_02, icon_riqi, icon_kuaisushengjix, icon_jinzhi, icon_chenggong, icon_shibai, icon_more_2, icon_steam_unfinished, icon_phone, icon_help_31, icon_steam_complete, icon_fuzhi, icon_facebook, icon_act_qingchu_full, icon_shezhi, icon_xiaoxi, icon_pengyouquan, icon_qqkongjian, icon_qqhaoyou, icon_gengduo, icon_weixin, icon_weibo, icon_tianjia, icon_a_promptpay, icon_yinhangqia, icon_balance, icon_time_1, icon_qiehuan_3, icon_reduce, icon_brightness, icon_plus, icon_rotate, icon_s_3_d, icon_more, icon_apple, icon_logo, icon_select, icon_collection_1, icon_supply, icon_quality, icon_abrasion, icon_complete, icon_normal, icon_abnormal, icon_eliminate, icon_fail, icon_success, icon_warning, icon_a_mobilephone, icon_help_3, icon_shop, icon_steam_2, icon_a_setup, icon_prohibit, icon_time, icon_we_chat, icon_alipay, icon_download, icon_details, icon_help_2, icon_help, icon_share, icon_steam, icon_collection, icon_down, icon_a_putaway, icon_open, icon_all, icon_screen, icon_return, icon_delete, icon_close, icon_assistant, icon_news, icon_search, icon_a_homepage, icon_my, icon_stock, icon_a_shopping_mall
+  icon_steam_1, icon_download_1, icon_more_1, icon_facebook_1, icon_share_icon, icon_line, icon_copy, icon_shop_off_1, icon_shop_on, icon_gaiming_01, icon_gaiming_02, icon_riqi, icon_kuaisushengjix, icon_jinzhi, icon_chenggong, icon_shibai, icon_more_2, icon_steam_unfinished, icon_phone, icon_help_31, icon_steam_complete, icon_fuzhi, icon_facebook, icon_act_qingchu_full, icon_shezhi, icon_xiaoxi, icon_pengyouquan, icon_qqkongjian, icon_qqhaoyou, icon_gengduo, icon_weixin, icon_weibo, icon_tianjia, icon_a_promptpay, icon_yinhangqia, icon_balance, icon_time_1, icon_qiehuan_3, icon_reduce, icon_brightness, icon_plus, icon_rotate, icon_s_3_d, icon_more, icon_apple, icon_logo, icon_select, icon_collection_1, icon_supply, icon_quality, icon_abrasion, icon_complete, icon_normal, icon_abnormal, icon_eliminate, icon_fail, icon_success, icon_warning, icon_a_mobilephone, icon_help_3, icon_shop, icon_steam_2, icon_a_setup, icon_prohibit, icon_time, icon_we_chat, icon_alipay, icon_download, icon_details, icon_help_2, icon_help, icon_share, icon_steam, icon_collection, icon_down, icon_a_putaway, icon_open, icon_all, icon_screen, icon_return, icon_delete, icon_close, icon_assistant, icon_news, icon_search, icon_a_homepage, icon_my, icon_stock, icon_a_shopping_mall
 }
 
 extension parseString on IconNames {
@@ -36,6 +36,9 @@ class IconFont extends StatelessWidget {
 
   static IconNames getIconNames(dynamic iconName) {
     switch (iconName) {
+      case 'icon_steam_1':
+        iconName = IconNames.icon_steam_1;
+        break;
       case 'icon_download_1':
         iconName = IconNames.icon_download_1;
         break;
@@ -322,6 +325,16 @@ class IconFont extends StatelessWidget {
     String svgXml;
 
     switch (this.name!) {
+      case IconNames.icon_steam_1:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M510.976 0.979478C253.417739 0.979478 42.25113 199.590957 22.26087 452.073739l262.900869 108.633044a138.462609 138.462609 0 0 1 78.135652-24.130783c2.582261 0 5.12 0.178087 7.702261 0.26713l116.914087-169.316173v-2.404174a185.07687 185.07687 0 0 1 184.898783-184.898783 185.210435 185.210435 0 0 1 184.898782 185.032348 185.121391 185.121391 0 0 1-184.898782 184.943304h-4.274087l-166.600348 118.962087c0 2.137043 0.133565 4.274087 0.133565 6.500174a138.640696 138.640696 0 0 1-138.551652 138.818783 139.442087 139.442087 0 0 1-136.102957-111.482435L39.17913 625.085217c58.323478 205.868522 247.273739 356.797217 471.79687 356.797218 270.825739 0 490.406957-219.625739 490.406957-490.451478 0-270.870261-219.625739-490.451478-490.406957-490.451479zM329.549913 745.20487l-60.237913-24.932174c10.685217 22.216348 29.206261 40.870957 53.737739 51.110956a104.269913 104.269913 0 0 0 136.370087-135.835826 104.091826 104.091826 0 0 0-133.030956-57.789217l62.241391 25.778087a76.755478 76.755478 0 0 1-59.035826 141.668174h-0.044522z m466.543304-380.215653a123.236174 123.236174 0 1 0-246.472347 0 123.236174 123.236174 0 0 0 246.472347 0z m-215.485217-0.178087a92.605217 92.605217 0 1 1 185.121391 0 92.605217 92.605217 0 0 1-185.165913 0z"
+              fill="''' + getColor(0, color, colors, '#656B70') + '''"
+            />
+          </svg>
+        ''';
+        break;
       case IconNames.icon_download_1:
         svgXml = '''
           <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">

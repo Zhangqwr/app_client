@@ -1,7 +1,7 @@
 {
-    "symbol_url": "",
-    "save_dir": "./lib/iconfont",
-    "trim_icon_prefix": "",
-    "default_icon_size": 28,
-    "null_safety": true
+  "symbol_url": "http://192.168.201.188:4173/assets/iconfont.js",
+  "save_dir": "./lib/iconfont",
+  "trim_icon_prefix": "",
+  "default_icon_size": 28,
+  "null_safety": true
 }
