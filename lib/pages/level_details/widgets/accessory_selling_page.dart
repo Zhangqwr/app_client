@@ -7,6 +7,7 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/events/buy_success_event.dart';
 import 'package:cs2go_app/events/market_not_exist_event.dart';
+import 'package:cs2go_app/events/zero_buy_will_pop.dart';
 import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
@@ -29,6 +30,7 @@ import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_context.dart';
@@ -175,11 +177,16 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
         SellingPriceObserverMixin,
         BuyMixin,
         UserObserverMixin {
+  StreamSubscription<ZeroBuyWillPopEvent>? _zeroBuyWillPopSubscription;
+
   // 零元购活动有效
   bool get zeroBuyActivityEffective =>
       widget.zeroBuyActivity == true &&
       widget.activityCode != null &&
       widget.activityCode!.isNotEmpty;
+
+  // 保存引导视图的context
+  BuildContext? contextShowCaseWidget;
 
   // 负责筛选器数据
   late MarketFilterModel _filterModel;
@@ -215,11 +222,21 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
 
     // 初始化筛选项信息
     initFilterData();
+
+    // 监听在售页面安卓返回按钮事件，将引导视图隐藏
+    _zeroBuyWillPopSubscription = eventBusUtil.on<ZeroBuyWillPopEvent>((e) {
+      try {
+        if (contextShowCaseWidget != null) {
+          ShowCaseWidget.of(contextShowCaseWidget!).completed(_one);
+        }
+      } catch (e) {}
+    });
   }
 
   @override
   void dispose() {
     super.dispose();
+    _zeroBuyWillPopSubscription?.cancel();
   }
 
   // 初始化筛选项信息
@@ -315,6 +332,7 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
               if (shouldShowCaseView == true) {
                 shouldShowCaseView = false;
                 WidgetsBinding.instance.addPostFrameCallback((callback) {
+                  contextShowCaseWidget = context;
                   ShowCaseWidget.of(context).startShowCase([_one]);
                 });
               }
