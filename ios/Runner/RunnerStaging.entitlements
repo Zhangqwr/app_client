@@ -7,6 +7,7 @@
 	<key>com.apple.developer.associated-domains</key>
 	<array>
 		<string>applinks:ppe.cs2go.com</string>
+		<string>applinks:linkppe.cs2go.com</string>
 	</array>
 </dict>
 </plist>

@@ -28,6 +28,20 @@ mixin DeepLinkHandler<T extends StatefulWidget> on State<T> {
     try {
       final uri = Uri.parse(link);
 
+      /// cs2go://xxx格式的
+      if (uri.scheme.contains('cs2go')) {
+        PageSwitcher(context).switchByStringMessage(link);
+        return;
+      }
+
+      /// https://xxx.cs2go.com?jumpTo=xxx格式的
+      if (uri.hasQuery && uri.queryParameters['jumpTo'] != null) {
+        String jumpTo = uri.queryParameters['jumpTo']!;
+        jumpTo = Uri.decodeQueryComponent(jumpTo);
+        PageSwitcher(context).switchByStringMessage(jumpTo);
+        return;
+      }
+
       /// 和路由格式匹配的
       final components = link.split(uri.host);
       if (components.length > 1) {
@@ -38,32 +52,8 @@ mixin DeepLinkHandler<T extends StatefulWidget> on State<T> {
         if (blackList.contains(uri.path)) {
           return;
         }
-        try {
-          context.router.pushNamed(routePath);
-        } catch (_) {
-          _handleDeepLinkByUri(uri);
-        }
-        return;
+        context.router.pushNamed(routePath);
       }
-      _handleDeepLinkByUri(uri);
     } catch (e) {}
-  }
-
-  _handleDeepLinkByUri(Uri uri) {
-    /// cs2go://xxx格式的
-    if (uri.scheme.contains('cs2go')) {
-      PageSwitcher(context).switchByStringMessage(uri.toString());
-      return;
-    }
-
-    /// https://www.cs2go.com?jumpTo=xxx格式的
-    if (uri.hasQuery) {
-      String? jumpTo = uri.queryParameters['jumpTo'];
-      if (jumpTo == null) {
-        return;
-      }
-      jumpTo = Uri.decodeQueryComponent(jumpTo);
-      PageSwitcher(context).switchByStringMessage(jumpTo);
-    }
   }
 }
