@@ -49,7 +49,7 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  GlobalKey<NavigatorState> globalKey = GlobalKey();
+  GlobalKey<NavigatorState> _myAppGlobalKey = GlobalKey();
 
   /// 应用重启的通知
   late final StreamSubscription<RebootAppEvent> _rebootSubscription;
@@ -72,7 +72,7 @@ class _MyAppState extends State<MyApp> {
 
   void restartApp() {
     setState(() {
-      globalKey = GlobalKey();
+      _myAppGlobalKey = GlobalKey();
     });
   }
 
@@ -103,7 +103,7 @@ class _MyAppState extends State<MyApp> {
           return ScreenUtilInit(
             designSize: AppConfig.screenSize,
             builder: (context, child) => MaterialApp.router(
-              key: globalKey,
+              key: _myAppGlobalKey,
               localeResolutionCallback: (deviceLocale, supportedLocales) {
                 return currentLocale.setLocalByLocaleResolutionCallback(
                     deviceLocale, supportedLocales);

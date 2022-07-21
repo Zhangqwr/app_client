@@ -7,6 +7,8 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/pages/app_main/my_app.dart';
+import 'package:cs2go_app/pages/app_main/root_tabs_page.dart';
 import 'package:cs2go_app/utils/debounce_throttle.dart';
 import 'package:cs2go_app/utils/string_extension.dart';
 import 'package:cs2go_app/utils/widget_utils.dart';
@@ -109,7 +111,7 @@ class AppDialog<T> {
       await Future.delayed(delayed!);
     }
     return showDialog<T>(
-      context: context,
+      context: commonGlobalKey.currentContext!,
       barrierDismissible: barrierDismissible,
       builder: (context) {
         return WillPopScope(
@@ -122,7 +124,7 @@ class AppDialog<T> {
 
   /// 使用统一的关闭入口，便于维护
   static dismiss<T>(BuildContext context, [T? result]) {
-    Navigator.of(context).pop<T>(result);
+    Navigator.of(commonGlobalKey.currentContext!).pop<T>(result);
   }
 
   Widget _buildDialog() {

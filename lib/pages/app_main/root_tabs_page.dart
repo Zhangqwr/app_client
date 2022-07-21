@@ -29,6 +29,8 @@ class RootTabsPage extends StatefulWidget {
   State<RootTabsPage> createState() => _RootTabsPageState();
 }
 
+GlobalKey<NavigatorState> commonGlobalKey = GlobalKey();
+
 class _RootTabsPageState extends State<RootTabsPage>
     with
         UserObserverMixin,
@@ -211,6 +213,7 @@ class _RootTabsPageState extends State<RootTabsPage>
   @override
   Widget build(BuildContext context) {
     return AutoTabsScaffold(
+      key: commonGlobalKey,
       homeIndex: 0,
       routes: [
         const HomePageRoute(),
