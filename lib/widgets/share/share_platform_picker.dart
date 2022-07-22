@@ -1,5 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/extensions/media_query.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
@@ -20,7 +21,7 @@ class SharePlatformPicker {
 
   present(BuildContext context) {
     ModalBottomSheet(
-      height: 170 + MediaQuery.of(context).padding.bottom,
+      height: 170 + MediaQueryUtil.safeArea.bottom,
       builder: (BuildContext sheetContext) => Column(
         children: <Widget>[
           Expanded(
