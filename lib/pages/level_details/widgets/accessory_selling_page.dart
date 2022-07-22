@@ -13,6 +13,7 @@ import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/mixins/buy_transaction_observer_mixin.dart';
 import 'package:cs2go_app/mixins/selling_price_observer_mixin.dart';
 import 'package:cs2go_app/mixins/user_observer_mixin.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
@@ -46,7 +47,6 @@ import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:showcaseview/showcaseview.dart';
-import 'package:cs2go_app/mixins/buy_transaction_observer_mixin.dart';
 
 class SellListModel extends ViewStateRefreshListModel<SellingItemModel> {
   String? marketHashName;
@@ -172,6 +172,7 @@ class AccessorySellingPage extends StatefulWidget {
 
 class _AccessorySellingPageState extends State<AccessorySellingPage>
     with
+        AutomaticKeepAliveClientMixin,
         CommonFilterMixin,
         BuyTransactionObserverMixin,
         SellingPriceObserverMixin,
@@ -668,4 +669,7 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
   PageNameEnum currentPageName() {
     return PageNameEnum.spuDetail;
   }
+
+  @override
+  bool get wantKeepAlive => true;
 }
