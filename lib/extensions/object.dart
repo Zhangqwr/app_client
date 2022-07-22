@@ -4,6 +4,19 @@ import 'package:dio/dio.dart';
 extension ObjectExtension on Object {
   String asErrorString() {
     switch (runtimeType) {
+
+      /// 错误响应
+      case Response:
+        final r = this as Response<dynamic>;
+        if (r.data != null) {
+          try {
+            final ret = r.data.msg as String;
+            return ret;
+          } catch (_) {
+            return S.current.unknownError;
+          }
+        }
+        return S.current.unknownError;
       case DioError:
         {
           String ret = S.current.networkError;

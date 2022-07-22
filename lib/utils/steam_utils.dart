@@ -4,13 +4,10 @@ import 'dart:io';
 import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/steam_link.dart';
-import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/utils/exceptions/operation_exception.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
-import 'package:intl/intl.dart';
 import 'package:openapi/openapi.dart';
 import 'package:sp_util/sp_util.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -135,7 +132,7 @@ abstract class SteamUtils {
   }
 
   /// 根据服务端request发送报价
-  static Future<bool> sendSteamTradeOfferByRequest(List<String> orderIds,
+  static Future<String> sendSteamTradeOfferByRequest(List<String> orderIds,
       int tradeOfferType, TradeOfferRequest tradeOfferRequest) async {
     Map<String, dynamic> headers =
         json.decode(tradeOfferRequest.header!) as Map<String, dynamic>;
@@ -149,68 +146,32 @@ abstract class SteamUtils {
       connectTimeout: 10000,
       receiveTimeout: 10000,
     ));
+    Response<dynamic> response = await dio.post(
+      tradeOfferRequest.url!,
+      data: formData,
+    );
+    return json.encode(response.data);
+  }
 
-    try {
-      Response<dynamic> response =
-          await dio.post(tradeOfferRequest.url!, data: formData);
-      String result = response.data.toString();
-      String jsonStr = json.encode(response.data);
-      if (result.contains("tradeofferid")) {
-        await BaseNetWork.instance.openapi
-            .getTradeOfferApi()
-            .tradeOfferUploadResponse(
-                tradeUploadResponse: TradeUploadResponse(
-              (b) => b
-                ..response = jsonStr
-                ..clientType = 2
-                ..tradeOfferType = tradeOfferType
-                ..orderIds = ListBuilder<String>(orderIds.map((e) => e)),
-            ));
-        return true;
-      } else {
-        if (!result.contains("strError")) {
-          jsonStr = "{\"strError\":\"unknown error\"}";
-        }
-        await BaseNetWork.instance.openapi
-            .getTradeOfferApi()
-            .tradeOfferUploadResponse(
-                tradeUploadResponse: TradeUploadResponse(
-              (b) => b
-                ..response = jsonStr
-                ..clientType = 2
-                ..tradeOfferType = tradeOfferType
-                ..orderIds = ListBuilder<String>(orderIds.map((e) => e)),
-            ));
-        return false;
-      }
-    } catch (e) {
-      if (e is DioError) {
-        String jsonStr = json.encode(e.response?.data);
-        if (!jsonStr.contains("strError")) {
-          jsonStr = "{\"strError\":\"network error\"}";
-        }
-        await BaseNetWork.instance.openapi
-            .getTradeOfferApi()
-            .tradeOfferUploadResponse(
-                tradeUploadResponse: TradeUploadResponse(
-              (b) => b
-                ..response = jsonStr
-                ..clientType = 2
-                ..tradeOfferType = tradeOfferType
-                ..orderIds = ListBuilder<String>(orderIds.map((e) => e)),
-            ));
-        if (e.response?.statusCode == 500 &&
-            null != e.response?.data["strError"]) {
-          String msg = e.response!.data!["strError"].toString();
-          throw OperationException(msg: msg);
-        } else if (e.response?.statusCode == 401) {
-          String msg = toBeginningOfSentenceCase(
-              "${S.current.sendTradeOffer}${S.current.fail},${S.current.pleaseLogin} Steam!")!;
-          throw OperationException(needSteamLogin: true, msg: msg);
-        }
-      }
-      return false;
+  static Future<PackBool> reportTradeOfferResponse(String? response,
+      {required int tradeOfferType, required List<String> orderIds}) async {
+    final ret = await BaseNetWork.instance.openapi
+        .getTradeOfferApi()
+        .tradeOfferUploadResponse(
+          tradeUploadResponse: TradeUploadResponse(
+            (b) => b
+              ..response = response
+              ..clientType = 2
+              ..tradeOfferType = tradeOfferType
+              ..orderIds = ListBuilder<String>(orderIds.map((e) => e)),
+          ),
+        );
+    if (ret.data != null) {
+      return ret.data!;
     }
+
+    /// 服务器无响应数据？？
+    throw ret;
   }
 
   /// 修改当前用户的steam api key

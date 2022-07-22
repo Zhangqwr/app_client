@@ -238,7 +238,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
           return false;
         }
       }
-      await _promptSendTradeOfferFailed();
+      await _promptSendTradeOfferFailed(message: e.asErrorString());
       return false;
     }
 
@@ -257,7 +257,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       return false;
     } catch (e) {
       context.hideLoading();
-      await _promptSendTradeOfferFailed();
+      await _promptSendTradeOfferFailed(message: e.asErrorString());
       return false;
     }
   }
@@ -333,9 +333,10 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
 
   /// 处理发送报价失败。
   /// 返回是否已经处理了路由。
-  Future<bool> _promptSendTradeOfferFailed() async {
+  Future<bool> _promptSendTradeOfferFailed({String? message}) async {
     await presentBuyFailDialog(
       context,
+      message: message,
       onConfirm: () {
         /// 关闭当前弹窗
         AppDialog.dismiss(context, true);

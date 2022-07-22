@@ -1,5 +1,8 @@
+import 'dart:convert';
+
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:dio/dio.dart';
 import 'package:openapi/openapi.dart';
 
 /// 负责发送报价的一端
@@ -43,8 +46,50 @@ abstract class OrderService {
     required String orderId,
     required TradeOfferRequest metaData,
     required bool isBuy,
-  }) {
-    return SteamUtils.sendSteamTradeOfferByRequest(
-        orderId.split(','), isBuy ? 1 : 2, metaData);
+  }) async {
+    final tradeOfferType = isBuy ? 1 : 2;
+    final orderIds = orderId.split(",");
+    String? sendTradeOfferResponse;
+
+    /// 发送报价，不管是否成功，都通知服务器
+    /// 最终以服务器返回结构为准
+    try {
+      sendTradeOfferResponse = await SteamUtils.sendSteamTradeOfferByRequest(
+        orderIds,
+        tradeOfferType,
+        metaData,
+      );
+      return _reportSendTradeOfferResponse(sendTradeOfferResponse,
+          tradeOfferType: tradeOfferType, orderIds: orderIds);
+    } catch (e) {
+      return _reportSendTradeOfferResponse(e,
+          tradeOfferType: tradeOfferType, orderIds: orderIds);
+    }
+  }
+
+  /// 向服务器报告发送报价的结果。抛出错误：
+  /// 1. PackBool 此时表示服务器返回错误情况，可以显示msg
+  /// 2. DioError 此时表示Http网络错误
+  static Future<bool> _reportSendTradeOfferResponse(
+    Object response, {
+    required int tradeOfferType,
+    required List<String> orderIds,
+  }) async {
+    String? r;
+    if (response is String) {
+      r = response;
+    }
+    if (response is DioError) {
+      r = json.encode(response.response);
+    }
+    final reportResponse = await SteamUtils.reportTradeOfferResponse(
+      r,
+      tradeOfferType: tradeOfferType,
+      orderIds: orderIds,
+    );
+    if (reportResponse.data == true) {
+      return true;
+    }
+    throw reportResponse;
   }
 }
