@@ -17,4 +17,15 @@ extension EventTrackerCommon on EventTracker {
     EventTracker.unifiedReporting('get_search_result',
         {'keyword': keyword, 'search_result': hasData ? '有结果' : '无结果'});
   }
+
+  /// 进入后台
+  static appTerminate(BuildContext context) async {
+    try {
+      final path_target = context.router.topRoute.match;
+      if (path_target.isNotEmpty) {
+        EventTracker.unifiedReporting(
+            'custom_app_terminate', {'path_target': path_target});
+      }
+    } catch (_) {}
+  }
 }

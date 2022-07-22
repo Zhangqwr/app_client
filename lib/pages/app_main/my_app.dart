@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:app_links/app_links.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/app_config.dart';
+import 'package:cs2go_app/deeplink/deeplink_stream.dart';
 import 'package:cs2go_app/events/reboot_app_event.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -15,7 +15,6 @@ import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/provider/themeStore.p.dart';
 import 'package:cs2go_app/routes/app_router.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
-import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_router_observer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -23,6 +22,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
+import 'package:uni_links/uni_links.dart';
 
 List<SingleChildWidget> providersConfig = [
   ChangeNotifierProvider<CurrentLocale>.value(value: currentLocale),
@@ -53,9 +53,7 @@ class _MyAppState extends State<MyApp> {
 
   /// 应用重启的通知
   late final StreamSubscription<RebootAppEvent> _rebootSubscription;
-
-  late AppLinks _appLinks;
-  StreamSubscription<Uri>? _linkSubscription;
+  StreamSubscription<String?>? _linkSubscription;
 
   @override
   void initState() {
@@ -86,23 +84,12 @@ class _MyAppState extends State<MyApp> {
   }
 
   Future<void> initDeepLinks() async {
-    _appLinks = AppLinks();
-
-    // Check initial link if app was in cold state (terminated)
-    final appLink = await _appLinks.getInitialAppLink();
-    if (appLink != null) {
-      Log.d('getInitialAppLink: $appLink');
-      // NavigatorUtils.push(
-      //   context,
-      //   AccessoryCategoryDetailPageRoute(
-      //     marketHashName: item.base.marketHashName.toString(),
-      //   ),
-      // );
+    final link = await getInitialLink();
+    if (link != null) {
+      deepLinkSubject.add(link);
     }
-
-    // Handle link when app is in warm state (front or background)
-    _linkSubscription = _appLinks.uriLinkStream.listen((uri) {
-      Log.d('onAppLink: $uri');
+    _linkSubscription = linkStream.listen((link) {
+      deepLinkSubject.add(link);
     });
   }
 

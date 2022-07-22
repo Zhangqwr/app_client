@@ -97,7 +97,7 @@ class SellListModel extends ViewStateRefreshListModel<SellingItemModel> {
   Future<List<SellingItemModel>> loadData({int pageNum = 1}) async {
     List<SellingItemModel> ret = [];
     final api = BaseNetWork.instance.openapi.getMarketApi();
-    final resp = await api.filterMarket(
+    final resp = await api.filterMarketV2(
         marketHashName: marketHashName,
         page: pageNum,
         size: pageSize,
@@ -503,14 +503,18 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
         onPressed: () async {
           EventTrackerSelling.clickMallSellingBuyBtn(
               item.marketHashName, item.categoryType, defaultUserModel.hasUser);
+
+          // 购买dqf物品
           if (item.type == 1) {
-            // dqf购买
-            await buyDQFMarket(item.marketHashName!, item.sellPrice.toDouble(),
-                item.currencyLocal);
+            await buyDQFMarket(
+                marketHashName: item.marketHashName!,
+                asset: item.appAsset,
+                price: item.sellPrice.toDouble(),
+                currency: item.currencyLocal);
             return;
           }
 
-          // spuDetail
+          // 购买普通上架物品
           await buyMarket(
             asset: item.appAsset,
             price: item.sellPrice.toDouble(),

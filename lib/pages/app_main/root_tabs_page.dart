@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/deeplink/deeplink_handler.dart';
 import 'package:cs2go_app/events/tabbar_select_change_event.dart';
 import 'package:cs2go_app/firebase/crash.dart';
 import 'package:cs2go_app/firebase/firebase_messaging_receiver.dart';
@@ -16,6 +17,7 @@ import 'package:cs2go_app/routes/routes_root.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/todo_list/todo_list_manager.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
@@ -28,7 +30,11 @@ class RootTabsPage extends StatefulWidget {
 }
 
 class _RootTabsPageState extends State<RootTabsPage>
-    with UserObserverMixin, FirebaseMessagingReceiver, WidgetsBindingObserver {
+    with
+        UserObserverMixin,
+        FirebaseMessagingReceiver,
+        WidgetsBindingObserver,
+        DeepLinkHandler {
   late final _tabBarItems = [
     _TabBarItemData(
       title: S.current.tabBarItemHome,
@@ -192,6 +198,8 @@ class _RootTabsPageState extends State<RootTabsPage>
       // 应用程序处于不可见状态
       case AppLifecycleState.paused:
         Log.d("应用处于不可见状态 后台======");
+        // 上报应用跳出
+        EventTrackerCommon.appTerminate(context);
         break;
     }
   }

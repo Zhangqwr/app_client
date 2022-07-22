@@ -62,4 +62,7 @@ class WantAccessoryPickerItemModel
 
   @override
   bool get unavailable => base.tradable == 0 || base.marketable == 0;
+
+  @override
+  String? get assetsId => null;
 }

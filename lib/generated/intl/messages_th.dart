@@ -593,7 +593,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "pleaseRetry": MessageLookupByLibrary.simpleMessage("กรุณาลองอีกครั้ง"),
         "pleaseSelectBankAgent":
             MessageLookupByLibrary.simpleMessage("กรุณาเลือกธนาคาร"),
-        "pleaseWaitForComming":
+        "pleaseWaitForComing":
             MessageLookupByLibrary.simpleMessage("โปรดติดตาม"),
         "pleaseWaitOfferCheck": MessageLookupByLibrary.simpleMessage(
             "กำลังตรวจสอบสถานะใบเสนอราคา กรุณารอสักครู่"),
@@ -799,6 +799,9 @@ class MessageLookup extends MessageLookupByLibrary {
             "อัตราความสำเร็จในการจัดส่ง 30 วัน"),
         "thirtySendTime":
             MessageLookupByLibrary.simpleMessage("เวลาจัดส่งเฉลี่ย 30 วัน"),
+        "timeUnitHour": MessageLookupByLibrary.simpleMessage("ชั่วโมง"),
+        "timeUnitMinute": MessageLookupByLibrary.simpleMessage("นาที"),
+        "timeUnitSecond": MessageLookupByLibrary.simpleMessage("วินาที"),
         "toSellOrderLookFailReason": MessageLookupByLibrary.simpleMessage(
             "โปรดไปที่บันทึกการขายเพื่อเช็คดูสาเหตุของการขายไม่สำเร็จ"),
         "toSteamConfirm":

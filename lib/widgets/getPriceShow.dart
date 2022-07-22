@@ -34,24 +34,22 @@ class GetPriceShowWidget extends StatefulWidget {
 
   final FontWeight? fontWeight;
 
-
-  const GetPriceShowWidget({
-    Key? key,
-    this.price,
-    required this.currency,
-    this.fontFamily = 'DINCPrice',
-    this.currencySize = 24,
-    this.priceSize = 32,
-    this.currencyLetterSpacing = 4.0,
-    this.priceLetterSpacing = 0.3,
-    this.lowPrice = '',
-    this.color = AppColors.primaryYellow,
-    this.fontWeight = fontWeightBold
-  }) : super(key: key);
+  const GetPriceShowWidget(
+      {Key? key,
+      this.price,
+      required this.currency,
+      this.fontFamily = 'DINCPrice',
+      this.currencySize = 24,
+      this.priceSize = 32,
+      this.currencyLetterSpacing = 4.0,
+      this.priceLetterSpacing = 0.3,
+      this.lowPrice = '',
+      this.color = AppColors.primaryYellow,
+      this.fontWeight = fontWeightBold})
+      : super(key: key);
 
   @override
-  _GetPriceShowWidgetState createState() =>
-      _GetPriceShowWidgetState();
+  _GetPriceShowWidgetState createState() => _GetPriceShowWidgetState();
 }
 
 class _GetPriceShowWidgetState extends State<GetPriceShowWidget> {
@@ -63,6 +61,8 @@ class _GetPriceShowWidgetState extends State<GetPriceShowWidget> {
   @override
   Widget build(BuildContext context) {
     return RichText(
+      softWrap: false,
+      overflow: TextOverflow.ellipsis,
       text: TextSpan(
         style: TextStyle(
           // fontSize: 22.customFit,
@@ -73,15 +73,15 @@ class _GetPriceShowWidgetState extends State<GetPriceShowWidget> {
         ),
         children: [
           TextSpan(
-            text: widget.currency?.toCurrencySymbol(),
-            style: TextStyle(
-              fontSize: widget.currencySize.customFit,
-              letterSpacing: widget.currencyLetterSpacing.customFit,
-              fontFamily: widget.fontFamily,
-            )
-          ),
+              text: widget.currency?.toCurrencySymbol(),
+              style: TextStyle(
+                fontSize: widget.currencySize.customFit,
+                letterSpacing: widget.currencyLetterSpacing.customFit,
+                fontFamily: widget.fontFamily,
+              )),
           TextSpan(
-            text: '${widget.lowPrice != '' ? widget.lowPrice ?? 0.00 : widget.price ?? 0.00}',
+            text:
+                '${widget.lowPrice != '' ? widget.lowPrice ?? 0.00 : widget.price ?? 0.00}',
             style: TextStyle(
               fontSize: widget.priceSize.customFit,
               fontFamily: widget.fontFamily,

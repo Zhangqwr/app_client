@@ -1,6 +1,8 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
+import 'package:flutter/material.dart';
 import 'package:rangers_applog_flutter_plugin/rangers_applog_flutter_plugin.dart';
 import 'package:cs2go_app/extensions/string.dart';
 

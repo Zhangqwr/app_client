@@ -1,0 +1,15 @@
+{
+    "applinks": {
+        "apps": [],
+        "details": [
+            {
+                "appID": "V24KFYHG62.com.cs2go.thai",
+                "paths": [ "/*"]
+            },
+            {
+                "appID": "V24KFYHG62.com.cs2go.dev",
+                "paths": [ "/*"]
+            },
+        ]
+    }
+}

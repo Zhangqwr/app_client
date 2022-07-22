@@ -4761,10 +4761,10 @@ class S {
   }
 
   /// `敬请期待`
-  String get pleaseWaitForComming {
+  String get pleaseWaitForComing {
     return Intl.message(
       '敬请期待',
-      name: 'pleaseWaitForComming',
+      name: 'pleaseWaitForComing',
       desc: '',
       args: [],
     );
@@ -6185,6 +6185,36 @@ class S {
     return Intl.message(
       '数据不存在en',
       name: 'dataNotFound',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `小时`
+  String get timeUnitHour {
+    return Intl.message(
+      '小时',
+      name: 'timeUnitHour',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `分钟`
+  String get timeUnitMinute {
+    return Intl.message(
+      '分钟',
+      name: 'timeUnitMinute',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `秒`
+  String get timeUnitSecond {
+    return Intl.message(
+      '秒',
+      name: 'timeUnitSecond',
       desc: '',
       args: [],
     );

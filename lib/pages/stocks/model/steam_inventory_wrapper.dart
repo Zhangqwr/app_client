@@ -32,7 +32,7 @@ class SteamInventoryForCover implements AccessoryCoverData {
   /// 类别颜色
   @override
   String? get qualityColor => base.qualityColor;
-  
+
   /// 改名信息
   @override
   String? get nameFlag => base.nameFlag;
@@ -101,4 +101,7 @@ class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
 
   @override
   DateTime? get lockEndDate => base.banEndDate ?? base.lockEndDate;
+
+  @override
+  String? get assetsId => base.appAsset;
 }

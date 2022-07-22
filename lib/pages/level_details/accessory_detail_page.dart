@@ -270,7 +270,16 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                             fontWeight: fontWeightMedium),
                       )),
                     ),
-                  )
+                  ),
+                // ShareButton(
+                //   theme: ShareButtonTheme.dark,
+                //   provider: () {
+                //     return ShareContent(
+                //       title: model.marketHashName,
+                //       url: "https://www.cs2go.com",
+                //     );
+                //   },
+                // ),
               ],
             ),
             body: FutureBuilder(
@@ -1132,7 +1141,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                   await buyMarket(
                     asset: model.appAsset,
                     price: model.price?.toDouble() ?? 0,
-                    currency: "thb",
+                    currency: model.currencyLocal,
                   );
                   context.router.pop();
                 },

@@ -306,6 +306,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
       child: Listener(
         onPointerDown: (PointerDownEvent event) {
           // _downY = event.position.distance;
+          _lastMoveY = event.position.distance;
           _allowHiddenKeyboard = true;
         },
         onPointerMove: (PointerMoveEvent event) {
@@ -322,7 +323,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
           _lastMoveY = position;
 
           // 只要滑动，就收起键盘
-          if (_allowHiddenKeyboard) {
+          if (_allowHiddenKeyboard && distance != 0) {
             widget.filterModel.endEditing();
             _allowHiddenKeyboard = false;
           }

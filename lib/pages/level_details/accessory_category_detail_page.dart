@@ -208,6 +208,16 @@ class _AccessoryCategoryDetailPageState
               );
             },
           ),
+        // ShareButton(
+        //   provider: () {
+        //     return ShareContent(
+        //       title: detailItem?.marketHashName,
+        //       url: ShareLinkBuilder.buildMarketCategoryLink(
+        //         detailItem?.marketHashName ?? "",
+        //       ),
+        //     );
+        //   },
+        // ),
         MoreOptions(marketHashName: marketHashName),
       ],
     );
