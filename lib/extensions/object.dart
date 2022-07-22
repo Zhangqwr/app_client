@@ -39,6 +39,12 @@ extension ObjectExtension on Object {
           }
           return ret;
         }
+      case Object:
+        try {
+          return (this as dynamic).msg as String;
+        } catch (e) {
+          return S.current.unknownError;
+        }
       default:
         return S.current.unknownError;
     }
