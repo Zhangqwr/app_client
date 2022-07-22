@@ -1,15 +1,12 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/pages/login/components/custom_input/custom_input.dart';
-import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/validate_utils.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:openapi/openapi.dart';
 
 import '../login/components/basic_button/basic_button.dart';
 

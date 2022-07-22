@@ -47,7 +47,8 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       {required String marketHashName,
       required String asset,
       required double price,
-      required String currency}) async {
+      required String currency,
+      String? activityCode}) async {
     /// 购买权限
     final haveBuyPermission = await _checkIfHaveBuyPermission();
     if (!haveBuyPermission) {
@@ -69,8 +70,12 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     }
 
     /// 创建订单
-    final orderId =
-        await _createDQFOrder(marketHashName, asset, price, payArgs.channelId);
+    final orderId = await _createDQFOrder(
+        marketHashName: marketHashName,
+        asset: asset,
+        price: price,
+        paymentChannelId: payArgs.channelId,
+        activityCode: activityCode);
     if (orderId == null) {
       return;
     }
@@ -87,6 +92,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       eventBusUtil.emit(BuySuccessEvent(
         isDQF: true,
         marketHashName: marketHashName,
+        activityCode: activityCode,
         orderId: orderIdStr,
       ));
       await presentDQFBuySuccessDialog(context);
@@ -398,8 +404,12 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
   }
 
   /// 创建订单。返回order id
-  Future<String?> _createDQFOrder(String marketHashName, String asset,
-      double price, int paymentChannelId) async {
+  Future<String?> _createDQFOrder(
+      {required String marketHashName,
+      required String asset,
+      required double price,
+      required int paymentChannelId,
+      String? activityCode}) async {
     context.showLoading();
     try {
       final buyResp =
@@ -408,6 +418,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
           i.price = price.toString();
           i.marketHashName = marketHashName;
           i.marketId = asset;
+          i.activityCode = activityCode;
         }),
       );
       context.hideLoading();

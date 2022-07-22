@@ -7,6 +7,8 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/pages/app_main/my_app.dart';
+import 'package:cs2go_app/pages/app_main/root_tabs_page.dart';
 import 'package:cs2go_app/utils/debounce_throttle.dart';
 import 'package:cs2go_app/utils/string_extension.dart';
 import 'package:cs2go_app/utils/widget_utils.dart';
@@ -16,7 +18,9 @@ import 'package:flutter/material.dart';
 import 'package:rxdart/rxdart.dart';
 
 part './dialog.dart';
+
 part './dialog_action.dart';
+
 part './dialog_statistic_item.dart';
 
 const double _defaultSectionMargin = 17;
@@ -50,6 +54,7 @@ class AppDialog<T> {
   /// 处于动作按钮底部的自定义组件。默认为空。
   final Widget? footer;
 
+  /// 点击空白位置消失
   final bool barrierDismissible;
 
   /// 延迟的弹出的时间。默认不延迟
@@ -106,17 +111,20 @@ class AppDialog<T> {
       await Future.delayed(delayed!);
     }
     return showDialog<T>(
-      context: context,
+      context: commonGlobalKey.currentContext!,
       barrierDismissible: barrierDismissible,
       builder: (context) {
-        return _buildDialog();
+        return WillPopScope(
+          onWillPop: () async => barrierDismissible, // 允许点击空白位置消失，那么就允许返回按钮
+          child: _buildDialog(),
+        );
       },
     );
   }
 
   /// 使用统一的关闭入口，便于维护
   static dismiss<T>(BuildContext context, [T? result]) {
-    Navigator.of(context).pop<T>(result);
+    Navigator.of(commonGlobalKey.currentContext!).pop<T>(result);
   }
 
   Widget _buildDialog() {

@@ -29,6 +29,8 @@ class RootTabsPage extends StatefulWidget {
   State<RootTabsPage> createState() => _RootTabsPageState();
 }
 
+GlobalKey<NavigatorState> commonGlobalKey = GlobalKey();
+
 class _RootTabsPageState extends State<RootTabsPage>
     with
         UserObserverMixin,
@@ -132,8 +134,13 @@ class _RootTabsPageState extends State<RootTabsPage>
 
   @override
   onUserLogin(LoginData data) async {
+    // 新用户执行完引导之后再处理待办列表
     if (data.regedit?.newAccount == 1) {
-      context.router.push(const SteamInfoPageRoute());
+      context.router.push(const SteamInfoPageRoute()).then((value) {
+        TodoListManager.instance.getData(context, true);
+      });
+    } else {
+      TodoListManager.instance.getData(context, true);
     }
     bindCrashUserIdentifier(data.account.id.toString());
     bindCrashUserNickName(data.account.nickname);
@@ -145,6 +152,7 @@ class _RootTabsPageState extends State<RootTabsPage>
   onUserLogout() {
     context.read<UserModel>().updateUserRelationData();
     context.read<UserModel>().clearUnreadMessage();
+    TodoListManager.instance.clearAllData();
     bindCrashUserIdentifier(null);
     bindCrashUserNickName(null);
   }
@@ -159,8 +167,7 @@ class _RootTabsPageState extends State<RootTabsPage>
     // 页面初始化的时候，添加一个状态的监听者
     WidgetsBinding.instance.addObserver(this);
     Future.delayed(const Duration(milliseconds: 1000)).then((_) async {
-      TodoListManager().context = context;
-      TodoListManager().getData(true);
+      TodoListManager.instance.getData(context, true);
     });
   }
 
@@ -183,8 +190,7 @@ class _RootTabsPageState extends State<RootTabsPage>
       // 进入应用时候不会触发该状态 应用程序处于可见状态，并且可以响应用户的输入事件。它相当于 Android 中Activity的onResume
       case AppLifecycleState.resumed:
         Log.d("应用进入前台======");
-        TodoListManager().context = context;
-        TodoListManager().getData(false);
+        TodoListManager.instance.getData(context, false);
         break;
       // 应用状态处于闲置状态，并且没有用户的输入事件，
       // 注意：这个状态切换到 前后台 会触发，所以流程应该是先冻结窗口，然后停止UI
@@ -207,6 +213,7 @@ class _RootTabsPageState extends State<RootTabsPage>
   @override
   Widget build(BuildContext context) {
     return AutoTabsScaffold(
+      key: commonGlobalKey,
       homeIndex: 0,
       routes: [
         const HomePageRoute(),

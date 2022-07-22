@@ -137,7 +137,7 @@ class MarketHomeDataListModel
   }
 }
 
-/// 物品筛选结果列表
+/// Steam分类物品筛选结果列表
 class GoodsFilterListView extends StatefulWidget {
   final MarketHomeDataListModel model;
   final Color? backgroundColor;

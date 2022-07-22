@@ -3,6 +3,7 @@ import 'package:cs2go_app/utils/string_extension.dart';
 import 'package:flutter/cupertino.dart';
 
 abstract class RichTextBuilder {
+  /// 最近成交{10}件
   static RichText build(
     String string, {
     Color color = AppColors.color333,

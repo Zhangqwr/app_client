@@ -615,5 +615,22 @@
   "dataNotFound":"ไม่มีข้อมูล",
   "timeUnitHour":"ชั่วโมง",
   "timeUnitMinute":"นาที",
-  "timeUnitSecond":"วินาที"
+  "timeUnitSecond":"วินาที",
+  "agoYears":"{num} ปีที่ผ่านมา",
+  "agoDays":"{num} วันที่ผ่านมา",
+  "agoHours":"{num} ชั่วโมงที่ผ่านมา",
+  "agoMinutes":"{num} นาทีที่ผ่านมา",
+  "recentOrders":"คำสั่งซื้อล่าสุด",
+  "recentOrderNumbers":"จำนวนการซื้อขายสกิน {num} ชิ้น",
+  "versionUpdate":"อัพเดทเวอร์ชั่นใหม่",
+  "ignore":"ไม่สนใจ",
+  "updateNow":"อัพเดททันที",
+  "giveUp":"สละสิทธิ์",
+  "tips":"เตือน",
+  "tipsZeroBuyActivityGiveUp":"กดย้อนกลับไป จะถือว่าสละสิทธิ์กิจกรรม \"การซื้อ0บาท\"นี้",
+  "clickToBuy":"คลิกเพื่อซื้อ",
+  "webCS2GOPlatform":"CS2GO แพลตฟอร์มการซื้อขายสกิน Steam",
+  "webFasterCheaperSafer":"เร็วกว่า ถูกกว่า ปลอดภัยกว่า",
+  "open":"เปิด",
+  "currentWantingNum":"{num}คำสั่งซื้อ"
 }

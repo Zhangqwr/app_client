@@ -615,5 +615,22 @@
   "dataNotFound":"数据不存在",
   "timeUnitHour":"小时",
   "timeUnitMinute":"分钟",
-  "timeUnitSecond":"秒"
+  "timeUnitSecond":"秒",
+  "agoYears":"{num} 年前",
+  "agoDays":"{num} 天前",
+  "agoHours":"{num} 小时前",
+  "agoMinutes":"{num} 分钟前",
+  "recentOrders":"最近交易",
+  "recentOrderNumbers":"总共成交{num}件饰品",
+  "versionUpdate":"版本更新",
+  "ignore":"忽略",
+  "updateNow":"立即更新",
+  "giveUp":"放弃",
+  "tips":"提示",
+  "tipsZeroBuyActivityGiveUp":"返回，视为您放弃本次“0元购”活动",
+  "clickToBuy":"点击购买",
+  "webCS2GOPlatform":"CS2GO Steam饰品交易平台",
+  "webFasterCheaperSafer":"更快、更便宜、更安全",
+  "open":"打开",
+  "currentWantingNum":"{num}求购"
 }

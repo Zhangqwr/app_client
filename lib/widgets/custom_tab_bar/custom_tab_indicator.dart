@@ -21,10 +21,15 @@ TabBar(
 class CustomUnderlineTabIndicator extends Decoration {
   const CustomUnderlineTabIndicator({
     this.borderSide =
-        const BorderSide(width: 2.0, color: AppColors.primaryYellow),
+        const BorderSide(width: 3.0, color: AppColors.primaryYellow),
     this.insets = EdgeInsets.zero,
     this.labelPadding,
+    this.indicatorWidth,
   });
+
+  /// 指示器宽度
+  /// 默认不需要传递，跟文字一样宽
+  final double? indicatorWidth;
 
   /// 如果TabBar设置了左右不等宽的labelPadding，会影响指示条位置，所以要根据配置消除影响
   /// 默认不需要传递
@@ -86,6 +91,11 @@ class CustomUnderlineTabIndicator extends Decoration {
     // 希望的宽度
     double horizontalWidth = 0; // 两侧间距
     double wantWidth = (indicator.right - indicator.left) - horizontalWidth * 2;
+
+    if (indicatorWidth != null) {
+      wantWidth = indicatorWidth!;
+    }
+
     // 防止过短
     if (wantWidth < 10) {
       wantWidth = 10;
@@ -136,8 +146,8 @@ class _UnderlinePainter extends BoxPainter {
         .deflate(decoration.borderSide.width / 2.0);
 
     /// 自定义：指示器定义成圆角
-    final Paint paint = decoration.borderSide.toPaint();
-    // ..strokeCap = StrokeCap.round;
+    final Paint paint = decoration.borderSide.toPaint()
+      ..strokeCap = StrokeCap.round;
     canvas.drawLine(indicator.bottomLeft, indicator.bottomRight, paint);
   }
 }

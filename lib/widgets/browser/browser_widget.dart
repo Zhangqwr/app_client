@@ -10,12 +10,13 @@ import 'package:cs2go_app/widgets/browser/browser_navigation_resolver.dart';
 import 'package:cs2go_app/widgets/browser/progress_bar.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 part 'browser_dependency.dart';
+
 part 'browser_dependency_provider.dart';
+
 part 'browser_listener.dart';
 
 /// 浏览器页面
@@ -69,6 +70,7 @@ class _BrowserWidgetState extends State<BrowserWidget> {
       widget.webViewController ?? _innerWebViewController;
 
   late final WebViewJavaScriptBridge _defaultBridge = WebViewJavaScriptBridge();
+
   WebViewJavaScriptBridge get _bridge =>
       widget.javascriptBridge ?? _defaultBridge;
 

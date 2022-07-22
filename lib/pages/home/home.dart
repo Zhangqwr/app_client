@@ -34,17 +34,28 @@ import 'package:cs2go_app/widgets/custom_refresh_header.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart' as openapi;
+import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class HomeData {
   // 轮播图
-  final List<openapi.Swiper> swiper;
+  List<openapi.Swiper> swiper;
 
   // 运营位列表
   List<openapi.Swiper> operationPositionList;
 
-  HomeData({required this.swiper, required this.operationPositionList});
+  // 总成交数量
+  int? totalOrderNum;
+
+  // 最近订单列表
+  List<RecentOrder> recentOrdersList;
+
+  HomeData(
+      {required this.swiper,
+      required this.operationPositionList,
+      required this.recentOrdersList,
+      this.totalOrderNum});
 }
 
 class HomePage extends StatefulWidget {
@@ -248,8 +259,11 @@ class _HomePageState extends State<HomePage>
                               ),
 
                               // 最近交易
-                              // LastTrade(),
-
+                              if (homeData!.recentOrdersList.isNotEmpty)
+                                LastTrade(
+                                  data: homeData!.recentOrdersList,
+                                  totalOrderNum: homeData!.totalOrderNum,
+                                ),
                               // 精选饰品
                               SuggestionMarketList(data: listModel.list),
                             ],
@@ -361,63 +375,93 @@ class _HomePageState extends State<HomePage>
     ];
   }
 
-// 轮播图
-  Future<void> getSwiperList() async {
-    final api = BaseNetWork.instance.openapi.getConfigApi();
-    final Response<openapi.PackListAbcSwiper> res = await api.swiperConfig();
-    if (res.statusCode == 200 && res.data!.code == 0) {
-      // **status** | **int** | 状态, 0：enable  1:disable 2:左下侧 3:右下侧 |
-      final data = res.data!.data!.toList();
-      final swiperList = data.where((element) => element.status < 2).toList();
-      // 运营位临时列表(筛选出符合条件的)
-      final operationPositionTMPList = data
-          .where((element) => (element.status == 2 || element.status == 3))
-          .toList();
-      // 最终的运营位列表
-      List<openapi.Swiper> operationPositionList = [];
-      // 添加左侧内容
-      for (int i = 0; i < operationPositionTMPList.length; i++) {
-        final element = operationPositionTMPList[i];
-        if (element.status == 2) {
-          operationPositionList.add(element);
-          break;
+// 获取附加信息
+  Future<void> getAdditionalData() async {
+    await Future.wait([getSwiperList(), getRecentOrders()]).then((value) {
+      try {
+        // 解析轮播图
+        final swiperResp = value[0] as List<Swiper>?;
+
+        // 解析最近订单
+        final recentOrdersResp = value[1] as openapi.RecentOrderSummary?;
+
+        // null 代表请求失败（包括网络错误及服务器错误）
+        if (swiperResp != null && recentOrdersResp != null) {
+          // 解析轮播图
+          // **status** | **int** | 状态, 0：enable  1:disable 2:左下侧 3:右下侧 |
+          final swiperList =
+              swiperResp.where((element) => element.status < 2).toList();
+          // 运营位临时列表(筛选出符合条件的)
+          final operationPositionTMPList = swiperResp
+              .where((element) => (element.status == 2 || element.status == 3))
+              .toList();
+          // 最终的运营位列表
+          List<openapi.Swiper> operationPositionList = [];
+          // 添加左侧内容
+          for (int i = 0; i < operationPositionTMPList.length; i++) {
+            final element = operationPositionTMPList[i];
+            if (element.status == 2) {
+              operationPositionList.add(element);
+              break;
+            }
+          }
+          // 添加右侧内容
+          for (int i = 0; i < operationPositionTMPList.length; i++) {
+            final element = operationPositionTMPList[i];
+            if (element.status == 3) {
+              operationPositionList.add(element);
+              break;
+            }
+          }
+          // 如果不是2个就不显示
+          if (operationPositionList.length != 2) {
+            operationPositionList.clear();
+          }
+
+          // 解析最近成交订单
+          final recentOrdersList = recentOrdersResp.recent?.toList() ?? [];
+
+          homeData = HomeData(
+              swiper: swiperList,
+              operationPositionList: operationPositionList,
+              recentOrdersList: recentOrdersList,
+              totalOrderNum: recentOrdersResp.total);
         }
+      } catch (e) {
+        Log.e(e);
       }
-      // 添加右侧内容
-      for (int i = 0; i < operationPositionTMPList.length; i++) {
-        final element = operationPositionTMPList[i];
-        if (element.status == 3) {
-          operationPositionList.add(element);
-          break;
-        }
-      }
-      // 如果不是2个就不显示
-      if (operationPositionList.length != 2) {
-        operationPositionList.clear();
-      }
-      homeData = HomeData(
-          swiper: swiperList, operationPositionList: operationPositionList);
-      return;
-    }
+    });
     return;
   }
 
-// 精选饰品
-  Future<List<MarketListItemModel>> getMarketList() async {
-    final api = BaseNetWork.instance.openapi.getMarketApi();
-    final resp = await api.recommendItem(size: 10);
-    if (resp.statusCode == 200 && resp.data!.code == 0) {
-      final result = resp.data!.items.asList();
-      List<MarketListItemModel> realResult =
-          result.map((e) => MarketListItemModel(e)).toList();
-      return realResult;
-    }
-    return [];
+  // 轮播图
+  Future<List<Swiper>?> getSwiperList() async {
+    try {
+      Response<PackListAbcSwiper> resp =
+          await BaseNetWork.instance.openapi.getConfigApi().swiperConfig();
+      if (resp.statusCode == 200 && resp.data!.code == 0) {
+        final list = resp.data!.data?.asList();
+        return list;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  // 最近成交
+  Future<openapi.RecentOrderSummary?> getRecentOrders() async {
+    try {
+      Response<PackRecentOrderSummary> resp =
+          await BaseNetWork.instance.openapi.getOrderApi().recentOrders();
+      if (resp.statusCode == 200 && resp.data!.code == 0) {
+        return resp.data?.data;
+      }
+    } catch (_) {}
+    return null;
   }
 
   Future<void> _getAllData() async {
     await Future.wait([
-      getSwiperList(),
+      getAdditionalData(),
       listModel.refresh(),
     ]);
 
@@ -437,7 +481,7 @@ class HomeRecommendListModel
   @override
   Future<List<MarketListItemModel>> loadData({int pageNum = 1}) async {
     final api = BaseNetWork.instance.openapi.getMarketApi();
-    final resp = await api.recommendItem(page: pageNum, size: pageSize);
+    final resp = await api.recommendItemV2(page: pageNum, size: pageSize);
     if (resp.data!.code == 0) {
       final result = resp.data!.items.asList();
       List<MarketListItemModel> realResult =

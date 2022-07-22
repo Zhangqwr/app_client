@@ -12,7 +12,7 @@ class GetPriceShowWidget extends StatefulWidget {
   final String? currency;
 
   // 字体
-  final String fontFamily;
+  final String? fontFamily;
 
   // 钱币符号字体大小
   final double currencySize;

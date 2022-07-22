@@ -7,7 +7,9 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/events/buy_success_event.dart';
 import 'package:cs2go_app/events/market_not_exist_event.dart';
+import 'package:cs2go_app/events/zero_buy_will_pop.dart';
 import 'package:cs2go_app/extensions/asset_gen_image.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -28,13 +30,13 @@ import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_context.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
-import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
@@ -43,11 +45,14 @@ import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
-
-import '../../../mixins/buy_transaction_observer_mixin.dart';
+import 'package:showcaseview/showcaseview.dart';
+import 'package:cs2go_app/mixins/buy_transaction_observer_mixin.dart';
 
 class SellListModel extends ViewStateRefreshListModel<SellingItemModel> {
   String? marketHashName;
+
+  // 活动代码（可以适用于所有活动）
+  String? activityCode;
 
   @override
   bool get loadMoreNeedLogin => true;
@@ -99,6 +104,7 @@ class SellListModel extends ViewStateRefreshListModel<SellingItemModel> {
     final api = BaseNetWork.instance.openapi.getMarketApi();
     final resp = await api.filterMarketV2(
         marketHashName: marketHashName,
+        activityCode: activityCode,
         page: pageNum,
         size: pageSize,
         orderBy: _filterParameter.orderBy,
@@ -142,10 +148,20 @@ class SellListModel extends ViewStateRefreshListModel<SellingItemModel> {
 /// 一个饰品的正在出售列表页
 class AccessorySellingPage extends StatefulWidget {
   const AccessorySellingPage(
-      {Key? key, required this.marketHashName, required this.needFilter})
+      {Key? key,
+      required this.marketHashName,
+      required this.needFilter,
+      this.activityCode,
+      this.zeroBuyActivity})
       : super(key: key);
 
   final String marketHashName;
+
+  // 活动代码（可以适用于所有活动）
+  final String? activityCode;
+
+  // 应用内独享的零元购活动（需要配合活动代码使用）
+  final bool? zeroBuyActivity;
 
   /// 需要筛选器
   final bool needFilter;
@@ -161,9 +177,22 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
         SellingPriceObserverMixin,
         BuyMixin,
         UserObserverMixin {
+  StreamSubscription<ZeroBuyWillPopEvent>? _zeroBuyWillPopSubscription;
+
+  // 零元购活动有效
+  bool get zeroBuyActivityEffective =>
+      widget.zeroBuyActivity == true &&
+      widget.activityCode != null &&
+      widget.activityCode!.isNotEmpty;
+
+  // 保存引导视图的context
+  BuildContext? contextShowCaseWidget;
+
   // 负责筛选器数据
   late MarketFilterModel _filterModel;
   final SellListModel _model = SellListModel();
+  final GlobalKey _one = GlobalKey();
+  bool shouldShowCaseView = true;
 
   @override
   onPayItemNotFound(MarketNotExistEvent event) {
@@ -189,14 +218,25 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
   void initState() {
     super.initState();
     _model.marketHashName = widget.marketHashName;
+    _model.activityCode = widget.activityCode;
 
     // 初始化筛选项信息
     initFilterData();
+
+    // 监听在售页面安卓返回按钮事件，将引导视图隐藏
+    _zeroBuyWillPopSubscription = eventBusUtil.on<ZeroBuyWillPopEvent>((e) {
+      try {
+        if (contextShowCaseWidget != null) {
+          ShowCaseWidget.of(contextShowCaseWidget!).completed(_one);
+        }
+      } catch (e) {}
+    });
   }
 
   @override
   void dispose() {
     super.dispose();
+    _zeroBuyWillPopSubscription?.cancel();
   }
 
   // 初始化筛选项信息
@@ -215,6 +255,7 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
     // 监听父组件的数据变化，响应刷新
     if (_model.marketHashName != widget.marketHashName) {
       _model.marketHashName = widget.marketHashName;
+      _model.activityCode = widget.activityCode;
       _model.list.clear();
       _model.initData();
 
@@ -225,46 +266,49 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
 
   @override
   Widget build(BuildContext context) {
-    return Provider(
-      create: (BuildContext context) {
-        return EventTrackerContext(page: PageNameEnum.spuDetail);
-      },
-      child: Consumer<EventTrackerContext>(
-        builder: (context, value, child) {
-          updateEventTrackerUsedContext(context);
-          return Column(
-            children: [
-              // Row(
-              //   children: [
-              //     SellPriceFilter(
-              //       onChanged: (value) {
-              //         _model.sort = value ?? 0;
-              //         _model.refreshController.requestRefresh();
-              //       },
-              //     ),
-              //   ],
-              // ),
-              // _initFilterBar(),
-              ProviderWidget<MarketFilterModel>(
-                builder: _initFilterBar,
-                model: _filterModel,
-                onModelReady: (model) {},
-                autoDispose: true,
-                child: _initFilterBar(context, _filterModel, null),
-              ),
-              Expanded(
-                child: ProviderWidget<SellListModel>(
-                  builder: buildBody,
-                  model: _model,
-                  onModelReady: (model) => model.initData(),
-                  autoDispose: true,
-                  child: buildBody(context, _model, null),
+    return ShowCaseWidget(
+      builder: Builder(
+          builder: (context) => Provider(
+                create: (BuildContext context) {
+                  return EventTrackerContext(page: PageNameEnum.spuDetail);
+                },
+                child: Consumer<EventTrackerContext>(
+                  builder: (context, value, child) {
+                    updateEventTrackerUsedContext(context);
+                    return Column(
+                      children: [
+                        // Row(
+                        //   children: [
+                        //     SellPriceFilter(
+                        //       onChanged: (value) {
+                        //         _model.sort = value ?? 0;
+                        //         _model.refreshController.requestRefresh();
+                        //       },
+                        //     ),
+                        //   ],
+                        // ),
+                        // _initFilterBar(),
+                        ProviderWidget<MarketFilterModel>(
+                          builder: _initFilterBar,
+                          model: _filterModel,
+                          onModelReady: (model) {},
+                          autoDispose: true,
+                          child: _initFilterBar(context, _filterModel, null),
+                        ),
+                        Expanded(
+                          child: ProviderWidget<SellListModel>(
+                            builder: buildBody,
+                            model: _model,
+                            onModelReady: (model) => model.initData(),
+                            autoDispose: true,
+                            child: buildBody(context, _model, null),
+                          ),
+                        )
+                      ],
+                    );
+                  },
                 ),
-              )
-            ],
-          );
-        },
-      ),
+              )),
     );
   }
 
@@ -283,7 +327,19 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
           ),
           itemBuilder: (context, index) {
             SellingItemModel item = _model.list[index];
-            return buildNode(context, item);
+            if (zeroBuyActivityEffective == true && index == 0) {
+              // 布局完成，更新到选中位置
+              if (shouldShowCaseView == true) {
+                shouldShowCaseView = false;
+                WidgetsBinding.instance.addPostFrameCallback((callback) {
+                  contextShowCaseWidget = context;
+                  ShowCaseWidget.of(context).startShowCase([_one]);
+                });
+              }
+              return buildShowCaseNode(_one, context, item);
+            } else {
+              return buildNode(context, item);
+            }
           },
         );
       },
@@ -293,6 +349,47 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
       onRefresh: _model.refresh,
       onLoading: _model.loadMore,
       showNeedLoginFooter: _model.showNeedLoginFooter,
+    );
+  }
+
+  // 单个在售物品（0元购引导）
+  Widget buildShowCaseNode(
+      GlobalKey key, BuildContext context, SellingItemModel item) {
+    // 屏幕宽度，减去组件内置的左侧间距16
+    double guideWidgetWidth = MediaQuery.of(context).size.width - 16;
+    return Container(
+      child: Showcase.withWidget(
+        key: key,
+        child: buildNode(context, item),
+        container: Container(
+          width: guideWidgetWidth,
+          padding: EdgeInsets.only(right: 16 + 15),
+          // height: 100,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: <Widget>[
+              Container(
+                margin: EdgeInsets.only(left: 16),
+                width: 45,
+                height: 45,
+                child: Image(
+                  image: Assets.images.market.guideArrowZeroBuy.toImageProvider,
+                ),
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              Text(
+                S.current.clickToBuy,
+                // "Your sender's profile Your sender's profile Your sender's profile Your sender's profile",
+                style: TextStyle(color: Colors.white, fontSize: 20),
+              )
+            ],
+          ),
+        ),
+        height: 500,
+        width: guideWidgetWidth,
+      ),
     );
   }
 
@@ -330,10 +427,33 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       // 价格
-                      // getPriceShowWidget(item.sellPrice, item.currencyLocal),
-                      GetPriceShowWidget(
-                          price: item.base.sellPrice,
-                          currency: item.base.currencyLocal),
+                      Row(
+                        children: [
+                          GetPriceShowWidget(
+                            price: item.base.sellPrice,
+                            priceSize: 26,
+                            currency: item.base.currencyLocal,
+                            currencySize: 22,
+                          ),
+                          Gaps.hGap5,
+                          // 打折前价格大于0并且比折后价格高时才显示
+                          if (item.base.originalPrice > 0 &&
+                              item.base.originalPrice > item.base.sellPrice)
+                            Expanded(
+                              child: Text(
+                                '${item.base.currencyLocal.toCurrencySymbol()}${item.base.originalPrice}',
+                                textAlign: TextAlign.left,
+                                softWrap: false,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                    decoration: TextDecoration.lineThrough,
+                                    fontSize: 22.customFit,
+                                    fontFamily: 'DINCPrice',
+                                    color: AppColors.color999),
+                              ),
+                            ),
+                        ],
+                      ),
                       Gaps.vGap5,
                       // 商家信息
                       Row(
@@ -510,7 +630,8 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                 marketHashName: item.marketHashName!,
                 asset: item.appAsset,
                 price: item.sellPrice.toDouble(),
-                currency: item.currencyLocal);
+                currency: item.currencyLocal,
+                activityCode: widget.activityCode);
             return;
           }
 
