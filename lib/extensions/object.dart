@@ -17,6 +17,8 @@ extension ObjectExtension on Object {
           }
         }
         return S.current.unknownError;
+
+      /// 网络框架异常
       case DioError:
         {
           String ret = S.current.networkError;
@@ -39,6 +41,8 @@ extension ObjectExtension on Object {
           }
           return ret;
         }
+
+      /// 服务器响应数据 { code: xxx, msg: xxx }。是Response的data
       case Object:
         try {
           return (this as dynamic).msg as String;
