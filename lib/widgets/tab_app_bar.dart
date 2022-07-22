@@ -31,7 +31,7 @@ class TabAppBar extends AppBar {
                       labelPadding: EdgeInsets.only(
                         right: 20,
                       ),
-                      indicatorWidth: 20,
+                      indicatorWidth: 26,
                     ),
                     labelPadding: const EdgeInsets.only(
                       right: 20,
