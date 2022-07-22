@@ -538,49 +538,62 @@ class _AccessoryCategoryDetailPageState
                     // 防止超出
                     SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
-                      child: Row(
-                        children: [
-                          IconFont(
-                            IconNames.icon_steam_1,
-                            size: 12,
-                            color: '#656B70',
-                          ),
-                          Gaps.hGap4,
-                          Text(
-                            S.current.referencePrice,
-                            style: TextStyle(
-                              color: AppColors.grayText,
-                              fontSize: 24.customFit,
+                      child: GestureDetector(
+                        child: Row(
+                          children: [
+                            IconFont(
+                              IconNames.icon_steam_1,
+                              size: 12,
+                              color: '#656B70',
                             ),
-                          ),
-                          GetPriceShowWidget(
-                            price: detailItem?.localSteamPrice,
-                            priceSize: 24,
-                            currency: detailItem!.currencyLocal,
-                            currencySize: 24,
-                          ),
-                          Text(
-                            '（',
-                            style: TextStyle(
+                            Gaps.hGap4,
+                            Text(
+                              S.current.referencePrice,
+                              style: TextStyle(
                                 color: AppColors.grayText,
-                                fontSize: 20.customFit),
-                          ),
-                          GetPriceShowWidget(
-                            color: AppColors.grayText,
-                            price: detailItem?.steamPrice,
-                            priceSize: 20,
-                            currency: detailItem!.currency,
-                            currencySize: 20,
-                            fontFamily: null,
-                            fontWeight: null,
-                          ),
-                          Text(
-                            '）',
-                            style: TextStyle(
-                                color: AppColors.grayText,
-                                fontSize: 20.customFit),
-                          ),
-                        ],
+                                fontSize: 24.customFit,
+                              ),
+                            ),
+                            GetPriceShowWidget(
+                              price: detailItem?.localSteamPrice,
+                              priceSize: 24,
+                              currency: detailItem!.currencyLocal,
+                              currencySize: 24,
+                            ),
+                            Text(
+                              '（',
+                              style: TextStyle(
+                                  color: AppColors.grayText,
+                                  fontSize: 20.customFit),
+                            ),
+                            GetPriceShowWidget(
+                              color: AppColors.grayText,
+                              price: detailItem?.steamPrice,
+                              priceSize: 20,
+                              currency: detailItem!.currency,
+                              currencySize: 20,
+                              fontFamily: null,
+                              fontWeight: null,
+                            ),
+                            Text(
+                              '）',
+                              style: TextStyle(
+                                  color: AppColors.grayText,
+                                  fontSize: 20.customFit),
+                            ),
+                          ],
+                        ),
+                        onTap: () {
+                          final url =
+                              "https://steamcommunity.com/market/listings/730/${Uri.encodeFull(marketHashName)}";
+                          NavigatorUtils.push(
+                            context,
+                            BrowserPageRoute(
+                              title: S.current.steamMarket,
+                              url: url,
+                            ),
+                          );
+                        },
                       ),
                     )
                   ],
