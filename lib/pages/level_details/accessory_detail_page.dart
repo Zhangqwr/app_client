@@ -283,6 +283,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                   ),
                 ShareButton(
                   theme: ShareButtonTheme.dark,
+                  rightPadding: 16,
                   provider: () {
                     return ShareContent(
                       title: model.marketHashName,
@@ -548,8 +549,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
               model.viewStatus == 2 ||
               model.viewStatus == 5)
             Positioned(
-              top: 3.customFit,
-              right: 3.customFit,
+              top: 0,
+              right: 0,
               child: GestureDetector(
                 onTap: () async {
                   NavigatorUtils.push(
@@ -563,7 +564,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                 },
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
+                    horizontal: 16,
                     vertical: 10,
                   ),
                   child: IconFont(

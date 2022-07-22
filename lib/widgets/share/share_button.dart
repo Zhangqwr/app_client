@@ -11,11 +11,15 @@ enum ShareButtonTheme { light, dark }
 class ShareButton extends StatelessWidget {
   const ShareButton({
     Key? key,
-    this.theme = ShareButtonTheme.light,
     required this.provider,
+    this.theme = ShareButtonTheme.light,
+    this.leftPadding = 9.5,
+    this.rightPadding = 9.5,
   }) : super(key: key);
   final ShareButtonTheme theme;
   final ShareContentProvider provider;
+  final double leftPadding;
+  final double rightPadding;
 
   @override
   Widget build(BuildContext context) {
@@ -24,16 +28,16 @@ class ShareButton extends StatelessWidget {
       child: ConvenientButton(
         direction: Axis.horizontal,
         children: [
-          const SizedBox(
-            width: 9.5,
+          SizedBox(
+            width: leftPadding,
           ),
           IconFont(
             IconNames.icon_share_icon,
             size: 18,
             color: theme == ShareButtonTheme.light ? '#fff' : '#000',
           ),
-          const SizedBox(
-            width: 9.5,
+          SizedBox(
+            width: rightPadding,
           ),
         ],
         onTap: () {
