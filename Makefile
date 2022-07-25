@@ -47,13 +47,9 @@ develop:
 # 发布 预上线环境 测试包
 staging:
 	./scripts/release-ios.sh preRelease
-	./scripts/upload-pgyer.sh ./build/app/outputs/ipa/app_client.ipa
 	./scripts/release-android.sh preRelease
-	./scripts/upload-pgyer.sh ./build/app/outputs/flutter-apk/app-staging-debug.apk
 
 # 发布 正式环境 测试包
 release:
 	./scripts/release-ios.sh release
-	./scripts/upload-pgyer.sh ./build/app/outputs/ipa/app_client.ipa
 	./scripts/release-android.sh release
-	./scripts/upload-pgyer.sh ./build/app/outputs/flutter-apk/app-production-release.apk
