@@ -1,4 +1,3 @@
-import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:flutter/material.dart';
@@ -14,11 +13,12 @@ class SteamTradeState extends StatelessWidget {
   Widget build(BuildContext context) {
     String stateText = (type == SteamTradeStateType.normal)
         ? (S.current.normalTransaction)
-        : (type == SteamTradeStateType.error ? S.current.noneTransaction:"");
+        : (type == SteamTradeStateType.error ? S.current.noneTransaction : "");
     return Container(
       decoration: BoxDecoration(
         borderRadius: const BorderRadius.all(Radius.circular(2)),
-        color:type == SteamTradeStateType.error ? Colors.redAccent : Colors.green,
+        color:
+            type == SteamTradeStateType.error ? Colors.redAccent : Colors.green,
       ),
       padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 6),
       child: Row(

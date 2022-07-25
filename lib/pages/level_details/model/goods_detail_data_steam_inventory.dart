@@ -59,6 +59,9 @@ class GoodsDetailDataSteamInventory with GoodsDetailData {
   num? get price => null;
 
   @override
+  String get currencyLocal => base.currencyLocal;
+
+  @override
   String get currency => base.currencyLocal;
 
   @override

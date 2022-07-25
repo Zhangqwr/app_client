@@ -37,26 +37,22 @@ build_android_ppe:
 	flutter build appbundle --dart-define=DART_DEFINE_APP_ENV=preRelease
 
 
-# 发布测试包
+# 发布 测试环境 测试包
 develop:
+	flutter clean
 	./scripts/release-ios.sh debug
 	./scripts/upload-pgyer.sh ./build/app/outputs/ipa/app_client.ipa
 	./scripts/release-android.sh debug
 	./scripts/upload-pgyer.sh ./build/app/outputs/flutter-apk/app-develop-debug.apk
 
-# 发布测试包
+# 发布 预上线环境 测试包
 staging:
+	flutter clean
 	./scripts/release-ios.sh preRelease
-	./scripts/upload-pgyer.sh ./build/app/outputs/ipa/app_client.ipa
 	./scripts/release-android.sh preRelease
-	./scripts/upload-pgyer.sh ./build/app/outputs/flutter-apk/app-staging-debug.apk
 
-# 发布测试包
+# 发布 正式环境 测试包
 release:
+	flutter clean
 	./scripts/release-ios.sh release
-	./scripts/upload-pgyer.sh ./build/app/outputs/ipa/app_client.ipa
 	./scripts/release-android.sh release
-	./scripts/upload-pgyer.sh ./build/app/outputs/flutter-apk/app-production-release.apk
-
-firebase:
-	flutterfire configure -i "com.cs2go.thai"

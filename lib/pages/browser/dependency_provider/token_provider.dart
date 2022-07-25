@@ -19,9 +19,7 @@ class TokenProvider extends BrowserDependencyProvider {
         path: cookie.path ?? '/',
 
         /// 更改原有domain为现在url对应的domain
-        domain: initialUrl != null
-            ? Uri.parse(initialUrl).host
-            : Env.envConfig.domain.wildcardDomain,
+        domain: Env.envConfig.domain.wildcardDomain,
       );
 
       final superDependency = await super.generateDependency(initialUrl);

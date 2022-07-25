@@ -1,3 +1,4 @@
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:openapi/openapi.dart';
 
 /*
@@ -25,18 +26,12 @@ extension EffectiveCheck on Seller {
 
   // 展示7天平均发货时间
   String get showDeliveryTimeSevenDays {
-    if (weekDelayMinute == null || weekDelayMinute == 0) {
-      return '-';
-    }
-    return '$weekDelayMinute分钟';
+    return formatMinuteTime(weekDelayMinute);
   }
 
   // 展示30天平均发货时间
   String get showDeliveryTimeThirtyDays {
-    if (monthDelayMinute == null || monthDelayMinute == 0) {
-      return '-';
-    }
-    return '$monthDelayMinute分钟';
+    return formatMinuteTime(monthDelayMinute);
   }
 
   // 统一处理发货成功率问题
@@ -64,5 +59,26 @@ extension EffectiveCheck on Seller {
     }
     double percentage = (molecule / denominator);
     return percentage;
+  }
+
+  /// 格式化分钟的显示
+  /// 分钟数
+  String formatMinuteTime(int? minute) {
+    if (minute == null || minute <= 0) {
+      return '-';
+    }
+    if (minute < 60) {
+      return '$minute${S.current.timeUnitMinute}';
+    } else {
+      double hour = minute / 60;
+      String result = '';
+      if (hour == hour.toInt()) {
+        result = '${hour.toInt()}';
+      } else {
+        result = '${hour.toStringAsFixed(1)}';
+      }
+      result += S.current.timeUnitHour;
+      return result;
+    }
   }
 }

@@ -3,6 +3,8 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_status.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
@@ -33,6 +35,9 @@ abstract class SteamStockData {
 
   /// 冷却截止时间
   DateTime? get lockEndDate;
+
+  /// 用于查看详情的id
+  String? get assetsId;
 
   List<SteamInventorySticker> get stickers;
 }
@@ -196,59 +201,71 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
             ),
 
             /// 名称价格部分
-            Container(
-              padding: const EdgeInsets.symmetric(
-                // horizontal: Dimens.gap8,
-                vertical: Dimens.gap6,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  buildNameText(
-                      text: data.name ?? "", opacity: usable ? 1.0 : 0.5),
-                  SizedBox(
-                    height: 20,
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Expanded(
-                          child: buildBoldPriceText(
-                            text: data.price,
-                            currency: data.currency,
-                            opacity: usable ? 1.0 : 0.5,
+            GestureDetector(
+              onTap: () {
+                NavigatorUtils.push(
+                  context,
+                  SecondaryDetailsRoute(
+                    steamAppAsset: data.assetsId,
+                    fromMarket: true,
+                    appAsset: null,
+                  ),
+                );
+              },
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  // horizontal: Dimens.gap8,
+                  vertical: Dimens.gap6,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    buildNameText(
+                        text: data.name ?? "", opacity: usable ? 1.0 : 0.5),
+                    SizedBox(
+                      height: 20,
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Expanded(
+                            child: buildBoldPriceText(
+                              text: data.price,
+                              currency: data.currency,
+                              opacity: usable ? 1.0 : 0.5,
+                            ),
                           ),
-                        ),
-                        if (enableStatusTag && (data.selling))
-                          const SteamInventoryStatus(
-                            type: SteamInventoryStatusType.selling,
-                          ),
-                        if (enableStatusTag && data.locking)
-                          Row(
-                            children: [
-                              IconFont(
-                                IconNames.icon_time,
-                                size: 10,
-                              ),
-                              const SizedBox(
-                                width: Dimens.gap4,
-                              ),
-                              Text(
-                                data.lockCounter,
-                                style: const TextStyle(
-                                  fontSize: 11,
-                                  color: AppColors.disabledBtnText,
+                          if (enableStatusTag && (data.selling))
+                            const SteamInventoryStatus(
+                              type: SteamInventoryStatusType.selling,
+                            ),
+                          if (enableStatusTag && data.locking)
+                            Row(
+                              children: [
+                                IconFont(
+                                  IconNames.icon_time,
+                                  size: 10,
                                 ),
-                              ),
-                            ],
-                          )
-                        else if (enableStatusTag && data.unavailable)
-                          const SteamInventoryStatus(
-                            type: SteamInventoryStatusType.unavailable,
-                          ),
-                      ],
-                    ),
-                  )
-                ],
+                                const SizedBox(
+                                  width: Dimens.gap4,
+                                ),
+                                Text(
+                                  data.lockCounter,
+                                  style: const TextStyle(
+                                    fontSize: 11,
+                                    color: AppColors.disabledBtnText,
+                                  ),
+                                ),
+                              ],
+                            )
+                          else if (enableStatusTag && data.unavailable)
+                            const SteamInventoryStatus(
+                              type: SteamInventoryStatusType.unavailable,
+                            ),
+                        ],
+                      ),
+                    )
+                  ],
+                ),
               ),
             )
           ],

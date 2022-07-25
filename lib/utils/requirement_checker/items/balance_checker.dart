@@ -6,6 +6,7 @@ class BalanceChecker implements RequirementItemChecker<DialogPopValue?> {
   final double required;
 
   BalanceChecker({this.required = 0});
+
   @override
   bool get isHeavy => false;
 
@@ -20,8 +21,8 @@ class BalanceChecker implements RequirementItemChecker<DialogPopValue?> {
     }
 
     /// 本地校验
-    return defaultUserModel.user != null &&
-        defaultUserModel.validBalance.toDouble() <= required;
+    return defaultUserModel.login() &&
+        defaultUserModel.validBalance.toDouble() < required;
   }
 
   @override

@@ -40,13 +40,15 @@ class _IntegerTextFieldState extends State<IntegerTextField> {
   late final _focusNode = FocusNode();
   FocusNode get _usedFocusNode => widget.focusNode ?? _focusNode;
 
-  /// 单独出来，便于输入失去焦点时的格式化
-  late final _rangeFormatter =
-      RangeTextInputFormatter(from: widget.min, to: widget.max);
-
   /// 其他格式化器
   late final _groupFormatter = [
     FilteringTextInputFormatter.allow(Regs.integer),
+    RangeTextInputFormatter(
+      from: widget.min,
+      to: widget.max,
+      autoFixWhenGreaterThenTo: true,
+      autoFixWhenLessThenFrom: true,
+    ),
   ];
 
   /// 内置的controller，若初始化没有提供，则使用
@@ -78,11 +80,8 @@ class _IntegerTextFieldState extends State<IntegerTextField> {
     final value =
         TextEditingValue.empty.copyWith(text: _usedTextEditingController.text);
 
-    /// 范围格式化
-    final rangeRet = _rangeFormatter.formatValue(value, force: true);
-
     /// 其他格式化
-    TextEditingValue ret = rangeRet;
+    TextEditingValue ret = value;
     for (final element in _groupFormatter) {
       ret = element.formatEditUpdate(ret, ret);
     }
@@ -95,7 +94,7 @@ class _IntegerTextFieldState extends State<IntegerTextField> {
       context,
       _usedTextEditingController,
       const TextInputType.numberWithOptions(decimal: true),
-      [_rangeFormatter, ..._groupFormatter],
+      _groupFormatter,
       _usedFocusNode,
     );
   }

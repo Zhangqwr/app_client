@@ -1,5 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/events/tabbar_select_change_event.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -11,6 +12,8 @@ import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:cs2go_app/utils/utils.dart';
+import 'package:cs2go_app/utils/widget_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
@@ -45,14 +48,23 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
       child: Column(
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                S.current.carefullyOrnaments,
-                style: const TextStyle(
-                  color: AppColors.color000,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 18,
+              Container(
+                width: 4,
+                height: 32.customFit,
+                decoration: BoxDecoration(
+                  gradient: primaryVerticalGradient,
+                ),
+              ),
+              Gaps.hGap8,
+              Expanded(
+                child: Text(
+                  S.current.carefullyOrnaments,
+                  style: TextStyle(
+                    color: AppColors.color000,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 32.customFit,
+                  ),
                 ),
               ),
               InkWell(

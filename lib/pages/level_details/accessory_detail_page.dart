@@ -8,6 +8,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/env_config.dart';
+import 'package:cs2go_app/events/buy_success_event.dart';
 import 'package:cs2go_app/events/market_not_exist_event.dart';
 import 'package:cs2go_app/events/modify_price_event.dart';
 import 'package:cs2go_app/extensions/asset_gen_image.dart';
@@ -32,6 +33,7 @@ import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/share_link_builder.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_context.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
@@ -39,6 +41,8 @@ import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
+import 'package:cs2go_app/widgets/share/share_button.dart';
+import 'package:cs2go_app/widgets/share/share_content.dart';
 import 'package:cs2go_app/widgets/skeleton/skeleton_accessory_detail.dart';
 import 'package:cs2go_app/widgets/slivers.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -136,7 +140,13 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
     changeStream.cancel();
   }
 
+  @override
   onPayItemNotFound(MarketNotExistEvent event) {
+    context.router.pop();
+  }
+
+  @override
+  onPaySuccess(BuySuccessEvent event) {
     context.router.pop();
   }
 
@@ -270,7 +280,24 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                             fontWeight: fontWeightMedium),
                       )),
                     ),
-                  )
+                  ),
+                ShareButton(
+                  theme: ShareButtonTheme.dark,
+                  rightPadding: 16,
+                  provider: () {
+                    return ShareContent(
+                      title: model.marketHashName,
+                      url: widget.appAsset != null
+                          ? ShareLinkBuilder.buildMarketAppAssetLink(
+                              widget.appAsset!,
+                            )
+                          : widget.steamAppAsset != null
+                              ? ShareLinkBuilder.buildMarketSteamAssetItemLink(
+                                  widget.steamAppAsset!)
+                              : '',
+                    );
+                  },
+                ),
               ],
             ),
             body: FutureBuilder(
@@ -522,8 +549,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
               model.viewStatus == 2 ||
               model.viewStatus == 5)
             Positioned(
-              top: 3.customFit,
-              right: 3.customFit,
+              top: 0,
+              right: 0,
               child: GestureDetector(
                 onTap: () async {
                   NavigatorUtils.push(
@@ -537,7 +564,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                 },
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
+                    horizontal: 16,
                     vertical: 10,
                   ),
                   child: IconFont(
@@ -1132,7 +1159,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                   await buyMarket(
                     asset: model.appAsset,
                     price: model.price?.toDouble() ?? 0,
-                    currency: "thb",
+                    currency: model.currencyLocal,
                   );
                   context.router.pop();
                 },

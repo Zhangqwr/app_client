@@ -43,7 +43,12 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
   }
 
   /// 购买DQF物品
-  buyDQFMarket(String marketHashName, double price, String currency) async {
+  buyDQFMarket(
+      {required String marketHashName,
+      required String asset,
+      required double price,
+      required String currency,
+      String? activityCode}) async {
     /// 购买权限
     final haveBuyPermission = await _checkIfHaveBuyPermission();
     if (!haveBuyPermission) {
@@ -65,8 +70,12 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     }
 
     /// 创建订单
-    final orderId =
-        await _createDQFOrder(marketHashName, price, payArgs.channelId);
+    final orderId = await _createDQFOrder(
+        marketHashName: marketHashName,
+        asset: asset,
+        price: price,
+        paymentChannelId: payArgs.channelId,
+        activityCode: activityCode);
     if (orderId == null) {
       return;
     }
@@ -83,6 +92,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       eventBusUtil.emit(BuySuccessEvent(
         isDQF: true,
         marketHashName: marketHashName,
+        activityCode: activityCode,
         orderId: orderIdStr,
       ));
       await presentDQFBuySuccessDialog(context);
@@ -395,15 +405,20 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
 
   /// 创建订单。返回order id
   Future<String?> _createDQFOrder(
-      String marketHashName, double price, int paymentChannelId) async {
+      {required String marketHashName,
+      required String asset,
+      required double price,
+      required int paymentChannelId,
+      String? activityCode}) async {
     context.showLoading();
     try {
       final buyResp =
-          await BaseNetWork.instance.openapiLongTime.getMarketApi().dQFBuy(
-        dQFBuy: DQFBuy((i) {
+          await BaseNetWork.instance.openapiLongTime.getMarketApi().dQFBuyV2(
+        dQFBuyV2: DQFBuyV2((i) {
           i.price = price.toString();
           i.marketHashName = marketHashName;
-          i.paymentChannelId = paymentChannelId;
+          i.marketId = asset;
+          i.activityCode = activityCode;
         }),
       );
       context.hideLoading();

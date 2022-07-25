@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/deeplink/deeplink_handler.dart';
 import 'package:cs2go_app/events/tabbar_select_change_event.dart';
+import 'package:cs2go_app/events/trade_flow_study_end_event.dart';
 import 'package:cs2go_app/firebase/crash.dart';
 import 'package:cs2go_app/firebase/firebase_messaging_receiver.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
@@ -16,6 +18,7 @@ import 'package:cs2go_app/routes/routes_root.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/todo_list/todo_list_manager.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
@@ -27,8 +30,14 @@ class RootTabsPage extends StatefulWidget {
   State<RootTabsPage> createState() => _RootTabsPageState();
 }
 
+GlobalKey<NavigatorState> commonGlobalKey = GlobalKey();
+
 class _RootTabsPageState extends State<RootTabsPage>
-    with UserObserverMixin, FirebaseMessagingReceiver, WidgetsBindingObserver {
+    with
+        UserObserverMixin,
+        FirebaseMessagingReceiver,
+        WidgetsBindingObserver,
+        DeepLinkHandler {
   late final _tabBarItems = [
     _TabBarItemData(
       title: S.current.tabBarItemHome,
@@ -62,6 +71,8 @@ class _RootTabsPageState extends State<RootTabsPage>
 
   /// 监听TabBar切换操作
   StreamSubscription<TabBarSelectChangeEvent>? _subscription;
+
+  StreamSubscription<TradeFlowStudyEndEvent>? _stydyEndSubscription;
 
   /// 生成底部菜单导航
   List<BottomNavigationBarItem> _buildTabBarItems() {
@@ -126,9 +137,23 @@ class _RootTabsPageState extends State<RootTabsPage>
 
   @override
   onUserLogin(LoginData data) async {
+    // 新用户执行完引导之后再处理待办列表
+
+    // _stydyEndSubscription?.cancel();
+    // _stydyEndSubscription = eventBusUtil.on<TradeFlowStudyEndEvent>((event) {
+    //   TodoListManager.instance.getData(context, true);
+    // });
+    // context.router.push(const SteamInfoPageRoute());
     if (data.regedit?.newAccount == 1) {
+      _stydyEndSubscription?.cancel();
+      _stydyEndSubscription = eventBusUtil.on<TradeFlowStudyEndEvent>((event) {
+        TodoListManager.instance.getData(context, true);
+      });
       context.router.push(const SteamInfoPageRoute());
+    } else {
+      TodoListManager.instance.getData(context, true);
     }
+
     bindCrashUserIdentifier(data.account.id.toString());
     bindCrashUserNickName(data.account.nickname);
     await GlobalStore.refreshPushTokenIfNeeds();
@@ -139,6 +164,7 @@ class _RootTabsPageState extends State<RootTabsPage>
   onUserLogout() {
     context.read<UserModel>().updateUserRelationData();
     context.read<UserModel>().clearUnreadMessage();
+    TodoListManager.instance.clearAllData();
     bindCrashUserIdentifier(null);
     bindCrashUserNickName(null);
   }
@@ -153,14 +179,14 @@ class _RootTabsPageState extends State<RootTabsPage>
     // 页面初始化的时候，添加一个状态的监听者
     WidgetsBinding.instance.addObserver(this);
     Future.delayed(const Duration(milliseconds: 1000)).then((_) async {
-      TodoListManager().context = context;
-      TodoListManager().getData(true);
+      TodoListManager.instance.getData(context, true);
     });
   }
 
   @override
   void dispose() {
     _subscription?.cancel();
+    _stydyEndSubscription?.cancel();
     // 页面销毁时，移出监听者
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
@@ -177,8 +203,7 @@ class _RootTabsPageState extends State<RootTabsPage>
       // 进入应用时候不会触发该状态 应用程序处于可见状态，并且可以响应用户的输入事件。它相当于 Android 中Activity的onResume
       case AppLifecycleState.resumed:
         Log.d("应用进入前台======");
-        TodoListManager().context = context;
-        TodoListManager().getData(false);
+        TodoListManager.instance.getData(context, false);
         break;
       // 应用状态处于闲置状态，并且没有用户的输入事件，
       // 注意：这个状态切换到 前后台 会触发，所以流程应该是先冻结窗口，然后停止UI
@@ -192,6 +217,8 @@ class _RootTabsPageState extends State<RootTabsPage>
       // 应用程序处于不可见状态
       case AppLifecycleState.paused:
         Log.d("应用处于不可见状态 后台======");
+        // 上报应用跳出
+        EventTrackerCommon.appTerminate(context);
         break;
     }
   }
@@ -199,6 +226,7 @@ class _RootTabsPageState extends State<RootTabsPage>
   @override
   Widget build(BuildContext context) {
     return AutoTabsScaffold(
+      key: commonGlobalKey,
       homeIndex: 0,
       routes: [
         const HomePageRoute(),

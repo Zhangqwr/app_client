@@ -1,11 +1,13 @@
 import 'dart:async';
 
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/steam_link.dart';
 import 'package:cs2go_app/dialogs/skip_steam_settings_dialog.dart';
+import 'package:cs2go_app/events/trade_flow_study_end_event.dart';
 import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -15,6 +17,7 @@ import 'package:cs2go_app/pages/browser/invisible_steam_webview_page.dart';
 import 'package:cs2go_app/pages/browser/steam_webview_page.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
@@ -741,11 +744,11 @@ class _SteamInfoPageState extends State<SteamInfoPage>
         steamApiKeyIsEffective(),
         steamInventoryVisibilityIsEffective()
       ];
-      if(settingStatusReady[currentStage]){
-          setState(() {
-            currentStage++;
-          });
-      }else if (currentStage >= 0 &&
+      if (settingStatusReady[currentStage]) {
+        setState(() {
+          currentStage++;
+        });
+      } else if (currentStage >= 0 &&
           !loadings[0] &&
           !loadings[1] &&
           !loadings[2]) {
@@ -757,7 +760,10 @@ class _SteamInfoPageState extends State<SteamInfoPage>
   /// 完成设置方法
   void finishConfigMethod() {
     EventTrackerRegister.registerClickFinishSetBtn();
-    NavigatorUtils.popRootAndPush(context, const GuideOnePageRoute());
+    context.router.popUntilRoot();
+    context.router.push(GuideOnePageRoute()).then(
+          (value) => eventBusUtil.emit(TradeFlowStudyEndEvent()),
+        );
   }
 
   /// 一键设置方法
@@ -781,7 +787,8 @@ class _SteamInfoPageState extends State<SteamInfoPage>
       setState(() {
         initialed = true;
       });
-      oneKeySetMethod(user);
+      // oneKeySetMethod(user);
+      doCheck(user);
     }
     return Scaffold(
       resizeToAvoidBottomInset: false,

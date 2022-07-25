@@ -1,19 +1,7 @@
-import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/iconfont/icon_font.dart';
-import 'package:cs2go_app/pages/level_details/widgets/moreOptions.dart';
 import 'package:cs2go_app/pages/level_details/widgets/price_trend_line_chart.dart';
 import 'package:cs2go_app/pages/level_details/widgets/price_trend_segmented_control.dart';
 import 'package:cs2go_app/pages/level_details/widgets/price_trend_select_days.dart';
-import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
-import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/utils/screen.dart';
-import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:flutter/material.dart';
-import 'package:openapi/openapi.dart';
-import 'package:popover/popover.dart';
 
 /// 价格走势子页面
 class PriceTrend extends StatefulWidget {

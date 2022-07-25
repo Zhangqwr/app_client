@@ -1,6 +1,5 @@
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
-import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';

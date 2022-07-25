@@ -206,7 +206,7 @@ class _SearchGoodsState extends State<SearchWidget> {
                                 },
                                 maxLines: 1,
                                 inputFormatters: [
-                                  LengthLimitingTextInputFormatter(30)
+                                  LengthLimitingTextInputFormatter(50)
                                 ],
                                 onChanged: (textValue) {
                                   _startTimer(textValue);

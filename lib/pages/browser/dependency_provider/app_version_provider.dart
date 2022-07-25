@@ -13,9 +13,7 @@ class AppVersionProvider extends BrowserDependencyProvider {
     final version = WebViewCookie(
       name: 'cs2goVersion',
       value: packageInfo.version,
-      domain: initialUrl != null
-          ? Uri.parse(initialUrl).host
-          : Env.envConfig.domain.wildcardDomain,
+      domain: Env.envConfig.domain.wildcardDomain,
     );
     final superDependency = await super.generateDependency(initialUrl);
     return superDependency.copyWith(

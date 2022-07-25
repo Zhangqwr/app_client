@@ -4761,10 +4761,10 @@ class S {
   }
 
   /// `敬请期待`
-  String get pleaseWaitForComming {
+  String get pleaseWaitForComing {
     return Intl.message(
       '敬请期待',
-      name: 'pleaseWaitForComming',
+      name: 'pleaseWaitForComing',
       desc: '',
       args: [],
     );
@@ -6187,6 +6187,206 @@ class S {
       name: 'dataNotFound',
       desc: '',
       args: [],
+    );
+  }
+
+  /// `小时`
+  String get timeUnitHour {
+    return Intl.message(
+      '小时',
+      name: 'timeUnitHour',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `分钟`
+  String get timeUnitMinute {
+    return Intl.message(
+      '分钟',
+      name: 'timeUnitMinute',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `秒`
+  String get timeUnitSecond {
+    return Intl.message(
+      '秒',
+      name: 'timeUnitSecond',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{num} 年前`
+  String agoYears(Object num) {
+    return Intl.message(
+      '$num 年前',
+      name: 'agoYears',
+      desc: '',
+      args: [num],
+    );
+  }
+
+  /// `{num} 天前`
+  String agoDays(Object num) {
+    return Intl.message(
+      '$num 天前',
+      name: 'agoDays',
+      desc: '',
+      args: [num],
+    );
+  }
+
+  /// `{num} 小时前`
+  String agoHours(Object num) {
+    return Intl.message(
+      '$num 小时前',
+      name: 'agoHours',
+      desc: '',
+      args: [num],
+    );
+  }
+
+  /// `{num} 分钟前`
+  String agoMinutes(Object num) {
+    return Intl.message(
+      '$num 分钟前',
+      name: 'agoMinutes',
+      desc: '',
+      args: [num],
+    );
+  }
+
+  /// `最近交易`
+  String get recentOrders {
+    return Intl.message(
+      '最近交易',
+      name: 'recentOrders',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `总共成交{num}件饰品`
+  String recentOrderNumbers(Object num) {
+    return Intl.message(
+      '总共成交$num件饰品',
+      name: 'recentOrderNumbers',
+      desc: '',
+      args: [num],
+    );
+  }
+
+  /// `版本更新`
+  String get versionUpdate {
+    return Intl.message(
+      '版本更新',
+      name: 'versionUpdate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `忽略`
+  String get ignore {
+    return Intl.message(
+      '忽略',
+      name: 'ignore',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `立即更新`
+  String get updateNow {
+    return Intl.message(
+      '立即更新',
+      name: 'updateNow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `放弃`
+  String get giveUp {
+    return Intl.message(
+      '放弃',
+      name: 'giveUp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `提示`
+  String get tips {
+    return Intl.message(
+      '提示',
+      name: 'tips',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `返回，视为您放弃本次“0元购”活动`
+  String get tipsZeroBuyActivityGiveUp {
+    return Intl.message(
+      '返回，视为您放弃本次“0元购”活动',
+      name: 'tipsZeroBuyActivityGiveUp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `点击购买`
+  String get clickToBuy {
+    return Intl.message(
+      '点击购买',
+      name: 'clickToBuy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `CS2GO Steam饰品交易平台 en`
+  String get webCS2GOPlatform {
+    return Intl.message(
+      'CS2GO Steam饰品交易平台 en',
+      name: 'webCS2GOPlatform',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `更快、更便宜、更安全en`
+  String get webFasterCheaperSafer {
+    return Intl.message(
+      '更快、更便宜、更安全en',
+      name: 'webFasterCheaperSafer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `open`
+  String get open {
+    return Intl.message(
+      'open',
+      name: 'open',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{num}求购`
+  String currentWantingNum(Object num) {
+    return Intl.message(
+      '$num求购',
+      name: 'currentWantingNum',
+      desc: '',
+      args: [num],
     );
   }
 }

@@ -1,5 +1,4 @@
 import 'package:cs2go_app/constants/fonts.dart';
-import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
@@ -178,14 +177,13 @@ class _ItemAppearanceState extends State<ItemAppearance> {
                     Padding(
                       padding: const EdgeInsets.only(top: 2.0),
                       child: GetPriceShowWidget(
-                        lowPrice: childIndexLowPrice,
-                        currency: widget.currency,
-                        currencySize: 20.0,
-                        priceSize: 22.0,
-                        fontFamily: 'DINXPrice',
-                        color: Color(0xFF999999),
-                        fontWeight: fontWeightRegular
-                      ),
+                          lowPrice: childIndexLowPrice,
+                          currency: widget.currency,
+                          currencySize: 20.0,
+                          priceSize: 22.0,
+                          fontFamily: 'DINXPrice',
+                          color: Color(0xFF999999),
+                          fontWeight: fontWeightRegular),
                       // Text(
                       //   childIndexLowPrice
                       //       .toString()
@@ -253,16 +251,15 @@ class _ItemAppearanceState extends State<ItemAppearance> {
                     ),
                   ),
                   GetPriceShowWidget(
-                    lowPrice: item.lowPrice,
-                    currency: item.localCurrency,
-                    currencySize: 20.0,
-                    priceSize: 22.0,
-                    fontFamily: 'DINXPrice',
-                    color: switchStatusColor(item.marketHashName.toString())
+                      lowPrice: item.lowPrice,
+                      currency: item.localCurrency,
+                      currencySize: 20.0,
+                      priceSize: 22.0,
+                      fontFamily: 'DINXPrice',
+                      color: switchStatusColor(item.marketHashName.toString())
                           ? const Color(0xFFFF6B10)
                           : const Color(0xFF999999),
-                    fontWeight: fontWeightRegular
-                  ),
+                      fontWeight: fontWeightRegular),
                   // Text(
                   //   item.lowPrice != null
                   //       ? item.lowPrice!

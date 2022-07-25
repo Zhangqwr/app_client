@@ -5,7 +5,6 @@ import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_header_indicator.dar
 import 'package:flutter/material.dart';
 
 import 'custom_tab_bar/custom_tab_bar.dart';
-import 'custom_tab_bar/custom_tab_indicator.dart';
 
 /// 自定义带TabBar的AppBar
 class TabAppBar extends AppBar {
@@ -32,7 +31,7 @@ class TabAppBar extends AppBar {
                       labelPadding: EdgeInsets.only(
                         right: 20,
                       ),
-                      indicatorWidth: 20,
+                      indicatorWidth: 26,
                     ),
                     labelPadding: const EdgeInsets.only(
                       right: 20,

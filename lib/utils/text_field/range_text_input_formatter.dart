@@ -4,24 +4,29 @@ import 'package:flutter/services.dart';
 class RangeTextInputFormatter extends TextInputFormatter {
   final String? from;
   final String? to;
+  bool autoFixWhenLessThenFrom;
+  bool autoFixWhenGreaterThenTo;
 
   late final double _fromValue;
   late final double _toValue;
 
-  RangeTextInputFormatter({this.from, this.to}) {
+  RangeTextInputFormatter({
+    this.from,
+    this.to,
+    this.autoFixWhenLessThenFrom = false,
+    this.autoFixWhenGreaterThenTo = false,
+  }) {
     _fromValue = from != null ? double.parse(from!) : double.negativeInfinity;
     _toValue = to != null ? double.parse(to!) : double.infinity;
   }
 
-  TextEditingValue formatValue(TextEditingValue value, {bool force = false}) {
+  TextEditingValue formatValue(TextEditingValue value) {
     try {
       final newText = value.text.trimCurrencySymbol();
       final number = double.parse(newText);
 
       /// 最小值。输入位数 >= 最小值位数才进行判断
-      if (from != null &&
-          (force || newText.length >= from!.length) &&
-          number < _fromValue) {
+      if (from != null && autoFixWhenLessThenFrom && number < _fromValue) {
         return TextEditingValue(
           text: from!,
           selection: TextSelection.collapsed(offset: from!.length),
@@ -29,21 +34,15 @@ class RangeTextInputFormatter extends TextInputFormatter {
       }
 
       /// 最大值
-      if (to != null && number > _toValue) {
+      if (to != null && autoFixWhenGreaterThenTo && number > _toValue) {
         return TextEditingValue(
           text: to!,
           selection: TextSelection.collapsed(offset: to!.length),
         );
       }
-    } catch (_) {
-      if (from != null) {
-        return TextEditingValue(
-          text: from!,
-          selection: TextSelection.collapsed(offset: from!.length),
-        );
-      }
-    }
-    return value;
+    } catch (_) {}
+    return value.copyWith(
+        selection: TextSelection.collapsed(offset: value.text.length));
   }
 
   @override
