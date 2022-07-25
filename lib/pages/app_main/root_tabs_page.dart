@@ -4,6 +4,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/deeplink/deeplink_handler.dart';
 import 'package:cs2go_app/events/tabbar_select_change_event.dart';
+import 'package:cs2go_app/events/trade_flow_study_end_event.dart';
 import 'package:cs2go_app/firebase/crash.dart';
 import 'package:cs2go_app/firebase/firebase_messaging_receiver.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
@@ -71,6 +72,8 @@ class _RootTabsPageState extends State<RootTabsPage>
   /// 监听TabBar切换操作
   StreamSubscription<TabBarSelectChangeEvent>? _subscription;
 
+  StreamSubscription<TradeFlowStudyEndEvent>? _stydyEndSubscription;
+
   /// 生成底部菜单导航
   List<BottomNavigationBarItem> _buildTabBarItems() {
     return _tabBarItems.map<BottomNavigationBarItem>((itemData) {
@@ -135,13 +138,22 @@ class _RootTabsPageState extends State<RootTabsPage>
   @override
   onUserLogin(LoginData data) async {
     // 新用户执行完引导之后再处理待办列表
+
+    // _stydyEndSubscription?.cancel();
+    // _stydyEndSubscription = eventBusUtil.on<TradeFlowStudyEndEvent>((event) {
+    //   TodoListManager.instance.getData(context, true);
+    // });
+    // context.router.push(const SteamInfoPageRoute());
     if (data.regedit?.newAccount == 1) {
-      context.router.push(const SteamInfoPageRoute()).then((value) {
+      _stydyEndSubscription?.cancel();
+      _stydyEndSubscription = eventBusUtil.on<TradeFlowStudyEndEvent>((event) {
         TodoListManager.instance.getData(context, true);
       });
+      context.router.push(const SteamInfoPageRoute());
     } else {
       TodoListManager.instance.getData(context, true);
     }
+
     bindCrashUserIdentifier(data.account.id.toString());
     bindCrashUserNickName(data.account.nickname);
     await GlobalStore.refreshPushTokenIfNeeds();
@@ -174,6 +186,7 @@ class _RootTabsPageState extends State<RootTabsPage>
   @override
   void dispose() {
     _subscription?.cancel();
+    _stydyEndSubscription?.cancel();
     // 页面销毁时，移出监听者
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();

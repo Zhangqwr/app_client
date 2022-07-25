@@ -39,6 +39,7 @@ build_android_ppe:
 
 # 发布 测试环境 测试包
 develop:
+	flutter clean
 	./scripts/release-ios.sh debug
 	./scripts/upload-pgyer.sh ./build/app/outputs/ipa/app_client.ipa
 	./scripts/release-android.sh debug
@@ -46,10 +47,12 @@ develop:
 
 # 发布 预上线环境 测试包
 staging:
+	flutter clean
 	./scripts/release-ios.sh preRelease
 	./scripts/release-android.sh preRelease
 
 # 发布 正式环境 测试包
 release:
+	flutter clean
 	./scripts/release-ios.sh release
 	./scripts/release-android.sh release
