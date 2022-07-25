@@ -776,13 +776,12 @@ class _SteamInfoPageState extends State<SteamInfoPage>
   @override
   Widget build(BuildContext context) {
     final user = context.read<UserModel>();
-    // 自动触发
+    // 自动触发一次一键设置
     if (!initialed) {
       setState(() {
         initialed = true;
       });
-      doCheck(user);
-      // oneKeySetMethod(user);
+      oneKeySetMethod(user);
     }
     return Scaffold(
       resizeToAvoidBottomInset: false,

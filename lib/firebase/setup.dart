@@ -119,10 +119,9 @@ Future<bool> checkIfHasPushPermission() async {
 
 /// 初始化框架，不进行具体配置。配置延迟到APP进入主页
 Future<FirebaseApp> initFirebase() async {
-  FirebaseApp app = await Firebase.initializeApp(
+  return Firebase.initializeApp(
     options: Env.envConfig.isDebugMode
         ? DevFirebaseOptions.DefaultFirebaseOptions.currentPlatform
         : FirebaseOptions.DefaultFirebaseOptions.currentPlatform,
   );
-  return app;
 }

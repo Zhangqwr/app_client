@@ -51,12 +51,9 @@ staging:
 	./scripts/release-android.sh preRelease
 	./scripts/upload-pgyer.sh ./build/app/outputs/flutter-apk/app-staging-debug.apk
 
-# 发布正式包
+# 发布测试包
 release:
+	./scripts/release-ios.sh release
+	./scripts/upload-pgyer.sh ./build/app/outputs/ipa/app_client.ipa
 	./scripts/release-android.sh release
 	./scripts/upload-pgyer.sh ./build/app/outputs/flutter-apk/app-production-release.apk
-	./scripts/release-ios.sh release
-
-firebase:
-	flutterfire configure -i "com.cs2go.thai"
-
