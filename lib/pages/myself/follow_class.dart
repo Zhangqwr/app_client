@@ -204,7 +204,7 @@ class _FollowClassPageState extends State<FollowClassPage>
                             children: [
                               // 名称
                               Text(
-                                steamItem.name.toString(),
+                                steamItem.localMarket.toString(),
                                 overflow: TextOverflow.ellipsis,
                                 maxLines: 1,
                                 style: const TextStyle(

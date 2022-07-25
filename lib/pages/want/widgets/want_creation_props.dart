@@ -202,7 +202,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
               ),
               getShowPriceItem(
                 prefixStr: S.current.maxWantPrice,
-                price: widget.detailItem?.localMaxWantedPrice,
+                price: (widget.detailItem?.localMaxWantedPrice)!<=0?widget.detailItem?.referencePrice:widget.detailItem?.localMaxWantedPrice,
               ),
             ],
           ),
