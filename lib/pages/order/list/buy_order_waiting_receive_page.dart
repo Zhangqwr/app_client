@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 
 /// 购买订单-等待收货
 class BuyOrderWaitingReceivePage extends StatefulWidget with AppbarBuilder {
-  static const String routeName = "orders/buy/waiting_receive";
+  static const String routeName = "/orders/buy/waiting_receive";
 
   const BuyOrderWaitingReceivePage({Key? key}) : super(key: key);
 

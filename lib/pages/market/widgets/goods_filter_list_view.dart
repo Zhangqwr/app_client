@@ -94,7 +94,7 @@ class MarketHomeDataListModel
     List<MarketListItemModel> ret = [];
     final api = BaseNetWork.instance.openapi.getMarketApi();
     // 筛选器参数更新，打点需要同步更新
-    final resp = await api.filterItem(
+    final resp = await api.filterItemV2(
         page: pageNum,
         size: pageSize,
         orderBy: _filterParameter.orderBy,
@@ -137,7 +137,7 @@ class MarketHomeDataListModel
   }
 }
 
-/// 物品筛选结果列表
+/// Steam分类物品筛选结果列表
 class GoodsFilterListView extends StatefulWidget {
   final MarketHomeDataListModel model;
   final Color? backgroundColor;

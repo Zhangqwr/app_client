@@ -27,6 +27,9 @@ const EdgeInsets _defaultInset = EdgeInsets.symmetric(
   vertical: Dimens.gap5,
 );
 
+/// 搜索输入框默认背景色
+const Color defaultSearchBg = Color(0xFFF8F8F8);
+
 class SearchWidget extends StatefulWidget {
   final String? textValue;
 
@@ -40,7 +43,7 @@ class SearchWidget extends StatefulWidget {
   final double fontSize; // 字体大小
   final TextEditingController controller; // 输入控制器
   final FocusNode? focus; // 焦点控制
-  final bool? hiddenBorder; // 默认有一个边框，如果要隐藏，则跟输入框背景相同
+  final bool? showBorder; // 默认有一个边框，如果要隐藏，则跟输入框背景相同
   final Color inputBgColor; // 输入框背景色，默认是白色
   final OnEditingClick? onEditingClick;
   final OnValueChanged? onValueChangedCallBack;
@@ -54,14 +57,14 @@ class SearchWidget extends StatefulWidget {
     Key? key,
     this.textValue = '',
     this.searchHeight = kCustomDefaultSearchBarHeight,
-    this.inputBgColor = Colors.white,
+    this.inputBgColor = defaultSearchBg,
     this.insets = _defaultInset,
     this.fontSize = 12,
     required this.controller,
     this.focus,
     this.hintText,
     this.allowEditing = false,
-    this.hiddenBorder,
+    this.showBorder,
     this.textChangeDuration = 500,
     this.onEditingClick,
     this.onBtnClick,
@@ -139,11 +142,11 @@ class _SearchGoodsState extends State<SearchWidget> {
                     // 输入框整体背景
                     Container(
                       decoration: BoxDecoration(
-                          color: widget.hiddenBorder == true
+                          color: widget.showBorder != true
                               ? _inputBgColor
                               : const Color(0xFF2B2B33),
                           border: Border.all(
-                              color: widget.hiddenBorder == true
+                              color: widget.showBorder != true
                                   ? _inputBgColor
                                   : const Color(0xFF2B2B33),
                               width: 1),
@@ -203,7 +206,7 @@ class _SearchGoodsState extends State<SearchWidget> {
                                 },
                                 maxLines: 1,
                                 inputFormatters: [
-                                  LengthLimitingTextInputFormatter(30)
+                                  LengthLimitingTextInputFormatter(50)
                                 ],
                                 onChanged: (textValue) {
                                   _startTimer(textValue);
@@ -285,17 +288,17 @@ class _SearchGoodsState extends State<SearchWidget> {
   Timer? timer;
 
   _startTimer(String value) {
-    if (timer != null) {
-      timer!.cancel();
-    }
-    timer = Timer(Duration(milliseconds: widget.textChangeDuration), () {
-      setState(() {
-        // _textFieldController.text = value.trim();
-        if (widget.onValueChangedCallBack != null) {
-          widget.onValueChangedCallBack!(textFieldController.text);
-        }
-      });
+    // if (timer != null) {
+    //   timer!.cancel();
+    // }
+    // timer = Timer(Duration(milliseconds: widget.textChangeDuration), () {
+    setState(() {
+      // _textFieldController.text = value.trim();
+      if (widget.onValueChangedCallBack != null) {
+        widget.onValueChangedCallBack!(textFieldController.text);
+      }
     });
+    // });
   }
 
   @override

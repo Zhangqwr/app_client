@@ -6,12 +6,11 @@ if [ -z "$MODE" ]; then
     MODE="debug"
 fi
 
-echo "archiving use mode: $MODE"
 
 #工作目录，工程根目录
 WORKING_DIRECTORY=$(pwd)
 # 打包文件根目录
-OUTPUT_DIRECTORY="$WORKING_DIRECTORY/build/ios"
+OUTPUT_DIRECTORY="$WORKING_DIRECTORY/build/app/outputs"
 #xcode工作空间
 WORKSPACE_FILE="$WORKING_DIRECTORY/ios/Runner.xcworkspace"
 #生成的打包文件
@@ -23,15 +22,37 @@ EXPORT_OPTIONS_FILE="$WORKING_DIRECTORY/scripts/supports/ExportOptions.plist"
 
 rm -rf "$OUTPUT_DIRECTORY"
 
-#flutter build ios --release
-#flutter build ios --release --dart-define=DART_DEFINE_APP_ENV=preRelease
-flutter build ios --release --dart-define=DART_DEFINE_APP_ENV="$MODE"
+FLAVOR="develop"
+case $MODE in
+  "preRelease")
+  FLAVOR="staging"
+    ;;
+  "release")
+  FLAVOR="production"
+    ;;
+esac
+
+XCONFIGURATION="Release-develop"
+case $MODE in
+  "preRelease")
+  XCONFIGURATION="Release-staging"
+    ;;
+  "release")
+  XCONFIGURATION="Release-production"
+    ;;
+esac
+
+
+echo "running env =》 DART_DEFINE_APP_ENV: $MODE, configuration: $XCONFIGURATION, scheme: $FLAVOR"
+
+# ios 打包固定使用 release编译flutter，避免无法debug的包无法打开
+flutter build ios --release --dart-define=DART_DEFINE_APP_ENV="$MODE" --flavor $FLAVOR
 
 xcodebuild -verbose \
  -workspace "$WORKSPACE_FILE" \
- -scheme Runner archive \
+ -scheme $FLAVOR archive \
  -sdk iphoneos \
- -configuration Release \
+ -configuration $XCONFIGURATION \
  -archivePath "$ARCHIVE_FILE"
 xcodebuild -exportArchive \
  -archivePath "$ARCHIVE_FILE.xcarchive" \

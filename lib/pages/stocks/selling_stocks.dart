@@ -176,6 +176,9 @@ class _SellingStockPageState extends State<SellingStockPage>
         _summaryWidgetKey.currentContext?.findRenderObject() as RenderBox;
     final offset = renderBox.localToGlobal(Offset.zero);
     _overlay = AppOverlay(
+      onBackgroundTap: () {
+        _checkIfNeedsDismissOverlay();
+      },
       insets: EdgeInsets.only(top: offset.dy),
       builder: (BuildContext context) {
         return SteamInventoryFilter(
@@ -211,11 +214,10 @@ class _SellingStockPageState extends State<SellingStockPage>
         appBar: widget.enableNavigationBar
             ? widget.buildAppbar(context, S.current.selling)
             : null,
-        backgroundColor: AppColors.appBackground,
+        backgroundColor: Colors.white,
         body: Column(
           children: [
             Container(
-              color: AppColors.colorFFF,
               height: Dimens.toolbarHeight,
               child: Row(
                 children: [
@@ -353,6 +355,9 @@ class _SellingStockPageState extends State<SellingStockPage>
     SellingInventory item = _model.list[index];
     return SteamStockSelectable(
       data: item,
+
+      /// 正在售卖的都是可用的
+      usable: true,
       enableSellingMarker: false,
       initValue: _pocket.include(item),
       onValueChange: (value) {

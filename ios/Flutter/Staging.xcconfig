@@ -1,0 +1,10 @@
+#include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.debug-staging.xcconfig"
+#include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.profile-staging.xcconfig"
+#include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.release-staging.xcconfig"
+#include "Release.xcconfig"
+
+PRODUCT_BUNDLE_NAME = $(inherited) PPE
+
+CODE_SIGN_ENTITLEMENTS = Runner/RunnerStaging.entitlements
+
+FACEBOOK_DISPLAY_NAME = $(inherited) PPE

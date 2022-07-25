@@ -6,9 +6,20 @@ import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:flutter/material.dart';
 
+/// 渐变色（从左到右，由深变浅）
 const Gradient primaryGradient = LinearGradient(
   begin: Alignment.centerLeft,
   end: Alignment.centerRight,
+  colors: [
+    AppColors.primaryYellow,
+    AppColors.primaryAuxiliaryYellow,
+  ],
+);
+
+/// 渐变色（从下到上，由深变浅）
+const Gradient primaryVerticalGradient = LinearGradient(
+  begin: Alignment.bottomCenter,
+  end: Alignment.topCenter,
   colors: [
     AppColors.primaryYellow,
     AppColors.primaryAuxiliaryYellow,
@@ -46,17 +57,23 @@ Widget getPriceShowWidget(num? price, String currency) {
   return RichText(
     text: TextSpan(
       style: TextStyle(
-          fontSize: 18.customFit,
-          fontWeight: fontWeightBold,
-          letterSpacing: -0.5,
-          color: AppColors.primaryYellow),
+        fontSize: 22.customFit,
+        fontWeight: fontWeightBold,
+        letterSpacing: -0.5,
+        color: AppColors.primaryYellow,
+      ),
       children: [
         TextSpan(
-          text: currency.toCurrencySymbol(),
-        ),
+            text: currency.toCurrencySymbol(),
+            style: TextStyle(
+                letterSpacing: 4.0.customFit, fontFamily: 'DINCPrice')),
         TextSpan(
           text: '${price ?? 0}',
-          style: TextStyle(fontSize: 28.customFit, fontWeight: fontWeightBold),
+          style: TextStyle(
+              fontSize: 32.customFit,
+              fontWeight: fontWeightBold,
+              fontFamily: 'DINCPrice',
+              letterSpacing: 0.3),
         ),
       ],
     ),

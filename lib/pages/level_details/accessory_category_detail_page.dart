@@ -6,10 +6,11 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
+import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/events/buy_success_event.dart';
 import 'package:cs2go_app/events/market_not_exist_event.dart';
+import 'package:cs2go_app/events/zero_buy_will_pop.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
-import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -22,22 +23,31 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/level_details/widgets/accessory_selling_page.dart';
 import 'package:cs2go_app/pages/level_details/widgets/item_appearance.dart';
 import 'package:cs2go_app/pages/level_details/widgets/moreOptions.dart';
+import 'package:cs2go_app/pages/level_details/widgets/price_trend.dart';
 import 'package:cs2go_app/pages/level_details/widgets/transaction_history.dart';
 import 'package:cs2go_app/pages/level_details/widgets/want_to_buy.dart';
 import 'package:cs2go_app/pages/login/model/login_data.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/share_link_builder.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
+import 'package:cs2go_app/widgets/activity/zero_buy.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_controller.dart';
+import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
+import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
+import 'package:cs2go_app/widgets/getPriceShow.dart';
+import 'package:cs2go_app/widgets/share/share_button.dart';
+import 'package:cs2go_app/widgets/share/share_content.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:dio/dio.dart';
@@ -48,14 +58,31 @@ import 'package:intl/intl.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
+String AccessoryCategoryDetailPageMenuKeySell = "出售";
+String AccessoryCategoryDetailPageMenuKeyWant = "求购";
+String AccessoryCategoryDetailPageMenuKeyHistoricalTrend = "历史走势";
+String AccessoryCategoryDetailPageMenuKeyDealHistory = "成交历史";
+
 /// 饰品分类详情 - 推荐/商城 点击item后进入
 class AccessoryCategoryDetailPage extends StatefulWidget {
   // 品类唯一名称
   final String? marketHashName;
 
+  // 活动代码（可以适用于所有活动）
+  final String? activityCode;
+
+  // 应用内独享的零元购活动（需要配合活动代码使用）
+  final bool? zeroBuyActivity;
+
+  // 默认选中的菜单Tab
+  final String? defaultShowMenu;
+
   const AccessoryCategoryDetailPage({
     Key? key,
     @QueryParam("name") required this.marketHashName,
+    @QueryParam("activity_code") this.activityCode,
+    this.zeroBuyActivity,
+    @QueryParam("default_show_menu") this.defaultShowMenu,
   }) : super(key: key);
 
   @override
@@ -70,17 +97,46 @@ class _AccessoryCategoryDetailPageState
         BuyTransactionObserverMixin,
         SupplyTransactionObserverMixin,
         UserObserverMixin {
+  // 是否允许返回(0元购需要提示之后才可以返回)
+  bool allowPop = true;
+
+  // 活动代码（可以适用于所有活动）
+  String? _activityCode;
+
+  // 应用内独享的零元购活动（需要配合活动代码使用）
+  bool? _zeroBuyActivity;
+
+  // 判断当前页面的0元购活动是否有效
+  bool get zeroBuyActivityEffective => (_zeroBuyActivity == true &&
+      _activityCode != null &&
+      _activityCode!.isNotEmpty);
+
   // 用于页面数据异步初始化
   late Future<void>? _calculation;
 
   List<LowPriceOut>? appearanceList;
 
-  /// key用于打点上报
+  // 出售列表的Key（用于控制列表是否重建）
+  GlobalKey _sellingListKey = GlobalKey();
+
+  /// key用于打点上报(selectWant跟第二个标签求购绑定，切换顺序时，需要处理对应逻辑)
   final _tabContentList = [
-    {'key': '出售', 'name': S.current.commonBtnTitleSell},
-    {'key': '求购', 'name': S.current.commonBtnTitleWant},
-    // {'key': '历史走势', 'name': S.current.commonBtnTitleHistoricalTrend},
-    {'key': '成交历史', 'name': S.current.commonBtnTitleDealHistory},
+    {
+      'key': AccessoryCategoryDetailPageMenuKeySell,
+      'name': S.current.commonBtnTitleSell
+    },
+    {
+      'key': AccessoryCategoryDetailPageMenuKeyWant,
+      'name': S.current.commonBtnTitleWant
+    },
+    {
+      'key': AccessoryCategoryDetailPageMenuKeyHistoricalTrend,
+      'name': S.current.commonBtnTitleHistoricalTrend
+    },
+    {
+      'key': AccessoryCategoryDetailPageMenuKeyDealHistory,
+      'name': S.current.commonBtnTitleDealHistory
+    },
   ];
 
   // 磨损度数据
@@ -102,6 +158,13 @@ class _AccessoryCategoryDetailPageState
 
   @override
   onPaySuccess(BuySuccessEvent event) {
+    // 0元购活动，购买成功之后，清理当前页面信息
+    if (zeroBuyActivityEffective && _activityCode == event.activityCode) {
+      _activityCode = null;
+      _zeroBuyActivity = null;
+      allowPop = true;
+      _sellingListKey = GlobalKey();
+    }
     resetData(true);
   }
 
@@ -124,9 +187,42 @@ class _AccessoryCategoryDetailPageState
   void initState() {
     super.initState();
     marketHashName = widget.marketHashName ?? '';
+
+    // 0元购逻辑
+    _activityCode = widget.activityCode;
+    _zeroBuyActivity = widget.zeroBuyActivity;
+
+    // 0元购活动有效
+    if (zeroBuyActivityEffective) {
+      allowPop = false;
+    }
+
     resetData(false);
-    _tabController =
-        CustomTabController(vsync: this, length: _tabContentList.length);
+    initTabController();
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
+
+  void initTabController() {
+    // 处理默认选中的逻辑
+    int initialIndex = 0;
+    if (widget.defaultShowMenu != null) {
+      for (int i = 0; i < _tabContentList.length; i++) {
+        final value = _tabContentList[i];
+        if (value['key'] == widget.defaultShowMenu) {
+          initialIndex = i;
+          break;
+        }
+      }
+    }
+    _tabController = CustomTabController(
+        initialIndex: initialIndex,
+        vsync: this,
+        length: _tabContentList.length);
     _tabController.addListener(() {
       if (!_tabController.indexIsChanging) {
         final currentMenu = _tabContentList[_tabController.index];
@@ -134,12 +230,6 @@ class _AccessoryCategoryDetailPageState
             currentMenu['key'] as String);
       }
     });
-  }
-
-  @override
-  void dispose() {
-    _tabController.dispose();
-    super.dispose();
   }
 
   void resetData(bool needSetState) {
@@ -207,6 +297,16 @@ class _AccessoryCategoryDetailPageState
               );
             },
           ),
+        ShareButton(
+          provider: () {
+            return ShareContent(
+              title: detailItem?.marketHashName,
+              url: ShareLinkBuilder.buildMarketCategoryLink(
+                detailItem?.marketHashName ?? "",
+              ),
+            );
+          },
+        ),
         MoreOptions(marketHashName: marketHashName),
       ],
     );
@@ -238,9 +338,49 @@ class _AccessoryCategoryDetailPageState
             body = _buildContentDetail(context);
           }
         }
-        return Scaffold(
-          backgroundColor: AppColors.fromHex('#F6F7FA'),
-          body: body,
+        return WillPopScope(
+          onWillPop: () {
+            if (!allowPop) {
+              // 通知在售列表关闭引导视图
+              eventBusUtil.emit(ZeroBuyWillPopEvent());
+              // 给出放弃0元购活动的提示
+              AppDialog<DialogPopValue?>(
+                title: S.current.tips,
+                contentWidgets: [
+                  Center(
+                    child: Text(
+                      S.current.tipsZeroBuyActivityGiveUp,
+                      textAlign: TextAlign.center,
+                    ),
+                  )
+                ],
+                actions: [
+                  AppDialogAction.cancel(
+                    title: S.current.commonBtnTitleCancel,
+                    onTap: () {
+                      AppDialog.dismiss(context, DialogPopValueCancel());
+                    },
+                  ),
+                  AppDialogAction.confirm(
+                    title: S.current.giveUp,
+                    onTap: () {
+                      AppDialog.dismiss(context, DialogPopValueOk());
+                      allowPop = true;
+                      // 执行放弃操作
+                      ZeroBuy.waiveBuyExperience();
+                      context.router.pop();
+                    },
+                  ),
+                ],
+              ).present(context).then((value) {});
+            }
+            // true 当前路由出栈退出
+            return Future.value(allowPop);
+          },
+          child: Scaffold(
+            backgroundColor: AppColors.fromHex('#F6F7FA'),
+            body: body,
+          ),
         );
       },
     );
@@ -395,31 +535,65 @@ class _AccessoryCategoryDetailPageState
                         fontWeight: fontWeightBold,
                       ),
                     ),
-                    // Gaps.vGap10,
-                    RichText(
-                      text: TextSpan(
-                        text: S.current.referencePrice,
-                        style: TextStyle(
-                          color: AppColors.grayText,
-                          fontSize: 22.customFit,
+                    // 防止超出
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: GestureDetector(
+                        child: Row(
+                          children: [
+                            IconFont(
+                              IconNames.icon_steam_1,
+                              size: 12,
+                              color: '#656B70',
+                            ),
+                            Gaps.hGap4,
+                            Text(
+                              S.current.referencePrice,
+                              style: TextStyle(
+                                color: AppColors.grayText,
+                                fontSize: 24.customFit,
+                              ),
+                            ),
+                            GetPriceShowWidget(
+                              price: detailItem?.localSteamPrice,
+                              priceSize: 24,
+                              currency: detailItem!.currencyLocal,
+                              currencySize: 24,
+                            ),
+                            Text(
+                              '（',
+                              style: TextStyle(
+                                  color: AppColors.grayText,
+                                  fontSize: 20.customFit),
+                            ),
+                            GetPriceShowWidget(
+                              color: AppColors.grayText,
+                              price: detailItem?.steamPrice,
+                              priceSize: 20,
+                              currency: detailItem!.currency,
+                              currencySize: 20,
+                              fontFamily: null,
+                              fontWeight: null,
+                            ),
+                            Text(
+                              '）',
+                              style: TextStyle(
+                                  color: AppColors.grayText,
+                                  fontSize: 20.customFit),
+                            ),
+                          ],
                         ),
-                        children: <TextSpan>[
-                          TextSpan(
-                            text: detailItem?.currencyLocal.toCurrencySymbol(),
-                            style: TextStyle(
-                              color: AppColors.primaryYellow,
-                              fontSize: 18.customFit,
+                        onTap: () {
+                          final url =
+                              "https://steamcommunity.com/market/listings/730/${Uri.encodeFull(marketHashName)}";
+                          NavigatorUtils.push(
+                            context,
+                            BrowserPageRoute(
+                              title: S.current.steamMarket,
+                              url: url,
                             ),
-                          ),
-                          TextSpan(
-                            text: detailItem?.localReferencePrice
-                                    .toStringAsFixed(2) ??
-                                '-',
-                            style: const TextStyle(
-                              color: AppColors.primaryYellow,
-                            ),
-                          ),
-                        ],
+                          );
+                        },
                       ),
                     )
                   ],
@@ -527,11 +701,14 @@ class _AccessoryCategoryDetailPageState
       controller: _tabController,
       children: [
         AccessorySellingPage(
+          key: _sellingListKey,
           marketHashName: marketHashName,
+          activityCode: _activityCode,
+          zeroBuyActivity: _zeroBuyActivity,
           needFilter: detailItem?.isFilter ?? true,
         ),
         WantToBuy(marketHashName: marketHashName),
-        // const StockChartExample(),
+        PriceTrend(marketHashName: marketHashName),
         TransactionHistory(marketHashName: detailItem!.marketHashName),
       ],
     );
@@ -596,6 +773,11 @@ class _AccessoryCategoryDetailPageState
           overallFollowClassIdsModel.uploadClassCollectState(
               marketHashName, flag);
           EventTrackerSelling.spuCollect(marketHashName, flag);
+          if (flag) {
+            toastInfo(S.current.webCollectionSuccess);
+          } else {
+            toastInfo(S.current.webCancelCollection);
+          }
         }
       } else {
         final showMsg = resp.data?.msg;

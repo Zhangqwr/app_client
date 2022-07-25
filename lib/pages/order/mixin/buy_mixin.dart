@@ -43,7 +43,12 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
   }
 
   /// 购买DQF物品
-  buyDQFMarket(String marketHashName, double price, String currency) async {
+  buyDQFMarket(
+      {required String marketHashName,
+      required String asset,
+      required double price,
+      required String currency,
+      String? activityCode}) async {
     /// 购买权限
     final haveBuyPermission = await _checkIfHaveBuyPermission();
     if (!haveBuyPermission) {
@@ -65,8 +70,12 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     }
 
     /// 创建订单
-    final orderId =
-        await _createDQFOrder(marketHashName, price, payArgs.channelId);
+    final orderId = await _createDQFOrder(
+        marketHashName: marketHashName,
+        asset: asset,
+        price: price,
+        paymentChannelId: payArgs.channelId,
+        activityCode: activityCode);
     if (orderId == null) {
       return;
     }
@@ -83,6 +92,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       eventBusUtil.emit(BuySuccessEvent(
         isDQF: true,
         marketHashName: marketHashName,
+        activityCode: activityCode,
         orderId: orderIdStr,
       ));
       await presentDQFBuySuccessDialog(context);
@@ -142,27 +152,25 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
 
     /// 发送报价流程。
     /// 无论是否需要客户端发送报价，都显示弹窗。
+    final sendTradeOffer = await _confirmSendTradeOffer();
+    if (sendTradeOffer == false) {
+      return true;
+    }
+
+    /// 发送报价成功？
     final success = await sendTradeOfferForOrder(orderId);
     if (success) {
-      context.router.replaceNamed(BuyOrderPage.routeName);
+      final revealOrder = await _promptSendTradeOfferSuccess();
+      if (revealOrder == true) {
+        context.router.replaceNamed(BuyOrderPage.routeName);
+      }
     }
     return success;
   }
 
   /// 发送报价
   /// 返回是否处理成功发起报价。若出错，会进行对应处理
-  Future<bool> sendTradeOfferForOrder(String orderId,
-      [bool needsConfirmDialog = true]) async {
-    /// 提示发送报价
-    if (needsConfirmDialog) {
-      final send = await presentPaySuccessDialog(context);
-
-      /// 用户选择不发送报价，按成功处理
-      if (send == null || send == false) {
-        return true;
-      }
-    }
-
+  Future<bool> sendTradeOfferForOrder(String orderId) async {
     /// 开始发送报价流程
     context.showLoading();
 
@@ -195,7 +203,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
           context, S.current.sendTradeOfferFailedRetryOrNot);
       if (retry == true) {
         /// 重试不在提示是否发送报价
-        return sendTradeOfferForOrder(orderId, false);
+        return sendTradeOfferForOrder(orderId);
       }
 
       /// 之前提示了是否重试的弹窗，这里不在提示失败
@@ -205,7 +213,6 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     /// 服务器返回不需要客户端发送报价，直接提示成功
     if (!needsSendTradeOffer) {
       context.hideLoading();
-      await _promptSendTradeOfferSuccess();
       return true;
     }
 
@@ -244,7 +251,6 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       );
       context.hideLoading();
       if (success) {
-        await _promptSendTradeOfferSuccess();
         return true;
       }
       await _promptSendTradeOfferFailed();
@@ -303,10 +309,16 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     return false;
   }
 
+  /// 请求用户授权发送报价。true代表发送报价
+  Future<bool> _confirmSendTradeOffer() async {
+    final send = await presentPaySuccessDialog(context);
+    return send == true;
+  }
+
   /// 弹窗发送报价成功的弹窗。
   /// 返回是否已经处理了路由。
-  Future<bool> _promptSendTradeOfferSuccess() async {
-    await presentSendOfferSuccessDialog(
+  Future<bool?> _promptSendTradeOfferSuccess() async {
+    return presentSendOfferSuccessDialog(
       context,
       onConfirm: () {
         /// 关闭当前弹窗
@@ -317,9 +329,6 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
         AppDialog.dismiss(context);
       },
     );
-
-    /// 不处理路由，交给调用者
-    return false;
   }
 
   /// 处理发送报价失败。
@@ -396,15 +405,20 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
 
   /// 创建订单。返回order id
   Future<String?> _createDQFOrder(
-      String marketHashName, double price, int paymentChannelId) async {
+      {required String marketHashName,
+      required String asset,
+      required double price,
+      required int paymentChannelId,
+      String? activityCode}) async {
     context.showLoading();
     try {
       final buyResp =
-          await BaseNetWork.instance.openapiLongTime.getMarketApi().dQFBuy(
-        dQFBuy: DQFBuy((i) {
+          await BaseNetWork.instance.openapiLongTime.getMarketApi().dQFBuyV2(
+        dQFBuyV2: DQFBuyV2((i) {
           i.price = price.toString();
           i.marketHashName = marketHashName;
-          i.paymentChannelId = paymentChannelId;
+          i.marketId = asset;
+          i.activityCode = activityCode;
         }),
       );
       context.hideLoading();
@@ -565,7 +579,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             channels: paymentResp.data!.data!.toList(),
           );
         },
-        height: 450,
+        height: 400,
       ).present(context);
     } catch (_) {
       context.hideLoading();

@@ -18,7 +18,6 @@ import 'package:cs2go_app/utils/utils.dart';
 import 'package:cs2go_app/widgets/button/button.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
-import 'package:cs2go_app/widgets/text_field/price_text_field.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:decimal/decimal.dart';
 import 'package:dio/dio.dart';
@@ -51,20 +50,23 @@ class _WithdrawFormState extends State<WithdrawForm> {
 
   bool validateForm() {
     bool rs = false;
-
-    /// 验证提现金额和收款账号
-    rs = _amountController.text.isNotEmpty &&
-        Decimal.parse(_amountController.text).compareTo(Decimal.zero) > 0 &&
-        userModel.user!.bankCardNumber != null &&
-        Decimal.parse(_amountController.text).compareTo(
-                Decimal.parse(ConfigStore.instance.withdrawMinAmountString)) >=
-            0 &&
-        Decimal.parse(_amountController.text).compareTo(
-                Decimal.parse(ConfigStore.instance.withdrawMaxAmountString)) <=
-            0 &&
-        Decimal.parse(userModel.cashBalance)
-                .compareTo(Decimal.parse(_amountController.text)) >=
-            0;
+    try {
+      /// 验证提现金额和收款账号
+      rs = _amountController.text.isNotEmpty &&
+          Decimal.parse(_amountController.text).compareTo(Decimal.zero) > 0 &&
+          userModel.user!.bankCardNumber != null &&
+          Decimal.parse(_amountController.text).compareTo(Decimal.parse(
+                  ConfigStore.instance.withdrawMinAmountString)) >=
+              0 &&
+          Decimal.parse(_amountController.text).compareTo(Decimal.parse(
+                  ConfigStore.instance.withdrawMaxAmountString)) <=
+              0 &&
+          Decimal.parse(userModel.cashBalance)
+                  .compareTo(Decimal.parse(_amountController.text)) >=
+              0;
+    } catch (e) {
+      return false;
+    }
     return rs;
   }
 
@@ -107,7 +109,8 @@ class _WithdrawFormState extends State<WithdrawForm> {
 
   Widget buildBankCard(BuildContext context, List<Bank> bankList) {
     Bank? currentBank;
-    if (userModel.user!.bankCardNumber != null) {
+    if (userModel.user!.bankCardNumber != null &&
+        (userModel.user?.bankId ?? 0) > 0) {
       for (var element in bankList) {
         if (element.id == userModel.user!.bankId) {
           currentBank = element;
@@ -196,37 +199,45 @@ class _WithdrawFormState extends State<WithdrawForm> {
     if (moneyStr == null || moneyStr.isEmpty) {
       return "0.00";
     }
-    Decimal money = Decimal.parse(moneyStr);
-    Decimal fee = Decimal.parse(feeStr);
-    if ((money - fee).compareTo(Decimal.parse("0.00")) < 0) {
+    try {
+      Decimal money = Decimal.parse(moneyStr);
+      Decimal fee = Decimal.parse(feeStr);
+      if ((money - fee).compareTo(Decimal.parse("0.00")) < 0) {
+        return "0.00";
+      }
+      return (money - fee).toString();
+    } catch (e) {
       return "0.00";
     }
-    return (money - fee).toString();
   }
 
   String calServiceFee(String? moneyStr, Decimal rate) {
     if (moneyStr == null || moneyStr.isEmpty) {
       return "0";
     }
-    Decimal money = Decimal.parse(moneyStr);
-    Decimal fee = money * rate;
-    if (fee < withdrawMinFee) {
-      fee = withdrawMinFee;
-    }
-
-    /// 精度处理：保留0位小数，第1位小数之后大于0则第个位小数+1
-    int dotIndex = fee.toString().lastIndexOf(".");
-    if (dotIndex >= 0) {
-      String fee1 = fee.toString().substring(0, dotIndex);
-      if ((Decimal.parse(fee.toString()) - Decimal.parse(fee1))
-              .compareTo(Decimal.zero) >
-          0) {
-        fee = Decimal.parse(fee1) + Decimal.parse("1");
+    try {
+      Decimal money = Decimal.parse(moneyStr);
+      Decimal fee = money * rate;
+      if (fee < withdrawMinFee) {
+        fee = withdrawMinFee;
       }
-    }
 
-    String feeStr = fee.toStringAsFixed(0);
-    return feeStr;
+      /// 精度处理：保留0位小数，第1位小数之后大于0则第个位小数+1
+      int dotIndex = fee.toString().lastIndexOf(".");
+      if (dotIndex >= 0) {
+        String fee1 = fee.toString().substring(0, dotIndex);
+        if ((Decimal.parse(fee.toString()) - Decimal.parse(fee1))
+                .compareTo(Decimal.zero) >
+            0) {
+          fee = Decimal.parse(fee1) + Decimal.parse("1");
+        }
+      }
+
+      String feeStr = fee.toStringAsFixed(0);
+      return feeStr;
+    } catch (e) {
+      return "0";
+    }
   }
 
   @override
@@ -249,46 +260,27 @@ class _WithdrawFormState extends State<WithdrawForm> {
             ),
             right: Row(children: [
               Flexible(
-                  flex: 6,
-                  fit: FlexFit.tight,
-                  child: PriceTextField(
-                      min: "0.00",
-                      max: Decimal.parse(userModel.cashBalance).compareTo(
-                                  Decimal.parse(ConfigStore
-                                      .instance.withdrawMaxAmountString)) <
-                              0
-                          ? userModel.cashBalance
-                          : ConfigStore.instance.withdrawMaxAmount
-                              .toStringAsFixed(0),
-                      editingController: _amountController,
-                      keepEmptyValue: true,
-                      builder: (
-                        BuildContext context,
-                        TextEditingController? editingController,
-                        TextInputType keyboardType,
-                        List<TextInputFormatter> inputFormatters,
-                        FocusNode focusNode,
-                      ) {
-                        return TextField(
-                          controller: editingController,
-                          inputFormatters: inputFormatters,
-                          focusNode: focusNode,
-                          keyboardType: const TextInputType.numberWithOptions(
-                              signed: false, decimal: false),
-                          style: const TextStyle(
-                            color: AppColors.primaryYellow,
-                            fontSize: 15,
-                          ),
-                          decoration: InputDecoration(
-                            hintText: S.current.maxWithdraw +
-                                userModel.cashBalance
-                                    .toString()
-                                    .insertSymbolAtStart(),
-                            hintMaxLines: 1,
-                            border: InputBorder.none,
-                          ),
-                        );
-                      })),
+                flex: 6,
+                fit: FlexFit.tight,
+                child: TextField(
+                  controller: _amountController,
+                  inputFormatters: [LengthLimitingTextInputFormatter(5)],
+                  keyboardType: const TextInputType.numberWithOptions(
+                    signed: false,
+                    decimal: false,
+                  ),
+                  style: const TextStyle(
+                    color: AppColors.primaryYellow,
+                    fontSize: 15,
+                  ),
+                  decoration: InputDecoration(
+                    hintText: S.current.maxWithdraw +
+                        userModel.cashBalance.toString().insertSymbolAtStart(),
+                    hintMaxLines: 1,
+                    border: InputBorder.none,
+                  ),
+                ),
+              ),
               Flexible(
                 flex: 2,
                 fit: FlexFit.tight,
@@ -304,7 +296,8 @@ class _WithdrawFormState extends State<WithdrawForm> {
                                 Decimal.parse(ConfigStore
                                     .instance.withdrawMaxAmountString)) <=
                             0) {
-                      _amountController.text = userModel.cashBalance;
+                      _amountController.text =
+                          userModel.cashBalance.split(".")[0];
                     } else {
                       toastInfo(S.current.cashBalanceOutRange);
                     }

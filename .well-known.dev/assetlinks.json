@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.cs2go.dev",
+      "sha256_cert_fingerprints": [
+        "7A:C1:28:79:E6:21:3C:0D:16:4F:AB:89:B0:57:B5:AE:27:37:30:1B:1D:F9:CC:BC:16:C5:76:9E:87:56:F8:D3"
+      ]
+    }
+  }
+]

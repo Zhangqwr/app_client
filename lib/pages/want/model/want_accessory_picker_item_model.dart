@@ -32,6 +32,10 @@ class WantAccessoryPickerItemModel
   @override
   String? get rarityColorStr => base.rarityColor;
 
+  /// 改名信息
+  @override
+  String? get nameFlag => null;
+
   @override
   double get abrasion => 0;
 
@@ -58,4 +62,7 @@ class WantAccessoryPickerItemModel
 
   @override
   bool get unavailable => base.tradable == 0 || base.marketable == 0;
+
+  @override
+  String? get assetsId => null;
 }

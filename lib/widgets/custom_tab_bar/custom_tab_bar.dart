@@ -50,9 +50,9 @@ class CustomTabBar extends TabBar {
           indicatorPadding: indicatorPadding,
           indicator: indicator ??
               const CustomUnderlineTabIndicator(
-                  insets: EdgeInsets.only(bottom: 18)),
+                  indicatorWidth: 26, insets: EdgeInsets.only(bottom: 0)),
           indicatorSize: indicatorSize,
-          labelColor: labelColor ?? AppColors.fromHex("#000000"),
+          labelColor: labelColor ?? AppColors.color000,
           labelStyle: labelStyle ??
               TextStyle(fontSize: 28.customFit, fontWeight: fontWeightBold),
           labelPadding: labelPadding,

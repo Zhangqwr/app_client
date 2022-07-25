@@ -1,45 +1,42 @@
-import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/pages/browser/message_handler/page_switcher.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
+import 'package:cs2go_app/widgets/swiper_custom_pagination.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_swiper/flutter_swiper.dart';
-import 'package:flutter_swiper/flutter_swiper.dart' as swiper_ui;
-import 'package:openapi/openapi.dart' as swiper_model;
-
-typedef SuggestionMarketListCallback = Function();
+import 'package:card_swiper/card_swiper.dart' as swiper_ui;
+import 'package:openapi/openapi.dart' as openapi;
 
 /// 首页轮播图
-class SwiperPage extends StatefulWidget {
+class SwiperPage extends StatelessWidget {
+  final List<openapi.Swiper> data;
+
   const SwiperPage({Key? key, required this.data}) : super(key: key);
 
-  final List<swiper_model.Swiper> data;
-
-  @override
-  State<SwiperPage> createState() => _SwiperPageState();
-}
-
-class _SwiperPageState extends State<SwiperPage> {
-  @override
-  void initState() {
-    super.initState();
-  }
-
-  @override
-  void dispose() {
-    super.dispose();
-  }
+  bool get singleItem => data.length == 1;
 
   @override
   Widget build(BuildContext context) {
     return AspectRatio(
       aspectRatio: 375.0 / 160.0,
       child: swiper_ui.Swiper(
-        autoplayDelay: 5000,
-        itemBuilder: (BuildContext context, int index) {
+        autoplay: singleItem ? false : true,
+        loop: singleItem ? false : true,
+        itemCount: data.length,
+        pagination: singleItem
+            ? null
+            : const swiper_ui.SwiperPagination(
+                margin: EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 5.0),
+                builder: CustomSwiperPaginationBuilder(
+                    color: Colors.white30,
+                    activeColor: Colors.white,
+                    space: 5,
+                    itemWidth: 4.0,
+                    itemHeight: 4.0,
+                    activeItemWidth: 16.0)),
+        itemBuilder: (context, index) {
           return Container(
             margin: const EdgeInsets.only(
               left: Dimens.gap15,
@@ -51,43 +48,16 @@ class _SwiperPageState extends State<SwiperPage> {
               ),
             ),
             child: NetImage(
-              url: widget.data[index].imageUrl,
+              url: data[index].imageUrl,
               placeholder: Assets.images.home.swiperPascalCase.toImageProvider,
               corner: 6,
               fit: BoxFit.cover,
             ),
           );
         },
-        itemCount: widget.data.length,
-        autoplay: true,
-        pagination: const SwiperPagination(
-          margin: EdgeInsets.all(5.0),
-          builder: DotSwiperPaginationBuilder(
-            color: Color(0x66000000),
-            activeColor: AppColors.primaryYellow,
-            space: 8,
-            size: 4,
-            activeSize: 6,
-          ),
-        ),
-        // viewportFraction: 0.8,
-        // scale: 0.9,
         onTap: (index) {
-          // NavigatorUtils.push(
-          //   context,
-          //   BrowserPageRoute(
-          //     url: 'http://192.168.1.101:4399/activity/luck-draw',
-          //   ),
-          // );
-          // return;
-          // context.router.push(SteamApiKeyPageRoute());
-          // SteamUtils.gotoSteamLogin(context);
-          // return;
           EventTrackerHome.clickHomeBanner(index);
-          // windowOpen 跳转外部链接
-          // 单纯的http或者https  跳转app内部webView
-          // /开够的跳转app内部页面
-          final urlLink = widget.data[index].jumpTo;
+          final urlLink = data[index].jumpTo;
           if (urlLink == null || urlLink == "null") {
             return;
           }

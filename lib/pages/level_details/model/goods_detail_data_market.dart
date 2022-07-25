@@ -5,6 +5,7 @@ import 'package:openapi/openapi.dart';
 /// 在架的物品详情
 class GoodsDetailDataMarket with GoodsDetailData {
   final Market base;
+
   GoodsDetailDataMarket(this.base);
 
   @override
@@ -24,7 +25,7 @@ class GoodsDetailDataMarket with GoodsDetailData {
       base.exteriorValue != null ? base.exteriorValue!.toDouble() : null;
 
   @override
-  String? get fraudWarnings => base.fraudWarnings;
+  String? get nameFlag => base.nameFlag;
 
   @override
   bool get hadSticker => base.stickerJson.isNotEmpty;
@@ -56,6 +57,9 @@ class GoodsDetailDataMarket with GoodsDetailData {
 
   @override
   num? get price => base.sellPrice;
+
+  @override
+  String get currencyLocal => base.currencyLocal;
 
   @override
   String get currency => base.currencyLocal;

@@ -14,6 +14,7 @@ class SellPriceFilter extends StatefulWidget {
 
 class _SellPriceFilterState extends State<SellPriceFilter> {
   int? value = 0;
+
   @override
   void initState() {
     super.initState();

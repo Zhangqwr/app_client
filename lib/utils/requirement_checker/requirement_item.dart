@@ -22,6 +22,9 @@ enum RequirementItem {
   /// steam库存是否公开
   steamInventoryPublic,
 
+  /// steam的三大信息
+  steamAllInfo,
+
   /// steam cookie是否处于有效期
   steamCookie,
 
@@ -51,6 +54,9 @@ enum RequirementItem {
 
   /// 店铺是否离线。⚠️ 通过接口验证
   shopOffline,
+
+  /// 在售的数量buffer
+  shopSellingBuffer,
 
   /// 钱包余额
   balance,

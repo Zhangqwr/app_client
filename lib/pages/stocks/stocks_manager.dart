@@ -68,7 +68,7 @@ class _StocksManagerPageState extends State<StocksManagerPage>
           buildAppBarActionBtnMessage(context),
         ],
       ),
-      backgroundColor: AppColors.appBackground,
+      backgroundColor: AppColors.mainContentBackground,
       body: TabBarView(
         children: StocksManagerPageTab.values.map(_pageMapper).toList(),
         controller: _tabController,

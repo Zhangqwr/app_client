@@ -113,9 +113,10 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      buildNameText(text: data.name ?? ""),
+                      buildNameText(text: data.name ?? "", opacity: 1.0),
                       RichTextBuilder.build(
-                          '${S.current.referencePrice}{${data.price.toStringAsFixed(2).insertSymbolAtStart()}}'),
+                        '${S.current.referencePrice}{${data.price.toStringAsFixed(2).insertSymbolAtStart()}}',
+                      ),
                     ],
                   ),
                 )
@@ -168,7 +169,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                   filled: true,
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: Dimens.gap15,
-                    vertical: 10,
+                    vertical: 12,
                   ),
                   fillColor: AppColors.textFieldBackground,
                   enabledBorder: _outlineInputBorder,
@@ -177,11 +178,11 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                   errorBorder: _outlineInputBorder,
                   focusedErrorBorder: _outlineInputBorder,
                   hintText: S.of(context).hintTextInputPrice,
-                  hintStyle: const TextStyle(fontSize: 11),
+                  hintStyle: const TextStyle(fontSize: 15),
                   border: InputBorder.none,
                 ),
                 style: const TextStyle(
-                  fontSize: 11,
+                  fontSize: 14,
                   color: AppColors.primaryYellow,
                 ),
                 textAlign: TextAlign.center,

@@ -85,6 +85,10 @@ class MarketListItemModel implements AccessoryCoverData {
     return base.rarityColor;
   }
 
+  /// 改名信息
+  @override
+  String? get nameFlag => null;
+
   /// 类别文字
   @override
   String? get qualityStr {

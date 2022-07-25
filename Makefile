@@ -1,4 +1,4 @@
-.PHONY: api gen watch format icon build intl symbol staging release
+.PHONY: api gen watch format icon build intl symbol staging release firebase
 
 # 更新openapi
 api:
@@ -36,23 +36,23 @@ build_ios_ppe:
 build_android_ppe:
 	flutter build appbundle --dart-define=DART_DEFINE_APP_ENV=preRelease
 
-symbol:
-	flutter packages pub run sentry_dart_plugin
 
-# 发布测试包
+# 发布 测试环境 测试包
+develop:
+	flutter clean
+	./scripts/release-ios.sh debug
+	./scripts/upload-pgyer.sh ./build/app/outputs/ipa/app_client.ipa
+	./scripts/release-android.sh debug
+	./scripts/upload-pgyer.sh ./build/app/outputs/flutter-apk/app-develop-debug.apk
+
+# 发布 预上线环境 测试包
 staging:
-	./scripts/release-ios.sh
+	flutter clean
+	./scripts/release-ios.sh preRelease
+	./scripts/release-android.sh preRelease
 
-	./scripts/upload-pgyer.sh /Users/stormyang/Code/topgamers/cs2go-app/build/ios/ipa/app_client.ipa
-
-	flutter pub get
-	flutter packages pub run sentry_dart_plugin
-
-# 发布测试包
+# 发布 正式环境 测试包
 release:
+	flutter clean
 	./scripts/release-ios.sh release
-
-	./scripts/upload-pgyer.sh /Users/stormyang/Code/topgamers/cs2go-app/build/ios/ipa/app_client.ipa
-
-	flutter pub get
-	flutter packages pub run sentry_dart_plugin
+	./scripts/release-android.sh release

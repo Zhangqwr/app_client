@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 
 /// 订单详情页面
 class OrderDetailPage extends StatelessWidget with AppbarBuilder {
-  static const String routeName = "orders/:id";
+  static const String routeName = "/orders/:id";
 
   const OrderDetailPage({
     Key? key,

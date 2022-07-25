@@ -8,6 +8,8 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/env_config.dart';
+import 'package:cs2go_app/events/buy_success_event.dart';
+import 'package:cs2go_app/events/market_not_exist_event.dart';
 import 'package:cs2go_app/events/modify_price_event.dart';
 import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
@@ -15,6 +17,7 @@ import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/mixins/buy_transaction_observer_mixin.dart';
 import 'package:cs2go_app/models/error_custom_init.dart';
 import 'package:cs2go_app/models/follow_market_ids_model.dart';
 import 'package:cs2go_app/models/model_extension/extension_seller.dart';
@@ -30,6 +33,7 @@ import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/share_link_builder.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_context.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
@@ -37,6 +41,9 @@ import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
+import 'package:cs2go_app/widgets/share/share_button.dart';
+import 'package:cs2go_app/widgets/share/share_content.dart';
+import 'package:cs2go_app/widgets/skeleton/skeleton_accessory_detail.dart';
 import 'package:cs2go_app/widgets/slivers.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
@@ -96,7 +103,8 @@ class SecondaryDetails extends StatefulWidget {
   State<SecondaryDetails> createState() => _SecondaryDetailsState();
 }
 
-class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
+class _SecondaryDetailsState extends State<SecondaryDetails>
+    with BuyMixin, BuyTransactionObserverMixin {
   // 用于页面数据异步初始化
   late Future<void>? _calculation;
 
@@ -130,6 +138,16 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
   void dispose() {
     super.dispose();
     changeStream.cancel();
+  }
+
+  @override
+  onPayItemNotFound(MarketNotExistEvent event) {
+    context.router.pop();
+  }
+
+  @override
+  onPaySuccess(BuySuccessEvent event) {
+    context.router.pop();
   }
 
   Future<void> _initPageData() async {
@@ -178,6 +196,11 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
           if (result != null && result.id > 0) {
             initDataSuc = true;
             model = GoodsDetailDataSteamInventory(result);
+
+            /// 解析状态：0-未解析 1-3d解析中 2-3d解析完成 3-2d解析中 4-2d解析完成 5-全部解析完成
+            if (model.viewStatus == 1) {
+              resolveAccept = S.current.parsingOngoing;
+            }
           } else {
             throw ErrorCustomInit(S.current.invalidGoods);
           }
@@ -257,7 +280,24 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                             fontWeight: fontWeightMedium),
                       )),
                     ),
-                  )
+                  ),
+                ShareButton(
+                  theme: ShareButtonTheme.dark,
+                  rightPadding: 16,
+                  provider: () {
+                    return ShareContent(
+                      title: model.marketHashName,
+                      url: widget.appAsset != null
+                          ? ShareLinkBuilder.buildMarketAppAssetLink(
+                              widget.appAsset!,
+                            )
+                          : widget.steamAppAsset != null
+                              ? ShareLinkBuilder.buildMarketSteamAssetItemLink(
+                                  widget.steamAppAsset!)
+                              : '',
+                    );
+                  },
+                ),
               ],
             ),
             body: FutureBuilder(
@@ -265,9 +305,10 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
               builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
                 if (snapshot.connectionState == ConnectionState.none ||
                     snapshot.connectionState == ConnectionState.waiting) {
-                  return showPlaceholderLoading(
-                    context: context,
-                  );
+                  // return showPlaceholderLoading(
+                  //   context: context,
+                  // );
+                  return SkeletonAccessoryDetail();
                 } else {
                   if (snapshot.hasError) {
                     if (snapshot.error is ErrorCustomInit) {
@@ -459,28 +500,6 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
               }
             },
           ),
-          if (model.viewUvUrl == 'ing')
-            Positioned(
-              top: 8,
-              left: 8,
-              child: GestureDetector(
-                onTap: () async {
-                  //
-                },
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: AppColors.fromHex('#000000', alpha: 0.5),
-                    borderRadius: const BorderRadius.all(Radius.circular(2)),
-                  ),
-                  padding:
-                      const EdgeInsets.symmetric(vertical: 4, horizontal: 15),
-                  child: Text(
-                    S.current.decoding2D3D,
-                    style: const TextStyle(fontSize: 11, color: Colors.white),
-                  ),
-                ),
-              ),
-            ),
           // 屏蔽解析功能
           if (model.exteriorValue != null &&
               model.viewObjUrl == null &&
@@ -490,6 +509,11 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
               left: 8,
               child: GestureDetector(
                 onTap: () async {
+                  /// 解析状态：0-未解析 1-3d解析中 2-3d解析完成 3-2d解析中 4-2d解析完成 5-全部解析完成
+                  if (model.viewStatus == 1 ||
+                      resolveAccept == S.current.parsingOngoing) {
+                    return;
+                  }
                   resolveAccept = S.current.parsingOngoing;
                   toastInfo(S.current.waitAMoment);
                   setState(() {});
@@ -532,19 +556,20 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                   NavigatorUtils.push(
                     context,
                     BrowserPageRoute(
-                      url: Env.envConfig.webBaseUrl + '/3d?appAsset=${model.appAsset}',
+                      url: Env.envConfig.webBaseUrl +
+                          '/3d?appAsset=${model.appAsset}',
                       title: model.name,
                     ),
                   );
                 },
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
+                    horizontal: 16,
                     vertical: 10,
                   ),
                   child: IconFont(
                     IconNames.icon_s_3_d,
-                    size: 18,
+                    size: 37.customFit,
                     color: '#FFFFFF',
                   ),
                 ),
@@ -605,9 +630,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
             fontSize: 15,
             color: AppColors.color333),
       ),
-      // 隐秘等
-      // 名称标签
-      if (model.fraudWarnings != null)
+      // 改名信息
+      if (model.nameFlag != null && model.nameFlag!.isNotEmpty)
         Container(
           width: double.infinity,
           decoration: const BoxDecoration(
@@ -615,10 +639,29 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
             borderRadius: BorderRadius.all(Radius.circular(2)),
           ),
           padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
-          child: Text(
-            '${S.current.nameTags}：“${model.fraudWarnings}”',
-            style: TextStyle(fontSize: 11, color: AppColors.fromHex('#515151')),
-          ),
+          child: Text.rich(
+              TextSpan(children: [
+                WidgetSpan(
+                    child: Container(
+                  height: 15,
+                  width: 15,
+                  child: Center(
+                    child: IconFont(
+                      IconNames.icon_gaiming_02,
+                      size: 12,
+                    ),
+                  ),
+                )),
+                WidgetSpan(
+                    child: SizedBox(
+                  width: 5,
+                )),
+                TextSpan(
+                  text: '${S.current.nameTags}：${model.nameFlag}',
+                )
+              ]),
+              style: TextStyle(
+                  fontSize: 11, color: AppColors.primaryYellow, height: 1.5)),
         ),
       // 磨损度
       if (model.exteriorValue != null)
@@ -1116,11 +1159,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                   await buyMarket(
                     asset: model.appAsset,
                     price: model.price?.toDouble() ?? 0,
-                    currency: "thb",
+                    currency: model.currencyLocal,
                   );
-                  setState(() {
-                    _calculation = _initPageData();
-                  });
+                  context.router.pop();
                 },
               ),
               // 按钮_改价
@@ -1168,6 +1209,11 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
         if (resp.data?.data == true) {
           overallFollowMarketIdsModel.uploadMarketCollectState(
               model.appAsset, flag);
+        }
+        if (flag) {
+          toastInfo(S.current.webFocusSuccess);
+        } else {
+          toastInfo(S.current.webCancelFocus);
         }
       } else {
         final showMsg = resp.data?.msg;

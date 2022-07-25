@@ -83,6 +83,9 @@ class AppColors {
   /// 背景色（F5）
   static const Color colorF5 = Color(0xFFF5F5F5);
 
+  /// 背景色（F8）
+  static const Color colorF8 = Color(0xFFF8F8F8);
+
   /// 背景色（E7）
   static const Color colorE7 = Color(0xFFE7E7E7);
 
@@ -132,6 +135,9 @@ class AppColors {
 
   // 分隔线
   static const Color dividingLine = Color(0xFF3E4058);
+
+  // 浅灰色分割线
+  static const Color dividingGrayLine = Color(0xFFE5E5E5);
 
   static const Color tradingSplit = Color(0xFF212234);
 

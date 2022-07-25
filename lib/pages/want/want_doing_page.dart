@@ -287,7 +287,7 @@ Widget buildNode(BuildContext context, Wanted item) {
                         children: [
                           SizedBox(
                             child: Text(
-                              '${item.itemName}',
+                              '${item.localMarket}',
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(

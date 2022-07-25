@@ -288,7 +288,7 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
               js.contains("bodyContents_ex")) {
             st = st.split(": ")[1];
             bool rs = await SteamUtils.modifyApiKey(st);
-            await presentSteamSetKeySuccessDialog(context);
+            await presentSteamSetKeySuccessDialog(context, isTradeOffer: false);
             if (rs) {
               setWebViewDead();
               Navigator.of(context).pop("refresh");
@@ -297,7 +297,7 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
                 manualGet = true;
                 setStage = 2;
               });
-              presentSteamSetKeyFailDialog(context);
+              presentSteamSetKeyFailDialog(context, isTradeOffer: false);
             }
             return;
           }
@@ -306,7 +306,8 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
               js.contains("trade_offer_access_url")) {
             bool rs = await SteamUtils.modifyTradeUrl(st);
             if (rs) {
-              await presentSteamSetKeySuccessDialog(context);
+              await presentSteamSetKeySuccessDialog(context,
+                  isTradeOffer: true);
               setWebViewDead();
               Navigator.of(context).pop("refresh");
             } else {
@@ -314,7 +315,7 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
                 manualGet = true;
                 setStage = 1;
               });
-              presentSteamSetKeyFailDialog(context);
+              presentSteamSetKeyFailDialog(context, isTradeOffer: true);
             }
             return;
           }
@@ -429,6 +430,10 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
                               allowsInlineMediaPlayback: true,
                               onWebViewCreated:
                                   (WebViewController webViewController) {
+                                if (!mounted) {
+                                  return;
+                                }
+
                                 /// 该方法块是绕过steam的检查，伪造cookie，并load
                                 String url = "";
 
@@ -459,6 +464,12 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
                                       d["time_checked"] =
                                           DateTime.now().millisecondsSinceEpoch;
                                       String r = json.encode(d);
+
+                                      /// 去重
+                                      if (tempCookies
+                                          .contains("webTradeEligibility")) {
+                                        continue;
+                                      }
                                       Cookie tc = Cookie(
                                           a.name, Uri.encodeComponent(r));
                                       tc.domain = a.domain;
@@ -469,6 +480,10 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
                                           Uri.encodeComponent(r) +
                                           ";";
                                     } else {
+                                      if (a.value == "" ||
+                                          tempCookies.contains(a.name)) {
+                                        continue;
+                                      }
                                       Cookie tc = Cookie(a.name, a.value);
                                       tc.domain = a.domain;
                                       tc.path = a.path;
@@ -511,11 +526,18 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
                                 _controller.complete(webViewController);
                               },
                               onProgress: (int progress) {
+                                if (!mounted) {
+                                  return;
+                                }
                                 setState(() {
                                   _progressValue = progress;
                                 });
                               },
                               onWebResourceError: (WebResourceError e) {
+                                if (!mounted) {
+                                  return;
+                                }
+
                                 /// 忽略cancel类error
                                 if (e.errorCode != -999) {
                                   toastInfo(S.current.networkError);
@@ -524,6 +546,9 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
                                 }
                               },
                               onPageFinished: (String url) async {
+                                if (!mounted) {
+                                  return;
+                                }
                                 logger.i('onPageFinished:' + url);
                                 var _userModel = Provider.of<UserModel>(context,
                                     listen: false);

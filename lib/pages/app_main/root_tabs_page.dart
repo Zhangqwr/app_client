@@ -2,19 +2,26 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/deeplink/deeplink_handler.dart';
 import 'package:cs2go_app/events/tabbar_select_change_event.dart';
+import 'package:cs2go_app/events/trade_flow_study_end_event.dart';
+import 'package:cs2go_app/firebase/crash.dart';
+import 'package:cs2go_app/firebase/firebase_messaging_receiver.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/mixins/user_observer_mixin.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/login/model/login_data.dart';
+import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/routes/routes_root.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/todo_list/todo_list_manager.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
-import 'package:sentry/sentry.dart';
 
 class RootTabsPage extends StatefulWidget {
   const RootTabsPage({Key? key}) : super(key: key);
@@ -23,7 +30,14 @@ class RootTabsPage extends StatefulWidget {
   State<RootTabsPage> createState() => _RootTabsPageState();
 }
 
-class _RootTabsPageState extends State<RootTabsPage> with UserObserverMixin {
+GlobalKey<NavigatorState> commonGlobalKey = GlobalKey();
+
+class _RootTabsPageState extends State<RootTabsPage>
+    with
+        UserObserverMixin,
+        FirebaseMessagingReceiver,
+        WidgetsBindingObserver,
+        DeepLinkHandler {
   late final _tabBarItems = [
     _TabBarItemData(
       title: S.current.tabBarItemHome,
@@ -57,6 +71,8 @@ class _RootTabsPageState extends State<RootTabsPage> with UserObserverMixin {
 
   /// 监听TabBar切换操作
   StreamSubscription<TabBarSelectChangeEvent>? _subscription;
+
+  StreamSubscription<TradeFlowStudyEndEvent>? _stydyEndSubscription;
 
   /// 生成底部菜单导航
   List<BottomNavigationBarItem> _buildTabBarItems() {
@@ -119,35 +135,38 @@ class _RootTabsPageState extends State<RootTabsPage> with UserObserverMixin {
     context.read<UserModel>().updateUnreadMessage();
   }
 
-  /// 绑定用户信息到sentry
-  _setupSentry() {
-    if (defaultUserModel.login()) {
-      final account = defaultUserModel.user!;
-      Sentry.configureScope(
-        (scope) => scope.user = SentryUser(
-            id: account.id.toString(),
-            email: account.email,
-            extras: {"nickname": account.nickname}),
-      );
-    }
-  }
-
   @override
-  onUserLogin(LoginData data) {
+  onUserLogin(LoginData data) async {
+    // 新用户执行完引导之后再处理待办列表
+
+    // _stydyEndSubscription?.cancel();
+    // _stydyEndSubscription = eventBusUtil.on<TradeFlowStudyEndEvent>((event) {
+    //   TodoListManager.instance.getData(context, true);
+    // });
+    // context.router.push(const SteamInfoPageRoute());
     if (data.regedit?.newAccount == 1) {
+      _stydyEndSubscription?.cancel();
+      _stydyEndSubscription = eventBusUtil.on<TradeFlowStudyEndEvent>((event) {
+        TodoListManager.instance.getData(context, true);
+      });
       context.router.push(const SteamInfoPageRoute());
+    } else {
+      TodoListManager.instance.getData(context, true);
     }
+
+    bindCrashUserIdentifier(data.account.id.toString());
+    bindCrashUserNickName(data.account.nickname);
+    await GlobalStore.refreshPushTokenIfNeeds();
     _updateUserData();
-    _setupSentry();
   }
 
   @override
   onUserLogout() {
     context.read<UserModel>().updateUserRelationData();
     context.read<UserModel>().clearUnreadMessage();
-    Sentry.configureScope(
-      (scope) => scope.clear(),
-    );
+    TodoListManager.instance.clearAllData();
+    bindCrashUserIdentifier(null);
+    bindCrashUserNickName(null);
   }
 
   @override
@@ -157,18 +176,57 @@ class _RootTabsPageState extends State<RootTabsPage> with UserObserverMixin {
       _changeActiveTabByName(event.tab);
     });
     _updateUserData();
-    _setupSentry();
+    // 页面初始化的时候，添加一个状态的监听者
+    WidgetsBinding.instance.addObserver(this);
+    Future.delayed(const Duration(milliseconds: 1000)).then((_) async {
+      TodoListManager.instance.getData(context, true);
+    });
   }
 
   @override
   void dispose() {
     _subscription?.cancel();
+    _stydyEndSubscription?.cancel();
+    // 页面销毁时，移出监听者
+    WidgetsBinding.instance.removeObserver(this);
     super.dispose();
+  }
+
+  //一些状态改变监听方法
+
+  //监听程序进入前后台的状态改变的方法
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // TODO: implement didChangeAppLifecycleState
+    super.didChangeAppLifecycleState(state);
+    switch (state) {
+      // 进入应用时候不会触发该状态 应用程序处于可见状态，并且可以响应用户的输入事件。它相当于 Android 中Activity的onResume
+      case AppLifecycleState.resumed:
+        Log.d("应用进入前台======");
+        TodoListManager.instance.getData(context, false);
+        break;
+      // 应用状态处于闲置状态，并且没有用户的输入事件，
+      // 注意：这个状态切换到 前后台 会触发，所以流程应该是先冻结窗口，然后停止UI
+      case AppLifecycleState.inactive:
+        Log.d("应用处于闲置状态，这种状态的应用应该假设他们可能在任何时候暂停 切换到后台会触发======");
+        break;
+      // 当前页面即将退出
+      case AppLifecycleState.detached:
+        Log.d("当前页面即将退出======");
+        break;
+      // 应用程序处于不可见状态
+      case AppLifecycleState.paused:
+        Log.d("应用处于不可见状态 后台======");
+        // 上报应用跳出
+        EventTrackerCommon.appTerminate(context);
+        break;
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     return AutoTabsScaffold(
+      key: commonGlobalKey,
       homeIndex: 0,
       routes: [
         const HomePageRoute(),
