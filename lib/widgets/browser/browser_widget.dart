@@ -11,6 +11,7 @@ import 'package:cs2go_app/widgets/browser/progress_bar.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:webview_cookie_manager/webview_cookie_manager.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 part 'browser_dependency.dart';
@@ -175,7 +176,8 @@ class _BrowserWidgetState extends State<BrowserWidget> {
           onPageFinished: _dispatchFinishedEvent,
           onWebResourceError: _dispatchErrorEvent,
           debuggingEnabled: (Env.envConfig.isDebugMode),
-          initialCookies: dependency?.initialCookies ?? const <WebViewCookie>[],
+          initialCookies: dependency?.initialCookies ??
+              const <WebViewCookie>[],
         ),
         Positioned(
           child: ProgressBar(progress: _progressController.stream),

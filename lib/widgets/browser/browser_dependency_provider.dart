@@ -10,6 +10,7 @@ class BrowserDependencyProvider {
     if (dependency != null) {
       return dependency!.generateDependency(initialUrl);
     }
+
     return Future.value(BrowserDependency(initialCookies: []));
   }
 
