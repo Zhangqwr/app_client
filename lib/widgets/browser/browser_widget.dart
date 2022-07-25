@@ -11,7 +11,6 @@ import 'package:cs2go_app/widgets/browser/progress_bar.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:webview_cookie_manager/webview_cookie_manager.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 part 'browser_dependency.dart';
