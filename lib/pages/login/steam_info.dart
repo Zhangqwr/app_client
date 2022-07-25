@@ -741,11 +741,11 @@ class _SteamInfoPageState extends State<SteamInfoPage>
         steamApiKeyIsEffective(),
         steamInventoryVisibilityIsEffective()
       ];
-      if(settingStatusReady[currentStage]){
-          setState(() {
-            currentStage++;
-          });
-      }else if (currentStage >= 0 &&
+      if (settingStatusReady[currentStage]) {
+        setState(() {
+          currentStage++;
+        });
+      } else if (currentStage >= 0 &&
           !loadings[0] &&
           !loadings[1] &&
           !loadings[2]) {
@@ -781,7 +781,8 @@ class _SteamInfoPageState extends State<SteamInfoPage>
       setState(() {
         initialed = true;
       });
-      oneKeySetMethod(user);
+      // oneKeySetMethod(user);
+      doCheck(user);
     }
     return Scaffold(
       resizeToAvoidBottomInset: false,
