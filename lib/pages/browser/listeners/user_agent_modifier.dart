@@ -52,17 +52,7 @@ class UserAgentModifier extends BrowserListener {
       Object.defineProperty(navigator, "userAgent", { value: nua, writable: false });
     })();
     """;
-    final js2 = """
-    (function () {
-      let cookies = document.cookie;
-      console.log(cookies);
-      Object.defineProperty(navigator, "cookies", { value: nua, writable: false });
-    })();
-    """;
     // final ret = await controller.runJavascriptReturningResult(js);
-    // final ret = await controller.runJavascriptReturningResult(js2);
-    // Log.d(js);
     // Log.d('modify user agent done with result: $ret');
-    // Log.d('result: $ret');
   }
 }

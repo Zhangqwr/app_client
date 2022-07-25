@@ -175,8 +175,7 @@ class _BrowserWidgetState extends State<BrowserWidget> {
           onPageFinished: _dispatchFinishedEvent,
           onWebResourceError: _dispatchErrorEvent,
           debuggingEnabled: (Env.envConfig.isDebugMode),
-          initialCookies: dependency?.initialCookies ??
-              const <WebViewCookie>[],
+          initialCookies: dependency?.initialCookies ?? const <WebViewCookie>[],
         ),
         Positioned(
           child: ProgressBar(progress: _progressController.stream),
