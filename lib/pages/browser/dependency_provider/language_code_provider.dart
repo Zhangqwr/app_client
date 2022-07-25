@@ -15,9 +15,7 @@ class LanguageCodeProvider extends BrowserDependencyProvider {
       addCookies.add(WebViewCookie(
         name: 'language',
         value: code,
-        domain: initialUrl != null
-            ? Uri.parse(initialUrl).host
-            : Env.envConfig.domain.wildcardDomain,
+        domain: Env.envConfig.domain.wildcardDomain,
       ));
     }
     final superDependency = await super.generateDependency(initialUrl);
