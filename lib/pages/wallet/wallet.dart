@@ -18,6 +18,9 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/payment_utils.dart';
 import 'package:cs2go_app/widgets/button/button.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
+import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
+import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:cs2go_app/widgets/my_tab_indicator.dart';
 import 'package:cs2go_app/widgets/note.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -161,53 +164,74 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
         children: [
           Flexible(
             fit: FlexFit.tight,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(user!.balance.insertSymbolAtStart(),
-                    style: const TextStyle(color: Colors.white, fontSize: 17)),
-                Container(
-                    width: double.infinity,
-                    child: Text(S.of(context).walletOrderNoWithdrawalBalance,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                            color: Colors.white.withOpacity(0.8),
-                            fontSize: 13))),
-              ],
+            child: CustomGestureDetector(
+              onTap: () {
+                showBalanceDescMsg(context, S.current.balanceNoWithdrawal,
+                    S.current.balanceNoWithdrawalDesc);
+              },
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(user!.balance.insertSymbolAtStart(),
+                      style:
+                          const TextStyle(color: Colors.white, fontSize: 17)),
+                  Container(
+                      width: double.infinity,
+                      child: Text(S.current.balanceNoWithdrawal,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                              color: Colors.white.withOpacity(0.8),
+                              fontSize: 13))),
+                ],
+              ),
             ),
           ),
           Flexible(
             fit: FlexFit.tight,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(user!.cashBalance.insertSymbolAtStart(),
-                    style: const TextStyle(color: Colors.white, fontSize: 17)),
-                Container(
-                    width: double.infinity,
-                    child: Text(S.of(context).walletOrderWithdrawalBalance,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                            color: Colors.white.withOpacity(0.8),
-                            fontSize: 13))),
-              ],
+            child: CustomGestureDetector(
+              onTap: () {
+                showBalanceDescMsg(context, S.current.balanceWithdrawal,
+                    S.current.balanceWithdrawalDesc);
+              },
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(user!.cashBalance.insertSymbolAtStart(),
+                      style:
+                          const TextStyle(color: Colors.white, fontSize: 17)),
+                  Container(
+                      width: double.infinity,
+                      child: Text(S.of(context).balanceWithdrawal,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                              color: Colors.white.withOpacity(0.8),
+                              fontSize: 13))),
+                ],
+              ),
             ),
           ),
           Flexible(
             fit: FlexFit.tight,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(user!.freezeBalance.insertSymbolAtStart(),
-                    style: const TextStyle(color: Colors.white, fontSize: 17)),
-                Container(
-                    width: double.infinity,
-                    child: Text(S.of(context).walletOrderFrozenBalance,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                            color: Colors.white.withOpacity(0.8),
-                            fontSize: 13))),
-              ],
+            child: CustomGestureDetector(
+              onTap: () {
+                showBalanceDescMsg(context, S.current.balanceFrozen,
+                    S.current.balanceFrozenDesc);
+              },
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(user!.freezeBalance.insertSymbolAtStart(),
+                      style:
+                          const TextStyle(color: Colors.white, fontSize: 17)),
+                  Container(
+                      width: double.infinity,
+                      child: Text(S.of(context).balanceFrozen,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                              color: Colors.white.withOpacity(0.8),
+                              fontSize: 13))),
+                ],
+              ),
             ),
           ),
         ],
@@ -502,5 +526,28 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
         )
       ],
     );
+  }
+
+  /// 展示各种余额介绍弹窗
+  void showBalanceDescMsg(BuildContext context, String title, String content) {
+    AppDialog<DialogPopValue?>(
+      title: title,
+      contentWidgets: [
+        Center(
+          child: Text(
+            content,
+            textAlign: TextAlign.center,
+          ),
+        )
+      ],
+      actions: [
+        AppDialogAction.confirm(
+          title: S.current.commonBtnTitleSure,
+          onTap: () {
+            AppDialog.dismiss(context, DialogPopValueOk());
+          },
+        ),
+      ],
+    ).present(context).then((value) {});
   }
 }

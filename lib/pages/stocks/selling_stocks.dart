@@ -172,31 +172,26 @@ class _SellingStockPageState extends State<SellingStockPage>
 
   /// 默认排序，价格排序
   _onQuickFilterClick() {
-    RenderBox renderBox =
-        _summaryWidgetKey.currentContext?.findRenderObject() as RenderBox;
-    final offset = renderBox.localToGlobal(Offset.zero);
-    _overlay = AppOverlay(
-      onBackgroundTap: () {
-        _checkIfNeedsDismissOverlay();
-      },
-      insets: EdgeInsets.only(top: offset.dy),
-      builder: (BuildContext context) {
-        return SteamInventoryFilter(
-          defaultValue: _model.sort,
-          onChanged: (v) {
-            if (v == _model.sort) {
-              return;
-            }
-            _checkIfNeedsDismissOverlay();
-            _model.sort = v;
-            _model.clearListData();
-            _model.refresh();
-            setState(() {});
-          },
-        );
-      },
-    );
-    _overlay?.present(context);
+    final currentValue = _model.sort;
+    // 参数值：默认_0、升序_1、降序_2
+    // 切换顺序：默认->降序->升序->默认
+    int newValue = 0;
+    if (currentValue == 0) {
+      newValue = 2;
+    } else if (currentValue == 2) {
+      newValue = 1;
+    } else if (currentValue == 1) {
+      newValue = 0;
+    } else {
+      newValue = 0;
+    }
+    if (newValue == currentValue) {
+      return;
+    }
+    _model.sort = newValue;
+    _model.clearListData();
+    _model.refresh();
+    setState(() {});
   }
 
   _checkIfNeedsDismissOverlay() {
@@ -308,6 +303,7 @@ class _SellingStockPageState extends State<SellingStockPage>
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
+          // 在售、预收益
           RichText(
             text: TextSpan(
               style: const TextStyle(fontSize: 13, color: Color(0xFF666666)),
@@ -327,7 +323,7 @@ class _SellingStockPageState extends State<SellingStockPage>
               ],
             ),
           ),
-          Expanded(child: Container()),
+          Spacer(),
           InkWell(
             child: SteamInventoryFilterWidget(
               value: _model.sort,

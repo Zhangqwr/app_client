@@ -124,10 +124,21 @@ class MessageLookup extends MessageLookupByLibrary {
         "award": MessageLookupByLibrary.simpleMessage("รางวัล"),
         "backToPreviousStep":
             MessageLookupByLibrary.simpleMessage("กลับไปที่ขั้นตอนก่อนหน้า"),
+        "balanceFrozen": MessageLookupByLibrary.simpleMessage("ตรึงยอดคงเหลือ"),
+        "balanceFrozenDesc":
+            MessageLookupByLibrary.simpleMessage("求购或账号违规冻结的余额，包含可提现和不可提现余额"),
+        "balanceNoWithdrawal":
+            MessageLookupByLibrary.simpleMessage("ยอดเงินที่ถอนไม่ได้"),
+        "balanceNoWithdrawalDesc": MessageLookupByLibrary.simpleMessage(
+            "该余额是通过充值获得，只能用于饰品购买，不可提现（进行余额支出时，优先使用此余额）"),
         "balanceNotEnough":
             MessageLookupByLibrary.simpleMessage("ยอดเงินไม่เพียงพอ"),
         "balancePay":
             MessageLookupByLibrary.simpleMessage("จ่ายด้วยยอดคงเหลือ"),
+        "balanceWithdrawal":
+            MessageLookupByLibrary.simpleMessage("ยอดเงินที่ถอนได้"),
+        "balanceWithdrawalDesc":
+            MessageLookupByLibrary.simpleMessage("该余额是通过售卖饰品道具获得，可提现"),
         "bankAgent": MessageLookupByLibrary.simpleMessage("ธนาคาร"),
         "bankCard": MessageLookupByLibrary.simpleMessage("บัตรธนาคาร"),
         "bankCardNumber":
@@ -930,19 +941,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "waitingYouResponseOffer":
             MessageLookupByLibrary.simpleMessage("รอการตอบกลับข้อเสนอของคุณ"),
         "walletOrderDetail": MessageLookupByLibrary.simpleMessage("รายละเอียด"),
-        "walletOrderFrozenBalance":
-            MessageLookupByLibrary.simpleMessage("ตรึงยอดคงเหลือ"),
         "walletOrderInputMoney":
             MessageLookupByLibrary.simpleMessage("กรอกจำนวนเงินที่ต้องการเติม"),
         "walletOrderLookRechargeList":
             MessageLookupByLibrary.simpleMessage("ดูประวัติการเติมเงิน"),
-        "walletOrderNoWithdrawalBalance":
-            MessageLookupByLibrary.simpleMessage("ยอดเงินที่ถอนไม่ได้"),
         "walletOrderRecharge": MessageLookupByLibrary.simpleMessage("เติมเงิน"),
         "walletOrderWithdrawal":
             MessageLookupByLibrary.simpleMessage("ถอนเงิน"),
-        "walletOrderWithdrawalBalance":
-            MessageLookupByLibrary.simpleMessage("ยอดเงินที่ถอนได้"),
         "wantError":
             MessageLookupByLibrary.simpleMessage("ประกาศซื้อไม่สำเร็จ"),
         "wantExpirePleaseReload": MessageLookupByLibrary.simpleMessage(

@@ -490,36 +490,6 @@ class S {
     );
   }
 
-  /// `Balance no withdraw`
-  String get walletOrderNoWithdrawalBalance {
-    return Intl.message(
-      'Balance no withdraw',
-      name: 'walletOrderNoWithdrawalBalance',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Balance`
-  String get walletOrderWithdrawalBalance {
-    return Intl.message(
-      'Balance',
-      name: 'walletOrderWithdrawalBalance',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Frozen balance`
-  String get walletOrderFrozenBalance {
-    return Intl.message(
-      'Frozen balance',
-      name: 'walletOrderFrozenBalance',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `Recharge`
   String get walletOrderRecharge {
     return Intl.message(
@@ -6387,6 +6357,66 @@ class S {
       name: 'currentWantingNum',
       desc: '',
       args: [num],
+    );
+  }
+
+  /// `Balance`
+  String get balanceWithdrawal {
+    return Intl.message(
+      'Balance',
+      name: 'balanceWithdrawal',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `该余额是通过售卖饰品道具获得，可提现`
+  String get balanceWithdrawalDesc {
+    return Intl.message(
+      '该余额是通过售卖饰品道具获得，可提现',
+      name: 'balanceWithdrawalDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Balance no withdraw`
+  String get balanceNoWithdrawal {
+    return Intl.message(
+      'Balance no withdraw',
+      name: 'balanceNoWithdrawal',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `该余额是通过充值获得，只能用于饰品购买，不可提现（进行余额支出时，优先使用此余额）`
+  String get balanceNoWithdrawalDesc {
+    return Intl.message(
+      '该余额是通过充值获得，只能用于饰品购买，不可提现（进行余额支出时，优先使用此余额）',
+      name: 'balanceNoWithdrawalDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Frozen balance`
+  String get balanceFrozen {
+    return Intl.message(
+      'Frozen balance',
+      name: 'balanceFrozen',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `求购或账号违规冻结的余额，包含可提现和不可提现余额`
+  String get balanceFrozenDesc {
+    return Intl.message(
+      '求购或账号违规冻结的余额，包含可提现和不可提现余额',
+      name: 'balanceFrozenDesc',
+      desc: '',
+      args: [],
     );
   }
 }

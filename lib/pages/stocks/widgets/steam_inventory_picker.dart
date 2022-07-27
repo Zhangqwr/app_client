@@ -181,34 +181,29 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
 
   /// 默认排序，价格排序
   _onQuickFilterClick() {
-    RenderBox renderBox =
-        _summaryWidgetKey.currentContext?.findRenderObject() as RenderBox;
-    final offset = renderBox.localToGlobal(Offset.zero);
-    _overlay = AppOverlay(
-      insets: EdgeInsets.only(top: offset.dy),
-      onBackgroundTap: () {
-        _checkIfNeedsDismissOverlay();
-      },
-      builder: (BuildContext context) {
-        return SteamInventoryFilter(
-          defaultValue: _model.filterParameter.orderBy ?? 0,
-          onChanged: (v) {
-            if (v == _model.filterParameter.orderBy) {
-              return;
-            }
-            // 打点：点击固定筛选项
-            EventTrackerInventory.clickInventoryFixedFilter();
-            _checkIfNeedsDismissOverlay();
-            _model.filterParameter.orderBy = v == 0 ? null : v;
-            _model.clearListData();
-            _model.refresh();
-            setState(() {});
-            _notifyChanged();
-          },
-        );
-      },
-    );
-    _overlay?.present(context);
+    final currentValue = _model.filterParameter.orderBy ?? 0;
+    // 参数值：默认_0、升序_1、降序_2
+    // 切换顺序：默认->降序->升序->默认
+    int newValue = 0;
+    if (currentValue == 0) {
+      newValue = 2;
+    } else if (currentValue == 2) {
+      newValue = 1;
+    } else if (currentValue == 1) {
+      newValue = 0;
+    } else {
+      newValue = 0;
+    }
+    if (newValue == currentValue) {
+      return;
+    }
+    // 打点：点击固定筛选项
+    EventTrackerInventory.clickInventoryFixedFilter();
+    _model.filterParameter.orderBy = newValue;
+    _model.clearListData();
+    _model.refresh();
+    setState(() {});
+    _notifyChanged();
   }
 
   _checkIfNeedsDismissOverlay() {
@@ -397,6 +392,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
             ),
           ),
           const Spacer(),
+          // 价格排序
           InkWell(
             child: SteamInventoryFilterWidget(
               value: _model.filterParameter.orderBy,
@@ -405,6 +401,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
               _onQuickFilterClick();
             },
           ),
+          // 筛选器入口
           IconButton(
             onPressed: () {
               showMarketFilterView(filterModel: _filterModel);
