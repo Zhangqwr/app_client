@@ -1,4 +1,10 @@
-.PHONY: api gen watch format icon build intl symbol staging release firebase
+.PHONY: api gen watch format icon build intl symbol staging release clean
+
+clean:
+	rm -rf ios/Pods/
+	rm -rf ios/Podfile.lock
+	flutter clean
+	flutter pub get
 
 # 更新openapi
 api:
