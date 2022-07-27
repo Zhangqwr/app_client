@@ -7,7 +7,7 @@ int MarketHomeWantMenu = 1001;
 /// 生成商城首页的排序选项
 Future<List<GoodsFilterSort>> generateMarketHomeSortFilter() async {
   List<GoodsFilterSort> result = [];
-  result.add(GoodsFilterSort(S.current.filterSortLastedRelease, 1));
+  result.add(GoodsFilterSort(S.current.commonBtnTitleSell, 1));
   result.add(GoodsFilterSort(
       S.current.commonBtnTitleWant, MarketHomeWantMenu)); // 本地写死
   result.add(GoodsFilterSort(S.current.filterSortPriceAscending, 2));
