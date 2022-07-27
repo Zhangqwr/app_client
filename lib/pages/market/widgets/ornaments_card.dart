@@ -70,7 +70,7 @@ class OrnamentsCard extends StatelessWidget {
               softWrap: false,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                color: AppColors.fromHex("#333333"),
+                color: Colors.black,
                 fontSize: 26.customFit,
                 height: 1.1,
                 fontWeight: FontWeight.w600,

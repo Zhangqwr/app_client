@@ -26,9 +26,10 @@ mixin AccessoryBuilder {
       softWrap: false,
       overflow: TextOverflow.ellipsis,
       style: TextStyle(
-        color: AppColors.color333.withOpacity(opacity),
-        fontSize: 28.customFit,
-        fontWeight: FontWeight.w500,
+        color: Colors.black.withOpacity(opacity),
+        fontSize: 26.customFit,
+        height: 1.1,
+        fontWeight: FontWeight.w600,
       ),
     );
   }
