@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:dio/dio.dart';
@@ -80,7 +78,7 @@ abstract class OrderService {
       r = response;
     }
     if (response is DioError) {
-      r = json.encode(response.response);
+      r = response.response.toString();
     }
     final reportResponse = await SteamUtils.reportTradeOfferResponse(
       r,
