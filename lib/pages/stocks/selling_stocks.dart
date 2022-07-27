@@ -218,9 +218,7 @@ class _SellingStockPageState extends State<SellingStockPage>
                 children: [
                   ShopState(
                     padding: const EdgeInsets.only(
-                      left: Dimens.gap15,
-                      top: Dimens.gap10,
-                      bottom: Dimens.gap10,
+                      left: Dimens.screenPadding,
                     ),
                     reload: _reloadShopController,
                   ),
@@ -255,11 +253,11 @@ class _SellingStockPageState extends State<SellingStockPage>
                     crossAxisCount: 2,
                     itemCount: model.list.length,
                     padding: EdgeInsets.only(
-                      left: Dimens.gap15,
-                      right: Dimens.gap15,
+                      left: Dimens.screenPadding,
+                      right: Dimens.screenPadding,
                       bottom: safeAreaPadding.bottom > 0
                           ? safeAreaPadding.bottom
-                          : Dimens.gap15,
+                          : Dimens.screenPadding,
                     ),
                     crossAxisSpacing: Dimens.gap8,
                     mainAxisSpacing: Dimens.gap8,
@@ -299,7 +297,7 @@ class _SellingStockPageState extends State<SellingStockPage>
     return Container(
       key: _summaryWidgetKey,
       height: 39,
-      padding: const EdgeInsets.symmetric(horizontal: Dimens.gap16),
+      padding: const EdgeInsets.symmetric(horizontal: Dimens.screenPadding),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [

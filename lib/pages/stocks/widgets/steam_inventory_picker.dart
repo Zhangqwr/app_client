@@ -51,9 +51,9 @@ class SteamInventoryPicker extends StatefulWidget with AppbarBuilder {
     this.enableSummary = true,
     this.enablePickSummary = true,
     this.padding = const EdgeInsets.only(
-      left: Dimens.gap15,
+      left: Dimens.screenPadding,
       bottom: -1,
-      right: Dimens.gap15,
+      right: Dimens.screenPadding,
     ),
     this.modelBuilder,
     this.selectionChanged,

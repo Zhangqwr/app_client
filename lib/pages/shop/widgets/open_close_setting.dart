@@ -24,6 +24,7 @@ class OpenCloseSetting extends StatefulWidget {
 
 class _OpenCloseSettingState extends State<OpenCloseSetting> {
   bool _value = true;
+
   @override
   void initState() {
     super.initState();
@@ -35,7 +36,7 @@ class _OpenCloseSettingState extends State<OpenCloseSetting> {
     return Container(
       color: Colors.white,
       padding: const EdgeInsets.symmetric(
-        horizontal: Dimens.gap15,
+        horizontal: Dimens.screenPadding,
       ),
       height: 44,
       child: Row(

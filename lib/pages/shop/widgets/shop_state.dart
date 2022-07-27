@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/events/hidden_overlay_event.dart';
 import 'package:cs2go_app/events/shop_state_change_event.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
@@ -33,6 +34,7 @@ extension Shop on Seller {
 
 class ShopState extends StatefulWidget {
   static double contentWidth = 20;
+
   const ShopState({
     Key? key,
     this.padding,
@@ -107,15 +109,15 @@ class _ShopStateState extends State<ShopState> {
                 padding: widget.padding,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Image(
                       image: AssetImage(data
                           ? Assets.images.switcherOpen.path
                           : Assets.images.switcherClose.path),
-                      width: ShopState.contentWidth,
-                      height: 10,
+                      height: 12,
                     ),
-                    const Spacer(),
+                    Gaps.vGap4,
                     Text(
                       data ? S.of(context).onLine : S.of(context).offLine,
                       style: const TextStyle(

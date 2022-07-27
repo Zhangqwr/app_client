@@ -14,6 +14,7 @@ import 'package:openapi/openapi.dart';
 /// 订单的属性视图
 class OrderProps extends StatelessWidget {
   static const double fontSize = 13;
+
   const OrderProps({Key? key, required this.order}) : super(key: key);
 
   final Order order;
@@ -213,7 +214,7 @@ class OrderPropsItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(
-        horizontal: Dimens.gap15,
+        horizontal: Dimens.screenPadding,
         vertical: Dimens.gap8,
       ),
       child: Row(

@@ -7,13 +7,13 @@ import 'package:flutter/cupertino.dart';
 /// 自定义的基础按钮
 class AppButton extends StatelessWidget {
   static const EdgeInsets _insets = EdgeInsets.symmetric(
-    horizontal: Dimens.gap15,
+    horizontal: Dimens.screenPadding,
     vertical: Dimens.gap6,
   );
 
   /// 默认的水平填充。在使用指定高度时可以考虑使用
   static const EdgeInsets defaultHorizontal = EdgeInsets.symmetric(
-    horizontal: Dimens.gap15,
+    horizontal: Dimens.screenPadding,
   );
 
   const AppButton({

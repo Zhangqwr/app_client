@@ -41,8 +41,8 @@ class SafeAreaBottomSingleButton extends StatelessWidget {
         ),
         Container(
           padding: EdgeInsets.only(
-            left: Dimens.gap15,
-            right: Dimens.gap15,
+            left: Dimens.screenPadding,
+            right: Dimens.screenPadding,
             top: Dimens.gap10,
             bottom: padding.bottom > 0 ? 0 : Dimens.gap10,
           ),

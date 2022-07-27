@@ -69,7 +69,7 @@ Widget showPlaceholderError(
     ),
     Padding(
       padding: const EdgeInsets.symmetric(
-        horizontal: Dimens.gap15,
+        horizontal: Dimens.screenPadding,
       ),
       child: Text(
         showText ?? S.of(context).placeholderErrorMsg,

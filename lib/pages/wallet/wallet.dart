@@ -249,8 +249,8 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
     double ration = 0.68;
     return ListView(
       padding: const EdgeInsets.symmetric(
-        horizontal: Dimens.gap15,
-        vertical: Dimens.gap15,
+        horizontal: Dimens.screenPadding,
+        vertical: Dimens.screenPadding,
       ),
       children: [
         Wrap(

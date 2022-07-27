@@ -157,8 +157,8 @@ class AppDialog<T> {
       title: title,
       contentPadding: children.isNotEmpty
           ? EdgeInsets.only(
-              left: Dimens.gap15,
-              right: Dimens.gap15,
+              left: Dimens.screenPadding,
+              right: Dimens.screenPadding,
               top: title == null ? _defaultSectionMargin : 0,
               bottom: _defaultSectionMargin,
             )
@@ -168,8 +168,8 @@ class AppDialog<T> {
         borderRadius: BorderRadius.circular(8),
       ),
       titlePadding: const EdgeInsets.only(
-        left: Dimens.gap15,
-        right: Dimens.gap15,
+        left: Dimens.screenPadding,
+        right: Dimens.screenPadding,
         top: _defaultSectionMargin,
         bottom: Dimens.gap8,
       ),
