@@ -11,7 +11,6 @@ import 'package:cs2go_app/pages/browser/dependency_provider/app_version_provider
 import 'package:cs2go_app/pages/browser/dependency_provider/language_code_provider.dart';
 import 'package:cs2go_app/pages/browser/dependency_provider/token_provider.dart';
 import 'package:cs2go_app/pages/browser/listeners/document_title_fetcher.dart';
-import 'package:cs2go_app/pages/browser/listeners/user_agent_modifier.dart';
 import 'package:cs2go_app/pages/browser/message_handler/a_test_handler.dart';
 import 'package:cs2go_app/pages/browser/message_handler/open_share_handler.dart';
 import 'package:cs2go_app/pages/browser/message_handler/page_pop_handler.dart';
@@ -58,11 +57,12 @@ class BrowserPage extends StatefulWidget with AppbarBuilder {
 
 class _BrowserPageState extends State<BrowserPage>
     with UserObserverMixin, DynamicTokenMixin {
-  late final listener = BrowserListener.chain([
-    UserAgentModifier(),
+  late final listenerItems = [
     if (widget.useNavigationBar && widget.useDocumentTitle)
       DocumentTitleFetcher(_updateTitle),
-  ]);
+  ];
+  late final BrowserListener? listener =
+      listenerItems.isNotEmpty ? BrowserListener.chain(listenerItems) : null;
 
   final WebViewJavaScriptBridge _bridge = WebViewJavaScriptBridge();
 

@@ -52,7 +52,10 @@ class UserAgentModifier extends BrowserListener {
       Object.defineProperty(navigator, "userAgent", { value: nua, writable: false });
     })();
     """;
-    // final ret = await controller.runJavascriptReturningResult(js);
-    // Log.d('modify user agent done with result: $ret');
+    try {
+      await controller.runJavascript(js);
+    } catch (e) {
+      Log.d("modify userAgent failed with error: $e");
+    }
   }
 }
