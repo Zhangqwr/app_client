@@ -98,7 +98,7 @@ class OrnamentsCard extends StatelessWidget {
     if (want == true) {
       widgets.add(Flexible(
           child: Text(
-        '${S.of(context).currentWantingNum(formatNumberShow(item.base.wantedVolume))}',
+        '${S.of(context).currentWantingNum('${formatNumberShow(item.base.wantedVolume)} ')}',
         softWrap: false,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
@@ -131,7 +131,7 @@ class OrnamentsCard extends StatelessWidget {
         ));
       widgets.add(Flexible(
           child: Text(
-        '${formatNumberShow(item.base.sellVolume)}${S.of(context).currentSellingNum}',
+        '${formatNumberShow(item.base.sellVolume)} ${S.of(context).currentSellingNum}',
         softWrap: false,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
