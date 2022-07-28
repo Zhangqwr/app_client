@@ -145,16 +145,7 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
         if (anyChecker != null) {
           await anyChecker.process(context);
           return false;
-        } else {
-          try {
-            await presentWantOfferFailDialog(context,
-                message: e.data.data.msg as String?);
-          } catch (_) {
-            await presentWantOfferFailDialog(context,
-                message: S.current.unknownError);
-          }
         }
-        return false;
       }
       await presentWantOfferFailDialog(context, message: e.asErrorString());
       return false;
