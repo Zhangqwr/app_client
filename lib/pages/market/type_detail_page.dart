@@ -108,6 +108,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
             searchHeight: _searchBarHeight,
             allowEditing: true,
             controller: _textFieldController,
+            textInputAction: TextInputAction.done,
             onValueChangedCallBack: (value) {
               _searchByKeyWord();
             },
@@ -115,7 +116,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
               Navigator.pop(context);
             },
             onSubmitted: (value) {
-              _searchByKeyWord();
+              // _searchByKeyWord();
             },
           ),
         ),
