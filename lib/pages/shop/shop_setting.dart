@@ -1,10 +1,13 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/shop/widgets/open_close_setting.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/custom_marquee.dart';
@@ -63,37 +66,38 @@ class _ShopSettingPageState extends State<ShopSettingPage> {
     return Scaffold(
       appBar: widget.buildAppbar(context, S.current.mineMenuItemTitleShopSet),
       backgroundColor: AppColors.appBackground,
-      body: Column(
-        children: [
-          CustomMarqueeWidget(
-            showText: S.current.shopOffLineShowMsg,
-          ),
-          Expanded(
-            child: StateFutureBuilder<Seller?>(
-              future: _future,
-              builder: (BuildContext context, Seller? data) {
-                return ListView(
-                  children: [
-                    OpenCloseSetting(
-                      initInfo: data!,
-                    ),
-                  ],
-                );
-              },
-              errorWidgetBuilder: (BuildContext context, Object error) {
-                return showPlaceholderError(
-                  context: context,
-                  showText: error.asErrorString(),
-                  onTap: () {
-                    setState(() {
-                      _future = _getSellerInfo();
-                    });
-                  },
-                );
-              },
-            ),
-          ),
-        ],
+      body: StateFutureBuilder<Seller?>(
+        future: _future,
+        builder: (BuildContext context, Seller? data) {
+          return ListView(
+            children: [
+              OpenCloseSetting(
+                initInfo: data!,
+              ),
+              Gaps.vGap5,
+              Container(
+                color: Colors.white,
+                padding: EdgeInsets.all(Dimens.screenPadding),
+                child: Text(
+                  S.current.shopOffLineShowMsg,
+                  style: TextStyle(
+                      color: AppColors.color666, fontSize: 24.customFit),
+                ),
+              )
+            ],
+          );
+        },
+        errorWidgetBuilder: (BuildContext context, Object error) {
+          return showPlaceholderError(
+            context: context,
+            showText: error.asErrorString(),
+            onTap: () {
+              setState(() {
+                _future = _getSellerInfo();
+              });
+            },
+          );
+        },
       ),
     );
   }

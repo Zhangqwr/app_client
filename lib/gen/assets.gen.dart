@@ -69,14 +69,6 @@ class $AssetImagesGen {
   AssetGenImage get steamSettingHeader =>
       const AssetGenImage('asset/images/steam_setting_header.png');
 
-  /// File path: asset/images/switcher-close.png
-  AssetGenImage get switcherClose =>
-      const AssetGenImage('asset/images/switcher-close.png');
-
-  /// File path: asset/images/switcher-open.png
-  AssetGenImage get switcherOpen =>
-      const AssetGenImage('asset/images/switcher-open.png');
-
   $AssetImagesTabBarGen get tabBar => const $AssetImagesTabBarGen();
 
   /// File path: asset/images/wallet_header.png

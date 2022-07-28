@@ -7,6 +7,7 @@ import 'package:cs2go_app/events/hidden_overlay_event.dart';
 import 'package:cs2go_app/events/shop_state_change_event.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/pages/shop/widgets/custom_cupertino_switch.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
@@ -111,13 +112,13 @@ class _ShopStateState extends State<ShopState> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Image(
-                      image: AssetImage(data
-                          ? Assets.images.switcherOpen.path
-                          : Assets.images.switcherClose.path),
-                      height: 12,
+                    CustomCupertinoSwitch(
+                      height: 14,
+                      value: data,
+                      activeColor: AppColors.okGreen,
+                      trackColor: AppColors.alarmRed,
                     ),
-                    Gaps.vGap4,
+                    Gaps.vGap2,
                     Text(
                       data ? S.of(context).onLine : S.of(context).offLine,
                       style: const TextStyle(
