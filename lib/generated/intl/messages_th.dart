@@ -126,7 +126,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("กลับไปที่ขั้นตอนก่อนหน้า"),
         "balanceFrozen": MessageLookupByLibrary.simpleMessage("ตรึงยอดคงเหลือ"),
         "balanceFrozenDesc": MessageLookupByLibrary.simpleMessage(
-            "ยอดคงเหลือของคำขอซื้อหรือบัญชีที่ถูกระงับอย่างผิดกฎหมาย รวมถึงยอดเงินที่สามารถถอนได้และไม่สามารถถอนได้"),
+            "ยอดเงินคงเหลือของคำขอซื้อหรือในบัญชีหากพบว่าบัญชีของคุณเข้าข่ายผิดกฎหมายหรือเงินในบัญชีไม่โปร่งใส ยอดเงินจะไม่สามารถถอนได้ทุกกรณี"),
         "balanceNoWithdrawal":
             MessageLookupByLibrary.simpleMessage("ยอดเงินที่ถอนไม่ได้"),
         "balanceNoWithdrawalDesc": MessageLookupByLibrary.simpleMessage(
@@ -138,7 +138,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "balanceWithdrawal":
             MessageLookupByLibrary.simpleMessage("ยอดเงินที่ถอนได้"),
         "balanceWithdrawalDesc": MessageLookupByLibrary.simpleMessage(
-            "ยอดได้มาจากการขายสกินและสามารถถอนออกได้"),
+            "ยอดเงินที่ได้จากการขายสกินเท่านั้นจึงถอนออกได้"),
         "bankAgent": MessageLookupByLibrary.simpleMessage("ธนาคาร"),
         "bankCard": MessageLookupByLibrary.simpleMessage("บัตรธนาคาร"),
         "bankCardNumber":

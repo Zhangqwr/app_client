@@ -608,7 +608,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "shopForbiddenGoodsInvisibleAndCannotSell":
             MessageLookupByLibrary.simpleMessage("店铺已封禁，已上架物品不会进行展示，无法上架新物品"),
         "shopOffLineShowMsg": MessageLookupByLibrary.simpleMessage(
-            "店铺离线时，您自售中的饰品将被隐藏且无法购买，已付款的饰品不受影响"),
+            "店铺离线时，您出售中的饰品将被隐藏且无法购买，已付款的饰品不受影响"),
         "shopOffline": MessageLookupByLibrary.simpleMessage("店铺离线"),
         "shopOfflineAreYouSureSell":
             MessageLookupByLibrary.simpleMessage("店铺已离线，上架物品不会进行展示，是否继续上架？"),
