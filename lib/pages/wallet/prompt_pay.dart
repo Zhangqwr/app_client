@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
-
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:auto_route/auto_route.dart';
+import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -13,7 +13,9 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/int_format.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/counter.dart';
+import 'package:cs2go_app/widgets/getPriceShow.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:cs2go_app/widgets/safe_area_bottom_single_button.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
@@ -22,6 +24,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:openapi/openapi.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 import '../../api/api.dart';
 
@@ -71,9 +74,9 @@ class _PromptPayPageState extends State<PromptPayPage> {
   static Widget counterBuilder(BuildContext context, int count) {
     return Text(
       count.counterMinuteFormatted,
-      style: const TextStyle(
-        fontSize: 12,
-        color: Colors.grey,
+      style: TextStyle(
+        fontSize: 22.customFit,
+        color: AppColors.color666,
       ),
     );
   }
@@ -93,9 +96,8 @@ class _PromptPayPageState extends State<PromptPayPage> {
   Widget futureCounter(BuildContext context) {
     if (widget.businessType == 3 || widget.businessType == 6) {
       return Container(
-          alignment: Alignment.center,
-          width: 40,
-          height: 15,
+          alignment: Alignment.centerLeft,
+          constraints: const BoxConstraints(minWidth: 40),
           child: StateFutureBuilder<Order?>(
             future: order,
             builder: (BuildContext context, Order? order) {
@@ -124,9 +126,8 @@ class _PromptPayPageState extends State<PromptPayPage> {
           ));
     } else if (widget.businessType == 1) {
       return Container(
-          alignment: Alignment.center,
-          width: 40,
-          height: 15,
+          alignment: Alignment.centerLeft,
+          constraints: const BoxConstraints(minWidth: 40),
           child: StateFutureBuilder<Recharge?>(
             future: recharge,
             builder: (BuildContext context, Recharge? recharge) {
@@ -240,26 +241,27 @@ class _PromptPayPageState extends State<PromptPayPage> {
     }
   }
 
-
   /// 截图
-  Future<Uint8List?> _getImageData() async{
+  Future<Uint8List?> _getImageData() async {
     BuildContext? buildContext = _repaintKey.currentContext;
-    if(buildContext != null){
-      RenderRepaintBoundary? boundary = buildContext.findRenderObject() as RenderRepaintBoundary?;
-      if(boundary!.debugNeedsPaint){
+    if (buildContext != null) {
+      RenderRepaintBoundary? boundary =
+          buildContext.findRenderObject() as RenderRepaintBoundary?;
+      if (boundary!.debugNeedsPaint) {
         await Future.delayed(Duration(milliseconds: 20));
         return _getImageData();
       }
-      double dpr =  MediaQuery.of(context).devicePixelRatio;
+      double dpr = MediaQuery.of(context).devicePixelRatio;
       ui.Image image = await boundary.toImage(pixelRatio: dpr);
-      ByteData? byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+      ByteData? byteData =
+          await image.toByteData(format: ui.ImageByteFormat.png);
       Uint8List imageBytes = byteData!.buffer.asUint8List();
       return imageBytes;
     }
   }
 
   /// 点击保存图片
-  void _doScreenShot() async{
+  void _doScreenShot() async {
     Uint8List? data = await _getImageData();
     // _images.add(data);
   }
@@ -293,102 +295,101 @@ class _PromptPayPageState extends State<PromptPayPage> {
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
     return MyWrap.myScaffold(
       "Prompt Pay",
       context,
       SafeArea(
-        child: RepaintBoundary(
-          key: _repaintKey,
-          child: Container(
-              margin: const EdgeInsets.symmetric(horizontal: 20),
-              child: Column(children: [
-                Expanded(
-                    child: Column(children: [
+          child: RepaintBoundary(
+        key: _repaintKey,
+        child: Container(
+            margin: const EdgeInsets.symmetric(horizontal: 20),
+            child: Column(children: [
+              Expanded(
+                  child: Column(children: [
+                // 支付剩余时间
+                Container(
+                  margin: const EdgeInsets.only(top: 20),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
                       Container(
-                        width: size.width,
-                        margin: const EdgeInsets.only(top: 20),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(S.current.leftTimeToPay + "  ",
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                    color: Colors.grey, fontSize: 12)),
-                            futureCounter(context),
-                          ],
-                        ),
+                        child: Text(S.current.leftTimeToPay,
+                            style: TextStyle(
+                                height: 1.5,
+                                color: AppColors.color666,
+                                fontSize: 22.customFit)),
                       ),
-                      Container(
-                        width: size.width,
-                        margin: const EdgeInsets.only(top: 0),
-                        child: Text(
-                            amount.insertSymbolAtStart(currency: widget.currency),
-                            textAlign: TextAlign.center,
-                            style:
-                            const TextStyle(color: Colors.black, fontSize: 40)),
-                      ),
-                      Container(
-                        width: size.width,
-                        margin: const EdgeInsets.only(top: 0),
-                        child: Text(
-                            S.current.totalToPay +
-                                amount.insertSymbolAtStart(
-                                    currency: widget.currency) +
-                                "\n" +
-                                S.current.noFeeInPromotionPeriod,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(color: Colors.grey, fontSize: 12)),
-                      ),
-                      Container(
-                        width: 200,
-                        margin: const EdgeInsets.only(top: 20),
-                        child: ClipRRect(
-                            borderRadius: BorderRadius.circular(10), //圆角度数
-                            child: Image.memory(
-                              const Base64Decoder()
-                                  .convert(widget.qrcode!.split(',')[1]),
-                              width: 200,
-                              height: 200,
-                            )),
-                      ),
-                      Container(
-                        width: size.width,
-                        margin: const EdgeInsets.only(top: 20),
-                        child: Text(S.current.promptPayTip,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(color: Colors.black)),
-                      ),
-                      Container(
-                          width: size.width,
-                          margin: const EdgeInsets.only(top: 20),
-                          child: SelectableText(S.current.whatIs + " prompt pay ?",
-                              textAlign: TextAlign.center, onTap: () {
-                                launch(
-                                  "https://promptpay.scb/home",
-                                  forceSafariVC: false,
-                                  forceWebView: false,
-                                );
-                              },
-                              style: const TextStyle(
-                                  color: AppColors.color666,
-                                  decoration: TextDecoration.underline))),
-                      Expanded(child: ListView()),
-                      SafeAreaBottomSingleButton(
-                          title: status == OrderStatusEnum.failed.statusCode
-                              ? S.of(context).commonBtnTitleBack
-                              : S.of(context).waitingToPay,
-                          // buttonBackgroundColor: Colors.red,
-                          onPressed: status == OrderStatusEnum.failed.statusCode
-                              ? () async {
+                      Gaps.hGap5,
+                      futureCounter(context),
+                    ],
+                  ),
+                ),
+                // 金额
+                Container(
+                  margin: const EdgeInsets.only(top: 0),
+                  child: GetPriceShowWidget(
+                      price: amount.toDoubleOr(0),
+                      priceSize: 76,
+                      currency: widget.currency,
+                      currencySize: 40,
+                      fontWeight: FontWeight.w500,
+                      fontFamily: null),
+                ),
+                // 总支付
+                Container(
+                  margin: const EdgeInsets.only(top: 0),
+                  child: Text(
+                      S.current.totalToPay +
+                          amount.insertSymbolAtStart(
+                              currency: widget.currency) +
+                          "\n" +
+                          S.current.noFeeInPromotionPeriod,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          color: AppColors.color666, fontSize: 22.customFit)),
+                ),
+                // 付款二维码
+                Container(
+                  width: 400.customFit,
+                  margin: const EdgeInsets.only(top: 20),
+                  child: ClipRRect(
+                      child: Image.memory(
+                    const Base64Decoder().convert(widget.qrcode!.split(',')[1]),
+                  )),
+                ),
+                // 截图引导
+                Container(
+                  margin: const EdgeInsets.only(top: 20),
+                  child: Text(S.current.promptPayTip,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          color: AppColors.color333, fontSize: 26.customFit)),
+                ),
+                // 充值平台介绍
+                Container(
+                    margin: const EdgeInsets.only(top: 10),
+                    child: SelectableText(S.current.whatIs + " prompt pay ?",
+                        style: TextStyle(
+                            color: AppColors.color666,
+                            fontSize: 26.customFit,
+                            decoration: TextDecoration.underline),
+                        textAlign: TextAlign.center, onTap: () {
+                      launchUrlString("https://promptpay.scb/home",
+                          mode: LaunchMode.externalApplication);
+                    })),
+                const Spacer(),
+                SafeAreaBottomSingleButton(
+                    title: status == OrderStatusEnum.failed.statusCode
+                        ? S.of(context).commonBtnTitleBack
+                        : S.of(context).waitingToPay,
+                    onPressed: status == OrderStatusEnum.failed.statusCode
+                        ? () async {
                             NavigatorUtils.goBack(context);
                           }
-                              : null),
-                    ])),
+                        : null),
               ])),
-        )
-
-      ),
+            ])),
+      )),
     );
   }
 }
