@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
+
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:auto_route/auto_route.dart';
-import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -13,7 +13,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/int_format.dart';
-import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/utils.dart';
 import 'package:cs2go_app/widgets/counter.dart';
 import 'package:cs2go_app/widgets/getPriceShow.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
@@ -23,7 +23,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:openapi/openapi.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 import '../../api/api.dart';
@@ -96,8 +95,9 @@ class _PromptPayPageState extends State<PromptPayPage> {
   Widget futureCounter(BuildContext context) {
     if (widget.businessType == 3 || widget.businessType == 6) {
       return Container(
-          alignment: Alignment.centerLeft,
-          constraints: const BoxConstraints(minWidth: 40),
+          alignment: Alignment.center,
+          width: 40,
+          height: 15,
           child: StateFutureBuilder<Order?>(
             future: order,
             builder: (BuildContext context, Order? order) {
@@ -126,8 +126,9 @@ class _PromptPayPageState extends State<PromptPayPage> {
           ));
     } else if (widget.businessType == 1) {
       return Container(
-          alignment: Alignment.centerLeft,
-          constraints: const BoxConstraints(minWidth: 40),
+          alignment: Alignment.center,
+          width: 40,
+          height: 15,
           child: StateFutureBuilder<Recharge?>(
             future: recharge,
             builder: (BuildContext context, Recharge? recharge) {
@@ -312,14 +313,11 @@ class _PromptPayPageState extends State<PromptPayPage> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Container(
-                        child: Text(S.current.leftTimeToPay,
-                            style: TextStyle(
-                                height: 1.5,
-                                color: AppColors.color666,
-                                fontSize: 22.customFit)),
-                      ),
-                      Gaps.hGap5,
+                      Text(S.current.leftTimeToPay + "  ",
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                              color: AppColors.color666,
+                              fontSize: 22.customFit)),
                       futureCounter(context),
                     ],
                   ),
@@ -351,11 +349,14 @@ class _PromptPayPageState extends State<PromptPayPage> {
                 // 付款二维码
                 Container(
                   width: 400.customFit,
+                  height: 400.customFit,
                   margin: const EdgeInsets.only(top: 20),
                   child: ClipRRect(
+                      borderRadius: BorderRadius.circular(0), //圆角度数
                       child: Image.memory(
-                    const Base64Decoder().convert(widget.qrcode!.split(',')[1]),
-                  )),
+                        const Base64Decoder()
+                            .convert(widget.qrcode!.split(',')[1]),
+                      )),
                 ),
                 // 截图引导
                 Container(
@@ -369,14 +370,13 @@ class _PromptPayPageState extends State<PromptPayPage> {
                 Container(
                     margin: const EdgeInsets.only(top: 10),
                     child: SelectableText(S.current.whatIs + " prompt pay ?",
-                        style: TextStyle(
-                            color: AppColors.color666,
-                            fontSize: 26.customFit,
-                            decoration: TextDecoration.underline),
                         textAlign: TextAlign.center, onTap: () {
                       launchUrlString("https://promptpay.scb/home",
                           mode: LaunchMode.externalApplication);
-                    })),
+                    },
+                        style: const TextStyle(
+                            color: AppColors.color666,
+                            decoration: TextDecoration.underline))),
                 const Spacer(),
                 SafeAreaBottomSingleButton(
                     title: status == OrderStatusEnum.failed.statusCode
