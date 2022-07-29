@@ -25,6 +25,10 @@ class PayArgs {
 // 默认的付款弹出框高度
 const double defaultPaySelectionHeight = 450;
 
+// 点击支付回调
+typedef PaySelectionOnPay = void Function(
+    int payType, String payFunction, int paymentChannelId, String currency);
+
 class PaySelection extends StatefulWidget {
   const PaySelection(
       {Key? key,
@@ -34,10 +38,15 @@ class PaySelection extends StatefulWidget {
       required this.channels})
       : super(key: key);
 
-  final void Function(int payType, String payFunction, int paymentChannelId,
-      String currency) onPay;
-  final int businessType;
+  final PaySelectionOnPay onPay;
+
+  // 金额
   final String amount;
+
+  // 业务场景 1-充值 2-提现 3-购买 4-售卖 5-求购 6-dqf订单
+  final int businessType;
+
+  // 支付渠道
   final List<PaymentChannelInfo> channels;
 
   @override
@@ -45,12 +54,22 @@ class PaySelection extends StatefulWidget {
 }
 
 class _PaySelection extends State<PaySelection> {
-  String? _groupValue = "";
-  int _payType = -1;
-  int _paymentChannelId = 0;
+  // 选中的对象
+  String? _groupValue;
   String _currency = "";
 
   bool get isSelected => _groupValue != null && _groupValue!.isNotEmpty;
+
+  @override
+  void initState() {
+    super.initState();
+
+    // 充值时，默认选中第一个
+    if (widget.businessType == 1 && widget.channels.isNotEmpty) {
+      final item = widget.channels.first;
+      _groupValue = item.channelId.toString();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -63,13 +82,7 @@ class _PaySelection extends State<PaySelection> {
       for (PaymentChannelInfo channel in widget.channels) {
         channelWidgets.add(
           RadioListTile(
-            value: channel.payType.toString() +
-                "," +
-                channel.businessInfo!.operation!.goto +
-                "," +
-                channel.channelId.toString() +
-                "," +
-                channel.businessInfo!.currency,
+            value: channel.channelId.toString(),
             title: Text(channel.displayInfo!.title!.text,
                 style: TextStyle(
                   fontSize: 14,
@@ -84,10 +97,7 @@ class _PaySelection extends State<PaySelection> {
             groupValue: _groupValue,
             onChanged: (String? value) {
               setState(() {
-                _groupValue = value!;
-                _payType = int.parse(value.split(",")[0]);
-                _paymentChannelId = int.parse(value.split(",")[2]);
-                _currency = value.split(",")[3];
+                _groupValue = value;
               });
             },
           ),
@@ -102,73 +112,18 @@ class _PaySelection extends State<PaySelection> {
       color: Colors.transparent,
     ));
 
-    String payNotice(int businessType) {
-      String rs = "";
-      switch (businessType) {
-        case 2:
-          rs = S.current.buyPaymentNotice;
-          break;
-        case 3:
-          rs = "";
-          break;
-        case 6:
-          rs = "";
-          break;
-        default:
-          break;
-      }
-      return rs;
-    }
-
     return Container(
       padding: EdgeInsets.only(bottom: duPaddingBottom(context)),
       child: Column(
         children: [
           // 弹框title
-          Container(
-            height: 44,
-            width: double.infinity,
-            margin: const EdgeInsets.only(
-              left: 10,
-              right: 5,
-            ),
-            child: Stack(
-              children: [
-                widget.businessType == 3 || widget.businessType == 6
-                    ? Center(
-                        child: Text(
-                          S.current.payment,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            color: Color(0xFF36393D),
-                            fontSize: 14,
-                          ),
-                        ),
-                      )
-                    : Container(),
-                Positioned(
-                    top: 0,
-                    right: 0,
-                    bottom: 0,
-                    child: IconButton(
-                      alignment: Alignment.centerRight,
-                      icon: IconFont(
-                        IconNames.icon_close,
-                        size: 12,
-                      ),
-                      onPressed: () {
-                        Navigator.pop(context);
-                      },
-                    ))
-              ],
-            ),
-          ),
+          _titleWidget(),
           // 分割线
           Divider(height: 1, color: AppColors.listingSplit),
 
           /// || widget.businessType == 6 || widget.businessType == 3 TODO: 待泰文文案补全
           /// 黑条文字介绍
-          widget.businessType == 2
+          widget.businessType == 3
               ? Container(
                   padding:
                       const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
@@ -218,12 +173,83 @@ class _PaySelection extends State<PaySelection> {
               width: double.infinity,
               onPressed: isSelected
                   ? debounce(() async {
-                      widget.onPay(_payType, _groupValue!.split(",")[1],
-                          _paymentChannelId, _currency);
+                      PaymentChannelInfo? selectedItem;
+                      for (PaymentChannelInfo element in widget.channels) {
+                        if (element.channelId.toString() == _groupValue) {
+                          selectedItem = element;
+                          break;
+                        }
+                      }
+                      if (selectedItem != null) {
+                        final payType = selectedItem.payType;
+                        final payFunction =
+                            selectedItem.businessInfo?.operation?.goto ?? '';
+                        final paymentChannelId = selectedItem.channelId;
+                        final currency =
+                            selectedItem.businessInfo?.currency ?? '';
+                        widget.onPay(
+                            payType, payFunction, paymentChannelId, currency);
+                      }
                     })
                   : null,
             ),
           )
+        ],
+      ),
+    );
+  }
+
+  String payNotice(int businessType) {
+    String rs = "";
+    switch (businessType) {
+      case 3:
+        rs = S.current.buyPaymentNotice;
+        break;
+      default:
+        break;
+    }
+    return rs;
+  }
+
+  Widget _titleWidget() {
+    return Container(
+      height: 44,
+      width: double.infinity,
+      margin: const EdgeInsets.only(
+        left: 10,
+        right: 5,
+      ),
+      child: Stack(
+        children: [
+          widget.businessType == 1 ||
+                  widget.businessType == 3 ||
+                  widget.businessType == 6
+              ? Center(
+                  child: Text(
+                    S.current.payment,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      color: Color(0xFF36393D),
+                      fontSize: 14,
+                    ),
+                  ),
+                )
+              : Container(),
+          // 关闭按钮
+          Positioned(
+              top: 0,
+              right: 0,
+              bottom: 0,
+              child: IconButton(
+                alignment: Alignment.centerRight,
+                icon: IconFont(
+                  IconNames.icon_close,
+                  size: 12,
+                ),
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+              ))
         ],
       ),
     );

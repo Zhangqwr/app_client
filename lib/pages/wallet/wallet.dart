@@ -433,6 +433,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                 });
           },
         ),
+        // 查看充值记录按钮
         TextButton(
           style: ButtonStyle(
             textStyle: MaterialStateProperty.all(

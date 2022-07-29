@@ -112,7 +112,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     }
 
     /// 支付方式
-    final payArgs = await _choosePayment(price.toString(), 2);
+    final payArgs = await _choosePayment(price.toString(), 3);
     if (payArgs == null) {
       return false;
     }
