@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:cs2go_app/constants/business_type.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/extensions/object.dart';
@@ -54,20 +55,15 @@ class _PromptPayPageState extends State<PromptPayPage> {
   int status = 0;
   DateTime? expireTime = DateTime.now();
 
+  // 将参数处理成枚举值
+  late BusinessTypeEnum _businessType;
+
   late Future<Order?> order;
   late Future<Recharge?> recharge;
   late String encodedOrderId;
   late String qrCodeImg;
 
   GlobalKey _repaintKey = GlobalKey();
-
-  /// 从url中截取金额
-  void getAmount() {
-    setState(() {
-      amount =
-          widget.url!.replaceAll("https://pay.sn/cs2go/", "").split("/")[0];
-    });
-  }
 
   /// 倒计时格式
   static Widget counterBuilder(BuildContext context, int count) {
@@ -93,7 +89,8 @@ class _PromptPayPageState extends State<PromptPayPage> {
 
   /// 倒计时
   Widget futureCounter(BuildContext context) {
-    if (widget.businessType == 3 || widget.businessType == 6) {
+    if (_businessType == BusinessTypeEnum.buy ||
+        _businessType == BusinessTypeEnum.buyDqf) {
       return Container(
           alignment: Alignment.center,
           width: 40,
@@ -124,7 +121,7 @@ class _PromptPayPageState extends State<PromptPayPage> {
               );
             },
           ));
-    } else if (widget.businessType == 1) {
+    } else if (_businessType == BusinessTypeEnum.recharge) {
       return Container(
           alignment: Alignment.center,
           width: 40,
@@ -189,8 +186,8 @@ class _PromptPayPageState extends State<PromptPayPage> {
   Future<void> doCheck() async {
     /// TODO: orderId加密
     /// 根据业务类型（1：充值 3：购买 6：购买dqf）
-    switch (widget.businessType) {
-      case 1:
+    switch (_businessType) {
+      case BusinessTypeEnum.recharge:
         Recharge? ret = await getRechargeInfo(encodedOrderId);
         if (ret?.orderStatus == OrderStatusEnum.successful.statusCode) {
           checkStatusTimer?.cancel();
@@ -205,7 +202,7 @@ class _PromptPayPageState extends State<PromptPayPage> {
           setState(() {});
         }
         break;
-      case 3:
+      case BusinessTypeEnum.buy:
         Order? ret = await getOrderInfo(encodedOrderId);
         if (ret?.orderStatus == OrderStatusEnum.waitSend.statusCode ||
             ret?.orderStatus == OrderStatusEnum.successful.statusCode ||
@@ -221,7 +218,7 @@ class _PromptPayPageState extends State<PromptPayPage> {
           setState(() {});
         }
         break;
-      case 6:
+      case BusinessTypeEnum.buyDqf:
         Order? ret = await getOrderInfo(encodedOrderId);
         if (ret?.orderStatus == OrderStatusEnum.waitReceive.statusCode ||
             ret?.orderStatus == OrderStatusEnum.successful.statusCode ||
@@ -263,24 +260,31 @@ class _PromptPayPageState extends State<PromptPayPage> {
 
   /// 点击保存图片
   void _doScreenShot() async {
-    Uint8List? data = await _getImageData();
+    // Uint8List? data = await _getImageData();
     // _images.add(data);
   }
 
   @override
   initState() {
     super.initState();
-    getAmount();
 
-    setState(() {
-      encodedOrderId = widget.url!
-          .replaceAll("https://pay.sn/cs2go/", "")
-          .split("/")[1]
-          .split("%2C")[0];
-    });
-    if (widget.businessType == 3 || widget.businessType == 6) {
+    _businessType =
+        BusinessTypeEnumExtension.getEnumByCode(widget.businessType);
+
+    /// 从url中截取金额
+    amount = widget.url!.replaceAll("https://pay.sn/cs2go/", "").split("/")[0];
+
+    // 从url中截取订单ID
+    encodedOrderId = widget.url!
+        .replaceAll("https://pay.sn/cs2go/", "")
+        .split("/")[1]
+        .split("%2C")[0];
+
+    // 初始化对应的数据对象
+    if (_businessType == BusinessTypeEnum.buy ||
+        _businessType == BusinessTypeEnum.buyDqf) {
       order = getOrderInfo(encodedOrderId);
-    } else if (widget.businessType == 1) {
+    } else if (_businessType == BusinessTypeEnum.recharge) {
       recharge = getRechargeInfo(encodedOrderId);
     }
     checkStatusTimer ??= Timer.periodic(const Duration(seconds: 5), (timer) {

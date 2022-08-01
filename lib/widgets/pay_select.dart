@@ -1,3 +1,4 @@
+import 'package:cs2go_app/constants/business_type.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -29,6 +30,7 @@ const double defaultPaySelectionHeight = 450;
 typedef PaySelectionOnPay = void Function(
     int payType, String payFunction, int paymentChannelId, String currency);
 
+/// 支付弹出框组件
 class PaySelection extends StatefulWidget {
   const PaySelection(
       {Key? key,
@@ -44,7 +46,7 @@ class PaySelection extends StatefulWidget {
   final String amount;
 
   // 业务场景 1-充值 2-提现 3-购买 4-售卖 5-求购 6-dqf订单
-  final int businessType;
+  final BusinessTypeEnum businessType;
 
   // 支付渠道
   final List<PaymentChannelInfo> channels;
@@ -56,7 +58,8 @@ class PaySelection extends StatefulWidget {
 class _PaySelection extends State<PaySelection> {
   // 选中的对象
   String? _groupValue;
-  String _currency = "";
+
+  // String _currency = "";
 
   bool get isSelected => _groupValue != null && _groupValue!.isNotEmpty;
 
@@ -65,7 +68,8 @@ class _PaySelection extends State<PaySelection> {
     super.initState();
 
     // 充值时，默认选中第一个
-    if (widget.businessType == 1 && widget.channels.isNotEmpty) {
+    if (widget.businessType == BusinessTypeEnum.recharge &&
+        widget.channels.isNotEmpty) {
       final item = widget.channels.first;
       _groupValue = item.channelId.toString();
     }
@@ -74,6 +78,7 @@ class _PaySelection extends State<PaySelection> {
   @override
   Widget build(BuildContext context) {
     List<Widget> channelWidgets = <Widget>[];
+    final noticeMsg = payNotice(widget.businessType);
     if (widget.channels.isEmpty) {
       /// 没有合适的渠道时，提示当前无法购买
       toastInfo(S.current.buyError);
@@ -121,9 +126,8 @@ class _PaySelection extends State<PaySelection> {
           // 分割线
           Divider(height: 1, color: AppColors.listingSplit),
 
-          /// || widget.businessType == 6 || widget.businessType == 3 TODO: 待泰文文案补全
           /// 黑条文字介绍
-          widget.businessType == 3
+          noticeMsg.isNotEmpty
               ? Container(
                   padding:
                       const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
@@ -132,7 +136,7 @@ class _PaySelection extends State<PaySelection> {
                   color: AppColors.fromHex('#14191E'),
                   child: Center(
                     child: Text(
-                      payNotice(widget.businessType),
+                      noticeMsg,
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                         fontSize: 11,
@@ -199,10 +203,10 @@ class _PaySelection extends State<PaySelection> {
     );
   }
 
-  String payNotice(int businessType) {
+  String payNotice(BusinessTypeEnum businessType) {
     String rs = "";
     switch (businessType) {
-      case 3:
+      case BusinessTypeEnum.buy:
         rs = S.current.buyPaymentNotice;
         break;
       default:
@@ -221,9 +225,9 @@ class _PaySelection extends State<PaySelection> {
       ),
       child: Stack(
         children: [
-          widget.businessType == 1 ||
-                  widget.businessType == 3 ||
-                  widget.businessType == 6
+          widget.businessType == BusinessTypeEnum.recharge ||
+                  widget.businessType == BusinessTypeEnum.buy ||
+                  widget.businessType == BusinessTypeEnum.buyDqf
               ? Center(
                   child: Text(
                     S.current.payment,

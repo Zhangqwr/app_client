@@ -5,7 +5,6 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/events/hidden_overlay_event.dart';
 import 'package:cs2go_app/events/shop_state_change_event.dart';
-import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/shop/widgets/custom_cupertino_switch.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';

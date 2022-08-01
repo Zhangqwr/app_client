@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/business_type.dart';
 import 'package:cs2go_app/dialogs/dqf_buy_success_dialog.dart';
 import 'package:cs2go_app/dialogs/failed_require_try_dialog.dart';
 import 'package:cs2go_app/dialogs/pay_fail_dialog.dart';
@@ -56,7 +57,8 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     }
 
     /// 支付方式
-    final payArgs = await _choosePayment(price.toString(), 6);
+    final payArgs = await _choosePayment(
+        amount: price.toString(), businessType: BusinessTypeEnum.buyDqf);
     if (payArgs == null) {
       return;
     }
@@ -112,7 +114,8 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     }
 
     /// 支付方式
-    final payArgs = await _choosePayment(price.toString(), 3);
+    final payArgs = await _choosePayment(
+        amount: price.toString(), businessType: BusinessTypeEnum.buy);
     if (payArgs == null) {
       return false;
     }
@@ -301,7 +304,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
               qrcode: qrcode,
               url: orderIdOrUrl,
               currency: "thb",
-              businessType: 3,
+              businessType: BusinessTypeEnum.buy.typeCode,
             ));
         final success = payRet != null && (payRet as String).isNotEmpty;
         return success;
@@ -543,10 +546,10 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
 
   /// 选择支付方式。若没有合适的支付方式，则报错，出现错误时，方法内部进行处理。
   /// 若成功返回，调用方继续后续步骤。
-  Future<PayArgs?> _choosePayment(
-    String amount,
-    int businessType,
-  ) async {
+  Future<PayArgs?> _choosePayment({
+    required String amount,
+    required BusinessTypeEnum businessType,
+  }) async {
     context.showLoading();
     try {
       final paymentResp = await BaseNetWork.instance.openapi
@@ -554,7 +557,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
           .paymentChannelAvailableList(
             amount: amount,
             clientType: Platform.isAndroid ? 4 : (Platform.isIOS ? 3 : 2),
-            businessType: businessType,
+            businessType: businessType.typeCode,
           );
       context.hideLoading();
       if (paymentResp.data!.code != 0) {

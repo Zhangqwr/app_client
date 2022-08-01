@@ -1,4 +1,5 @@
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/business_type.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
@@ -356,7 +357,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             openPaySelectView(
                 context: context,
                 amount: _rechargeController.text,
-                businessType: 1,
+                businessType: BusinessTypeEnum.recharge,
                 onPay: (int payType, String payFunction, int paymentChannelId,
                     String currency) async {
                   switch (payFunction) {
@@ -401,7 +402,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                             return;
                           }
 
-                          String qrdata =
+                          String qrCode =
                               (data as String?)!.replaceAll("\"", "");
 
                           /// 打开二维码页面
@@ -409,10 +410,11 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                           NavigatorUtils.push(
                                   context,
                                   PromptPayPageRoute(
-                                      qrcode: qrdata,
+                                      qrcode: qrCode,
                                       url: ret,
                                       currency: currency,
-                                      businessType: 1))
+                                      businessType:
+                                          BusinessTypeEnum.recharge.typeCode))
                               .then((data) async {
                             /// 刷新
                             await user?.refreshUserInfo();
