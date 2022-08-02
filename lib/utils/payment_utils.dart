@@ -2,6 +2,7 @@
 import 'dart:io';
 
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/business_type.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -25,10 +26,8 @@ clientType:客户端类型 1-pc web 2-h5 web 3-ios app 4-android app 5-api
 Future<void> openPaySelectView(
     {required BuildContext context,
     required String amount,
-    required int businessType,
-    required void Function(int payType, String payFunction,
-            int paymentChannelId, String currency)
-        onPay}) async {
+    required BusinessTypeEnum businessType,
+    required PaySelectionOnPay onPay}) async {
   /// 获取可用的支付渠道
   int clientType = Platform.isAndroid ? 4 : (Platform.isIOS ? 3 : 2);
   List<PaymentChannelInfo> paymentChannels = [];
@@ -40,7 +39,7 @@ Future<void> openPaySelectView(
             .paymentChannelAvailableList(
                 amount: amount,
                 clientType: clientType,
-                businessType: businessType);
+                businessType: businessType.typeCode);
     context.hideLoading();
     if (paymentResp.data!.code == 0) {
       paymentChannels = paymentResp.data!.data!.toList();

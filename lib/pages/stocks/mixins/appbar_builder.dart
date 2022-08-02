@@ -28,8 +28,8 @@ mixin AppbarBuilder on Widget {
   Widget buildAppbarTextAction({
     required String title,
     VoidCallback? action,
-    double leftPadding = Dimens.gap15,
-    double rightPadding = Dimens.gap15,
+    double leftPadding = Dimens.screenPadding,
+    double rightPadding = Dimens.screenPadding,
   }) {
     return TextButton(
       onPressed: action,

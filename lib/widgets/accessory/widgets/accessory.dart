@@ -1,4 +1,3 @@
-import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/getPriceShow.dart';
 import 'package:flutter/material.dart';
@@ -26,9 +25,10 @@ mixin AccessoryBuilder {
       softWrap: false,
       overflow: TextOverflow.ellipsis,
       style: TextStyle(
-        color: AppColors.color333.withOpacity(opacity),
-        fontSize: 28.customFit,
-        fontWeight: FontWeight.w500,
+        color: Colors.black.withOpacity(opacity),
+        fontSize: 26.customFit,
+        height: 1.1,
+        fontWeight: FontWeight.w600,
       ),
     );
   }

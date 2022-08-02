@@ -5,14 +5,18 @@ import 'package:cs2go_app/events/shop_state_change_event.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/pages/shop/widgets/custom_cupertino_switch.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
+// 店铺设置的开关Item
 class OpenCloseSetting extends StatefulWidget {
   const OpenCloseSetting({Key? key, required this.initInfo}) : super(key: key);
 
@@ -24,6 +28,7 @@ class OpenCloseSetting extends StatefulWidget {
 
 class _OpenCloseSettingState extends State<OpenCloseSetting> {
   bool _value = true;
+
   @override
   void initState() {
     super.initState();
@@ -34,20 +39,45 @@ class _OpenCloseSettingState extends State<OpenCloseSetting> {
   Widget build(BuildContext context) {
     return Container(
       color: Colors.white,
-      padding: const EdgeInsets.symmetric(
-        horizontal: Dimens.gap15,
+      padding: const EdgeInsets.only(
+        left: Dimens.screenPadding,
       ),
       height: 44,
       child: Row(
         children: [
-          Text(
-              '${S.of(context).storeStatus}（${_value ? S.of(context).onLine : S.of(context).offLine}）'),
+          RichText(
+            softWrap: false,
+            overflow: TextOverflow.ellipsis,
+            text: TextSpan(
+              text: S.of(context).storeStatus,
+              style:
+                  TextStyle(color: AppColors.color333, fontSize: 26.customFit),
+              children: [
+                _value
+                    ? TextSpan(
+                        text: '（${S.of(context).onLine}）',
+                        style: TextStyle(color: AppColors.okGreen))
+                    : TextSpan(
+                        text: '（${S.of(context).offLine}）',
+                        style: TextStyle(color: AppColors.alarmRed)),
+              ],
+            ),
+          ),
           const Spacer(),
-          CupertinoSwitch(
-            value: _value,
-            onChanged: _onSwitchClick,
-            activeColor: AppColors.okGreen,
-            trackColor: AppColors.alarmRed,
+          CustomGestureDetector(
+            onTap: () {
+              _onSwitchClick(!_value);
+            },
+            child: Container(
+              padding: EdgeInsets.symmetric(
+                  vertical: 10, horizontal: Dimens.screenPadding),
+              child: CustomCupertinoSwitch(
+                height: 18,
+                value: _value,
+                activeColor: AppColors.okGreen,
+                trackColor: AppColors.alarmRed,
+              ),
+            ),
           ),
         ],
       ),

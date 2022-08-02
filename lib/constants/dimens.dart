@@ -36,4 +36,10 @@ class Dimens {
 
   /// 页面通用Padding（内容距屏幕左右的间距）
   static const double screenPadding = 14;
+
+  /// 苹果风格的开关宽度（SDK内大小写死，需要对应缩放适配）
+  static const double kSwitchWidth = 59.0;
+
+  /// 苹果风格的开关高度（SDK内大小写死，需要对应缩放适配）
+  static const double kSwitchHeight = 39.0;
 }

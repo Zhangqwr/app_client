@@ -30,7 +30,7 @@ class OrderAccessory extends StatelessWidget {
       },
       child: Container(
         padding: const EdgeInsets.symmetric(
-          horizontal: Dimens.gap15,
+          horizontal: Dimens.screenPadding,
         ),
         color: Colors.white,
         child: Column(

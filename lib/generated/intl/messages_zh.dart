@@ -112,8 +112,17 @@ class MessageLookup extends MessageLookupByLibrary {
         "avatar": MessageLookupByLibrary.simpleMessage("头像"),
         "award": MessageLookupByLibrary.simpleMessage("奖励"),
         "backToPreviousStep": MessageLookupByLibrary.simpleMessage("返回上一步"),
+        "balanceFrozen": MessageLookupByLibrary.simpleMessage("冻结余额"),
+        "balanceFrozenDesc":
+            MessageLookupByLibrary.simpleMessage("求购或账号违规冻结的余额，包含可提现和不可提现余额"),
+        "balanceNoWithdrawal": MessageLookupByLibrary.simpleMessage("不可提现余额"),
+        "balanceNoWithdrawalDesc": MessageLookupByLibrary.simpleMessage(
+            "该余额是通过充值获得，只能用于饰品购买，不可提现（进行余额支出时，优先使用此余额）"),
         "balanceNotEnough": MessageLookupByLibrary.simpleMessage("余额不足"),
         "balancePay": MessageLookupByLibrary.simpleMessage("余额支付"),
+        "balanceWithdrawal": MessageLookupByLibrary.simpleMessage("可提现余额"),
+        "balanceWithdrawalDesc":
+            MessageLookupByLibrary.simpleMessage("该余额是通过售卖饰品道具获得，可提现"),
         "bankAgent": MessageLookupByLibrary.simpleMessage("银行机构"),
         "bankCard": MessageLookupByLibrary.simpleMessage("银行卡"),
         "bankCardNumber": MessageLookupByLibrary.simpleMessage("银行卡号"),
@@ -749,18 +758,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "waitingYouResponseOffer":
             MessageLookupByLibrary.simpleMessage("等待您回应报价"),
         "walletOrderDetail": MessageLookupByLibrary.simpleMessage("明细"),
-        "walletOrderFrozenBalance":
-            MessageLookupByLibrary.simpleMessage("冻结余额"),
         "walletOrderInputMoney":
             MessageLookupByLibrary.simpleMessage("请输入充值金额"),
         "walletOrderLookRechargeList":
             MessageLookupByLibrary.simpleMessage("查看充值记录"),
-        "walletOrderNoWithdrawalBalance":
-            MessageLookupByLibrary.simpleMessage("不可提现余额"),
         "walletOrderRecharge": MessageLookupByLibrary.simpleMessage("充值"),
         "walletOrderWithdrawal": MessageLookupByLibrary.simpleMessage("提现"),
-        "walletOrderWithdrawalBalance":
-            MessageLookupByLibrary.simpleMessage("可提现余额"),
         "wantError": MessageLookupByLibrary.simpleMessage("求购失败"),
         "wantExpirePleaseReload":
             MessageLookupByLibrary.simpleMessage("求购信息已过期，请刷新页面"),

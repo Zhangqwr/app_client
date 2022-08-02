@@ -24,18 +24,16 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data
-                    android:scheme="https"
-                    android:host="test.cs2go.com"/>
+                <data android:scheme="https" />
+                <data android:host="test.cs2go.com" />
             </intent-filter>
 
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data
-                    android:scheme="https"
-                    android:host="linktest.cs2go.com"/>
+                <data android:scheme="https" />
+                <data android:host="linktest.cs2go.com" />
             </intent-filter>
         </activity>
     </application>

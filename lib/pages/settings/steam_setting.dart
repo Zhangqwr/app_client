@@ -470,7 +470,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
         !loadings[1] &&
         !loadings[2]) {
       triggerGetSetting(_userModel, currentStage);
-    } else if(mounted){
+    } else if (mounted) {
       setState(() {
         currentStage++;
       });
@@ -478,12 +478,11 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
     if ((currentStage < 0 || currentStage > 2) && countdownTimer != null) {
       countdownTimer?.cancel();
       countdownTimer = null;
-      if(mounted){
+      if (mounted) {
         setState(() {
           currentStage = 0;
         });
       }
-
     }
   }
 
@@ -528,7 +527,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                   height: 90,
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: Dimens.gap15,
+                      horizontal: Dimens.screenPadding,
                       vertical: Dimens.gap10,
                     ),
                     child: Row(

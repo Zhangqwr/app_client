@@ -65,7 +65,8 @@ class _InvisibleSteamWebViewPageState extends State<InvisibleSteamWebViewPage> {
   /// 初始化后续操作（js）
   Map<String, Object> initOperations(String url) {
     Map<String, Object> result = {"js": "", "noAction": false};
-    if (url.contains(SteamLink.apikey) || url.contains(SteamLink.registerApiKey)) {
+    if (url.contains(SteamLink.apikey) ||
+        url.contains(SteamLink.registerApiKey)) {
       result["js"] = WebViewConstants.getApiKeyJs;
     }
     if (url.contains(SteamLink.tradeOfferLink) ||
@@ -157,14 +158,20 @@ class _InvisibleSteamWebViewPageState extends State<InvisibleSteamWebViewPage> {
           List<String> stArr = st.split(": ");
           if (stArr.length < 2) {
             /// 视为未设置apikey，执行设置apikey的方法（js）
-            String revokeApiKeyJs1 = 'document.getElementById("domain").value="csgo"';
-            String revokeApiKeyJs2 = 'document.getElementById("agreeToTerms").click()';
-            String revokeApiKeyJs3 = 'document.getElementsByName("Submit")[0].click()';
+            String revokeApiKeyJs1 =
+                'document.getElementById("domain").value="csgo"';
+            String revokeApiKeyJs2 =
+                'document.getElementById("agreeToTerms").click()';
+            String revokeApiKeyJs3 =
+                'document.getElementsByName("Submit")[0].click()';
             String? jsRet = "";
             try {
-              jsRet = await controller.runJavascriptReturningResult(revokeApiKeyJs1);
-              jsRet = await controller.runJavascriptReturningResult(revokeApiKeyJs2);
-              jsRet = await controller.runJavascriptReturningResult(revokeApiKeyJs3);
+              jsRet = await controller
+                  .runJavascriptReturningResult(revokeApiKeyJs1);
+              jsRet = await controller
+                  .runJavascriptReturningResult(revokeApiKeyJs2);
+              jsRet = await controller
+                  .runJavascriptReturningResult(revokeApiKeyJs3);
             } catch (e) {
               Log.d(e);
               Log.d(jsRet.toString());
@@ -263,6 +270,9 @@ class _InvisibleSteamWebViewPageState extends State<InvisibleSteamWebViewPage> {
                             allowsInlineMediaPlayback: true,
                             onWebViewCreated:
                                 (WebViewController webViewController) {
+                              if (!mounted) {
+                                return;
+                              }
                               String url = "";
                               if (widget.url!
                                   .contains("/market/eligibilitycheck")) {
@@ -292,8 +302,10 @@ class _InvisibleSteamWebViewPageState extends State<InvisibleSteamWebViewPage> {
                                     d["time_checked"] =
                                         DateTime.now().millisecondsSinceEpoch;
                                     String r = json.encode(d);
+
                                     /// 去重
-                                    if(cookies.contains("webTradeEligibility")){
+                                    if (cookies
+                                        .contains("webTradeEligibility")) {
                                       continue;
                                     }
                                     Cookie tc =
@@ -307,7 +319,8 @@ class _InvisibleSteamWebViewPageState extends State<InvisibleSteamWebViewPage> {
                                         ";";
                                   } else {
                                     /// 去重
-                                    if(a.value =="" || cookies.contains(a.name)){
+                                    if (a.value == "" ||
+                                        cookies.contains(a.name)) {
                                       continue;
                                     }
                                     Cookie tc = Cookie(a.name, a.value);
@@ -349,12 +362,19 @@ class _InvisibleSteamWebViewPageState extends State<InvisibleSteamWebViewPage> {
                               _controller.complete(webViewController);
                             },
                             onProgress: (int progress) {
+                              if (!mounted) {
+                                return;
+                              }
                               logger.i('progress:' + progress.toString());
                               setState(() {
                                 _progressValue = progress;
                               });
                             },
                             onWebResourceError: (WebResourceError e) {
+                              if (!mounted) {
+                                return;
+                              }
+
                               /// 忽略cancel类error
                               if (e.errorCode != -999) {
                                 if (e.description
@@ -370,6 +390,9 @@ class _InvisibleSteamWebViewPageState extends State<InvisibleSteamWebViewPage> {
                               }
                             },
                             onPageFinished: (String url) async {
+                              if (!mounted) {
+                                return;
+                              }
                               logger.i('onPageFinished:' + url);
                               var _userModel = Provider.of<UserModel>(context,
                                   listen: false);

@@ -4,6 +4,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/events/buy_success_event.dart';
 import 'package:cs2go_app/events/market_not_exist_event.dart';
@@ -432,9 +433,11 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                         children: [
                           GetPriceShowWidget(
                             price: item.base.sellPrice,
-                            priceSize: 26,
+                            priceSize: 28,
                             currency: item.base.currencyLocal,
-                            currencySize: 22,
+                            currencySize: 24,
+                            fontWeight: fontWeightMedium,
+                            fontFamily: 'DDINExpPrice'
                           ),
                           Gaps.hGap5,
                           // 打折前价格大于0并且比折后价格高时才显示
@@ -455,7 +458,7 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                             ),
                         ],
                       ),
-                      Gaps.vGap5,
+                      Gaps.vGap7,
                       // 商家信息
                       Row(
                         children: [

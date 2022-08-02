@@ -21,7 +21,7 @@ class Header extends StatelessWidget {
       color: AppColors.darkBackground,
       height: 83,
       padding: const EdgeInsets.symmetric(
-        horizontal: Dimens.gap15,
+        horizontal: Dimens.screenPadding,
         vertical: Dimens.gap22,
       ),
       child: Column(

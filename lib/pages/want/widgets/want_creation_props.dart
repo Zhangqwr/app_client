@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/business_type.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/dialogs/want_creation_confirm_dialog.dart';
 import 'package:cs2go_app/events/want_creation_event.dart';
@@ -85,7 +86,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
       openPaySelectView(
           context: context,
           amount: totalPrice,
-          businessType: 5,
+          businessType: BusinessTypeEnum.want,
           onPay: (int payType, String payFunction, int paymentChannelId,
               String currency) async {
             EventTrackerBuy.payPanelConfirm(
@@ -202,7 +203,9 @@ class _WantCreationPropsState extends State<WantCreationProps> {
               ),
               getShowPriceItem(
                 prefixStr: S.current.maxWantPrice,
-                price: (widget.detailItem?.localMaxWantedPrice)!<=0?widget.detailItem?.referencePrice:widget.detailItem?.localMaxWantedPrice,
+                price: (widget.detailItem?.localMaxWantedPrice)! <= 0
+                    ? widget.detailItem?.referencePrice
+                    : widget.detailItem?.localMaxWantedPrice,
               ),
             ],
           ),

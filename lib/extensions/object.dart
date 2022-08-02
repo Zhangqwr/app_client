@@ -2,8 +2,27 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:dio/dio.dart';
 
 extension ObjectExtension on Object {
+  /// 获取错误对象对应的错误描述。支持格式：
+  /// 1. Response<dynamic>，网络请求响应错误。会展示其中的data.msg
+  /// 2. Object，是上一种错误的响应数据，直接展示this.msg
+  /// 3. DioError http错误。如链接超时、响应超时、服务器错误等
   String asErrorString() {
     switch (runtimeType) {
+
+      /// 错误响应
+      case Response:
+        final r = this as Response<dynamic>;
+        if (r.data != null) {
+          try {
+            final ret = r.data.msg as String;
+            return ret;
+          } catch (_) {
+            return S.current.unknownError;
+          }
+        }
+        return S.current.unknownError;
+
+      /// 网络框架异常
       case DioError:
         {
           String ret = S.current.networkError;
@@ -26,8 +45,14 @@ extension ObjectExtension on Object {
           }
           return ret;
         }
+
+      /// 默认情况，尝试处理服务器响应数据 { code: xxx, msg: xxx }。是Response的data
       default:
-        return S.current.unknownError;
+        try {
+          return (this as dynamic).msg as String;
+        } catch (e) {
+          return S.current.unknownError;
+        }
     }
   }
 }

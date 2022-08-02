@@ -60,7 +60,7 @@ class _StocksManagerPageState extends State<StocksManagerPage>
         leading: widget.asRootPage ? null : const CustomBackButton(),
         padding: widget.asRootPage
             ? const EdgeInsets.symmetric(
-                horizontal: Dimens.gap15,
+                horizontal: Dimens.screenPadding,
               )
             : null,
         actions: [

@@ -1,4 +1,10 @@
-.PHONY: api gen watch format icon build intl symbol staging release firebase
+.PHONY: api gen watch format icon build intl symbol staging release clean
+
+clean:
+	rm -rf ios/Pods/
+	rm -rf ios/Podfile.lock
+	flutter clean
+	flutter pub get
 
 # 更新openapi
 api:
@@ -43,7 +49,7 @@ develop:
 	./scripts/release-ios.sh debug
 	./scripts/upload-pgyer.sh ./build/app/outputs/ipa/app_client.ipa
 	./scripts/release-android.sh debug
-	./scripts/upload-pgyer.sh ./build/app/outputs/flutter-apk/app-develop-debug.apk
+	./scripts/upload-pgyer.sh ./build/app/outputs/flutter-apk/app-develop-release.apk
 
 # 发布 预上线环境 测试包
 staging:
@@ -55,4 +61,5 @@ staging:
 release:
 	flutter clean
 	./scripts/release-ios.sh release
+	./scripts/upload-pgyer.sh ./build/app/outputs/ipa/app_client.ipa
 	./scripts/release-android.sh release
