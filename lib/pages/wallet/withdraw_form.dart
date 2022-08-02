@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/extensions/string.dart';
@@ -16,6 +17,7 @@ import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/utils.dart';
 import 'package:cs2go_app/widgets/button/button.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -107,6 +109,7 @@ class _WithdrawFormState extends State<WithdrawForm> {
     }
   }
 
+  /// 创建收款账号展示样式
   Widget buildBankCard(BuildContext context, List<Bank> bankList) {
     Bank? currentBank;
     if (userModel.user!.bankCardNumber != null &&
@@ -131,23 +134,15 @@ class _WithdrawFormState extends State<WithdrawForm> {
           bankName = currentBank!.nameThai!;
           break;
       }
-      return ListTile(
-        trailing: SizedBox(
-            height: 12,
-            width: 12,
-            child: IconFont(
-              IconNames.icon_details,
-              color: '#424242',
-              size: 12,
-            )),
-        title: Text(
-            "$bankName(${userModel.user!.bankCardNumber!.length >= 6 ? userModel.user!.bankCardNumber!.substring(6) : "***"})",
-            style: const TextStyle(
-              fontSize: 12,
-              color: Colors.black,
-            )),
-        leading: SizedBox(
-            height: 30, width: 30, child: NetImage(url: currentBank.icon)),
+      // 格式化显示的银行卡号
+      String showBankCardNumber = "****";
+      final bankCardNumber = userModel.user?.bankCardNumber;
+      if (bankCardNumber != null && bankCardNumber.length >= 4) {
+        showBankCardNumber = showBankCardNumber +
+            bankCardNumber.substring(bankCardNumber.length - 4);
+      }
+      // 展示账号
+      return CustomGestureDetector(
         onTap: () {
           NavigatorUtils.push(
                   context, AddBankCardPageRoute(type: 2, bankList: bankList))
@@ -158,12 +153,32 @@ class _WithdrawFormState extends State<WithdrawForm> {
             });
           });
         },
+        child: Row(
+          children: [
+            SizedBox(
+                height: 30, width: 30, child: NetImage(url: currentBank.icon)),
+            Gaps.hGap4,
+            Expanded(
+                child: Text("$bankName($showBankCardNumber)",
+                    style: TextStyle(
+                      fontSize: 28.customFit,
+                      color: AppColors.color333,
+                    ))),
+            SizedBox(
+                height: 12,
+                width: 12,
+                child: IconFont(
+                  IconNames.icon_details,
+                  color: '#424242',
+                  size: 12,
+                )),
+          ],
+        ),
       );
     } else {
+      // 添加账号
       return Row(children: [
-        Flexible(
-          flex: 5,
-          fit: FlexFit.tight,
+        Expanded(
           child: SelectableText(
             S.current.pleaseAdd + S.current.withdrawIncomeAccount,
             style: const TextStyle(
@@ -182,14 +197,10 @@ class _WithdrawFormState extends State<WithdrawForm> {
             },
           ),
         ),
-        Flexible(
-          flex: 1,
-          fit: FlexFit.tight,
-          child: IconFont(
-            IconNames.icon_details,
-            color: '#424242',
-            size: 12,
-          ),
+        IconFont(
+          IconNames.icon_details,
+          color: '#424242',
+          size: 12,
         ),
       ]);
     }
@@ -244,24 +255,25 @@ class _WithdrawFormState extends State<WithdrawForm> {
   Widget build(BuildContext context) {
     return Column(
       children: [
+        // 银行卡按钮
         Container(
             margin: const EdgeInsets.only(top: 0),
             child: Row(children: [
               AppButton.positive(
-                height: 42,
+                // height: 42,
+                padding: EdgeInsets.symmetric(vertical: 6, horizontal: 13),
                 alignment: Alignment.center,
                 text: S.current.bankCard,
                 onPressed: () async {},
               ),
             ])),
+        // 提现金额
         WithdrawFormItem(
             left: WithdrawFormItemTitle(
               S.current.withdrawAmount,
             ),
             right: Row(children: [
-              Flexible(
-                flex: 6,
-                fit: FlexFit.tight,
+              Expanded(
                 child: TextField(
                   controller: _amountController,
                   inputFormatters: [LengthLimitingTextInputFormatter(5)],
@@ -281,78 +293,74 @@ class _WithdrawFormState extends State<WithdrawForm> {
                   ),
                 ),
               ),
-              Flexible(
-                flex: 2,
-                fit: FlexFit.tight,
-                child: SelectableText(
-                  S.current.all,
-                  style: const TextStyle(color: AppColors.primaryYellow),
-                  onTap: () {
-                    if (Decimal.parse(userModel.cashBalance).compareTo(
-                                Decimal.parse(ConfigStore
-                                    .instance.withdrawMinAmountString)) >=
-                            0 &&
-                        Decimal.parse(userModel.cashBalance).compareTo(
-                                Decimal.parse(ConfigStore
-                                    .instance.withdrawMaxAmountString)) <=
-                            0) {
-                      _amountController.text =
-                          userModel.cashBalance.split(".")[0];
-                    } else {
-                      toastInfo(S.current.cashBalanceOutRange);
-                    }
-                  },
-                ),
+              SelectableText(
+                S.current.all,
+                style: TextStyle(
+                    color: AppColors.primaryYellow, fontSize: 28.customFit),
+                onTap: () {
+                  if (Decimal.parse(userModel.cashBalance).compareTo(
+                              Decimal.parse(ConfigStore
+                                  .instance.withdrawMinAmountString)) >=
+                          0 &&
+                      Decimal.parse(userModel.cashBalance).compareTo(
+                              Decimal.parse(ConfigStore
+                                  .instance.withdrawMaxAmountString)) <=
+                          0) {
+                    _amountController.text =
+                        userModel.cashBalance.split(".")[0];
+                  } else {
+                    toastInfo(S.current.cashBalanceOutRange);
+                  }
+                },
               ),
             ])),
-        Container(
-            margin: const EdgeInsets.only(top: 0, bottom: 0),
-            child: WithdrawFormItem(
-              left: WithdrawFormItemTitle(
-                S.current.estimatedWithdraw,
-              ),
-              right: Row(children: [
-                Text(
-                  estimatedWithdrawAmount(_amountController.text,
-                          calServiceFee(_amountController.text, serviceFeeRate))
-                      .toString()
-                      .insertSymbolAtStart(),
-                  style: const TextStyle(color: AppColors.primaryYellow),
-                ),
-                Text(
-                  "(" +
-                      S.current.serviceCharge +
-                      calServiceFee(_amountController.text, serviceFeeRate)
-                          .insertSymbolAtStart() +
-                      ")",
-                  style: TextStyle(
-                      color: Colors.grey, fontSize: duSetFontSize(24)),
-                ),
-              ]),
-            )),
-        Container(
-            margin: const EdgeInsets.only(top: 0, bottom: 0),
-            child: WithdrawFormItem(
-              left: WithdrawFormItemTitle(
-                S.current.withdrawIncomeAccount,
-              ),
-              right: StateFutureBuilder<List<Bank>>(
-                future: _futureBankList,
-                builder: (BuildContext context, List<Bank> data) {
-                  return buildBankCard(context, data);
+        // 预计到账
+        WithdrawFormItem(
+          left: WithdrawFormItemTitle(
+            S.current.estimatedWithdraw,
+          ),
+          right: Row(children: [
+            Text(
+              estimatedWithdrawAmount(_amountController.text,
+                      calServiceFee(_amountController.text, serviceFeeRate))
+                  .toString()
+                  .insertSymbolAtStart(),
+              style: const TextStyle(color: AppColors.primaryYellow),
+            ),
+            Text(
+              "(" +
+                  S.current.serviceCharge +
+                  calServiceFee(_amountController.text, serviceFeeRate)
+                      .insertSymbolAtStart() +
+                  ")",
+              style:
+                  TextStyle(color: AppColors.color666, fontSize: 22.customFit),
+            ),
+          ]),
+        ),
+        // 收款账号
+        WithdrawFormItem(
+          left: WithdrawFormItemTitle(
+            S.current.withdrawIncomeAccount,
+          ),
+          right: StateFutureBuilder<List<Bank>>(
+            future: _futureBankList,
+            builder: (BuildContext context, List<Bank> data) {
+              return buildBankCard(context, data);
+            },
+            errorWidgetBuilder: (BuildContext context, Object error) {
+              return SelectableText(
+                "${error.asErrorString()},${S.current.pleaseRetry}",
+                onTap: () {
+                  setState(() {
+                    _futureBankList = _getBankList();
+                  });
                 },
-                errorWidgetBuilder: (BuildContext context, Object error) {
-                  return SelectableText(
-                    "${error.asErrorString()},${S.current.pleaseRetry}",
-                    onTap: () {
-                      setState(() {
-                        _futureBankList = _getBankList();
-                      });
-                    },
-                  );
-                },
-              ),
-            )),
+              );
+            },
+          ),
+        ),
+        // 提现按钮
         AppButton.positive(
           height: 42,
           enabled: validateForm(),
@@ -361,7 +369,6 @@ class _WithdrawFormState extends State<WithdrawForm> {
           onPressed: () async {
             await context.hideKeyboard();
             if (!validateForm()) {
-              // toastInfo("");
               return;
             }
             context.showLoading();

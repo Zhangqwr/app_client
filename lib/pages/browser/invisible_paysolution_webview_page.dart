@@ -100,17 +100,27 @@ class _InvisiblePaySolutionWebViewPageState
                       javascriptMode: JavascriptMode.unrestricted,
                       allowsInlineMediaPlayback: true,
                       onWebViewCreated: (WebViewController webViewController) {
+                        if (!mounted) {
+                          return;
+                        }
                         webViewController.loadUrl(widget.url!, headers: {
                           "User-Agent": WebViewConstants.steamUserAgent
                         });
                         _controller.complete(webViewController);
                       },
                       onProgress: (int progress) {
+                        if (!mounted) {
+                          return;
+                        }
                         setState(() {
                           _progressValue = progress;
                         });
                       },
                       onWebResourceError: (WebResourceError error) {
+                        if (!mounted) {
+                          return;
+                        }
+
                         /// 忽略cancel类error
                         if (error.errorCode != -999) {
                           toastInfo(S.current.failedToGetPleaseTryAgain);
@@ -118,6 +128,9 @@ class _InvisiblePaySolutionWebViewPageState
                         }
                       },
                       onPageFinished: (String url) async {
+                        if (!mounted) {
+                          return;
+                        }
                         if (url
                             .startsWith(WebViewConstants.paySolutionEntrance)) {
                           for (int i = 0; i < stepOneJSList.length; i++) {

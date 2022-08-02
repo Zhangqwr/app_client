@@ -38,10 +38,7 @@ class SwiperPage extends StatelessWidget {
                     activeItemWidth: 16.0)),
         itemBuilder: (context, index) {
           return Container(
-            margin: const EdgeInsets.only(
-              left: Dimens.gap15,
-              right: Dimens.gap15,
-            ),
+            margin: EdgeInsets.symmetric(horizontal: Dimens.screenPadding),
             decoration: ShapeDecoration(
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(6),

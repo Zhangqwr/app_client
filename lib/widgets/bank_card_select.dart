@@ -170,7 +170,7 @@ class _BankCardSelection extends State<BankCardSelection> {
             padding: const EdgeInsets.all(10),
             child: YellowButtonWidget(
               height: 37,
-              text: "确认提现",
+              text: S.current.confirmToWithdraw,
               width: double.infinity,
               onPressed: isSelected
                   ? debounce(() async {

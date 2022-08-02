@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 class SteamInventoryFilterWidget extends StatelessWidget {
   /// 筛选器的值
   final int? value;
+
   const SteamInventoryFilterWidget({Key? key, this.value}) : super(key: key);
 
   @override
@@ -13,7 +14,9 @@ class SteamInventoryFilterWidget extends StatelessWidget {
     }
     switch (value) {
       case 0:
-        return const SteamInventoryPriceFilter();
+        return const SteamInventoryPriceFilter(
+          up: null,
+        );
       case 1:
         return const SteamInventoryPriceFilter(
           up: true,

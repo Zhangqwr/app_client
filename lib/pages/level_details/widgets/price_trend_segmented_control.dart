@@ -109,7 +109,7 @@ class _PriceTrendSegmentedControlState
                                   selectRightMenu(true);
                                 },
                                 child: MenuTitleItem(
-                                  title: "Stream",
+                                  title: "Steam",
                                 ),
                               ),
                             ),

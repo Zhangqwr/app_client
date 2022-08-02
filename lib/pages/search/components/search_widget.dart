@@ -49,6 +49,7 @@ class SearchWidget extends StatefulWidget {
   final OnValueChanged? onValueChangedCallBack;
   final OnBtnClick? onBtnClick;
   final OnSubmitted? onSubmitted;
+  final TextInputAction? textInputAction;
 
   /// 是否允许清除按钮。默认true。在有输入内容时才会显示
   final bool allowClearButton;
@@ -71,6 +72,7 @@ class SearchWidget extends StatefulWidget {
     this.onValueChangedCallBack,
     this.onSubmitted,
     this.allowClearButton = true,
+    this.textInputAction = TextInputAction.search,
   }) : super(key: key);
 
   @override
@@ -195,7 +197,7 @@ class _SearchGoodsState extends State<SearchWidget> {
                                       color: AppColors.color666,
                                     ),
                                     border: InputBorder.none),
-                                textInputAction: TextInputAction.search,
+                                textInputAction: widget.textInputAction,
                                 onSubmitted: (text) {
                                   //回车按钮
                                   setState(() {

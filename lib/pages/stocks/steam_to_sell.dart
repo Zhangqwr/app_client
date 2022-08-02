@@ -32,8 +32,8 @@ class _SteamToSellPageState extends State<SteamToSellPage> {
     var padding = MediaQuery.of(context).padding;
     return SteamInventoryPicker(
       padding: EdgeInsets.only(
-        left: Dimens.gap15,
-        right: Dimens.gap15,
+        left: Dimens.screenPadding,
+        right: Dimens.screenPadding,
         bottom: padding.bottom > 0 ? padding.bottom : Dimens.gap15,
       ),
     );

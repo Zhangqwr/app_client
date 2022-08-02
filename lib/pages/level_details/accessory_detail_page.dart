@@ -354,8 +354,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
               if (sellerMsg != null) singleSliverWidget(_buildSellerWidget()),
               if (sellerMsg != null) singleSliverWidget(_buildDividerWidget()),
 
-              // 附加信息
-              ..._buildAdditionalWidget(),
+              // 附加信息（不显示外观信息）
+              // ..._buildAdditionalWidget(),
               // 来源
               // singleSliverWidget(_buildSourceWidget()),
               // singleSliverWidget(_buildDividerWidget()),
@@ -785,13 +785,14 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
   // onTap 点击事件回调
   Widget _buildStickersItemWidget(SteamInventorySticker sticker,
       {GestureTapCallback? onTap}) {
+    final double itemHeight = 54;
     return CustomGestureDetector(
       onTap: onTap,
       child: Row(
         children: [
           Container(
             width: 72,
-            height: 54,
+            height: itemHeight,
             color: AppColors.colorF5,
             child: NetImage(url: sticker.img),
           ),
@@ -799,26 +800,26 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
               child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 5),
             child: Container(
-              constraints: const BoxConstraints(minHeight: 54),
+              constraints: BoxConstraints(minHeight: itemHeight),
+              padding: EdgeInsets.symmetric(vertical: 5),
               child: Column(
-                mainAxisSize: MainAxisSize.max,
-                mainAxisAlignment: MainAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     sticker.name.toString(),
                     maxLines: 2,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontWeight: fontWeightBold,
-                        fontSize: 12,
+                        fontSize: 24.customFit,
                         color: AppColors.color333),
                   ),
                   Gaps.vGap5,
                   if (sticker.wear != null && model.isCharacter == false)
                     Text(
                       '${S.current.stickersAbrasion}：${sticker.wear}%',
-                      style: const TextStyle(
-                          fontSize: 8, color: AppColors.color666),
+                      style: TextStyle(
+                          fontSize: 20.customFit, color: AppColors.color666),
                     ),
                 ],
               ),

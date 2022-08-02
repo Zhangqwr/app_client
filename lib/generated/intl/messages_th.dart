@@ -124,10 +124,21 @@ class MessageLookup extends MessageLookupByLibrary {
         "award": MessageLookupByLibrary.simpleMessage("รางวัล"),
         "backToPreviousStep":
             MessageLookupByLibrary.simpleMessage("กลับไปที่ขั้นตอนก่อนหน้า"),
+        "balanceFrozen": MessageLookupByLibrary.simpleMessage("ตรึงยอดคงเหลือ"),
+        "balanceFrozenDesc": MessageLookupByLibrary.simpleMessage(
+            "ยอดเงินคงเหลือของคำขอซื้อหรือในบัญชีหากพบว่าบัญชีของคุณเข้าข่ายผิดกฎหมายหรือเงินในบัญชีไม่โปร่งใส ยอดเงินจะไม่สามารถถอนได้ทุกกรณี"),
+        "balanceNoWithdrawal":
+            MessageLookupByLibrary.simpleMessage("ยอดเงินที่ถอนไม่ได้"),
+        "balanceNoWithdrawalDesc": MessageLookupByLibrary.simpleMessage(
+            "ยอดคงเหลือนี้เป็นยดเงินที่เติมเข้าแอป และใช้ได้เฉพาะการซื้อสกินเท่านั้นไม่สามารถถอนออกได้ (ถ้าซื้อของจะหักเงินให้ยอดคงเหลือนี้ก่อน)"),
         "balanceNotEnough":
             MessageLookupByLibrary.simpleMessage("ยอดเงินไม่เพียงพอ"),
         "balancePay":
             MessageLookupByLibrary.simpleMessage("จ่ายด้วยยอดคงเหลือ"),
+        "balanceWithdrawal":
+            MessageLookupByLibrary.simpleMessage("ยอดเงินที่ถอนได้"),
+        "balanceWithdrawalDesc": MessageLookupByLibrary.simpleMessage(
+            "ยอดเงินที่ได้จากการขายสกินเท่านั้นจึงถอนออกได้"),
         "bankAgent": MessageLookupByLibrary.simpleMessage("ธนาคาร"),
         "bankCard": MessageLookupByLibrary.simpleMessage("บัตรธนาคาร"),
         "bankCardNumber":
@@ -930,19 +941,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "waitingYouResponseOffer":
             MessageLookupByLibrary.simpleMessage("รอการตอบกลับข้อเสนอของคุณ"),
         "walletOrderDetail": MessageLookupByLibrary.simpleMessage("รายละเอียด"),
-        "walletOrderFrozenBalance":
-            MessageLookupByLibrary.simpleMessage("ตรึงยอดคงเหลือ"),
         "walletOrderInputMoney":
             MessageLookupByLibrary.simpleMessage("กรอกจำนวนเงินที่ต้องการเติม"),
         "walletOrderLookRechargeList":
             MessageLookupByLibrary.simpleMessage("ดูประวัติการเติมเงิน"),
-        "walletOrderNoWithdrawalBalance":
-            MessageLookupByLibrary.simpleMessage("ยอดเงินที่ถอนไม่ได้"),
         "walletOrderRecharge": MessageLookupByLibrary.simpleMessage("เติมเงิน"),
         "walletOrderWithdrawal":
             MessageLookupByLibrary.simpleMessage("ถอนเงิน"),
-        "walletOrderWithdrawalBalance":
-            MessageLookupByLibrary.simpleMessage("ยอดเงินที่ถอนได้"),
         "wantError":
             MessageLookupByLibrary.simpleMessage("ประกาศซื้อไม่สำเร็จ"),
         "wantExpirePleaseReload": MessageLookupByLibrary.simpleMessage(

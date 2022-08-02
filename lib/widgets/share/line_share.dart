@@ -1,7 +1,7 @@
 import 'package:url_launcher/url_launcher_string.dart';
 
 /// 分享到line 的工具类
-/// 参考https://developers.line.biz/en/docs/line-login/using-line-url-scheme/
+/// 参考 https://developers.line.biz/en/docs/line-login/using-line-url-scheme/
 class LineShare {
   static justOpen() {
     launchUrlString(

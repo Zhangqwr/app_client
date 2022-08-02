@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:cs2go_app/constants/business_type.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/extensions/object.dart';
@@ -13,7 +14,9 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/int_format.dart';
+import 'package:cs2go_app/utils/utils.dart';
 import 'package:cs2go_app/widgets/counter.dart';
+import 'package:cs2go_app/widgets/getPriceShow.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:cs2go_app/widgets/safe_area_bottom_single_button.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
@@ -21,7 +24,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:openapi/openapi.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 import '../../api/api.dart';
 
@@ -52,6 +55,9 @@ class _PromptPayPageState extends State<PromptPayPage> {
   int status = 0;
   DateTime? expireTime = DateTime.now();
 
+  // 将参数处理成枚举值
+  late BusinessTypeEnum _businessType;
+
   late Future<Order?> order;
   late Future<Recharge?> recharge;
   late String encodedOrderId;
@@ -59,21 +65,13 @@ class _PromptPayPageState extends State<PromptPayPage> {
 
   GlobalKey _repaintKey = GlobalKey();
 
-  /// 从url中截取金额
-  void getAmount() {
-    setState(() {
-      amount =
-          widget.url!.replaceAll("https://pay.sn/cs2go/", "").split("/")[0];
-    });
-  }
-
   /// 倒计时格式
   static Widget counterBuilder(BuildContext context, int count) {
     return Text(
       count.counterMinuteFormatted,
-      style: const TextStyle(
-        fontSize: 12,
-        color: Colors.grey,
+      style: TextStyle(
+        fontSize: 22.customFit,
+        color: AppColors.color666,
       ),
     );
   }
@@ -91,7 +89,8 @@ class _PromptPayPageState extends State<PromptPayPage> {
 
   /// 倒计时
   Widget futureCounter(BuildContext context) {
-    if (widget.businessType == 3 || widget.businessType == 6) {
+    if (_businessType == BusinessTypeEnum.buy ||
+        _businessType == BusinessTypeEnum.buyDqf) {
       return Container(
           alignment: Alignment.center,
           width: 40,
@@ -122,7 +121,7 @@ class _PromptPayPageState extends State<PromptPayPage> {
               );
             },
           ));
-    } else if (widget.businessType == 1) {
+    } else if (_businessType == BusinessTypeEnum.recharge) {
       return Container(
           alignment: Alignment.center,
           width: 40,
@@ -187,8 +186,8 @@ class _PromptPayPageState extends State<PromptPayPage> {
   Future<void> doCheck() async {
     /// TODO: orderId加密
     /// 根据业务类型（1：充值 3：购买 6：购买dqf）
-    switch (widget.businessType) {
-      case 1:
+    switch (_businessType) {
+      case BusinessTypeEnum.recharge:
         Recharge? ret = await getRechargeInfo(encodedOrderId);
         if (ret?.orderStatus == OrderStatusEnum.successful.statusCode) {
           checkStatusTimer?.cancel();
@@ -203,7 +202,7 @@ class _PromptPayPageState extends State<PromptPayPage> {
           setState(() {});
         }
         break;
-      case 3:
+      case BusinessTypeEnum.buy:
         Order? ret = await getOrderInfo(encodedOrderId);
         if (ret?.orderStatus == OrderStatusEnum.waitSend.statusCode ||
             ret?.orderStatus == OrderStatusEnum.successful.statusCode ||
@@ -219,7 +218,7 @@ class _PromptPayPageState extends State<PromptPayPage> {
           setState(() {});
         }
         break;
-      case 6:
+      case BusinessTypeEnum.buyDqf:
         Order? ret = await getOrderInfo(encodedOrderId);
         if (ret?.orderStatus == OrderStatusEnum.waitReceive.statusCode ||
             ret?.orderStatus == OrderStatusEnum.successful.statusCode ||
@@ -240,44 +239,52 @@ class _PromptPayPageState extends State<PromptPayPage> {
     }
   }
 
-
   /// 截图
-  Future<Uint8List?> _getImageData() async{
+  Future<Uint8List?> _getImageData() async {
     BuildContext? buildContext = _repaintKey.currentContext;
-    if(buildContext != null){
-      RenderRepaintBoundary? boundary = buildContext.findRenderObject() as RenderRepaintBoundary?;
-      if(boundary!.debugNeedsPaint){
+    if (buildContext != null) {
+      RenderRepaintBoundary? boundary =
+          buildContext.findRenderObject() as RenderRepaintBoundary?;
+      if (boundary!.debugNeedsPaint) {
         await Future.delayed(Duration(milliseconds: 20));
         return _getImageData();
       }
-      double dpr =  MediaQuery.of(context).devicePixelRatio;
+      double dpr = MediaQuery.of(context).devicePixelRatio;
       ui.Image image = await boundary.toImage(pixelRatio: dpr);
-      ByteData? byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+      ByteData? byteData =
+          await image.toByteData(format: ui.ImageByteFormat.png);
       Uint8List imageBytes = byteData!.buffer.asUint8List();
       return imageBytes;
     }
   }
 
   /// 点击保存图片
-  void _doScreenShot() async{
-    Uint8List? data = await _getImageData();
+  void _doScreenShot() async {
+    // Uint8List? data = await _getImageData();
     // _images.add(data);
   }
 
   @override
   initState() {
     super.initState();
-    getAmount();
 
-    setState(() {
-      encodedOrderId = widget.url!
-          .replaceAll("https://pay.sn/cs2go/", "")
-          .split("/")[1]
-          .split("%2C")[0];
-    });
-    if (widget.businessType == 3 || widget.businessType == 6) {
+    _businessType =
+        BusinessTypeEnumExtension.getEnumByCode(widget.businessType);
+
+    /// 从url中截取金额
+    amount = widget.url!.replaceAll("https://pay.sn/cs2go/", "").split("/")[0];
+
+    // 从url中截取订单ID
+    encodedOrderId = widget.url!
+        .replaceAll("https://pay.sn/cs2go/", "")
+        .split("/")[1]
+        .split("%2C")[0];
+
+    // 初始化对应的数据对象
+    if (_businessType == BusinessTypeEnum.buy ||
+        _businessType == BusinessTypeEnum.buyDqf) {
       order = getOrderInfo(encodedOrderId);
-    } else if (widget.businessType == 1) {
+    } else if (_businessType == BusinessTypeEnum.recharge) {
       recharge = getRechargeInfo(encodedOrderId);
     }
     checkStatusTimer ??= Timer.periodic(const Duration(seconds: 5), (timer) {
@@ -293,102 +300,100 @@ class _PromptPayPageState extends State<PromptPayPage> {
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
     return MyWrap.myScaffold(
       "Prompt Pay",
       context,
       SafeArea(
-        child: RepaintBoundary(
-          key: _repaintKey,
-          child: Container(
-              margin: const EdgeInsets.symmetric(horizontal: 20),
-              child: Column(children: [
-                Expanded(
-                    child: Column(children: [
-                      Container(
-                        width: size.width,
-                        margin: const EdgeInsets.only(top: 20),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(S.current.leftTimeToPay + "  ",
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                    color: Colors.grey, fontSize: 12)),
-                            futureCounter(context),
-                          ],
-                        ),
-                      ),
-                      Container(
-                        width: size.width,
-                        margin: const EdgeInsets.only(top: 0),
-                        child: Text(
-                            amount.insertSymbolAtStart(currency: widget.currency),
-                            textAlign: TextAlign.center,
-                            style:
-                            const TextStyle(color: Colors.black, fontSize: 40)),
-                      ),
-                      Container(
-                        width: size.width,
-                        margin: const EdgeInsets.only(top: 0),
-                        child: Text(
-                            S.current.totalToPay +
-                                amount.insertSymbolAtStart(
-                                    currency: widget.currency) +
-                                "\n" +
-                                S.current.noFeeInPromotionPeriod,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(color: Colors.grey, fontSize: 12)),
-                      ),
-                      Container(
-                        width: 200,
-                        margin: const EdgeInsets.only(top: 20),
-                        child: ClipRRect(
-                            borderRadius: BorderRadius.circular(10), //圆角度数
-                            child: Image.memory(
-                              const Base64Decoder()
-                                  .convert(widget.qrcode!.split(',')[1]),
-                              width: 200,
-                              height: 200,
-                            )),
-                      ),
-                      Container(
-                        width: size.width,
-                        margin: const EdgeInsets.only(top: 20),
-                        child: Text(S.current.promptPayTip,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(color: Colors.black)),
-                      ),
-                      Container(
-                          width: size.width,
-                          margin: const EdgeInsets.only(top: 20),
-                          child: SelectableText(S.current.whatIs + " prompt pay ?",
-                              textAlign: TextAlign.center, onTap: () {
-                                launch(
-                                  "https://promptpay.scb/home",
-                                  forceSafariVC: false,
-                                  forceWebView: false,
-                                );
-                              },
-                              style: const TextStyle(
-                                  color: AppColors.color666,
-                                  decoration: TextDecoration.underline))),
-                      Expanded(child: ListView()),
-                      SafeAreaBottomSingleButton(
-                          title: status == OrderStatusEnum.failed.statusCode
-                              ? S.of(context).commonBtnTitleBack
-                              : S.of(context).waitingToPay,
-                          // buttonBackgroundColor: Colors.red,
-                          onPressed: status == OrderStatusEnum.failed.statusCode
-                              ? () async {
+          child: RepaintBoundary(
+        key: _repaintKey,
+        child: Container(
+            margin: const EdgeInsets.symmetric(horizontal: 20),
+            child: Column(children: [
+              Expanded(
+                  child: Column(children: [
+                // 支付剩余时间
+                Container(
+                  margin: const EdgeInsets.only(top: 20),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(S.current.leftTimeToPay + "  ",
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                              color: AppColors.color666,
+                              fontSize: 22.customFit)),
+                      futureCounter(context),
+                    ],
+                  ),
+                ),
+                // 金额
+                Container(
+                  margin: const EdgeInsets.only(top: 0),
+                  child: GetPriceShowWidget(
+                      price: amount.toDoubleOr(0),
+                      priceSize: 76,
+                      currency: widget.currency,
+                      currencySize: 40,
+                      fontWeight: FontWeight.w500,
+                      fontFamily: null),
+                ),
+                // 总支付
+                Container(
+                  margin: const EdgeInsets.only(top: 0),
+                  child: Text(
+                      S.current.totalToPay +
+                          amount.insertSymbolAtStart(
+                              currency: widget.currency) +
+                          "\n" +
+                          S.current.noFeeInPromotionPeriod,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          color: AppColors.color666, fontSize: 22.customFit)),
+                ),
+                // 付款二维码
+                Container(
+                  width: 400.customFit,
+                  height: 400.customFit,
+                  margin: const EdgeInsets.only(top: 20),
+                  child: ClipRRect(
+                      borderRadius: BorderRadius.circular(0), //圆角度数
+                      child: Image.memory(
+                        const Base64Decoder()
+                            .convert(widget.qrcode!.split(',')[1]),
+                      )),
+                ),
+                // 截图引导
+                Container(
+                  margin: const EdgeInsets.only(top: 20),
+                  child: Text(S.current.promptPayTip,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          color: AppColors.color333, fontSize: 26.customFit)),
+                ),
+                // 充值平台介绍
+                Container(
+                    margin: const EdgeInsets.only(top: 10),
+                    child: SelectableText(S.current.whatIs + " prompt pay ?",
+                        textAlign: TextAlign.center, onTap: () {
+                      launchUrlString("https://promptpay.scb/home",
+                          mode: LaunchMode.externalApplication);
+                    },
+                        style: const TextStyle(
+                            color: AppColors.color666,
+                            decoration: TextDecoration.underline))),
+                const Spacer(),
+                SafeAreaBottomSingleButton(
+                    title: status == OrderStatusEnum.failed.statusCode
+                        ? S.of(context).commonBtnTitleBack
+                        : S.of(context).waitingToPay,
+                    onPressed: status == OrderStatusEnum.failed.statusCode
+                        ? () async {
                             NavigatorUtils.goBack(context);
                           }
-                              : null),
-                    ])),
+                        : null),
               ])),
-        )
-
-      ),
+            ])),
+      )),
     );
   }
 }

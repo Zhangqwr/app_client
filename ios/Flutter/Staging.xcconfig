@@ -4,6 +4,7 @@
 #include "Release.xcconfig"
 
 PRODUCT_BUNDLE_NAME = $(inherited) PPE
+CS2GO_SCHEME = cs2goppe
 
 CODE_SIGN_ENTITLEMENTS = Runner/RunnerStaging.entitlements
 

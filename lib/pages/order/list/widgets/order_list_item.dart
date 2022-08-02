@@ -22,9 +22,9 @@ class OrderListItem extends StatelessWidget {
     return Container(
       color: Colors.white,
       padding: const EdgeInsets.only(
-        left: Dimens.gap15,
-        right: Dimens.gap15,
-        bottom: Dimens.gap15,
+        left: Dimens.screenPadding,
+        right: Dimens.screenPadding,
+        bottom: Dimens.screenPadding,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

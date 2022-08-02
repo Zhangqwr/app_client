@@ -84,10 +84,6 @@ class _MyAppState extends State<MyApp> {
   }
 
   Future<void> initDeepLinks() async {
-    final link = await getInitialLink();
-    if (link != null) {
-      deepLinkSubject.add(link);
-    }
     _linkSubscription = linkStream.listen((link) {
       deepLinkSubject.add(link);
     });

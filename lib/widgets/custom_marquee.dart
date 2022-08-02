@@ -7,7 +7,17 @@ class CustomMarqueeWidget extends StatefulWidget {
   /// 显示的文案
   final String showText;
 
-  const CustomMarqueeWidget({Key? key, required this.showText})
+  /// 默认黑色
+  final Color? backgroundColor;
+
+  /// 从左侧开始滚动（如果可以滚动时，默认从右侧开始）
+  final bool? scrollByLeft;
+
+  const CustomMarqueeWidget(
+      {Key? key,
+      required this.showText,
+      this.backgroundColor = const Color(0xFF14191E),
+      this.scrollByLeft})
       : super(key: key);
 
   @override
@@ -26,12 +36,14 @@ class _CustomMarqueeWidgetState extends State<CustomMarqueeWidget> {
 
   // 已经加载过回调
   bool hadFrameCallback = false;
+
   // 是否应该自动滚动（内容宽度比组件宽的时候，才需要滚动）
   bool shouldScroll = false;
 
   // 获取key对应组件宽度
   double get widgetWidth =>
       _key.currentContext?.findRenderObject()?.paintBounds.size.width ?? 0;
+
   // 计算之后的文本宽度
   late double textWidth = 0;
 
@@ -47,6 +59,10 @@ class _CustomMarqueeWidgetState extends State<CustomMarqueeWidget> {
       shouldScroll = textWidth >= widgetWidth;
       setState(() {
         if (shouldScroll) {
+          if (widget.scrollByLeft == true) {
+            position = widgetWidth;
+            scrollController.jumpTo(position);
+          }
           startTimer();
         }
       });
@@ -78,7 +94,7 @@ class _CustomMarqueeWidgetState extends State<CustomMarqueeWidget> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: const Color(0xFF14191E),
+      color: widget.backgroundColor,
       height: 30,
       child: ListView(
         key: _key,
@@ -86,16 +102,23 @@ class _CustomMarqueeWidgetState extends State<CustomMarqueeWidget> {
         controller: scrollController,
         physics: const NeverScrollableScrollPhysics(),
         children: hadFrameCallback == true
-            ? [getSpace(), getTextContent(), getSpace()]
+            ? [getSpace(true), getTextContent(), getSpace(false)]
             : [],
       ),
     );
   }
 
-  Widget getSpace() {
+  /// 获取间距组件
+  /// left 是否是左侧间距
+  Widget getSpace(bool left) {
     double width = widgetWidth;
     if (shouldScroll == false) {
-      width = (width - textWidth) * 0.5;
+      // 不滚动时，如果设置的从左侧开始，那么内容左对齐
+      if (widget.scrollByLeft == true && left == true) {
+        width = 0;
+      } else {
+        width = (width - textWidth) * 0.5;
+      }
     }
     return Container(
       width: width,
