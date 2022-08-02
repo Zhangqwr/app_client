@@ -1,30 +1,18 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/pages/browser/listeners/steam_cookies_uploader.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_expect_id_checker.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_remember_me_robot.dart';
 import 'package:cs2go_app/pages/browser/steam_info_page_result.dart';
 import 'package:cs2go_app/widgets/browser/browser_widget.dart';
+import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 
 /// 让用户登录steam，更新其登陆cookie页面
 class SteamCookieUpdatePage extends StatefulWidget {
   const SteamCookieUpdatePage({
     Key? key,
-    required this.steamId,
-    this.autoPopWhenSuccess = true,
-    this.showDialogWhenSuccess = true,
-    this.visible = true,
   }) : super(key: key);
-
-  /// 需要获取的steam id
-  final String steamId;
-
-  /// 成功后是否自动退出
-  final bool autoPopWhenSuccess;
-
-  /// 成功后是否弹窗提示
-  final bool showDialogWhenSuccess;
-
-  final bool visible;
 
   @override
   State<SteamCookieUpdatePage> createState() => _SteamCookieUpdatePageState();
@@ -39,28 +27,35 @@ class _SteamCookieUpdatePageState extends State<SteamCookieUpdatePage> {
     listener: BrowserListener.chain([
       SteamRememberMeRobot(),
       SteamExpectIdChecker(
-        steamId: widget.steamId,
         onFail: _onSteamIdCheckFail,
       ),
+      SteamCookiesUploader(callback: _onResult),
     ]),
   );
 
   _onSteamIdCheckFail() {
+    // TODO: 当前登陆steam和注册app的steam不一致。如何提示？？
     context.router.pop<SteamInfoPageResult>(
       SteamInfoPageFailResult(reason: StateError("404")),
     );
   }
 
+  _onResult(SteamInfoPageResult result) async {
+    toastInfo(result is SteamInfoPageSuccessResult
+        ? S.current.success
+        : S.current.fail);
+    context.router.pop<SteamInfoPageResult>(
+      result,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Visibility(
-      visible: widget.visible,
-      child: Scaffold(
-        appBar: AppBar(
-          title: const Text('STEAM'),
-        ),
-        body: _cachedBrowser,
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('STEAM'),
       ),
+      body: _cachedBrowser,
     );
   }
 }

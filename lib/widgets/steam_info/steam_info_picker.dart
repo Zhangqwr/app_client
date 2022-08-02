@@ -121,10 +121,7 @@ class _SteamInfoPickerState extends State<SteamInfoPicker> {
 
     final result = await NavigatorUtils.pushTransparentPage(
       context: context,
-      page: SteamApiKeyUpdatePage(
-        steamId: context.read<UserModel>().user!.steamId,
-        visible: visible,
-      ),
+      page: SteamApiKeyUpdatePage(visible: visible),
     );
 
     _apiKeyTask.state = result is SteamInfoPageSuccessResult<String> ||

@@ -46,6 +46,9 @@ class RouteName {
   /// 更新steam api key
   static const String steamUpdateInventoryPublic = "/steam/update_inventory";
 
+  /// 更新steam cookie
+  static const String steamUpdateCookie = "/steam/update_cookie";
+
   /// 注册后引导页1
   static const String guideOne = '/guide/transaction/first';
 

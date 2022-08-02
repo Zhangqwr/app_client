@@ -1,3 +1,4 @@
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/widgets/browser/browser_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:webview_cookie_manager/webview_cookie_manager.dart';
@@ -13,12 +14,8 @@ class SteamExpectIdChecker extends BrowserListener {
   /// 出错时是否继续下一个listener
   final bool continueAfterFail;
 
-  /// 检查的steam id
-  final String steamId;
-
   SteamExpectIdChecker({
     required this.onFail,
-    required this.steamId,
     this.continueAfterFail = false,
   });
 
@@ -28,6 +25,7 @@ class SteamExpectIdChecker extends BrowserListener {
     if (cookies.isEmpty) {
       return false;
     }
+    final steamId = defaultUserModel.user?.steamId;
     final steamMachineAuth =
         cookies.where((e) => e.name.startsWith('steamMachineAuth'));
     if (steamMachineAuth.isNotEmpty &&

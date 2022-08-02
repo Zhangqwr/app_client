@@ -15,13 +15,9 @@ import 'package:flutter/material.dart';
 class SteamApiKeyUpdatePage extends StatefulWidget {
   const SteamApiKeyUpdatePage({
     Key? key,
-    required this.steamId,
     this.showDialogWhenResult = true,
     this.visible = true,
   }) : super(key: key);
-
-  /// 需要获取的steam id
-  final String steamId;
 
   /// 有处理结果后是否弹窗提示。若[visible]为false，则失效。
   final bool showDialogWhenResult;
@@ -43,11 +39,10 @@ class _SteamApiKeyUpdatePageState extends State<SteamApiKeyUpdatePage> {
         onReject: _onGuardReject,
       ),
       SteamExpectIdChecker(
-        steamId: widget.steamId,
         onFail: _onSteamIdCheckFail,
       ),
       SteamRememberMeRobot(),
-      SteamCookiesUploader(),
+      SteamCookiesUploader(callback: _onResult),
       SteamApiKeyUploader(
         callback: _onResult,
         widgetVisible: widget.visible,

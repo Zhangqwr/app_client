@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/dialogs/steam_set_key_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/steam_set_key_success_dialog.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_cookies_uploader.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_expect_id_checker.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_info_upload_guard.dart';
@@ -15,13 +16,13 @@ import 'package:flutter/material.dart';
 class SteamTradeOfferUpdatePage extends StatefulWidget {
   const SteamTradeOfferUpdatePage({
     Key? key,
-    required this.steamId,
+    this.steamId,
     this.showDialogWhenResult = true,
     this.visible = true,
   }) : super(key: key);
 
   /// 需要获取的steam id
-  final String steamId;
+  final String? steamId;
 
   /// 有处理结果后是否弹窗提示。若[visible]为false，则失效。
   final bool showDialogWhenResult;
@@ -36,7 +37,7 @@ class SteamTradeOfferUpdatePage extends StatefulWidget {
 
 class _SteamTradeOfferUpdatePageState extends State<SteamTradeOfferUpdatePage> {
   String get _url =>
-      "https://steamcommunity.com/profiles/${widget.steamId}/tradeoffers/privacy";
+      "https://steamcommunity.com/profiles/${widget.steamId ?? defaultUserModel.user?.steamId}/tradeoffers/privacy";
 
   late final Widget _cachedBrowser = BrowserWidget(
     url: _url,
@@ -46,11 +47,10 @@ class _SteamTradeOfferUpdatePageState extends State<SteamTradeOfferUpdatePage> {
         onReject: _onGuardReject,
       ),
       SteamExpectIdChecker(
-        steamId: widget.steamId,
         onFail: _onSteamIdCheckFail,
       ),
       SteamRememberMeRobot(),
-      SteamCookiesUploader(),
+      SteamCookiesUploader(callback: _onResult),
       SteamTradeOfferURLUploader(
         widgetVisible: widget.visible,
         onResult: _onResult,
