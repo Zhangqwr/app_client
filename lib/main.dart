@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:cs2go_app/api/cookie_jar.dart';
+import 'package:cs2go_app/deeplink/deeplink_stream.dart';
 import 'package:cs2go_app/firebase/crash.dart';
 import 'package:cs2go_app/firebase/setup.dart';
 import 'package:cs2go_app/pages/app_main/my_app.dart';
@@ -14,6 +15,7 @@ import 'package:flutter/services.dart';
 import 'package:rangers_applog_flutter_plugin/rangers_applog_flutter_plugin.dart';
 import 'package:sp_util/sp_util.dart';
 import 'package:system_proxy/system_proxy.dart';
+import 'package:uni_links/uni_links.dart';
 
 void main() async {
   runZonedGuarded<Future<void>>(() async {
@@ -27,21 +29,23 @@ void main() async {
 /// 1. 不要使用Api接口
 Future<void> _beforeRunApp() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await setupOrientation();
-  await setupNetworkProxy();
+  await _setupOrientation();
+  await _setupNetworkProxy();
   await initFirebase();
   listenFlutterError();
-  await setupRangersAppLog();
+  await _setupRangersAppLog();
   await MyCookie.initialize();
   await currentLocale.initDefaultSetting();
   await GlobalStore.initialize();
   await SpUtil.getInstance();
-  await setupOverlayStyle();
+  await _setupOverlayStyle();
 }
 
-_afterRunApp() async {}
+_afterRunApp() async {
+  _resolveInitialDeepLink();
+}
 
-setupOrientation() async {
+_setupOrientation() async {
   await SystemChrome.setPreferredOrientations(
     [
       DeviceOrientation.portraitUp,
@@ -50,14 +54,14 @@ setupOrientation() async {
   );
 }
 
-setupNetworkProxy() async {
+_setupNetworkProxy() async {
   Map<String, String>? proxy = await SystemProxy.getProxySettings();
   if (proxy != null && proxy['host'] != null && proxy['port'] != null) {
     HttpOverrides.global = HTTPProxy(proxy['host']!, proxy['port']!);
   }
 }
 
-setupRangersAppLog() {
+_setupRangersAppLog() {
   try {
     // 初始化SDK
     String appId = '340133'; // appId
@@ -74,11 +78,18 @@ setupRangersAppLog() {
   }
 }
 
-setupOverlayStyle() {
+_setupOverlayStyle() {
   if (Platform.isAndroid) {
     SystemUiOverlayStyle style = const SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
         statusBarIconBrightness: Brightness.dark);
     SystemChrome.setSystemUIOverlayStyle(style);
+  }
+}
+
+_resolveInitialDeepLink() async {
+  final link = await getInitialLink();
+  if (link != null) {
+    deepLinkSubject.add(link);
   }
 }

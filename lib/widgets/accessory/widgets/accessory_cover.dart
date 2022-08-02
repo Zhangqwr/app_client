@@ -207,10 +207,8 @@ class AccessoryCover extends StatelessWidget {
 
   // 获取要展示的类别文字
   String? showQualityStr() {
-    // 普通不展示
     if (enabledMarkers.contains(AccessoryCoverMarker.qualityStr) &&
-        data.qualityStr != null &&
-        data.qualityStr != '普通') {
+        data.qualityStr != null) {
       return data.qualityStr;
     }
     return null;

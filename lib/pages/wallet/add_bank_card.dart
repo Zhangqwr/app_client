@@ -349,39 +349,39 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
                       titleSize: 15,
                       titleColor: AppColors.colorFFF,
                       height: 42,
-                      onPressed: () async {
-                        /// 校验输入
-                        if (!validateForm()) {
-                          toastInfo(S.current.bankcardNumberError);
-                          return;
-                        }
-                        final api =
-                            BaseNetWork.instance.openapi.getAccountApi();
-                        context.showLoading();
-                        try {
-                          Response<PackBool> resp = await api.bindBankCard(
-                              bankId: selectedId,
-                              bankCardNumber: _cardNumberController.text);
-                          context.hideLoading();
-                          if (resp.statusCode == 200 &&
-                              resp.data != null &&
-                              resp.data!.data!) {
-                            toastInfo(S.current.add + S.current.success);
-                            final user = context.read<UserModel>();
-                            await user.refreshUserInfo();
-
-                            Navigator.pop(context);
-                          } else {
-                            toastInfo(S.current.add + S.current.fail);
-                          }
-                        } catch (e) {
-                          Log.d(e);
-                        }
-                      },
+                      onPressed: saveBankCardNumber,
                     )),
               ])),
             ])),
       ),
     );
+  }
+
+  /// 保存银行卡号
+  void saveBankCardNumber() async {
+    /// 校验输入
+    if (!validateForm()) {
+      toastInfo(S.current.bankcardNumberError);
+      return;
+    }
+    final api = BaseNetWork.instance.openapi.getAccountApi();
+    context.showLoading();
+    try {
+      Response<PackBool> resp = await api.bindBankCard(
+          bankId: selectedId, bankCardNumber: _cardNumberController.text);
+      context.hideLoading();
+      if (resp.statusCode == 200 &&
+          resp.data != null &&
+          resp.data!.data != null) {
+        toastInfo(S.current.add + S.current.success);
+        await defaultUserModel.refreshUserInfo();
+
+        Navigator.pop(context);
+      } else {
+        toastInfo(S.current.add + S.current.fail);
+      }
+    } catch (e) {
+      Log.d(e);
+    }
   }
 }

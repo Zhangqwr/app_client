@@ -30,7 +30,7 @@ class RechargeWithdrawLogItem extends StatelessWidget {
       color: Colors.white,
       height: 60,
       padding: const EdgeInsets.symmetric(
-        horizontal: Dimens.gap15,
+        horizontal: Dimens.screenPadding,
       ),
       child: Row(
         children: [

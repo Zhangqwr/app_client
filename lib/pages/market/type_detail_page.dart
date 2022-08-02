@@ -55,7 +55,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
       1, 6, 6, 1.0, const EdgeInsets.fromLTRB(16, 10, 16, 10));
 
   // 用于主菜单
-  late TabController _tabController;
+  TabController? _tabController;
 
   double _searchBarHeight = kToolbarHeight;
 
@@ -89,7 +89,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
   @override
   void dispose() {
     // TODO: implement dispose
-    _tabController.dispose();
+    _tabController?.dispose();
     gridViewController.dispose();
     _textFieldController.dispose();
     super.dispose();
@@ -108,6 +108,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
             searchHeight: _searchBarHeight,
             allowEditing: true,
             controller: _textFieldController,
+            textInputAction: TextInputAction.done,
             onValueChangedCallBack: (value) {
               _searchByKeyWord();
             },
@@ -115,7 +116,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
               Navigator.pop(context);
             },
             onSubmitted: (value) {
-              _searchByKeyWord();
+              // _searchByKeyWord();
             },
           ),
         ),

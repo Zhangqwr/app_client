@@ -15,6 +15,7 @@ class _SteamInventoryFilterItem {
 class SteamInventoryFilterItem extends StatelessWidget {
   final String label;
   final bool highlight;
+
   const SteamInventoryFilterItem({
     Key? key,
     required this.label,
@@ -27,8 +28,8 @@ class SteamInventoryFilterItem extends StatelessWidget {
       height: 30,
       child: Padding(
         padding: const EdgeInsets.only(
-          left: Dimens.gap15,
-          right: Dimens.gap15,
+          left: Dimens.screenPadding,
+          right: Dimens.screenPadding,
         ),
         child: Align(
           alignment: Alignment.centerLeft,

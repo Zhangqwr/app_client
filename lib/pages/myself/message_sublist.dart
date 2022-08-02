@@ -132,12 +132,7 @@ class _MessageSublistPageState extends State<MessageSublistPage>
       },
       child: Container(
         color: AppColors.colorFFF,
-        padding: const EdgeInsets.only(
-          left: Dimens.gap16,
-          right: Dimens.gap16,
-          top: Dimens.gap20,
-          bottom: Dimens.gap15,
-        ),
+        padding: const EdgeInsets.all(Dimens.screenPadding),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
