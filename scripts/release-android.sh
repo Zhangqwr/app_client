@@ -16,8 +16,16 @@ case $MODE in
     ;;
 esac
 
+# 打包时始终使用release模式，具体参考 flutter build apk --help
+# docs: https://docs.flutter.dev/testing/build-modes
 BUILD="debug"
 case $MODE in
+  "debug")
+  BUILD="release"
+    ;;
+  "preRelease")
+  BUILD="release"
+    ;;
   "release")
   BUILD="release"
     ;;

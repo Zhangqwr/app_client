@@ -49,7 +49,7 @@ develop:
 	./scripts/release-ios.sh debug
 	./scripts/upload-pgyer.sh ./build/app/outputs/ipa/app_client.ipa
 	./scripts/release-android.sh debug
-	./scripts/upload-pgyer.sh ./build/app/outputs/flutter-apk/app-develop-debug.apk
+	./scripts/upload-pgyer.sh ./build/app/outputs/flutter-apk/app-develop-release.apk
 
 # 发布 预上线环境 测试包
 staging:
