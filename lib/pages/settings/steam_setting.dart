@@ -527,7 +527,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                   height: 90,
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: Dimens.screenPadding,
+                      horizontal: Dimens.gap15,
                       vertical: Dimens.gap10,
                     ),
                     child: Row(

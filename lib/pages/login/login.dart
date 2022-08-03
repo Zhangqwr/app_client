@@ -16,7 +16,6 @@ import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/routes/routes_browser.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
-import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
@@ -72,7 +71,6 @@ class _LoginState extends State<Login> {
     // final parent = context.routeData.parent;
     // 1. 先将该页面push的全部pop
     context.router.popUntil((route) {
-      Log.d('XXXXX - $route,  ${route.settings}');
       if (route.settings is MaterialPageX<dynamic>) {
         final pageX = route.settings as MaterialPageX<dynamic>;
         return pageX.routeData.path == RouteName.login;
