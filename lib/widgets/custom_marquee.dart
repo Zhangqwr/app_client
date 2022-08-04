@@ -7,7 +7,13 @@ class CustomMarqueeWidget extends StatefulWidget {
   /// 显示的文案
   final String showText;
 
-  /// 默认黑色
+  /// 文字颜色：默认白色
+  final Color? color;
+
+  /// 文字大小：默认11
+  final double? fontSize;
+
+  /// 背景颜色：默认黑色
   final Color? backgroundColor;
 
   /// 从左侧开始滚动（如果可以滚动时，默认从右侧开始）
@@ -17,7 +23,9 @@ class CustomMarqueeWidget extends StatefulWidget {
       {Key? key,
       required this.showText,
       this.backgroundColor = const Color(0xFF14191E),
-      this.scrollByLeft})
+      this.scrollByLeft,
+      this.color,
+      this.fontSize})
       : super(key: key);
 
   @override
@@ -31,8 +39,8 @@ class _CustomMarqueeWidgetState extends State<CustomMarqueeWidget> {
   final int _timerRest = 100;
   double position = 0.0;
   final GlobalKey _key = GlobalKey();
-  final TextStyle textStyle =
-      const TextStyle(color: Colors.white, fontSize: 11);
+  late TextStyle textStyle = TextStyle(
+      color: widget.color ?? Colors.white, fontSize: widget.fontSize ?? 11);
 
   // 已经加载过回调
   bool hadFrameCallback = false;

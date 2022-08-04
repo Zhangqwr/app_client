@@ -17,6 +17,7 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/routes/routes_root.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/todo_list/system_message_manager.dart';
 import 'package:cs2go_app/utils/todo_list/todo_list_manager.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:flutter/material.dart';
@@ -180,6 +181,7 @@ class _RootTabsPageState extends State<RootTabsPage>
     WidgetsBinding.instance.addObserver(this);
     Future.delayed(const Duration(milliseconds: 1000)).then((_) async {
       TodoListManager.instance.getData(context, true);
+      SystemMessageManager.instance.getData(context, true);
     });
   }
 

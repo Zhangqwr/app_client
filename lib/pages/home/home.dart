@@ -18,6 +18,7 @@ import 'package:cs2go_app/pages/login/model/login_data.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
+import 'package:cs2go_app/provider/system_message_model.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
@@ -26,11 +27,13 @@ import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/reconnective_mixin.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/todo_list/system_message_manager.dart';
 import 'package:cs2go_app/utils/widget_utils.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/custom_refresh_header.dart';
+import 'package:cs2go_app/widgets/small_horn.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart' as openapi;
@@ -167,30 +170,35 @@ class _HomePageState extends State<HomePage>
   @override
   // ignore: must_call_super
   Widget build(BuildContext context) {
-    return Consumer<UserModel>(
-        builder: (BuildContext context, user, Widget? child) {
-      return Theme(
-          data: Theme.of(context).copyWith(
-            scaffoldBackgroundColor: Colors.transparent,
-          ),
-          child: Stack(
-            children: [
-              getHomePageBackground(),
-              ProviderWidget<HomeRecommendListModel>(
-                builder: buildContentList,
-                model: listModel,
-                onModelReady: (model) => model.initData(),
-                autoDispose: true,
-                child: buildContentList(context, listModel, null),
-              ),
-            ],
-          ));
-    });
+    return Selector<SystemMessageProvider, SmallHornDataModel?>(
+        selector: (_, systemMessage) => systemMessage.smallHornHome,
+        builder: (_, smallHornData, child) {
+          return Consumer<UserModel>(
+              builder: (BuildContext context, user, Widget? child) {
+            return Theme(
+                data: Theme.of(context).copyWith(
+                  scaffoldBackgroundColor: Colors.transparent,
+                ),
+                child: Stack(
+                  children: [
+                    getHomePageBackground(),
+                    ProviderWidget<HomeRecommendListModel>(
+                      builder: buildContentList,
+                      model: listModel,
+                      onModelReady: (model) => model.initData(),
+                      autoDispose: true,
+                      child: buildContentList(context, listModel, null),
+                    ),
+                  ],
+                ));
+          });
+        });
   }
 
   /// 创建内容列表
   Widget buildContentList(
       BuildContext context, HomeRecommendListModel model, Widget? child) {
+    final smallHornData = globalSystemMessageProvider.smallHornHome;
     return Scaffold(
       body: FutureBuilder<void>(
         future: _controllerData,
@@ -249,6 +257,21 @@ class _HomePageState extends State<HomePage>
                                     _enablePullUp ? 0 : bottomGuideLoginHeight),
                             children: [
                               Gaps.vGap8,
+                              if (smallHornData != null)
+                                SmallHorn(
+                                  text: smallHornData.title,
+                                  textColor: smallHornData.titleColor,
+                                  backGroundColor:
+                                      smallHornData.backgroundColor,
+                                  padding: EdgeInsets.only(
+                                      left: Dimens.screenPadding,
+                                      right: Dimens.screenPadding,
+                                      bottom: 12),
+                                  onTap: () {
+                                    globalSystemMessageProvider
+                                        .updateSmallHornHome(null);
+                                  },
+                                ),
                               // 轮播图
                               if (homeData!.swiper.isNotEmpty)
                                 SwiperPage(data: homeData!.swiper),

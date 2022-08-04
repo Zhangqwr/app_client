@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_svg/svg.dart';
 
 enum IconNames {
-  icon_steam_1, icon_download_1, icon_more_1, icon_facebook_1, icon_share_icon, icon_line, icon_copy, icon_shop_off_1, icon_shop_on, icon_gaiming_01, icon_gaiming_02, icon_riqi, icon_kuaisushengjix, icon_jinzhi, icon_chenggong, icon_shibai, icon_more_2, icon_steam_unfinished, icon_phone, icon_help_31, icon_steam_complete, icon_fuzhi, icon_facebook, icon_act_qingchu_full, icon_shezhi, icon_xiaoxi, icon_pengyouquan, icon_qqkongjian, icon_qqhaoyou, icon_gengduo, icon_weixin, icon_weibo, icon_tianjia, icon_a_promptpay, icon_yinhangqia, icon_balance, icon_time_1, icon_qiehuan_3, icon_reduce, icon_brightness, icon_plus, icon_rotate, icon_s_3_d, icon_more, icon_apple, icon_logo, icon_select, icon_collection_1, icon_supply, icon_quality, icon_abrasion, icon_complete, icon_normal, icon_abnormal, icon_eliminate, icon_fail, icon_success, icon_warning, icon_a_mobilephone, icon_help_3, icon_shop, icon_steam_2, icon_a_setup, icon_prohibit, icon_time, icon_we_chat, icon_alipay, icon_download, icon_details, icon_help_2, icon_help, icon_share, icon_steam, icon_collection, icon_down, icon_a_putaway, icon_open, icon_all, icon_screen, icon_return, icon_delete, icon_close, icon_assistant, icon_news, icon_search, icon_a_homepage, icon_my, icon_stock, icon_a_shopping_mall
+  icon_guanbi, icon_tongzhi, icon_steam_1, icon_download_1, icon_more_1, icon_facebook_1, icon_share_icon, icon_line, icon_copy, icon_shop_off_1, icon_shop_on, icon_gaiming_01, icon_gaiming_02, icon_riqi, icon_kuaisushengjix, icon_jinzhi, icon_chenggong, icon_shibai, icon_more_2, icon_steam_unfinished, icon_phone, icon_help_31, icon_steam_complete, icon_fuzhi, icon_facebook, icon_act_qingchu_full, icon_shezhi, icon_xiaoxi, icon_pengyouquan, icon_qqkongjian, icon_qqhaoyou, icon_gengduo, icon_weixin, icon_weibo, icon_tianjia, icon_a_promptpay, icon_yinhangqia, icon_balance, icon_time_1, icon_qiehuan_3, icon_reduce, icon_brightness, icon_plus, icon_rotate, icon_s_3_d, icon_more, icon_apple, icon_logo, icon_select, icon_collection_1, icon_supply, icon_quality, icon_abrasion, icon_complete, icon_normal, icon_abnormal, icon_eliminate, icon_fail, icon_success, icon_warning, icon_a_mobilephone, icon_help_3, icon_shop, icon_steam_2, icon_a_setup, icon_prohibit, icon_time, icon_we_chat, icon_alipay, icon_download, icon_details, icon_help_2, icon_help, icon_share, icon_steam, icon_collection, icon_down, icon_a_putaway, icon_open, icon_all, icon_screen, icon_return, icon_delete, icon_close, icon_assistant, icon_news, icon_search, icon_a_homepage, icon_my, icon_stock, icon_a_shopping_mall
 }
 
 extension parseString on IconNames {
@@ -36,6 +36,12 @@ class IconFont extends StatelessWidget {
 
   static IconNames getIconNames(dynamic iconName) {
     switch (iconName) {
+      case 'icon_guanbi':
+        iconName = IconNames.icon_guanbi;
+        break;
+      case 'icon_tongzhi':
+        iconName = IconNames.icon_tongzhi;
+        break;
       case 'icon_steam_1':
         iconName = IconNames.icon_steam_1;
         break;
@@ -325,6 +331,26 @@ class IconFont extends StatelessWidget {
     String svgXml;
 
     switch (this.name!) {
+      case IconNames.icon_guanbi:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M997.903723 155.113334A90.136242 90.136242 0 0 0 870.371738 27.808679L513.12305 384.318546 155.988026 27.751846a90.136242 90.136242 0 1 0-127.588817 127.304656L385.591065 511.736866 28.399209 868.360398a90.136242 90.136242 0 1 0 127.531985 127.361487l357.191856-356.566699 357.191856 356.623532a90.136242 90.136242 0 0 0 127.531985-127.41832L640.768699 511.736866l357.191857-356.623532z"
+              fill="''' + getColor(0, color, colors, '#FFFFFF') + '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_tongzhi:
+        svgXml = '''
+          <svg viewBox="0 0 1170 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M643.657143 18.432L334.360381 202.313143v585.142857l309.296762 183.929905c58.514286 33.450667 108.690286 8.338286 108.690286-58.514286V76.946286c0-66.852571-50.176-100.303238-108.690286-58.514286zM0 327.728762v334.360381c0 66.852571 58.514286 125.366857 125.366857 125.366857h125.415619v-585.142857H125.318095C58.514286 202.361905 0 260.87619 0 327.728762z m1128.496762 125.366857h-167.204572c-25.063619 0-41.788952 16.725333-41.788952 41.788952 0 25.112381 16.725333 41.837714 41.788952 41.837715h167.204572c25.063619 0 41.788952-16.725333 41.788952-41.837715 0-25.063619-16.725333-41.788952-41.788952-41.788952z m-25.063619 426.325333l-142.140953-83.577904c-16.725333-8.387048-41.788952-8.387048-58.514285 16.725333-8.338286 16.725333-8.338286 41.788952 16.725333 58.514286l142.092191 83.577904c16.725333 8.338286 41.837714 8.338286 58.514285-16.725333 8.387048-16.725333 0-50.127238-16.676571-58.514286zM952.953905 193.974857l142.09219-83.577905c16.725333-8.387048 25.063619-33.450667 16.725334-58.514285-8.338286-16.725333-33.450667-25.112381-50.176-16.725334l-142.092191 83.577905c-16.725333 8.387048-25.063619 33.450667-16.725333 58.514286 8.387048 16.725333 33.450667 25.063619 50.176 16.725333z"
+              fill="''' + getColor(0, color, colors, '#FFFFFF') + '''"
+            />
+          </svg>
+        ''';
+        break;
       case IconNames.icon_steam_1:
         svgXml = '''
           <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
