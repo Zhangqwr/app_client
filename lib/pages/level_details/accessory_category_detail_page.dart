@@ -572,7 +572,6 @@ class _AccessoryCategoryDetailPageState
                               priceSize: 20,
                               currency: detailItem!.currency,
                               currencySize: 20,
-                              fontFamily: null,
                               fontWeight: null,
                             ),
                             Text(

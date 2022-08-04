@@ -334,8 +334,7 @@ class _PromptPayPageState extends State<PromptPayPage> {
                       priceSize: 76,
                       currency: widget.currency,
                       currencySize: 40,
-                      fontWeight: FontWeight.w500,
-                      fontFamily: null),
+                      fontWeight: FontWeight.w500),
                 ),
                 // 总支付
                 Container(

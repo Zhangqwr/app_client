@@ -194,24 +194,6 @@ flutter:
     - family: Iconfont
       fonts:
         - asset: asset/fonts/EyeIcon.ttf
-    - family: DINBlack
-      fonts:
-        - asset: asset/fonts/DIN-Black-2.ttf
-    - family: DINMedium
-      fonts:
-        - asset: asset/fonts/DIN-Medium-2.ttf
-    - family: DINCPrice
-      fonts:
-        - asset: asset/fonts/DIN-CPrice.ttf
-    - family: DINXPrice
-      fonts:
-        - asset: asset/fonts/DIN-XPrice.ttf
-    - family: DDINExpPrice
-      fonts:
-        - asset: asset/fonts/D-DINExp.otf
-    - family: DDINExpBoldPrice
-      fonts:
-        - asset: asset/fonts/D-DINExp-Bold.otf
   #   - family: Trajan Pro
   #     fonts:
   #       - asset: fonts/TrajanPro.ttf

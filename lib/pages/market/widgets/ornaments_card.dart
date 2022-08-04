@@ -124,7 +124,6 @@ class OrnamentsCard extends StatelessWidget {
                 // decoration: TextDecoration.lineThrough,
                 color: AppColors.fromHex(item.pricePercentageColor),
                 fontSize: 14.customFit,
-                fontFamily: 'DINAlternateBold',
               ),
             ),
           ),
