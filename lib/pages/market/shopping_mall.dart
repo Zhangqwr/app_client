@@ -196,7 +196,6 @@ class _ShoppingMallState extends State<ShoppingMall>
   }
 
   Future<void> _initPageData() async {
-    _typeEntranceData.clear();
     // 解析物品分类
     final api = BaseNetWork.instance.openapi.getFilterApi();
     try {
@@ -207,6 +206,8 @@ class _ShoppingMallState extends State<ShoppingMall>
         if (resp.data != null) {
           List<FilterItem> resourceList = resp.data!.data?.toList() ?? [];
           if (resourceList.isNotEmpty) {
+            // 类型数据偶发出现获取两边的情况，可能是多次请求造成，在赋值时清空，防止多次添加
+            _typeEntranceData.clear();
             for (var item in resourceList) {
               final itemName = item.name;
               final itemValue = item.value;
