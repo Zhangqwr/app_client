@@ -268,6 +268,7 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return ShowCaseWidget(
       builder: Builder(
           builder: (context) => Provider(

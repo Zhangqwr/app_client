@@ -1,5 +1,4 @@
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/pages/level_details/widgets/transaction_history.dart';
 import 'package:cs2go_app/utils/widget_utils.dart';
 import 'package:flutter/material.dart';
 
@@ -16,7 +15,6 @@ class PriceTrendSegmentedControl extends StatefulWidget {
 
 class _PriceTrendSegmentedControlState
     extends State<PriceTrendSegmentedControl> {
-  late TransactionHistoryModel _model;
   final Alignment start = Alignment.bottomLeft;
   final Alignment end = Alignment.bottomRight;
 

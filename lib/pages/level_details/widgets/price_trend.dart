@@ -38,14 +38,11 @@ class _PriceTrendState extends State<PriceTrend> {
   ThemeData? menuLeftTitleTheme;
   ThemeData? menuRightTitleTheme;
 
-  Alignment? _alignment;
-
   @override
   void initState() {
     super.initState();
 
     _marketHashName = widget.marketHashName;
-    _alignment = start;
     menuLeftTitleTheme = selectedTheme;
     menuRightTitleTheme = normalTheme;
   }

@@ -1,7 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:typed_data';
-import 'dart:ui' as ui;
+
+// import 'dart:typed_data';
+// import 'dart:ui' as ui;
 
 import 'package:cs2go_app/constants/business_type.dart';
 import 'package:cs2go_app/constants/colors.dart';
@@ -22,7 +23,8 @@ import 'package:cs2go_app/widgets/safe_area_bottom_single_button.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
+
+// import 'package:flutter/rendering.dart';
 import 'package:openapi/openapi.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
@@ -240,29 +242,29 @@ class _PromptPayPageState extends State<PromptPayPage> {
   }
 
   /// 截图
-  Future<Uint8List?> _getImageData() async {
-    BuildContext? buildContext = _repaintKey.currentContext;
-    if (buildContext != null) {
-      RenderRepaintBoundary? boundary =
-          buildContext.findRenderObject() as RenderRepaintBoundary?;
-      if (boundary!.debugNeedsPaint) {
-        await Future.delayed(Duration(milliseconds: 20));
-        return _getImageData();
-      }
-      double dpr = MediaQuery.of(context).devicePixelRatio;
-      ui.Image image = await boundary.toImage(pixelRatio: dpr);
-      ByteData? byteData =
-          await image.toByteData(format: ui.ImageByteFormat.png);
-      Uint8List imageBytes = byteData!.buffer.asUint8List();
-      return imageBytes;
-    }
-  }
+  // Future<Uint8List?> _getImageData() async {
+  //   BuildContext? buildContext = _repaintKey.currentContext;
+  //   if (buildContext != null) {
+  //     RenderRepaintBoundary? boundary =
+  //         buildContext.findRenderObject() as RenderRepaintBoundary?;
+  //     if (boundary!.debugNeedsPaint) {
+  //       await Future.delayed(Duration(milliseconds: 20));
+  //       return _getImageData();
+  //     }
+  //     double dpr = MediaQuery.of(context).devicePixelRatio;
+  //     ui.Image image = await boundary.toImage(pixelRatio: dpr);
+  //     ByteData? byteData =
+  //         await image.toByteData(format: ui.ImageByteFormat.png);
+  //     Uint8List imageBytes = byteData!.buffer.asUint8List();
+  //     return imageBytes;
+  //   }
+  // }
 
   /// 点击保存图片
-  void _doScreenShot() async {
-    // Uint8List? data = await _getImageData();
-    // _images.add(data);
-  }
+  // void _doScreenShot() async {
+  // Uint8List? data = await _getImageData();
+  // _images.add(data);
+  // }
 
   @override
   initState() {
