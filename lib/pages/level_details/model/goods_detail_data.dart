@@ -15,7 +15,7 @@ abstract class GoodsDetailData {
   String? get marketHashName;
 
   /// 是否可以购买
-  bool get isCanBug;
+  bool get isCanBuy;
 
   /// 是否有贴纸
   bool get hadSticker;

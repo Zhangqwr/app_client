@@ -31,7 +31,7 @@ class GoodsDetailDataSteamInventory with GoodsDetailData {
   bool get hadSticker => base.stickerJson?.isNotEmpty ?? false;
 
   @override
-  bool get isCanBug => false;
+  bool get isCanBuy => false;
 
   @override
   String? get marketHashName => base.marketHashName;

@@ -121,13 +121,16 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
   String resolveAccept = S.current.parsingToPrepare;
 
   /// 监听改价成功通知
-  late final StreamSubscription<ModifyPriceEvent> changeStream;
+  late final StreamSubscription<ModifyPriceEvent> priceChangeSubscription;
+
+  /// 用户进入该页面后，是否可购买会变化。
+  bool _buyable = true;
 
   @override
   void initState() {
     super.initState();
     _calculation = _initPageData();
-    changeStream = eventBusUtil.on((event) async {
+    priceChangeSubscription = eventBusUtil.on((event) async {
       setState(() {
         _calculation = _initPageData();
       });
@@ -137,17 +140,22 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
   @override
   void dispose() {
     super.dispose();
-    changeStream.cancel();
+    priceChangeSubscription.cancel();
   }
 
   @override
   onPayItemNotFound(MarketNotExistEvent event) {
-    context.router.pop();
+    _markNotBuyable();
   }
 
   @override
   onPaySuccess(BuySuccessEvent event) {
-    context.router.pop();
+    _markNotBuyable();
+  }
+
+  _markNotBuyable() {
+    _buyable = false;
+    setState(() {});
   }
 
   Future<void> _initPageData() async {
@@ -363,7 +371,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
           ),
         ),
         // 底部工具栏
-        if (model.isCanBug) _buildBottomActionWidget()
+        if (model.isCanBuy && _buyable) _buildBottomActionWidget()
       ],
     );
   }
@@ -1162,7 +1170,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                     price: model.price?.toDouble() ?? 0,
                     currency: model.currencyLocal,
                   );
-                  context.router.pop();
+                  _markNotBuyable();
                 },
               ),
               // 按钮_改价
