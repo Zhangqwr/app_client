@@ -50,6 +50,11 @@ class SteamCookiesUploader extends BrowserListener {
       WebViewController controller, String url, BuildContext context) async {
     try {
       final cookies = await perform();
+
+      /// 没有cookie表示用户没有登陆，此时等待用户登陆
+      if (cookies.isEmpty) {
+        return;
+      }
       _callback(SteamInfoPageSuccessResult(info: cookies));
     } catch (error) {
       _callback(SteamInfoPageFailResult(reason: error));
