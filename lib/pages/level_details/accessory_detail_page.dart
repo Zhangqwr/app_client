@@ -286,7 +286,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                   rightPadding: 16,
                   provider: () {
                     return ShareContent(
-                      title: model.marketHashName,
+                      title: model.name,
                       url: widget.appAsset != null
                           ? ShareLinkBuilder.buildMarketAppAssetLink(
                               widget.appAsset!,

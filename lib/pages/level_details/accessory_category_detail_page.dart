@@ -300,7 +300,7 @@ class _AccessoryCategoryDetailPageState
         ShareButton(
           provider: () {
             return ShareContent(
-              title: detailItem?.marketHashName,
+              title: detailItem?.localMarket,
               url: ShareLinkBuilder.buildMarketCategoryLink(
                 detailItem?.marketHashName ?? "",
               ),
