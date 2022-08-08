@@ -441,7 +441,6 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             RequirementItem.marketNotExist,
             RequirementItem.steamCookie,
             RequirementItem.inventoryBuffer,
-            RequirementItem.steamInventoryPublic,
             RequirementItem.orderCountBuffer,
             RequirementItem.tradeOfferBuffer,
             RequirementItem.waitingPayBuffer,

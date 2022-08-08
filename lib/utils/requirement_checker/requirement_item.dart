@@ -22,6 +22,9 @@ enum RequirementItem {
   /// steam库存是否公开
   steamInventoryPublic,
 
+  /// steam注册时间是否可得
+  steamRegisterTime,
+
   /// steam的三大信息
   steamAllInfo,
 
