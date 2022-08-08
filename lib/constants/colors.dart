@@ -1,3 +1,4 @@
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:flutter/material.dart';
 
 ///  alpha标准透明度（注意下面是透明度）
@@ -164,42 +165,25 @@ class AppColors {
   /// - [alpha] 透明度(默认1，0-1)
   ///
   /// 可以输入多种格式的颜色代码，如: 0x000000,0xff000000,#000000
-  static Color fromHex(String colorString, {double alpha = 1.0}) {
-    // if (colorString.startsWith('0x')) {
-    //   final string = colorString.replaceAll('0x', colorString);
-    // } else if (colorString.startsWith('#')) {
-    //   final string = colorString.replaceAll('#', colorString);
-    // } else {
-    //   AssertionError('颜色格式不支持，请使用0x或#开头，后跟8或6位十六进制');
-    //   return Colors.white;
-    // }
-    String colorStr = colorString;
-    // colorString未带0xff前缀并且长度为6
-    if (!colorStr.startsWith('0xff') && colorStr.length == 6) {
-      colorStr = '0xff$colorStr';
-    }
-    // colorString为8位，如0x000000
-    if (colorStr.startsWith('0x') && colorStr.length == 8) {
-      colorStr = colorStr.replaceRange(0, 2, '0xff');
-    }
-    // colorString为7位，如#000000
-    if (colorStr.startsWith('#') && colorStr.length == 7) {
-      colorStr = colorStr.replaceRange(0, 1, '0xff');
-    }
-
+  static Color fromHex(String hexColor, {double? alpha}) {
+    // 默认白色（转换出错也返回白色，开发环境下进行提示）
     Color resultColor = Colors.white;
     try {
-      // 先分别获取色值的RGB通道
-      Color color = Color(int.parse(colorStr));
-      int red = color.red;
-      int green = color.green;
-      int blue = color.blue;
-      // 通过fromRGBO返回带透明度和RGB值的颜色
-      resultColor = Color.fromRGBO(red, green, blue, alpha);
+      // 必须使用大写进行替换
+      hexColor =
+          hexColor.toUpperCase().replaceAll("#", "").replaceAll("0X", "");
+      if (hexColor.length == 6) {
+        double realAlpha = alpha ?? 1.0;
+        if (realAlpha < 0) realAlpha = 0;
+        if (realAlpha > 1.0) realAlpha = 1.0;
+        final alphaStr =
+            (255.0 * realAlpha).round().toRadixString(16).toUpperCase();
+        hexColor = alphaStr + hexColor;
+      }
+      resultColor = Color(int.parse(hexColor, radix: 16));
     } catch (e) {
-      AssertionError('颜色格式错误');
+      Log.d("颜色转换出错");
     }
-
     return resultColor;
   }
 }

@@ -65,14 +65,12 @@ Widget getPriceShowWidget(num? price, String currency) {
       children: [
         TextSpan(
             text: currency.toCurrencySymbol(),
-            style: TextStyle(
-                letterSpacing: 4.0.customFit, fontFamily: 'DINCPrice')),
+            style: TextStyle(letterSpacing: 4.0.customFit)),
         TextSpan(
           text: '${price ?? 0}',
           style: TextStyle(
               fontSize: 32.customFit,
               fontWeight: fontWeightBold,
-              fontFamily: 'DINCPrice',
               letterSpacing: 0.3),
         ),
       ],

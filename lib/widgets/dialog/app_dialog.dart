@@ -7,7 +7,6 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/pages/app_main/my_app.dart';
 import 'package:cs2go_app/pages/app_main/root_tabs_page.dart';
 import 'package:cs2go_app/utils/debounce_throttle.dart';
 import 'package:cs2go_app/utils/string_extension.dart';

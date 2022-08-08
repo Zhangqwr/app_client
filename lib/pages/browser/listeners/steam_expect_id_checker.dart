@@ -20,23 +20,22 @@ class SteamExpectIdChecker extends BrowserListener {
   });
 
   Future<bool> _checkIfFail() async {
+    final cookieManager = WebviewCookieManager();
     final cookies =
-        await WebviewCookieManager().getCookies('https://steamcommunity.com');
+        await cookieManager.getCookies('https://steamcommunity.com');
     if (cookies.isEmpty) {
       return false;
     }
     final steamId = defaultUserModel.user?.steamId;
-    final steamMachineAuth =
-        cookies.where((e) => e.name.startsWith('steamMachineAuth'));
-    if (steamMachineAuth.isNotEmpty &&
-        steamMachineAuth.first.name != "steamMachineAuth$steamId") {
-      return true;
-    }
 
+    /// 没有判断依据，认为没有失败
     final steamLoginSecureCookies =
         cookies.where((e) => e.name.startsWith('steamLoginSecure'));
-    if (steamLoginSecureCookies.isNotEmpty &&
-        steamLoginSecureCookies.first.value.split("%7C")[0] != steamId) {
+    if (steamLoginSecureCookies.isEmpty) {
+      return false;
+    }
+    if (steamLoginSecureCookies.first.value.split("%7C")[0] != steamId) {
+      await cookieManager.clearCookies();
       return true;
     }
 
@@ -48,8 +47,11 @@ class SteamExpectIdChecker extends BrowserListener {
   void onWebViewFinishLoad(
       WebViewController controller, String url, BuildContext context) async {
     final fail = await _checkIfFail();
-    if (fail && continueAfterFail == false) {
-      return;
+    if (fail) {
+      onFail();
+      if (!continueAfterFail) {
+        return;
+      }
     }
     super.onWebViewFinishLoad(controller, url, context);
   }

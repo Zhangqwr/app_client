@@ -300,7 +300,7 @@ class _AccessoryCategoryDetailPageState
         ShareButton(
           provider: () {
             return ShareContent(
-              title: detailItem?.marketHashName,
+              title: detailItem?.localMarket,
               url: ShareLinkBuilder.buildMarketCategoryLink(
                 detailItem?.marketHashName ?? "",
               ),
@@ -572,7 +572,6 @@ class _AccessoryCategoryDetailPageState
                               priceSize: 20,
                               currency: detailItem!.currency,
                               currencySize: 20,
-                              fontFamily: null,
                               fontWeight: null,
                             ),
                             Text(

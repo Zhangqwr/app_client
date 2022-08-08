@@ -268,6 +268,7 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return ShowCaseWidget(
       builder: Builder(
           builder: (context) => Provider(
@@ -432,13 +433,11 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                       Row(
                         children: [
                           GetPriceShowWidget(
-                            price: item.base.sellPrice,
-                            priceSize: 28,
-                            currency: item.base.currencyLocal,
-                            currencySize: 24,
-                            fontWeight: fontWeightMedium,
-                            fontFamily: 'DDINExpPrice'
-                          ),
+                              price: item.base.sellPrice,
+                              priceSize: 28,
+                              currency: item.base.currencyLocal,
+                              currencySize: 24,
+                              fontWeight: fontWeightMedium),
                           Gaps.hGap5,
                           // 打折前价格大于0并且比折后价格高时才显示
                           if (item.base.originalPrice > 0 &&
@@ -452,7 +451,6 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                                 style: TextStyle(
                                     decoration: TextDecoration.lineThrough,
                                     fontSize: 22.customFit,
-                                    fontFamily: 'DINCPrice',
                                     color: AppColors.color999),
                               ),
                             ),

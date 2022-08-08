@@ -50,9 +50,9 @@ class _TypeDetailPageState extends State<TypeDetailPage>
 
   // 筛选结果高度
   final double filterResultMenuHeight = 40;
-  final double _typeEntranceItemWidth = 132.customFit;
+  final double _typeEntranceItemWidth = 134.customFit;
   final _typeEntranceSizeMsg = GridViewCalculateSizeMsg(
-      1, 6, 6, 1.0, const EdgeInsets.fromLTRB(16, 10, 16, 10));
+      1, 0, 6, 1.0, EdgeInsets.fromLTRB(10.customFit, 10, 10.customFit, 10));
 
   // 用于主菜单
   TabController? _tabController;
@@ -396,6 +396,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
               ),
               SizedBox(
                 height: _typeEntranceItemWidth - iconBaseWidth,
+                width: _typeEntranceItemWidth - 4,
                 child: Center(
                   child: Text(
                     itemModel.title,

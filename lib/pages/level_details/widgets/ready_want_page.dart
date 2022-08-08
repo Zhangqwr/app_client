@@ -146,6 +146,7 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                   // 库存列表
                   Expanded(
                     child: SteamInventoryPicker(
+                      enableSmallHorn: false,
                       enableSearch: false,
                       enableSummary: false,
                       enablePickSummary: false,

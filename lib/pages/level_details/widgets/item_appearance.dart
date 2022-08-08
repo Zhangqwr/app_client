@@ -181,7 +181,6 @@ class _ItemAppearanceState extends State<ItemAppearance> {
                           currency: widget.currency,
                           currencySize: 20.0,
                           priceSize: 22.0,
-                          fontFamily: 'DINXPrice',
                           color: Color(0xFF999999),
                           fontWeight: fontWeightRegular),
                       // Text(
@@ -243,7 +242,6 @@ class _ItemAppearanceState extends State<ItemAppearance> {
                     item.exterior != null ? item.exterior! : '-',
                     style: TextStyle(
                       fontSize: 24.customFit,
-                      fontFamily: 'DINCPrice',
                       color: switchStatusColor(item.marketHashName.toString())
                           ? const Color(0xFFFF6B10)
                           : const Color(0xFF999999),
@@ -255,7 +253,6 @@ class _ItemAppearanceState extends State<ItemAppearance> {
                       currency: item.localCurrency,
                       currencySize: 20.0,
                       priceSize: 22.0,
-                      fontFamily: 'DINXPrice',
                       color: switchStatusColor(item.marketHashName.toString())
                           ? const Color(0xFFFF6B10)
                           : const Color(0xFF999999),
@@ -267,7 +264,6 @@ class _ItemAppearanceState extends State<ItemAppearance> {
                   //       : '--',
                   //   style: TextStyle(
                   //     fontSize: 24.customFit,
-                  //     fontFamily: 'DINXPrice',
                   //     color: switchStatusColor(item.marketHashName.toString())
                   //         ? const Color(0xFFFF6B10)
                   //         : const Color(0xFF999999),
