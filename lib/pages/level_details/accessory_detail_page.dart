@@ -133,6 +133,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
     super.initState();
     _calculation = _initPageData();
     priceChangeSubscription = eventBusUtil.on((event) async {
+      if (event.appAssets != model.appAsset) {
+        return;
+      }
       setState(() {
         _calculation = _initPageData();
       });
