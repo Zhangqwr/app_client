@@ -42,6 +42,14 @@ class SystemMessageProvider with ChangeNotifier {
     _smallHornStock = data;
     notifyListeners();
   }
+
+  // 清理全部信息（消息跟语言相关，切换的时候需要清理）
+  void clearAllData() {
+    _smallHornHome = null;
+    _smallHornMarket = null;
+    _smallHornStock = null;
+    notifyListeners();
+  }
 }
 
 late final SystemMessageProvider globalSystemMessageProvider =
