@@ -41,6 +41,7 @@ import 'package:cs2go_app/routes/routes_steam.dart';
 import 'package:cs2go_app/routes/routes_tools.dart';
 import 'package:cs2go_app/routes/routes_wallet.dart';
 
+import '../pages/browser/invisible_paysolution_true_money_webview_page.dart';
 import '../pages/browser/steam_webview_page.dart';
 
 // 添加新的路由之后，执行以下命令生成路由代码
@@ -74,6 +75,9 @@ import '../pages/browser/steam_webview_page.dart';
     AutoRoute(
         path: RouteName.invisiblePaySolutionWebViewPage,
         page: InvisiblePaySolutionWebViewPage),
+    AutoRoute(
+        path: RouteName.invisiblePaySolutionTrueMoneyWebViewPage,
+        page: InvisiblePaySolutionTrueMoneyWebViewPage),
     AutoRoute(path: RouteName.splashPage, page: SplashPage),
     // AutoRoute(path: RouteName.helpCenter, page: HelpCenter),
     // AutoRoute(path: RouteName.helpDetail, page: HelpDetail),

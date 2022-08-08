@@ -21,6 +21,8 @@ class RouteName {
   static const String commonWebViewPage = '/commonWebView';
   static const String invisiblePaySolutionWebViewPage =
       '/invisiblePaySolutionWebView';
+  static const String invisiblePaySolutionTrueMoneyWebViewPage =
+      '/invisiblePaySolutionTrueMoneyWebView';
 
   /// app主页
   static const String appMain = '/main';
