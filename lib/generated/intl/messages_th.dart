@@ -771,6 +771,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ข้ามการตั้งค่า Steam"),
         "steamAccountError": MessageLookupByLibrary.simpleMessage(
             "บัญชี Steam ไม่สามารถแลกเปลี่ยน"),
+        "steamAccountNotMatch": MessageLookupByLibrary.simpleMessage(
+            "บัญชี Steam ไม่ตรงกัน โปรดยืนยันอีกครั้ง"),
         "steamAccountNotTrade": MessageLookupByLibrary.simpleMessage(
             "บัญชี Steam ของคุณไม่สามารถแลกเปลี่ยนได้"),
         "steamAccountNotTradeDesc": MessageLookupByLibrary.simpleMessage(
@@ -795,6 +797,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "steamMarket": MessageLookupByLibrary.simpleMessage("ตลาด Steam"),
         "steamPerfectInformation":
             MessageLookupByLibrary.simpleMessage("ปรับปรุงข้อมูล Steam"),
+        "steamRegisterTimeUnavailable": MessageLookupByLibrary.simpleMessage(
+            "ไม่สามารถเข้าถึงวันที่สมัครบัญชีSteamได้"),
         "steamTradeUrlError": MessageLookupByLibrary.simpleMessage(
             "ลิงก์ธุรกรรม Steam  ไม่ถูกต้อง"),
         "steamTradeUrlErrorDescribe": MessageLookupByLibrary.simpleMessage(

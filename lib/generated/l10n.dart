@@ -6419,6 +6419,26 @@ class S {
       args: [],
     );
   }
+
+  /// `无法获取Steam注册时间 en`
+  String get steamRegisterTimeUnavailable {
+    return Intl.message(
+      '无法获取Steam注册时间 en',
+      name: 'steamRegisterTimeUnavailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Steam账号不符，请重新验证 en`
+  String get steamAccountNotMatch {
+    return Intl.message(
+      'Steam账号不符，请重新验证 en',
+      name: 'steamAccountNotMatch',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

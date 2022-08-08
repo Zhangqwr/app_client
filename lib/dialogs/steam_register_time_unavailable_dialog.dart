@@ -5,7 +5,7 @@ import 'package:flutter/cupertino.dart';
 presentSteamRegisterTimeUnavailableDialog(BuildContext context) {
   return AppDialog(
       title: S.current.steamPerfectInformation,
-      content: "请公开Steam注册时间",
+      content: S.current.steamRegisterTimeUnavailable,
       actions: [
         AppDialogAction.confirm(onTap: () {
           AppDialog.dismiss(

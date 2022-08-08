@@ -660,6 +660,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "skipSteamSetting": MessageLookupByLibrary.simpleMessage("跳过Steam设置en"),
         "steamAccountError":
             MessageLookupByLibrary.simpleMessage("steam账号无法交易en"),
+        "steamAccountNotMatch":
+            MessageLookupByLibrary.simpleMessage("Steam账号不符，请重新验证 en"),
         "steamAccountNotTrade":
             MessageLookupByLibrary.simpleMessage("您的Steam账号无法交易"),
         "steamAccountNotTradeDesc":
@@ -684,6 +686,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "steamMarket": MessageLookupByLibrary.simpleMessage("Steam 市场"),
         "steamPerfectInformation":
             MessageLookupByLibrary.simpleMessage("完善Steam信息en"),
+        "steamRegisterTimeUnavailable":
+            MessageLookupByLibrary.simpleMessage("无法获取Steam注册时间 en"),
         "steamTradeUrlError":
             MessageLookupByLibrary.simpleMessage("steam 交易链接失效en"),
         "steamTradeUrlErrorDescribe":

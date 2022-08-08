@@ -44,7 +44,7 @@ class _SteamCookieUpdatePageState extends State<SteamCookieUpdatePage> {
     if (!mounted) {
       return;
     }
-    toastInfo('与当前账号不符，请重新验证');
+    toastInfo(S.current.steamAccountNotMatch);
     final controller = await webViewController.future;
     controller.loadUrl(_url);
     // context.router.pop<SteamInfoPageResult>(

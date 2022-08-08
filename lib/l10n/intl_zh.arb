@@ -635,5 +635,7 @@
   "balanceNoWithdrawal":"不可提现余额",
   "balanceNoWithdrawalDesc":"该余额是通过充值获得，只能用于饰品购买，不可提现（进行余额支出时，优先使用此余额）",
   "balanceFrozen":"冻结余额",
-  "balanceFrozenDesc":"求购或账号违规冻结的余额，包含可提现和不可提现余额"
+  "balanceFrozenDesc":"求购或账号违规冻结的余额，包含可提现和不可提现余额",
+  "steamRegisterTimeUnavailable":"无法获取Steam注册时间",
+  "steamAccountNotMatch":"Steam账号不符，请重新验证"
 }
