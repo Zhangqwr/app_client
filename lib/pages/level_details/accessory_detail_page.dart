@@ -123,8 +123,10 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
   /// 监听改价成功通知
   late final StreamSubscription<ModifyPriceEvent> priceChangeSubscription;
 
-  /// 用户进入该页面后，是否可购买会变化。
-  bool _buyable = true;
+  /// 用户进入该页面后，该饰品是否可用。
+  /// 比如，购买成功后无法再次购买；
+  /// 购买时服务器返回404，不可购买
+  bool _available = true;
 
   @override
   void initState() {
@@ -145,16 +147,20 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
 
   @override
   onPayItemNotFound(MarketNotExistEvent event) {
-    _markNotBuyable();
+    if (event.appAsset == model.appAsset) {
+      _markUnavailable();
+    }
   }
 
   @override
   onPaySuccess(BuySuccessEvent event) {
-    _markNotBuyable();
+    if (event.appAsset == model.appAsset) {
+      _markUnavailable();
+    }
   }
 
-  _markNotBuyable() {
-    _buyable = false;
+  _markUnavailable() {
+    _available = false;
     setState(() {});
   }
 
@@ -371,7 +377,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
           ),
         ),
         // 底部工具栏
-        if (model.isCanBuy && _buyable) _buildBottomActionWidget()
+        if (model.isCanBuy && _available) _buildBottomActionWidget()
       ],
     );
   }
@@ -1165,12 +1171,14 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                     const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
                 onPressed: () async {
                   /// sku
-                  await buyMarket(
+                  final success = await buyMarket(
                     asset: model.appAsset,
                     price: model.price?.toDouble() ?? 0,
                     currency: model.currencyLocal,
                   );
-                  _markNotBuyable();
+                  if (success) {
+                    _markUnavailable();
+                  }
                 },
               ),
               // 按钮_改价
