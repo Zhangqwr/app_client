@@ -41,7 +41,9 @@ class _SteamCookieUpdatePageState extends State<SteamCookieUpdatePage> {
   );
 
   _onSteamIdCheckFail() async {
-    // TODO: 当前登陆steam和注册app的steam不一致。如何提示？？
+    if (!mounted) {
+      return;
+    }
     toastInfo('与当前账号不符，请重新验证');
     final controller = await webViewController.future;
     controller.loadUrl(_url);
@@ -51,6 +53,9 @@ class _SteamCookieUpdatePageState extends State<SteamCookieUpdatePage> {
   }
 
   _onResult(SteamInfoPageResult result) async {
+    if (!mounted) {
+      return;
+    }
     toastInfo(result is SteamInfoPageSuccessResult
         ? S.current.success
         : S.current.fail);
