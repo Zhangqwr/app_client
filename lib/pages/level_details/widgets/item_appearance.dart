@@ -30,54 +30,57 @@ class ItemAppearance extends StatefulWidget {
 }
 
 class _ItemAppearanceState extends State<ItemAppearance> {
-  String? childIndexMarketHashName;
+  /// 当前正在显示的hashName（防止刷新不及时）
+  String? _marketHashName;
+
+  // 普通类型数据
+  List<LowPriceOut> listOrdinary = [];
+
+  // St或者纪念品等特殊类型数据
+  List<LowPriceOut> listSpecial = [];
 
   // St和普通对应的关联价格
   String? childIndexLowPrice;
 
-  //  普通
-  //  普通    StatTrak™
-  //  普通    纪念品
-  //  ★   ★ StatTrak™
-  //  ★
+  // 切换按钮显示St还是纪念品
+  String specialTypeName = '';
 
-  // 普通、★、(StatTrak™、Souvenir、★ StatTrak™)
-  List<List<LowPriceOut>> ordinary = [[], []];
-
-  // 区分St还是纪念品
-  String defaultCategory = '';
-
+  // 切换按钮状态（false表示当前是普通状态，显示特殊状态的切换按钮）
   bool switchingState = false;
-
-  String exterior = '';
 
   @override
   void initState() {
     super.initState();
+    _marketHashName = widget.marketHashName;
+    // 初始化数据源
+    listSpecial.clear();
+    listOrdinary.clear();
     for (var value in widget.appearanceList) {
-      if (value.marketHashName?.contains('Souvenir') == true ||
-          value.marketHashName?.contains('StatTrak™') == true ||
-          value.marketHashName?.contains('★ StatTrak™') == true) {
-        ordinary[1].add(value);
+      if (hashNameIsSpecial(value.marketHashName)) {
+        listSpecial.add(value);
       } else {
-        ordinary[0].add(value);
+        listOrdinary.add(value);
       }
     }
-    if (ordinary[1].isNotEmpty) {
-      for (var value in ordinary[1]) {
+
+    /// 确认切换类型是St还是纪念品
+    if (listSpecial.isNotEmpty) {
+      for (var value in listSpecial) {
+        if (specialTypeName.isNotEmpty) {
+          break;
+        }
         if (value.marketHashName?.contains('Souvenir') == true) {
-          defaultCategory = S.current.anniversary;
+          specialTypeName = S.current.anniversary;
         } else {
-          defaultCategory = 'St';
+          specialTypeName = 'St';
         }
       }
     }
-    if (widget.marketHashName.contains('Souvenir') ||
-        widget.marketHashName.contains('★ StatTrak™') ||
-        widget.marketHashName.contains('StatTrak™')) {
+
+    /// 确认切换按钮状态
+    if (hashNameIsSpecial(widget.marketHashName)) {
       switchingState = true;
     }
-    childIndexMarketHashName = widget.marketHashName;
     updateChildIndexLowPrice();
   }
 
@@ -98,85 +101,8 @@ class _ItemAppearanceState extends State<ItemAppearance> {
     return Row(
       children: [
         // 判断有 纪念品和St的时候显示
-        if (ordinary[1].isNotEmpty && childIndexLowPrice != null)
-          Container(
-              margin: const EdgeInsets.only(left: 15),
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-              decoration: const BoxDecoration(
-                color: AppColors.textFieldBackground,
-                borderRadius: BorderRadius.all(Radius.circular(3.0)),
-              ),
-              child: InkWell(
-                onTap: () {
-                  LowPriceOut? currentSelectValue;
-                  if (!switchingState) {
-                    for (var value in ordinary[1]) {
-                      if (value.exterior == widget.exterior) {
-                        currentSelectValue = value;
-                        break;
-                      }
-                    }
-                  } else if (switchingState) {
-                    for (var value in ordinary[0]) {
-                      if (value.exterior == widget.exterior) {
-                        currentSelectValue = value;
-                        break;
-                      }
-                    }
-                  }
-
-                  if (currentSelectValue != null) {
-                    EventTrackerSelling.clickMallSellingExteriorFilter(
-                        currentSelectValue.categoryExterior);
-                    childIndexMarketHashName =
-                        currentSelectValue.marketHashName.toString();
-                    widget.callBack(childIndexMarketHashName);
-                    switchingState = !switchingState;
-                    updateChildIndexLowPrice();
-                    setState(() {});
-                  }
-                },
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    SizedBox(
-                      height: 15,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          IconFont(
-                            IconNames.icon_qiehuan_3,
-                            size: 9,
-                            color: '#5D6065',
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.only(left: 3),
-                            child: Text(
-                              switchingState
-                                  ? S.current.ordinary
-                                  : defaultCategory,
-                              style: TextStyle(
-                                fontSize: 24.customFit,
-                                color: Color(0xFF999999),
-                              ),
-                            ),
-                          )
-                        ],
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(top: 2.0),
-                      child: GetPriceShowWidget(
-                          lowPrice: childIndexLowPrice,
-                          currency: widget.currency,
-                          currencySize: 20.0,
-                          priceSize: 22.0,
-                          color: Color(0xFF999999),
-                          fontWeight: fontWeightRegular),
-                    ),
-                  ],
-                ),
-              )),
+        if (listSpecial.isNotEmpty && childIndexLowPrice != null)
+          buildSwitchBtnWidget(),
         // 磨损列表
         Expanded(
           child: buildBody(),
@@ -185,8 +111,80 @@ class _ItemAppearanceState extends State<ItemAppearance> {
     );
   }
 
+  /// 创建切换按钮
+  Widget buildSwitchBtnWidget() {
+    return Container(
+        margin: const EdgeInsets.only(left: 15),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+        decoration: const BoxDecoration(
+          color: AppColors.textFieldBackground,
+          borderRadius: BorderRadius.all(Radius.circular(3.0)),
+        ),
+        child: InkWell(
+          onTap: () {
+            LowPriceOut? targetValue;
+            final targetListData = switchingState ? listOrdinary : listSpecial;
+            for (var value in targetListData) {
+              if (value.exterior == widget.exterior) {
+                targetValue = value;
+                break;
+              }
+            }
+
+            if (targetValue != null) {
+              EventTrackerSelling.clickMallSellingExteriorFilter(
+                  targetValue.categoryExterior);
+              _marketHashName = targetValue.marketHashName.toString();
+              widget.callBack(_marketHashName);
+              switchingState = !switchingState;
+              updateChildIndexLowPrice();
+              setState(() {});
+            }
+          },
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SizedBox(
+                height: 15,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    IconFont(
+                      IconNames.icon_qiehuan_3,
+                      size: 9,
+                      color: '#5D6065',
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 3),
+                      child: Text(
+                        switchingState ? S.current.ordinary : specialTypeName,
+                        style: TextStyle(
+                          fontSize: 24.customFit,
+                          color: Color(0xFF999999),
+                        ),
+                      ),
+                    )
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(top: 2.0),
+                child: GetPriceShowWidget(
+                    lowPrice: childIndexLowPrice,
+                    currency: widget.currency,
+                    currencySize: 20.0,
+                    priceSize: 22.0,
+                    color: Color(0xFF999999),
+                    fontWeight: fontWeightRegular),
+              ),
+            ],
+          ),
+        ));
+  }
+
+  /// 创建外观列表
   Widget buildBody() {
-    final itemsData = switchingState ? ordinary[1] : ordinary[0];
+    final itemsData = switchingState ? listSpecial : listOrdinary;
     return Container(
       margin: const EdgeInsets.only(left: 10),
       child: SingleChildScrollView(
@@ -207,8 +205,8 @@ class _ItemAppearanceState extends State<ItemAppearance> {
                 onTap: () {
                   EventTrackerSelling.clickMallSellingExteriorFilter(
                       item.categoryExterior);
-                  widget.callBack(item.marketHashName);
-                  childIndexMarketHashName = item.marketHashName.toString();
+                  _marketHashName = item.marketHashName.toString();
+                  widget.callBack(_marketHashName);
                 },
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -245,8 +243,18 @@ class _ItemAppearanceState extends State<ItemAppearance> {
   }
 
   bool switchStatusColor(String? marketHashName) {
-    if (marketHashName != null && childIndexMarketHashName == marketHashName) {
+    if (marketHashName != null && _marketHashName == marketHashName) {
       return true;
+    }
+    return false;
+  }
+
+  /// hashName是否属于特殊类型
+  bool hashNameIsSpecial(String? hashName) {
+    if (hashName != null) {
+      return hashName.contains('Souvenir') == true ||
+          hashName.contains('StatTrak™') == true ||
+          hashName.contains('★ StatTrak™') == true;
     }
     return false;
   }
@@ -255,17 +263,11 @@ class _ItemAppearanceState extends State<ItemAppearance> {
   void updateChildIndexLowPrice() {
     // 防止St和普通的磨损度不对应（例如St有略有磨损，而普通上边没有）
     childIndexLowPrice = null;
-    if (switchingState) {
-      for (var value in ordinary[0]) {
-        if (value.exterior == widget.exterior) {
-          childIndexLowPrice = value.lowPrice.toString();
-        }
-      }
-    } else if (!switchingState) {
-      for (var value in ordinary[1]) {
-        if (value.exterior == widget.exterior) {
-          childIndexLowPrice = value.lowPrice.toString();
-        }
+    final targetListData = switchingState ? listOrdinary : listSpecial;
+    for (var value in targetListData) {
+      if (value.exterior == widget.exterior) {
+        childIndexLowPrice = value.lowPrice.toString();
+        break;
       }
     }
   }
