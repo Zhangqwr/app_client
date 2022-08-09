@@ -1,3 +1,4 @@
+import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -43,6 +44,7 @@ class _ItemAppearanceState extends State<ItemAppearance> {
   // 普通、★、(StatTrak™、Souvenir、★ StatTrak™)
   List<List<LowPriceOut>> ordinary = [[], []];
 
+  // 区分St还是纪念品
   String defaultCategory = '';
 
   bool switchingState = false;
@@ -68,13 +70,6 @@ class _ItemAppearanceState extends State<ItemAppearance> {
         } else {
           defaultCategory = 'St';
         }
-        // if (value.marketHashName?.contains('Souvenir') == true) {
-        //   defaultCategory = '纪念';
-        // } else if (value.marketHashName?.contains('★ StatTrak™') == true){
-        //   defaultCategory = '暗金';
-        // } else if (value.marketHashName?.contains('StatTrak™') == true) {
-        //   defaultCategory = 'St';
-        // }
       }
     }
     if (widget.marketHashName.contains('Souvenir') ||
@@ -103,13 +98,12 @@ class _ItemAppearanceState extends State<ItemAppearance> {
     return Row(
       children: [
         // 判断有 纪念品和St的时候显示
-        if (ordinary[1].isNotEmpty)
+        if (ordinary[1].isNotEmpty && childIndexLowPrice != null)
           Container(
               margin: const EdgeInsets.only(left: 15),
-              padding: const EdgeInsets.only(left: 12.0, right: 12.0),
-              height: 50,
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
               decoration: const BoxDecoration(
-                color: Color(0xFFF3F4F4),
+                color: AppColors.textFieldBackground,
                 borderRadius: BorderRadius.all(Radius.circular(3.0)),
               ),
               child: InkWell(
@@ -192,93 +186,75 @@ class _ItemAppearanceState extends State<ItemAppearance> {
   }
 
   Widget buildBody() {
+    final itemsData = switchingState ? ordinary[1] : ordinary[0];
     return Container(
-      height: 50,
       margin: const EdgeInsets.only(left: 10),
-      child: ListView.builder(
-        //解决无限高度问题
-        shrinkWrap: true,
-        //禁用滑动事件
-        // physics: NeverScrollableScrollPhysics(),
+      child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
-        itemCount: switchingState ? ordinary[1].length : ordinary[0].length,
-        itemBuilder: (context, index) {
-          final item = switchingState ? ordinary[1][index] : ordinary[0][index];
-          return Container(
-            decoration: BoxDecoration(
-              color: childIndexMarketHashName == item.marketHashName
-                  ? const Color(0xFFFFE9DB)
-                  : const Color(0xFFF3F4F4),
-              borderRadius: const BorderRadius.all(Radius.circular(3.0)),
-            ),
-            margin: const EdgeInsets.only(right: 10.0),
-            padding: const EdgeInsets.only(left: 12.0, right: 12.0),
-            child: InkWell(
-              onTap: () {
-                EventTrackerSelling.clickMallSellingExteriorFilter(
-                    item.categoryExterior);
-                widget.callBack(item.marketHashName);
-                childIndexMarketHashName = item.marketHashName.toString();
-                switchStatusColor(item.marketHashName.toString());
-              },
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    item.exterior != null ? item.exterior! : '-',
-                    style: TextStyle(
-                      fontSize: 24.customFit,
-                      color: switchStatusColor(item.marketHashName.toString())
-                          ? const Color(0xFFFF6B10)
-                          : const Color(0xFF999999),
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                  GetPriceShowWidget(
-                      lowPrice: item.lowPrice,
-                      currency: item.localCurrency,
-                      currencySize: 20.0,
-                      priceSize: 22.0,
-                      color: switchStatusColor(item.marketHashName.toString())
-                          ? const Color(0xFFFF6B10)
-                          : const Color(0xFF999999),
-                      fontWeight: fontWeightRegular),
-                  // Text(
-                  //   item.lowPrice != null
-                  //       ? item.lowPrice!
-                  //           .insertSymbolAtStart(currency: widget.currency)
-                  //       : '--',
-                  //   style: TextStyle(
-                  //     fontSize: 24.customFit,
-                  //     color: switchStatusColor(item.marketHashName.toString())
-                  //         ? const Color(0xFFFF6B10)
-                  //         : const Color(0xFF999999),
-                  //     fontWeight: FontWeight.w400,
-                  //   ),
-                  // ),
-                ],
+        padding: EdgeInsets.zero,
+        child: Row(
+          children: itemsData.map((item) {
+            return Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+              decoration: BoxDecoration(
+                color: switchStatusColor(item.marketHashName.toString())
+                    ? AppColors.primaryYellowBg
+                    : AppColors.textFieldBackground,
+                borderRadius: const BorderRadius.all(Radius.circular(3.0)),
               ),
-            ),
-          );
-        },
+              margin: const EdgeInsets.only(right: 10.0),
+              child: InkWell(
+                onTap: () {
+                  EventTrackerSelling.clickMallSellingExteriorFilter(
+                      item.categoryExterior);
+                  widget.callBack(item.marketHashName);
+                  childIndexMarketHashName = item.marketHashName.toString();
+                },
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    // 磨损度
+                    Text(
+                      item.exterior != null ? item.exterior! : '-',
+                      style: TextStyle(
+                        fontSize: 24.customFit,
+                        color: switchStatusColor(item.marketHashName.toString())
+                            ? AppColors.primaryYellow
+                            : AppColors.color999,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+                    // 价格
+                    GetPriceShowWidget(
+                        lowPrice: item.lowPrice,
+                        currency: item.localCurrency,
+                        currencySize: 20.0,
+                        priceSize: 22.0,
+                        color: switchStatusColor(item.marketHashName.toString())
+                            ? AppColors.primaryYellow
+                            : AppColors.color999,
+                        fontWeight: fontWeightRegular),
+                  ],
+                ),
+              ),
+            );
+          }).toList(),
+        ),
       ),
     );
   }
 
   bool switchStatusColor(String? marketHashName) {
-    if (marketHashName != null) {
-      if (childIndexMarketHashName == marketHashName) {
-        return true;
-      } else {
-        return false;
-      }
-    } else {
-      return false;
+    if (marketHashName != null && childIndexMarketHashName == marketHashName) {
+      return true;
     }
+    return false;
   }
 
   // 更新St和普通对应的关联价格
   void updateChildIndexLowPrice() {
+    // 防止St和普通的磨损度不对应（例如St有略有磨损，而普通上边没有）
+    childIndexLowPrice = null;
     if (switchingState) {
       for (var value in ordinary[0]) {
         if (value.exterior == widget.exterior) {
