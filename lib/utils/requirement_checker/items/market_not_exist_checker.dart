@@ -20,7 +20,6 @@ class MarketNotExistChecker implements RequirementItemChecker<void> {
   @override
   Future<void> process(BuildContext context) async {
     toastInfo(S.current.marketItemNotExist);
-    eventBusUtil.emit(MarketNotExistEvent());
     return;
   }
 }

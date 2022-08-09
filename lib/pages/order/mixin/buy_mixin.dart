@@ -9,6 +9,7 @@ import 'package:cs2go_app/dialogs/pay_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/pay_success_dialog.dart';
 import 'package:cs2go_app/dialogs/send_trade_offer_success_dialog.dart';
 import 'package:cs2go_app/events/buy_success_event.dart';
+import 'package:cs2go_app/events/market_not_exist_event.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -384,6 +385,9 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
         );
         final anyChecker = await checker.check(response: resp);
         if (anyChecker != null) {
+          if (anyChecker is MarketNotExistChecker) {
+            eventBusUtil.emit(MarketNotExistEvent(appAsset: asset));
+          }
           anyChecker.process(context);
           return null;
         }
@@ -437,7 +441,6 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             RequirementItem.marketNotExist,
             RequirementItem.steamCookie,
             RequirementItem.inventoryBuffer,
-            RequirementItem.steamInventoryPublic,
             RequirementItem.orderCountBuffer,
             RequirementItem.tradeOfferBuffer,
             RequirementItem.waitingPayBuffer,
@@ -453,6 +456,8 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
               EventTrackerBuy.payPanelRecharge(page);
             }
             context.router.pushNamed(RouteName.myWallet);
+          } else if (anyChecker is MarketNotExistChecker) {
+            eventBusUtil.emit(MarketNotExistEvent(appAsset: asset));
           }
           return null;
         }
@@ -483,35 +488,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
           .getMarketApi()
           .payInfo(orderId: orderId);
       context.hideLoading();
-
       if (resp.data!.code != 0) {
-        /// 校验特殊错误类型
-        final checker = RequirementChecker.only(
-          items: [
-            RequirementItem.account,
-            RequirementItem.buy,
-            RequirementItem.marketNotExist,
-            RequirementItem.steamCookie,
-            RequirementItem.inventoryBuffer,
-            RequirementItem.steamInventoryPublic,
-            RequirementItem.orderCountBuffer,
-            RequirementItem.tradeOfferBuffer,
-            RequirementItem.waitingPayBuffer,
-          ],
-        );
-        final anyChecker = await checker.check(response: resp);
-        if (anyChecker != null) {
-          return null;
-        }
-
-        /// 其他错误默认弹窗
-        presentBuyFailDialog(
-          context,
-          onConfirm: () {
-            /// 关闭当前弹窗
-            AppDialog.dismiss(context);
-          },
-        );
         return null;
       }
       return resp.data!.data;

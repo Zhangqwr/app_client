@@ -122,7 +122,6 @@ class _WantCreationPropsState extends State<WantCreationProps> {
               /// 条件校验
               final checker = RequirementChecker.only(items: [
                 RequirementItem.account,
-                RequirementItem.steamTradeLink,
                 RequirementItem.accessoryWantBuffer,
                 RequirementItem.inventoryBuffer,
                 RequirementItem.balance,
