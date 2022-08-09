@@ -31,6 +31,7 @@ class ItemAppearance extends StatefulWidget {
 class _ItemAppearanceState extends State<ItemAppearance> {
   String? childIndexMarketHashName;
 
+  // St和普通对应的关联价格
   String? childIndexLowPrice;
 
   //  普通
@@ -82,24 +83,19 @@ class _ItemAppearanceState extends State<ItemAppearance> {
       switchingState = true;
     }
     childIndexMarketHashName = widget.marketHashName;
-    if (switchingState) {
-      for (var value in ordinary[1]) {
-        if (value.exterior == widget.exterior) {
-          childIndexLowPrice = value.lowPrice.toString();
-        }
-      }
-    } else if (!switchingState) {
-      for (var value in ordinary[0]) {
-        if (value.exterior == widget.exterior) {
-          childIndexLowPrice = value.lowPrice.toString();
-        }
-      }
-    }
+    updateChildIndexLowPrice();
   }
 
   @override
   void dispose() {
     super.dispose();
+  }
+
+  @override
+  void didUpdateWidget(covariant ItemAppearance oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    updateChildIndexLowPrice();
   }
 
   @override
@@ -138,11 +134,11 @@ class _ItemAppearanceState extends State<ItemAppearance> {
                   if (currentSelectValue != null) {
                     EventTrackerSelling.clickMallSellingExteriorFilter(
                         currentSelectValue.categoryExterior);
-                    childIndexLowPrice = currentSelectValue.lowPrice.toString();
                     childIndexMarketHashName =
                         currentSelectValue.marketHashName.toString();
                     widget.callBack(childIndexMarketHashName);
                     switchingState = !switchingState;
+                    updateChildIndexLowPrice();
                     setState(() {});
                   }
                 },
@@ -183,16 +179,6 @@ class _ItemAppearanceState extends State<ItemAppearance> {
                           priceSize: 22.0,
                           color: Color(0xFF999999),
                           fontWeight: fontWeightRegular),
-                      // Text(
-                      //   childIndexLowPrice
-                      //       .toString()
-                      //       .insertSymbolAtStart(currency: widget.currency),
-                      //   style: const TextStyle(
-                      //     fontSize: 10,
-                      //     color: Color(0xFF999999),
-                      //     fontWeight: FontWeight.w400,
-                      //   ),
-                      // ),
                     ),
                   ],
                 ),
@@ -288,6 +274,23 @@ class _ItemAppearanceState extends State<ItemAppearance> {
       }
     } else {
       return false;
+    }
+  }
+
+  // 更新St和普通对应的关联价格
+  void updateChildIndexLowPrice() {
+    if (switchingState) {
+      for (var value in ordinary[0]) {
+        if (value.exterior == widget.exterior) {
+          childIndexLowPrice = value.lowPrice.toString();
+        }
+      }
+    } else if (!switchingState) {
+      for (var value in ordinary[1]) {
+        if (value.exterior == widget.exterior) {
+          childIndexLowPrice = value.lowPrice.toString();
+        }
+      }
     }
   }
 }
