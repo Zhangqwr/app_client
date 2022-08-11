@@ -26,6 +26,8 @@ class BindPhoneInputNumberPage extends StatefulWidget {
 class _BindPhoneInputNumberPageState extends State<BindPhoneInputNumberPage> {
   /// 国家代码(写死泰国)
   final String countryCode = "66";
+
+  String get countryCodeShow => "+" + countryCode;
   var legalInput = false;
 
   final _editingController = TextEditingController(text: '');
@@ -48,8 +50,8 @@ class _BindPhoneInputNumberPageState extends State<BindPhoneInputNumberPage> {
           children: [
             Text(
               defaultUserModel.user?.phoneNumber == null
-                  ? "为了及时通知您发货，请验证手机号"
-                  : "请验证您需要更换的手机号",
+                  ? S.current.bindPhoneDescribe
+                  : S.current.replaceBindPhoneDescribe,
               style: TextStyle(
                   color: AppColors.color333,
                   fontSize: 34.customFit,
@@ -57,7 +59,7 @@ class _BindPhoneInputNumberPageState extends State<BindPhoneInputNumberPage> {
             ),
             Gaps.vGap8,
             Text(
-              "您的手机号仅用于接受交易信息，CS2GO不会通过手机号向您索要Steam账号或者其他信息",
+              S.current.bindPhoneDescribeDetailed,
               style: TextStyle(
                 color: AppColors.color666,
                 fontSize: 24.customFit,
@@ -74,9 +76,9 @@ class _BindPhoneInputNumberPageState extends State<BindPhoneInputNumberPage> {
                 children: <Widget>[
                   SizedBox(
                     width: 53,
-                    child: const Center(
+                    child: Center(
                       child: Text(
-                        "+86",
+                        countryCodeShow,
                         style:
                             TextStyle(color: AppColors.color333, fontSize: 13),
                       ),
@@ -102,7 +104,7 @@ class _BindPhoneInputNumberPageState extends State<BindPhoneInputNumberPage> {
                       decoration: InputDecoration(
                           isCollapsed: true,
                           contentPadding: EdgeInsets.symmetric(vertical: 10),
-                          hintText: "请输入手机号",
+                          hintText: S.current.pleaseInputPhoneNumber,
                           hintStyle: const TextStyle(
                             color: AppColors.color999,
                           ),

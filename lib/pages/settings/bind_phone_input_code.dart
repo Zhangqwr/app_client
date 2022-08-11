@@ -58,7 +58,7 @@ class _BindPhoneInputCodePageState extends State<BindPhoneInputCodePage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              "请您输入短信验证码",
+              S.current.bindPhoneInputCodeDescribe,
               style: TextStyle(
                   color: AppColors.color333,
                   fontSize: 34.customFit,
@@ -66,7 +66,7 @@ class _BindPhoneInputCodePageState extends State<BindPhoneInputCodePage> {
             ),
             Gaps.vGap8,
             Text(
-              "您的手机号仅用于接受交易信息，CS2GO不会通过手机号向您索要Steam账号或者其他信息",
+              S.current.bindPhoneDescribeDetailed,
               style: TextStyle(
                 color: AppColors.color666,
                 fontSize: 24.customFit,
@@ -94,7 +94,7 @@ class _BindPhoneInputCodePageState extends State<BindPhoneInputCodePage> {
                         decoration: InputDecoration(
                             isCollapsed: true,
                             contentPadding: EdgeInsets.symmetric(vertical: 10),
-                            hintText: "请输入验证码",
+                            hintText: S.current.pleaseInputVerificationCode,
                             hintStyle: const TextStyle(
                               color: AppColors.color999,
                             ),
@@ -135,7 +135,7 @@ class _BindPhoneInputCodePageState extends State<BindPhoneInputCodePage> {
             if (codeError) ...[
               Gaps.vGap10,
               Text(
-                "验证码错误，请重新输入",
+                S.current.errorTipsVerificationCodePleaseInputAgain,
                 style: TextStyle(
                   color: AppColors.alarmRed,
                   fontSize: 26.customFit,

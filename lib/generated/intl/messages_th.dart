@@ -145,6 +145,12 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("หมายเลขบัตรธนาคาร"),
         "bankcardNumberError": MessageLookupByLibrary.simpleMessage(
             "รูปแบบหมายเลขบัตรธนาคารผิดพลาด"),
+        "bindPhoneDescribe": MessageLookupByLibrary.simpleMessage(
+            "โปรดยืนยันหมายเลขโทรศัพท์พื่อแจ้งให้คุณจัดส่งไอเทมทันเวลา"),
+        "bindPhoneDescribeDetailed": MessageLookupByLibrary.simpleMessage(
+            "หมายเลขโทรศัพท์ของคุณใช้เพื่อรับข้อมูลการทำธุรกรรมเท่านั้น CS2GO จะไม่ขอบัญชี Steam ของคุณหรือข้อมูลอื่น ๆ ผ่านหมายเลขโทรศัพท์ของคุณ"),
+        "bindPhoneInputCodeDescribe":
+            MessageLookupByLibrary.simpleMessage("กรุณากรอกรหัสยืนยันทาง SMS"),
         "bindPhoneNumber":
             MessageLookupByLibrary.simpleMessage("ผูกเบอร์มือถือ"),
         "bindPhoneNumberError":
@@ -287,6 +293,9 @@ class MessageLookup extends MessageLookupByLibrary {
             "ผู้ขายจะเริ่มข้อเสนอภายใน 12 ชั่วโมง และคุณต้องยืนยันการรับภายใน 12 ชั่วโมงหลังจากที่ผู้ขายเริ่มต้นข้อเสนอ โปรดตรวจสอบข้อความแจ้งเตือน"),
         "endWantingToolTips": m8,
         "error": m9,
+        "errorTipsVerificationCodePleaseInputAgain":
+            MessageLookupByLibrary.simpleMessage(
+                "รหัสยืนยันไม่ถูกต้อง โปรดป้อนอีกครั้ง"),
         "estimatePrice": MessageLookupByLibrary.simpleMessage("ประเมินราคา"),
         "estimatedUnfreezingBalance":
             MessageLookupByLibrary.simpleMessage("คาดว่าจะยกเลิกการตรึงยอด:"),
@@ -608,10 +617,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "pleaseGotoWalletCheck": MessageLookupByLibrary.simpleMessage(
             "กรุณาไปที่ 「กระเป๋าเงินของฉัน」 เพื่อดู"),
         "pleaseInputBankCardNumberWithLength": m11,
+        "pleaseInputPhoneNumber":
+            MessageLookupByLibrary.simpleMessage("กรุณากรอกหมายเลขโทรศัพท์"),
         "pleaseInputRealCodeVerification":
             MessageLookupByLibrary.simpleMessage("กรุณากรอกรหัส OTPที่ถูกต้อง"),
         "pleaseInputRealPhoneNumber": MessageLookupByLibrary.simpleMessage(
             "กรุณากรอกหมายเลขโทรศัพท์ที่ถูกต้อง"),
+        "pleaseInputVerificationCode":
+            MessageLookupByLibrary.simpleMessage("กรุณาใส่รหัสยืนยัน"),
         "pleaseInputWithdrawAmount":
             MessageLookupByLibrary.simpleMessage("กรุณากรอกจำนวนเงินที่ถอน"),
         "pleaseInputYour": m12,
@@ -680,6 +693,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("เวลาลงทะเบียน Steam："),
         "releaseWantSuc":
             MessageLookupByLibrary.simpleMessage("โพสต์ซื้อสำเร็จ"),
+        "replaceBindPhoneDescribe": MessageLookupByLibrary.simpleMessage(
+            "โปรดตรวจสอบหมายเลขโทรศัพท์ที่คุณต้องการเปลี่ยน"),
         "requestCancelled":
             MessageLookupByLibrary.simpleMessage("คำขอถูกยกเลิก"),
         "responseOffer":
@@ -1004,6 +1019,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("กฎกติกาของกิจกรรม"),
         "webAwardRecord":
             MessageLookupByLibrary.simpleMessage("บันทึกประวัติรางวัล"),
+        "webBannerShareIntroduceTitle":
+            MessageLookupByLibrary.simpleMessage("CS2GOฟังก์ชันใหม่"),
         "webBind": MessageLookupByLibrary.simpleMessage("ผูก"),
         "webCS2GOPlatform": MessageLookupByLibrary.simpleMessage(
             "CS2GO แพลตฟอร์มการซื้อขายสกิน Steam"),

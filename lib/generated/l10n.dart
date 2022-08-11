@@ -6439,6 +6439,86 @@ class S {
       args: [],
     );
   }
+
+  /// `CS2GO 新功能`
+  String get webBannerShareIntroduceTitle {
+    return Intl.message(
+      'CS2GO 新功能',
+      name: 'webBannerShareIntroduceTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `为了及时通知您发货，请验证手机号`
+  String get bindPhoneDescribe {
+    return Intl.message(
+      '为了及时通知您发货，请验证手机号',
+      name: 'bindPhoneDescribe',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请验证您需要更换的手机号`
+  String get replaceBindPhoneDescribe {
+    return Intl.message(
+      '请验证您需要更换的手机号',
+      name: 'replaceBindPhoneDescribe',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `您的手机号仅用于接受交易信息，CS2GO不会通过手机号向您索要Steam账号或者其他信息`
+  String get bindPhoneDescribeDetailed {
+    return Intl.message(
+      '您的手机号仅用于接受交易信息，CS2GO不会通过手机号向您索要Steam账号或者其他信息',
+      name: 'bindPhoneDescribeDetailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请输入手机号`
+  String get pleaseInputPhoneNumber {
+    return Intl.message(
+      '请输入手机号',
+      name: 'pleaseInputPhoneNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请您输入短信验证码`
+  String get bindPhoneInputCodeDescribe {
+    return Intl.message(
+      '请您输入短信验证码',
+      name: 'bindPhoneInputCodeDescribe',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请输入验证码`
+  String get pleaseInputVerificationCode {
+    return Intl.message(
+      '请输入验证码',
+      name: 'pleaseInputVerificationCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `验证码错误，请重新输入`
+  String get errorTipsVerificationCodePleaseInputAgain {
+    return Intl.message(
+      '验证码错误，请重新输入',
+      name: 'errorTipsVerificationCodePleaseInputAgain',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
