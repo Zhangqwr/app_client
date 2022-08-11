@@ -8,6 +8,7 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
@@ -31,6 +32,7 @@ class SystemSettingPage extends StatelessWidget {
             leading: const CustomBackButton(),
             centerTitle: true,
             title: Text(S.of(context).settingAccount),
+            elevation: 0.2,
           ),
           body: Column(children: <Widget>[
             Expanded(
@@ -73,6 +75,16 @@ class SystemSettingPage extends StatelessWidget {
                       context.hideLoading();
                     }),
                   Gaps.vGap8,
+                  // 手机号
+                  settingItemWidget(S.of(context).phoneNumber,
+                      user.showPhone(context), true, true, () {
+                    EventTrackerSetting.clickBindPhoneBtn(
+                        user.user?.phoneNumber != null);
+                    NavigatorUtils.push(
+                        context, BindPhoneInputNumberPageRoute());
+                  }),
+                  Gaps.vGap8,
+                  // 关于
                   settingItemWidget(S.of(context).settingAbout, '', true, true,
                       () {
                     NavigatorUtils.pushNamed(context, RouteName.about);

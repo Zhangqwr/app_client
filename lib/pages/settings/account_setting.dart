@@ -69,13 +69,6 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
           // NavigatorUtils.push(context, const ChangeNickNamePageRoute());
         }),
         // dividerWidget(),
-        // 手机号
-        // itemWidget(S.of(context).phoneNumber, user.showPhone(context), true,
-        //     () {
-        //   EventTrackerSetting.clickBindPhoneBtn(user.user?.phoneNumber != null);
-        //   NavigatorUtils.push(context, const BindPhonePageRoute());
-        // }),
-        // dividerWidget(),
         // itemWidget('密码修改', '', true),
         // dividerWidget(),
         // itemWidget('实名认证', _userModel.showIdCard,
