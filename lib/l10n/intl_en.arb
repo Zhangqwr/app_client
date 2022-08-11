@@ -637,5 +637,13 @@
   "balanceFrozen":"Frozen balance",
   "balanceFrozenDesc":"求购或账号违规冻结的余额，包含可提现和不可提现余额",
   "steamRegisterTimeUnavailable":"无法获取Steam注册时间 en",
-  "steamAccountNotMatch":"Steam账号不符，请重新验证 en"
+  "steamAccountNotMatch":"Steam账号不符，请重新验证 en",
+  "webBannerShareIntroduceTitle":"CS2GO 新功能",
+  "bindPhoneDescribe":"为了及时通知您发货，请验证手机号",
+  "replaceBindPhoneDescribe":"请验证您需要更换的手机号",
+  "bindPhoneDescribeDetailed":"您的手机号仅用于接受交易信息，CS2GO不会通过手机号向您索要Steam账号或者其他信息",
+  "pleaseInputPhoneNumber":"请输入手机号",
+  "bindPhoneInputCodeDescribe":"请您输入短信验证码",
+  "pleaseInputVerificationCode":"请输入验证码",
+  "errorTipsVerificationCodePleaseInputAgain":"验证码错误，请重新输入"
 }

@@ -637,5 +637,13 @@
   "balanceFrozen":"ตรึงยอดคงเหลือ",
   "balanceFrozenDesc":"ยอดเงินคงเหลือของคำขอซื้อหรือในบัญชีหากพบว่าบัญชีของคุณเข้าข่ายผิดกฎหมายหรือเงินในบัญชีไม่โปร่งใส ยอดเงินจะไม่สามารถถอนได้ทุกกรณี",
   "steamRegisterTimeUnavailable":"ไม่สามารถเข้าถึงวันที่สมัครบัญชีSteamได้",
-  "steamAccountNotMatch":"บัญชี Steam ไม่ตรงกัน โปรดยืนยันอีกครั้ง"
+  "steamAccountNotMatch":"บัญชี Steam ไม่ตรงกัน โปรดยืนยันอีกครั้ง",
+  "webBannerShareIntroduceTitle":"CS2GOฟังก์ชันใหม่",
+  "bindPhoneDescribe":"โปรดยืนยันหมายเลขโทรศัพท์พื่อแจ้งให้คุณจัดส่งไอเทมทันเวลา",
+  "replaceBindPhoneDescribe":"โปรดตรวจสอบหมายเลขโทรศัพท์ที่คุณต้องการเปลี่ยน",
+  "bindPhoneDescribeDetailed":"หมายเลขโทรศัพท์ของคุณใช้เพื่อรับข้อมูลการทำธุรกรรมเท่านั้น CS2GO จะไม่ขอบัญชี Steam ของคุณหรือข้อมูลอื่น ๆ ผ่านหมายเลขโทรศัพท์ของคุณ",
+  "pleaseInputPhoneNumber":"กรุณากรอกหมายเลขโทรศัพท์",
+  "bindPhoneInputCodeDescribe":"กรุณากรอกรหัสยืนยันทาง SMS",
+  "pleaseInputVerificationCode":"กรุณาใส่รหัสยืนยัน",
+  "errorTipsVerificationCodePleaseInputAgain":"รหัสยืนยันไม่ถูกต้อง โปรดป้อนอีกครั้ง"
 }

@@ -4,7 +4,8 @@ import 'package:flutter/material.dart';
 
 // 自定义按钮组件(普通文字按钮)
 class BtnCustomWidget extends StatelessWidget {
-  final Color? backgroundColor;
+  final Color? backgroundColor; // 默认背景色
+  final Color? disableColor; // 不可用时的背景色
   final EdgeInsetsGeometry? padding;
   final double? minWidth;
   final double? minHeight;
@@ -12,6 +13,7 @@ class BtnCustomWidget extends StatelessWidget {
   final VoidCallback? onPressed; // 如果为空，相当于按钮的禁用状态
   final String title;
   final Color? titleColor;
+  final Color? titleDisableColor;
   final double? titleSize;
   final FontWeight? titleFontWeight;
   final double radius;
@@ -32,7 +34,9 @@ class BtnCustomWidget extends StatelessWidget {
       this.titleFontWeight,
       this.radius = 3,
       this.borderColor = Colors.transparent,
-      this.borderWidth = 1})
+      this.borderWidth = 1,
+      this.disableColor,
+      this.titleDisableColor})
       : super(key: key);
 
   // 默认按钮背景（主题色渐变）
@@ -50,7 +54,16 @@ class BtnCustomWidget extends StatelessWidget {
     if (onPressed != null) {
       return backgroundColor;
     } else {
-      return AppColors.disableColor;
+      return disableColor ?? AppColors.disableColor;
+    }
+  }
+
+  // 展示的文字颜色
+  Color? get showTitleColor {
+    if (onPressed != null) {
+      return titleColor;
+    } else {
+      return titleDisableColor ?? AppColors.color999;
     }
   }
 
@@ -77,7 +90,7 @@ class BtnCustomWidget extends StatelessWidget {
             title,
             style: TextStyle(
               fontSize: titleSize,
-              color: onPressed != null ? titleColor : AppColors.color999,
+              color: showTitleColor,
               fontWeight: titleFontWeight,
               decoration: TextDecoration.none,
             ),

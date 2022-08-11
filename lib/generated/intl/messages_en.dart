@@ -130,6 +130,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "bankCardNumber": MessageLookupByLibrary.simpleMessage("银行卡号"),
         "bankcardNumberError":
             MessageLookupByLibrary.simpleMessage("card number error"),
+        "bindPhoneDescribe":
+            MessageLookupByLibrary.simpleMessage("为了及时通知您发货，请验证手机号"),
+        "bindPhoneDescribeDetailed": MessageLookupByLibrary.simpleMessage(
+            "您的手机号仅用于接受交易信息，CS2GO不会通过手机号向您索要Steam账号或者其他信息"),
+        "bindPhoneInputCodeDescribe":
+            MessageLookupByLibrary.simpleMessage("请您输入短信验证码"),
         "bindPhoneNumber": MessageLookupByLibrary.simpleMessage("绑定手机号en"),
         "bindPhoneNumberError":
             MessageLookupByLibrary.simpleMessage("绑定手机号失败en"),
@@ -252,6 +258,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "卖家将在 12 小时内发起报价，您需要在卖家发起报价后 12 小时内确认收货，请留意消息通知。en"),
         "endWantingToolTips": m8,
         "error": m9,
+        "errorTipsVerificationCodePleaseInputAgain":
+            MessageLookupByLibrary.simpleMessage("验证码错误，请重新输入"),
         "estimatePrice": MessageLookupByLibrary.simpleMessage("values"),
         "estimatedUnfreezingBalance":
             MessageLookupByLibrary.simpleMessage("预计解冻余额：en"),
@@ -530,10 +538,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "pleaseGotoWalletCheck":
             MessageLookupByLibrary.simpleMessage("请前往「我的钱包」查看"),
         "pleaseInputBankCardNumberWithLength": m11,
+        "pleaseInputPhoneNumber":
+            MessageLookupByLibrary.simpleMessage("请输入手机号"),
         "pleaseInputRealCodeVerification": MessageLookupByLibrary.simpleMessage(
             "Please type in correct verification code"),
         "pleaseInputRealPhoneNumber": MessageLookupByLibrary.simpleMessage(
             "Please type in correct phone number"),
+        "pleaseInputVerificationCode":
+            MessageLookupByLibrary.simpleMessage("请输入验证码"),
         "pleaseInputWithdrawAmount": MessageLookupByLibrary.simpleMessage(
             "please type in money to withdraw"),
         "pleaseInputYour": m12,
@@ -588,6 +600,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "registrationTimeSteam":
             MessageLookupByLibrary.simpleMessage("Steam注册时间：en"),
         "releaseWantSuc": MessageLookupByLibrary.simpleMessage("发布求购成功en"),
+        "replaceBindPhoneDescribe":
+            MessageLookupByLibrary.simpleMessage("请验证您需要更换的手机号"),
         "requestCancelled":
             MessageLookupByLibrary.simpleMessage("Request cancelled"),
         "responseOffer": MessageLookupByLibrary.simpleMessage("Response Offer"),
@@ -860,6 +874,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("3.每邀请一个用户额外获得一次抽奖机会"),
         "webActivityRules": MessageLookupByLibrary.simpleMessage("活动规则"),
         "webAwardRecord": MessageLookupByLibrary.simpleMessage("中奖记录"),
+        "webBannerShareIntroduceTitle":
+            MessageLookupByLibrary.simpleMessage("CS2GO 新功能"),
         "webBind": MessageLookupByLibrary.simpleMessage("绑定"),
         "webCS2GOPlatform":
             MessageLookupByLibrary.simpleMessage("CS2GO Steam饰品交易平台 en"),

@@ -159,6 +159,7 @@ class _CustomInputState extends State<CustomInput> {
             // 默认键盘类型
             inputFormatters: widget.inputFormatters ?? dyFormatters(),
             decoration: InputDecoration(
+              isCollapsed: true,
               hintText: widget.hintText ?? '',
               hintStyle: TextStyle(
                 fontSize: baseTextSize,

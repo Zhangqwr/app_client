@@ -129,7 +129,9 @@ class RouteName {
   static const String settingPushPage = '/setting/push';
 
   /// 绑定手机号
-  static const String bindPhone = '/setting/bind_phone';
+  static const String bindPhone = '/setting/bind_phone'; // 准备弃用
+  static const String bindPhoneInputNumber = '/setting/bind_phone_input_number';
+  static const String bindPhoneInputCode = '/setting/bind_phone_input_code';
 
   /// 帮助中心
   // static const String helpCenter = '/help';
