@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:badges/badges.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
@@ -46,12 +47,15 @@ class MenuMeta {
 
   // 需要特殊处理的菜单，需要标识
   final MenuSpecialMeta? specialMeta;
+  // 未读数
+  final String? badgeText;
 
   MenuMeta({
     required this.name,
     required this.icon,
     this.command,
     this.specialMeta,
+    this.badgeText,
   });
 }
 
@@ -77,12 +81,19 @@ class Myself extends StatefulWidget {
 class _MyselfState extends State<Myself> {
   late List<MenuGroup> groupMenus = [
     // 我的购买
+    // 角标数：
+    // 购买订单：待支付、待发起报价、待回应报价（求购）
+    // 我的求购：无
+    // 待收货：全部
+    // 出售订单：待当前用户发货
+    // 待发货：全部
     MenuGroup(
         name: S.of(context).mineMenuSectionTitleMyBuy,
         columnNumber: 4,
         items: [
           MenuMeta(
             name: S.of(context).mineMenuItemTitleBuyOrder,
+            badgeText:0.toString(),
             icon: Assets.images.my.iconMenuBuyOrder,
             command: (BuildContext context) {
               context.router.pushNamed(BuyOrderPage.routeName);
@@ -90,6 +101,7 @@ class _MyselfState extends State<Myself> {
           ),
           MenuMeta(
             name: S.of(context).mineMenuItemTitleMyWant,
+            badgeText:1.toString(),
             icon: Assets.images.my.iconMenuMineWant,
             command: (BuildContext context) {
               final route =
@@ -99,6 +111,7 @@ class _MyselfState extends State<Myself> {
           ),
           MenuMeta(
             name: S.of(context).mineMenuItemTitleWaitReceive,
+            badgeText:0.toString(),
             icon: Assets.images.my.iconMenuWaitReceive,
             command: (BuildContext context) {
               context.router.pushNamed(BuyOrderWaitingReceivePage.routeName);
@@ -112,6 +125,7 @@ class _MyselfState extends State<Myself> {
         items: [
           MenuMeta(
             name: S.of(context).mineMenuItemTitleSellingOrder,
+            badgeText:0.toString(),
             icon: Assets.images.my.iconMenuSellOrder,
             command: (BuildContext context) {
               context.router.pushNamed(SellOrderPage.routeName);
@@ -119,6 +133,7 @@ class _MyselfState extends State<Myself> {
           ),
           MenuMeta(
             name: S.of(context).mineMenuItemTitleWaitSend,
+            badgeText:0.toString(),
             icon: Assets.images.my.iconMenuWaitSend,
             command: (BuildContext context) {
               context.router.pushNamed(SellOrderWaitingDeliverPage.routeName);
@@ -556,15 +571,35 @@ class _MyselfState extends State<Myself> {
   /// 创建单个菜单入口视图
   Widget buildMenuItemWidget(MenuMeta menu, {required BuildContext context}) {
     final realMenu = transformMenuMeta(menu);
+    bool showBadge =  realMenu.badgeText!=null && realMenu.badgeText!="" && realMenu.badgeText!="0";
     return CustomGestureDetector(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
-          Image(
-            image: realMenu.icon.toImageProvider,
-          ),
-          const SizedBox(
-            height: Dimens.gap8,
+          IconButton(
+            padding: EdgeInsets.zero,
+            onPressed: () {
+              if (realMenu.command != null) {
+                realMenu.command!(context);
+              }
+            },
+            icon: Badge(
+              showBadge: showBadge,
+              toAnimate: false,
+              shape: BadgeShape.circle,
+              position: BadgePosition.topEnd(top: -12, end: -5),
+              elevation: 0,
+              // position: BadgePosition.topEnd(top: -12, end: -20),
+              padding: const EdgeInsets.all(3),
+              badgeContent: Text(
+                realMenu.badgeText??"",
+                style: TextStyle(
+                    color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold),
+              ),
+              child: Image(
+                image: realMenu.icon.toImageProvider,
+              ),
+            ),
           ),
           Text(
             realMenu.name,
@@ -575,11 +610,6 @@ class _MyselfState extends State<Myself> {
           )
         ],
       ),
-      onTap: () {
-        if (realMenu.command != null) {
-          realMenu.command!(context);
-        }
-      },
     );
   }
 }
