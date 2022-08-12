@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
@@ -14,6 +15,7 @@ import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/utils.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
+import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -159,14 +161,14 @@ class _BindPhoneInputCodePageState extends State<BindPhoneInputCodePage> {
   /// 绑定手机号
   void bindPhoneMethod() async {
     context.showLoading();
-    bool rs = await bindPhone(
+    final result = await bindPhone(
         widget.phoneNumber, _editingController.text, widget.countryCode);
     context.hideLoading();
-    EventTrackerSetting.clickBindPhoneConfirmBtn(rs);
-    if (rs) {
+    EventTrackerSetting.clickBindPhoneConfirmBtn(result);
+    if (result) {
       defaultUserModel.refreshUserInfo();
-      NavigatorUtils.popUntilRouteWithRoute(
-          context, SystemSettingPageRoute.name);
+      // 通知前页面，任务完成，全部返回
+      context.router.pop(DialogPopValueOk());
     }
   }
 

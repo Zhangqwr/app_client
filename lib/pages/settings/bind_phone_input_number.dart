@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
@@ -11,6 +12,7 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/utils.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
+import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -156,9 +158,16 @@ class _BindPhoneInputNumberPageState extends State<BindPhoneInputNumberPage> {
     context.hideLoading();
     if (result == true) {
       NavigatorUtils.push(
-          context,
-          BindPhoneInputCodePageRoute(
-              countryCode: countryCode, phoneNumber: _editingController.text));
+              context,
+              BindPhoneInputCodePageRoute(
+                  countryCode: countryCode,
+                  phoneNumber: _editingController.text))
+          .then((value) {
+        // 如果任务完成，全部返回
+        if (value is DialogPopValueOk) {
+          context.router.pop();
+        }
+      });
     }
   }
 }
