@@ -214,11 +214,13 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
               }
             }
           }else{
+            context.showLoading();
             // 如果没有缓存二维码，请求二维码并进行缓存
             String? qrcode = await NavigatorUtils.pushTransparentPage<String>(
                 context: context,
                 page: InvisiblePaySolutionWebViewPage(url));
             if (qrcode == null || qrcode.isEmpty || qrcode == "failed") {
+              context.hideLoading();
               return false;
             }
             qrcode = qrcode.replaceAll("\"", "");
