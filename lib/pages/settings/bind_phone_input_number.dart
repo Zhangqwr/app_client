@@ -121,11 +121,11 @@ class _BindPhoneInputNumberPageState extends State<BindPhoneInputNumberPage> {
                         // });
                       },
                       maxLines: 1,
-                      inputFormatters: [LengthLimitingTextInputFormatter(11)],
+                      inputFormatters: [LengthLimitingTextInputFormatter(10)],
                       onChanged: (textValue) {
                         setState(() {
-                          legalInput =
-                              textValue.isNotEmpty && textValue.length >= 11;
+                          legalInput = textValue.isNotEmpty &&
+                              textValue.length >= 10; // 泰国手机号10位
                         });
                       },
                       controller: _editingController,

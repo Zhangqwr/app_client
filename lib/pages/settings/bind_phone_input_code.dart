@@ -173,7 +173,7 @@ class _BindPhoneInputCodePageState extends State<BindPhoneInputCodePage> {
   Future<bool> bindPhone(
       String? phone, String? code, String countryCode) async {
     // TODO: 国际化验证标准
-    if (phone == null || phone.length < 11) {
+    if (phone == null || phone.length < 10) {
       toastInfo(S.current.pleaseInputRealPhoneNumber);
       return false;
     }
@@ -210,8 +210,8 @@ class _BindPhoneInputCodePageState extends State<BindPhoneInputCodePage> {
 
   /// 重新发送验证码
   Future<bool> sendPhoneCode() async {
-    final result =
-        await sendVerifyCodeByBindPhone(countryCode: "", phoneNumber: "");
+    final result = await sendVerifyCodeByBindPhone(
+        countryCode: widget.countryCode, phoneNumber: widget.phoneNumber);
     return result;
   }
 }

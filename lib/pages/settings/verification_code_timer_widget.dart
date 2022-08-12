@@ -76,10 +76,13 @@ class _VerificationCodeTimerWidgetState
     if (_countdownTime == 0) {
       // 回调等待验证码发送成功
       if (widget.callbackMethod != null) {
-        await widget.callbackMethod!();
+        final result = await widget.callbackMethod!();
+
+        // 开始新的倒计时
+        if (result == true) {
+          startCountdown();
+        }
       }
-      // 开始新的倒计时
-      startCountdown();
     }
   }
 
