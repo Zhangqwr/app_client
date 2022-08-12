@@ -71,7 +71,7 @@ class Header extends StatelessWidget {
         );
     return Counter(
       id: order.orderId,
-      seconds: 10,
+      seconds: order.expireSeconds.toInt(),
       onExpired: onExpired,
       builder: (context, second) {
         if (second == null) {
