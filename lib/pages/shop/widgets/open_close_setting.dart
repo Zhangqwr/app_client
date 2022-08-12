@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
@@ -6,13 +7,14 @@ import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/shop/widgets/custom_cupertino_switch.dart';
+import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
+import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:cs2go_app/widgets/toast.dart';
-
 // import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -106,9 +108,12 @@ class _OpenCloseSettingState extends State<OpenCloseSetting> {
           ..concat([
             SteamCompositeChecker(),
           ]);
-        final any = await checker.check(response: response);
-        if (any != null) {
-          any.process(context);
+        final anyChecker = await checker.check(response: response);
+        if (anyChecker != null) {
+          final ret = await anyChecker.process(context);
+          if (anyChecker is SteamCookieChecker && ret is DialogPopValueOk) {
+            context.router.pushNamed(RouteName.steamUpdateCookie);
+          }
           return;
         }
 

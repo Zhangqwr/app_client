@@ -14,6 +14,7 @@ import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/browser/invisible_paysolution_webview_page.dart';
+import 'package:cs2go_app/pages/browser/steam_info_page_result.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
 import 'package:cs2go_app/pages/order/order_service.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -32,6 +33,7 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:ffcache/ffcache.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
@@ -238,7 +240,16 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
         );
         final anyChecker = await checker.check(response: e);
         if (anyChecker != null) {
-          await anyChecker.process(context);
+          final ret = await anyChecker.process(context);
+
+          /// 更新cookie成功后自动再次报价
+          if (anyChecker is SteamCookieChecker && ret is DialogPopValueOk) {
+            final updated = await context.router
+                .pushNamed<SteamInfoPageResult>(RouteName.steamUpdateCookie);
+            if (updated is SteamInfoPageSuccessResult) {
+              return sendTradeOfferForOrder(orderId);
+            }
+          }
           return false;
         }
       }
@@ -388,10 +399,13 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
         );
         final anyChecker = await checker.check(response: resp);
         if (anyChecker != null) {
+          final ret = await anyChecker.process(context);
           if (anyChecker is MarketNotExistChecker) {
             eventBusUtil.emit(MarketNotExistEvent(appAsset: asset));
           }
-          anyChecker.process(context);
+          if (anyChecker is SteamCookieChecker && ret is DialogPopValueOk) {
+            context.router.pushNamed(RouteName.steamUpdateCookie);
+          }
           return null;
         }
 
@@ -461,6 +475,9 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             context.router.pushNamed(RouteName.myWallet);
           } else if (anyChecker is MarketNotExistChecker) {
             eventBusUtil.emit(MarketNotExistEvent(appAsset: asset));
+          } else if (anyChecker is SteamCookieChecker &&
+              ret is DialogPopValueOk) {
+            context.router.pushNamed(RouteName.steamUpdateCookie);
           }
           return null;
         }

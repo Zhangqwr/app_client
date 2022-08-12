@@ -1,6 +1,4 @@
-import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:flutter/cupertino.dart';
@@ -21,9 +19,8 @@ Future<DialogPopValue?> presentSteamCookieInvalidDialog(BuildContext context,
       AppDialogAction.confirm(
         title: S.current.goLogin,
         onTap: () {
-          Navigator.pop(context);
-          // SteamUtils.gotoSteamLogin(context);
-          context.router.pushNamed(RouteName.steamUpdateCookie);
+          Navigator.pop(context, DialogPopValueOk());
+          // context.router.pushNamed(RouteName.steamUpdateCookie);
         },
       ),
     ],

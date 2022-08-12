@@ -11,7 +11,7 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
-/// 让用户登录steam，更新其登陆cookie页面
+/// 让用户登录steam，更新其登陆cookie页面。pop时会携带 SteamInfoPageResult
 class SteamCookieUpdatePage extends StatefulWidget {
   const SteamCookieUpdatePage({
     Key? key,
