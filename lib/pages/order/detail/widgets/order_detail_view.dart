@@ -103,7 +103,12 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
             Expanded(
               child: ListView(
                 children: [
-                  Header(order: order),
+                  Header(
+                    order: order,
+                    onExpired: () {
+                      _reloadOrder();
+                    },
+                  ),
                   if (order.isSeller)
                     JoinSteamTime(
                       isBuyer: false,

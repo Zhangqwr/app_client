@@ -1,15 +1,23 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/packages/counter/src/counter.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/pages/order/order_fail_reason.dart';
-import 'package:cs2go_app/utils/date.dart';
+import 'package:cs2go_app/utils/int_format.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
+typedef OrderTimerExpired = void Function();
+
 class Header extends StatelessWidget {
-  const Header({Key? key, required this.order}) : super(key: key);
+  const Header({
+    Key? key,
+    required this.order,
+    this.onExpired,
+  }) : super(key: key);
   final Order order;
+  final OrderTimerExpired? onExpired;
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +27,6 @@ class Header extends StatelessWidget {
   Widget _buildMainContent(BuildContext context) {
     return Container(
       color: AppColors.darkBackground,
-      height: 83,
       padding: const EdgeInsets.symmetric(
         horizontal: Dimens.screenPadding,
         vertical: Dimens.gap22,
@@ -29,8 +36,7 @@ class Header extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           /// 需要提示时间的，提示
-          if (order.isTimeLimited && order.expireTime != null)
-            _buildCounter(context, order.expireTime!),
+          if (order.isTimeLimited) _buildCounter(context, order),
 
           /// 失败了直接提示
           if (order.isFailed) ...[
@@ -55,14 +61,27 @@ class Header extends StatelessWidget {
   }
 
   /// 倒计时
-  Widget _buildCounter(BuildContext context, DateTime deadline) {
-    return Text(
-      '${S.of(context).expiresTime}${deadline.formattedByYYYYMMDDHHMMSS}',
-      style: const TextStyle(
-        fontSize: 16,
-        color: Colors.white,
-        fontWeight: FontWeight.w600,
-      ),
+  Widget _buildCounter(BuildContext context, Order order) {
+    final builder = (String text) => Text(
+          '$text',
+          style: const TextStyle(
+            fontSize: 16,
+            color: Colors.white,
+          ),
+        );
+    return Counter(
+      id: order.orderId,
+      seconds: 10,
+      onExpired: onExpired,
+      builder: (context, second) {
+        if (second == null) {
+          return builder("--:--:--");
+        }
+        if (second < 0) {
+          return builder('已超时');
+        }
+        return builder(second.counterFormatted);
+      },
     );
   }
 
@@ -93,7 +112,8 @@ class Header extends StatelessWidget {
       reason ?? '',
       style: const TextStyle(
         color: Colors.white,
-        fontSize: 11,
+        fontSize: 16,
+        fontWeight: FontWeight.w600,
       ),
     );
   }
