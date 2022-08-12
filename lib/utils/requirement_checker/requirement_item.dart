@@ -72,4 +72,7 @@ enum RequirementItem {
 
   /// 求购不存在
   wantNotExist,
+
+  /// 是否绑定手机号
+  phoneBinding,
 }

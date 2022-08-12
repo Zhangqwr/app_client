@@ -522,6 +522,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     }
     final checker = RequirementChecker.only(items: [
       RequirementItem.account,
+      RequirementItem.phoneBinding,
       RequirementItem.shopSellingBuffer,
       RequirementItem.shop,
       RequirementItem.steamAllInfo,
