@@ -28,6 +28,7 @@ import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
+import '../../../browser/invisible_paysolution_webview_page.dart';
 import 'header.dart';
 import 'order_accessory.dart';
 
@@ -213,6 +214,25 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
                 }
               }
             }
+          } else {
+            context.showLoading();
+            // 如果没有缓存二维码，请求二维码并进行缓存
+            String? qrcode = await NavigatorUtils.pushTransparentPage<String>(
+                context: context, page: InvisiblePaySolutionWebViewPage(url));
+            if (qrcode == null || qrcode.isEmpty || qrcode == "failed") {
+              context.hideLoading();
+              return false;
+            }
+            qrcode = qrcode.replaceAll("\"", "");
+            String orderId = url
+                .replaceAll("https://pay.sn/cs2go/", "")
+                .split("/")[1]
+                .split("%2C")[0];
+            final cache = FFCache(name: 'pay_code');
+            await cache.init();
+            await cache.setStringWithTimeout(
+                orderId, qrcode, Duration(minutes: 15));
+            _payOrder(order);
           }
         }
         break;
