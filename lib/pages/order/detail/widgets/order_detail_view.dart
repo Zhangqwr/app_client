@@ -173,6 +173,7 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
     context.showLoading();
     switch (order.payType) {
       case 4:
+
         /// 请求支付信息
         String url = "";
         final ret = await getPayInfo(order.orderId);
@@ -213,12 +214,11 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
                 }
               }
             }
-          }else{
+          } else {
             context.showLoading();
             // 如果没有缓存二维码，请求二维码并进行缓存
             String? qrcode = await NavigatorUtils.pushTransparentPage<String>(
-                context: context,
-                page: InvisiblePaySolutionWebViewPage(url));
+                context: context, page: InvisiblePaySolutionWebViewPage(url));
             if (qrcode == null || qrcode.isEmpty || qrcode == "failed") {
               context.hideLoading();
               return false;

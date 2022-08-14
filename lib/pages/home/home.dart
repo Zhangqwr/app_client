@@ -398,7 +398,7 @@ class _HomePageState extends State<HomePage>
     ];
   }
 
-// 获取附加信息
+  // 获取附加信息
   Future<void> getAdditionalData() async {
     await Future.wait([getSwiperList(), getRecentOrders()]).then((value) {
       try {
