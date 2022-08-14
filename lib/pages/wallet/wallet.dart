@@ -431,6 +431,8 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                       }
                       break;
                     case "callPaySolutionTrueMoney":
+                      toastInfo("开发中");
+                      return;
                       context.showLoading();
                       // 1.显示手机号输入框
                       // 2.发起

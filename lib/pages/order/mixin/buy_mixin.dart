@@ -309,6 +309,9 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             ));
         final success = payRet != null && (payRet as String).isNotEmpty;
         return success;
+      case "callPaySolutionTrueMoney":
+        toastInfo("开发中");
+        return false;
     }
     return false;
   }
