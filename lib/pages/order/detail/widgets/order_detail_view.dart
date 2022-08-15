@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/dialogs/dqf_buy_success_dialog.dart';
+import 'package:cs2go_app/dialogs/send_trade_offer_success_dialog.dart';
 import 'package:cs2go_app/events/buy_success_event.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/object.dart';
@@ -20,6 +21,7 @@ import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
+import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/safe_area_bottom_single_button.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -250,7 +252,17 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
 
   /// 待发报价的需要发报价
   _deliverOrder(Order order) async {
-    await sendTradeOfferForOrder(order.orderId);
+    final ret = await sendTradeOfferForOrder(order.orderId);
+    if (ret == true) {
+      presentSendOfferSuccessDialog(
+        context,
+        enableConfirm: false,
+        onCancel: () {
+          /// 关闭当前弹窗
+          AppDialog.dismiss(context, true);
+        },
+      );
+    }
 
     /// 发送报价之后，不管结果如何都刷新一次订单信息
     _reloadOrder();
