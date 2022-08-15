@@ -111,6 +111,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
   @override
   void initState() {
     super.initState();
+    defaultUserModel.refreshUserInfo();
   }
 
   @override
@@ -488,13 +489,13 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
 
   @override
   Widget build(BuildContext context) {
-    final model = context.read<UserModel>();
-
     return Scaffold(
       backgroundColor: Colors.white,
       key: scaffoldKey,
       appBar: widget.buildAppbar(context, S.current.mineMenuItemTitleSteamSet),
-      body: buildBody(context, model),
+      body: Consumer<UserModel>(builder: (context, model, child) {
+        return buildBody(context, model);
+      }),
     );
   }
 
