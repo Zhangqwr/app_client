@@ -60,13 +60,13 @@ class _SteamTradeOfferUpdatePageState extends State<SteamTradeOfferUpdatePage> {
 
   _onGuardReject() {
     context.router.pop<SteamInfoPageResult>(
-      SteamInfoPageFailResult(reason: StateError("401")),
+      SteamInfoPageFailResult(reason: StateError("404")),
     );
   }
 
   _onSteamIdCheckFail() {
     context.router.pop<SteamInfoPageResult>(
-      SteamInfoPageFailResult(reason: StateError("404")),
+      SteamInfoPageFailResult(reason: StateError("STEAM NOT MATCH")),
     );
   }
 
