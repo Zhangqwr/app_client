@@ -64,8 +64,7 @@ extension OrderExtension on Order {
   OrderType? get typeEnum => OrderTypeExtension.getByNum(type);
 
   /// 是否处于计时状态，超时后导致订单失败
-  bool get isTimeLimited =>
-      (isWaitingReceive || isWaitingSend) && expireSeconds > 0;
+  bool get isTimeLimited => expireSeconds > 0;
 
   /// 订单类型的文字描述
   String getTypeDescription() {
