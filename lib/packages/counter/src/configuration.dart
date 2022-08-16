@@ -18,6 +18,14 @@ class Configuration {
     return times - (now - _startTime!);
   }
 
+  /// 判断起始时间是否在给定的时间之前
+  bool startBeforeTime(int time) {
+    if (_startTime == null) {
+      return true;
+    }
+    return _startTime! < time;
+  }
+
   Configuration.fromJSON(Map<String, dynamic> json)
       : times = json["times"] as int,
         _startTime = json["_startTime"] as int?;
