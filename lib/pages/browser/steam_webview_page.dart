@@ -334,14 +334,14 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
         builder: (context, snapshot) {
           return WillPopScope(
             onWillPop: () async {
-              if (snapshot.hasData) {
-                final bool canGoBack = await snapshot.data!.canGoBack();
-                if (canGoBack) {
-                  // 网页可以返回时，优先返回上一页
-                  await snapshot.data!.goBack();
-                  return Future.value(false);
-                }
-              }
+              // if (snapshot.hasData) {
+              //   final bool canGoBack = await snapshot.data!.canGoBack();
+              //   if (canGoBack) {
+              //     // 网页可以返回时，点击返回
+              //     await snapshot.data!.goBack();
+              //     return Future.value(false);
+              //   }
+              // }
               return Future.value(true);
             },
             child: Scaffold(
