@@ -40,7 +40,7 @@ class _BindPhoneInputCodePageState extends State<BindPhoneInputCodePage> {
   final _editingController = TextEditingController(text: '');
 
   /// 验证码错误
-  bool codeError = false;
+  String? codeErrorMsg;
 
   @override
   Widget build(BuildContext context) {
@@ -117,7 +117,7 @@ class _BindPhoneInputCodePageState extends State<BindPhoneInputCodePage> {
                         inputFormatters: [LengthLimitingTextInputFormatter(6)],
                         onChanged: (textValue) {
                           setState(() {
-                            codeError = false;
+                            codeErrorMsg = null;
                             legalInput =
                                 textValue.isNotEmpty && textValue.length >= 6;
                           });
@@ -135,10 +135,10 @@ class _BindPhoneInputCodePageState extends State<BindPhoneInputCodePage> {
                 ],
               ),
             ),
-            if (codeError) ...[
+            if (codeErrorMsg != null) ...[
               Gaps.vGap10,
               Text(
-                S.current.errorTipsVerificationCodePleaseInputAgain,
+                codeErrorMsg ?? '',
                 style: TextStyle(
                   color: AppColors.alarmRed,
                   fontSize: 26.customFit,
@@ -202,7 +202,8 @@ class _BindPhoneInputCodePageState extends State<BindPhoneInputCodePage> {
         return true;
       } else {
         setState(() {
-          codeError = true;
+          codeErrorMsg = resp.data?.msg ??
+              S.current.errorTipsVerificationCodePleaseInputAgain;
         });
       }
     } catch (e) {
