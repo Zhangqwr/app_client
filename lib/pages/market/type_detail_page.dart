@@ -14,6 +14,7 @@ import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
+import 'package:cs2go_app/widgets/custom_app_bar/blank_app_bar.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/custom_preferred_size.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
@@ -99,53 +100,47 @@ class _TypeDetailPageState extends State<TypeDetailPage>
   Widget build(BuildContext context) {
     _searchBarHeight = navBarHeight(context);
     return Scaffold(
-        body: Column(
-      children: <Widget>[
-        Container(
-          color: AppColors.colorFFF,
-          padding: EdgeInsets.only(top: duPaddingTop(context)),
-          child: SearchWidget(
-            searchHeight: _searchBarHeight,
-            allowEditing: true,
-            controller: _textFieldController,
-            textInputAction: TextInputAction.done,
-            onValueChangedCallBack: (value) {
-              _searchByKeyWord();
-            },
-            onBtnClick: (value) {
-              Navigator.pop(context);
-            },
-            onSubmitted: (value) {
-              // _searchByKeyWord();
-            },
+        appBar: BlankAppBar(
+          context: context,
+          horizontalFull: true,
+          child: Container(
+            child: SearchWidget(
+              searchHeight: _searchBarHeight,
+              allowEditing: true,
+              controller: _textFieldController,
+              textInputAction: TextInputAction.done,
+              onValueChangedCallBack: (value) {
+                _searchByKeyWord();
+              },
+              onBtnClick: (value) {
+                Navigator.pop(context);
+              },
+              onSubmitted: (value) {
+                // _searchByKeyWord();
+              },
+            ),
           ),
         ),
-        FutureBuilder(
+        body: FutureBuilder(
           future: _calculation,
           builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
             if (snapshot.connectionState == ConnectionState.none ||
                 snapshot.connectionState == ConnectionState.waiting) {
-              return Expanded(
-                child: showPlaceholderLoading(context: context),
-              );
+              return showPlaceholderLoading(context: context);
             } else {
               if (snapshot.hasError) {
                 if (snapshot.error is ErrorCustomInit) {
                   final error = snapshot.error as ErrorCustomInit;
-                  return Expanded(
-                    child: showPlaceholderInvalidData(
-                        context: context, showText: error.message),
-                  );
+                  return showPlaceholderInvalidData(
+                      context: context, showText: error.message);
                 }
-                return Expanded(
-                  child: showPlaceholderError(
-                      context: context,
-                      onTap: () {
-                        setState(() {
-                          _calculation = _initPageData();
-                        });
-                      }),
-                );
+                return showPlaceholderError(
+                    context: context,
+                    onTap: () {
+                      setState(() {
+                        _calculation = _initPageData();
+                      });
+                    });
               } else {
                 // 计算顶部内容区域高度(如果内容没有初始化出来，不显示高度)
                 _allHeight = _filterModel.relationItems.isNotEmpty
@@ -158,8 +153,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
                   _allTabBarHeight += filterResultMenuHeight;
                 }
 
-                return Expanded(
-                    child: NestedScrollView(
+                return NestedScrollView(
                   headerSliverBuilder:
                       (BuildContext context, bool innerBoxIsScrolled) => [
                     SliverAppBar(
@@ -183,13 +177,11 @@ class _TypeDetailPageState extends State<TypeDetailPage>
                     ),
                   ],
                   body: _buildTabBarView(),
-                ));
+                );
               }
             }
           },
-        )
-      ],
-    ));
+        ));
   }
 
   Future<void> _initPageData() async {

@@ -26,11 +26,11 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/reconnective_mixin.dart';
-import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/todo_list/system_message_manager.dart';
 import 'package:cs2go_app/utils/widget_utils.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
+import 'package:cs2go_app/widgets/custom_app_bar/blank_app_bar.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/custom_refresh_header.dart';
 import 'package:cs2go_app/widgets/small_horn.dart';
@@ -220,7 +220,7 @@ class _HomePageState extends State<HomePage>
               return Column(
                 children: [
                   // 顶部搜索等组件
-                  ...buildHomeTopBar(),
+                  buildHomeTopBar(),
                   Expanded(
                     child: Stack(
                       children: [
@@ -372,30 +372,27 @@ class _HomePageState extends State<HomePage>
   }
 
   /// 创建导航位置组件
-  List<Widget> buildHomeTopBar() {
-    return [
-      SizedBox(
-        height: duPaddingTop(context),
-      ),
-      SizedBox(
-        height: navBarHeight(context),
-        child: Row(
-          children: [
-            Expanded(
-              child: SearchWidget(
-                controller: _controller,
-                inputBgColor: Colors.white,
-                onEditingClick: (value) {
-                  NavigatorUtils.push(context, SearchIndexPageRoute());
-                },
-              ),
+  Widget buildHomeTopBar() {
+    return BlankAppBar(
+      context: context,
+      backgroundColor: Colors.transparent,
+      horizontalFull: true,
+      child: Row(
+        children: [
+          Expanded(
+            child: SearchWidget(
+              controller: _controller,
+              inputBgColor: Colors.white,
+              onEditingClick: (value) {
+                NavigatorUtils.push(context, SearchIndexPageRoute());
+              },
             ),
-            // buildAppBarActionBtnOffer(context),
-            buildAppBarActionBtnMessage(context),
-          ],
-        ),
+          ),
+          // buildAppBarActionBtnOffer(context),
+          buildAppBarActionBtnMessage(context),
+        ],
       ),
-    ];
+    );
   }
 
   // 获取附加信息

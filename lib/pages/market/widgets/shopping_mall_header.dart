@@ -197,7 +197,7 @@ class ShoppingMallHeader extends SliverPersistentHeaderDelegate {
     return AppBar(
       backgroundColor: Colors.transparent,
       elevation: 0,
-      foregroundColor: Colors.black,
+      // foregroundColor: Colors.black,
       title: Opacity(opacity: opacity, child: Text(S.of(context).weaponMall)),
       centerTitle: true,
       leadingWidth:
