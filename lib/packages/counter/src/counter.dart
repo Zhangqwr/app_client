@@ -84,7 +84,9 @@ class _CounterState extends State<Counter> {
       controller.set(config, byKey: widget.id);
     }
     _configuration = config;
-    _setFuture(config.remaining());
+    setState(() {
+      _setFuture(config!.remaining());
+    });
     _startTimer();
   }
 
@@ -109,7 +111,7 @@ class _CounterState extends State<Counter> {
     return FutureBuilder<int>(
       future: _future,
       builder: (c, s) {
-        return widget.builder(context, s.data);
+        return widget.builder(c, s.data);
       },
     );
   }
