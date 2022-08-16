@@ -3,6 +3,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/packages/counter/src/counter.dart';
 import 'package:cs2go_app/utils/utils.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -19,8 +20,7 @@ class VerificationCodeTimerWidget extends StatefulWidget {
   /// 倒计时间隔
   final int interval;
 
-  /// 初始时间（从一个中特定的时间开始，直接开始倒计时）
-  final int? initialTime;
+  final String keyCounter;
 
   final VerificationCodeTimerCallback? callbackMethod;
 
@@ -28,8 +28,8 @@ class VerificationCodeTimerWidget extends StatefulWidget {
       {Key? key,
       this.timeMax = 60,
       this.interval = 1,
-      this.initialTime,
-      this.callbackMethod})
+      this.callbackMethod,
+      required this.keyCounter})
       : super(key: key);
 
   @override
@@ -39,100 +39,79 @@ class VerificationCodeTimerWidget extends StatefulWidget {
 
 class _VerificationCodeTimerWidgetState
     extends State<VerificationCodeTimerWidget> {
-  Timer? _timer;
+  /// 需要重新发送
+  bool needSendAgain = false;
 
-  /// 初始时间（从一个中特定的时间开始，直接开始倒计时）
-  int? _initialTime;
-
-  //倒计时数值
-  var _countdownTime = 0;
+  /// 倒计时组件关联的Key（重新发送，主动刷新需要用到）
+  GlobalKey _keyCounter = GlobalKey();
 
   @override
   initState() {
     super.initState();
-    _initialTime = widget.initialTime;
-    if (_initialTime != null && _initialTime! > 0) {
-      startCountdown();
-    }
-    _initialTime = null;
   }
 
   @override
   Widget build(BuildContext context) {
-    return BtnCustomWidget(
-      title: handleCodeAutoSizeText(),
-      titleColor: AppColors.primaryYellow,
-      titleSize: 26.customFit,
-      backgroundColor: Colors.transparent,
-      disableColor: Colors.transparent,
-      titleDisableColor: AppColors.color666,
-      onPressed: _timer == null ? btnPress : null,
+    return _buildCounter(context, widget.keyCounter);
+  }
+
+  /// 倒计时
+  Widget _buildCounter(BuildContext context, String id) {
+    final builder = (String text) => BtnCustomWidget(
+          title: text,
+          titleColor: AppColors.primaryYellow,
+          titleSize: 26.customFit,
+          backgroundColor: Colors.transparent,
+          disableColor: Colors.transparent,
+          titleDisableColor: AppColors.color666,
+          onPressed: needSendAgain == true ? btnPress : null,
+        );
+    return Counter(
+      key: _keyCounter,
+      id: id,
+      seconds: widget.timeMax,
+      onExpired: () {},
+      builder: (context, second) {
+        print(second);
+        if (second == null) {
+          return builder("");
+        }
+        if (second < 0) {
+          needSendAgain = true;
+          return builder('重新发送');
+        }
+        needSendAgain = false;
+        return builder("${second}s");
+      },
     );
   }
 
   /// 点击倒计时按钮
   void btnPress() async {
-    // 倒计时已结束
-    if (_countdownTime == 0) {
+    // 判断倒计时是否有效
+    final counterEffective =
+        await Counter.counterIsEffective(id: widget.keyCounter);
+    // 倒计时无效
+    if (counterEffective == false) {
       // 回调等待验证码发送成功
       if (widget.callbackMethod != null) {
         final result = await widget.callbackMethod!();
 
         // 开始新的倒计时
         if (result == true) {
-          startCountdown();
+          if (mounted) {
+            setState(() {
+              _keyCounter = GlobalKey();
+            });
+          }
         }
       }
-    }
-  }
-
-  /// 处理倒计时按钮显示的文案
-  String handleCodeAutoSizeText() {
-    if (_countdownTime > 0) {
-      return '$_countdownTime' + 's';
-    } else
-      return '重新发送';
-  }
-
-  call(timer) {
-    if (_countdownTime > 0) {
-      setState(() {
-        _countdownTime -= widget.interval;
-      });
-    }
-    if (_countdownTime <= 0) {
-      cancelTimer();
-    }
-  }
-
-  //倒计时方法
-  startCountdown() {
-    _countdownTime = _initialTime != null ? _initialTime! : widget.timeMax;
-    startTimer();
-    if (mounted) {
-      setState(() {});
-    }
-  }
-
-  void startTimer() {
-    if (_timer == null) {
-      _timer = Timer.periodic(Duration(seconds: widget.interval), call);
-    }
-  }
-
-  void cancelTimer({bool? noUpdate}) {
-    print("定时器取消了");
-    _timer?.cancel();
-    _timer = null;
-    if (noUpdate != true) {
-      setState(() {});
     }
   }
 
   @override
   void dispose() {
     super.dispose();
-    cancelTimer(noUpdate: true);
   }
 }
 
@@ -143,14 +122,6 @@ Future<bool> sendVerifyCodeByBindPhone(
     {required String countryCode, required String phoneNumber}) async {
   /// 1：绑定手机号；2：换绑手机；
   int sendType = defaultUserModel.user?.phoneNumber == null ? 1 : 2;
-  // try {
-  //   Response<PackBool> resp = await api.bindPhone(
-  //     verifyCodeCheckReq: VerifyCodeCheckReq((b) => b
-  //       ..sendType = sendType
-  //       ..countryPrefix = countryCode
-  //       ..phoneNumber = phone
-  //       ..verifyCode = code),
-  //   );
   try {
     final instance = BaseNetWork.instance.openapi.getLoginApi();
     var result = await instance.sendVerifyCode(

@@ -34,6 +34,22 @@ class Counter extends StatefulWidget {
 
   @override
   State<Counter> createState() => _CounterState();
+
+  /// 计时器是否正在计时
+  /// id 计时器绑定的id
+  /// 返回值 true表示正常计时，false表示计时已失效，需要重新计时
+  static Future<bool> counterIsEffective({required String id}) async {
+    await controller.ready();
+    final remain = await controller.get(id)?.remaining();
+    if (remain != null) {
+      if (remain >= 0) {
+        return true;
+      } else {
+        controller.remove(id);
+      }
+    }
+    return false;
+  }
 }
 
 class _CounterState extends State<Counter> {
@@ -44,6 +60,7 @@ class _CounterState extends State<Counter> {
   Configuration? _configuration;
 
   Future<int>? _future;
+
   _setFuture(Future<int>? future) {
     _future = future;
     _future?.then((value) {
