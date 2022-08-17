@@ -482,14 +482,13 @@
   "webSendWelfare":"โปรโมชั่นแรง!! ของแถมเพียบ!!",
   "webAwardRecord":"บันทึกประวัติรางวัล",
   "webLottery":"จับฉลาก",
-  "webYourInviteCode":"รหัสเชิญของคุณ：{code}",
   "webInviteFriendGetLotteryTime":"ชวนเพื่อน  ได้โอกาสจับฉลากเพิ่ม",
   "webThankYouForYourPatronage":"ขอบคุณที่เข้าร่วม",
   "webLotteryTimes":"จำนวนที่เหลือ",
   "webYourTotalLotteryTimes":"คุณได้รับโอกาสจับฉลาก {number} ครั้ง",
   "webInputInviteCodeGetOneTime":"กรอกรหัสเชิญ คุณและเพื่อน ๆ จะได้รับโอกาสเพิ่มอีกครั้ง",
   "webBind":"ผูก",
-  "webActivityRules":"กฎกติกาของกิจกรรม",
+  "webActivityRules":"เงื่อนไขกิจกรรม",
   "webGetItNow":"รับทันที",
   "webReceiveFailed":"รับไม่สำเร็จ",
   "webReceiveSuccess":"ได้รับเรียบร้อยแล้ว",
@@ -645,5 +644,6 @@
   "pleaseInputPhoneNumber":"กรุณากรอกหมายเลขโทรศัพท์",
   "bindPhoneInputCodeDescribe":"กรุณากรอกรหัสยืนยันทาง SMS",
   "pleaseInputVerificationCode":"กรุณาใส่รหัสยืนยัน",
-  "errorTipsVerificationCodePleaseInputAgain":"รหัสยืนยันไม่ถูกต้อง โปรดป้อนอีกครั้ง"
+  "errorTipsVerificationCodePleaseInputAgain":"รหัสยืนยันไม่ถูกต้อง โปรดป้อนอีกครั้ง",
+  "inviteCode":"รหัสเชิญ"
 }

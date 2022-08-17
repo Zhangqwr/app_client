@@ -4510,10 +4510,10 @@ class S {
     );
   }
 
-  /// `Waiting for seller's offer`
+  /// `Waiting for seller's offer en`
   String get waitingSellerOffer {
     return Intl.message(
-      'Waiting for seller\'s offer',
+      'Waiting for seller\'s offer en',
       name: 'waitingSellerOffer',
       desc: '',
       args: [],
@@ -4877,16 +4877,6 @@ class S {
       name: 'webLottery',
       desc: '',
       args: [],
-    );
-  }
-
-  /// `您的邀请码：{code}`
-  String webYourInviteCode(Object code) {
-    return Intl.message(
-      '您的邀请码：$code',
-      name: 'webYourInviteCode',
-      desc: '',
-      args: [code],
     );
   }
 
@@ -6515,6 +6505,16 @@ class S {
     return Intl.message(
       '验证码错误，请重新输入',
       name: 'errorTipsVerificationCodePleaseInputAgain',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `邀请码`
+  String get inviteCode {
+    return Intl.message(
+      '邀请码',
+      name: 'inviteCode',
       desc: '',
       args: [],
     );

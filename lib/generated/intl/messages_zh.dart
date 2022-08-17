@@ -66,18 +66,16 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m22(code) => "您朋友的邀请码：${code}";
 
-  static String m23(code) => "您的邀请码：${code}";
+  static String m23(number) => "您已累计获取 ${number} 次抽奖机会";
 
-  static String m24(number) => "您已累计获取 ${number} 次抽奖机会";
-
-  static String m25(min, max, rate, min_fee) =>
+  static String m24(min, max, rate, min_fee) =>
       "1. 提现限额 ${min}~${max}，提现手续费 ${rate}% 最低  ${min_fee}，向上取整；";
 
-  static String m26(count, day) => "2.单日最多提现  ${count} 次，提现后  ${day} 日内到账；";
+  static String m25(count, day) => "2.单日最多提现  ${count} 次，提现后  ${day} 日内到账；";
 
-  static String m27(time) => "买家购买后，需要您在${time}回应报价";
+  static String m26(time) => "买家购买后，需要您在${time}回应报价";
 
-  static String m28(account) =>
+  static String m27(account) =>
       "检测到您绑定的steam账号【${account}】暂不能交易。无法使用购买，上架，求购，供应功能";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -335,6 +333,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "inventoryInvisible": MessageLookupByLibrary.simpleMessage("库存未公开"),
         "inventoryNotDisclosedManualSetting":
             MessageLookupByLibrary.simpleMessage("库存未公开，请手动设置"),
+        "inviteCode": MessageLookupByLibrary.simpleMessage("邀请码"),
         "lackBuyerAndSellerTime":
             MessageLookupByLibrary.simpleMessage("缺少买卖方时间"),
         "languageChangeDesc": m10,
@@ -767,7 +766,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "waitingBuyerResponseOffer":
             MessageLookupByLibrary.simpleMessage("等待买家回应报价"),
         "waitingForPayCode": MessageLookupByLibrary.simpleMessage("等待获取付款码"),
-        "waitingSellerOffer": MessageLookupByLibrary.simpleMessage("等待卖家报价"),
+        "waitingSellerOffer": MessageLookupByLibrary.simpleMessage("等待卖家发送报价"),
         "waitingSellerResponseOffer":
             MessageLookupByLibrary.simpleMessage("等待卖家回应报价"),
         "waitingToPay": MessageLookupByLibrary.simpleMessage("等待您支付"),
@@ -904,23 +903,22 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("谢谢惠顾"),
         "webYouHavRecharge": MessageLookupByLibrary.simpleMessage("您已充值"),
         "webYourFriendInviteCode": m22,
-        "webYourInviteCode": m23,
-        "webYourTotalLotteryTimes": m24,
+        "webYourTotalLotteryTimes": m23,
         "wechatPay": MessageLookupByLibrary.simpleMessage("微信支付"),
         "whatIs": MessageLookupByLibrary.simpleMessage("什么是"),
         "withdrawAmount": MessageLookupByLibrary.simpleMessage("提现金额"),
         "withdrawIncomeAccount": MessageLookupByLibrary.simpleMessage("收款账号"),
         "withdrawLog": MessageLookupByLibrary.simpleMessage("提现记录"),
         "withdrawNote": MessageLookupByLibrary.simpleMessage("提现须知："),
-        "withdrawNote1": m25,
-        "withdrawNote2": m26,
+        "withdrawNote1": m24,
+        "withdrawNote2": m25,
         "withdrawNote3": MessageLookupByLibrary.simpleMessage("3.如需大额提现，请"),
         "wrongSteamAccountError":
             MessageLookupByLibrary.simpleMessage("Steam账号不符，请重新登录"),
-        "youShouldResponseInTimeAfterBuy": m27,
+        "youShouldResponseInTimeAfterBuy": m26,
         "yourAccountBuyForbidden":
             MessageLookupByLibrary.simpleMessage("检测到您的账号已违规，已禁封购买功能，请稍后再试"),
-        "yourAccountForbidden": m28,
+        "yourAccountForbidden": m27,
         "yourSteamInventoryInvisiblePleaseOpenIt":
             MessageLookupByLibrary.simpleMessage(
                 "检测到您的steam库存没有公开，请先设置为公开（设置生效后存在延迟）")

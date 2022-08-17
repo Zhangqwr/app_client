@@ -71,20 +71,18 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m22(code) => "รหัสเชิญเพื่อนของคุณ：${code}";
 
-  static String m23(code) => "รหัสเชิญของคุณ：${code}";
+  static String m23(number) => "คุณได้รับโอกาสจับฉลาก ${number} ครั้ง";
 
-  static String m24(number) => "คุณได้รับโอกาสจับฉลาก ${number} ครั้ง";
-
-  static String m25(min, max, rate, min_fee) =>
+  static String m24(min, max, rate, min_fee) =>
       "1.ขีดจำกัด การถอน ${min}~${max}， คิดค่าธรรมเนียม ${rate}% ของยอดถอนต่อครั้ง  ขั้นต่ำ ${min_fee} ปัดเศษขึ้น";
 
-  static String m26(count, day) =>
+  static String m25(count, day) =>
       "2.ถอนได้สูงสุด  ${count}  ครั้งในหนึ่งวัน และได้รับเงินภายใน ${day}  วันหลังจากถอนออก；";
 
-  static String m27(time) =>
+  static String m26(time) =>
       "หลังจากที่ผู้ซื้อกดซื้อแล้้ว คุณต้องตอบกลับใบเสนอราคาภายใน ${time} ชั่วโมง";
 
-  static String m28(account) =>
+  static String m27(account) =>
       "ตรวจพบไอดี Steam ของคุณ [${account}] ไม่สามารถใช้ฟังก์ชันการซื้อขายและวางขายสินค้า หรือจัดหาไอเทมได้ชั่วคราว";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -414,6 +412,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "inventoryNotDisclosedManualSetting":
             MessageLookupByLibrary.simpleMessage(
                 "ช่องเก็บของไม่ได้เปิดเผย กรุณาคลิกที่การตั้งค่า"),
+        "inviteCode": MessageLookupByLibrary.simpleMessage("รหัสเชิญ"),
         "lackBuyerAndSellerTime":
             MessageLookupByLibrary.simpleMessage("ขาดเวลาผู้ซื้อและผู้ขาย"),
         "languageChangeDesc": m10,
@@ -1016,7 +1015,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "webActivityLotteryRulesThird": MessageLookupByLibrary.simpleMessage(
             "3.ชวนเพื่อนหนึ่งคนได้โอกาสจับรางเพิ่มหนึ่งครั้ง"),
         "webActivityRules":
-            MessageLookupByLibrary.simpleMessage("กฎกติกาของกิจกรรม"),
+            MessageLookupByLibrary.simpleMessage("เงื่อนไขกิจกรรม"),
         "webAwardRecord":
             MessageLookupByLibrary.simpleMessage("บันทึกประวัติรางวัล"),
         "webBannerShareIntroduceTitle":
@@ -1117,8 +1116,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "webYouHavRecharge":
             MessageLookupByLibrary.simpleMessage("คุณได้เติมเงินแล้ว"),
         "webYourFriendInviteCode": m22,
-        "webYourInviteCode": m23,
-        "webYourTotalLotteryTimes": m24,
+        "webYourTotalLotteryTimes": m23,
         "wechatPay": MessageLookupByLibrary.simpleMessage("จ่ายโดย WeChat"),
         "whatIs": MessageLookupByLibrary.simpleMessage("คืออะไร"),
         "withdrawAmount":
@@ -1129,16 +1127,16 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("บันทึกรายการถอนเงิน"),
         "withdrawNote":
             MessageLookupByLibrary.simpleMessage("คำแนะนำในการถอนเงิน"),
-        "withdrawNote1": m25,
-        "withdrawNote2": m26,
+        "withdrawNote1": m24,
+        "withdrawNote2": m25,
         "withdrawNote3": MessageLookupByLibrary.simpleMessage(
             "3.สำหรับการถอนเงินจำนวนมาก โปรดติดต่อเจ้าหน้าที่"),
         "wrongSteamAccountError": MessageLookupByLibrary.simpleMessage(
             "บัญชี Steam ไม่ตรงกัน กรุณาเข้าสู่ระบบอีกครั้ง"),
-        "youShouldResponseInTimeAfterBuy": m27,
+        "youShouldResponseInTimeAfterBuy": m26,
         "yourAccountBuyForbidden": MessageLookupByLibrary.simpleMessage(
             "ตรวจพบว่าไอดีของคุณละเมิดกฎและฟังก์ชั่นการซื้อถูกบล็อก โปรดลองอีกครั้งในภายหลัง"),
-        "yourAccountForbidden": m28,
+        "yourAccountForbidden": m27,
         "yourSteamInventoryInvisiblePleaseOpenIt":
             MessageLookupByLibrary.simpleMessage(
                 "ตรวจพบว่าช่องเก็บของ Steam ของคุณไม่ได้เปิดเผย โปรดตั้งค่าให้เป็นแบบสาธารณะ (จะมีความล่าช้าหลังจากการตั้งค่า)")

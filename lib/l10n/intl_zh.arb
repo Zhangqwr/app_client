@@ -445,7 +445,7 @@
   "pleaseFillYourInfos":"请完善资料",
   "fillInfo":"立即完善",
   "waitingSellerResponseOffer":"等待卖家回应报价",
-  "waitingSellerOffer":"等待卖家报价",
+  "waitingSellerOffer":"等待卖家发送报价",
   "waitingYouResponseOffer":"等待您回应报价",
   "responseOffer":"回应报价",
   "waitingYouConfirmToken":"等待您确认令牌",
@@ -482,7 +482,6 @@
   "webSendWelfare":"福利大放送!!",
   "webAwardRecord":"中奖记录",
   "webLottery":"抽奖",
-  "webYourInviteCode":"您的邀请码：{code}",
   "webInviteFriendGetLotteryTime":"邀请好友，获取抽奖机会",
   "webThankYouForYourPatronage":"谢谢惠顾",
   "webLotteryTimes":"剩余次数",
@@ -645,5 +644,6 @@
   "pleaseInputPhoneNumber":"请输入手机号",
   "bindPhoneInputCodeDescribe":"请您输入短信验证码",
   "pleaseInputVerificationCode":"请输入验证码",
-  "errorTipsVerificationCodePleaseInputAgain":"验证码错误，请重新输入"
+  "errorTipsVerificationCodePleaseInputAgain":"验证码错误，请重新输入",
+  "inviteCode":"邀请码"
 }
