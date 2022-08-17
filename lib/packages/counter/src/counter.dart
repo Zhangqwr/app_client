@@ -39,7 +39,6 @@ class Counter extends StatefulWidget {
   /// id 计时器绑定的id
   /// 返回值 true表示正常计时，false表示计时已失效，需要重新计时
   static Future<bool> counterIsEffective({required String id}) async {
-    await controller.ready();
     final remain = await controller.get(id)?.remaining();
     if (remain != null) {
       if (remain >= 0) {
@@ -94,7 +93,6 @@ class _CounterState extends State<Counter> {
   }
 
   _initController() async {
-    await controller.ready();
     var config = controller.get(widget.id);
     if (config == null) {
       config = Configuration(times: widget.seconds);
