@@ -22,6 +22,7 @@ import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
+import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_context.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
@@ -382,6 +383,11 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       context.hideLoading();
 
       if (resp.data!.code != 0) {
+        final steamError = await resp.checkIfHaveSteamError();
+        if (steamError != 0) {
+          return null;
+        }
+
         /// 校验特殊错误类型
         final checker = RequirementChecker.only(
           items: [
@@ -449,6 +455,11 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       context.hideLoading();
 
       if (buyResp.data!.code != 0) {
+        final steamError = await buyResp.checkIfHaveSteamError();
+        if (steamError != 0) {
+          return null;
+        }
+
         /// 校验特殊错误类型
         final checker = RequirementChecker.only(
           items: [

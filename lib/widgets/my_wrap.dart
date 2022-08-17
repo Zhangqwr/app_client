@@ -2,6 +2,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/scroll_activated_app_bar_elevation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:settings_ui/settings_ui.dart';
 
 class MyWrap {

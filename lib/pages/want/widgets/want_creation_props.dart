@@ -14,6 +14,7 @@ import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/payment_utils.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
+import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
@@ -119,6 +120,12 @@ class _WantCreationPropsState extends State<WantCreationProps> {
               context.hideLoading();
 
               /// TODO: 其他支付方式
+              ///
+              final steamError = await resp.checkIfHaveSteamError();
+              if (steamError != 0) {
+                return null;
+              }
+
               /// 条件校验
               final checker = RequirementChecker.only(items: [
                 RequirementItem.account,

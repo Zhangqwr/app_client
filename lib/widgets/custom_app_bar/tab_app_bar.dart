@@ -1,10 +1,9 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_header_indicator.dart';
 import 'package:flutter/material.dart';
-
-import 'custom_tab_bar/custom_tab_bar.dart';
 
 /// 自定义带TabBar的AppBar
 class TabAppBar extends AppBar {

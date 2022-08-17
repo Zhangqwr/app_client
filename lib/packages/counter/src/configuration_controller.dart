@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:cs2go_app/packages/counter/counter.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:system_boot_time/system_boot_time.dart';
 
 const file = "counter-persist.json";
 
@@ -42,6 +43,7 @@ class ConfigurationController with WidgetsBindingObserver {
       final file = await _file();
       final string = await file.readAsString();
       final json = jsonDecode(string) as Map<String, dynamic>;
+      final startTime = await SystemBootTime().second();
       for (var element in json.keys) {
         /// 已经有了，忽略
         if (get(element) != null) {
@@ -49,6 +51,11 @@ class ConfigurationController with WidgetsBindingObserver {
         }
         final value = json[element] as Map<String, dynamic>;
         final config = Configuration.fromJSON(value);
+
+        /// 该配置的启动时间大于了当前的启动时间，说明重启了手机，这样的配置丢弃
+        if (!config.startBeforeTime(startTime)) {
+          continue;
+        }
         set(config, byKey: element);
       }
     } catch (e) {

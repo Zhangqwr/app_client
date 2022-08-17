@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/constant.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
@@ -9,8 +10,6 @@ import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/settings/verification_code_timer_widget.dart';
-import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/utils.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
@@ -41,10 +40,12 @@ class _BindPhoneInputCodePageState extends State<BindPhoneInputCodePage> {
   final _editingController = TextEditingController(text: '');
 
   /// 验证码错误
-  bool codeError = false;
+  String? codeErrorMsg;
 
   @override
   Widget build(BuildContext context) {
+    final key = Constant.getSendCodeBindPhoneKey(
+        countryCode: widget.countryCode, phoneNumber: widget.phoneNumber);
     return Scaffold(
       appBar: AppBar(
         leading: const CustomBackButton(),
@@ -116,7 +117,7 @@ class _BindPhoneInputCodePageState extends State<BindPhoneInputCodePage> {
                         inputFormatters: [LengthLimitingTextInputFormatter(6)],
                         onChanged: (textValue) {
                           setState(() {
-                            codeError = false;
+                            codeErrorMsg = null;
                             legalInput =
                                 textValue.isNotEmpty && textValue.length >= 6;
                           });
@@ -127,17 +128,17 @@ class _BindPhoneInputCodePageState extends State<BindPhoneInputCodePage> {
                     ),
                   ),
                   VerificationCodeTimerWidget(
-                    initialTime: 60,
+                    keyCounter: key,
                     callbackMethod: sendPhoneCode,
                   ),
                   Gaps.hGap12,
                 ],
               ),
             ),
-            if (codeError) ...[
+            if (codeErrorMsg != null) ...[
               Gaps.vGap10,
               Text(
-                S.current.errorTipsVerificationCodePleaseInputAgain,
+                codeErrorMsg ?? '',
                 style: TextStyle(
                   color: AppColors.alarmRed,
                   fontSize: 26.customFit,
@@ -201,7 +202,8 @@ class _BindPhoneInputCodePageState extends State<BindPhoneInputCodePage> {
         return true;
       } else {
         setState(() {
-          codeError = true;
+          codeErrorMsg = resp.data?.msg ??
+              S.current.errorTipsVerificationCodePleaseInputAgain;
         });
       }
     } catch (e) {

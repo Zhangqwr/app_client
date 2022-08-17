@@ -17,6 +17,7 @@ import 'package:cs2go_app/pages/stocks/model/steam_inventory_wrapper.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
+import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:cs2go_app/widgets/modal_bottom_sheet.dart';
@@ -135,6 +136,10 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
     } catch (e) {
       context.hideLoading();
       if (e is Response<dynamic>) {
+        final steamError = await e.checkIfHaveSteamError();
+        if (steamError != 0) {
+          return false;
+        }
         final checker = RequirementChecker.only(
           items: [
             RequirementItem.account,
@@ -204,6 +209,11 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
           );
       context.hideLoading();
       if (offerResp.data!.code != 0) {
+        final steamError = await offerResp.checkIfHaveSteamError();
+        if (steamError != 0) {
+          return null;
+        }
+
         final checker = RequirementChecker.only(items: [
           RequirementItem.account,
           RequirementItem.offer,

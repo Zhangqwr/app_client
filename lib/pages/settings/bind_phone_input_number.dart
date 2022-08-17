@@ -1,11 +1,13 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/constant.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/packages/counter/src/counter.dart';
 import 'package:cs2go_app/pages/settings/verification_code_timer_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
@@ -151,23 +153,39 @@ class _BindPhoneInputNumberPageState extends State<BindPhoneInputNumberPage> {
     );
   }
 
+  /// 获取验证码
   void getPhoneCode() async {
-    context.showLoading();
-    final result = await sendVerifyCodeByBindPhone(
+    final key = Constant.getSendCodeBindPhoneKey(
         countryCode: countryCode, phoneNumber: _editingController.text);
-    context.hideLoading();
-    if (result == true) {
-      NavigatorUtils.push(
-              context,
-              BindPhoneInputCodePageRoute(
-                  countryCode: countryCode,
-                  phoneNumber: _editingController.text))
-          .then((value) {
-        // 如果任务完成，全部返回
-        if (value is DialogPopValueOk) {
-          context.router.pop();
-        }
-      });
+    // 判断倒计时是否有效
+    final counterEffective = await Counter.counterIsEffective(id: key);
+    // 倒计时有效，直接进入
+    if (counterEffective == true) {
+      turnToInputCodePage();
     }
+    // 倒计时无效，重新发送验证码，开始倒计时
+    else {
+      context.showLoading();
+      final result = await sendVerifyCodeByBindPhone(
+          countryCode: countryCode, phoneNumber: _editingController.text);
+      context.hideLoading();
+      if (result == true) {
+        turnToInputCodePage();
+      }
+    }
+  }
+
+  /// 跳转到验证码输入页面
+  void turnToInputCodePage() {
+    NavigatorUtils.push(
+            context,
+            BindPhoneInputCodePageRoute(
+                countryCode: countryCode, phoneNumber: _editingController.text))
+        .then((value) {
+      // 如果任务完成，全部返回
+      if (value is DialogPopValueOk) {
+        context.router.pop();
+      }
+    });
   }
 }

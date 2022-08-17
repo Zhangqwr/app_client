@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:cs2go_app/api/api_config.dart';
 import 'package:cs2go_app/api/interceptors/app_version_interceptor.dart';
 import 'package:cs2go_app/api/interceptors/cookie_interceptor.dart';
-import 'package:cs2go_app/api/interceptors/dialog_interceptor.dart';
 import 'package:cs2go_app/api/interceptors/language_interceptor.dart';
 import 'package:cs2go_app/api/interceptors/login_expired_interceptor.dart';
 import 'package:cs2go_app/api/interceptors/push_token_interceptor.dart';
@@ -51,7 +50,6 @@ class BaseNetWork {
       interceptors: [
         loginExpiredInterceptor,
         cookieInterceptor,
-        dialogInterceptor,
         AppVersionInterceptor(),
         LanguageInterceptor(),
         PushTokenInterceptor(),

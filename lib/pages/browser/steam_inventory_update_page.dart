@@ -62,19 +62,20 @@ class _SteamInventoryUpdatePageState extends State<SteamInventoryUpdatePage> {
   );
 
   _onGuardReject() {
-    context.router.pop<SteamInfoPageResult>(
-      SteamInfoPageFailResult(reason: StateError("401")),
-    );
-  }
-
-  _onSteamIdCheckFail() {
+    /// 网页被重定向，说明无法直接获取目标信息，返回404
     context.router.pop<SteamInfoPageResult>(
       SteamInfoPageFailResult(reason: StateError("404")),
     );
   }
 
+  _onSteamIdCheckFail() {
+    context.router.pop<SteamInfoPageResult>(
+      SteamInfoPageFailResult(reason: StateError("STEAM NOT MATCH")),
+    );
+  }
+
   _onResult(SteamInfoPageResult result) async {
-    if (widget.readonly) {
+    if (!widget.visible) {
       context.router.pop<SteamInfoPageResult>(result);
       return;
     }

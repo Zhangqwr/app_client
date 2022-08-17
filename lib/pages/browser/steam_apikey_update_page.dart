@@ -52,13 +52,13 @@ class _SteamApiKeyUpdatePageState extends State<SteamApiKeyUpdatePage> {
 
   _onGuardReject() {
     context.router.pop<SteamInfoPageResult>(
-      SteamInfoPageFailResult(reason: StateError("401")),
+      SteamInfoPageFailResult(reason: StateError("404")),
     );
   }
 
   _onSteamIdCheckFail() {
     context.router.pop<SteamInfoPageResult>(
-      SteamInfoPageFailResult(reason: StateError("404")),
+      SteamInfoPageFailResult(reason: StateError("STEAM NOT MATCH")),
     );
   }
 

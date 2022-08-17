@@ -48,7 +48,7 @@ class _SteamCookieUpdatePageState extends State<SteamCookieUpdatePage> {
     final controller = await webViewController.future;
     controller.loadUrl(_url);
     // context.router.pop<SteamInfoPageResult>(
-    //   SteamInfoPageFailResult(reason: StateError("404")),
+    //   SteamInfoPageFailResult(reason: StateError("STEAM NOT MATCH")),
     // );
   }
 
