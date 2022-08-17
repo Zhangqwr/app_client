@@ -249,6 +249,10 @@ class $AssetImagesMyGen {
   AssetGenImage get iconMenuSellOrder =>
       const AssetGenImage('asset/images/my/icon_menu_sellOrder.png');
 
+  /// File path: asset/images/my/icon_menu_shop.png
+  AssetGenImage get iconMenuShop =>
+      const AssetGenImage('asset/images/my/icon_menu_shop.png');
+
   /// File path: asset/images/my/icon_menu_shopSet.png
   AssetGenImage get iconMenuShopSet =>
       const AssetGenImage('asset/images/my/icon_menu_shopSet.png');

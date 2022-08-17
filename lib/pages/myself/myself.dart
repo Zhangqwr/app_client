@@ -474,10 +474,7 @@ class _MyselfState extends State<Myself> {
         ),
         MenuMeta(
           name: S.of(context).mineMenuItemTitleShopSet,
-          icon: (accountStatic?.shopState != null &&
-                  accountStatic!.shopState == 0)
-              ? Assets.images.my.iconMenuShopSet
-              : Assets.images.my.iconMenuShopSetOff,
+          icon: Assets.images.my.iconMenuShop,
           specialMeta: MenuSpecialMeta.shopSet,
         ),
         // MenuMeta(
@@ -641,6 +638,8 @@ class _MyselfState extends State<Myself> {
                     fontWeight: FontWeight.bold),
               ),
               child: Image(
+                width: 24.0,
+                height: 24.0,
                 image: realMenu.icon.toImageProvider,
               ),
             ),

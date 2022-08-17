@@ -103,12 +103,12 @@ class _HomePageState extends State<HomePage>
     _onRefresh();
   }
 
-  @override
-  onNetworkConnectionChanged(from, to) {
-    if (from == ConnectivityResult.none && to != ConnectivityResult.none) {
-      _onRefresh();
-    }
-  }
+  // @override
+  // onNetworkConnectionChanged(from, to) {
+  //   if (from == ConnectivityResult.none && to != ConnectivityResult.none) {
+  //     _onRefresh();
+  //   }
+  // }
 
   // 改变状态
   void _onRefresh() {
@@ -185,7 +185,7 @@ class _HomePageState extends State<HomePage>
                     ProviderWidget<HomeRecommendListModel>(
                       builder: buildContentList,
                       model: listModel,
-                      onModelReady: (model) => model.initData(),
+                      // onModelReady: (model) => model.initData(),
                       autoDispose: true,
                       child: buildContentList(context, listModel, null),
                     ),
