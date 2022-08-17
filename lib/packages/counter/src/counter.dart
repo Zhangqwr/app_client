@@ -24,6 +24,8 @@ class Counter extends StatefulWidget {
   /// 超时回调
   final CounterExpired? onExpired;
 
+  /// 创建新的计时器Widget。
+  /// 若[id]和之前的相同，会使用之前的配置。若不想使用此效果，可先使用[removeByKey]移除
   const Counter({
     Key? key,
     required this.id,
@@ -48,6 +50,16 @@ class Counter extends StatefulWidget {
       }
     }
     return false;
+  }
+
+  static removeByKey(String key) {
+    controller.remove(key);
+  }
+
+  static removeByKeys(List<String> keys) {
+    keys.forEach((element) {
+      controller.remove(element);
+    });
   }
 }
 

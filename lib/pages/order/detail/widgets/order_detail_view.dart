@@ -7,6 +7,7 @@ import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/packages/counter/src/counter.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/join_steam_time.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/order_props.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
@@ -52,6 +53,10 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
   // 用来表示第一次初始化
   bool customFirstInit = false;
   Future<Order>? _future;
+  _setFuture(Future<Order>? future) {
+    _future?.then((value) => Counter.removeByKey(value.orderId));
+    _future = future;
+  }
 
   Future<Order> _fetchOrderInfo() async {
     final response = await BaseNetWork.instance.openapi
@@ -66,13 +71,13 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
   _reloadOrder({bool usingSetState = true}) {
     if (usingSetState) {
       setState(() {
-        _future = _fetchOrderInfo();
+        _setFuture(_fetchOrderInfo());
         _traceByFuture();
       });
       return;
     }
 
-    _future = _fetchOrderInfo();
+    _setFuture(_fetchOrderInfo());
     _traceByFuture();
   }
 
