@@ -2230,13 +2230,13 @@ class S {
     );
   }
 
-  /// `1.卖家发起供应报价后，您（求购方）需要在12小时内接受报价，en`
-  String get wantNoticeFirst {
+  /// `1.卖家发起供应报价后，您（求购方）需要在{time}内接受报价，en`
+  String wantNoticeFirst(Object time) {
     return Intl.message(
-      '1.卖家发起供应报价后，您（求购方）需要在12小时内接受报价，en',
+      '1.卖家发起供应报价后，您（求购方）需要在$time内接受报价，en',
       name: 'wantNoticeFirst',
       desc: '',
-      args: [],
+      args: [time],
     );
   }
 
@@ -2360,13 +2360,13 @@ class S {
     );
   }
 
-  /// `您支付成功后，5分钟请发送Steam报价，卖家将在12小时内发货en`
-  String get buyPaymentNotice {
+  /// `您支付成功后，请5分钟内发送Steam报价，卖家将在{time}内发货en`
+  String buyPaymentNotice(Object time) {
     return Intl.message(
-      '您支付成功后，5分钟请发送Steam报价，卖家将在12小时内发货en',
+      '您支付成功后，请5分钟内发送Steam报价，卖家将在$time内发货en',
       name: 'buyPaymentNotice',
       desc: '',
-      args: [],
+      args: [time],
     );
   }
 

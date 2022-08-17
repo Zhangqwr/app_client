@@ -9,6 +9,7 @@ import 'package:cs2go_app/extensions/num.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
@@ -346,7 +347,9 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                   ),
                   children: [
                     TextSpan(
-                      text: S.current.wantNoticeFirst,
+                      text: S.current.wantNoticeFirst(
+                        "${ConfigStore.instance.wantReceiveDeadlineByHour}",
+                      ),
                     ),
                     TextSpan(
                       text: '${S.current.wantNoticeFirstSuffix}\n',

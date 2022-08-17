@@ -11,7 +11,10 @@ abstract class DefaultConfig {
   static double sellRate = 0.025;
 
   /// 发货期限
-  static int sendDeadline = 43200;
+  static int sendDeadline = 86400;
+
+  /// 供应接收报价期限
+  static int wantReceiveDeadline = 86400;
 
   /// 充值的最小金额
   static double rechargeMinAmount = 10;
@@ -44,9 +47,11 @@ abstract class DefaultConfig {
 /// 后台配置
 class ConfigStore {
   static final ConfigStore _instance = ConfigStore._();
+
   static ConfigStore get instance => _instance;
 
   ConfigStore._();
+
   List<Ratio>? _configs;
 
   /// 更新配置
@@ -72,13 +77,11 @@ class ConfigStore {
 
   /// 出售费率，字符串
   String get sellRateString =>
-      _configs?.firstWhere((element) => element.key == 'sell-rate').value ??
-      '${DefaultConfig.sellRate}';
+      getRealValue('sell-rate', DefaultConfig.sellRate);
 
   /// 平台的最小收费金额。字符串
   String get minEarningsString =>
-      _configs?.firstWhere((element) => element.key == 'min-earnings').value ??
-      '${DefaultConfig.minEarnings}';
+      getRealValue('min-earnings', DefaultConfig.minEarnings);
 
   /// 平台的最小收费金额。
   double get minEarnings =>
@@ -86,8 +89,7 @@ class ConfigStore {
 
   /// 卖家发货时限。字符串
   String get sendDeadlineString =>
-      _configs?.firstWhere((element) => element.key == 'send-deadline').value ??
-      '${DefaultConfig.minEarnings}';
+      getRealValue('send-deadline', DefaultConfig.sendDeadline);
 
   /// 卖家发货时限。小时单位
   String get sendDeadlineByHour => "${sendDeadline ~/ (60 * 60)}h";
@@ -96,82 +98,98 @@ class ConfigStore {
   int get sendDeadline =>
       sendDeadlineString.toIntOr(DefaultConfig.sendDeadline);
 
+  /// 供应接收报价期限。字符串
+  String get wantReceiveDeadlineString =>
+      getRealValue('want-receive-deadline', DefaultConfig.wantReceiveDeadline);
+
+  /// 供应接收报价期限。小时单位
+  String get wantReceiveDeadlineByHour =>
+      "${wantReceiveDeadline ~/ (60 * 60)}h";
+
+  /// 供应接收报价期限。int
+  int get wantReceiveDeadline =>
+      wantReceiveDeadlineString.toIntOr(DefaultConfig.wantReceiveDeadline);
+
   /// 充值的最小金额。
   String get rechargeMinAmountString =>
-      _configs
-          ?.firstWhere((element) => element.key == 'recharge-min-amount')
-          .value ??
-      '${DefaultConfig.rechargeMinAmount}';
+      getRealValue('recharge-min-amount', DefaultConfig.rechargeMinAmount);
+
   double get rechargeMinAmount =>
       rechargeMinAmountString.toDoubleOr(DefaultConfig.rechargeMinAmount);
 
   /// 充值的最大金额。
   String get rechargeMaxAmountString =>
-      _configs
-          ?.firstWhere((element) => element.key == 'recharge-max-amount')
-          .value ??
-      '${DefaultConfig.rechargeMaxAmount}';
+      getRealValue('recharge-max-amount', DefaultConfig.rechargeMaxAmount);
+
   double get rechargeMaxAmount =>
       rechargeMaxAmountString.toDoubleOr(DefaultConfig.rechargeMaxAmount);
 
   /// 快速充值选项
-  List<double> get rechargeShortcuts =>
-      _configs
-          ?.firstWhere((element) => element.key == 'recharge-shortcuts')
-          .value
-          .split(r',')
-          .map((e) => e.toDoubleOr(0))
-          .toList() ??
-      DefaultConfig.rechargeShortcuts;
+  List<double> get rechargeShortcuts {
+    final defaultValue = DefaultConfig.rechargeShortcuts;
+    try {
+      return _configs
+              ?.firstWhere((element) => element.key == 'recharge-shortcuts')
+              .value
+              .split(r',')
+              .map((e) => e.toDoubleOr(0))
+              .toList() ??
+          defaultValue;
+    } catch (e) {
+      return defaultValue;
+    }
+  }
 
   /// 提现最小金额
   String get withdrawMinAmountString =>
-      _configs
-          ?.firstWhere((element) => element.key == 'withdraw-min-amount')
-          .value ??
-      '${DefaultConfig.withdrawMinAmount}';
+      getRealValue('withdraw-min-amount', DefaultConfig.withdrawMinAmount);
+
   double get withdrawMinAmount =>
       withdrawMinAmountString.toDoubleOr(DefaultConfig.withdrawMinAmount);
 
   /// 提现最大金额
   String get withdrawMaxAmountString =>
-      _configs
-          ?.firstWhere((element) => element.key == 'withdraw-max-amount')
-          .value ??
-      '${DefaultConfig.withdrawMaxAmount}';
+      getRealValue('withdraw-max-amount', DefaultConfig.withdrawMaxAmount);
+
   double get withdrawMaxAmount =>
       withdrawMaxAmountString.toDoubleOr(DefaultConfig.withdrawMaxAmount);
 
   /// 提现频率
   String get withdrawFrequencyString =>
-      _configs
-          ?.firstWhere((element) => element.key == 'withdraw-frequency')
-          .value ??
-      '${DefaultConfig.withdrawFrequency}';
+      getRealValue('withdraw-frequency', DefaultConfig.withdrawFrequency);
+
   int get withdrawFrequency =>
       withdrawFrequencyString.toIntOr(DefaultConfig.withdrawFrequency);
 
   /// 提现费率
   String get withdrawRateString =>
-      _configs?.firstWhere((element) => element.key == 'withdraw-rate').value ??
-      '${DefaultConfig.withdrawRate}';
+      getRealValue('withdraw-rate', DefaultConfig.withdrawRate);
+
   double get withdrawRate =>
       withdrawRateString.toDoubleOr(DefaultConfig.withdrawRate);
+
   String get withdrawRateByPercent =>
       NumberFormat("##0.0#%").format(withdrawRate);
 
   /// 提现最小收费
   String get withdrawRateMinFeeString =>
-      _configs
-          ?.firstWhere((element) => element.key == 'withdraw-rate-min-fee')
-          .value ??
-      '${DefaultConfig.withdrawRateMinFee}';
+      getRealValue('withdraw-rate-min-fee', DefaultConfig.withdrawRateMinFee);
+
   double get withdrawRateMinFee =>
       withdrawRateMinFeeString.toDoubleOr(DefaultConfig.withdrawRateMinFee);
 
   /// 在售最大数量
   String get maxOnSellString =>
-      _configs?.firstWhere((element) => element.key == 'max-on-sale').value ??
-      '${DefaultConfig.maxOnSell}';
+      getRealValue('max-on-sale', DefaultConfig.maxOnSell);
+
   int get maxOnSell => maxOnSellString.toIntOr(DefaultConfig.maxOnSell);
+
+  String getRealValue(String key, dynamic defaultValue) {
+    try {
+      return _configs?.firstWhere((element) => element.key == key).value ??
+          '$defaultValue';
+    } catch (e) {
+      return '$defaultValue';
+    }
+  }
 }
