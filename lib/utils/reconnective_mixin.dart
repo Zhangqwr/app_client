@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:flutter/material.dart';
+import 'package:rxdart/rxdart.dart';
 
 mixin NetworkAutoReconnectMixin<T extends StatefulWidget> on State<T> {
   ConnectivityResult? _lastResult;
@@ -13,6 +13,11 @@ mixin NetworkAutoReconnectMixin<T extends StatefulWidget> on State<T> {
 
     _connectivitySubscription = Connectivity()
         .onConnectivityChanged
+        .throttle(
+          (v) => TimerStream(v, Duration(milliseconds: 300)),
+          leading: false,
+          trailing: true,
+        )
         .listen(_onConnectivityResultChanged);
   }
 
