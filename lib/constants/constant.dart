@@ -28,4 +28,6 @@ class Constant {
       {required String countryCode, required String phoneNumber}) {
     return 'sendCodeBindPhone' + countryCode + phoneNumber;
   }
+
+  static const int phoneVerificationCodeLength = 4; // 手机验证码4位
 }

@@ -114,12 +114,16 @@ class _BindPhoneInputCodePageState extends State<BindPhoneInputCodePage> {
                           // });
                         },
                         maxLines: 1,
-                        inputFormatters: [LengthLimitingTextInputFormatter(6)],
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(
+                              Constant.phoneVerificationCodeLength)
+                        ],
                         onChanged: (textValue) {
                           setState(() {
                             codeErrorMsg = null;
-                            legalInput =
-                                textValue.isNotEmpty && textValue.length >= 6;
+                            legalInput = textValue.isNotEmpty &&
+                                textValue.length >=
+                                    Constant.phoneVerificationCodeLength;
                           });
                         },
                         controller: _editingController,
@@ -180,7 +184,7 @@ class _BindPhoneInputCodePageState extends State<BindPhoneInputCodePage> {
       toastInfo(S.current.pleaseInputRealPhoneNumber);
       return false;
     }
-    if (code == null || code.length < 6) {
+    if (code == null || code.length < Constant.phoneVerificationCodeLength) {
       toastInfo(S.current.pleaseInputRealCodeVerification);
       return false;
     }
