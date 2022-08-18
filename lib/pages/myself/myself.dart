@@ -84,7 +84,7 @@ class Myself extends StatefulWidget {
 }
 
 class _MyselfState extends State<Myself> {
-  AccountStatic? accountStatic;
+  // AccountStatic? accountStatic;
 
   // 头像组件高度
   double avatarHeight = 85;
@@ -99,7 +99,7 @@ class _MyselfState extends State<Myself> {
     setState(() {
       model = context.read<UserModel>();
     });
-    getStaticData();
+    // getStaticData();
   }
 
   @override
@@ -394,14 +394,11 @@ class _MyselfState extends State<Myself> {
           items: [
             MenuMeta(
               name: S.of(context).mineMenuItemTitleBuyOrder,
-              badgeText: (accountStatic?.orderStatic != null &&
-                      accountStatic!.orderStatic! > 0)
-                  ? accountStatic?.orderStatic.toString()
-                  : '0',
+              badgeText: '0',
               icon: Assets.images.my.iconMenuBuyOrder,
               command: (BuildContext context) {
                 context.router.pushNamed(BuyOrderPage.routeName).then((value) {
-                  getStaticData();
+                  // getStaticData();
                 });
               },
             ),
@@ -417,16 +414,13 @@ class _MyselfState extends State<Myself> {
             ),
             MenuMeta(
               name: S.of(context).mineMenuItemTitleWaitReceive,
-              badgeText: (accountStatic?.waitingReceiveStatic != null &&
-                      accountStatic!.waitingReceiveStatic! > 0)
-                  ? accountStatic?.waitingReceiveStatic.toString()
-                  : '0',
+              badgeText: '0',
               icon: Assets.images.my.iconMenuWaitReceive,
               command: (BuildContext context) {
                 context.router
                     .pushNamed(BuyOrderWaitingReceivePage.routeName)
                     .then((value) {
-                  getStaticData();
+                  // getStaticData();
                 });
               },
             ),
@@ -438,29 +432,23 @@ class _MyselfState extends State<Myself> {
           items: [
             MenuMeta(
               name: S.of(context).mineMenuItemTitleSellingOrder,
-              badgeText: (accountStatic?.waitingShipStatic != null &&
-                      accountStatic!.waitingShipStatic! > 0)
-                  ? accountStatic?.waitingShipStatic.toString()
-                  : '0',
+              badgeText: '0',
               icon: Assets.images.my.iconMenuSellOrder,
               command: (BuildContext context) {
                 context.router.pushNamed(SellOrderPage.routeName).then((value) {
-                  getStaticData();
+                  // getStaticData();
                 });
               },
             ),
             MenuMeta(
               name: S.of(context).mineMenuItemTitleWaitSend,
-              badgeText: (accountStatic?.waitingShipStatic != null &&
-                      accountStatic!.waitingShipStatic! > 0)
-                  ? accountStatic?.waitingShipStatic.toString()
-                  : '0',
+              badgeText: '0',
               icon: Assets.images.my.iconMenuWaitSend,
               command: (BuildContext context) {
                 context.router
                     .pushNamed(SellOrderWaitingDeliverPage.routeName)
                     .then((value) {
-                  getStaticData();
+                  // getStaticData();
                 });
               },
             ),
@@ -580,7 +568,7 @@ class _MyselfState extends State<Myself> {
               NavigatorUtils.push(context,
                       ShopSettingPageRoute(fromPage: PageNameEnum.mySelf))
                   .then((value) {
-                getStaticData();
+                // getStaticData();
               });
             },
           );
@@ -657,33 +645,33 @@ class _MyselfState extends State<Myself> {
   }
 
   // 统计信息
-  Future<AccountStatic?> getStatic() async {
-    try {
-      Response<PackAccountStatic> resp =
-          await BaseNetWork.instance.openapi.getMeApi().statics();
-      if (resp.statusCode == 200 && resp.data!.code == 0) {
-        return resp.data!.data ?? null;
-      }
-    } catch (_) {}
-    return null;
-  }
+  // Future<AccountStatic?> getStatic() async {
+  //   try {
+  //     Response<PackAccountStatic> resp =
+  //         await BaseNetWork.instance.openapi.getMeApi().statics();
+  //     if (resp.statusCode == 200 && resp.data!.code == 0) {
+  //       return resp.data!.data ?? null;
+  //     }
+  //   } catch (_) {}
+  //   return null;
+  // }
 
   // 获取用户统计信息
-  Future<void> getStaticData() async {
-    await Future.wait([getStatic()]).then((value) {
-      try {
-        // 解析统计信息
-        final staticResp = value[0];
-        // null 代表请求失败（包括网络错误及服务器错误）
-        if (staticResp != null) {
-          setState(() {
-            accountStatic = staticResp;
-          });
-        }
-      } catch (e) {
-        Log.e(e);
-      }
-    });
-    return;
-  }
+  // Future<void> getStaticData() async {
+  //   await Future.wait([getStatic()]).then((value) {
+  //     try {
+  //       // 解析统计信息
+  //       final staticResp = value[0];
+  //       // null 代表请求失败（包括网络错误及服务器错误）
+  //       if (staticResp != null) {
+  //         setState(() {
+  //           accountStatic = staticResp;
+  //         });
+  //       }
+  //     } catch (e) {
+  //       Log.e(e);
+  //     }
+  //   });
+  //   return;
+  // }
 }
