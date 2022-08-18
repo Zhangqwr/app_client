@@ -31,12 +31,21 @@ const List<String> stepOneJSList = [
 ];
 
 const List<String> stepTwoJSList = [
-  "document.getElementById(\"LiPromptPay_Scrollbar\").click()",
-  "document.getElementById(\"ctl00_main_TxtPromptPayName\").value=\"csgo\"",
-  "document.getElementById(\"ctl00_main_BtnPromptPaySubmit\").click()"
+  "document.getElementById(\"LiAliPayWeChatPay_Scrollbar\").click()",
+  "document.getElementById(\"LiTrueWallet_Scrollbar\").click()",
+  "document.getElementById(\"ctl00_main_TxtTrueWalletName\").value=\"csgo\"",
+  "document.getElementById(\"ctl00_main_truewalletBTN\").click()"
 ];
 
-const String stepThreeJS = "document.getElementById(\"ctl00_main_imgQR\").src";
+const String stepThreeJS = "document.getElementById(\"otp\").value=\"csgo\"";
+const String stepFourJS = "document.getElementById(\"otp\").value=\"csgo\"";
+const String stepFiveJS = "document.getElementByName(\"otp_ref\").value";
+const String stepSixJS = "href=\"/tmapi/tm/otp\"";
+const String stepSevenJS = "document.getElementById(\"agreement\").click()";
+const String stepEightJS = "document.getElementById(\"submitForm\").click()";
+
+const String errorJS = "Payment Failed";
+
 
 class _InvisiblePaySolutionTrueMoneyWebViewPageState
     extends State<InvisiblePaySolutionTrueMoneyWebViewPage> {

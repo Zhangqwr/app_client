@@ -105,10 +105,10 @@ class _SteamInfoPageState extends State<SteamInfoPage>
             'https://steamcommunity.com/profiles/${userModel.user!.steamId}/tradeoffers/privacy';
         url2 = Uri.encodeComponent(url);
         break;
+      // case 1:
+      //   url2 = Uri.encodeComponent('https://steamcommunity.com/dev/apikey');
+      //   break;
       case 1:
-        url2 = Uri.encodeComponent('https://steamcommunity.com/dev/apikey');
-        break;
-      case 2:
         url2 = Uri.encodeComponent(
             'https://steamcommunity.com/profiles/${userModel.user!.steamId}/edit/settings');
         break;
@@ -226,7 +226,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
   /// 检查整个流程是否完成了
   _checkIfCompleted() {
     if (steamTradeUrlIsEffective() &&
-        steamApiKeyIsEffective() &&
+        // steamApiKeyIsEffective() &&
         steamInventoryVisibilityIsEffective()) {
       setState(() {
         completed = true;
@@ -261,17 +261,17 @@ class _SteamInfoPageState extends State<SteamInfoPage>
             'https://steamcommunity.com/profiles/${userModel.user!.steamId}/tradeoffers/privacy';
         url2 = Uri.encodeComponent(url);
         break;
+      // case 1:
+      //   url2 = Uri.encodeComponent(SteamLink.apikey);
+      //   break;
       case 1:
-        url2 = Uri.encodeComponent(SteamLink.apikey);
-        break;
-      case 2:
         url2 = Uri.encodeComponent(
             'https://steamcommunity.com/profiles/${userModel.user!.steamId}/edit/settings');
         break;
       default:
         break;
     }
-    if ((currentStage < 0 || currentStage > 2) && countdownTimer != null) {
+    if ((currentStage < 0 || currentStage > 1) && countdownTimer != null) {
       countdownTimer?.cancel();
       countdownTimer = null;
       setState(() {
@@ -369,10 +369,10 @@ class _SteamInfoPageState extends State<SteamInfoPage>
             '/tradeoffers/privacy';
         url2 = Uri.encodeComponent(url);
         break;
+      // case 1:
+      //   url2 = Uri.encodeComponent(SteamLink.apikey);
+      //   break;
       case 1:
-        url2 = Uri.encodeComponent(SteamLink.apikey);
-        break;
-      case 2:
         url2 = Uri.encodeComponent('https://steamcommunity.com/profiles/' +
             _userModel.user!.steamId +
             '/edit/settings');
@@ -493,7 +493,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
         child: Container(),
       ));
       components.add(
-        loadings[2]
+        loadings[1]
             ? Container(
                 width: 50.h,
                 height: 50.h,
@@ -514,15 +514,15 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                     padding:
                         const EdgeInsets.symmetric(vertical: 2, horizontal: 3),
                     backgroundColor: Colors.transparent,
-                    title: needManualSettings[2]
+                    title: needManualSettings[1]
                         ? S.current.goToSet
                         : '    ' + S.current.obtain + '    ',
                     titleColor: AppColors.primaryYellow,
                     titleSize: fontSize,
                     onPressed: () async {
-                      needManualSettings[2]
-                          ? settingAndGet(userModel, 2)
-                          : triggerGetSetting(userModel, 2);
+                      needManualSettings[1]
+                          ? settingAndGet(userModel, 1)
+                          : triggerGetSetting(userModel, 1);
                     }),
               ),
       );
@@ -619,119 +619,119 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                   controller: TextEditingController(text: steamTradeUrl),
                   decoration: greyInputDecoration),
             ])),
-        Container(
-            margin: EdgeInsets.only(top: 50.h),
-            child: Column(children: <Widget>[
-              Row(
-                children: <Widget>[
-                  Container(
-                      alignment: Alignment.centerLeft,
-                      height: 50.h,
-                      child: Text(
-                        "Steam API KEY",
-                        style: TextStyle(
-                            color: AppColors.color333,
-                            fontSize: duSetFontSize(24)),
-                      )),
-                  TextButton(
-                    style: ButtonStyle(
-                        foregroundColor:
-                            MaterialStateProperty.all(AppColors.primaryYellow)),
-                    onPressed: () async {
-                      triggerManualGetSetting(user, 1);
-                    },
-                    child: Text(
-                      '${S.current.goToGet}>>',
-                      style: const TextStyle(
-                        fontSize: 12,
-                        decoration: TextDecoration.underline,
-                      ),
-                    ),
-                  ),
-                  Expanded(child: Container()),
-                  loadings[1]
-                      ? Container(
-                          width: 50.h,
-                          height: 50.h,
-                          margin: const EdgeInsets.only(right: 5),
-                          constraints: BoxConstraints.expand(
-                            width: 22.w,
-                            height: 22.w,
-                          ),
-                          child: const CircularProgressIndicator(
-                              strokeWidth: 2, color: AppColors.primaryYellow))
-                      : (user.user!.steamApiKey != null &&
-                              user.user!.steamApiKey != "")
-                          ? IconFont(IconNames.icon_complete,
-                              color: AppColors.okGreenStr,
-                              size: duSetFontSize(25))
-                          : Container(
-                              height: 50.h,
-                              decoration: BoxDecoration(
-                                  borderRadius: const BorderRadius.all(
-                                      Radius.circular(2)),
-                                  border: Border.all(
-                                      color: AppColors.primaryYellow,
-                                      width: 1)),
-                              child: BtnCustomWidget(
-                                  padding: const EdgeInsets.symmetric(
-                                      vertical: 2, horizontal: 3),
-                                  backgroundColor: Colors.transparent,
-                                  title: needManualSettings[1]
-                                      ? S.current.goToSet
-                                      : '    ' + S.current.obtain + '    ',
-                                  titleColor: AppColors.primaryYellow,
-                                  titleSize: fontSize,
-                                  onPressed: () async {
-                                    needManualSettings[1]
-                                        ? settingAndGet(user, 1)
-                                        : triggerGetSetting(user, 1);
-                                  }),
-                            ),
-                ],
-              ),
-              const SizedBox(
-                height: 13,
-              ),
-              TextField(
-                  obscureText: true,
-                  readOnly: true,
-                  style: TextStyle(
-                      color: AppColors.darkerText, fontSize: duSetFontSize(24)),
-                  controller:
-                      TextEditingController(text: user.user!.steamApiKey),
-                  decoration: greyInputDecoration),
-            ])),
-        Container(
-            margin: EdgeInsets.only(top: 20.h),
-            child: Text(
-              S.current.getApiKeyReasonTips,
-              style: TextStyle(
-                  color: AppColors.color999, fontSize: duSetFontSize(22)),
-            )),
+        // Container(
+        //     margin: EdgeInsets.only(top: 50.h),
+        //     child: Column(children: <Widget>[
+        //       Row(
+        //         children: <Widget>[
+        //           Container(
+        //               alignment: Alignment.centerLeft,
+        //               height: 50.h,
+        //               child: Text(
+        //                 "Steam API KEY",
+        //                 style: TextStyle(
+        //                     color: AppColors.color333,
+        //                     fontSize: duSetFontSize(24)),
+        //               )),
+        //           TextButton(
+        //             style: ButtonStyle(
+        //                 foregroundColor:
+        //                     MaterialStateProperty.all(AppColors.primaryYellow)),
+        //             onPressed: () async {
+        //               triggerManualGetSetting(user, 1);
+        //             },
+        //             child: Text(
+        //               '${S.current.goToGet}>>',
+        //               style: const TextStyle(
+        //                 fontSize: 12,
+        //                 decoration: TextDecoration.underline,
+        //               ),
+        //             ),
+        //           ),
+        //           Expanded(child: Container()),
+        //           loadings[1]
+        //               ? Container(
+        //                   width: 50.h,
+        //                   height: 50.h,
+        //                   margin: const EdgeInsets.only(right: 5),
+        //                   constraints: BoxConstraints.expand(
+        //                     width: 22.w,
+        //                     height: 22.w,
+        //                   ),
+        //                   child: const CircularProgressIndicator(
+        //                       strokeWidth: 2, color: AppColors.primaryYellow))
+        //               : (user.user!.steamApiKey != null &&
+        //                       user.user!.steamApiKey != "")
+        //                   ? IconFont(IconNames.icon_complete,
+        //                       color: AppColors.okGreenStr,
+        //                       size: duSetFontSize(25))
+        //                   : Container(
+        //                       height: 50.h,
+        //                       decoration: BoxDecoration(
+        //                           borderRadius: const BorderRadius.all(
+        //                               Radius.circular(2)),
+        //                           border: Border.all(
+        //                               color: AppColors.primaryYellow,
+        //                               width: 1)),
+        //                       child: BtnCustomWidget(
+        //                           padding: const EdgeInsets.symmetric(
+        //                               vertical: 2, horizontal: 3),
+        //                           backgroundColor: Colors.transparent,
+        //                           title: needManualSettings[1]
+        //                               ? S.current.goToSet
+        //                               : '    ' + S.current.obtain + '    ',
+        //                           titleColor: AppColors.primaryYellow,
+        //                           titleSize: fontSize,
+        //                           onPressed: () async {
+        //                             needManualSettings[1]
+        //                                 ? settingAndGet(user, 1)
+        //                                 : triggerGetSetting(user, 1);
+        //                           }),
+        //                     ),
+        //         ],
+        //       ),
+        //       const SizedBox(
+        //         height: 13,
+        //       ),
+        //       TextField(
+        //           obscureText: true,
+        //           readOnly: true,
+        //           style: TextStyle(
+        //               color: AppColors.darkerText, fontSize: duSetFontSize(24)),
+        //           controller:
+        //               TextEditingController(text: user.user!.steamApiKey),
+        //           decoration: greyInputDecoration),
+        //     ])),
+        // Container(
+        //     margin: EdgeInsets.only(top: 20.h),
+        //     child: Text(
+        //       S.current.getApiKeyReasonTips,
+        //       style: TextStyle(
+        //           color: AppColors.color999, fontSize: duSetFontSize(22)),
+        //     )),
         Container(
             margin: EdgeInsets.only(top: 30.h),
             child: Column(children: <Widget>[
               Row(children: getVisibilityComponents(user)),
             ])),
-        Container(
-            margin: EdgeInsets.only(top: 30.h),
-            child: Text(
-                "${S.current.getSteamInfoRemindFirst}\n${S.current.getSteamInfoRemindSecond}",
-                style: TextStyle(
-                    color: AppColors.color999, fontSize: duSetFontSize(22)))),
-        Container(
-            padding: const EdgeInsets.only(top: 12),
-            alignment: Alignment.centerLeft,
-            child: Text(S.current.getSteamInfoRemindHighlight,
-                style: TextStyle(
-                    color: AppColors.alarmRed, fontSize: duSetFontSize(22)))),
+        // Container(
+        //     margin: EdgeInsets.only(top: 30.h),
+        //     child: Text(
+        //         "${S.current.getSteamInfoRemindFirst}\n${S.current.getSteamInfoRemindSecond}",
+        //         style: TextStyle(
+        //             color: AppColors.color999, fontSize: duSetFontSize(22)))),
+        // Container(
+        //     padding: const EdgeInsets.only(top: 12),
+        //     alignment: Alignment.centerLeft,
+        //     child: Text(S.current.getSteamInfoRemindHighlight,
+        //         style: TextStyle(
+        //             color: AppColors.alarmRed, fontSize: duSetFontSize(22)))),
       ],
     );
   }
 
   void doCheck(UserModel _userModel) {
-    if ((currentStage < 0 || currentStage > 2) && countdownTimer != null) {
+    if ((currentStage < 0 || currentStage > 1) && countdownTimer != null) {
       countdownTimer?.cancel();
       countdownTimer = null;
       setState(() {
@@ -741,7 +741,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
     } else {
       var settingStatusReady = [
         steamTradeUrlIsEffective(),
-        steamApiKeyIsEffective(),
+        // steamApiKeyIsEffective(),
         steamInventoryVisibilityIsEffective()
       ];
       if (settingStatusReady[currentStage]) {
@@ -750,8 +750,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
         });
       } else if (currentStage >= 0 &&
           !loadings[0] &&
-          !loadings[1] &&
-          !loadings[2]) {
+          !loadings[1]) {
         triggerGetSetting(_userModel, currentStage);
       }
     }
@@ -873,9 +872,9 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                                   if (steamTradeUrlIsEffective()) {
                                     setResult++;
                                   }
-                                  if (steamApiKeyIsEffective()) {
-                                    setResult++;
-                                  }
+                                  // if (steamApiKeyIsEffective()) {
+                                  //   setResult++;
+                                  // }
                                   if (steamInventoryVisibilityIsEffective()) {
                                     setResult++;
                                   }
