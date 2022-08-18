@@ -521,11 +521,22 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
       return;
     }
     final checker = RequirementChecker.only(items: [
+      /// 账号封禁
       RequirementItem.account,
-      RequirementItem.phoneBinding,
-      RequirementItem.shopSellingBuffer,
-      RequirementItem.shop,
+
+      /// 库存公开，api，交易链接
       RequirementItem.steamAllInfo,
+
+      /// 绑定手机号
+      RequirementItem.phoneBinding,
+
+      /// 店铺封禁
+      RequirementItem.shop,
+
+      /// 在架数量
+      RequirementItem.shopSellingBuffer,
+
+      /// 店铺在线
       RequirementItem.shopOffline,
     ]);
     context.showLoading();
