@@ -300,7 +300,7 @@ class _AccessoryCategoryDetailPageState
         ShareButton(
           provider: () {
             return ShareContent(
-              title: detailItem?.marketHashName,
+              title: detailItem?.localMarket,
               url: ShareLinkBuilder.buildMarketCategoryLink(
                 detailItem?.marketHashName ?? "",
               ),
@@ -323,17 +323,21 @@ class _AccessoryCategoryDetailPageState
           if (detailItem != null) {
             body = _buildContentDetail(context);
           } else {
-            body = showPlaceholderLoading(
-              context: context,
-            );
+            body = _buildPlaceholderWidget(
+                context,
+                showPlaceholderLoading(
+                  context: context,
+                ));
           }
         } else {
           if (snapshot.hasError || detailItem == null) {
-            body = showPlaceholderError(
-                context: context,
-                onTap: () {
-                  resetData(true);
-                });
+            body = _buildPlaceholderWidget(
+                context,
+                showPlaceholderError(
+                    context: context,
+                    onTap: () {
+                      resetData(true);
+                    }));
           } else {
             body = _buildContentDetail(context);
           }
@@ -386,7 +390,10 @@ class _AccessoryCategoryDetailPageState
     );
   }
 
-  Widget _buildContentDetail(BuildContext context) {
+  Widget _buildBodyWidget(
+      {required BuildContext context,
+      required List<Widget> children,
+      bool? effectiveData}) {
     return Consumer<UserModel>(
       builder: (context, value, child) {
         _tabController.enableSwitch = UserModel.isLogin();
@@ -414,77 +421,90 @@ class _AccessoryCategoryDetailPageState
                   ),
                   centerTitle: true,
                   actions: [
-                    _builderWithValue(context),
+                    if (effectiveData == true) _builderWithValue(context),
                   ],
                 ),
-                Container(
-                  margin: const EdgeInsets.only(
-                      left: 14, right: 14, bottom: 10, top: 5),
-                  decoration: const BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.all(Radius.circular(4)),
-                  ),
-                  child: Column(children: [
-                    // 详细信息
-                    _itemDetails(),
-                    // 不同磨损度价格
-                    if (appearanceList != null)
-                      ItemAppearance(
-                        appearanceList: appearanceList!,
-                        marketHashName: marketHashName,
-                        exterior: detailItem!.exterior.toString(),
-                        currency: detailItem!.currencyLocal,
-                        callBack: (String item) {
-                          marketHashName = item;
-                          resetData(true);
-                        },
-                      ),
-                    // 分割线
-                    const Divider(
-                      height: 20,
-                      thickness: 1,
-                      color: AppColors.listingSplit,
-                    ),
-                    // 在售数量、求购 FIXME: 内测阶段为了过首次审核屏蔽非中文的求购按钮
-                    (false && Platform.isIOS && Intl.getCurrentLocale() != "zh")
-                        ? Container()
-                        : _itemWantToBuy(),
-                  ]),
-                ),
-                // 选项卡
-                Container(
-                  color: AppColors.colorFFF,
-                  width: double.infinity,
-                  child: CustomTabBar(
-                    onTap: (tab) {
-                      if (!UserModel.isLogin()) {
-                        NavigatorUtils.push(
-                          context,
-                          LoginRoute(),
-                        );
-                        return;
-                      }
-                    },
-                    isScrollable: true,
-                    controller: _tabController,
-                    tabs: _tabContentList
-                        .map((e) => Tab(text: e['name']))
-                        .toList(),
-                  ),
-                ),
-                const Divider(
-                  height: 1,
-                ),
-                Expanded(
-                  flex: 1,
-                  child: _body(),
-                ),
+                ...children,
               ],
             )
           ],
         );
       },
     );
+  }
+
+  /// 构建占位的内容（Loading、错误视图）
+  Widget _buildPlaceholderWidget(BuildContext context, Widget placeholder) {
+    return _buildBodyWidget(context: context, children: [
+      Expanded(
+        child: placeholder,
+      )
+    ]);
+  }
+
+  /// 构建真实的主体内容
+  Widget _buildContentDetail(BuildContext context) {
+    return _buildBodyWidget(context: context, effectiveData: true, children: [
+      Container(
+        margin: const EdgeInsets.only(left: 14, right: 14, bottom: 10, top: 5),
+        decoration: const BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.all(Radius.circular(4)),
+        ),
+        child: Column(children: [
+          // 详细信息
+          _itemDetails(),
+          // 不同磨损度价格
+          if (appearanceList != null)
+            ItemAppearance(
+              appearanceList: appearanceList!,
+              marketHashName: marketHashName,
+              exterior: detailItem!.exterior.toString(),
+              currency: detailItem!.currencyLocal,
+              callBack: (String item) {
+                marketHashName = item;
+                resetData(true);
+              },
+            ),
+          // 分割线
+          const Divider(
+            height: 20,
+            thickness: 1,
+            color: AppColors.listingSplit,
+          ),
+          // 在售数量、求购 FIXME: 内测阶段为了过首次审核屏蔽非中文的求购按钮
+          (false && Platform.isIOS && Intl.getCurrentLocale() != "zh")
+              ? Container()
+              : _itemWantToBuy(),
+        ]),
+      ),
+      // 选项卡
+      Container(
+        color: AppColors.colorFFF,
+        width: double.infinity,
+        child: CustomTabBar(
+          onTap: (tab) {
+            if (!UserModel.isLogin()) {
+              NavigatorUtils.push(
+                context,
+                LoginRoute(),
+              );
+              return;
+            }
+          },
+          isScrollable: true,
+          controller: _tabController,
+          tabs: _tabContentList.map((e) => Tab(text: e['name'])).toList(),
+        ),
+      ),
+      const Divider(
+        height: 1,
+      ),
+      Expanded(
+        flex: 1,
+        child: _body(),
+      ),
+    ]);
   }
 
   // 物品图、name、参考价格
@@ -572,7 +592,6 @@ class _AccessoryCategoryDetailPageState
                               priceSize: 20,
                               currency: detailItem!.currency,
                               currencySize: 20,
-                              fontFamily: null,
                               fontWeight: null,
                             ),
                             Text(

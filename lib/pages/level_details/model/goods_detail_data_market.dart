@@ -31,7 +31,7 @@ class GoodsDetailDataMarket with GoodsDetailData {
   bool get hadSticker => base.stickerJson.isNotEmpty;
 
   @override
-  bool get isCanBug => base.isCanBug;
+  bool get isCanBuy => base.isCanBug;
 
   @override
   String? get marketHashName => base.marketHashName;

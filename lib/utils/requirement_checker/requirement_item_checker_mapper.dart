@@ -49,6 +49,10 @@ extension Mapper on RequirementItem {
         return SteamAllInfoChecker();
       case RequirementItem.shopSellingBuffer:
         return ShopSellingBufferChecker();
+      case RequirementItem.steamRegisterTime:
+        return SteamRegisterTimeChecker();
+      case RequirementItem.phoneBinding:
+        return PhoneBindingChecker();
     }
   }
 }

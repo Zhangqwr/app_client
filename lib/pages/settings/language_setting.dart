@@ -3,6 +3,7 @@ import 'package:cs2go_app/events/reboot_app_event.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/settings/system_setting.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
+import 'package:cs2go_app/provider/system_message_model.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
@@ -75,9 +76,11 @@ class _LanguageSettingState extends State<LanguageSetting> {
                           Navigator.pop(context, true);
                           // 2、更新语言设置
                           currentLocale.setLocalByCode(item.languageCode, null);
-                          // 3、重启应用
+                          // 3、清理系统消息
+                          globalSystemMessageProvider.clearAllData();
+                          // 4、重启应用
                           eventBusUtil.emit(RebootAppEvent());
-                          // 4、清空路由
+                          // 5、清空路由
                           context.router.popUntilRoot();
                         },
                       ),

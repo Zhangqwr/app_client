@@ -1,11 +1,13 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/dialogs/dqf_buy_success_dialog.dart';
+import 'package:cs2go_app/dialogs/send_trade_offer_success_dialog.dart';
 import 'package:cs2go_app/events/buy_success_event.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/packages/counter/src/counter.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/join_steam_time.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/order_props.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
@@ -20,6 +22,7 @@ import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
+import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/safe_area_bottom_single_button.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -28,6 +31,7 @@ import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
+import '../../../browser/invisible_paysolution_webview_page.dart';
 import 'header.dart';
 import 'order_accessory.dart';
 
@@ -49,6 +53,10 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
   // 用来表示第一次初始化
   bool customFirstInit = false;
   Future<Order>? _future;
+  _setFuture(Future<Order>? future) {
+    _future?.then((value) => Counter.removeByKey(value.orderId));
+    _future = future;
+  }
 
   Future<Order> _fetchOrderInfo() async {
     final response = await BaseNetWork.instance.openapi
@@ -63,13 +71,13 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
   _reloadOrder({bool usingSetState = true}) {
     if (usingSetState) {
       setState(() {
-        _future = _fetchOrderInfo();
+        _setFuture(_fetchOrderInfo());
         _traceByFuture();
       });
       return;
     }
 
-    _future = _fetchOrderInfo();
+    _setFuture(_fetchOrderInfo());
     _traceByFuture();
   }
 
@@ -102,7 +110,12 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
             Expanded(
               child: ListView(
                 children: [
-                  Header(order: order),
+                  Header(
+                    order: order,
+                    onExpired: () {
+                      _reloadOrder();
+                    },
+                  ),
                   if (order.isSeller)
                     JoinSteamTime(
                       isBuyer: false,
@@ -213,6 +226,25 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
                 }
               }
             }
+          } else {
+            context.showLoading();
+            // 如果没有缓存二维码，请求二维码并进行缓存
+            String? qrcode = await NavigatorUtils.pushTransparentPage<String>(
+                context: context, page: InvisiblePaySolutionWebViewPage(url));
+            if (qrcode == null || qrcode.isEmpty || qrcode == "failed") {
+              context.hideLoading();
+              return false;
+            }
+            qrcode = qrcode.replaceAll("\"", "");
+            String orderId = url
+                .replaceAll("https://pay.sn/cs2go/", "")
+                .split("/")[1]
+                .split("%2C")[0];
+            final cache = FFCache(name: 'pay_code');
+            await cache.init();
+            await cache.setStringWithTimeout(
+                orderId, qrcode, Duration(minutes: 15));
+            _payOrder(order);
           }
         }
         break;
@@ -225,7 +257,17 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
 
   /// 待发报价的需要发报价
   _deliverOrder(Order order) async {
-    await sendTradeOfferForOrder(order.orderId);
+    final ret = await sendTradeOfferForOrder(order.orderId);
+    if (ret == true) {
+      presentSendOfferSuccessDialog(
+        context,
+        enableConfirm: false,
+        onCancel: () {
+          /// 关闭当前弹窗
+          AppDialog.dismiss(context, true);
+        },
+      );
+    }
 
     /// 发送报价之后，不管结果如何都刷新一次订单信息
     _reloadOrder();

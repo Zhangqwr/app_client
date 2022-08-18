@@ -21,6 +21,8 @@ class RouteName {
   static const String commonWebViewPage = '/commonWebView';
   static const String invisiblePaySolutionWebViewPage =
       '/invisiblePaySolutionWebView';
+  static const String invisiblePaySolutionTrueMoneyWebViewPage =
+      '/invisiblePaySolutionTrueMoneyWebView';
 
   /// app主页
   static const String appMain = '/main';
@@ -45,6 +47,9 @@ class RouteName {
 
   /// 更新steam api key
   static const String steamUpdateInventoryPublic = "/steam/update_inventory";
+
+  /// 更新steam cookie
+  static const String steamUpdateCookie = "/steam/update_cookie";
 
   /// 注册后引导页1
   static const String guideOne = '/guide/transaction/first';
@@ -124,7 +129,9 @@ class RouteName {
   static const String settingPushPage = '/setting/push';
 
   /// 绑定手机号
-  static const String bindPhone = '/setting/bind_phone';
+  static const String bindPhone = '/setting/bind_phone'; // 准备弃用
+  static const String bindPhoneInputNumber = '/setting/bind_phone_input_number';
+  static const String bindPhoneInputCode = '/setting/bind_phone_input_code';
 
   /// 帮助中心
   // static const String helpCenter = '/help';

@@ -9,10 +9,12 @@ import 'package:cs2go_app/dialogs/pay_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/pay_success_dialog.dart';
 import 'package:cs2go_app/dialogs/send_trade_offer_success_dialog.dart';
 import 'package:cs2go_app/events/buy_success_event.dart';
+import 'package:cs2go_app/events/market_not_exist_event.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/browser/invisible_paysolution_webview_page.dart';
+import 'package:cs2go_app/pages/browser/steam_info_page_result.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
 import 'package:cs2go_app/pages/order/order_service.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -20,6 +22,7 @@ import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
+import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_context.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
@@ -31,6 +34,7 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:ffcache/ffcache.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
@@ -237,7 +241,16 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
         );
         final anyChecker = await checker.check(response: e);
         if (anyChecker != null) {
-          await anyChecker.process(context);
+          final ret = await anyChecker.process(context);
+
+          /// 更新cookie成功后自动再次报价
+          if (anyChecker is SteamCookieChecker && ret is DialogPopValueOk) {
+            final updated = await context.router
+                .pushNamed<SteamInfoPageResult>(RouteName.steamUpdateCookie);
+            if (updated is SteamInfoPageSuccessResult) {
+              return sendTradeOfferForOrder(orderId);
+            }
+          }
           return false;
         }
       }
@@ -308,6 +321,9 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             ));
         final success = payRet != null && (payRet as String).isNotEmpty;
         return success;
+      case "callPaySolutionTrueMoney":
+        toastInfo("开发中");
+        return false;
     }
     return false;
   }
@@ -367,6 +383,11 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       context.hideLoading();
 
       if (resp.data!.code != 0) {
+        final steamError = await resp.checkIfHaveSteamError();
+        if (steamError != 0) {
+          return null;
+        }
+
         /// 校验特殊错误类型
         final checker = RequirementChecker.only(
           items: [
@@ -384,7 +405,13 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
         );
         final anyChecker = await checker.check(response: resp);
         if (anyChecker != null) {
-          anyChecker.process(context);
+          final ret = await anyChecker.process(context);
+          if (anyChecker is MarketNotExistChecker) {
+            eventBusUtil.emit(MarketNotExistEvent(appAsset: asset));
+          }
+          if (anyChecker is SteamCookieChecker && ret is DialogPopValueOk) {
+            context.router.pushNamed(RouteName.steamUpdateCookie);
+          }
           return null;
         }
 
@@ -428,6 +455,11 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       context.hideLoading();
 
       if (buyResp.data!.code != 0) {
+        final steamError = await buyResp.checkIfHaveSteamError();
+        if (steamError != 0) {
+          return null;
+        }
+
         /// 校验特殊错误类型
         final checker = RequirementChecker.only(
           items: [
@@ -437,7 +469,6 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             RequirementItem.marketNotExist,
             RequirementItem.steamCookie,
             RequirementItem.inventoryBuffer,
-            RequirementItem.steamInventoryPublic,
             RequirementItem.orderCountBuffer,
             RequirementItem.tradeOfferBuffer,
             RequirementItem.waitingPayBuffer,
@@ -453,6 +484,11 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
               EventTrackerBuy.payPanelRecharge(page);
             }
             context.router.pushNamed(RouteName.myWallet);
+          } else if (anyChecker is MarketNotExistChecker) {
+            eventBusUtil.emit(MarketNotExistEvent(appAsset: asset));
+          } else if (anyChecker is SteamCookieChecker &&
+              ret is DialogPopValueOk) {
+            context.router.pushNamed(RouteName.steamUpdateCookie);
           }
           return null;
         }
@@ -483,35 +519,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
           .getMarketApi()
           .payInfo(orderId: orderId);
       context.hideLoading();
-
       if (resp.data!.code != 0) {
-        /// 校验特殊错误类型
-        final checker = RequirementChecker.only(
-          items: [
-            RequirementItem.account,
-            RequirementItem.buy,
-            RequirementItem.marketNotExist,
-            RequirementItem.steamCookie,
-            RequirementItem.inventoryBuffer,
-            RequirementItem.steamInventoryPublic,
-            RequirementItem.orderCountBuffer,
-            RequirementItem.tradeOfferBuffer,
-            RequirementItem.waitingPayBuffer,
-          ],
-        );
-        final anyChecker = await checker.check(response: resp);
-        if (anyChecker != null) {
-          return null;
-        }
-
-        /// 其他错误默认弹窗
-        presentBuyFailDialog(
-          context,
-          onConfirm: () {
-            /// 关闭当前弹窗
-            AppDialog.dismiss(context);
-          },
-        );
         return null;
       }
       return resp.data!.data;

@@ -6,6 +6,7 @@ import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
+import 'package:cs2go_app/provider/system_message_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
@@ -14,9 +15,11 @@ import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/widget_utils.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
+import 'package:cs2go_app/widgets/small_horn.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+/// 商城首页自定义头部视图
 class ShoppingMallHeader extends SliverPersistentHeaderDelegate {
   final double? collapsedHeight;
   final double? expandedHeight;
@@ -25,6 +28,7 @@ class ShoppingMallHeader extends SliverPersistentHeaderDelegate {
   final String? title;
   final PreferredSizeWidget? bottom;
   final double searchBarHeight;
+  final double smallHornHeight;
 
   // 用于处理leading Icon的位置
   final double _iconLeftMargin = Dimens.screenPadding;
@@ -39,6 +43,7 @@ class ShoppingMallHeader extends SliverPersistentHeaderDelegate {
 
   ShoppingMallHeader(
       {required this.searchBarHeight,
+      required this.smallHornHeight,
       this.collapsedHeight,
       this.expandedHeight,
       this.paddingTop,
@@ -94,6 +99,7 @@ class ShoppingMallHeader extends SliverPersistentHeaderDelegate {
     if (shrinkOffset >= searchBarHeight) {
       contentHeight -= (shrinkOffset - searchBarHeight);
     }
+    final smallHornData = globalSystemMessageProvider.smallHornMarket;
     return Container(
       decoration: const BoxDecoration(color: AppColors.mainBackground),
       height: maxExtent,
@@ -126,12 +132,34 @@ class ShoppingMallHeader extends SliverPersistentHeaderDelegate {
                     left: 0,
                     right: 0,
                     bottom: bottomHeight,
-                    child: Container(
-                      child: child!,
-                      decoration: BoxDecoration(
-                          color: AppColors.mainBackground,
-                          borderRadius: BorderRadius.vertical(
-                              top: Radius.circular(16.customFit))),
+                    child: Column(
+                      children: [
+                        if (smallHornData != null && smallHornHeight > 0)
+                          Container(
+                            height: smallHornHeight,
+                            child: SmallHorn(
+                              text: smallHornData.title,
+                              textColor: smallHornData.titleColor,
+                              backGroundColor: smallHornData.backgroundColor,
+                              padding: EdgeInsets.only(
+                                  left: Dimens.screenPadding,
+                                  right: Dimens.screenPadding,
+                                  top: 5,
+                                  bottom: 12),
+                              onTap: () {
+                                globalSystemMessageProvider
+                                    .updateSmallHornMarket(null);
+                              },
+                            ),
+                          ),
+                        Container(
+                          child: child!,
+                          decoration: BoxDecoration(
+                              color: AppColors.mainBackground,
+                              borderRadius: BorderRadius.vertical(
+                                  top: Radius.circular(16.customFit))),
+                        )
+                      ],
                     ),
                   )
                 ],
@@ -169,7 +197,7 @@ class ShoppingMallHeader extends SliverPersistentHeaderDelegate {
     return AppBar(
       backgroundColor: Colors.transparent,
       elevation: 0,
-      foregroundColor: Colors.black,
+      // foregroundColor: Colors.black,
       title: Opacity(opacity: opacity, child: Text(S.of(context).weaponMall)),
       centerTitle: true,
       leadingWidth:

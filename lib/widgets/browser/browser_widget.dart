@@ -178,11 +178,11 @@ class _BrowserWidgetState extends State<BrowserWidget> {
           initialCookies: dependency?.initialCookies ?? const <WebViewCookie>[],
         ),
         Positioned(
-          child: ProgressBar(progress: _progressController.stream),
           top: 0,
           left: 0,
           right: 0,
           height: 1,
+          child: ProgressBar(progress: _progressController.stream),
         ),
       ],
     );

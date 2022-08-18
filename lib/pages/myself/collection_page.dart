@@ -2,7 +2,7 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/myself/follow_class.dart';
 import 'package:cs2go_app/pages/myself/follow_market.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
-import 'package:cs2go_app/widgets/tab_app_bar.dart';
+import 'package:cs2go_app/widgets/custom_app_bar/tab_app_bar.dart';
 import 'package:flutter/material.dart';
 
 // 收藏页面类型
