@@ -93,7 +93,7 @@
 		<true/>
 	</dict>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>需要访问你的相册权限</string>
+	<string>Save the picture to your album</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>
@@ -124,5 +124,7 @@
 	<true/>
 	<key>AdvertiserTrackingEnabled</key>
 	<true/>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>Provide better personalized referral service</string>
 </dict>
 </plist>
