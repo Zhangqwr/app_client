@@ -146,6 +146,7 @@ class _RootTabsPageState extends State<RootTabsPage>
     // });
     // context.router.push(const SteamInfoPageRoute());
     if (data.regedit?.newAccount == 1) {
+      EventTrackerLogin.registerSuccess();
       _stydyEndSubscription?.cancel();
       _stydyEndSubscription = eventBusUtil.on<TradeFlowStudyEndEvent>((event) {
         TodoListManager.instance.getData(context, true);
@@ -154,6 +155,7 @@ class _RootTabsPageState extends State<RootTabsPage>
     } else {
       TodoListManager.instance.getData(context, true);
     }
+    EventTrackerLogin.loginSuccess();
 
     bindCrashUserIdentifier(data.account.id.toString());
     bindCrashUserNickName(data.account.nickname);

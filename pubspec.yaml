@@ -90,7 +90,8 @@ dependencies:
   #     path: ../openapi
 
   webview_cookie_manager: ^2.0.6
-  flutter_share_me: 1.3.0
+  flutter_share_me:
+    git: https://github.com/niwaguan/flutter_share_me.git
   # 系统分享
   share_plus:
   dio_cookie_manager: ^2.0.0
@@ -136,6 +137,7 @@ dependencies:
   flutter_local_notifications: 9.6.1
   firebase_crashlytics: 2.8.4
   system_boot_time:
+  facebook_app_events: 0.17.0
 
 dependency_overrides:
 #  decimal: 1.5.0

@@ -18,6 +18,7 @@ import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/payment_utils.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_wallet.dart';
 import 'package:cs2go_app/widgets/button/button.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
@@ -356,6 +357,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             if (!rechargeEnabled()) {
               return;
             }
+            EventTrackerWallet.startRecharge();
             openPaySelectView(
                 context: context,
                 amount: _rechargeController.text,

@@ -95,6 +95,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             .split("/")[1]
             .split("%2C")[0];
       }
+      EventTrackerBuy.paySuccess(price, asset, true);
       eventBusUtil.emit(BuySuccessEvent(
         isDQF: true,
         marketHashName: marketHashName,
@@ -151,6 +152,8 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
           .split("/")[1]
           .split("%2C")[0];
     }
+
+    EventTrackerBuy.paySuccess(price, asset, false);
 
     /// 发送购买成功通知，刷新数据
     eventBusUtil.emit(
