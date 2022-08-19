@@ -175,6 +175,7 @@ class _RootTabsPageState extends State<RootTabsPage>
   @override
   void initState() {
     super.initState();
+    EventTracker.facebookAppEvents.setAdvertiserTracking(enabled: true);
     _subscription = eventBusUtil.on<TabBarSelectChangeEvent>((event) {
       _changeActiveTabByName(event.tab);
     });

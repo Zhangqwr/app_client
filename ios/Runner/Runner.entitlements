@@ -9,5 +9,7 @@
 		<string>applinks:www.cs2go.com</string>
 		<string>applinks:link.cs2go.com</string>
 	</array>
+	<key>keychain-access-groups</key>
+	<array/>
 </dict>
 </plist>
