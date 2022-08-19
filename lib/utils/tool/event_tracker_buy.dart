@@ -13,11 +13,27 @@ extension EventTrackerBuy on EventTracker {
   /// 【弹窗】点击确认支付
   static payPanelConfirm(
       PageNameEnum fromPage, String payType, double price) async {
-    EventTracker.unifiedReporting('pay_panel_confirm', {
-      'from_page': PageNameEnumExtension.getPageNameByCode(fromPage),
-      'pay_type': payType,
-      'price_section': EventTracker.formatPriceSection(price)
-    });
+    EventTracker.unifiedReporting(
+        'pay_panel_confirm',
+        {
+          'from_page': PageNameEnumExtension.getPageNameByCode(fromPage),
+          'pay_type': payType,
+          'price_section': EventTracker.formatPriceSection(price)
+        },
+        reportToFacebook: false);
+    EventTracker.facebookAppEvents
+        .logInitiatedCheckout(totalPrice: price, contentType: payType);
+  }
+
+  /// 支付成功
+  static paySuccess(double price, String asset, bool isDQF) {
+    EventTracker.unifiedReporting("pay_success", {"price": price},
+        reportToFacebook: false);
+    EventTracker.facebookAppEvents
+        .logPurchase(amount: price, currency: defaultUserModel.currency(), parameters: {
+          "asset": asset,
+      "dqf": isDQF,
+    },);
   }
 
   /// 【弹窗】余额不足点击充值

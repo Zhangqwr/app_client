@@ -5,6 +5,7 @@ import 'package:cs2go_app/firebase/setup.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/browser/message_handler/page_switcher.dart';
 import 'package:cs2go_app/provider/global.p.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_messaging.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -79,12 +80,15 @@ mixin FirebaseMessagingReceiver<T extends StatefulWidget> on State<T> {
     /// firebase_messaging 框架点击推送回调
     _firebaseMessagingTapSubscription =
         FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
-      handleMessage(MessagingDecoder().decode(message.data));
+      final m = MessagingDecoder().decode(message.data);
+      handleMessage(m);
+      EventTrackerMessage.revealNotification(m);
     });
 
     /// Android依赖的前台推送
     _localMessagingTapSubscription = selectNotificationSubject.listen((value) {
       handleMessage(value);
+      EventTrackerMessage.revealNotification(value);
     });
 
     _tokenRefreshSubscription =
