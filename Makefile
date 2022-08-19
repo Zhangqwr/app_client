@@ -63,3 +63,4 @@ release:
 	./scripts/release-ios.sh release
 	./scripts/upload-pgyer.sh ./build/app/outputs/ipa/app_client.ipa
 	./scripts/release-android.sh release
+	./scripts/upload-pgyer.sh ./build/app/outputs/flutter-apk/app-production-release.apk
