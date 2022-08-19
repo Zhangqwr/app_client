@@ -190,13 +190,10 @@ class _BindPhoneInputCodePageState extends State<BindPhoneInputCodePage> {
     }
 
     final api = BaseNetWork.instance.openapi.getAccountApi();
-
-    /// 1：绑定手机号；2：换绑手机；
-    int sendType = defaultUserModel.user?.phoneNumber == null ? 1 : 2;
     try {
       Response<PackBool> resp = await api.bindPhone(
         verifyCodeCheckReq: VerifyCodeCheckReq((b) => b
-          ..sendType = sendType
+          ..sendType = 1
           ..countryPrefix = countryCode
           ..phoneNumber = phone
           ..verifyCode = code),

@@ -4,7 +4,6 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/packages/counter/src/counter.dart';
 import 'package:cs2go_app/utils/utils.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
@@ -122,13 +121,11 @@ class _VerificationCodeTimerWidgetState
 /// phoneNumber 手机号码
 Future<bool> sendVerifyCodeByBindPhone(
     {required String countryCode, required String phoneNumber}) async {
-  /// 1：绑定手机号；2：换绑手机；
-  int sendType = defaultUserModel.user?.phoneNumber == null ? 1 : 2;
   try {
     final instance = BaseNetWork.instance.openapi.getLoginApi();
     var result = await instance.sendVerifyCode(
       verifyCodeSendReq: VerifyCodeSendReq((b) => b
-        ..sendType = sendType
+        ..sendType = 1
         ..countryPrefix = countryCode
         ..phoneNumber = phoneNumber),
     );
