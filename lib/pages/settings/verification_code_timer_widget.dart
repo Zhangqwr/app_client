@@ -1,6 +1,8 @@
 import 'dart:async';
+
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/packages/counter/src/counter.dart';
@@ -134,11 +136,11 @@ Future<bool> sendVerifyCodeByBindPhone(
       toastInfo(S.current.codeVerificationHadSend);
       return true;
     } else {
-      toastInfo(S.current.codeVerificationSendError);
+      toastInfo(result.data?.msg ?? S.current.codeVerificationSendError);
       return false;
     }
   } catch (e) {
-    toastInfo(S.current.codeVerificationSendError);
+    toastInfo(e.asErrorString());
     return false;
   }
 }
