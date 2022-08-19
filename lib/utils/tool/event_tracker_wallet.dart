@@ -11,4 +11,9 @@ extension EventTrackerWallet on EventTracker {
   static rechargeSuccess() async {
     EventTracker.unifiedReporting('wallet_recharge_success', null);
   }
+
+  /// 充值失败
+  static rechargeFail() async {
+    EventTracker.unifiedReporting('wallet_recharge_fail', null);
+  }
 }

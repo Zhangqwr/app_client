@@ -1,12 +1,12 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:auto_route/auto_route.dart';
 // import 'dart:typed_data';
 // import 'dart:ui' as ui;
 
 import 'package:cs2go_app/constants/business_type.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -15,6 +15,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/int_format.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_wallet.dart';
 import 'package:cs2go_app/utils/utils.dart';
 import 'package:cs2go_app/widgets/counter.dart';
 import 'package:cs2go_app/widgets/getPriceShow.dart';
@@ -23,7 +24,6 @@ import 'package:cs2go_app/widgets/safe_area_bottom_single_button.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-
 // import 'package:flutter/rendering.dart';
 import 'package:openapi/openapi.dart';
 import 'package:url_launcher/url_launcher_string.dart';
@@ -192,10 +192,12 @@ class _PromptPayPageState extends State<PromptPayPage> {
       case BusinessTypeEnum.recharge:
         Recharge? ret = await getRechargeInfo(encodedOrderId);
         if (ret?.orderStatus == OrderStatusEnum.successful.statusCode) {
+          EventTrackerWallet.rechargeSuccess();
           checkStatusTimer?.cancel();
           NavigatorUtils.replaceRoute(
               context, PayResultPageRoute(rechargeInfo: ret));
         } else if (ret?.orderStatus == OrderStatusEnum.failed.statusCode) {
+          EventTrackerWallet.rechargeFail();
           checkStatusTimer?.cancel();
           setState(() {
             status = OrderStatusEnum.failed.statusCode;
