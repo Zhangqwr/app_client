@@ -1,9 +1,13 @@
+import 'dart:io';
+
 import 'package:cs2go_app/api/api_config.dart';
 import 'package:cs2go_app/api/interceptors/app_version_interceptor.dart';
 import 'package:cs2go_app/api/interceptors/cookie_interceptor.dart';
 import 'package:cs2go_app/api/interceptors/language_interceptor.dart';
 import 'package:cs2go_app/api/interceptors/login_expired_interceptor.dart';
 import 'package:cs2go_app/api/interceptors/push_token_interceptor.dart';
+import 'package:cs2go_app/env_config.dart';
+import 'package:dio/adapter.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:openapi/openapi.dart';
@@ -28,12 +32,21 @@ class BaseNetWork {
   }
 
   static Openapi _buildOpenapi({int? connectTimeout, int? receiveTimeout}) {
+    final dio = Dio(BaseOptions(
+      baseUrl: kIsWeb ? ApiConfig.webBaseURL : ApiConfig.baseURL,
+      connectTimeout: connectTimeout,
+      receiveTimeout: receiveTimeout,
+    ));
+    if (Env.envConfig.isDebugMode) {
+      (dio.httpClientAdapter as DefaultHttpClientAdapter).onHttpClientCreate =
+          (HttpClient dioClient) {
+        dioClient.badCertificateCallback =
+            ((X509Certificate cert, String host, int port) => true);
+        return dioClient;
+      };
+    }
     return Openapi(
-      dio: Dio(BaseOptions(
-        baseUrl: kIsWeb ? ApiConfig.webBaseURL : ApiConfig.baseURL,
-        connectTimeout: connectTimeout,
-        receiveTimeout: receiveTimeout,
-      )),
+      dio: dio,
       interceptors: [
         loginExpiredInterceptor,
         cookieInterceptor,

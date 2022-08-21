@@ -2,7 +2,8 @@ import 'package:auto_route/annotations.dart';
 import 'package:cs2go_app/pages/myself/setting_push.dart';
 import 'package:cs2go_app/pages/settings/about.dart';
 import 'package:cs2go_app/pages/settings/account_setting.dart';
-import 'package:cs2go_app/pages/settings/bind_phone.dart';
+import 'package:cs2go_app/pages/settings/bind_phone_input_code.dart';
+import 'package:cs2go_app/pages/settings/bind_phone_input_number.dart';
 import 'package:cs2go_app/pages/settings/language_setting.dart';
 import 'package:cs2go_app/pages/settings/steam_setting.dart';
 import 'package:cs2go_app/pages/settings/system_setting.dart';
@@ -32,9 +33,14 @@ const settingsRoutes = <AutoRoute>[
     page: AboutPage,
   ),
   AutoRoute(
-    path: RouteName.bindPhone,
+    path: RouteName.bindPhoneInputNumber,
     guards: [AuthGuard],
-    page: BindPhonePage,
+    page: BindPhoneInputNumberPage,
+  ),
+  AutoRoute(
+    path: RouteName.bindPhoneInputCode,
+    guards: [AuthGuard],
+    page: BindPhoneInputCodePage,
   ),
   AutoRoute(
     path: RouteName.languageSetting,

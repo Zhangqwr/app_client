@@ -2230,13 +2230,13 @@ class S {
     );
   }
 
-  /// `1.卖家发起供应报价后，您（求购方）需要在12小时内接受报价，en`
-  String get wantNoticeFirst {
+  /// `1.卖家发起供应报价后，您（求购方）需要在{time}内接受报价，en`
+  String wantNoticeFirst(Object time) {
     return Intl.message(
-      '1.卖家发起供应报价后，您（求购方）需要在12小时内接受报价，en',
+      '1.卖家发起供应报价后，您（求购方）需要在$time内接受报价，en',
       name: 'wantNoticeFirst',
       desc: '',
-      args: [],
+      args: [time],
     );
   }
 
@@ -2360,13 +2360,13 @@ class S {
     );
   }
 
-  /// `您支付成功后，5分钟请发送Steam报价，卖家将在12小时内发货en`
-  String get buyPaymentNotice {
+  /// `您支付成功后，请5分钟内发送Steam报价，卖家将在{time}内发货en`
+  String buyPaymentNotice(Object time) {
     return Intl.message(
-      '您支付成功后，5分钟请发送Steam报价，卖家将在12小时内发货en',
+      '您支付成功后，请5分钟内发送Steam报价，卖家将在$time内发货en',
       name: 'buyPaymentNotice',
       desc: '',
-      args: [],
+      args: [time],
     );
   }
 
@@ -4510,10 +4510,10 @@ class S {
     );
   }
 
-  /// `Waiting for seller's offer`
+  /// `Waiting for seller's offer en`
   String get waitingSellerOffer {
     return Intl.message(
-      'Waiting for seller\'s offer',
+      'Waiting for seller\'s offer en',
       name: 'waitingSellerOffer',
       desc: '',
       args: [],
@@ -4877,16 +4877,6 @@ class S {
       name: 'webLottery',
       desc: '',
       args: [],
-    );
-  }
-
-  /// `您的邀请码：{code}`
-  String webYourInviteCode(Object code) {
-    return Intl.message(
-      '您的邀请码：$code',
-      name: 'webYourInviteCode',
-      desc: '',
-      args: [code],
     );
   }
 
@@ -6415,6 +6405,116 @@ class S {
     return Intl.message(
       '求购或账号违规冻结的余额，包含可提现和不可提现余额',
       name: 'balanceFrozenDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `无法获取Steam注册时间 en`
+  String get steamRegisterTimeUnavailable {
+    return Intl.message(
+      '无法获取Steam注册时间 en',
+      name: 'steamRegisterTimeUnavailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Steam账号不符，请重新验证 en`
+  String get steamAccountNotMatch {
+    return Intl.message(
+      'Steam账号不符，请重新验证 en',
+      name: 'steamAccountNotMatch',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `CS2GO 新功能`
+  String get webBannerShareIntroduceTitle {
+    return Intl.message(
+      'CS2GO 新功能',
+      name: 'webBannerShareIntroduceTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `为了及时通知您发货，请验证手机号`
+  String get bindPhoneDescribe {
+    return Intl.message(
+      '为了及时通知您发货，请验证手机号',
+      name: 'bindPhoneDescribe',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请验证您需要更换的手机号`
+  String get replaceBindPhoneDescribe {
+    return Intl.message(
+      '请验证您需要更换的手机号',
+      name: 'replaceBindPhoneDescribe',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `您的手机号仅用于接受交易信息，CS2GO不会通过手机号向您索要Steam账号或者其他信息`
+  String get bindPhoneDescribeDetailed {
+    return Intl.message(
+      '您的手机号仅用于接受交易信息，CS2GO不会通过手机号向您索要Steam账号或者其他信息',
+      name: 'bindPhoneDescribeDetailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请输入手机号`
+  String get pleaseInputPhoneNumber {
+    return Intl.message(
+      '请输入手机号',
+      name: 'pleaseInputPhoneNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请您输入短信验证码`
+  String get bindPhoneInputCodeDescribe {
+    return Intl.message(
+      '请您输入短信验证码',
+      name: 'bindPhoneInputCodeDescribe',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请输入验证码`
+  String get pleaseInputVerificationCode {
+    return Intl.message(
+      '请输入验证码',
+      name: 'pleaseInputVerificationCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `验证码错误，请重新输入`
+  String get errorTipsVerificationCodePleaseInputAgain {
+    return Intl.message(
+      '验证码错误，请重新输入',
+      name: 'errorTipsVerificationCodePleaseInputAgain',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `邀请码`
+  String get inviteCode {
+    return Intl.message(
+      '邀请码',
+      name: 'inviteCode',
       desc: '',
       args: [],
     );

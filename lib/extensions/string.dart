@@ -70,4 +70,14 @@ extension StringExtension on String {
 
   /// 生成cookie的通用domain
   String get wildcardDomain => "." + this;
+
+  /// 将字符串编码为query字段可用的值。
+  /// 根据 http://rfc2cn.com/rfc3986.html (2.3条）
+  /// "-" / "." / "_" / "~" 在query中出现是合法的，但是部分app无法识别，
+  /// 导致点击链接进入浏览器时携带参数不完整。
+  String get asUriQuery => Uri.encodeQueryComponent(this)
+      .replaceAll("-", "%2D")
+      .replaceAll(".", "%2E")
+      .replaceAll("_", "%5F")
+      .replaceAll("~", "%7E");
 }

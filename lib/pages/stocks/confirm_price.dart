@@ -15,11 +15,13 @@ import 'package:cs2go_app/pages/stocks/widgets/count_value.dart';
 import 'package:cs2go_app/pages/stocks/widgets/modify_price_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
+import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/button/button.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
+import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -262,7 +264,10 @@ class ConfirmPricePage extends StatelessWidget
             ]);
             final anyChecker = await checker.check(response: response);
             if (anyChecker != null) {
-              anyChecker.process(context);
+              final ret = await anyChecker.process(context);
+              if (anyChecker is SteamCookieChecker && ret is DialogPopValueOk) {
+                context.router.pushNamed(RouteName.steamUpdateCookie);
+              }
             } else {
               presentInventoryOnlineFailDialog(context);
             }

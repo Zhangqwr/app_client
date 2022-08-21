@@ -27,6 +27,9 @@ abstract class ServerErrorCode {
   /// 对方steam 交易状态不对
   static int partnerSteamUntradable = 30013;
 
+  /// 注册时间获取失败
+  static int steamRegisterTimeUnavailable = 30014;
+
   /// 存在太多未支付
   static int paymentNoBuffer = 41005;
 

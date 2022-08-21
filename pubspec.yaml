@@ -11,7 +11,7 @@ description: CS2GO饰品交易平台
 # In iOS, build-name is used as CFBundleShortVersionString while build-number used as CFBundleVersion.
 # Read more about iOS versioning at
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
-version: 1.0.10+22
+version: 1.0.13+25
 publish_to: none
 
 environment:
@@ -90,8 +90,9 @@ dependencies:
   #     path: ../openapi
 
   webview_cookie_manager: ^2.0.6
-  # 外部分享。1.3.0暂时无法进行facebook分享，先不要升级。其他高版本，升级后注意测试。
-  flutter_share_me: 0.11.2
+  flutter_share_me:
+#    path: /Users/stormyang/OpenSource/flutter_share_me
+    git: https://github.com/niwaguan/flutter_share_me.git
   # 系统分享
   share_plus:
   dio_cookie_manager: ^2.0.0
@@ -131,11 +132,14 @@ dependencies:
   # 外部跳转
   uni_links:
   ffcache: ^1.1.0
-  connectivity_plus: ^2.3.3
+  connectivity_plus: ^2.3.6
   firebase_core: 1.19.0
   firebase_messaging: 11.4.4
   flutter_local_notifications: 9.6.1
   firebase_crashlytics: 2.8.4
+  system_boot_time:
+  facebook_app_events: 0.17.0
+  app_tracking_transparency: ^2.0.2+4
 
 dependency_overrides:
 #  decimal: 1.5.0
@@ -195,24 +199,6 @@ flutter:
     - family: Iconfont
       fonts:
         - asset: asset/fonts/EyeIcon.ttf
-    - family: DINBlack
-      fonts:
-        - asset: asset/fonts/DIN-Black-2.ttf
-    - family: DINMedium
-      fonts:
-        - asset: asset/fonts/DIN-Medium-2.ttf
-    - family: DINCPrice
-      fonts:
-        - asset: asset/fonts/DIN-CPrice.ttf
-    - family: DINXPrice
-      fonts:
-        - asset: asset/fonts/DIN-XPrice.ttf
-    - family: DDINExpPrice
-      fonts:
-            - asset: asset/fonts/D-DINExp.otf
-    - family: DDINExpBoldPrice
-      fonts:
-            - asset: asset/fonts/D-DINExp-Bold.otf
   #   - family: Trajan Pro
   #     fonts:
   #       - asset: fonts/TrajanPro.ttf

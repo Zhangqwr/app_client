@@ -24,6 +24,7 @@ typedef LoginProgressHandler = void Function({Account? user});
 class VerifyCodePage extends StatefulWidget {
   final String phoneNumber;
   final LoginProgressHandler? onResult;
+
   const VerifyCodePage({Key? key, required this.phoneNumber, this.onResult})
       : super(key: key);
 
@@ -66,40 +67,40 @@ class _LoginState extends State<VerifyCodePage> {
 
   //登录
   loginByCode() async {
-    try {
-      final instance = BaseNetWork.instance.openapi.getLoginApi();
-      var result = await instance.loginByVerifyCode(
-        verifyCodeCheckReq: VerifyCodeCheckReq((b) => b
-          ..phoneNumber = widget.phoneNumber
-          ..verifyCode = inputCode
-          ..sendType = 2),
-      );
-      if (result.data!.code == 0) {
-        // TimerUtils.finishTimer();
-        SpUtil.putString(Constant.phone, widget.phoneNumber);
-        _userModel.saveUser(result.data!.data!);
-        if (widget.onResult != null) {
-          widget.onResult!(user: _userModel.user);
-        } else {
-          //登录成功，回到首页
-          context.router.popUntilRoot();
-        }
-      } else {
-        //特定错误码,返回10004,首次注册，需要设置密码
-        if (result.data!.code == 10004) {
-          // TimerUtils.finishTimer();
-          String token = result.data!.msg!;
-          NavigatorUtils.replaceRoute(
-              context,
-              PasswordSettingPageRoute(
-                  phoneNumber: widget.phoneNumber, loginToken: token));
-        } else {
-          toastInfo(result.data!.msg.toString());
-        }
-      }
-    } catch (e) {
-      Log.d(e);
-    }
+    // try {
+    //   final instance = BaseNetWork.instance.openapi.getLoginApi();
+    //   var result = await instance.loginByVerifyCode(
+    //     verifyCodeCheckReq: VerifyCodeCheckReq((b) => b
+    //       ..phoneNumber = widget.phoneNumber
+    //       ..verifyCode = inputCode
+    //       ..sendType = 2),
+    //   );
+    //   if (result.data!.code == 0) {
+    //     // TimerUtils.finishTimer();
+    //     SpUtil.putString(Constant.phone, widget.phoneNumber);
+    //     _userModel.saveUser(result.data!.data!);
+    //     if (widget.onResult != null) {
+    //       widget.onResult!(user: _userModel.user);
+    //     } else {
+    //       //登录成功，回到首页
+    //       context.router.popUntilRoot();
+    //     }
+    //   } else {
+    //     //特定错误码,返回10004,首次注册，需要设置密码
+    //     if (result.data!.code == 10004) {
+    //       // TimerUtils.finishTimer();
+    //       String token = result.data!.msg!;
+    //       NavigatorUtils.replaceRoute(
+    //           context,
+    //           PasswordSettingPageRoute(
+    //               phoneNumber: widget.phoneNumber, loginToken: token));
+    //     } else {
+    //       toastInfo(result.data!.msg.toString());
+    //     }
+    //   }
+    // } catch (e) {
+    //   Log.d(e);
+    // }
   }
 
   @override

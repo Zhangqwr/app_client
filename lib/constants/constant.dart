@@ -19,5 +19,15 @@ class Constant {
   static const String theme = 'AppTheme';
   static const String locale = 'locale';
   static const String timer = 'timer';
-  static const String sendCodePhone = 'sendCodePhone';
+
+  /// 发送绑定手机的验证码对应的key（key+手机号）
+  /// countryCode 国家代码
+  /// phoneNumber 手机号码
+  /// 对应的key
+  static String getSendCodeBindPhoneKey(
+      {required String countryCode, required String phoneNumber}) {
+    return 'sendCodeBindPhone' + countryCode + phoneNumber;
+  }
+
+  static const int phoneVerificationCodeLength = 4; // 手机验证码4位
 }

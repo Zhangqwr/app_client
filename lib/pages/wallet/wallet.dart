@@ -18,6 +18,7 @@ import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/payment_utils.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_wallet.dart';
 import 'package:cs2go_app/widgets/button/button.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
@@ -32,6 +33,8 @@ import 'package:flutter/services.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import '../browser/invisible_paysolution_true_money_webview_page.dart';
 
 /// 我的钱包页面
 class WalletPage extends StatefulWidget with AppbarBuilder {
@@ -354,6 +357,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             if (!rechargeEnabled()) {
               return;
             }
+            EventTrackerWallet.startRecharge();
             openPaySelectView(
                 context: context,
                 amount: _rechargeController.text,
@@ -422,6 +426,37 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                               user = context.read<UserModel>();
                             });
                           });
+                        });
+                      } else {
+                        context.hideLoading();
+                        toastInfo(S.current.fail);
+                      }
+                      break;
+                    case "callPaySolutionTrueMoney":
+                      // 手机号输入框
+
+                      // 2.发起
+                      String? ret = await recharge(
+                          _rechargeController.text, payType, paymentChannelId);
+                      if (ret.isNotEmpty && ret != "failed") {
+                        // 打开webview
+                        Navigator.push(
+                            context,
+                            PageRouteBuilder(
+                              opaque: false,
+                              pageBuilder: (_, __, ___) =>
+                                  InvisiblePaySolutionTrueMoneyWebViewPage(ret),
+                            )).then((data) async {
+                          context.hideLoading();
+                          if (data == "failed") {
+                            toastInfo(S.current.fail);
+                            return;
+                          }
+
+                          /// 显示输入验证码输入框
+
+                          /// 显示
+                          Navigator.pop(context);
                         });
                       } else {
                         context.hideLoading();

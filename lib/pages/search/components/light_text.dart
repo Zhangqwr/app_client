@@ -36,8 +36,8 @@ class LightText extends StatelessWidget {
   /// 需要高亮显示的内容
   Widget _lightView() {
     List<TextSpan> spans = [];
-    int start = 0; // 当前要截取字符串的起始位置
-    int end; // end 表示要高亮显示的文本出现在当前字符串中的索引
+    // int start = 0; // 当前要截取字符串的起始位置
+    // int end; // end 表示要高亮显示的文本出现在当前字符串中的索引
     final lightTextSet = {...lightText.split('')}.map((e) => e.toLowerCase());
     final lowerText = text.toLowerCase();
 

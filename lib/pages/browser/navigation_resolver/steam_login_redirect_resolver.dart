@@ -44,9 +44,10 @@ class SteamLoginRedirectResolver implements BrowserNavigationResolver {
           toastInfo("${S.current.fail} ${S.current.pleaseRetry}");
           return NavigationDecision.prevent;
         }
-
-        /// 向服务器刷新steam的cookie
-        await SteamCookiesUploader().perform();
+        try {
+          /// 向服务器刷新steam的cookie
+          await SteamCookiesUploader(callback: null).perform();
+        } catch (_) {}
         context.hideLoading();
 
         eventBusUtil.emit(LoginProcessSuccessfulEvent(

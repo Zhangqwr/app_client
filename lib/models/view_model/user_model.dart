@@ -45,9 +45,13 @@ class UserModel extends ChangeNotifier {
   String showPhone(BuildContext context) {
     if (login()) {
       // 4~7位显示为*
-      return _user!.phoneNumber == null
-          ? S.of(context).bindPhoneNumber
-          : _user!.phoneNumber!.replaceFirst(RegExp(r'\d{4}'), '****', 3);
+      try {
+        return _user!.phoneNumber == null
+            ? S.of(context).bindPhoneNumber
+            : _user!.phoneNumber!.replaceFirst(RegExp(r'\d{4}'), '****', 3);
+      } catch (_) {
+        return _user!.phoneNumber!;
+      }
     } else {
       return "";
     }

@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:badges/badges.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
@@ -24,8 +25,13 @@ import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
+
+import '../../api/api.dart';
+import '../../utils/flutter_log.dart';
 
 typedef MenuCommand = void Function(BuildContext context);
 
@@ -46,12 +52,15 @@ class MenuMeta {
 
   // 需要特殊处理的菜单，需要标识
   final MenuSpecialMeta? specialMeta;
+  // 未读数
+  final String? badgeText;
 
   MenuMeta({
     required this.name,
     required this.icon,
     this.command,
     this.specialMeta,
+    this.badgeText,
   });
 }
 
@@ -75,92 +84,7 @@ class Myself extends StatefulWidget {
 }
 
 class _MyselfState extends State<Myself> {
-  late List<MenuGroup> groupMenus = [
-    // 我的购买
-    MenuGroup(
-        name: S.of(context).mineMenuSectionTitleMyBuy,
-        columnNumber: 4,
-        items: [
-          MenuMeta(
-            name: S.of(context).mineMenuItemTitleBuyOrder,
-            icon: Assets.images.my.iconMenuBuyOrder,
-            command: (BuildContext context) {
-              context.router.pushNamed(BuyOrderPage.routeName);
-            },
-          ),
-          MenuMeta(
-            name: S.of(context).mineMenuItemTitleMyWant,
-            icon: Assets.images.my.iconMenuMineWant,
-            command: (BuildContext context) {
-              final route =
-                  WantTabsPageRoute(defaultTab: WantTabsPageTab.launch);
-              NavigatorUtils.push(context, route);
-            },
-          ),
-          MenuMeta(
-            name: S.of(context).mineMenuItemTitleWaitReceive,
-            icon: Assets.images.my.iconMenuWaitReceive,
-            command: (BuildContext context) {
-              context.router.pushNamed(BuyOrderWaitingReceivePage.routeName);
-            },
-          ),
-        ]),
-    // 我的出售
-    MenuGroup(
-        name: S.of(context).mineMenuSectionTitleMySell,
-        columnNumber: 4,
-        items: [
-          MenuMeta(
-            name: S.of(context).mineMenuItemTitleSellingOrder,
-            icon: Assets.images.my.iconMenuSellOrder,
-            command: (BuildContext context) {
-              context.router.pushNamed(SellOrderPage.routeName);
-            },
-          ),
-          MenuMeta(
-            name: S.of(context).mineMenuItemTitleWaitSend,
-            icon: Assets.images.my.iconMenuWaitSend,
-            command: (BuildContext context) {
-              context.router.pushNamed(SellOrderWaitingDeliverPage.routeName);
-            },
-          ),
-        ]),
-    // 底部没有标题项的设置
-    MenuGroup(name: "", columnNumber: 4, items: [
-      MenuMeta(
-        name: S.of(context).mineMenuItemTitleSteamSet,
-        icon: Assets.images.my.iconMenuSteamSet,
-        specialMeta: MenuSpecialMeta.steamSet,
-      ),
-      MenuMeta(
-        name: S.of(context).mineMenuItemTitleShopSet,
-        icon: Assets.images.my.iconMenuShopSet,
-        specialMeta: MenuSpecialMeta.shopSet,
-      ),
-      // MenuMeta(
-      //   name: S.of(context).mineMenuItemTitleSteamSet,
-      //   icon: Assets.images.my.iconMenuSteamSet,
-      //   command: (BuildContext context) {
-      //     NavigatorUtils.pushNamed(context, RouteName.steamSetting);
-      //   },
-      // ),
-      // MenuMeta(
-      //   name: S.of(context).mineMenuItemTitleShopSet,
-      //   icon: Assets.images.my.iconMenuShopSet,
-      //   command: (BuildContext context) {
-      //     NavigatorUtils.push(
-      //         context, ShopSettingPageRoute(fromPage: PageNameEnum.mySelf));
-      //   },
-      // ),
-      MenuMeta(
-        name: S.of(context).mineMenuItemTitleHelpCenter,
-        icon: Assets.images.my.iconMenuHelp,
-        command: (BuildContext context) {
-          NavigatorUtils.turnToHelpCenter(context);
-        },
-      ),
-    ])
-  ];
+  // AccountStatic? accountStatic;
 
   // 头像组件高度
   double avatarHeight = 85;
@@ -175,6 +99,7 @@ class _MyselfState extends State<Myself> {
     setState(() {
       model = context.read<UserModel>();
     });
+    // getStaticData();
   }
 
   @override
@@ -243,9 +168,9 @@ class _MyselfState extends State<Myself> {
   /// 创建全部菜单
   List<Widget> buildAllComponents() {
     List<Widget> components = [];
-
-    for (int i = 0; i < groupMenus.length; i++) {
-      final element = groupMenus[i];
+    List<MenuGroup> menus = groupMenus();
+    for (int i = 0; i < menus.length; i++) {
+      final element = menus[i];
       if (element.items.isEmpty) {
         continue;
       }
@@ -454,6 +379,118 @@ class _MyselfState extends State<Myself> {
     );
   }
 
+  List<MenuGroup> groupMenus() {
+    return [
+      // 我的购买
+      // 角标数：
+      // 购买订单：待支付、待发起报价、待回应报价（求购）
+      // 我的求购：无
+      // 待收货：全部
+      // 出售订单：待当前用户发货
+      // 待发货：全部
+      MenuGroup(
+          name: S.of(context).mineMenuSectionTitleMyBuy,
+          columnNumber: 4,
+          items: [
+            MenuMeta(
+              name: S.of(context).mineMenuItemTitleBuyOrder,
+              badgeText: '0',
+              icon: Assets.images.my.iconMenuBuyOrder,
+              command: (BuildContext context) {
+                context.router.pushNamed(BuyOrderPage.routeName).then((value) {
+                  // getStaticData();
+                });
+              },
+            ),
+            MenuMeta(
+              name: S.of(context).mineMenuItemTitleMyWant,
+              badgeText: 0.toString(),
+              icon: Assets.images.my.iconMenuMineWant,
+              command: (BuildContext context) {
+                final route =
+                    WantTabsPageRoute(defaultTab: WantTabsPageTab.launch);
+                NavigatorUtils.push(context, route);
+              },
+            ),
+            MenuMeta(
+              name: S.of(context).mineMenuItemTitleWaitReceive,
+              badgeText: '0',
+              icon: Assets.images.my.iconMenuWaitReceive,
+              command: (BuildContext context) {
+                context.router
+                    .pushNamed(BuyOrderWaitingReceivePage.routeName)
+                    .then((value) {
+                  // getStaticData();
+                });
+              },
+            ),
+          ]),
+      // 我的出售
+      MenuGroup(
+          name: S.of(context).mineMenuSectionTitleMySell,
+          columnNumber: 4,
+          items: [
+            MenuMeta(
+              name: S.of(context).mineMenuItemTitleSellingOrder,
+              badgeText: '0',
+              icon: Assets.images.my.iconMenuSellOrder,
+              command: (BuildContext context) {
+                context.router.pushNamed(SellOrderPage.routeName).then((value) {
+                  // getStaticData();
+                });
+              },
+            ),
+            MenuMeta(
+              name: S.of(context).mineMenuItemTitleWaitSend,
+              badgeText: '0',
+              icon: Assets.images.my.iconMenuWaitSend,
+              command: (BuildContext context) {
+                context.router
+                    .pushNamed(SellOrderWaitingDeliverPage.routeName)
+                    .then((value) {
+                  // getStaticData();
+                });
+              },
+            ),
+          ]),
+      // 底部没有标题项的设置
+      MenuGroup(name: "", columnNumber: 4, items: [
+        MenuMeta(
+          name: S.of(context).mineMenuItemTitleSteamSet,
+          icon: Assets.images.my.iconMenuSteamSet,
+          specialMeta: MenuSpecialMeta.steamSet,
+        ),
+        MenuMeta(
+          name: S.of(context).mineMenuItemTitleShopSet,
+          icon: Assets.images.my.iconMenuShop,
+          specialMeta: MenuSpecialMeta.shopSet,
+        ),
+        // MenuMeta(
+        //   name: S.of(context).mineMenuItemTitleSteamSet,
+        //   icon: Assets.images.my.iconMenuSteamSet,
+        //   command: (BuildContext context) {
+        //     NavigatorUtils.pushNamed(context, RouteName.steamSetting);
+        //   },
+        // ),
+        // MenuMeta(
+        //   name: S.of(context).mineMenuItemTitleShopSet,
+        //   icon: Assets.images.my.iconMenuShopSet,
+        //   command: (BuildContext context) {
+        //     NavigatorUtils.push(
+        //         context, ShopSettingPageRoute(fromPage: PageNameEnum.mySelf));
+        //   },
+        // ),
+        MenuMeta(
+          name: S.of(context).mineMenuItemTitleHelpCenter,
+          icon: Assets.images.my.iconMenuHelp,
+          command: (BuildContext context) {
+            NavigatorUtils.turnToHelpCenter(context);
+          },
+        ),
+      ])
+    ];
+  }
+
   Widget _buildWalletItem(
       {required String title,
       required String subtitle,
@@ -526,10 +563,13 @@ class _MyselfState extends State<Myself> {
         case MenuSpecialMeta.shopSet:
           realMenu = MenuMeta(
             name: S.of(context).mineMenuItemTitleShopSet,
-            icon: Assets.images.my.iconMenuShopSet,
+            icon: menu.icon,
             command: (BuildContext context) {
-              NavigatorUtils.push(
-                  context, ShopSettingPageRoute(fromPage: PageNameEnum.mySelf));
+              NavigatorUtils.push(context,
+                      ShopSettingPageRoute(fromPage: PageNameEnum.mySelf))
+                  .then((value) {
+                // getStaticData();
+              });
             },
           );
           break;
@@ -556,15 +596,41 @@ class _MyselfState extends State<Myself> {
   /// 创建单个菜单入口视图
   Widget buildMenuItemWidget(MenuMeta menu, {required BuildContext context}) {
     final realMenu = transformMenuMeta(menu);
+    bool showBadge = realMenu.badgeText != null &&
+        realMenu.badgeText != "" &&
+        realMenu.badgeText != "0";
     return CustomGestureDetector(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
-          Image(
-            image: realMenu.icon.toImageProvider,
-          ),
-          const SizedBox(
-            height: Dimens.gap8,
+          IconButton(
+            padding: EdgeInsets.zero,
+            onPressed: () {
+              if (realMenu.command != null) {
+                realMenu.command!(context);
+              }
+            },
+            icon: Badge(
+              showBadge: showBadge,
+              toAnimate: false,
+              shape: BadgeShape.circle,
+              position: BadgePosition.topEnd(top: -12, end: -5),
+              elevation: 0,
+              // position: BadgePosition.topEnd(top: -12, end: -20),
+              padding: const EdgeInsets.all(3),
+              badgeContent: Text(
+                realMenu.badgeText ?? "",
+                style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold),
+              ),
+              child: Image(
+                width: 24.0,
+                height: 24.0,
+                image: realMenu.icon.toImageProvider,
+              ),
+            ),
           ),
           Text(
             realMenu.name,
@@ -575,11 +641,37 @@ class _MyselfState extends State<Myself> {
           )
         ],
       ),
-      onTap: () {
-        if (realMenu.command != null) {
-          realMenu.command!(context);
-        }
-      },
     );
   }
+
+  // 统计信息
+  // Future<AccountStatic?> getStatic() async {
+  //   try {
+  //     Response<PackAccountStatic> resp =
+  //         await BaseNetWork.instance.openapi.getMeApi().statics();
+  //     if (resp.statusCode == 200 && resp.data!.code == 0) {
+  //       return resp.data!.data ?? null;
+  //     }
+  //   } catch (_) {}
+  //   return null;
+  // }
+
+  // 获取用户统计信息
+  // Future<void> getStaticData() async {
+  //   await Future.wait([getStatic()]).then((value) {
+  //     try {
+  //       // 解析统计信息
+  //       final staticResp = value[0];
+  //       // null 代表请求失败（包括网络错误及服务器错误）
+  //       if (staticResp != null) {
+  //         setState(() {
+  //           accountStatic = staticResp;
+  //         });
+  //       }
+  //     } catch (e) {
+  //       Log.e(e);
+  //     }
+  //   });
+  //   return;
+  // }
 }

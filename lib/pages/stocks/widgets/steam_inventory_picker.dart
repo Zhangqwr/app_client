@@ -25,19 +25,23 @@ import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
+import 'package:cs2go_app/provider/system_message_model.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
+import 'package:cs2go_app/utils/todo_list/system_message_manager.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:cs2go_app/widgets/overlay/overlay.dart';
 import 'package:cs2go_app/widgets/refresher.dart';
+import 'package:cs2go_app/widgets/small_horn.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+import 'package:provider/provider.dart';
 
 typedef SteamInventoryPickerModelBuilder = SteamInventoryPickerModel Function();
 typedef SteamInventoryPickerSelectionChanged = Function(
@@ -46,6 +50,7 @@ typedef SteamInventoryPickerSelectionChanged = Function(
 class SteamInventoryPicker extends StatefulWidget with AppbarBuilder {
   SteamInventoryPicker({
     Key? key,
+    this.enableSmallHorn = true,
     this.enableSearch = true,
     this.enableSummary = true,
     this.enablePickSummary = true,
@@ -57,6 +62,9 @@ class SteamInventoryPicker extends StatefulWidget with AppbarBuilder {
     this.modelBuilder,
     this.selectionChanged,
   }) : super(key: key);
+
+  /// 是否开启小喇叭显示。默认true
+  final bool enableSmallHorn;
 
   /// 是否开启搜索功能。默认true
   final bool enableSearch;
@@ -263,89 +271,106 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    return Container(
-      color: Colors.white,
-      child: AbsorbPointer(
-        absorbing: _model.isBusy,
-        child: Column(
-          children: [
-            /// 搜索
-            if (widget.enableSearch)
-              Container(
-                padding: EdgeInsets.only(top: 5),
-                child: SearchWidget(
-                  controller: _searchController,
-                  onValueChangedCallBack: (value) {
-                    _onSearchKeywordChanged(value);
-                  },
-                  onEditingClick: (value) {
-                    _checkIfNeedsDismissOverlay();
-                    NavigatorUtils.push<String>(context,
-                            SearchIndexPageRoute(getKeyWorkResult: true))
-                        .then(_onSearchKeywordChanged);
-                  },
-                ),
-              ),
-
-            /// 库存总览
-            if (widget.enableSummary)
-              Column(
+    return Selector<SystemMessageProvider, SmallHornDataModel?>(
+        selector: (_, systemMessage) => systemMessage.smallHornStock,
+        builder: (_, smallHornData, child) {
+          return Container(
+            color: Colors.white,
+            child: AbsorbPointer(
+              absorbing: _model.isBusy,
+              child: Column(
                 children: [
-                  FutureBuilder<CountValueData>(
-                    future: _summaryFuture,
-                    builder: _buildStocksSummary,
+                  /// 搜索
+                  if (widget.enableSearch)
+                    Container(
+                      padding: EdgeInsets.only(top: 5),
+                      child: SearchWidget(
+                        controller: _searchController,
+                        onValueChangedCallBack: (value) {
+                          _onSearchKeywordChanged(value);
+                        },
+                        onEditingClick: (value) {
+                          _checkIfNeedsDismissOverlay();
+                          NavigatorUtils.push<String>(context,
+                                  SearchIndexPageRoute(getKeyWorkResult: true))
+                              .then(_onSearchKeywordChanged);
+                        },
+                      ),
+                    ),
+
+                  /// 小喇叭
+                  if (widget.enableSmallHorn && smallHornData != null)
+                    SmallHorn(
+                      text: smallHornData.title,
+                      textColor: smallHornData.titleColor,
+                      backGroundColor: smallHornData.backgroundColor,
+                      padding: EdgeInsets.symmetric(
+                          horizontal: Dimens.screenPadding),
+                      onTap: () {
+                        globalSystemMessageProvider.updateSmallHornStock(null);
+                      },
+                    ),
+
+                  /// 库存总览
+                  if (widget.enableSummary)
+                    Column(
+                      children: [
+                        FutureBuilder<CountValueData>(
+                          future: _summaryFuture,
+                          builder: _buildStocksSummary,
+                        ),
+                        // 筛选结果
+                        showFilterResult(filterModel: _filterModel)
+                      ],
+                    ),
+                  Expanded(
+                    child: Refresher<SteamInventoryWrapper,
+                        SteamInventoryPickerModel>(
+                      model: _model,
+                      builder: (BuildContext context,
+                          SteamInventoryPickerModel model) {
+                        return AlignedGridView.count(
+                          crossAxisCount: 2,
+                          itemCount: model.list.length,
+                          padding: EdgeInsets.only(
+                            left: widget.padding.left,
+                            right: widget.padding.right,
+                            bottom: widget.padding.bottom >= 0
+                                ? widget.padding.bottom
+                                : MediaQuery.of(context).padding.bottom,
+                          ),
+                          crossAxisSpacing: Dimens.gap8,
+                          mainAxisSpacing: Dimens.gap8,
+                          itemBuilder: _buildItemWidget,
+                        );
+                      },
+                      onRefresh: _onRefresh,
+                    ),
                   ),
-                  // 筛选结果
-                  showFilterResult(filterModel: _filterModel)
+
+                  /// 选中概览
+                  if (widget.enablePickSummary)
+                    ProviderWidget<SteamInventoryPickerModel>(
+                      model: _model,
+                      onModelReady: (ChangeNotifier model) {},
+                      builder: (BuildContext context,
+                          SteamInventoryPickerModel value, Widget? child) {
+                        if (_pocket.isNotEmpty) {
+                          return SafeAreaBar(children: [
+                            _buildPickSummary(context),
+                            const Divider(
+                              height: 1,
+                            ),
+                          ]);
+                        }
+                        return Container();
+                      },
+                    ),
                 ],
               ),
-            Expanded(
-              child:
-                  Refresher<SteamInventoryWrapper, SteamInventoryPickerModel>(
-                model: _model,
-                builder:
-                    (BuildContext context, SteamInventoryPickerModel model) {
-                  return AlignedGridView.count(
-                    crossAxisCount: 2,
-                    itemCount: model.list.length,
-                    padding: EdgeInsets.only(
-                      left: widget.padding.left,
-                      right: widget.padding.right,
-                      bottom: widget.padding.bottom >= 0
-                          ? widget.padding.bottom
-                          : MediaQuery.of(context).padding.bottom,
-                    ),
-                    crossAxisSpacing: Dimens.gap8,
-                    mainAxisSpacing: Dimens.gap8,
-                    itemBuilder: _buildItemWidget,
-                  );
-                },
-                onRefresh: _onRefresh,
-              ),
             ),
-
-            /// 选中概览
-            if (widget.enablePickSummary)
-              ProviderWidget<SteamInventoryPickerModel>(
-                model: _model,
-                onModelReady: (ChangeNotifier model) {},
-                builder: (BuildContext context, SteamInventoryPickerModel value,
-                    Widget? child) {
-                  if (_pocket.isNotEmpty) {
-                    return SafeAreaBar(children: [
-                      _buildPickSummary(context),
-                      const Divider(
-                        height: 1,
-                      ),
-                    ]);
-                  }
-                  return Container();
-                },
-              ),
-          ],
-        ),
-      ),
-    );
+          );
+        });
   }
 
   Widget _buildStocksSummary(
@@ -496,10 +521,22 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
       return;
     }
     final checker = RequirementChecker.only(items: [
+      /// 账号封禁
       RequirementItem.account,
-      RequirementItem.shopSellingBuffer,
-      RequirementItem.shop,
+
+      /// 库存公开，api，交易链接
       RequirementItem.steamAllInfo,
+
+      /// 绑定手机号
+      RequirementItem.phoneBinding,
+
+      /// 店铺封禁
+      RequirementItem.shop,
+
+      /// 在架数量
+      RequirementItem.shopSellingBuffer,
+
+      /// 店铺在线
       RequirementItem.shopOffline,
     ]);
     context.showLoading();
