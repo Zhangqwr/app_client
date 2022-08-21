@@ -72,4 +72,12 @@ class SteamTradeOfferURLUploader extends BrowserListener {
 
     super.onWebViewFinishLoad(controller, url, context);
   }
+
+  /// 加载出错
+  @override
+  void onWebViewError(WebViewController controller, WebResourceError error,
+      BuildContext context) {
+    _callback(SteamInfoPageFailResult(reason: error));
+    super.onWebViewError(controller, error, context);
+  }
 }

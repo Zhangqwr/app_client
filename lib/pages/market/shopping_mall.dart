@@ -13,12 +13,14 @@ import 'package:cs2go_app/pages/market/widgets/goods_filter_list_view.dart';
 import 'package:cs2go_app/pages/market/widgets/shopping_mall_header.dart';
 import 'package:cs2go_app/pages/market/widgets/want_goods_filter_list.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
+import 'package:cs2go_app/provider/system_message_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/generate_market_sort_filter_utils.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/todo_list/system_message_manager.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
@@ -117,77 +119,83 @@ class _ShoppingMallState extends State<ShoppingMall>
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    return Stack(
-      children: [
-        // getHomePageBackground(),
-        Consumer<UserModel>(builder: (context, model, child) {
-          return Theme(
-            data: Theme.of(context).copyWith(
-              scaffoldBackgroundColor: Colors.transparent,
-            ),
-            child: Scaffold(
-                body: FutureBuilder(
-              future: _calculation,
-              builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
-                if (snapshot.connectionState == ConnectionState.none ||
-                    snapshot.connectionState == ConnectionState.waiting) {
-                  return showPlaceholderLoading(context: context);
-                } else {
-                  if (snapshot.hasError) {
-                    return _showInitErrorWidget(snapshot.error);
+    return Selector<SystemMessageProvider, SmallHornDataModel?>(
+        selector: (_, systemMessage) => systemMessage.smallHornMarket,
+        builder: (_, smallHornData, child) {
+          return Consumer<UserModel>(builder: (context, model, child) {
+            return Theme(
+              data: Theme.of(context).copyWith(
+                scaffoldBackgroundColor: Colors.transparent,
+              ),
+              child: Scaffold(
+                  body: FutureBuilder(
+                future: _calculation,
+                builder:
+                    (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
+                  if (snapshot.connectionState == ConnectionState.none ||
+                      snapshot.connectionState == ConnectionState.waiting) {
+                    return showPlaceholderLoading(context: context);
                   } else {
-                    _searchBarHeight = navBarHeight(context);
-                    // 计算中间筛选TabBar高度
-                    _allTabBarHeight = _menuBarHeight;
-                    if (_filterModel.selectedItems.isNotEmpty) {
-                      _allTabBarHeight += _menuBarHeight;
+                    if (snapshot.hasError) {
+                      return _showInitErrorWidget(snapshot.error);
+                    } else {
+                      _searchBarHeight = navBarHeight(context);
+                      // 计算中间筛选TabBar高度
+                      _allTabBarHeight = _menuBarHeight;
+                      if (_filterModel.selectedItems.isNotEmpty) {
+                        _allTabBarHeight += _menuBarHeight;
+                      }
+                      // 小喇叭高度
+                      double smallHornHeight = 0;
+                      if (globalSystemMessageProvider.smallHornMarket != null) {
+                        smallHornHeight = 50;
+                      }
+                      // 计算顶部内容区域高度
+                      _allHeight = navBarHeight(context) +
+                          MediaQuery.of(context).padding.top +
+                          _searchBarHeight +
+                          smallHornHeight +
+                          _topTypeEntranceViewHeight() +
+                          _allTabBarHeight;
+                      return Stack(
+                        children: [
+                          NestedScrollView(
+                            headerSliverBuilder: (BuildContext context,
+                                    bool innerBoxIsScrolled) =>
+                                [
+                              SliverPersistentHeader(
+                                pinned: true,
+                                delegate: ShoppingMallHeader(
+                                    title: '',
+                                    collapsedHeight:
+                                        MediaQuery.of(context).padding.top +
+                                            navBarHeight(context) +
+                                            _allTabBarHeight,
+                                    expandedHeight: _allHeight,
+                                    paddingTop: 0,
+                                    bottom: CustomPreferredSizeWidget(
+                                      child: _initTabBar(),
+                                      height: _allTabBarHeight,
+                                    ),
+                                    child: _buildTopTypeEntranceView(),
+                                    searchBarHeight: _searchBarHeight,
+                                    smallHornHeight: smallHornHeight),
+                              )
+                            ],
+                            body: _buildTabBarView(),
+                          )
+                        ],
+                      );
                     }
-                    // 计算顶部内容区域高度
-                    _allHeight = navBarHeight(context) +
-                        MediaQuery.of(context).padding.top +
-                        _searchBarHeight +
-                        _topTypeEntranceViewHeight() +
-                        _allTabBarHeight;
-                    return Stack(
-                      children: [
-                        NestedScrollView(
-                          headerSliverBuilder:
-                              (BuildContext context, bool innerBoxIsScrolled) =>
-                                  [
-                            SliverPersistentHeader(
-                              pinned: true,
-                              delegate: ShoppingMallHeader(
-                                  title: '',
-                                  collapsedHeight:
-                                      MediaQuery.of(context).padding.top +
-                                          navBarHeight(context) +
-                                          _allTabBarHeight,
-                                  expandedHeight: _allHeight,
-                                  paddingTop: 0,
-                                  bottom: CustomPreferredSizeWidget(
-                                    child: _initTabBar(),
-                                    height: _allTabBarHeight,
-                                  ),
-                                  child: _buildTopTypeEntranceView(),
-                                  searchBarHeight: _searchBarHeight),
-                            )
-                          ],
-                          body: _buildTabBarView(),
-                        )
-                      ],
-                    );
                   }
-                }
-              },
-            )),
-          );
-        })
-      ],
-    );
+                },
+              )),
+            );
+          });
+        });
   }
 
   Future<void> _initPageData() async {
-    _typeEntranceData.clear();
     // 解析物品分类
     final api = BaseNetWork.instance.openapi.getFilterApi();
     try {
@@ -198,6 +206,8 @@ class _ShoppingMallState extends State<ShoppingMall>
         if (resp.data != null) {
           List<FilterItem> resourceList = resp.data!.data?.toList() ?? [];
           if (resourceList.isNotEmpty) {
+            // 类型数据偶发出现获取两边的情况，可能是多次请求造成，在赋值时清空，防止多次添加
+            _typeEntranceData.clear();
             for (var item in resourceList) {
               final itemName = item.name;
               final itemValue = item.value;

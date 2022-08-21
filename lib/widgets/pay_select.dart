@@ -3,6 +3,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/utils/debounce_throttle.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
@@ -207,7 +208,9 @@ class _PaySelection extends State<PaySelection> {
     String rs = "";
     switch (businessType) {
       case BusinessTypeEnum.buy:
-        rs = S.current.buyPaymentNotice;
+        rs = S.current.buyPaymentNotice(
+          "${ConfigStore.instance.sendDeadlineByHour}",
+        );
         break;
       default:
         break;

@@ -63,7 +63,8 @@ class DefaultFirebaseOptions {
     messagingSenderId: '601360214560',
     projectId: 'cs2go-346009',
     storageBucket: 'cs2go-346009.appspot.com',
-    iosClientId: '601360214560-84ut4e5ejvon7rcg6k26n78hqvjqtvh3.apps.googleusercontent.com',
+    iosClientId:
+        '601360214560-84ut4e5ejvon7rcg6k26n78hqvjqtvh3.apps.googleusercontent.com',
     iosBundleId: 'com.cs2go.thai',
   );
 }

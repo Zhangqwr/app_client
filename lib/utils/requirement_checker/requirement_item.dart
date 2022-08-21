@@ -22,6 +22,9 @@ enum RequirementItem {
   /// steam库存是否公开
   steamInventoryPublic,
 
+  /// steam注册时间是否可得
+  steamRegisterTime,
+
   /// steam的三大信息
   steamAllInfo,
 
@@ -69,4 +72,7 @@ enum RequirementItem {
 
   /// 求购不存在
   wantNotExist,
+
+  /// 是否绑定手机号
+  phoneBinding,
 }

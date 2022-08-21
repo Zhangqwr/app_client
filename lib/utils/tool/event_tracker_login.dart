@@ -17,4 +17,11 @@ extension EventTrackerLogin on EventTracker {
   static loginSuccess() async {
     EventTracker.unifiedReporting('login_success', null);
   }
+
+  /// 登录成功
+  static registerSuccess() async {
+    EventTracker.unifiedReporting('register_success', null,
+        reportToFacebook: false);
+    EventTracker.facebookAppEvents.logCompletedRegistration();
+  }
 }

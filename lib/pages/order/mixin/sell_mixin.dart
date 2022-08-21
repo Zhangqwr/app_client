@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/dialogs/failed_require_try_dialog.dart';
@@ -9,12 +10,16 @@ import 'package:cs2go_app/events/want_offer_success_event.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/pages/browser/steam_info_page_result.dart';
 import 'package:cs2go_app/pages/level_details/widgets/ready_want_page.dart';
 import 'package:cs2go_app/pages/order/order_service.dart';
 import 'package:cs2go_app/pages/stocks/model/steam_inventory_wrapper.dart';
+import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
+import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:cs2go_app/widgets/modal_bottom_sheet.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
@@ -131,6 +136,10 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
     } catch (e) {
       context.hideLoading();
       if (e is Response<dynamic>) {
+        final steamError = await e.checkIfHaveSteamError();
+        if (steamError != 0) {
+          return false;
+        }
         final checker = RequirementChecker.only(
           items: [
             RequirementItem.account,
@@ -138,12 +147,20 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
             RequirementItem.steamCookie,
             RequirementItem.tradeOfferBuffer,
             RequirementItem.steamTradable,
-            RequirementItem.steamTradeLink,
           ],
         );
         final anyChecker = await checker.check(response: e);
         if (anyChecker != null) {
-          await anyChecker.process(context);
+          final ret = await anyChecker.process(context);
+
+          /// 更新cookie成功后自动再次报价
+          if (anyChecker is SteamCookieChecker && ret is DialogPopValueOk) {
+            final updated = await context.router
+                .pushNamed<SteamInfoPageResult>(RouteName.steamUpdateCookie);
+            if (updated is SteamInfoPageSuccessResult) {
+              return sendSellTradeOfferForOrder(orderIds);
+            }
+          }
           return false;
         }
       }
@@ -192,19 +209,26 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
           );
       context.hideLoading();
       if (offerResp.data!.code != 0) {
+        final steamError = await offerResp.checkIfHaveSteamError();
+        if (steamError != 0) {
+          return null;
+        }
+
         final checker = RequirementChecker.only(items: [
           RequirementItem.account,
           RequirementItem.offer,
           RequirementItem.steamCookie,
           RequirementItem.steamApiKey,
-          RequirementItem.steamInventoryPublic,
           RequirementItem.wantNotExist,
         ]);
         final anyChecker = await checker.check(response: offerResp);
         if (anyChecker != null) {
-          await anyChecker.process(context);
+          final ret = await anyChecker.process(context);
           if (anyChecker is WantNotExistChecker) {
             eventBusUtil.emit(WantNotExistEvent());
+          }
+          if (anyChecker is SteamCookieChecker && ret is DialogPopValueOk) {
+            context.router.pushNamed(RouteName.steamUpdateCookie);
           }
         } else {
           toastInfo(offerResp.data!.msg ?? S.current.unknownError);

@@ -1,7 +1,9 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/dialogs/steam_set_inventory_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/steam_set_inventory_success_dialog.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_cookies_uploader.dart';
+import 'package:cs2go_app/pages/browser/listeners/steam_expect_id_checker.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_info_upload_guard.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_inventory_uploader.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_remember_me_robot.dart';
@@ -13,14 +15,14 @@ import 'package:flutter/material.dart';
 class SteamInventoryUpdatePage extends StatefulWidget {
   const SteamInventoryUpdatePage({
     Key? key,
-    required this.steamId,
+    this.steamId,
     this.readonly = false,
     this.showDialogWhenResult = true,
     this.visible = true,
   }) : super(key: key);
 
   /// 需要获取的steam id
-  final String steamId;
+  final String? steamId;
 
   /// 只读模式，不会更新状态到服务器
   final bool readonly;
@@ -38,14 +40,19 @@ class SteamInventoryUpdatePage extends StatefulWidget {
 
 class _SteamInventoryUpdatePageState extends State<SteamInventoryUpdatePage> {
   late final _url =
-      "https://steamcommunity.com/profiles/${widget.steamId}/edit/settings";
+      "https://steamcommunity.com/profiles/${widget.steamId ?? defaultUserModel.user?.steamId}/edit/settings";
   late final Widget _cachedBrowser = BrowserWidget(
     url: _url,
     listener: BrowserListener.chain([
       SteamInfoUploadGuard(
-          widgetVisible: widget.visible, onReject: _onGuardReject),
+        shouldReject: (url) => widget.visible ? false : !url.contains(_url),
+        onReject: _onGuardReject,
+      ),
+      SteamExpectIdChecker(
+        onFail: _onSteamIdCheckFail,
+      ),
       SteamRememberMeRobot(),
-      SteamCookiesUploader(),
+      SteamCookiesUploader(callback: _onResult),
       SteamInventoryUploader(
         widgetVisible: widget.visible,
         onResult: _onResult,
@@ -55,13 +62,20 @@ class _SteamInventoryUpdatePageState extends State<SteamInventoryUpdatePage> {
   );
 
   _onGuardReject() {
+    /// 网页被重定向，说明无法直接获取目标信息，返回404
     context.router.pop<SteamInfoPageResult>(
-      SteamInfoPageFailResult(reason: StateError("401")),
+      SteamInfoPageFailResult(reason: StateError("404")),
+    );
+  }
+
+  _onSteamIdCheckFail() {
+    context.router.pop<SteamInfoPageResult>(
+      SteamInfoPageFailResult(reason: StateError("STEAM NOT MATCH")),
     );
   }
 
   _onResult(SteamInfoPageResult result) async {
-    if (widget.readonly) {
+    if (!widget.visible) {
       context.router.pop<SteamInfoPageResult>(result);
       return;
     }

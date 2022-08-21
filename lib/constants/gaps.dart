@@ -27,6 +27,7 @@ class Gaps {
   static const Widget vGap12 = SizedBox(height: Dimens.gap12);
   static const Widget vGap15 = SizedBox(height: Dimens.gap15);
   static const Widget vGap16 = SizedBox(height: Dimens.gap16);
+  static const Widget vGap20 = SizedBox(height: Dimens.gap20);
   static const Widget vGap24 = SizedBox(height: Dimens.gap24);
   static const Widget vGap32 = SizedBox(height: Dimens.gap32);
   static const Widget vGap50 = SizedBox(height: Dimens.gap50);

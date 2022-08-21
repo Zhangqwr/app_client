@@ -10,12 +10,12 @@ import 'package:cs2go_app/pages/level_details/accessory_detail_page.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/utils/date.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
-import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
@@ -107,15 +107,16 @@ class _TransactionHistoryState extends State<TransactionHistory> {
   Widget buildNode(BuildContext context, Order item) {
     return InkWell(
       onTap: () {
-        if (item.itemSnap != null) {
+        final appAsset = item.itemSnap?.appAsset;
+        if (appAsset != null && appAsset.isNotEmpty) {
           EventTrackerSelling.clickSellingHistoryItem(item.marketHashName);
           turnToSecondaryDetails(
               context: context,
               appAsset: null,
-              steamAppAsset: item.itemSnap!.appAsset,
+              steamAppAsset: appAsset,
               fromMarket: true);
         } else {
-          toastInfo(S.current.unknownError);
+          Log.d('成交记录数据无效');
         }
       },
       child: Container(

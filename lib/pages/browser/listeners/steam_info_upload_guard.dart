@@ -2,17 +2,15 @@ import 'package:cs2go_app/widgets/browser/browser_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
+typedef SteamInfoUploadGuarder = bool Function(String url);
 typedef SteamInfoUploadGuardReject = Function();
 
-/// 在获取steam信息过程中可能会被重定向到登陆，这里进行如下操作：
-/// 1. 若widgetVisible为false，则整个过程应该立即失败。
-/// 2. 若widgetVisible为true，继续让用户登录
+/// 在获取steam信息过程中可能会被重定向到其他页面，如登陆。这里进行拦截
 class SteamInfoUploadGuard extends BrowserListener {
-  final bool widgetVisible;
-
+  final SteamInfoUploadGuarder shouldReject;
   final SteamInfoUploadGuardReject? onReject;
   SteamInfoUploadGuard({
-    this.widgetVisible = true,
+    required this.shouldReject,
     this.onReject,
   });
 
@@ -20,12 +18,9 @@ class SteamInfoUploadGuard extends BrowserListener {
   @override
   void onWebViewFinishLoad(
       WebViewController controller, String url, BuildContext context) {
-    /// https://steamcommunity.com/login/home/?goto=%2Fdev%2Fapikey}
-    if (widgetVisible == false &&
-        url.contains('https://steamcommunity.com/login/home/')) {
+    if (shouldReject(url)) {
       onReject?.call();
-      return;
     }
-    nextListener?.onWebViewFinishLoad(controller, url, context);
+    super.onWebViewFinishLoad(controller, url, context);
   }
 }

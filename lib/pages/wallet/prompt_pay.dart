@@ -1,11 +1,12 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:typed_data';
-import 'dart:ui' as ui;
+
+import 'package:auto_route/auto_route.dart';
+// import 'dart:typed_data';
+// import 'dart:ui' as ui;
 
 import 'package:cs2go_app/constants/business_type.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -14,6 +15,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/int_format.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_wallet.dart';
 import 'package:cs2go_app/utils/utils.dart';
 import 'package:cs2go_app/widgets/counter.dart';
 import 'package:cs2go_app/widgets/getPriceShow.dart';
@@ -22,7 +24,7 @@ import 'package:cs2go_app/widgets/safe_area_bottom_single_button.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
+// import 'package:flutter/rendering.dart';
 import 'package:openapi/openapi.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
@@ -190,10 +192,12 @@ class _PromptPayPageState extends State<PromptPayPage> {
       case BusinessTypeEnum.recharge:
         Recharge? ret = await getRechargeInfo(encodedOrderId);
         if (ret?.orderStatus == OrderStatusEnum.successful.statusCode) {
+          EventTrackerWallet.rechargeSuccess();
           checkStatusTimer?.cancel();
           NavigatorUtils.replaceRoute(
               context, PayResultPageRoute(rechargeInfo: ret));
         } else if (ret?.orderStatus == OrderStatusEnum.failed.statusCode) {
+          EventTrackerWallet.rechargeFail();
           checkStatusTimer?.cancel();
           setState(() {
             status = OrderStatusEnum.failed.statusCode;
@@ -240,29 +244,29 @@ class _PromptPayPageState extends State<PromptPayPage> {
   }
 
   /// 截图
-  Future<Uint8List?> _getImageData() async {
-    BuildContext? buildContext = _repaintKey.currentContext;
-    if (buildContext != null) {
-      RenderRepaintBoundary? boundary =
-          buildContext.findRenderObject() as RenderRepaintBoundary?;
-      if (boundary!.debugNeedsPaint) {
-        await Future.delayed(Duration(milliseconds: 20));
-        return _getImageData();
-      }
-      double dpr = MediaQuery.of(context).devicePixelRatio;
-      ui.Image image = await boundary.toImage(pixelRatio: dpr);
-      ByteData? byteData =
-          await image.toByteData(format: ui.ImageByteFormat.png);
-      Uint8List imageBytes = byteData!.buffer.asUint8List();
-      return imageBytes;
-    }
-  }
+  // Future<Uint8List?> _getImageData() async {
+  //   BuildContext? buildContext = _repaintKey.currentContext;
+  //   if (buildContext != null) {
+  //     RenderRepaintBoundary? boundary =
+  //         buildContext.findRenderObject() as RenderRepaintBoundary?;
+  //     if (boundary!.debugNeedsPaint) {
+  //       await Future.delayed(Duration(milliseconds: 20));
+  //       return _getImageData();
+  //     }
+  //     double dpr = MediaQuery.of(context).devicePixelRatio;
+  //     ui.Image image = await boundary.toImage(pixelRatio: dpr);
+  //     ByteData? byteData =
+  //         await image.toByteData(format: ui.ImageByteFormat.png);
+  //     Uint8List imageBytes = byteData!.buffer.asUint8List();
+  //     return imageBytes;
+  //   }
+  // }
 
   /// 点击保存图片
-  void _doScreenShot() async {
-    // Uint8List? data = await _getImageData();
-    // _images.add(data);
-  }
+  // void _doScreenShot() async {
+  // Uint8List? data = await _getImageData();
+  // _images.add(data);
+  // }
 
   @override
   initState() {
@@ -334,8 +338,7 @@ class _PromptPayPageState extends State<PromptPayPage> {
                       priceSize: 76,
                       currency: widget.currency,
                       currencySize: 40,
-                      fontWeight: FontWeight.w500,
-                      fontFamily: null),
+                      fontWeight: FontWeight.w500),
                 ),
                 // 总支付
                 Container(

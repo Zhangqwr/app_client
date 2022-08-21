@@ -12,6 +12,7 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/myself/buy_pay.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
 import 'package:cs2go_app/provider/global.p.dart';
+import 'package:cs2go_app/provider/system_message_model.dart';
 import 'package:cs2go_app/provider/themeStore.p.dart';
 import 'package:cs2go_app/routes/app_router.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
@@ -26,6 +27,8 @@ import 'package:uni_links/uni_links.dart';
 
 List<SingleChildWidget> providersConfig = [
   ChangeNotifierProvider<CurrentLocale>.value(value: currentLocale),
+  ChangeNotifierProvider<SystemMessageProvider>.value(
+      value: globalSystemMessageProvider),
   ChangeNotifierProvider<GlobalStore>.value(value: defaultGlobalStore),
   ChangeNotifierProvider<UserModel>.value(value: defaultUserModel),
   ChangeNotifierProvider<ThemeStore>.value(value: ThemeStore()),

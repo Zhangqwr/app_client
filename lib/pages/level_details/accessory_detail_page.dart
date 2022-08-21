@@ -121,13 +121,21 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
   String resolveAccept = S.current.parsingToPrepare;
 
   /// 监听改价成功通知
-  late final StreamSubscription<ModifyPriceEvent> changeStream;
+  late final StreamSubscription<ModifyPriceEvent> priceChangeSubscription;
+
+  /// 用户进入该页面后，该饰品是否可用。
+  /// 比如，购买成功后无法再次购买；
+  /// 购买时服务器返回404，不可购买
+  bool _available = true;
 
   @override
   void initState() {
     super.initState();
     _calculation = _initPageData();
-    changeStream = eventBusUtil.on((event) async {
+    priceChangeSubscription = eventBusUtil.on((event) async {
+      if (event.appAssets != model.appAsset) {
+        return;
+      }
       setState(() {
         _calculation = _initPageData();
       });
@@ -137,17 +145,26 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
   @override
   void dispose() {
     super.dispose();
-    changeStream.cancel();
+    priceChangeSubscription.cancel();
   }
 
   @override
   onPayItemNotFound(MarketNotExistEvent event) {
-    context.router.pop();
+    if (event.appAsset == model.appAsset) {
+      _markUnavailable();
+    }
   }
 
   @override
   onPaySuccess(BuySuccessEvent event) {
-    context.router.pop();
+    if (event.appAsset == model.appAsset) {
+      _markUnavailable();
+    }
+  }
+
+  _markUnavailable() {
+    _available = false;
+    setState(() {});
   }
 
   Future<void> _initPageData() async {
@@ -286,7 +303,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                   rightPadding: 16,
                   provider: () {
                     return ShareContent(
-                      title: model.marketHashName,
+                      title: model.name,
                       url: widget.appAsset != null
                           ? ShareLinkBuilder.buildMarketAppAssetLink(
                               widget.appAsset!,
@@ -363,7 +380,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
           ),
         ),
         // 底部工具栏
-        if (model.isCanBug) _buildBottomActionWidget()
+        if (model.isCanBuy && _available) _buildBottomActionWidget()
       ],
     );
   }
@@ -1157,12 +1174,14 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                     const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
                 onPressed: () async {
                   /// sku
-                  await buyMarket(
+                  final success = await buyMarket(
                     asset: model.appAsset,
                     price: model.price?.toDouble() ?? 0,
                     currency: model.currencyLocal,
                   );
-                  context.router.pop();
+                  if (success) {
+                    _markUnavailable();
+                  }
                 },
               ),
               // 按钮_改价
