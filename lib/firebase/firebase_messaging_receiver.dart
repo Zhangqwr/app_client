@@ -37,7 +37,7 @@ mixin FirebaseMessagingReceiver<T extends StatefulWidget> on State<T> {
   _setupFirebaseMessaging() async {
     await setupFirebase();
     _setupMessageHandler();
-    _initIDFA();
+    // _initIDFA();
   }
 
   /// 初始化idfa。
