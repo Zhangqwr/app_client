@@ -645,5 +645,15 @@
   "bindPhoneInputCodeDescribe":"请您输入短信验证码",
   "pleaseInputVerificationCode":"请输入验证码",
   "errorTipsVerificationCodePleaseInputAgain":"验证码错误，请重新输入",
-  "inviteCode":"邀请码"
+  "inviteCode":"邀请码",
+  "buyTips":"Buy tips",
+  "buyTips1":"1.您发起报价后，卖家将在12小时内回应报价。en",
+  "buyTips2":"2.卖家恶意取消、修改、超时将受到系统惩罚，并原路退款。en",
+  "buyTips3":"3.如需取消报价，请在付款30分钟后取消报价，否则将受到系统惩罚。en",
+  "buyTips4":"*卖家回应报价后，您无需再确认收货，请不要接受卖家修改后的steam交易报价en",
+  "buyTips5":"1.购买成功后，卖家将在12小时内发起报价。en",
+  "buyTips6":"2.买家恶意取消，超时和修改报价，将受到系统惩罚。en",
+  "buyTips7":"*卖家发起报价后，您需要在12小时内确认收货，请留意消息通知。en",
+  "custom":"自定义",
+  "orderNotExist":"订单不存在en"
 }

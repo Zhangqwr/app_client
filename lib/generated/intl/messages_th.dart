@@ -181,6 +181,21 @@ class MessageLookup extends MessageLookupByLibrary {
         "buyPaymentNotice": m4,
         "buyPrice": MessageLookupByLibrary.simpleMessage("ราคาซื้อ"),
         "buySuc": MessageLookupByLibrary.simpleMessage("การซื้อสำเร็จ"),
+        "buyTips": MessageLookupByLibrary.simpleMessage("หมายเหตุการซื้อ"),
+        "buyTips1": MessageLookupByLibrary.simpleMessage(
+            "1. หลังจากที่คุณเริ่มต้นข้อเสนอ ผู้ขายจะตอบกลับข้อเสนอภายใน 12 ชั่วโมง"),
+        "buyTips2": MessageLookupByLibrary.simpleMessage(
+            "2. ถ้าผู้ขายมีเจตนาสำหรับการยกเลิก การแก้ไขราคา และจงใจในการให้ธุรกรรมหมดเวลา จะถูกลงโทษโดยระบบ"),
+        "buyTips3": MessageLookupByLibrary.simpleMessage(
+            "3. หากคุณต้องการยกเลิกใบเสนอราคา กรุณายกเลิกใบเสนอราคาภายใน 30 นาทีหลังจากชำระเงิน มิฉะนั้น คุณจะถูกลงโทษโดยระบบ"),
+        "buyTips4": MessageLookupByLibrary.simpleMessage(
+            "*หลังจากที่ผู้ขายตอบกลับใบเสนอราคาแล้ว คุณไม่จำเป็นต้องยืนยันการรับสินค้าจะเข้าคลังทันที โปรดอย่ายอมรับใบเสนอราคาธุรกรรม Steam ที่ผู้ขายแก้ไขหรือเปลี่ยนแปลงไอเทมไม่ตรงตามคำสั่งซื้อ"),
+        "buyTips5": MessageLookupByLibrary.simpleMessage(
+            "1.หลังจากการซื้อสำเร็จ ผู้ขายจะเริ่มข้อเสนอภายใน 12 ชั่วโมง"),
+        "buyTips6": MessageLookupByLibrary.simpleMessage(
+            "2. ถ้าผู้ขายมีเจตนาสำหรับการยกเลิก การแก้ไขราคา เเละจงใจในการให้ธุรกรรมหมดเวลา ก็จะถูกลงโทษโดยระบบ"),
+        "buyTips7": MessageLookupByLibrary.simpleMessage(
+            "*หลังจากที่ผู้ขายเริ่มใบเสนอราคา คุณต้องยืนยันการรับสินค้าภายใน xx ชั่วโมง โปรดใส่ใจกับข้อความแจ้งเตือน"),
         "buyer": MessageLookupByLibrary.simpleMessage("ผู้ซื้อ"),
         "buyerAccountError":
             MessageLookupByLibrary.simpleMessage("บัญชีผู้ซื้อผิดปกติ"),
@@ -283,6 +298,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "currentSellingNum": MessageLookupByLibrary.simpleMessage("การขาย"),
         "currentWanting": MessageLookupByLibrary.simpleMessage("ประกาศซื้อ"),
         "currentWantingNum": m8,
+        "custom": MessageLookupByLibrary.simpleMessage("ปรับแต่ง"),
         "dataNotFound": MessageLookupByLibrary.simpleMessage("ไม่มีข้อมูล"),
         "day": MessageLookupByLibrary.simpleMessage("วัน"),
         "deSelling": MessageLookupByLibrary.simpleMessage("เอาสินค้าออกแล้ว"),
@@ -555,6 +571,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "orderBuyLog": MessageLookupByLibrary.simpleMessage("ประวัติการซื้อ"),
         "orderDetail":
             MessageLookupByLibrary.simpleMessage("รายละเอียดการสั่งซื้อ"),
+        "orderNotExist":
+            MessageLookupByLibrary.simpleMessage("ไม่พบคำสั่งซื้อ"),
         "orderNumber": MessageLookupByLibrary.simpleMessage("หมายเลขออเดอร์"),
         "orderTime": MessageLookupByLibrary.simpleMessage("เวลาสั่งซื้อ"),
         "orderType": MessageLookupByLibrary.simpleMessage("ประเภทออเดอร์"),
@@ -1102,7 +1120,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("เลือกหนึ่งจากสาม"),
         "webSellOnCS2GOMinimumHandlingCharge":
             MessageLookupByLibrary.simpleMessage(
-                "ขายสกินCSGOได้ที่ CS2GO ค่าธรรมเนียมต่ำที่สุดในโลก"),
+                "ขายสกินCSGOต้องที่ CS2GO ค่าธรรมเนียมถูกที่สุดในโลก"),
         "webSendOfferPayAttentionToCheck": MessageLookupByLibrary.simpleMessage(
             "กำลังยื่นข้อเสนอ โปรดตรวจสอบ"),
         "webSendWelfare": MessageLookupByLibrary.simpleMessage(

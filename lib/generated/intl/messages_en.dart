@@ -161,6 +161,21 @@ class MessageLookup extends MessageLookupByLibrary {
         "buyPaymentNotice": m4,
         "buyPrice": MessageLookupByLibrary.simpleMessage("购买价格en"),
         "buySuc": MessageLookupByLibrary.simpleMessage("购买成功en"),
+        "buyTips": MessageLookupByLibrary.simpleMessage("Buy tips"),
+        "buyTips1":
+            MessageLookupByLibrary.simpleMessage("1.您发起报价后，卖家将在12小时内回应报价。en"),
+        "buyTips2": MessageLookupByLibrary.simpleMessage(
+            "2.卖家恶意取消、修改、超时将受到系统惩罚，并原路退款。en"),
+        "buyTips3": MessageLookupByLibrary.simpleMessage(
+            "3.如需取消报价，请在付款30分钟后取消报价，否则将受到系统惩罚。en"),
+        "buyTips4": MessageLookupByLibrary.simpleMessage(
+            "*卖家回应报价后，您无需再确认收货，请不要接受卖家修改后的steam交易报价en"),
+        "buyTips5":
+            MessageLookupByLibrary.simpleMessage("1.购买成功后，卖家将在12小时内发起报价。en"),
+        "buyTips6":
+            MessageLookupByLibrary.simpleMessage("2.买家恶意取消，超时和修改报价，将受到系统惩罚。en"),
+        "buyTips7": MessageLookupByLibrary.simpleMessage(
+            "*卖家发起报价后，您需要在12小时内确认收货，请留意消息通知。en"),
         "buyer": MessageLookupByLibrary.simpleMessage("买家en"),
         "buyerAccountError": MessageLookupByLibrary.simpleMessage("买家账号异常en"),
         "buyerCancelTrade": MessageLookupByLibrary.simpleMessage("买家取消报价en"),
@@ -248,6 +263,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "currentSellingNum": MessageLookupByLibrary.simpleMessage("件在售en"),
         "currentWanting": MessageLookupByLibrary.simpleMessage("当前求购en"),
         "currentWantingNum": m8,
+        "custom": MessageLookupByLibrary.simpleMessage("自定义"),
         "dataNotFound": MessageLookupByLibrary.simpleMessage("数据不存在en"),
         "day": MessageLookupByLibrary.simpleMessage("天en"),
         "deSelling": MessageLookupByLibrary.simpleMessage("已下架en"),
@@ -483,6 +499,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("操作失败，账号余额不足，请前往充值。en"),
         "orderBuyLog": MessageLookupByLibrary.simpleMessage("购买记录en"),
         "orderDetail": MessageLookupByLibrary.simpleMessage("订单详情en"),
+        "orderNotExist": MessageLookupByLibrary.simpleMessage("订单不存在en"),
         "orderNumber": MessageLookupByLibrary.simpleMessage("订单编号en"),
         "orderTime": MessageLookupByLibrary.simpleMessage("订单时间en"),
         "orderType": MessageLookupByLibrary.simpleMessage("订单类型en"),
