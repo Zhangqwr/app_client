@@ -643,7 +643,6 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
             price: item.sellPrice.toDouble(),
             currency: item.currencyLocal,
           );
-          _model.refresh();
         },
       );
     } else {
