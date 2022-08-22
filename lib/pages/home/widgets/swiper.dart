@@ -13,14 +13,33 @@ import 'package:openapi/openapi.dart' as openapi;
 class SwiperPage extends StatelessWidget {
   final List<openapi.Swiper> data;
 
-  const SwiperPage({Key? key, required this.data}) : super(key: key);
-
   bool get singleItem => data.length == 1;
+
+  // 内容间距
+  final marginContent = EdgeInsets.symmetric(horizontal: Dimens.screenPadding);
+
+  // 整个组件的比例
+  late final double? aspectRatio;
+
+  SwiperPage({Key? key, required this.data}) {
+    initAspectRatio();
+  }
+
+  void initAspectRatio() {
+    // 通过Banner图片尺寸&组件边距计算出来组件整体的比例
+    double bannerAspectRadio = 1920.0 / 872.0;
+    double widgetWidth = 375.0;
+    double realBannerWidth = 375 - marginContent.left - marginContent.right;
+    double realBannerHeight = realBannerWidth / bannerAspectRadio;
+    double widgetHeight =
+        realBannerHeight + marginContent.top + marginContent.bottom;
+    aspectRatio = widgetWidth / widgetHeight;
+  }
 
   @override
   Widget build(BuildContext context) {
     return AspectRatio(
-      aspectRatio: 375.0 / 160.0,
+      aspectRatio: aspectRatio ?? 1.0,
       child: swiper_ui.Swiper(
         autoplay: singleItem ? false : true,
         loop: singleItem ? false : true,
@@ -38,7 +57,7 @@ class SwiperPage extends StatelessWidget {
                     activeItemWidth: 16.0)),
         itemBuilder: (context, index) {
           return Container(
-            margin: EdgeInsets.symmetric(horizontal: Dimens.screenPadding),
+            margin: marginContent,
             decoration: ShapeDecoration(
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(6),
