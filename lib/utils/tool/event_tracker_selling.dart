@@ -37,10 +37,12 @@ extension EventTrackerSelling on EventTracker {
   }
 
   /// 点击固定筛选项
-  static clickMallSellingFixedFilter(int? filterSort) async {
-    if (filterSort != null) {
+  /// key (sort_排序、exterior_value_磨损区间、fade_phase_渐变区间)
+  static clickMallSellingFixedFilter(String key, dynamic value) async {
+    if (value != null) {
+      String keyStr = 'type_filter_' + key;
       EventTracker.unifiedReporting(
-          'click_mall_selling_fixed_filter', {'type_filter_sort': filterSort});
+          'click_mall_selling_fixed_filter', {keyStr: value});
     }
   }
 

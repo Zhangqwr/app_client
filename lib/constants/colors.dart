@@ -22,6 +22,9 @@ class AppColors {
   /// 主体黄色
   static const Color primaryYellow = Color(0xFFFF6B10);
 
+  /// 主体黄色字符串
+  static const String primaryYellowStr = '#FF6B10';
+
   /// 主体黄色的背景(比主题黄色浅一点)
   static const Color primaryYellowBg = Color(0xFFFFE9DB);
 

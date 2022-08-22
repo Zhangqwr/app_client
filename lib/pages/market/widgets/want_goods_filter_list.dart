@@ -103,6 +103,8 @@ class WantGoodsFilterListViewModel
         maxPrice: _filterParameter.maxPrice,
         minExteriorValue: _filterParameter.minExterior,
         maxExteriorValue: _filterParameter.maxExterior,
+        minFadePhase: _filterParameter.minFadePhase,
+        maxFadePhase: _filterParameter.maxFadePhase,
         paintSeed: _filterParameter.paintSeed,
         isSticker: _filterParameter.stickers,
         isPatch: _filterParameter.clothChapter,
