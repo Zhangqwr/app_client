@@ -139,7 +139,6 @@ dependencies:
   firebase_crashlytics: 2.8.4
   system_boot_time:
   facebook_app_events: 0.17.0
-  app_tracking_transparency: ^2.0.2+4
 
 dependency_overrides:
 #  decimal: 1.5.0
