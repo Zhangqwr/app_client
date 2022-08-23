@@ -550,6 +550,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "processing": MessageLookupByLibrary.simpleMessage("处理中"),
         "promptPayTip":
             MessageLookupByLibrary.simpleMessage("（请截图后前往支付，有效期15min）"),
+        "propertyDescription": MessageLookupByLibrary.simpleMessage("属性描述"),
         "published": MessageLookupByLibrary.simpleMessage("已公开"),
         "purchaseDetails": MessageLookupByLibrary.simpleMessage("求购详情"),
         "quickSellProcess": MessageLookupByLibrary.simpleMessage("快速出售流程"),

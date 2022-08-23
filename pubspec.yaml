@@ -91,7 +91,7 @@ dependencies:
 
   webview_cookie_manager: ^2.0.6
   flutter_share_me:
-#    path: /Users/stormyang/OpenSource/flutter_share_me
+    #    path: /Users/stormyang/OpenSource/flutter_share_me
     git: https://github.com/niwaguan/flutter_share_me.git
   # 系统分享
   share_plus:
@@ -122,6 +122,9 @@ dependencies:
 
   # 火山引擎
   rangers_applog_flutter_plugin: ^1.1.0
+
+  # 用组件加载html文本
+  flutter_widget_from_html_core: ^0.8.5+3
 
   # 支付相关
   tobias: ^2.4.0+2

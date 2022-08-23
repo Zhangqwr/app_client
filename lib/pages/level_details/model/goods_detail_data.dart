@@ -1,3 +1,4 @@
+import 'package:cs2go_app/pages/level_details/model/market_description.dart';
 import 'package:openapi/openapi.dart';
 
 /// 定义物品详情的数据接口
@@ -72,4 +73,7 @@ abstract class GoodsDetailData {
 
   /// 是否是探员
   bool get isCharacter;
+  
+  /// 描述信息列表
+  List<MarketDescription>? get descriptionsList;
 }

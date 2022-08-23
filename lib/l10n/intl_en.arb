@@ -655,5 +655,6 @@
   "buyTips6":"2.买家恶意取消，超时和修改报价，将受到系统惩罚。en",
   "buyTips7":"*卖家发起报价后，您需要在12小时内确认收货，请留意消息通知。en",
   "custom":"自定义",
-  "orderNotExist":"订单不存在en"
+  "orderNotExist":"订单不存在en",
+  "propertyDescription":"属性描述"
 }

@@ -672,6 +672,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "processing": MessageLookupByLibrary.simpleMessage("กำลังประมวลผล"),
         "promptPayTip": MessageLookupByLibrary.simpleMessage(
             "（โปรดบันทึกภาพหน้าจอและกรุณาชำระเงินภายใน 15 นาที）"),
+        "propertyDescription":
+            MessageLookupByLibrary.simpleMessage("อธิบายคุณลักษณะ"),
         "published": MessageLookupByLibrary.simpleMessage("เปิดเผยคงคลังแล้ว"),
         "purchaseDetails":
             MessageLookupByLibrary.simpleMessage("รายละเอียดคำสั่งซื้อ"),

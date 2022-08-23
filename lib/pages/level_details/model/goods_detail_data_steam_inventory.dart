@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:cs2go_app/pages/level_details/model/goods_detail_data.dart';
+import 'package:cs2go_app/pages/level_details/model/market_description.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:openapi/openapi.dart';
 
@@ -6,7 +9,14 @@ import 'package:openapi/openapi.dart';
 class GoodsDetailDataSteamInventory with GoodsDetailData {
   final SteamInventory base;
 
-  GoodsDetailDataSteamInventory(this.base);
+  GoodsDetailDataSteamInventory(this.base) {
+    // 解析描述信息列表
+    try {
+      List<dynamic> filterJsonList =
+          jsonDecode(this.base.descriptions ?? '') as List;
+      this.customDescriptionsList = getMarketDescriptionList(filterJsonList);
+    } catch (e) {}
+  }
 
   @override
   Object get originalData => base;
@@ -91,4 +101,10 @@ class GoodsDetailDataSteamInventory with GoodsDetailData {
 
   @override
   bool get isCharacter => base.categoryType == 'Type_CustomPlayer';
+
+  @override
+  List<MarketDescription>? get descriptionsList => customDescriptionsList;
+
+  /// 描述信息列表
+  List<MarketDescription>? customDescriptionsList;
 }

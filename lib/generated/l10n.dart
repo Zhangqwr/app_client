@@ -6619,6 +6619,16 @@ class S {
       args: [],
     );
   }
+
+  /// `属性描述`
+  String get propertyDescription {
+    return Intl.message(
+      '属性描述',
+      name: 'propertyDescription',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

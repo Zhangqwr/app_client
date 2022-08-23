@@ -49,6 +49,7 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:extended_image/extended_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:openapi/openapi.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -371,8 +372,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
               if (sellerMsg != null) singleSliverWidget(_buildSellerWidget()),
               if (sellerMsg != null) singleSliverWidget(_buildDividerWidget()),
 
-              // 附加信息（不显示外观信息）
-              // ..._buildAdditionalWidget(),
+              // 描述信息
+              ..._buildAdditionalWidget(),
               // 来源
               // singleSliverWidget(_buildSourceWidget()),
               // singleSliverWidget(_buildDividerWidget()),
@@ -1038,35 +1039,42 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
     );
   }
 
-  // 构建附加信息视图（外观，简介等）
+  // 构建附加信息视图（描述）
   List<Widget> _buildAdditionalWidget() {
     List<Widget> widgetsList = [];
     List<Widget> showContentList = [];
-    // 磨损属性
-    if (model.exterior != null) {
-      showContentList.add(RichText(
-        text: TextSpan(
-          style: const TextStyle(fontSize: 12, color: AppColors.color666),
-          children: [
-            TextSpan(text: '${S.current.appearance}：'),
-            TextSpan(
-              text: model.exterior.toString(),
-              style: const TextStyle(color: AppColors.color333),
-            ),
-          ],
-        ),
-      ));
-    }
-    // 简介（暂时没有）
-    String? introduce;
-    if (introduce != null) {
-      showContentList.add(Gaps.vGap10);
+
+    // 解析html类型的描述
+    String htmlDesc = "";
+    final descriptionsList = model.descriptionsList;
+    if (descriptionsList != null && descriptionsList.isNotEmpty) {
+      // 添加分组的内容
+      descriptionsList.forEach((element) {
+        String colorStyle = "";
+        if (element.color != null && element.color!.isNotEmpty) {
+          colorStyle = 'style="color: #${element.color}"';
+        }
+        htmlDesc = htmlDesc +
+            '<p class="desc" ${colorStyle}>' +
+            element.value +
+            '</p>';
+      });
+      // 添加整体包裹的div
+      htmlDesc =
+          '<div class="ornament-desc" style="color: #666666; font-size: 12px">' +
+              htmlDesc +
+              '</div>';
+      // 属性描述标题
       showContentList.add(Text(
-        introduce,
+        S.current.propertyDescription,
         style: const TextStyle(
-          color: AppColors.color333,
-          fontSize: 12,
-        ),
+            color: Colors.black, fontSize: 13, fontWeight: fontWeightBold),
+      ));
+      showContentList.add(
+        Gaps.vGap10,
+      );
+      showContentList.add(HtmlWidget(
+        htmlDesc,
       ));
     }
     if (showContentList.isNotEmpty) {
