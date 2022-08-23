@@ -10,6 +10,7 @@ import 'package:cs2go_app/provider/current_locale.dart';
 import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/http_proxy.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:rangers_applog_flutter_plugin/rangers_applog_flutter_plugin.dart';
@@ -30,7 +31,9 @@ void main() async {
 Future<void> _beforeRunApp() async {
   WidgetsFlutterBinding.ensureInitialized();
   await _setupOrientation();
-  await _setupNetworkProxy();
+  if (!kIsWeb) {
+    await _setupNetworkProxy();
+  }
   await initFirebase();
   listenFlutterError();
   await _setupRangersAppLog();
