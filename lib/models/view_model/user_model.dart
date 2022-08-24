@@ -310,12 +310,18 @@ class UserModel extends ChangeNotifier {
     if (clear != null && clear == true) {
       overallFollowMarketIdsModel.clearListData();
       overallFollowClassIdsModel.clearListData();
+      // 恢复默认店铺 icon
+      await clearStateOfTheStore();
     }
     // 更新
     else {
       if (login()) {
         await overallFollowMarketIdsModel.refresh();
         await overallFollowClassIdsModel.refresh();
+        // 更新店铺状态
+        await loginUpdateStateOfTheStore();
+        // 更新我的 - 各种订单数量
+        await updateAccountStatic();
       } else {
         Log.d('未登录');
       }
@@ -360,6 +366,80 @@ class UserModel extends ChangeNotifier {
       }));
     } catch (_) {}
   }
+
+  // 店铺状态  0 开启  1 关闭
+  AssetGenImage stateOfTheStoreIcon = Assets.images.my.iconMenuShop;
+  loginUpdateStateOfTheStore() async {
+    if (_user == null) {
+      return;
+    }
+    try {
+      final response =
+      await BaseNetWork.instance.openapi.getMeApi().mySeller();
+      final result = response.data!.data!;
+      if (login()) {
+        updateStateOfTheStore(result.state);
+      };
+      notifyListeners();
+    } catch (_) {}
+  }
+
+  updateStateOfTheStore(int? state) async{
+    if (login()) {
+      switch(state){
+        case 0:
+          stateOfTheStoreIcon = Assets.images.my.iconMenuShopSet;
+          break;
+        case 2:
+          stateOfTheStoreIcon = Assets.images.my.iconMenuShopSetOff;
+          break;
+        default:
+          stateOfTheStoreIcon = Assets.images.my.iconMenuShop;
+          break;
+      }
+      notifyListeners();
+    };
+  }
+
+  clearStateOfTheStore() async{
+    stateOfTheStoreIcon = Assets.images.my.iconMenuShop;
+  }
+
+  // 获取用户统计信息
+  OrderStatics? accountStatic;
+  updateAccountStatic() async {
+    if (_user == null) {
+      return;
+    }
+    try {
+      final response =
+      await BaseNetWork.instance.openapi.getMeApi().orderStatics();
+      final result = response.data!.data!;
+      accountStatic = result;
+      notifyListeners();
+    } catch (_) {}
+  }
+
+
+  // steam 状态
+  AssetGenImage get verifyState {
+    if (login()) {
+      int? verifyState = _user!.verifyState;
+      switch(verifyState){
+        case 0:
+          Assets.images.my.iconMenuSteamSetNottrade;
+          break;
+        case 2:
+          Assets.images.my.iconMenuSteamSetWarn;
+          break;
+        default:
+          Assets.images.my.iconMenuSteamSet;
+          break;
+      }
+    };
+    return Assets.images.my.iconMenuSteamSet;
+  }
+
 }
 
 /// 关于Steam信息的用户扩展

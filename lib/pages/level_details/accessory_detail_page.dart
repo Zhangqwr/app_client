@@ -51,7 +51,7 @@ import 'package:extended_image/extended_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:image_gallery_saver/image_gallery_saver.dart';
-import 'package:openapi/openapi.dart';
+import 'package:openapi/openapi.dart' as Openapi;
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 
@@ -116,7 +116,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
   late GoodsDetailData model;
 
   // 卖家信息
-  Seller? sellerMsg;
+  Openapi.Seller? sellerMsg;
 
   // 解析状态
   String resolveAccept = S.current.parsingToPrepare;
@@ -538,7 +538,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                   // 物品详情
                   final api = BaseNetWork.instance.openapi.getInspectApi();
                   try {
-                    final Response<PackBool> res =
+                    final Response<Openapi.PackBool> res =
                         await api.inspectDo(appAsset: model.appAsset);
                     if (res.statusCode == 200 && res.data!.code == 0) {}
                   } catch (e) {
@@ -610,7 +610,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
   }
 
   // 封面组件内的贴纸Item
-  Widget coverDecalsWidget(SteamInventorySticker sticker) {
+  Widget coverDecalsWidget(Openapi.SteamInventorySticker sticker) {
     return Container(
       padding: const EdgeInsets.all(8),
       child: Column(
@@ -801,7 +801,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
 
   // 构建印花、收藏品列表Item信息视图
   // onTap 点击事件回调
-  Widget _buildStickersItemWidget(SteamInventorySticker sticker,
+  Widget _buildStickersItemWidget(Openapi.SteamInventorySticker sticker,
       {GestureTapCallback? onTap}) {
     final double itemHeight = 54;
     return CustomGestureDetector(
@@ -1203,7 +1203,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                 padding:
                     const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
                 onPressed: () {
-                  Market? modifyPriceData = model.originalData as Market?;
+                  Openapi.Market? modifyPriceData = model.originalData as Openapi.Market?;
                   if (modifyPriceData != null) {
                     final route = ModifyPricePageRoute(
                       items: [SellingInventory(modifyPriceData)],
@@ -1226,11 +1226,11 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
     context.showLoading();
     try {
       final api = BaseNetWork.instance.openapi.getMeApi();
-      final AddFollowAsset addFollowAsset = AddFollowAsset((m) {
+      final Openapi.AddFollowAsset addFollowAsset = Openapi.AddFollowAsset((m) {
         m.appAsset = model.appAsset;
         m.action = flag ? 0 : 1;
       });
-      Response<PackBool> resp =
+      Response<Openapi.PackBool> resp =
           await api.followMarket(addFollowAsset: addFollowAsset);
       if (resp.statusCode == 200 && resp.data!.code == 0) {
         Log.d('执行完收藏操作');

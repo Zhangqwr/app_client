@@ -265,6 +265,10 @@ class $AssetImagesMyGen {
   AssetGenImage get iconMenuSteamSet =>
       const AssetGenImage('asset/images/my/icon_menu_steamSet.png');
 
+  /// File path: asset/images/my/icon_menu_steamSetNottrade.png
+  AssetGenImage get iconMenuSteamSetNottrade =>
+      const AssetGenImage('asset/images/my/icon_menu_steamSetNottrade.png');
+
   /// File path: asset/images/my/icon_menu_steamSetWarn.png
   AssetGenImage get iconMenuSteamSetWarn =>
       const AssetGenImage('asset/images/my/icon_menu_steamSetWarn.png');
