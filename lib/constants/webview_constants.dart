@@ -33,4 +33,8 @@ abstract class WebViewConstants {
       "https://www.thaiepay.com/payment/payment.aspx";
   static String paySolutionQRCode =
       "https://www.thaiepay.com/payment/qrcode.aspx";
+  static String paySolutionTrueMoneyOTP =
+      "https://payment.paysolutions.asia/tmapi/tm/otp";
+  static String paySolutionTrueMoneyResult =
+      "https://payment.paysolutions.asia/tmapi/tm/submit";
 }
