@@ -17,6 +17,7 @@ import 'package:cs2go_app/provider/themeStore.p.dart';
 import 'package:cs2go_app/routes/app_router.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_router_observer.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -62,7 +63,9 @@ class _MyAppState extends State<MyApp> {
   void initState() {
     super.initState();
 
-    initDeepLinks();
+    if (!kIsWeb) {
+      initDeepLinks();
+    }
 
     _rebootSubscription = eventBusUtil.on<RebootAppEvent>((event) async {
       restartApp();
