@@ -5,7 +5,7 @@ import 'package:cs2go_app/firebase/firebase_options_dev.dart'
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart'
-    show defaultTargetPlatform, TargetPlatform;
+    show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:rxdart/subjects.dart';
 
@@ -32,7 +32,8 @@ final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
 final BehaviorSubject<String?> selectNotificationSubject =
     BehaviorSubject<String?>();
 _setupAndroid() async {
-  if (TargetPlatform.android != defaultTargetPlatform ||
+  if (kIsWeb ||
+      TargetPlatform.android != defaultTargetPlatform ||
       androidNotificationChannel != null) {
     return;
   }
@@ -64,7 +65,7 @@ _setupAndroid() async {
 }
 
 Future<void> _setupIOS() async {
-  if (TargetPlatform.iOS != defaultTargetPlatform) {
+  if (kIsWeb || TargetPlatform.iOS != defaultTargetPlatform) {
     return;
   }
 
