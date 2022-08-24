@@ -37,7 +37,7 @@ class BaseNetWork {
       connectTimeout: connectTimeout,
       receiveTimeout: receiveTimeout,
     ));
-    if (Env.envConfig.isDebugMode) {
+    if (Env.envConfig.isDebugMode && !kIsWeb) {
       (dio.httpClientAdapter as DefaultHttpClientAdapter).onHttpClientCreate =
           (HttpClient dioClient) {
         dioClient.badCertificateCallback =
@@ -45,7 +45,7 @@ class BaseNetWork {
         return dioClient;
       };
     }
-    return Openapi(
+    final api = Openapi(
       dio: dio,
       interceptors: [
         loginExpiredInterceptor,
@@ -64,6 +64,7 @@ class BaseNetWork {
         //   ),
       ],
     );
+    return api;
   }
 
   static BaseNetWork _getInstance() {
