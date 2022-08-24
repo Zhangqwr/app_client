@@ -30,14 +30,16 @@ void main() async {
 /// 1. 不要使用Api接口
 Future<void> _beforeRunApp() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await _setupOrientation();
   if (!kIsWeb) {
+    await _setupOrientation();
     await _setupNetworkProxy();
+    await _setupRangersAppLog();
   }
   await initFirebase();
   listenFlutterError();
-  await _setupRangersAppLog();
-  await MyCookie.initialize();
+  if (!kIsWeb) {
+    await MyCookie.initialize();
+  }
   await currentLocale.initDefaultSetting();
   await GlobalStore.initialize();
   await SpUtil.getInstance();
@@ -82,6 +84,9 @@ _setupRangersAppLog() {
 }
 
 _setupOverlayStyle() {
+  if (kIsWeb) {
+    return;
+  }
   if (Platform.isAndroid) {
     SystemUiOverlayStyle style = const SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
