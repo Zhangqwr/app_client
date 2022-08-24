@@ -33,7 +33,7 @@ class BaseNetWork {
 
   static Openapi _buildOpenapi({int? connectTimeout, int? receiveTimeout}) {
     final dio = Dio(BaseOptions(
-      baseUrl: kIsWeb ? ApiConfig.webBaseURL : ApiConfig.baseURL,
+      baseUrl: ApiConfig.baseURL,
       connectTimeout: connectTimeout,
       receiveTimeout: receiveTimeout,
     ));
@@ -49,7 +49,7 @@ class BaseNetWork {
       dio: dio,
       interceptors: [
         loginExpiredInterceptor,
-        cookieInterceptor,
+        if (!kIsWeb) cookieInterceptor,
         AppVersionInterceptor(),
         LanguageInterceptor(),
         PushTokenInterceptor(),
