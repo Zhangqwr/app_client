@@ -4,6 +4,7 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:facebook_app_events/facebook_app_events.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:rangers_applog_flutter_plugin/rangers_applog_flutter_plugin.dart';
 
@@ -44,6 +45,9 @@ class EventTracker {
   /// 统一事件上报
   static unifiedReporting(String eventName, Map<String, dynamic>? params,
       {bool reportToFacebook = true}) async {
+    if (kIsWeb) {
+      return;
+    }
     RangersApplogFlutterPlugin.onEventV3(eventName, params ?? {});
     if (reportToFacebook) {
       facebookAppEvents.logEvent(name: eventName, parameters: params);
@@ -52,6 +56,9 @@ class EventTracker {
 
   /// 更新事件打点的用户标识
   static updateDataRangersUserUniqueId() async {
+    if (kIsWeb) {
+      return;
+    }
     // 设置用户真实的业务 id
     if (defaultUserModel.hasUser) {
       RangersApplogFlutterPlugin.setUserUniqueId(

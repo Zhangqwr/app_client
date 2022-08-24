@@ -20,6 +20,7 @@ import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/todo_list/system_message_manager.dart';
 import 'package:cs2go_app/utils/todo_list/todo_list_manager.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
@@ -175,7 +176,9 @@ class _RootTabsPageState extends State<RootTabsPage>
   @override
   void initState() {
     super.initState();
-    EventTracker.facebookAppEvents.setAdvertiserTracking(enabled: true);
+    if (!kIsWeb) {
+      EventTracker.facebookAppEvents.setAdvertiserTracking(enabled: true);
+    }
     _subscription = eventBusUtil.on<TabBarSelectChangeEvent>((event) {
       _changeActiveTabByName(event.tab);
     });

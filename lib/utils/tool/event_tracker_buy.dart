@@ -21,22 +21,26 @@ extension EventTrackerBuy on EventTracker {
           'price_section': EventTracker.formatPriceSection(price)
         },
         reportToFacebook: false);
-    EventTracker.facebookAppEvents
-        .logInitiatedCheckout(totalPrice: price, contentType: payType);
+    if (!kIsWeb) {
+      EventTracker.facebookAppEvents
+          .logInitiatedCheckout(totalPrice: price, contentType: payType);
+    }
   }
 
   /// 支付成功
   static paySuccess(double price, String asset, bool isDQF) {
     EventTracker.unifiedReporting("pay_success", {"price": price},
         reportToFacebook: false);
-    EventTracker.facebookAppEvents.logPurchase(
-      amount: price,
-      currency: defaultUserModel.currency(),
-      parameters: {
-        "asset": asset,
-        "dqf": isDQF,
-      },
-    );
+    if (!kIsWeb) {
+      EventTracker.facebookAppEvents.logPurchase(
+        amount: price,
+        currency: defaultUserModel.currency(),
+        parameters: {
+          "asset": asset,
+          "dqf": isDQF,
+        },
+      );
+    }
   }
 
   /// 【弹窗】余额不足点击充值

@@ -22,6 +22,8 @@ extension EventTrackerLogin on EventTracker {
   static registerSuccess() async {
     EventTracker.unifiedReporting('register_success', null,
         reportToFacebook: false);
-    EventTracker.facebookAppEvents.logCompletedRegistration();
+    if (!kIsWeb) {
+      EventTracker.facebookAppEvents.logCompletedRegistration();
+    }
   }
 }
