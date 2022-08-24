@@ -44,7 +44,6 @@ dependencies:
   keyboard_actions: ^4.0.0 # 键盘上边增加工具栏
   oktoast: ^3.0.0
   easy_dialog: ^1.0.5
-  logging: ^1.0.1
   logger: ^1.0.0
   localstorage: ^4.0.0+1
   http: ^0.13.3
