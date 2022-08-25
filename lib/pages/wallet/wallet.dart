@@ -437,7 +437,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                       NavigatorUtils.push(
                           context,
                           TrueMoneyPageRoute(
-                              money: "1",
+                              money: _rechargeController.text,
                               currency: currency,
                               businessType:
                               BusinessTypeEnum.recharge.typeCode))

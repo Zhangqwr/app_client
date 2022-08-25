@@ -46,6 +46,7 @@ import '../../env_config.dart';
 import '../../gen/assets.gen.dart';
 import '../../widgets/btn_custom_widget.dart';
 import '../../widgets/toast.dart';
+import '../settings/verification_code_timer_widget.dart';
 
 /// true money页面
 class TrueMoneyPage extends StatefulWidget {
@@ -66,7 +67,7 @@ class TrueMoneyPage extends StatefulWidget {
 
 List<String> stepOneJSList = [
   "document.getElementsByName(\"email\")[0].value=\"test2@test.com\"",
-  "document.getElementsByName(\"telno\")[0].value=\"0959386458\"",
+  "document.getElementsByName(\"telno\")[0].value=\"\"",
   "document.getElementsByClassName(\"btn-maxwidth\")[0].click()"
 ];
 
@@ -78,11 +79,12 @@ List<String> stepTwoJSList = [
 ];
 
 String stepThreeJS = "document.getElementById(\"otp\").value=\"csgo\"";
-const String stepFourJS = "document.getElementById(\"otp\").value=\"csgo\"";
 const String stepFiveJS = "document.getElementsByName(\"otp_ref\")[0].value";
 const String stepSixJS = "href=\"/tmapi/tm/otp\"";
 const String stepSevenJS = "document.getElementById(\"agreement\").click()";
 const String stepEightJS = "document.getElementById(\"submitForm\").click()";
+const String stepNineJS =
+    "document.location.reload();";
 const String stepResultSuccessJS =
     "document.documentElement.outerHTML.indexOf(\"Successful\")";
 const String stepResultFailJS =
@@ -203,10 +205,7 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
                     : 0,
                 builder: counterBuilder,
                 onFinished: () {
-                  toastInfo(S.current.payTimeout);
-                  setState(() {
-                    stage = 4;
-                  });
+                  doCheck();
                 },
               );
             },
@@ -364,9 +363,17 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
           context.hideLoading();
         }
       } else if (js == stepFiveJS) {
-        setState(() {
-          otpRef = st.replaceAll("\"", "");
-        });
+        if(st.isNotEmpty && st!="null"){
+          setState(() {
+            otpRef = st.replaceAll("\"", "");
+          });
+        }else{
+          setState(() {
+            stage = 4;
+          });
+          context.hideLoading();
+        }
+
       }
     });
   }
@@ -390,7 +397,7 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
     return Column(children: [
       Container(
         width: 70,
-        margin: const EdgeInsets.only(top: 50),
+        margin: const EdgeInsets.only(top: 20),
         child: ClipRRect(
             borderRadius: BorderRadius.circular(10), //圆角度数
             child: Image(
@@ -494,7 +501,7 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
     return Column(children: [
       Container(
         width: 70,
-        margin: const EdgeInsets.only(top: 50),
+        margin: const EdgeInsets.only(top: 20),
         child: ClipRRect(
             borderRadius: BorderRadius.circular(10), //圆角度数
             child: Image(
@@ -504,7 +511,7 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
 
       // 提示
       Container(
-        margin: const EdgeInsets.only(top: 20),
+        margin: const EdgeInsets.only(top: 20,bottom:20),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -564,7 +571,17 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
                 controller: _otpEditingController,
                 focusNode: null,
               ),
-            ))
+
+            ),),
+            Container(
+              padding: EdgeInsets.only(right:10),
+              child:VerificationCodeTimerWidget(
+                keyCounter: "sendOtpCode",
+                callbackMethod: sendOTP,
+              ),
+            )
+
+
           ],
         ),
       ),
@@ -672,7 +689,7 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
                         ))
                     : Container(),
                 Container(
-                  margin: const EdgeInsets.only(top: 0),
+                  margin: const EdgeInsets.only(top: 20),
                   child: Text(
                       S.current.totalToPay +
                           amount.insertSymbolAtStart(
@@ -688,33 +705,6 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
                 Container(child: stage == 2 ? buildOTPWidget(context) : null),
                 Container(
                     child: stage == 4 ? buildOTPFailedWidget(context) : null),
-
-                // 金额
-                // 总支付
-                // Container(
-                //   margin: const EdgeInsets.only(top: 0),
-                //   child: Text(
-                //       S.current.totalToPay +
-                //           amount.insertSymbolAtStart(
-                //               currency: widget.currency) +
-                //           "\n" +
-                //           S.current.noFeeInPromotionPeriod,
-                //       textAlign: TextAlign.center,
-                //       style: TextStyle(
-                //           color: AppColors.color666, fontSize: 22.customFit)),
-                // ),
-                // 付款二维码
-                // Container(
-                //   width: 400.customFit,
-                //   height: 400.customFit,
-                //   margin: const EdgeInsets.only(top: 20),
-                //   child: ClipRRect(
-                //       borderRadius: BorderRadius.circular(0), //圆角度数
-                //       child: Image.memory(
-                //         const Base64Decoder()
-                //             .convert(widget.qrcode!.split(',')[1]),
-                //       )),
-                // ),
                 // 充值平台介绍
                 Container(
                     margin: const EdgeInsets.only(top: 10),
@@ -870,5 +860,11 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
     execJavascriptAfterCreated(stepThreeJS, context);
     execJavascriptAfterCreated(stepSevenJS, context);
     execJavascriptAfterCreated(stepEightJS, context);
+  }
+
+  /// 重新发送OTP码
+  Future<bool> sendOTP() async {
+    execJavascriptAfterCreated(stepNineJS, context);
+    return true;
   }
 }
