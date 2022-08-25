@@ -388,10 +388,9 @@ class _MyselfState extends State<Myself> {
             // 购买订单
             MenuMeta(
               name: S.of(context).mineMenuItemTitleBuyOrder,
-              badgeText: (model.hasUser && model.accountStatic?.payBill != null &&
-                  model.accountStatic!.payBill! > 0 && model.accountStatic?.sendBuyOrder != null &&
-              model.accountStatic!.sendBuyOrder! > 0)
-                  ? ((model.accountStatic?.payBill ?? 0) + (model.accountStatic?.sendBuyOrder ?? 0)).toString()
+              badgeText: (model.hasUser && model.accountStatic?.sendBuyOrder != null &&
+                  model.accountStatic!.sendBuyOrder! > 0)
+                  ? model.accountStatic?.sendBuyOrder.toString()
                   : '0',
               icon: Assets.images.my.iconMenuBuyOrder,
               command: (BuildContext context) {

@@ -390,6 +390,9 @@ class UserModel extends ChangeNotifier {
         case 0:
           stateOfTheStoreIcon = Assets.images.my.iconMenuShopSet;
           break;
+        case 1:
+          stateOfTheStoreIcon = Assets.images.my.iconMenuShopSetOff;
+          break;
         case 2:
           stateOfTheStoreIcon = Assets.images.my.iconMenuShopSetOff;
           break;
@@ -424,17 +427,15 @@ class UserModel extends ChangeNotifier {
   // steam 状态
   AssetGenImage get verifyState {
     if (login()) {
-      int? verifyState = _user!.verifyState;
-      switch(verifyState){
-        case 0:
-          Assets.images.my.iconMenuSteamSetNottrade;
-          break;
-        case 2:
-          Assets.images.my.iconMenuSteamSetWarn;
-          break;
-        default:
-          Assets.images.my.iconMenuSteamSet;
-          break;
+      // steamInventoryVisibility 3: 公开 其他失败
+      // verifyState   0未验证，1已认证，能交易，2认证失败，不能交易
+      if (_user!.verifyState == 2) {
+        return Assets.images.my.iconMenuSteamSetNottrade;
+      }
+      if (_user!.steamTradeUrl != null && _user!.steamApiKey != null && _user!.steamInventoryVisibility == 3) {
+        return Assets.images.my.iconMenuSteamSet;
+      } else{
+        return Assets.images.my.iconMenuSteamSetWarn;
       }
     };
     return Assets.images.my.iconMenuSteamSet;
