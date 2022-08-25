@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:html';
 
 import 'package:auto_route/auto_route.dart';
+import 'package:cs2go_app/api/cookie_jar.dart';
 import 'package:cs2go_app/constants/agreement.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/steam_link.dart';
@@ -9,18 +10,22 @@ import 'package:cs2go_app/env_config.dart';
 import 'package:cs2go_app/events/login_event.dart';
 import 'package:cs2go_app/events/login_process_done_event.dart';
 import 'package:cs2go_app/extensions/asset_gen_image.dart';
+import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/login/model/login_data.dart';
 import 'package:cs2go_app/pages/login/tmp_login_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/routes/routes_browser.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
+import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -51,9 +56,14 @@ class _LoginState extends State<Login> {
   final double _slaSize = 22.sp; // 协议文字大小
   StreamSubscription<LoginProcessSuccessfulEvent>? _subscription;
 
+  StreamSubscription<MessageEvent>? _loginCallbackubscription;
+
   @override
   void initState() {
     super.initState();
+
+    /// 监听登陆回调页面的消息
+    window.addEventListener("message", _onWindowEvent, false);
 
     _subscription = eventBusUtil.on<LoginProcessSuccessfulEvent>((event) {
       if (widget.autoPop) {
@@ -84,9 +94,35 @@ class _LoginState extends State<Login> {
     context.router.pop();
   }
 
+  _onWindowEvent(event) async {
+    Log.d("addEventListener $event");
+    try {
+      if (event.data != "LOGIN_SUCCESS") {
+        return;
+      }
+      context.showLoading();
+
+      /// 成功的情况，刷新用户信息。若刷新失败，认为登陆失败
+      Account? account = await defaultUserModel.refreshUserInfoWithNotLogin();
+      context.hideLoading();
+      if (account == null) {
+        await MyCookie.removeAuthorizationCookie();
+        toastInfo("${S.current.fail} ${S.current.pleaseRetry}");
+        return;
+      }
+
+      eventBusUtil.emit(
+        LoginProcessSuccessfulEvent(
+            user: LoginData(account: account, regedit: null)),
+      );
+    } catch (_) {}
+  }
+
   @override
   void dispose() {
     _subscription?.cancel();
+    _loginCallbackubscription?.cancel();
+    window.removeEventListener("message", _onWindowEvent);
     super.dispose();
   }
 
@@ -165,8 +201,10 @@ class _LoginState extends State<Login> {
                           //       initialCookies: null),
                           // );
                           if (kIsWeb) {
-                            window.onMessage.listen((MessageEvent event) {});
-                            final win = window.open(SteamLink.login, "_blank",
+                            final url =
+                                "${SteamLink.login}?web=1&ref=${Uri.encodeQueryComponent("${window.location.origin}/#${RouteName.webLoginCallback}")}";
+                            Log.d(url);
+                            window.open(url, "_blank",
                                 "height=700, width=1000, top=0, left=0, toolbar=no, menubar=no, scrollbars=no,resizable=no, location=no, status=no");
                             return;
                           }

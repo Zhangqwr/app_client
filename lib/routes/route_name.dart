@@ -148,6 +148,9 @@ class RouteName {
   ///密码登录
   static const String loginByPassword = '/loginByPassword';
 
+  ///密码登录
+  static const String webLoginCallback = '/login/callback';
+
   /// 浏览器页面。url参数需要编码
   static const String browser = '/browser';
 

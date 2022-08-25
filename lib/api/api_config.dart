@@ -5,5 +5,5 @@ abstract class ApiConfig {
   static String baseURL = Env.envConfig.apiBaseUrl;
 
   /// web接口地址 http://local.vs-n.cn
-  static String webBaseURL = "http://local.vs-n.cn";
+  static String webBaseURL = "";
 }

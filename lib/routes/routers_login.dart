@@ -1,6 +1,7 @@
 import 'package:auto_route/annotations.dart';
 import 'package:cs2go_app/pages/login/login.dart';
 import 'package:cs2go_app/pages/login/login_by_password.dart';
+import 'package:cs2go_app/pages/login/login_callback.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 
 /*
@@ -8,5 +9,6 @@ import 'package:cs2go_app/routes/route_name.dart';
  */
 const loginRoutes = <AutoRoute>[
   AutoRoute(path: RouteName.login, page: Login),
-  AutoRoute(path: RouteName.loginByPassword, page: LoginByPasswordPage)
+  AutoRoute(path: RouteName.loginByPassword, page: LoginByPasswordPage),
+  AutoRoute(path: RouteName.webLoginCallback, page: LoginCallbackPage)
 ];
