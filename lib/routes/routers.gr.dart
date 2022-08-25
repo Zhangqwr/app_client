@@ -634,9 +634,10 @@ class AppRouter extends _i85.RootStackRouter {
           routeData: routeData, child: const _i78.ChangeNickNamePage());
     },
     BrowserPageRoute.name: (routeData) {
-      final pathParams = routeData.inheritedPathParams;
+      final queryParams = routeData.queryParams;
       final args = routeData.argsAs<BrowserPageRouteArgs>(
-          orElse: () => BrowserPageRouteArgs(url: pathParams.getString('url')));
+          orElse: () =>
+              BrowserPageRouteArgs(url: queryParams.optString('url')));
       return _i85.MaterialPageX<dynamic>(
           routeData: routeData,
           child: _i79.BrowserPage(
@@ -834,7 +835,7 @@ class AppRouter extends _i85.RootStackRouter {
             path: '/search/page', guards: [authGuard]),
         _i85.RouteConfig(ChangeNickNamePageRoute.name,
             path: '/setting/changeNickNamePage', guards: [authGuard]),
-        _i85.RouteConfig(BrowserPageRoute.name, path: '/browser/:url'),
+        _i85.RouteConfig(BrowserPageRoute.name, path: '/browser'),
         _i85.RouteConfig(BrowserTestPageRoute.name, path: '/browser/test')
       ];
 }
@@ -2388,13 +2389,13 @@ class ChangeNickNamePageRoute extends _i85.PageRouteInfo<void> {
 class BrowserPageRoute extends _i85.PageRouteInfo<BrowserPageRouteArgs> {
   BrowserPageRoute(
       {_i86.Key? key,
-      required String url,
+      required String? url,
       String? title,
       bool useDocumentTitle = true,
       bool useNavigationBar = true,
       bool useShortcutCloseButton = true})
       : super(BrowserPageRoute.name,
-            path: '/browser/:url',
+            path: '/browser',
             args: BrowserPageRouteArgs(
                 key: key,
                 url: url,
@@ -2402,7 +2403,7 @@ class BrowserPageRoute extends _i85.PageRouteInfo<BrowserPageRouteArgs> {
                 useDocumentTitle: useDocumentTitle,
                 useNavigationBar: useNavigationBar,
                 useShortcutCloseButton: useShortcutCloseButton),
-            rawPathParams: {'url': url});
+            rawQueryParams: {'url': url});
 
   static const String name = 'BrowserPageRoute';
 }
@@ -2418,7 +2419,7 @@ class BrowserPageRouteArgs {
 
   final _i86.Key? key;
 
-  final String url;
+  final String? url;
 
   final String? title;
 

@@ -148,7 +148,7 @@ class RouteName {
   static const String loginByPassword = '/loginByPassword';
 
   /// 浏览器页面。url参数需要编码
-  static const String browser = '/browser/:url';
+  static const String browser = '/browser';
 
   /// 测试浏览器页面。url参数需要编码
   static const String browserTester = '/browser/test';
