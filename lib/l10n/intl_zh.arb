@@ -656,5 +656,8 @@
   "buyTips7":"*卖家发起报价后，您需要在12小时内确认收货，请留意消息通知。",
   "custom":"自定义",
   "orderNotExist":"订单不存在",
-  "propertyDescription":"属性描述"
+  "propertyDescription":"属性描述",
+  "confirmPhoneNumber":"确认手机号",
+  "confirmVertificationCode":"确认验证码",
+  "payFailedPleaseRetry":"支付失败，请重新操作"
 }

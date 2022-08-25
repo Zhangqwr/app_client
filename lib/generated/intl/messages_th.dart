@@ -262,6 +262,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirmDownTheShelvesSelectedGoods": m6,
         "confirmOffer":
             MessageLookupByLibrary.simpleMessage("ยืนยันใบเสนอราคา"),
+        "confirmPhoneNumber":
+            MessageLookupByLibrary.simpleMessage("ยืนยันบอร์มือถือ"),
         "confirmProvide":
             MessageLookupByLibrary.simpleMessage("ยืนยันจัดหาไอเท็ม"),
         "confirmTermination":
@@ -270,6 +272,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ยืนยันการถอน"),
         "confirmToken":
             MessageLookupByLibrary.simpleMessage("ยืนยันโทเค็นทันที"),
+        "confirmVertificationCode":
+            MessageLookupByLibrary.simpleMessage("ยืนยันรหัสOTP"),
         "confirmWant": MessageLookupByLibrary.simpleMessage("ยืนยันการซื้อ"),
         "connectServerTimeout": MessageLookupByLibrary.simpleMessage(
             "เซิร์ฟเวอร์ที่เชื่อมโยงหมดเวลา"),
@@ -594,6 +598,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "parsingToPrepare": MessageLookupByLibrary.simpleMessage(
             "การเตรียมข้อมูลเพื่อแยกวิเคราะห์"),
         "pay": MessageLookupByLibrary.simpleMessage("ชำระเงิน"),
+        "payFailedPleaseRetry": MessageLookupByLibrary.simpleMessage(
+            "การชำระเงินล้มเหลว โปรดลองอีกครั้ง"),
         "paySolution":
             MessageLookupByLibrary.simpleMessage("ช่องทางการชำระเงิน"),
         "paySucSendOfferNotice": MessageLookupByLibrary.simpleMessage(

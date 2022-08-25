@@ -83,6 +83,7 @@ class RouteName {
   static const String promptPay = '/my/wallet/promptPay';
   static const String payResult = '/my/wallet/payResult';
   static const String addBankCard = '/my/wallet/addBankCard';
+  static const String trueMoney = '/my/wallet/trueMoney';
 
   /// 我的关注页面
   static const String collectionPage = '/my/follow';
@@ -147,7 +148,7 @@ class RouteName {
   static const String loginByPassword = '/loginByPassword';
 
   /// 浏览器页面。url参数需要编码
-  static const String browser = '/browser/:url';
+  static const String browser = '/browser';
 
   /// 测试浏览器页面。url参数需要编码
   static const String browserTester = '/browser/test';
