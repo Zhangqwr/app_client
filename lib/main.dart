@@ -89,6 +89,8 @@ _setupOverlayStyle() {
 
 _resolveInitialDeepLink() async {
   final link = await getInitialLink();
+  // 防止启动过快，相关功能还未正常初始化，造成push失败
+  await Future.delayed(const Duration(milliseconds: 500));
   if (link != null) {
     deepLinkSubject.add(link);
   }
