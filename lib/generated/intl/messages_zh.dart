@@ -220,10 +220,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirmChangePrice": MessageLookupByLibrary.simpleMessage("确认改价"),
         "confirmDownTheShelvesSelectedGoods": m6,
         "confirmOffer": MessageLookupByLibrary.simpleMessage("确认报价"),
+        "confirmPhoneNumber": MessageLookupByLibrary.simpleMessage("确认手机号"),
         "confirmProvide": MessageLookupByLibrary.simpleMessage("确认供应"),
         "confirmTermination": MessageLookupByLibrary.simpleMessage("确认终止"),
         "confirmToWithdraw": MessageLookupByLibrary.simpleMessage("确认提现"),
         "confirmToken": MessageLookupByLibrary.simpleMessage("立即确认令牌"),
+        "confirmVertificationCode":
+            MessageLookupByLibrary.simpleMessage("确认验证码"),
         "confirmWant": MessageLookupByLibrary.simpleMessage("确认求购"),
         "connectServerTimeout": MessageLookupByLibrary.simpleMessage("链接服务器超时"),
         "contactCustomerService": MessageLookupByLibrary.simpleMessage("联系客服"),
@@ -484,6 +487,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "parsingOngoing": MessageLookupByLibrary.simpleMessage("解析中"),
         "parsingToPrepare": MessageLookupByLibrary.simpleMessage("解析"),
         "pay": MessageLookupByLibrary.simpleMessage("支付"),
+        "payFailedPleaseRetry":
+            MessageLookupByLibrary.simpleMessage("支付失败，请重新操作"),
         "paySolution": MessageLookupByLibrary.simpleMessage("Pay Solution"),
         "paySucSendOfferNotice": MessageLookupByLibrary.simpleMessage(
             "向卖家发起报价，卖家接受报价后饰品直接到达你的Steam库存，无需再确认收货和取回。"),

@@ -232,12 +232,15 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirmChangePrice": MessageLookupByLibrary.simpleMessage("确认改价en"),
         "confirmDownTheShelvesSelectedGoods": m6,
         "confirmOffer": MessageLookupByLibrary.simpleMessage("确认报价en"),
+        "confirmPhoneNumber": MessageLookupByLibrary.simpleMessage("确认手机号en"),
         "confirmProvide": MessageLookupByLibrary.simpleMessage("确认供应en"),
         "confirmTermination": MessageLookupByLibrary.simpleMessage("确认终止en"),
         "confirmToWithdraw":
             MessageLookupByLibrary.simpleMessage("Confirm withdraw"),
         "confirmToken": MessageLookupByLibrary.simpleMessage(
             "Please confirm your token now"),
+        "confirmVertificationCode":
+            MessageLookupByLibrary.simpleMessage("确认验证码en"),
         "confirmWant": MessageLookupByLibrary.simpleMessage("确认求购en"),
         "connectServerTimeout":
             MessageLookupByLibrary.simpleMessage("Connect to server timeout"),
@@ -516,6 +519,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "parsingOngoing": MessageLookupByLibrary.simpleMessage("解析中en"),
         "parsingToPrepare": MessageLookupByLibrary.simpleMessage("解析en"),
         "pay": MessageLookupByLibrary.simpleMessage("支付en"),
+        "payFailedPleaseRetry":
+            MessageLookupByLibrary.simpleMessage("支付失败，请重新操作en"),
         "paySolution": MessageLookupByLibrary.simpleMessage("Pay Solution"),
         "paySucSendOfferNotice": MessageLookupByLibrary.simpleMessage(
             "向卖家发起报价，卖家接受报价后饰品直接到达你的Steam库存，无需再确认收货和取回。en"),

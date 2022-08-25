@@ -433,35 +433,21 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                       }
                       break;
                     case "callPaySolutionTrueMoney":
-                      // 手机号输入框
-
-                      // 2.发起
-                      String? ret = await recharge(
-                          _rechargeController.text, payType, paymentChannelId);
-                      if (ret.isNotEmpty && ret != "failed") {
-                        // 打开webview
-                        Navigator.push(
-                            context,
-                            PageRouteBuilder(
-                              opaque: false,
-                              pageBuilder: (_, __, ___) =>
-                                  InvisiblePaySolutionTrueMoneyWebViewPage(ret),
-                            )).then((data) async {
-                          context.hideLoading();
-                          if (data == "failed") {
-                            toastInfo(S.current.fail);
-                            return;
-                          }
-
-                          /// 显示输入验证码输入框
-
-                          /// 显示
-                          Navigator.pop(context);
+                      // 直接跳转到true money界面
+                      NavigatorUtils.push(
+                          context,
+                          TrueMoneyPageRoute(
+                              money: "1",
+                              currency: currency,
+                              businessType:
+                              BusinessTypeEnum.recharge.typeCode))
+                          .then((data) async {
+                        /// 刷新
+                        await user?.refreshUserInfo();
+                        setState(() {
+                          user = context.read<UserModel>();
                         });
-                      } else {
-                        context.hideLoading();
-                        toastInfo(S.current.fail);
-                      }
+                      });
                       break;
                     default:
                       toastInfo(S.current.fail);

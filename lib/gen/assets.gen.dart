@@ -73,6 +73,10 @@ class $AssetImagesGen {
 
   $AssetImagesTabBarGen get tabBar => const $AssetImagesTabBarGen();
 
+  /// File path: asset/images/trueMoney.png
+  AssetGenImage get trueMoney =>
+      const AssetGenImage('asset/images/trueMoney.png');
+
   /// File path: asset/images/wallet_header.png
   AssetGenImage get walletHeader =>
       const AssetGenImage('asset/images/wallet_header.png');

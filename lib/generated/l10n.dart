@@ -6629,6 +6629,36 @@ class S {
       args: [],
     );
   }
+
+  /// `确认手机号en`
+  String get confirmPhoneNumber {
+    return Intl.message(
+      '确认手机号en',
+      name: 'confirmPhoneNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `确认验证码en`
+  String get confirmVertificationCode {
+    return Intl.message(
+      '确认验证码en',
+      name: 'confirmVertificationCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `支付失败，请重新操作en`
+  String get payFailedPleaseRetry {
+    return Intl.message(
+      '支付失败，请重新操作en',
+      name: 'payFailedPleaseRetry',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

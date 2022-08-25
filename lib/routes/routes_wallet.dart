@@ -8,6 +8,7 @@ import 'package:cs2go_app/pages/wallet/wallet_flow_log.dart';
 import 'package:cs2go_app/pages/wallet/withdraw_log_page.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 
+import '../pages/wallet/true_money.dart';
 import 'auth_route_guard.dart';
 
 const walletRoutes = [
@@ -39,6 +40,13 @@ const walletRoutes = [
       AuthGuard,
     ],
     page: PromptPayPage,
+  ),
+  AutoRoute(
+    path: RouteName.trueMoney,
+    guards: [
+      AuthGuard,
+    ],
+    page: TrueMoneyPage,
   ),
   AutoRoute(
     path: RouteName.payResult,
