@@ -29,7 +29,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 class BrowserPage extends StatefulWidget with AppbarBuilder {
   const BrowserPage({
     Key? key,
-    @PathParam('url') required this.url,
+    @QueryParam('url') required this.url,
     this.title,
     this.useDocumentTitle = true,
     this.useNavigationBar = true,
@@ -37,7 +37,7 @@ class BrowserPage extends StatefulWidget with AppbarBuilder {
   }) : super(key: key);
 
   /// 加载的地址
-  final String url;
+  final String? url;
 
   /// 标题。
   final String? title;
@@ -97,7 +97,7 @@ class _BrowserPageState extends State<BrowserPage>
   final _webViewController = Completer<WebViewController>();
 
   late final Widget _cachedBrowser = BrowserWidget(
-    url: widget.url,
+    url: widget.url ?? 'https://www.cs2go.com/',
     listener: listener,
     webViewController: _webViewController,
     dependencyProvider: BrowserDependencyProvider.reverseChain([
