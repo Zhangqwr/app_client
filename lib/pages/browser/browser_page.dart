@@ -78,6 +78,7 @@ class _BrowserPageState extends State<BrowserPage>
 
   /// 网页是否可以返回
   bool _canGoBack = false;
+
   _checkIfCanGoBack({Duration? delay}) async {
     if (delay != null) {
       await Future.delayed(delay);
@@ -97,7 +98,7 @@ class _BrowserPageState extends State<BrowserPage>
   final _webViewController = Completer<WebViewController>();
 
   late final Widget _cachedBrowser = BrowserWidget(
-    url: widget.url ?? 'https://www.cs2go.com/',
+    url: widget.url ?? '',
     listener: listener,
     webViewController: _webViewController,
     dependencyProvider: BrowserDependencyProvider.reverseChain([
