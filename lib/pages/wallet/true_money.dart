@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
+
 // import 'dart:typed_data';
 // import 'dart:ui' as ui;
 
@@ -13,6 +14,7 @@ import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/browser/invisible_paysolution_true_money_webview_page.dart';
 import 'package:cs2go_app/pages/order/order_status_enum.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -29,6 +31,7 @@ import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
 // import 'package:flutter/rendering.dart';
 import 'package:openapi/openapi.dart';
 import 'package:url_launcher/url_launcher_string.dart';
@@ -80,8 +83,10 @@ const String stepFiveJS = "document.getElementsByName(\"otp_ref\")[0].value";
 const String stepSixJS = "href=\"/tmapi/tm/otp\"";
 const String stepSevenJS = "document.getElementById(\"agreement\").click()";
 const String stepEightJS = "document.getElementById(\"submitForm\").click()";
-const String stepResultSuccessJS = "document.documentElement.outerHTML.indexOf(\"Successful\")";
-const String stepResultFailJS = "document.documentElement.outerHTML.indexOf(\"Fail\")";
+const String stepResultSuccessJS =
+    "document.documentElement.outerHTML.indexOf(\"Successful\")";
+const String stepResultFailJS =
+    "document.documentElement.outerHTML.indexOf(\"Fail\")";
 
 const String errorJS = "Payment Failed";
 const String initialJS = "window.location.href=";
@@ -103,9 +108,10 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
   DateTime? initialDate = DateTime.now();
   int status = 0;
   DateTime? expireTime = DateTime.now();
-  int stage = 1; // 1:输入手机号 2: 输入otp 3: 支付结果
+  int stage = 1; // 1:输入手机号 2: 输入otp 3: 支付结果(成功) 4：支付结果（失败）
   bool loading = false;
   String otpRef = "";
+  late Future<Recharge?> recharge;
 
   /// 国家代码(写死泰国)
   final String countryCode = "66";
@@ -128,7 +134,7 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
       count.counterMinuteFormatted,
       style: TextStyle(
         fontSize: 22.customFit,
-        color: AppColors.color666,
+        color: AppColors.primaryYellow,
       ),
     );
   }
@@ -163,7 +169,10 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
                     : 0,
                 builder: counterBuilder,
                 onFinished: () {
-                  // toastInfo(S.current.payTimeout);
+                  toastInfo(S.current.payTimeout);
+                  setState(() {
+                    stage = 4;
+                  });
                 },
               );
             },
@@ -179,34 +188,39 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
             },
           ));
     } else if (_businessType == BusinessTypeEnum.recharge) {
-      return Container(alignment: Alignment.center, width: 40, height: 15
-          // StateFutureBuilder<Recharge?>(
-          //   future: recharge,
-          //   builder: (BuildContext context, Recharge? recharge) {
-          //     expireTime = recharge?.expireTime;
-          //     status = recharge?.orderStatus ?? 1;
-          //     return Counter(
-          //       times: status == OrderStatusEnum.waitPay.statusCode
-          //           ? calSecondsLeft(expireTime)
-          //           : 0,
-          //       builder: counterBuilder,
-          //       onFinished: () {
-          //         // toastInfo(S.current.payTimeout);
-          //       },
-          //     );
-          //   },
-          //   errorWidgetBuilder: (BuildContext context, Object error) {
-          //     return SelectableText(
-          //       "${error.asErrorString()},${S.current.pleaseRetry}",
-          //       onTap: () {
-          //         setState(() {
-          //           recharge = getRechargeInfo(encodedOrderId);
-          //         });
-          //       },
-          //     );
-          //   },
-          //   )
-          );
+      return Container(
+          alignment: Alignment.center,
+          width: 40,
+          height: 15,
+          child: StateFutureBuilder<Recharge?>(
+            future: recharge,
+            builder: (BuildContext context, Recharge? recharge) {
+              expireTime = recharge?.expireTime;
+              status = recharge?.orderStatus ?? 1;
+              return Counter(
+                times: status == OrderStatusEnum.waitPay.statusCode
+                    ? calSecondsLeft(expireTime)
+                    : 0,
+                builder: counterBuilder,
+                onFinished: () {
+                  toastInfo(S.current.payTimeout);
+                  setState(() {
+                    stage = 4;
+                  });
+                },
+              );
+            },
+            errorWidgetBuilder: (BuildContext context, Object error) {
+              return SelectableText(
+                "${error.asErrorString()},${S.current.pleaseRetry}",
+                onTap: () {
+                  setState(() {
+                    recharge = getRechargeInfo(encodedOrderId);
+                  });
+                },
+              );
+            },
+          ));
     }
     return Container(width: 20, height: 15);
   }
@@ -253,6 +267,9 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
         } else if (ret?.orderStatus == OrderStatusEnum.failed.statusCode) {
           EventTrackerWallet.rechargeFail();
           checkStatusTimer?.cancel();
+          setState(() {
+            stage = 4;
+          });
           context.hideLoading();
           setState(() {
             status = OrderStatusEnum.failed.statusCode;
@@ -333,19 +350,20 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
         Log.d(e);
       }
       String st = ret.toString();
-      if(js == stepResultSuccessJS || js == stepResultFailJS){
-        if(true || st.toIntOr(-1)>=0){
+      if (js == stepResultSuccessJS || js == stepResultFailJS) {
+        if (st.toIntOr(-1) >= 0) {
           /// 支付成功，启动回调
-          checkStatusTimer ??= Timer.periodic(const Duration(seconds: 10), (timer) {
+          checkStatusTimer ??=
+              Timer.periodic(const Duration(seconds: 10), (timer) {
             doCheck();
           });
-        }else{
-          setState((){
+        } else {
+          setState(() {
             stage = 4;
           });
           context.hideLoading();
         }
-      }else if(js == stepFiveJS){
+      } else if (js == stepFiveJS) {
         setState(() {
           otpRef = st.replaceAll("\"", "");
         });
@@ -353,9 +371,9 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
     });
   }
 
-
   void execJavascriptAfterCreated(String js, BuildContext context) async {
-    String? ret = await webViewController.runJavascriptReturningResult(js).then((value) {
+    String? ret =
+        await webViewController.runJavascriptReturningResult(js).then((value) {
       Log.d(value);
       return null;
     });
@@ -385,7 +403,7 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text("请输入手机号",
+            Text(S.current.pleaseInputPhoneNumber,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                     color: AppColors.color666, fontSize: 22.customFit)),
@@ -462,7 +480,7 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
       ),
       Gaps.vGap20,
       BtnCustomWidget(
-        title: "确认手机号",
+        title: S.current.confirmPhoneNumber,
         titleColor: AppColors.colorFFF,
         titleSize: 14,
         minHeight: 40,
@@ -506,7 +524,6 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
         ),
         child: Row(
           children: <Widget>[
-
             Expanded(
                 child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 5),
@@ -520,7 +537,7 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
                 decoration: InputDecoration(
                     isCollapsed: true,
                     contentPadding: EdgeInsets.symmetric(vertical: 10),
-                    hintText: "请输入OTP",
+                    hintText: S.current.pleaseInputVerificationCode,
                     hintStyle: const TextStyle(
                       color: AppColors.color999,
                     ),
@@ -540,7 +557,8 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
                 inputFormatters: [LengthLimitingTextInputFormatter(6)],
                 onChanged: (textValue) {
                   setState(() {
-                    legalOTPInput = textValue.isNotEmpty && textValue.length == 6; // 6位数
+                    legalOTPInput =
+                        textValue.isNotEmpty && textValue.length == 6; // 6位数
                   });
                 },
                 controller: _otpEditingController,
@@ -552,11 +570,70 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
       ),
       Gaps.vGap20,
       BtnCustomWidget(
-        title: "确认验证码",
+        title: S.current.confirmVertificationCode,
         titleColor: AppColors.colorFFF,
         titleSize: 14,
         minHeight: 40,
         onPressed: legalOTPInput ? submitOTP : null,
+      ),
+    ]);
+  }
+
+  ///  stage4 支付失败界面
+  Widget buildOTPFailedWidget(BuildContext context) {
+    return Column(children: [
+      Container(
+        width: 70,
+        margin: const EdgeInsets.only(top: 50),
+        child: ClipRRect(
+            borderRadius: BorderRadius.circular(10), //圆角度数
+            child: Image(
+              image: Assets.images.trueMoney.toImageProvider,
+            )),
+      ),
+      Container(
+        width: 100,
+        margin: const EdgeInsets.only(top: 20),
+        child: ClipRRect(
+            borderRadius: BorderRadius.circular(100), //圆角度数
+            child: Container(
+              padding: EdgeInsets.all(20),
+              width: 100,
+              height: 100,
+              color: Colors.red,
+              child: IconFont(
+                IconNames.icon_close,
+                color: "#fff",
+                size: 10,
+              ),
+            )
+            ),
+      ),
+
+      // 提示
+      Container(
+        margin: const EdgeInsets.only(top: 20),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(S.current.payFailedPleaseRetry,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                    color: AppColors.color666, fontSize: 40.customFit)),
+          ],
+        ),
+      ),
+
+      Gaps.vGap20,
+      BtnCustomWidget(
+        title: S.current.commonBtnTitleBack,
+        titleColor: Colors.white,
+        borderColor: AppColors.primaryYellow,
+        titleSize: 14,
+        minHeight: 40,
+        onPressed: () {
+          NavigatorUtils.goBack(context);
+        }
       ),
     ]);
   }
@@ -574,14 +651,26 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
             child: Column(children: [
               Expanded(
                   child: Column(children: [
-                // 提示条
-                Container(
-                    padding: EdgeInsets.only(top: 5, bottom: 5),
-                    alignment: Alignment.center,
-                    width: double.infinity,
-                    color: AppColors.primaryYellowBg,
-                    child: Text("剩余时间:123",
-                        style: TextStyle(color: AppColors.primaryYellow))),
+                // 支付剩余时间
+                (stage == 2)
+                    ? Container(
+                        padding: EdgeInsets.only(top: 5, bottom: 5),
+                        alignment: Alignment.center,
+                        width: double.infinity,
+                        color: AppColors.primaryYellowBg,
+                        margin: const EdgeInsets.only(top: 20),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(S.current.leftTimeToPay + "  ",
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                    color: AppColors.primaryYellow,
+                                    fontSize: 22.customFit)),
+                            futureCounter(context),
+                          ],
+                        ))
+                    : Container(),
                 Container(
                   margin: const EdgeInsets.only(top: 0),
                   child: Text(
@@ -597,6 +686,8 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
                 Container(
                     child: stage == 1 ? buildPhoneNumberWidget(context) : null),
                 Container(child: stage == 2 ? buildOTPWidget(context) : null),
+                Container(
+                    child: stage == 4 ? buildOTPFailedWidget(context) : null),
 
                 // 金额
                 // 总支付
@@ -645,14 +736,12 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
                     javascriptMode: JavascriptMode.unrestricted,
                     allowsInlineMediaPlayback: true,
                     onWebViewCreated: (WebViewController controller) {
-
                       if (!mounted) {
                         return;
                       }
-                      controller.loadUrl("https://www.cs2go.com",
-                          headers: {
-                            "User-Agent": WebViewConstants.steamUserAgent
-                          });
+                      controller.loadUrl("https://www.cs2go.com", headers: {
+                        "User-Agent": WebViewConstants.steamUserAgent
+                      });
                       _controller.complete(controller);
                       webViewController = controller;
                     },
@@ -668,6 +757,7 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
                       if (!mounted) {
                         return;
                       }
+
                       /// 忽略cancel类error
                       if (error.errorCode != -999) {
                         toastInfo(S.current.failedToGetPleaseTryAgain);
@@ -680,6 +770,11 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
                       }
                       if (url
                           .startsWith(WebViewConstants.paySolutionEntrance)) {
+                        stepOneJSList = [
+                          "document.getElementsByName(\"email\")[0].value=\"test2@test.com\"",
+                          "document.getElementsByName(\"telno\")[0].value=\""+ _phoneEditingController.text +"\"",
+                          "document.getElementsByClassName(\"btn-maxwidth\")[0].click()"
+                        ];
                         for (int i = 0; i < stepOneJSList.length; i++) {
                           execJavascript(stepOneJSList[i], context);
                         }
@@ -691,6 +786,7 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
                       } else if (url.startsWith(
                           WebViewConstants.paySolutionTrueMoneyOTP)) {
                         execJavascript(stepFiveJS, context);
+                        recharge = getRechargeInfo(encodedOrderId);
                         setState(() {
                           stage = 2;
                         });
@@ -725,7 +821,7 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
     );
   }
 
-  Future<String> recharge(
+  Future<String> doRecharge(
       String amount, int payType, int paymentChannelId) async {
     final api = BaseNetWork.instance.openapi.getAccountApi();
     try {
@@ -747,7 +843,7 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
   /// 提交手机号到paysolution
   Future<void> submitPhone() async {
     context.showLoading();
-    String? ret = await recharge(amount, 9, 31);
+    String? ret = await doRecharge(amount, 9, 31);
     Log.info(ret);
     if (ret.isNotEmpty && ret != "failed") {
       // 从url中截取订单ID
@@ -758,7 +854,7 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
       // webview开始加载，直到stage==2
       String initJs = "window.location.href=\"" + ret + "\"";
       execJavascriptAfterCreated(initJs, context);
-    }else{
+    } else {
       toastInfo("error");
       context.hideLoading();
     }
@@ -768,7 +864,9 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
   Future<void> submitOTP() async {
     // webview开始加载，直到页面出现结果
     context.showLoading();
-    stepThreeJS = "document.getElementById(\"otp\").value=\""+ _otpEditingController.text +"\"";
+    stepThreeJS = "document.getElementById(\"otp\").value=\"" +
+        _otpEditingController.text +
+        "\"";
     execJavascriptAfterCreated(stepThreeJS, context);
     execJavascriptAfterCreated(stepSevenJS, context);
     execJavascriptAfterCreated(stepEightJS, context);

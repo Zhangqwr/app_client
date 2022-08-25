@@ -656,5 +656,8 @@
   "buyTips7":"*หลังจากที่ผู้ขายเริ่มใบเสนอราคา คุณต้องยืนยันการรับสินค้าภายใน xx ชั่วโมง โปรดใส่ใจกับข้อความแจ้งเตือน",
   "custom":"ปรับแต่ง",
   "orderNotExist":"ไม่พบคำสั่งซื้อ",
-  "propertyDescription":"อธิบายคุณลักษณะ"
+  "propertyDescription":"อธิบายคุณลักษณะ",
+  "confirmPhoneNumber":"ยืนยันบอร์มือถือ",
+  "confirmVertificationCode":"ยืนยันรหัสOTP",
+  "payFailedPleaseRetry":"การชำระเงินล้มเหลว โปรดลองอีกครั้ง"
 }
