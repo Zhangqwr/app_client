@@ -3,6 +3,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:openapi/openapi.dart';
 import 'package:cs2go_app/extensions/string.dart';
 
+/// 历史走势Model
 class PriceTrendData {
   final PriceTrendDaysType daysType;
   final List<ItemPriceHistory> priceData;

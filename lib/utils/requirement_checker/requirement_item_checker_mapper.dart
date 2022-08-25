@@ -53,6 +53,8 @@ extension Mapper on RequirementItem {
         return SteamRegisterTimeChecker();
       case RequirementItem.phoneBinding:
         return PhoneBindingChecker();
+      case RequirementItem.orderNotExist:
+        return OrderNotExistChecker();
     }
   }
 }

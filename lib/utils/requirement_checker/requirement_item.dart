@@ -73,6 +73,9 @@ enum RequirementItem {
   /// 求购不存在
   wantNotExist,
 
+  /// 订单不存在
+  orderNotExist,
+
   /// 是否绑定手机号
   phoneBinding,
 }

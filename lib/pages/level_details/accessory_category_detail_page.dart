@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:io';
-
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/accessory_image_ratio.dart';
@@ -58,10 +57,15 @@ import 'package:intl/intl.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
-String AccessoryCategoryDetailPageMenuKeySell = "出售";
-String AccessoryCategoryDetailPageMenuKeyWant = "求购";
-String AccessoryCategoryDetailPageMenuKeyHistoricalTrend = "历史走势";
-String AccessoryCategoryDetailPageMenuKeyDealHistory = "成交历史";
+// 出售
+String AccessoryCategoryDetailPageMenuKeySell = "tab-sell";
+// 求购
+String AccessoryCategoryDetailPageMenuKeyWant = "tab-want";
+// 历史走势
+String AccessoryCategoryDetailPageMenuKeyHistoricalTrend =
+    "tab-historical-trend";
+// 历史成交
+String AccessoryCategoryDetailPageMenuKeyDealHistory = "tab-history";
 
 /// 饰品分类详情 - 推荐/商城 点击item后进入
 class AccessoryCategoryDetailPage extends StatefulWidget {
@@ -114,6 +118,7 @@ class _AccessoryCategoryDetailPageState
   // 用于页面数据异步初始化
   late Future<void>? _calculation;
 
+  /// 外观列表
   List<LowPriceOut>? appearanceList;
 
   // 出售列表的Key（用于控制列表是否重建）
@@ -144,7 +149,8 @@ class _AccessoryCategoryDetailPageState
 
   SteamItem? detailItem;
 
-  late String marketHashName;
+  /// 当前页面物品对应的HashName
+  late String _marketHashName;
 
   late CustomTabController _tabController;
 
@@ -186,7 +192,7 @@ class _AccessoryCategoryDetailPageState
   @override
   void initState() {
     super.initState();
-    marketHashName = widget.marketHashName ?? '';
+    _marketHashName = widget.marketHashName ?? '';
 
     // 0元购逻辑
     _activityCode = widget.activityCode;
@@ -233,14 +239,10 @@ class _AccessoryCategoryDetailPageState
   }
 
   void resetData(bool needSetState) {
+    _calculation = _initPageData();
+    _traceByFuture();
     if (needSetState) {
-      setState(() {
-        _calculation = _initPageData();
-        _traceByFuture();
-      });
-    } else {
-      _calculation = _initPageData();
-      _traceByFuture();
+      setState(() {});
     }
   }
 
@@ -307,7 +309,7 @@ class _AccessoryCategoryDetailPageState
             );
           },
         ),
-        MoreOptions(marketHashName: marketHashName),
+        MoreOptions(marketHashName: _marketHashName),
       ],
     );
   }
@@ -458,11 +460,11 @@ class _AccessoryCategoryDetailPageState
           if (appearanceList != null)
             ItemAppearance(
               appearanceList: appearanceList!,
-              marketHashName: marketHashName,
+              marketHashName: _marketHashName,
               exterior: detailItem!.exterior.toString(),
               currency: detailItem!.currencyLocal,
               callBack: (String item) {
-                marketHashName = item;
+                _marketHashName = item;
                 resetData(true);
               },
             ),
@@ -604,7 +606,7 @@ class _AccessoryCategoryDetailPageState
                         ),
                         onTap: () {
                           final url =
-                              "https://steamcommunity.com/market/listings/730/${Uri.encodeFull(marketHashName)}";
+                              "https://steamcommunity.com/market/listings/730/${Uri.encodeFull(_marketHashName)}";
                           NavigatorUtils.push(
                             context,
                             BrowserPageRoute(
@@ -721,48 +723,62 @@ class _AccessoryCategoryDetailPageState
       children: [
         AccessorySellingPage(
           key: _sellingListKey,
-          marketHashName: marketHashName,
+          marketHashName: _marketHashName,
           activityCode: _activityCode,
           zeroBuyActivity: _zeroBuyActivity,
           needFilter: detailItem?.isFilter ?? true,
         ),
-        WantToBuy(marketHashName: marketHashName),
-        PriceTrend(marketHashName: marketHashName),
-        TransactionHistory(marketHashName: detailItem!.marketHashName),
+        WantToBuy(marketHashName: _marketHashName),
+        PriceTrend(marketHashName: _marketHashName),
+        TransactionHistory(marketHashName: _marketHashName),
       ],
     );
   }
 
-  Future<void> _initPageData() async {
-    // 物品详情
-    final api = BaseNetWork.instance.openapi.getMarketApi();
-    try {
-      final Response<PackSteamItem> res =
-          await api.marketItemDetail(marketHashName: marketHashName);
-      if (res.statusCode == 200 && res.data!.code == 0) {
-        final data = res.data!.data!;
-        detailItem = data;
-      }
-    } catch (e) {
-      Log.e(e);
+  Future<int> neverEndingFuture(int number) async {
+    await Future.delayed(Duration(seconds: number));
+    if (number == 2) {
+      // throw '抛出错误';
     }
+    return number;
+  }
+
+  Future<void> _initPageData() async {
+    final requestHashName = _marketHashName;
+    final marketApi = BaseNetWork.instance.openapi.getMarketApi();
+    // 物品详情
+    final requestDetail =
+        marketApi.marketItemDetail(marketHashName: requestHashName);
+    // 价格列表
+    final requestLowPrice = marketApi.lowPrice(name: requestHashName);
 
     try {
-      final api = BaseNetWork.instance.openapi.getMarketApi();
-      Response<PackListAppModelsSchemasMarketLowPriceOut> resp =
-          await api.lowPrice(name: marketHashName);
-      if (resp.statusCode == 200 && resp.data!.code == 0) {
-        final data = resp.data!.data!.toList();
-        setState(() {
-          if (data.isNotEmpty) {
-            appearanceList = data;
-          } else {
-            appearanceList = null;
+      final responses = await Future.wait([requestDetail, requestLowPrice]);
+      if (responses.length != 2) {
+        throw '加载出错';
+      } else {
+        final respDetail = responses[0] as Response<PackSteamItem>;
+        final respLowPrice =
+            responses[1] as Response<PackListAppModelsSchemasMarketLowPriceOut>;
+        // 详情解析成功，才进行其他的解析
+        // 解析详情
+        if (respDetail.data!.code == 0) {
+          final data = respDetail.data!.data!;
+          detailItem = data;
+
+          // 解析价格列表
+          if (respLowPrice.data!.code == 0) {
+            final data = respLowPrice.data!.data!.toList();
+            if (data.isNotEmpty) {
+              appearanceList = data;
+            } else {
+              appearanceList = null;
+            }
           }
-        });
+        }
       }
     } catch (e) {
-      Log.e(e);
+      Log.d(e);
     }
   }
 

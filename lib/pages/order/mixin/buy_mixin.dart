@@ -199,6 +199,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
           items: [
             RequirementItem.account,
             RequirementItem.steamTradable,
+            RequirementItem.orderNotExist,
           ],
         );
         final anyChecker = await checker.check(response: e);
@@ -240,6 +241,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             RequirementItem.steamCookie,
             RequirementItem.tradeOfferBuffer,
             RequirementItem.steamTradable,
+            RequirementItem.orderNotExist,
           ],
         );
         final anyChecker = await checker.check(response: e);

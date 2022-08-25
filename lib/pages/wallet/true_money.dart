@@ -333,10 +333,10 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
         Log.d(e);
       }
       String st = ret.toString();
-      if(js == stepResultSuccessJS){
-        if(st.toIntOr(-1)>=0){
+      if(js == stepResultSuccessJS || js == stepResultFailJS){
+        if(true || st.toIntOr(-1)>=0){
           /// 支付成功，启动回调
-          checkStatusTimer ??= Timer.periodic(const Duration(seconds: 5), (timer) {
+          checkStatusTimer ??= Timer.periodic(const Duration(seconds: 10), (timer) {
             doCheck();
           });
         }else{
@@ -637,10 +637,11 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
                             decoration: TextDecoration.underline))),
                 const Spacer(),
                 Container(
-                  width: 10,
-                  height: 10,
+                  width: 1,
+                  height: 1,
                   child: WebView(
-                    backgroundColor: Colors.transparent,
+                    /// TODO：flutter官方存在bug 待修复后修改
+                    // backgroundColor: Colors.transparent,
                     javascriptMode: JavascriptMode.unrestricted,
                     allowsInlineMediaPlayback: true,
                     onWebViewCreated: (WebViewController controller) {
@@ -667,11 +668,10 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
                       if (!mounted) {
                         return;
                       }
-
                       /// 忽略cancel类error
                       if (error.errorCode != -999) {
                         toastInfo(S.current.failedToGetPleaseTryAgain);
-                        Navigator.of(context).pop("failed");
+                        context.hideLoading();
                       }
                     },
                     onPageFinished: (String url) async {

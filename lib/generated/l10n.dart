@@ -6519,6 +6519,116 @@ class S {
       args: [],
     );
   }
+
+  /// `Buy tips`
+  String get buyTips {
+    return Intl.message(
+      'Buy tips',
+      name: 'buyTips',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `1.您发起报价后，卖家将在12小时内回应报价。en`
+  String get buyTips1 {
+    return Intl.message(
+      '1.您发起报价后，卖家将在12小时内回应报价。en',
+      name: 'buyTips1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `2.卖家恶意取消、修改、超时将受到系统惩罚，并原路退款。en`
+  String get buyTips2 {
+    return Intl.message(
+      '2.卖家恶意取消、修改、超时将受到系统惩罚，并原路退款。en',
+      name: 'buyTips2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `3.如需取消报价，请在付款30分钟后取消报价，否则将受到系统惩罚。en`
+  String get buyTips3 {
+    return Intl.message(
+      '3.如需取消报价，请在付款30分钟后取消报价，否则将受到系统惩罚。en',
+      name: 'buyTips3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `*卖家回应报价后，您无需再确认收货，请不要接受卖家修改后的steam交易报价en`
+  String get buyTips4 {
+    return Intl.message(
+      '*卖家回应报价后，您无需再确认收货，请不要接受卖家修改后的steam交易报价en',
+      name: 'buyTips4',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `1.购买成功后，卖家将在12小时内发起报价。en`
+  String get buyTips5 {
+    return Intl.message(
+      '1.购买成功后，卖家将在12小时内发起报价。en',
+      name: 'buyTips5',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `2.买家恶意取消，超时和修改报价，将受到系统惩罚。en`
+  String get buyTips6 {
+    return Intl.message(
+      '2.买家恶意取消，超时和修改报价，将受到系统惩罚。en',
+      name: 'buyTips6',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `*卖家发起报价后，您需要在12小时内确认收货，请留意消息通知。en`
+  String get buyTips7 {
+    return Intl.message(
+      '*卖家发起报价后，您需要在12小时内确认收货，请留意消息通知。en',
+      name: 'buyTips7',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `自定义`
+  String get custom {
+    return Intl.message(
+      '自定义',
+      name: 'custom',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `订单不存在en`
+  String get orderNotExist {
+    return Intl.message(
+      '订单不存在en',
+      name: 'orderNotExist',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `属性描述`
+  String get propertyDescription {
+    return Intl.message(
+      '属性描述',
+      name: 'propertyDescription',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
