@@ -1,8 +1,10 @@
 import 'dart:async';
+import 'dart:html';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/agreement.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/steam_link.dart';
 import 'package:cs2go_app/env_config.dart';
 import 'package:cs2go_app/events/login_event.dart';
 import 'package:cs2go_app/events/login_process_done_event.dart';
@@ -19,6 +21,7 @@ import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -161,6 +164,12 @@ class _LoginState extends State<Login> {
                           //       token: null,
                           //       initialCookies: null),
                           // );
+                          if (kIsWeb) {
+                            window.onMessage.listen((MessageEvent event) {});
+                            final win = window.open(SteamLink.login, "_blank",
+                                "height=700, width=1000, top=0, left=0, toolbar=no, menubar=no, scrollbars=no,resizable=no, location=no, status=no");
+                            return;
+                          }
                           context.router
                               .pushNamed(BrowserRouteNames.steamLogin);
                         }),
