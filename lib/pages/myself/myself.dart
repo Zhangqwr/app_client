@@ -25,13 +25,8 @@ import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
-
-import '../../api/api.dart';
-import '../../utils/flutter_log.dart';
 
 typedef MenuCommand = void Function(BuildContext context);
 
@@ -84,8 +79,6 @@ class Myself extends StatefulWidget {
 }
 
 class _MyselfState extends State<Myself> {
-  // AccountStatic? accountStatic;
-
   // 头像组件高度
   double avatarHeight = 85;
 
@@ -99,7 +92,7 @@ class _MyselfState extends State<Myself> {
     setState(() {
       model = context.read<UserModel>();
     });
-    // getStaticData();
+    defaultUserModel.updateAccountStatic();
   }
 
   @override
@@ -392,16 +385,22 @@ class _MyselfState extends State<Myself> {
           name: S.of(context).mineMenuSectionTitleMyBuy,
           columnNumber: 4,
           items: [
+            // 购买订单
             MenuMeta(
               name: S.of(context).mineMenuItemTitleBuyOrder,
-              badgeText: '0',
+              badgeText: (model.hasUser && model.accountStatic?.payBill != null &&
+                  model.accountStatic!.payBill! > 0 && model.accountStatic?.sendBuyOrder != null &&
+              model.accountStatic!.sendBuyOrder! > 0)
+                  ? ((model.accountStatic?.payBill ?? 0) + (model.accountStatic?.sendBuyOrder ?? 0)).toString()
+                  : '0',
               icon: Assets.images.my.iconMenuBuyOrder,
               command: (BuildContext context) {
                 context.router.pushNamed(BuyOrderPage.routeName).then((value) {
-                  // getStaticData();
+                  defaultUserModel.updateAccountStatic();
                 });
               },
             ),
+            // 我的求购
             MenuMeta(
               name: S.of(context).mineMenuItemTitleMyWant,
               badgeText: 0.toString(),
@@ -412,15 +411,19 @@ class _MyselfState extends State<Myself> {
                 NavigatorUtils.push(context, route);
               },
             ),
+            // 待收货
             MenuMeta(
               name: S.of(context).mineMenuItemTitleWaitReceive,
-              badgeText: '0',
+              badgeText: (model.hasUser && model.accountStatic?.recvOrder != null &&
+                  model.accountStatic!.recvOrder! > 0)
+                  ? model.accountStatic?.recvOrder.toString()
+                  : '0',
               icon: Assets.images.my.iconMenuWaitReceive,
               command: (BuildContext context) {
                 context.router
                     .pushNamed(BuyOrderWaitingReceivePage.routeName)
                     .then((value) {
-                  // getStaticData();
+                  defaultUserModel.updateAccountStatic();
                 });
               },
             ),
@@ -430,39 +433,50 @@ class _MyselfState extends State<Myself> {
           name: S.of(context).mineMenuSectionTitleMySell,
           columnNumber: 4,
           items: [
+            // 出售订单
             MenuMeta(
               name: S.of(context).mineMenuItemTitleSellingOrder,
-              badgeText: '0',
+              badgeText: (model.hasUser && (model.accountStatic?.guard != null &&
+                  model.accountStatic!.guard! > 0) || (model.accountStatic?.sendOrder != null &&
+                  model.accountStatic!.sendOrder! > 0))
+                  ? ((model.accountStatic?.guard ?? 0) + (model.accountStatic?.sendOrder ?? 0)).toString()
+                  : '0',
               icon: Assets.images.my.iconMenuSellOrder,
               command: (BuildContext context) {
                 context.router.pushNamed(SellOrderPage.routeName).then((value) {
-                  // getStaticData();
+                  defaultUserModel.updateAccountStatic();
                 });
               },
             ),
+            // 待发货
             MenuMeta(
               name: S.of(context).mineMenuItemTitleWaitSend,
-              badgeText: '0',
+              badgeText: (model.hasUser && model.accountStatic?.sendOrder != null &&
+                  model.accountStatic!.sendOrder! > 0)
+                  ? model.accountStatic?.sendOrder.toString()
+                  : '0',
               icon: Assets.images.my.iconMenuWaitSend,
               command: (BuildContext context) {
                 context.router
                     .pushNamed(SellOrderWaitingDeliverPage.routeName)
                     .then((value) {
-                  // getStaticData();
+                  defaultUserModel.updateAccountStatic();
                 });
               },
             ),
           ]),
       // 底部没有标题项的设置
       MenuGroup(name: "", columnNumber: 4, items: [
+        // Steam 设置
         MenuMeta(
           name: S.of(context).mineMenuItemTitleSteamSet,
-          icon: Assets.images.my.iconMenuSteamSet,
+          icon: model.verifyState,
           specialMeta: MenuSpecialMeta.steamSet,
         ),
+        // 店铺设置
         MenuMeta(
           name: S.of(context).mineMenuItemTitleShopSet,
-          icon: Assets.images.my.iconMenuShop,
+          icon: model.stateOfTheStoreIcon,
           specialMeta: MenuSpecialMeta.shopSet,
         ),
         // MenuMeta(
@@ -480,6 +494,7 @@ class _MyselfState extends State<Myself> {
         //         context, ShopSettingPageRoute(fromPage: PageNameEnum.mySelf));
         //   },
         // ),
+        // 帮助中心
         MenuMeta(
           name: S.of(context).mineMenuItemTitleHelpCenter,
           icon: Assets.images.my.iconMenuHelp,
@@ -545,9 +560,7 @@ class _MyselfState extends State<Myself> {
         case MenuSpecialMeta.steamSet:
           realMenu = MenuMeta(
             name: S.of(context).mineMenuItemTitleSteamSet,
-            icon: defaultUserModel.steamMsgIsPerfect
-                ? Assets.images.my.iconMenuSteamSet
-                : Assets.images.my.iconMenuSteamSetWarn,
+            icon: model.verifyState,
             command: (BuildContext context) {
               NavigatorUtils.push(context, const SteamSettingPageRoute())
                   .then((value) {
@@ -563,7 +576,7 @@ class _MyselfState extends State<Myself> {
         case MenuSpecialMeta.shopSet:
           realMenu = MenuMeta(
             name: S.of(context).mineMenuItemTitleShopSet,
-            icon: menu.icon,
+            icon: model.stateOfTheStoreIcon,
             command: (BuildContext context) {
               NavigatorUtils.push(context,
                       ShopSettingPageRoute(fromPage: PageNameEnum.mySelf))
@@ -645,15 +658,30 @@ class _MyselfState extends State<Myself> {
   }
 
   // 统计信息
-  // Future<AccountStatic?> getStatic() async {
+  // Future<OrderStatics?> getStatic() async {
   //   try {
-  //     Response<PackAccountStatic> resp =
-  //         await BaseNetWork.instance.openapi.getMeApi().statics();
+  //     Response<PackOrderStatics> resp =
+  //         await BaseNetWork.instance.openapi.getMeApi().orderStatics();
   //     if (resp.statusCode == 200 && resp.data!.code == 0) {
   //       return resp.data!.data ?? null;
   //     }
   //   } catch (_) {}
   //   return null;
+  // }
+  
+  // 店铺状态
+  // Future<Seller> _getSellerInfo() async {
+  //   try {
+  //     Response<PackSeller> resp =
+  //     await BaseNetWork.instance.openapi.getMeApi().mySeller();
+  //     if (resp.statusCode == 200 && resp.data!.code == 0) {
+  //       final result = resp.data!.data!;
+  //       return result;
+  //     }
+  //     throw resp.data!.msg!;
+  //   } catch (e) {
+  //     rethrow;
+  //   }
   // }
 
   // 获取用户统计信息
@@ -662,12 +690,16 @@ class _MyselfState extends State<Myself> {
   //     try {
   //       // 解析统计信息
   //       final staticResp = value[0];
+  //
+  //       // 店铺数据
+  //       // final storeTheData = value[1] as Seller;
   //       // null 代表请求失败（包括网络错误及服务器错误）
   //       if (staticResp != null) {
   //         setState(() {
   //           accountStatic = staticResp;
   //         });
   //       }
+  //       // defaultUserModel.updateStateOfTheStore(storeTheData.state);
   //     } catch (e) {
   //       Log.e(e);
   //     }

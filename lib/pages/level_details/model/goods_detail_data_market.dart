@@ -4,7 +4,6 @@ import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/pages/level_details/model/goods_detail_data.dart';
 import 'package:cs2go_app/pages/level_details/model/market_description.dart';
 import 'package:openapi/openapi.dart';
-import 'package:riverpod/riverpod.dart';
 
 /// 在架的物品详情
 class GoodsDetailDataMarket with GoodsDetailData {

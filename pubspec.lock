@@ -924,7 +924,7 @@ packages:
     description:
       path: "."
       ref: master
-      resolved-ref: ed85a0bf3d0b790bc59eae32575d41fb3ff15a86
+      resolved-ref: "9f87d553699d4d5f649ab3ccb4c00b159334b16b"
       url: "git@git.code.tencent.com:durian/openapi.git"
     source: git
     version: "1.0.0"
@@ -1472,7 +1472,7 @@ packages:
       name: time
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "2.1.1"
+    version: "2.1.2"
   timezone:
     dependency: transitive
     description:
