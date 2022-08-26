@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/api/cookie_jar.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
@@ -98,7 +99,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
   Future<void> triggerManualGetSetting(UserModel userModel, int index) async {
     String title = Uri.encodeComponent("${S.current.loginOrRegister}CS2GO");
     String url2 = "";
-    String? token = await userModel.getToken();
+    String? token = (await MyCookie.authorizationCookie())?.value;
     switch (index) {
       case 0:
         String url =
@@ -254,7 +255,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
       isBusy = true;
     });
     String url2 = "";
-    String? token = await userModel.getToken();
+    String? token = (await MyCookie.authorizationCookie())?.value;
     switch (index) {
       case 0:
         String url =
@@ -355,7 +356,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
   }
 
   Future<void> settingAndGet(UserModel _userModel, int index) async {
-    String? token = await _userModel.getToken();
+    String? token = (await MyCookie.authorizationCookie())?.value;
     String title = Uri.encodeComponent(S.current.loginOrRegister + "CS2GO");
     String url2 = "";
     setState(() {
@@ -748,9 +749,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
         setState(() {
           currentStage++;
         });
-      } else if (currentStage >= 0 &&
-          !loadings[0] &&
-          !loadings[1]) {
+      } else if (currentStage >= 0 && !loadings[0] && !loadings[1]) {
         triggerGetSetting(_userModel, currentStage);
       }
     }

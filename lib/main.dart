@@ -13,6 +13,7 @@ import 'package:cs2go_app/utils/http_proxy.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_web_plugins/flutter_web_plugins.dart';
 import 'package:rangers_applog_flutter_plugin/rangers_applog_flutter_plugin.dart';
 import 'package:sp_util/sp_util.dart';
 import 'package:system_proxy/system_proxy.dart';
@@ -37,9 +38,10 @@ Future<void> _beforeRunApp() async {
   }
   await initFirebase();
   listenFlutterError();
-  if (!kIsWeb) {
-    await MyCookie.initialize();
+  if (kIsWeb) {
+    setUrlStrategy(PathUrlStrategy());
   }
+  await MyCookie.initialize();
   await currentLocale.initDefaultSetting();
   await GlobalStore.initialize();
   await SpUtil.getInstance();

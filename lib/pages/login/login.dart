@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:html';
+import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/cookie_jar.dart';
@@ -61,6 +62,10 @@ class _LoginState extends State<Login> {
   @override
   void initState() {
     super.initState();
+    // Cookie
+    final cookie = Cookie.fromSetCookieValue(
+        '_octo=GH1.1.129205772.1653918866; color_mode=%7B%22color_mode%22%3A%22light%22%2C%22light_theme%22%3A%7B%22name%22%3A%22light%22%2C%22color_mode%22%3A%22light%22%7D%2C%22dark_theme%22%3A%7B%22name%22%3A%22dark%22%2C%22color_mode%22%3A%22dark%22%7D%7D; preferred_color_mode=dark; tz=Asia%2FShanghai');
+    print(cookie);
 
     /// 监听登陆回调页面的消息
     window.addEventListener("message", _onWindowEvent, false);
@@ -82,20 +87,23 @@ class _LoginState extends State<Login> {
     // final topRoute = context.topRoute;
     // final data = context.routeData;
     // final parent = context.routeData.parent;
-    // 1. 先将该页面push的全部pop
-    context.router.popUntil((route) {
-      if (route.settings is MaterialPageX<dynamic>) {
-        final pageX = route.settings as MaterialPageX<dynamic>;
-        return pageX.routeData.path == RouteName.login;
-      }
-      return false;
-    });
-    // 2. pop本页面
-    context.router.pop();
+    try {
+      // 1. 先将该页面push的全部pop
+      context.router.popUntil((route) {
+        if (route.settings is MaterialPageX<dynamic>) {
+          final pageX = route.settings as MaterialPageX<dynamic>;
+          return pageX.routeData.path == RouteName.login;
+        }
+        return false;
+      });
+      // 2. pop本页面
+      context.router.pop();
+    } catch (_) {
+      context.router.replaceAll([RootTabsPageRoute()]);
+    }
   }
 
   _onWindowEvent(event) async {
-    Log.d("addEventListener $event");
     try {
       if (event.data != "LOGIN_SUCCESS") {
         return;
@@ -202,7 +210,7 @@ class _LoginState extends State<Login> {
                           // );
                           if (kIsWeb) {
                             final url =
-                                "${SteamLink.login}?web=1&ref=${Uri.encodeQueryComponent("${window.location.origin}/#${RouteName.webLoginCallback}")}";
+                                "${SteamLink.login}?web=1&ref=${Uri.encodeQueryComponent("${window.location.origin}${RouteName.webLoginCallback}")}";
                             Log.d(url);
                             window.open(url, "_blank",
                                 "height=700, width=1000, top=0, left=0, toolbar=no, menubar=no, scrollbars=no,resizable=no, location=no, status=no");

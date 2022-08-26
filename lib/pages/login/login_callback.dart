@@ -1,26 +1,41 @@
 import 'dart:html';
 
-import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/api/cookie_jar.dart';
+import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 
 /// web登陆回调页面
 class LoginCallbackPage extends StatefulWidget {
-  const LoginCallbackPage({
-    Key? key,
-  }) : super(key: key);
+  const LoginCallbackPage({Key? key}) : super(key: key);
 
   @override
   State<LoginCallbackPage> createState() => _LoginCallbackPageState();
 }
 
 class _LoginCallbackPageState extends State<LoginCallbackPage> {
+  _resolveLoginResult() async {
+    /// 避免无法读取window.location.href
+    await Future.delayed(Duration(milliseconds: 500));
+
+    /// 从url中解析token并存储
+    final url = Uri.parse(window.location.href);
+    final token = url.queryParameters["token"];
+    if (token == null) {
+      toastInfo(S.current.loginBySteam + S.current.fail + "(Token is empty)");
+      return;
+    }
+    MyCookie.saveAuthorizationCookie(token);
+
+    /// 通知登陆页面
+    window.opener?.postMessage("LOGIN_SUCCESS", window.location.origin);
+    window.close();
+  }
+
   @override
   void initState() {
     super.initState();
-    Log.d("post message to ${window.location.origin}");
-    Log.d(window.opener ?? 'no operer');
-    window.opener?.postMessage("LOGIN_SUCCESS", window.location.origin);
-    window.close();
+    _resolveLoginResult();
   }
 
   @override
@@ -30,10 +45,6 @@ class _LoginCallbackPageState extends State<LoginCallbackPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Container(
-        child: Text('处理web登陆回调'),
-      ),
-    );
+    return Scaffold();
   }
 }

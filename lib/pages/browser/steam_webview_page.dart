@@ -260,8 +260,7 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
               standardSerializers.fromJson(PackAccountRegedit.serializer, st);
 
           var _userModel = Provider.of<UserModel>(context, listen: false);
-          await MyCookie.cookieJar
-              .saveFromResponse(Uri.parse(ApiConfig.baseURL), dCookies);
+          await MyCookie.setCookies(dCookies, forUri: ApiConfig.baseURL);
           Account? user = await _userModel.refreshUserInfoWithNotLogin();
 
           if (user != null) {

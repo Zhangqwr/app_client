@@ -1,6 +1,5 @@
 import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/api/api_config.dart';
 import 'package:cs2go_app/api/cookie_jar.dart';
 import 'package:cs2go_app/events/logout_event.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
@@ -211,7 +210,7 @@ class UserModel extends ChangeNotifier {
     } catch (_) {
       // return false;
     }
-    await MyCookie.cookieJar.delete(Uri.parse(ApiConfig.baseURL), true);
+    await MyCookie.removeAuthorizationCookie();
     clearUser();
     var cookieManager = CookieManager();
     cookieManager.clearCookies();
@@ -219,22 +218,6 @@ class UserModel extends ChangeNotifier {
     // 退出登录的通知
     eventBusUtil.emit(LogoutEvent());
     return true;
-  }
-
-  /*
-  获取当前cookie中的token
-   */
-  Future<String?> getToken() async {
-    var cookies =
-        await MyCookie.cookieJar.loadForRequest(Uri.parse(ApiConfig.baseURL));
-    String? token;
-    for (int i = 0; i < cookies.length; i++) {
-      if (cookies[i].name == "Authorization") {
-        token = cookies[i].value;
-        break;
-      }
-    }
-    return token;
   }
 
   /*

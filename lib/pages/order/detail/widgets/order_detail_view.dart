@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/api/cookie_jar.dart';
 import 'package:cs2go_app/dialogs/dqf_buy_success_dialog.dart';
 import 'package:cs2go_app/dialogs/send_trade_offer_success_dialog.dart';
 import 'package:cs2go_app/events/buy_success_event.dart';
@@ -282,7 +283,7 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
   _receiveOrder(Order data) async {
     var _userModel = Provider.of<UserModel>(context, listen: false);
     String title = "STEAM";
-    String? token = await _userModel.getToken();
+    String? token = (await MyCookie.authorizationCookie())?.value;
     String url =
         "https://steamcommunity.com/tradeoffer/" + data.tradeOfferId.toString();
     url = Uri.encodeComponent(url);

@@ -10,8 +10,7 @@ class SteamLoginCookiesProvider extends BrowserDependencyProvider {
     if (initialUrl == null) {
       return super.generateDependency(initialUrl);
     }
-    final cookies =
-        await MyCookie.cookieJar.loadForRequest(Uri.parse(targetDomain));
+    final cookies = await MyCookie.cookiesForDomain(targetDomain);
     if (cookies.isEmpty) {
       return super.generateDependency(initialUrl);
     }

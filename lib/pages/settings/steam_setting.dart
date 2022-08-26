@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/api/cookie_jar.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
@@ -139,7 +140,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
   Future<void> triggerManualGetSetting(UserModel _userModel, int index) async {
     String title = Uri.encodeComponent("STEAM");
     String url2 = "";
-    String? token = await _userModel.getToken();
+    String? token = (await MyCookie.authorizationCookie())?.value;
     switch (index) {
       case 0:
         String url = 'https://steamcommunity.com/profiles/' +
@@ -236,7 +237,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
       loadings[index] = true;
     });
     String url2 = "";
-    String? token = await _userModel.getToken();
+    String? token = (await MyCookie.authorizationCookie())?.value;
     switch (index) {
       case 0:
         String url = 'https://steamcommunity.com/profiles/' +
