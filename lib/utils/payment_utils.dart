@@ -11,6 +11,7 @@ import 'package:cs2go_app/widgets/pay_select.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:openapi/openapi.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -29,7 +30,11 @@ Future<void> openPaySelectView(
     required BusinessTypeEnum businessType,
     required PaySelectionOnPay onPay}) async {
   /// 获取可用的支付渠道
-  int clientType = Platform.isAndroid ? 4 : (Platform.isIOS ? 3 : 2);
+  int clientType = kIsWeb
+      ? 2
+      : Platform.isAndroid
+          ? 4
+          : (Platform.isIOS ? 3 : 2);
   List<PaymentChannelInfo> paymentChannels = [];
   context.showLoading();
   try {

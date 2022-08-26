@@ -28,13 +28,12 @@ import 'package:cs2go_app/widgets/note.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:decimal/decimal.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
-
-import '../browser/invisible_paysolution_true_money_webview_page.dart';
 
 /// 我的钱包页面
 class WalletPage extends StatefulWidget with AppbarBuilder {
@@ -421,7 +420,13 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                       context.showLoading();
                       String? ret = await recharge(
                           _rechargeController.text, payType, paymentChannelId);
+                      context.hideLoading();
                       if (ret.isNotEmpty && ret != "failed") {
+                        if (kIsWeb) {
+                          NavigatorUtils.push(
+                              context, BrowserPageRoute(url: ret));
+                          return;
+                        }
                         // 打开webview
                         Navigator.push(
                             context,
@@ -430,7 +435,6 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                               pageBuilder: (_, __, ___) =>
                                   InvisiblePaySolutionWebViewPage(ret),
                             )).then((data) async {
-                          context.hideLoading();
                           if (data == "failed") {
                             toastInfo(S.current.fail);
                             return;
@@ -458,26 +462,38 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                           });
                         });
                       } else {
-                        context.hideLoading();
                         toastInfo(S.current.fail);
                       }
                       break;
                     case "callPaySolutionTrueMoney":
-                      // 直接跳转到true money界面
-                      NavigatorUtils.push(
-                              context,
-                              TrueMoneyPageRoute(
-                                  money: _rechargeController.text,
-                                  currency: currency,
-                                  businessType:
-                                      BusinessTypeEnum.recharge.typeCode))
-                          .then((data) async {
-                        /// 刷新
-                        await user?.refreshUserInfo();
-                        setState(() {
-                          user = context.read<UserModel>();
+                      context.showLoading();
+                      // 2.发起
+                      String? ret = await recharge(
+                          _rechargeController.text, payType, paymentChannelId);
+                      context.hideLoading();
+                      if (ret.isNotEmpty && ret != "failed") {
+                        if (kIsWeb) {
+                          NavigatorUtils.push(
+                              context, BrowserPageRoute(url: ret));
+                          return;
+                        }
+                        NavigatorUtils.push(
+                                context,
+                                TrueMoneyPageRoute(
+                                    money: _rechargeController.text,
+                                    currency: currency,
+                                    businessType:
+                                        BusinessTypeEnum.recharge.typeCode))
+                            .then((data) async {
+                          /// 刷新
+                          await user?.refreshUserInfo();
+                          setState(() {
+                            user = context.read<UserModel>();
+                          });
                         });
-                      });
+                      } else {
+                        toastInfo(S.current.fail);
+                      }
                       break;
                     default:
                       toastInfo(S.current.fail);
