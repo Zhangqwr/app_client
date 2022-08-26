@@ -547,6 +547,7 @@ class _AccessoryCategoryDetailPageState
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    // 物品名称
                     Text(
                       detailItem!.localMarket ?? '',
                       maxLines: 2,
@@ -558,72 +559,94 @@ class _AccessoryCategoryDetailPageState
                         fontWeight: fontWeightBold,
                       ),
                     ),
-                    // 防止超出
-                    SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: GestureDetector(
-                        child: Row(
-                          children: [
-                            IconFont(
-                              IconNames.icon_steam_1,
-                              size: 12,
-                              color: '#656B70',
-                            ),
-                            Gaps.hGap4,
-                            Text(
-                              S.current.referencePrice,
-                              style: TextStyle(
-                                color: AppColors.grayText,
-                                fontSize: 24.customFit,
-                              ),
-                            ),
-                            GetPriceShowWidget(
-                              price: detailItem?.localSteamPrice,
-                              priceSize: 24,
-                              currency: detailItem!.currencyLocal,
-                              currencySize: 24,
-                            ),
-                            Text(
-                              '（',
-                              style: TextStyle(
-                                  color: AppColors.grayText,
-                                  fontSize: 20.customFit),
-                            ),
-                            GetPriceShowWidget(
-                              color: AppColors.grayText,
-                              price: detailItem?.steamPrice,
-                              priceSize: 20,
-                              currency: detailItem!.currency,
-                              currencySize: 20,
-                              fontWeight: null,
-                            ),
-                            Text(
-                              '）',
-                              style: TextStyle(
-                                  color: AppColors.grayText,
-                                  fontSize: 20.customFit),
-                            ),
-                          ],
-                        ),
-                        onTap: () {
-                          final url =
-                              "https://steamcommunity.com/market/listings/730/${Uri.encodeFull(_marketHashName)}";
-                          NavigatorUtils.push(
-                            context,
-                            BrowserPageRoute(
-                              title: S.current.steamMarket,
-                              url: url,
-                            ),
-                          );
-                        },
-                      ),
-                    )
+                    _buildReferencePriceWidget(),
                   ],
                 ),
               ),
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  /// 构建参考价组件
+  Widget _buildReferencePriceWidget() {
+    final widgetsList = [
+      IconFont(
+        IconNames.icon_steam_1,
+        size: 12,
+        color: '#656B70',
+      ),
+      Gaps.hGap4,
+      Text(
+        S.current.referencePrice,
+        style: TextStyle(
+          color: AppColors.grayText,
+          fontSize: 24.customFit,
+        ),
+      ),
+    ];
+
+    // 价格无效
+    bool priceInvalid = true;
+    if (detailItem != null) {
+      final steamPrice = detailItem?.steamPrice ?? 0;
+      if (steamPrice > 0) {
+        priceInvalid = false;
+      }
+    }
+
+    if (priceInvalid) {
+      widgetsList.add(Text(
+        '-',
+        style: TextStyle(color: AppColors.grayText, fontSize: 20.customFit),
+      ));
+    } else {
+      widgetsList.addAll([
+        GetPriceShowWidget(
+          price: detailItem?.localSteamPrice,
+          priceSize: 24,
+          currency: detailItem!.currencyLocal,
+          currencySize: 24,
+        ),
+        Text(
+          '（',
+          style: TextStyle(color: AppColors.grayText, fontSize: 20.customFit),
+        ),
+        GetPriceShowWidget(
+          color: AppColors.grayText,
+          price: detailItem?.steamPrice,
+          priceSize: 20,
+          currency: detailItem!.currency,
+          currencySize: 20,
+          fontWeight: null,
+        ),
+        Text(
+          '）',
+          style: TextStyle(color: AppColors.grayText, fontSize: 20.customFit),
+        )
+      ]);
+    }
+
+    // 防止超出
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: GestureDetector(
+        child: Row(
+          children: widgetsList,
+        ),
+        onTap: () {
+          final url =
+              "https://steamcommunity.com/market/listings/730/${Uri.encodeFull(_marketHashName)}";
+          NavigatorUtils.push(
+            context,
+            BrowserPageRoute(
+              title: S.current.steamMarket,
+              url: url,
+            ),
+          );
+        },
       ),
     );
   }
