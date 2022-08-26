@@ -124,7 +124,8 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
         SteamUtils.modifyApiKey(steamApiKeyController.text),
         SteamUtils.modifyTradeUrl(steamTradeLinkController.text),
       ]);
-    } catch (_) {
+    } catch (e) {
+      toastInfo(e.asErrorString());
     } finally {
       context.hideLoading();
     }
