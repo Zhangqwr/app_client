@@ -7,6 +7,7 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/steam_link.dart';
 import 'package:cs2go_app/extensions/asset_gen_image.dart';
+import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -25,6 +26,7 @@ import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_marquee.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
@@ -108,6 +110,25 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
   int maxRetry = 0;
   Timer? countdownTimer;
   List<WebViewCookie>? initialCookies;
+  late final steamApiKeyController =
+      TextEditingController(text: defaultUserModel.user!.steamApiKey);
+  late final steamTradeLinkController =
+      TextEditingController(text: defaultUserModel.user!.steamTradeUrl);
+
+  /// web使用的更新steam apikey、交易链接。
+  /// 库存状态无法检查，就不更新了
+  _updateForWeb() async {
+    context.showLoading();
+    try {
+      await Future.wait([
+        SteamUtils.modifyApiKey(steamApiKeyController.text),
+        SteamUtils.modifyTradeUrl(steamTradeLinkController.text),
+      ]);
+    } catch (_) {
+    } finally {
+      context.hideLoading();
+    }
+  }
 
   @override
   void initState() {
@@ -146,18 +167,23 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
         String url = 'https://steamcommunity.com/profiles/' +
             _userModel.user!.steamId +
             '/tradeoffers/privacy';
-        url2 = Uri.encodeComponent(url);
+        url2 = Uri.encodeFull(url);
         break;
       case 1:
-        url2 = Uri.encodeComponent('https://steamcommunity.com/dev/apikey');
+        url2 = Uri.encodeFull('https://steamcommunity.com/dev/apikey');
         break;
       case 2:
-        url2 = Uri.encodeComponent('https://steamcommunity.com/profiles/' +
+        url2 = Uri.encodeFull('https://steamcommunity.com/profiles/' +
             _userModel.user!.steamId +
             '/edit/settings');
         break;
       default:
         break;
+    }
+    if (kIsWeb) {
+      Log.d("steam setting $url2");
+      NavigatorUtils.push(context, BrowserPageRoute(url: url2));
+      return;
     }
     if (currentStage > 2 && countdownTimer != null) {
       countdownTimer?.cancel();
@@ -405,7 +431,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
             },
           ),
           TextField(
-              readOnly: true,
+              readOnly: !kIsWeb,
               style: TextStyle(
                   color: AppColors.darkerText, fontSize: duSetFontSize(24)),
               controller: TextEditingController(text: user.user!.steamTradeUrl),
@@ -430,7 +456,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
               ),
               TextField(
                   obscureText: true,
-                  readOnly: true,
+                  readOnly: !kIsWeb,
                   style: TextStyle(
                       color: AppColors.darkerText, fontSize: duSetFontSize(24)),
                   controller:
@@ -647,6 +673,10 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                     radius: 6,
                     titleFontWeight: fontWeightMedium,
                     onPressed: () async {
+                      if (kIsWeb) {
+                        _updateForWeb();
+                        return;
+                      }
                       // 对三个设置按顺序轮流判断进行抓取
                       isBusy = loadings[0] || loadings[1] || loadings[2];
                       if (!isBusy) {
