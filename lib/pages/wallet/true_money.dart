@@ -170,8 +170,10 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
                     ? calSecondsLeft(expireTime)
                     : 0,
                 builder: counterBuilder,
-                onFinished: () {
+                onFinished: () async {
                   toastInfo(S.current.payTimeout);
+                  bool rs = await makeRechargeFail();
+                  EventTrackerWallet.rechargeFail();
                   setState(() {
                     stage = 4;
                   });
@@ -356,7 +358,8 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
             doCheck();
           });
         } else {
-          await makeRechargeFail();
+          bool rs = await makeRechargeFail();
+          EventTrackerWallet.rechargeFail();
           setState(() {
             stage = 4;
           });
@@ -368,6 +371,8 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
             otpRef = st.replaceAll("\"", "");
           });
         }else{
+          bool rs = await makeRechargeFail();
+          EventTrackerWallet.rechargeFail();
           setState(() {
             stage = 4;
           });
@@ -868,7 +873,16 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
     return true;
   }
 
-  void makeRechargeFail() async{
-
+  Future<bool> makeRechargeFail() async{
+    final api = BaseNetWork.instance.openapi.getAccountApi();
+    try {
+      Response<PackBool> resp = await api.rechargeFail(orderId: encodedOrderId);
+      if (resp.statusCode == 200 && resp.data!.code == 0) {
+        return resp.data!.data!;
+      }
+    } catch (e) {
+      Log.d(e);
+    }
+    return false;
   }
 }
