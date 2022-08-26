@@ -1,4 +1,5 @@
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
 import 'package:cs2go_app/widgets/share/share_content.dart';
 import 'package:cs2go_app/widgets/share/share_platform_picker.dart';
@@ -42,9 +43,9 @@ class ShareButton extends StatelessWidget {
         ],
         onTap: () {
           final content = provider();
+          EventTrackerShare.clickShareBtn(current: content.current);
           SharePlatformPicker(
-            title: content.title,
-            url: content.url,
+            content: content,
           ).present(context);
         },
       ),

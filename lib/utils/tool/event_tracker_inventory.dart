@@ -2,11 +2,6 @@ part of 'event_tracker.dart';
 
 /// 库存相关的打点
 extension EventTrackerInventory on EventTracker {
-  /// 点击公开库存
-  static clickInventoryOpenBtn() async {
-    EventTracker.unifiedReporting('click_inventory_open_btn', null);
-  }
-
   /// 【弹窗】设置库存
   static inventoryPanelShow() async {
     EventTracker.unifiedReporting('inventory_panel_show', null);

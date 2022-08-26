@@ -36,6 +36,7 @@ import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/share_link_builder.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_context.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_router_observer.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
@@ -304,16 +305,17 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                   rightPadding: 16,
                   provider: () {
                     return ShareContent(
-                      title: model.name,
-                      url: widget.appAsset != null
-                          ? ShareLinkBuilder.buildMarketAppAssetLink(
-                              widget.appAsset!,
-                            )
-                          : widget.steamAppAsset != null
-                              ? ShareLinkBuilder.buildMarketSteamAssetItemLink(
-                                  widget.steamAppAsset!)
-                              : '',
-                    );
+                        title: model.name,
+                        url: widget.appAsset != null
+                            ? ShareLinkBuilder.buildMarketAppAssetLink(
+                                widget.appAsset!,
+                              )
+                            : widget.steamAppAsset != null
+                                ? ShareLinkBuilder
+                                    .buildMarketSteamAssetItemLink(
+                                        widget.steamAppAsset!)
+                                : '',
+                        current: getCurrentRoutePath(context.router));
                   },
                 ),
               ],
@@ -1203,7 +1205,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                 padding:
                     const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
                 onPressed: () {
-                  Openapi.Market? modifyPriceData = model.originalData as Openapi.Market?;
+                  Openapi.Market? modifyPriceData =
+                      model.originalData as Openapi.Market?;
                   if (modifyPriceData != null) {
                     final route = ModifyPricePageRoute(
                       items: [SellingInventory(modifyPriceData)],

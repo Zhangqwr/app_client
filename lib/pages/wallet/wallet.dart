@@ -47,9 +47,39 @@ class WalletPage extends StatefulWidget with AppbarBuilder {
 class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
   late final TabController _tabController =
       TabController(length: 2, vsync: this);
+
+  /// 充值输入框控制器
   final TextEditingController _rechargeController = TextEditingController();
-  int selectedIndex = -1;
+
+  /// 选中的充值档位
+  int selectedRechargeGear = -1;
   UserModel? user;
+
+  @override
+  void initState() {
+    super.initState();
+
+    /// 上报充值、提现切换（布局改变时要及时更换）
+    eventTrackerTabChange();
+    _tabController.addListener(() {
+      final value = _tabController.index == _tabController.animation!.value;
+      // 防止点击造成两次回调
+      if (value == true) {
+        eventTrackerTabChange();
+      }
+    });
+  }
+
+  /// 上报充值、提现切换（布局改变时要及时更换）
+  void eventTrackerTabChange() async {
+    if (_tabController.index == 0) {
+      // 充值页面展示
+      EventTrackerWallet.showRechargePage();
+    } else if (_tabController.index == 1) {
+      // 提现页面展示
+      EventTrackerWallet.showWithdrawPage();
+    }
+  }
 
   @override
   void dispose() {
@@ -269,7 +299,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                   onTap: () {
                     _rechargeController.text = e.value.toStringAsFixed(0);
                     setState(() {
-                      selectedIndex = e.key;
+                      selectedRechargeGear = e.key;
                     });
                   },
                   child: Container(
@@ -281,7 +311,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                       borderRadius:
                           const BorderRadius.all(Radius.circular(8.0)),
                       border: Border.all(
-                        color: selectedIndex == e.key
+                        color: selectedRechargeGear == e.key
                             ? AppColors.primaryYellow
                             : AppColors.textFieldBackground,
                         width: 2,
@@ -290,7 +320,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                     child: Text(
                         e.value.toStringAsFixed(0).insertSymbolAtStart(),
                         style: TextStyle(
-                            color: selectedIndex == e.key
+                            color: selectedRechargeGear == e.key
                                 ? AppColors.primaryYellow
                                 : Colors.black)),
                   ),
@@ -317,10 +347,9 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                 child: TextField(
                   controller: _rechargeController,
                   inputFormatters: [LengthLimitingTextInputFormatter(5)],
-                  // focusNode: focusNode,
                   onChanged: (value) {
                     setState(() {
-                      selectedIndex = -1;
+                      selectedRechargeGear = -1;
                     });
                   },
                   keyboardType: const TextInputType.numberWithOptions(
@@ -364,6 +393,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                 businessType: BusinessTypeEnum.recharge,
                 onPay: (int payType, String payFunction, int paymentChannelId,
                     String currency) async {
+                  EventTrackerWallet.confirmRecharge();
                   switch (payFunction) {
                     case "callAlipay":
                       context.showLoading();
@@ -435,12 +465,12 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                     case "callPaySolutionTrueMoney":
                       // 直接跳转到true money界面
                       NavigatorUtils.push(
-                          context,
-                          TrueMoneyPageRoute(
-                              money: _rechargeController.text,
-                              currency: currency,
-                              businessType:
-                              BusinessTypeEnum.recharge.typeCode))
+                              context,
+                              TrueMoneyPageRoute(
+                                  money: _rechargeController.text,
+                                  currency: currency,
+                                  businessType:
+                                      BusinessTypeEnum.recharge.typeCode))
                           .then((data) async {
                         /// 刷新
                         await user?.refreshUserInfo();
@@ -509,6 +539,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           },
           user: user,
         ),
+        // 查看提现记录按钮
         TextButton(
           style: ButtonStyle(
             textStyle: MaterialStateProperty.all(
@@ -528,6 +559,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             style: const TextStyle(color: AppColors.color333),
           ),
         ),
+        // 提现须知
         Note(
           title: S.current.withdrawNote,
           titleStyle: const TextStyle(

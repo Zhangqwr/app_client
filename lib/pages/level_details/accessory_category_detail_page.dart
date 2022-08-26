@@ -36,6 +36,7 @@ import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/share_link_builder.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_router_observer.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/activity/zero_buy.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
@@ -302,11 +303,11 @@ class _AccessoryCategoryDetailPageState
         ShareButton(
           provider: () {
             return ShareContent(
-              title: detailItem?.localMarket,
-              url: ShareLinkBuilder.buildMarketCategoryLink(
-                detailItem?.marketHashName ?? "",
-              ),
-            );
+                title: detailItem?.localMarket,
+                url: ShareLinkBuilder.buildMarketCategoryLink(
+                  detailItem?.marketHashName ?? "",
+                ),
+                current: getCurrentRoutePath(context.router));
           },
         ),
         MoreOptions(marketHashName: _marketHashName),

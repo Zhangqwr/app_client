@@ -8,19 +8,34 @@ import 'package:flutter/material.dart';
 import 'package:rangers_applog_flutter_plugin/rangers_applog_flutter_plugin.dart';
 
 part 'event_tracker_buy.dart';
+
 part 'event_tracker_collect.dart';
+
 part 'event_tracker_common.dart';
+
 part 'event_tracker_common_filter.dart';
+
 part 'event_tracker_home.dart';
+
 part 'event_tracker_inventory.dart';
+
 part 'event_tracker_login.dart';
+
 part 'event_tracker_market.dart';
+
 part 'event_tracker_order.dart';
+
 part 'event_tracker_register.dart';
+
 part 'event_tracker_selling.dart';
+
 part 'event_tracker_setting.dart';
+
 part 'event_tracker_type.dart';
+
 part 'event_tracker_want.dart';
+
+part 'event_tracker_share.dart';
 
 /// 事件打点工具类
 class EventTracker {

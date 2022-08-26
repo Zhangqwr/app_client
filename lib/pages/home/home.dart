@@ -27,6 +27,7 @@ import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/reconnective_mixin.dart';
 import 'package:cs2go_app/utils/todo_list/system_message_manager.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/widget_utils.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
@@ -501,6 +502,9 @@ class HomeRecommendListModel
   @override
   Future<List<MarketListItemModel>> loadData({int pageNum = 1}) async {
     final api = BaseNetWork.instance.openapi.getMarketApi();
+    if (pageNum > 1) {
+      EventTrackerHome.recommendLoadMore(pageNum);
+    }
     final resp = await api.recommendItemV2(page: pageNum, size: pageSize);
     if (resp.data!.code == 0) {
       final result = resp.data!.items.asList();

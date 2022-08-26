@@ -592,6 +592,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "replaceBindPhoneDescribe":
             MessageLookupByLibrary.simpleMessage("请验证您需要更换的手机号"),
         "requestCancelled": MessageLookupByLibrary.simpleMessage("请求已取消"),
+        "resendCode": MessageLookupByLibrary.simpleMessage("重新发送"),
         "responseOffer": MessageLookupByLibrary.simpleMessage("回应报价"),
         "saveFailed": MessageLookupByLibrary.simpleMessage("保存失败"),
         "saveSuccess": MessageLookupByLibrary.simpleMessage("保存成功"),
