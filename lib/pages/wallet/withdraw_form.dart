@@ -15,6 +15,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_wallet.dart';
 import 'package:cs2go_app/utils/utils.dart';
 import 'package:cs2go_app/widgets/button/button.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
@@ -367,6 +368,7 @@ class _WithdrawFormState extends State<WithdrawForm> {
           alignment: Alignment.center,
           text: S.of(context).confirmToWithdraw,
           onPressed: () async {
+            EventTrackerWallet.walletWithdrawConfirm();
             await context.hideKeyboard();
             if (!validateForm()) {
               return;

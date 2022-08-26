@@ -1,6 +1,6 @@
 part of requirement_checker;
 
-class SteamTradableChecker implements RequirementItemChecker<DialogPopValue?> {
+class SteamTradeAbleChecker implements RequirementItemChecker<DialogPopValue?> {
   @override
   bool get isHeavy => false;
 

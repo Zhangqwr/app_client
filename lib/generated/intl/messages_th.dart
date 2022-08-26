@@ -727,6 +727,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "โปรดตรวจสอบหมายเลขโทรศัพท์ที่คุณต้องการเปลี่ยน"),
         "requestCancelled":
             MessageLookupByLibrary.simpleMessage("คำขอถูกยกเลิก"),
+        "resendCode": MessageLookupByLibrary.simpleMessage("ส่งใหม่"),
         "responseOffer":
             MessageLookupByLibrary.simpleMessage("ตอบสนองต่อข้อเสนอ"),
         "saveFailed": MessageLookupByLibrary.simpleMessage("บันทึกไม่สำเร็จ"),

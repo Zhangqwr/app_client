@@ -659,5 +659,6 @@
   "propertyDescription":"อธิบายคุณลักษณะ",
   "confirmPhoneNumber":"ยืนยันบอร์มือถือ",
   "confirmVertificationCode":"ยืนยันรหัสOTP",
-  "payFailedPleaseRetry":"การชำระเงินล้มเหลว โปรดลองอีกครั้ง"
+  "payFailedPleaseRetry":"การชำระเงินล้มเหลว โปรดลองอีกครั้ง",
+  "resendCode":"ส่งใหม่"
 }

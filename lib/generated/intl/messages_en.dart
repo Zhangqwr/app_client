@@ -629,6 +629,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("请验证您需要更换的手机号"),
         "requestCancelled":
             MessageLookupByLibrary.simpleMessage("Request cancelled"),
+        "resendCode": MessageLookupByLibrary.simpleMessage("重新发送"),
         "responseOffer": MessageLookupByLibrary.simpleMessage("Response Offer"),
         "saveFailed": MessageLookupByLibrary.simpleMessage("保存失败"),
         "saveSuccess": MessageLookupByLibrary.simpleMessage("保存成功"),

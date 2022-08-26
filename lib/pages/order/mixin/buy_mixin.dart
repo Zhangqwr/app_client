@@ -198,7 +198,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
         final checker = RequirementChecker.only(
           items: [
             RequirementItem.account,
-            RequirementItem.steamTradable,
+            RequirementItem.steamTradeAble,
             RequirementItem.orderNotExist,
           ],
         );
@@ -240,7 +240,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             RequirementItem.buy,
             RequirementItem.steamCookie,
             RequirementItem.tradeOfferBuffer,
-            RequirementItem.steamTradable,
+            RequirementItem.steamTradeAble,
             RequirementItem.orderNotExist,
           ],
         );
@@ -405,11 +405,14 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             RequirementItem.orderCountBuffer,
             RequirementItem.tradeOfferBuffer,
             RequirementItem.waitingPayBuffer,
-            RequirementItem.steamTradable,
+            RequirementItem.steamTradeAble,
           ],
         );
         final anyChecker = await checker.check(response: resp);
         if (anyChecker != null) {
+          if (anyChecker is SteamCookieChecker) {
+            EventTrackerBuy.buySteamCookieInvalid();
+          }
           final ret = await anyChecker.process(context);
           if (anyChecker is MarketNotExistChecker) {
             eventBusUtil.emit(MarketNotExistEvent(appAsset: asset));
@@ -439,7 +442,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     }
   }
 
-  /// 创建订单。返回order id
+  /// 创建dqf订单。返回order id
   Future<String?> _createDQFOrder(
       {required String marketHashName,
       required String asset,
@@ -481,6 +484,9 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
         );
         final anyChecker = await checker.check(response: buyResp);
         if (anyChecker != null) {
+          if (anyChecker is SteamCookieChecker) {
+            EventTrackerBuy.buySteamCookieInvalid();
+          }
           final ret = await anyChecker.process(context);
           if (anyChecker is BalanceChecker && ret is DialogPopValueNavigate) {
             PageNameEnum? page =

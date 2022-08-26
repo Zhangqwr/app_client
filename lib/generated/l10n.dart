@@ -6659,6 +6659,16 @@ class S {
       args: [],
     );
   }
+
+  /// `重新发送`
+  String get resendCode {
+    return Intl.message(
+      '重新发送',
+      name: 'resendCode',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -628,8 +628,7 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
                 color: "#fff",
                 size: 10,
               ),
-            )
-            ),
+            )),
       ),
 
       // 提示
@@ -648,15 +647,14 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
 
       Gaps.vGap20,
       BtnCustomWidget(
-        title: S.current.commonBtnTitleBack,
-        titleColor: Colors.white,
-        borderColor: AppColors.primaryYellow,
-        titleSize: 14,
-        minHeight: 40,
-        onPressed: () {
-          NavigatorUtils.goBack(context);
-        }
-      ),
+          title: S.current.commonBtnTitleBack,
+          titleColor: Colors.white,
+          borderColor: AppColors.primaryYellow,
+          titleSize: 14,
+          minHeight: 40,
+          onPressed: () {
+            NavigatorUtils.goBack(context);
+          }),
     ]);
   }
 
@@ -767,7 +765,9 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
                           .startsWith(WebViewConstants.paySolutionEntrance)) {
                         stepOneJSList = [
                           "document.getElementsByName(\"email\")[0].value=\"test2@test.com\"",
-                          "document.getElementsByName(\"telno\")[0].value=\""+ _phoneEditingController.text +"\"",
+                          "document.getElementsByName(\"telno\")[0].value=\"" +
+                              _phoneEditingController.text +
+                              "\"",
                           "document.getElementsByClassName(\"btn-maxwidth\")[0].click()"
                         ];
                         for (int i = 0; i < stepOneJSList.length; i++) {
@@ -783,6 +783,7 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
                         execJavascript(stepFiveJS, context);
                         recharge = getRechargeInfo(encodedOrderId);
                         setState(() {
+                          EventTrackerWallet.showTureMoneyOtpInput();
                           stage = 2;
                         });
                         context.hideLoading();

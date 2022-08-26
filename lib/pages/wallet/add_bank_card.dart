@@ -9,6 +9,7 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/wallet/withdraw_form.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_wallet.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -364,6 +365,7 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
       toastInfo(S.current.bankcardNumberError);
       return;
     }
+    EventTrackerWallet.confirmBindCard();
     final api = BaseNetWork.instance.openapi.getAccountApi();
     context.showLoading();
     try {
