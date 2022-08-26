@@ -1,12 +1,15 @@
+import 'package:card_swiper/card_swiper.dart' as swiper_ui;
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/pages/browser/message_handler/page_switcher.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/swiper_custom_pagination.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:card_swiper/card_swiper.dart' as swiper_ui;
 import 'package:openapi/openapi.dart' as openapi;
 
 /// 首页轮播图
@@ -75,6 +78,12 @@ class SwiperPage extends StatelessWidget {
           EventTrackerHome.clickHomeBanner(index);
           final urlLink = data[index].jumpTo;
           if (urlLink == null || urlLink == "null") {
+            return;
+          }
+
+          /// web使用新tab的方式打开
+          if (kIsWeb) {
+            NavigatorUtils.push(context, BrowserPageRoute(url: urlLink));
             return;
           }
 
