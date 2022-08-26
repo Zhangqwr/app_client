@@ -1,6 +1,9 @@
+import 'dart:html';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/env_config.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../utils/flutter_log.dart';
@@ -73,6 +76,10 @@ class NavigatorUtils {
   static Future<T?> push<T extends Object?>(
       BuildContext context, PageRouteInfo<dynamic> routeInfo) async {
     unfocus();
+    if (kIsWeb && routeInfo is BrowserPageRoute) {
+      window.open(routeInfo.args!.url, "_blank");
+      return Future.value(null);
+    }
     return AutoRouter.of(context).push<T>(routeInfo);
   }
 
