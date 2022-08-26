@@ -32,7 +32,7 @@ enum RequirementItem {
   steamCookie,
 
   /// steam 交易状态是否正常
-  steamTradable,
+  steamTradeAble,
 
   /// 库存空间是否充足
   inventoryBuffer,

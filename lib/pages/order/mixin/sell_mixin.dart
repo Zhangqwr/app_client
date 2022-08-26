@@ -99,7 +99,7 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
     //     final checker = RequirementChecker.only(
     //       items: [
     //         RequirementItem.account,
-    //         RequirementItem.steamTradable,
+    //         RequirementItem.steamTradeAble,
     //         RequirementItem.wantNotExist,
     //       ],
     //     );
@@ -146,7 +146,7 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
             RequirementItem.buy,
             RequirementItem.steamCookie,
             RequirementItem.tradeOfferBuffer,
-            RequirementItem.steamTradable,
+            RequirementItem.steamTradeAble,
           ],
         );
         final anyChecker = await checker.check(response: e);

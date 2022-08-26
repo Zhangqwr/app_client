@@ -39,8 +39,8 @@ extension Mapper on RequirementItem {
         return CashBalanceChecker();
       case RequirementItem.shopOffline:
         return ShopOfflineChecker();
-      case RequirementItem.steamTradable:
-        return SteamTradableChecker();
+      case RequirementItem.steamTradeAble:
+        return SteamTradeAbleChecker();
       case RequirementItem.marketNotExist:
         return MarketNotExistChecker();
       case RequirementItem.wantNotExist:

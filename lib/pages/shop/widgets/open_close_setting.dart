@@ -16,6 +16,7 @@ import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:cs2go_app/widgets/toast.dart';
+
 // import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -103,7 +104,7 @@ class _OpenCloseSettingState extends State<OpenCloseSetting> {
       if (response.data!.code != 0) {
         final checker = RequirementChecker.only(items: [
           RequirementItem.shop,
-          RequirementItem.steamTradable,
+          RequirementItem.steamTradeAble,
           RequirementItem.steamCookie,
         ])
           ..concat([
