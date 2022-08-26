@@ -141,7 +141,12 @@ class _MyAppState extends State<MyApp> {
                     onTap: () {
                       context.hideKeyboard();
                     },
-                    child: child,
+                    child: Center(
+                      child: Container(
+                        constraints: BoxConstraints(maxWidth: 750),
+                        child: child,
+                      ),
+                    ),
                   ),
                 );
               },
