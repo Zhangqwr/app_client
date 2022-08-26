@@ -34,6 +34,7 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:ffcache/ffcache.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
@@ -575,7 +576,11 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
           .getPaymentChannelApi()
           .paymentChannelAvailableList(
             amount: amount,
-            clientType: Platform.isAndroid ? 4 : (Platform.isIOS ? 3 : 2),
+            clientType: kIsWeb
+                ? 2
+                : Platform.isAndroid
+                    ? 4
+                    : (Platform.isIOS ? 3 : 2),
             businessType: businessType.typeCode,
           );
       context.hideLoading();
