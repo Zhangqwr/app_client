@@ -338,7 +338,6 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
     //   doCheck();
     // });
   }
-
   void execJavascript(String js, BuildContext context) async {
     _controller.future.then((controller) async {
       String? ret = "";
@@ -357,6 +356,7 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
             doCheck();
           });
         } else {
+          await makeRechargeFail();
           setState(() {
             stage = 4;
           });
@@ -866,5 +866,9 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
   Future<bool> sendOTP() async {
     execJavascriptAfterCreated(stepNineJS, context);
     return true;
+  }
+
+  void makeRechargeFail() async{
+
   }
 }
