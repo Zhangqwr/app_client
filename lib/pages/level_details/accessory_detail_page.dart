@@ -1185,6 +1185,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                 onPressed: () async {
                   /// sku
                   final success = await buyMarket(
+                    fromPage: PageNameEnum.skuDetail,
                     asset: model.appAsset,
                     price: model.price?.toDouble() ?? 0,
                     currency: model.currencyLocal,

@@ -48,30 +48,40 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
   }
 
   /// 购买DQF物品
-  buyDQFMarket(
-      {required String marketHashName,
+  /// fromPage 调起页面路由路径
+  /// marketHashName 物品对应的HashName
+  /// asset 购买物品对应的标识
+  /// price 购买物品对应的价格
+  /// currency 购买物品对应的价格的货币
+  /// activityCode 活动代码（例如：0元购）
+  Future<bool> buyDQFMarket(
+      {required PageNameEnum fromPage,
+      required String marketHashName,
       required String asset,
       required double price,
       required String currency,
       String? activityCode}) async {
-    /// 购买权限
+    /// 验证购买权限
     final haveBuyPermission = await _checkIfHaveBuyPermission();
     if (!haveBuyPermission) {
-      return;
+      return false;
     }
 
-    /// 支付方式
+    // 打点：调起支付
+    EventTrackerBuy.payPanelShow(fromPage, price);
+
+    /// 选择支付方式
     final payArgs = await _choosePayment(
         amount: price.toString(), businessType: BusinessTypeEnum.buyDqf);
     if (payArgs == null) {
-      return;
+      return false;
     }
 
     /// 若为余额支付，检查余额是否充足
     if (payArgs.function == "callBalancePay") {
       final balanceEnough = await _checkIfBalanceEnough(payArgs, price);
       if (!balanceEnough) {
-        return;
+        return false;
       }
     }
 
@@ -83,7 +93,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
         paymentChannelId: payArgs.channelId,
         activityCode: activityCode);
     if (orderId == null) {
-      return;
+      return false;
     }
 
     final paySuccess = await payOrder(payArgs.function, orderId);
@@ -104,21 +114,29 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       ));
       await presentDQFBuySuccessDialog(context);
     }
+    return true;
   }
 
   /// 购买一个商城物品
+  /// fromPage 调起页面路由路径
+  /// asset 购买物品对应的标识
+  /// price 购买物品对应的价格
+  /// currency 购买物品对应的价格的货币
   Future<bool> buyMarket(
-      {required String asset,
+      {required PageNameEnum fromPage,
+      required String asset,
       required double price,
       required String currency}) async {
     /// 购买权限
     final haveBuyPermission = await _checkIfHaveBuyPermission();
-
     if (!haveBuyPermission) {
       return false;
     }
 
-    /// 支付方式
+    // 打点：调起支付
+    EventTrackerBuy.payPanelShow(fromPage, price);
+
+    /// 选择支付方式
     final payArgs = await _choosePayment(
         amount: price.toString(), businessType: BusinessTypeEnum.buy);
     if (payArgs == null) {
