@@ -77,7 +77,7 @@ class NavigatorUtils {
       BuildContext context, PageRouteInfo<dynamic> routeInfo) async {
     unfocus();
     if (kIsWeb && routeInfo is BrowserPageRoute) {
-      window.open(routeInfo.args!.url, "_blank");
+      window.open(routeInfo.args!.url!, "_blank");
       return Future.value(null);
     }
     return AutoRouter.of(context).push<T>(routeInfo);
