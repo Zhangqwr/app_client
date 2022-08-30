@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/app_config.dart';
@@ -104,6 +105,10 @@ class _MyAppState extends State<MyApp> {
           // 屏幕适配
           return ScreenUtilInit(
             designSize: AppConfig.screenSize,
+            rebuildFactor: (old, data) {
+              return old.size.width != data.size.width ||
+                  old.size.height != data.size.height;
+            },
             builder: (context, child) => MaterialApp.router(
               key: _myAppGlobalKey,
               localeResolutionCallback: (deviceLocale, supportedLocales) {
@@ -133,9 +138,13 @@ class _MyAppState extends State<MyApp> {
               theme: currentTheme.themeData,
               debugShowCheckedModeBanner: false,
               builder: (context, child) {
+                final query = MediaQuery.of(context);
                 return MediaQuery(
                   // 设置文字大小不随系统设置改变
-                  data: MediaQuery.of(context).copyWith(textScaleFactor: 1.0),
+                  data: query.copyWith(
+                    textScaleFactor: 1.0,
+                    size: Size(min(750, query.size.width), query.size.height),
+                  ),
                   // 全局点击空白处收起键盘
                   child: GestureDetector(
                     onTap: () {
