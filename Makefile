@@ -1,4 +1,4 @@
-.PHONY: api gen watch format icon build intl symbol staging release clean
+.PHONY: api gen watch format icon build intl symbol staging release clean release-web
 
 clean:
 	rm -rf ios/Pods/
@@ -64,3 +64,6 @@ release:
 	./scripts/upload-pgyer.sh ./build/app/outputs/ipa/app_client.ipa
 	./scripts/release-android.sh release
 	./scripts/upload-pgyer.sh ./build/app/outputs/flutter-apk/app-production-release.apk
+
+release-web:
+	./scripts/release-web.sh
