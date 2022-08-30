@@ -1,4 +1,5 @@
-import 'package:system_boot_time/system_boot_time.dart';
+import 'package:system_boot_time/system_boot_time.dart'
+    if (dart.library.html) 'package:cs2go_app/packages/system_boot_time.dart';
 
 class Configuration {
   /// 期望的倒计时秒数
