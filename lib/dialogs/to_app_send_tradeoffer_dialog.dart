@@ -6,8 +6,8 @@ import 'package:url_launcher/url_launcher_string.dart';
 
 Future<bool?> presentToAppSendTradeOfferDialog(BuildContext context) {
   return AppDialog<bool?>(
-    title: "报价",
-    content: "请前往app发送报价！",
+    title: S.current.sendTradeOffer,
+    content: S.current.pleaseSendTradeOfferInApp,
     barrierDismissible: false,
     actions: [
       AppDialogAction.confirm(
