@@ -1,6 +1,6 @@
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="production" type="FlutterRunConfigurationType" factoryName="Flutter">
-    <option name="additionalArgs" value="--dart-define=DART_DEFINE_APP_ENV=release --web-hostname local.cs2go.com --web-port 8899" />
+    <option name="additionalArgs" value="--dart-define=DART_DEFINE_APP_ENV=release --web-hostname 127.0.0.1 --web-port 8899" />
     <option name="buildFlavor" value="production" />
     <option name="filePath" value="$PROJECT_DIR$/lib/main.dart" />
     <method v="2" />
