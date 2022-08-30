@@ -1,9 +1,11 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 
 import 'accessory.dart';
 
@@ -67,16 +69,18 @@ class AccessoryAbrasion extends StatelessWidget with AccessoryBuilder {
     if (enableText) {
       backLayerChildren.add(Row(
         children: [
+          // 磨损值
           Expanded(
             child: Container(
               child: buildAbrasionText(
-                text: '${S.current.abrasion}：' + value.toString(),
+                text: ('${S.current.abrasion}：' + value.toString()).breakWord(),
                 textColor: textColor,
                 textFontSize: (textFontSize * 2).customFit,
               ),
               padding: textPadding,
             ),
           ),
+          // 款式
           if (phaseValue != null && phaseValue!.isNotEmpty)
             Container(
               padding: EdgeInsets.symmetric(vertical: 1, horizontal: 3),
