@@ -73,7 +73,10 @@ abstract class GoodsDetailData {
 
   /// 是否是探员
   bool get isCharacter;
-  
+
   /// 描述信息列表
   List<MarketDescription>? get descriptionsList;
+
+  /// 款式
+  String? get phaseName;
 }

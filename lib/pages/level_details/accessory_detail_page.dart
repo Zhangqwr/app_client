@@ -715,6 +715,12 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                 text: model.paintIndex.toString(),
                 style: const TextStyle(color: AppColors.color333),
               ),
+              // 款式
+              if (model.phaseName != null && model.phaseName!.isNotEmpty)
+                TextSpan(
+                  text: ' (${model.phaseName})',
+                  style: const TextStyle(color: AppColors.color333),
+                )
             ],
           ),
         ),

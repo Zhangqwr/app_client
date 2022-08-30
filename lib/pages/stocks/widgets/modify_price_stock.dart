@@ -48,6 +48,12 @@ abstract class ModifyPriceStockDate {
 
   /// 印花
   List<SteamInventorySticker>? get stickers;
+
+  /// 款式
+  String? get phaseName;
+
+  /// 款式颜色
+  String? get phaseColor;
 }
 
 /// 用于显示修改价格的饰品
@@ -124,10 +130,12 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
             ),
           ),
 
-          /// 磨损、印花、
+          /// 磨损、印花、款式
           AccessoryAbrasionSticker(
             exteriorValue: data.abrasion,
             stickerJson: data.stickers,
+            phaseValue: data.phaseName,
+            phaseColor: data.phaseColor,
           ),
 
           SizedBox(height: enableComment ? Dimens.gap8 : 0),

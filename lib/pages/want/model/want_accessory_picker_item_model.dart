@@ -65,4 +65,7 @@ class WantAccessoryPickerItemModel
 
   @override
   String? get assetsId => null;
+
+  @override
+  String? get phaseName => null;
 }
