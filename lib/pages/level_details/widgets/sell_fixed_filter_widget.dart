@@ -36,6 +36,7 @@ class SellFixedFilterItem extends StatelessWidget {
   }
 }
 
+/// 点击在售页固定筛选按钮，弹出的筛选列表
 class SellFixedFilterWidget extends StatelessWidget {
   const SellFixedFilterWidget(
       {Key? key, required this.onChanged, required this.model})
