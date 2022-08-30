@@ -205,8 +205,7 @@ class _WantToBuyState extends State<WantToBuy>
         title: S.current.commonBtnTitleSupply,
         titleColor: AppColors.colorFFF,
         onPressed: () async {
-          // _startOfferTransaction(item);
-          sellForWant(item, widget.marketHashName);
+          sellForWant(item);
         },
       );
     } else {

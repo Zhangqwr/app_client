@@ -28,37 +28,40 @@ import 'package:openapi/openapi.dart';
 
 /// 供应 = 出售
 mixin SellMixin<T extends StatefulWidget> on State<T> {
-  sellForWant(Wanted item, String marketHashName) async {
+  /// 求购供应
+  /// item 求购对象
+  sellForWant(Wanted wantItem) async {
     /// 购买权限
     final havePermission = await _checkIfHaveApplyPermission();
     if (!havePermission) {
       return;
     }
 
-    /// 选择库存
-    final inventory = await _choseInventory(item, marketHashName);
+    /// 打开供应库存页选择
+    final selectedInventoryList = await _choseInventoryToWant(wantItem);
 
     /// 取消选择，直接返回
-    if (inventory == null) {
+    if (selectedInventoryList == null) {
       return;
     }
-    if (inventory.isEmpty) {
+    if (selectedInventoryList.isEmpty) {
       toastInfo(S.current.selectSupplyGoods);
       return;
     }
 
     /// 向用户确认
     EventTrackerSelling.supplyPanelConfirm(
-        hashName: item.marketHashName,
-        price: item.localUnitPrice.toDouble(),
-        pieces: item.remainNum ?? 0);
-    final confirmed = await _confirmInventory(inventory);
+        hashName: wantItem.marketHashName,
+        price: wantItem.localUnitPrice.toDouble(),
+        pieces: wantItem.remainNum ?? 0);
+    final confirmed = await _confirmInventory(selectedInventoryList);
     if (!confirmed) {
       return;
     }
 
     /// 服务器确认
-    final orderIds = await _confirmSellToServer(item, inventory);
+    final orderIds =
+        await _confirmSellToServer(wantItem, selectedInventoryList);
     if (orderIds == null) {
       return;
     }
@@ -67,12 +70,12 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
     final success = await sendSellTradeOfferForOrder(orderIds);
     if (success) {
       EventTrackerSelling.supplyGuideTokenConfirm(
-          hashName: item.marketHashName,
-          price: item.localUnitPrice.toDouble(),
-          pieces: item.remainNum ?? 0);
+          hashName: wantItem.marketHashName,
+          price: wantItem.localUnitPrice.toDouble(),
+          pieces: wantItem.remainNum ?? 0);
       presentSteamConfirmTokenDialog(
         context,
-        total: inventory.length,
+        total: selectedInventoryList.length,
         success: orderIds.length,
       );
     }
@@ -195,7 +198,7 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
 
   /// 向服务器确认供应. 返回成功的订单id以及物品id
   Future<List<String>?> _confirmSellToServer(
-      Wanted item, List<SteamInventoryWrapper> items) async {
+      Wanted wantItem, List<SteamInventoryWrapper> items) async {
     context.showLoading();
     try {
       final offerResp = await BaseNetWork.instance.openapi
@@ -203,7 +206,7 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
           .supplyWanted(
             wantedSupplyParams: WantedSupplyParams(
               (b) => b
-                ..wantedId = item.id
+                ..wantedId = wantItem.id
                 ..appAssets = ListBuilder<String>(items.map((e) => e.appAsset)),
             ),
           );
@@ -245,7 +248,7 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
           await presentFailedRequireTryDialog(context, e.asErrorString());
       if (retry == true) {
         /// 重试不在提示是否发送报价
-        return _confirmSellToServer(item, items);
+        return _confirmSellToServer(wantItem, items);
       }
       return null;
     }
@@ -257,15 +260,13 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
     return confirm == true;
   }
 
-  /// 选择库存
-  Future<List<SteamInventoryWrapper>?> _choseInventory(
-      Wanted item, String marketHashName) {
+  /// 选择库存页，进行筛选
+  Future<List<SteamInventoryWrapper>?> _choseInventoryToWant(Wanted item) {
     EventTrackerSelling.supplyPanelShow();
     return ModalBottomSheet<List<SteamInventoryWrapper>>(
       heightFactor: 0.8,
       builder: (BuildContext sheetContext) => ReadyWantPage(
         item: item,
-        marketHashName: marketHashName,
         onFinished: (items) async {
           ModalBottomSheet.dismiss(sheetContext, items);
         },
