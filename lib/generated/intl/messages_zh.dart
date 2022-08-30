@@ -50,7 +50,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m14(num) => "总共成交${num}件饰品";
 
-  static String m15(min, max) => "2.充值额度为 ${min}~${max}。";
+  static String m15(min, Max) => "2.充值额度为 ${min}~${Max}。";
 
   static String m16(days) => "已提交，预计${days}日内到账";
 
@@ -79,8 +79,8 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m28(time) => "买家购买后，需要您在${time}回应报价";
 
-  static String m29(account) =>
-      "检测到您绑定的steam账号【${account}】暂不能交易。无法使用购买，上架，求购，供应功能";
+  static String m29(Account) =>
+      "检测到您绑定的steam账号【${Account}】暂不能交易。无法使用购买，上架，求购，供应功能";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -546,6 +546,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "pleaseRetry": MessageLookupByLibrary.simpleMessage("请重试"),
         "pleaseSelectBankAgent":
             MessageLookupByLibrary.simpleMessage("请选择银行机构"),
+        "pleaseSendTradeOfferInApp":
+            MessageLookupByLibrary.simpleMessage("请前往app发送报价！"),
         "pleaseWaitForComing": MessageLookupByLibrary.simpleMessage("敬请期待"),
         "pleaseWaitOfferCheck":
             MessageLookupByLibrary.simpleMessage("报价状态核查中，请等待"),

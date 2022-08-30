@@ -281,7 +281,7 @@
   "transactionProcessInfoFourth":"4.ผู้ขายตอบใบเสนอราคาเรียบร้อย，ไอเท็มถึงช่องเก็บของของผู้ซื้อ，CS2GOจ่ายเงินให้ผู้ขาย， การซื้อขายเสร็จสมบูรณ์",
   "continueLearning":"เรียนรู้ต่อไป",
   "quickSellProcess":"วิธีการขายที่รวดเร็วที่สุด",
-  "quickSellProcessInfoFirst":"1.ผู้ซื้อโพสต์ข้อมูลการซื้อ ",
+  "quickSellProcessInfoFirst":"1.ผู้ซื้อโพสต์ข้อมูลการซื้อ",
   "quickSellProcessInfoSecond":"2.CS2GOตรึงยอดคงเหลือของผู้ซื้อไนมูลค่าที่เท่ากันใบสั่งซื้อ",
   "quickSellProcessInfoThird":"3.ผู้ขายในแอปCS2GOส่งราคาข้อเสนอของแอปsteam ให้ผู้ซื้อ",
   "quickSellProcessInfoFourth":"4 ผู้ซื้อตอบใบเสนอราคาเรียบร้อย，ไอเท็มถึงช่องเก็บของของผู้ซื้อ，CS2GOจ่ายเงินให้ผู้ขาย， การซื้อขายเสร็จสมบูรณ์",
@@ -660,5 +660,6 @@
   "confirmPhoneNumber":"ยืนยันบอร์มือถือ",
   "confirmVertificationCode":"ยืนยันรหัสOTP",
   "payFailedPleaseRetry":"การชำระเงินล้มเหลว โปรดลองอีกครั้ง",
-  "resendCode":"ส่งใหม่"
+  "resendCode":"ส่งใหม่",
+  "pleaseSendTradeOfferInApp":"กรุณาไปที่แอพเพื่อส่งใบเสนอราคา！"
 }

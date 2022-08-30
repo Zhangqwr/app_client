@@ -54,7 +54,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m14(num) => "จำนวนการซื้อขายสกิน ${num} ชิ้น";
 
-  static String m15(min, max) => "2.จำนวนเงินที่เติมคือ ${min}~${max}";
+  static String m15(min, Max) => "2.จำนวนเงินที่เติมคือ ${min}~${Max}";
 
   static String m16(days) => "ส่งแล้ว คาดว่าจะถึงภายใน ${days} วัน";
 
@@ -88,8 +88,8 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m28(time) =>
       "หลังจากที่ผู้ซื้อกดซื้อแล้้ว คุณต้องตอบกลับใบเสนอราคาภายใน ${time} ชั่วโมง";
 
-  static String m29(account) =>
-      "ตรวจพบไอดี Steam ของคุณ [${account}] ไม่สามารถใช้ฟังก์ชันการซื้อขายและวางขายสินค้า หรือจัดหาไอเทมได้ชั่วคราว";
+  static String m29(Account) =>
+      "ตรวจพบไอดี Steam ของคุณ [${Account}] ไม่สามารถใช้ฟังก์ชันการซื้อขายและวางขายสินค้า หรือจัดหาไอเทมได้ชั่วคราว";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -666,6 +666,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "pleaseRetry": MessageLookupByLibrary.simpleMessage("กรุณาลองอีกครั้ง"),
         "pleaseSelectBankAgent":
             MessageLookupByLibrary.simpleMessage("กรุณาเลือกธนาคาร"),
+        "pleaseSendTradeOfferInApp": MessageLookupByLibrary.simpleMessage(
+            "กรุณาไปที่แอพเพื่อส่งใบเสนอราคา！"),
         "pleaseWaitForComing":
             MessageLookupByLibrary.simpleMessage("โปรดติดตาม"),
         "pleaseWaitOfferCheck": MessageLookupByLibrary.simpleMessage(
@@ -685,8 +687,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("รายละเอียดคำสั่งซื้อ"),
         "quickSellProcess":
             MessageLookupByLibrary.simpleMessage("วิธีการขายที่รวดเร็วที่สุด"),
-        "quickSellProcessInfoFirst": MessageLookupByLibrary.simpleMessage(
-            "1.ผู้ซื้อโพสต์ข้อมูลการซื้อ "),
+        "quickSellProcessInfoFirst":
+            MessageLookupByLibrary.simpleMessage("1.ผู้ซื้อโพสต์ข้อมูลการซื้อ"),
         "quickSellProcessInfoFourth": MessageLookupByLibrary.simpleMessage(
             "4 ผู้ซื้อตอบใบเสนอราคาเรียบร้อย，ไอเท็มถึงช่องเก็บของของผู้ซื้อ，CS2GOจ่ายเงินให้ผู้ขาย， การซื้อขายเสร็จสมบูรณ์"),
         "quickSellProcessInfoSecond": MessageLookupByLibrary.simpleMessage(

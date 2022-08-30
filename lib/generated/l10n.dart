@@ -190,10 +190,10 @@ class S {
     );
   }
 
-  /// `组件en`
+  /// `component`
   String get tabBarItemDemo {
     return Intl.message(
-      '组件en',
+      'component',
       name: 'tabBarItemDemo',
       desc: '',
       args: [],
@@ -250,10 +250,10 @@ class S {
     );
   }
 
-  /// `English`
+  /// `Chinese, Simplified`
   String get languageCurrent {
     return Intl.message(
-      'English',
+      'Chinese, Simplified',
       name: 'languageCurrent',
       desc: '',
       args: [],
@@ -630,260 +630,260 @@ class S {
     );
   }
 
-  /// `件在售en`
+  /// `Current selling number`
   String get currentSellingNum {
     return Intl.message(
-      '件在售en',
+      'Current selling number',
       name: 'currentSellingNum',
       desc: '',
       args: [],
     );
   }
 
-  /// `设置en`
+  /// `Setting`
   String get setting {
     return Intl.message(
-      '设置en',
+      'Setting',
       name: 'setting',
       desc: '',
       args: [],
     );
   }
 
-  /// `账号设置en`
+  /// `Account setting`
   String get settingAccount {
     return Intl.message(
-      '账号设置en',
+      'Account setting',
       name: 'settingAccount',
       desc: '',
       args: [],
     );
   }
 
-  /// `语言en`
+  /// `Language`
   String get settingLanguage {
     return Intl.message(
-      '语言en',
+      'Language',
       name: 'settingLanguage',
       desc: '',
       args: [],
     );
   }
 
-  /// `消息推送en`
+  /// `Push notification`
   String get settingPush {
     return Intl.message(
-      '消息推送en',
+      'Push notification',
       name: 'settingPush',
       desc: '',
       args: [],
     );
   }
 
-  /// `关于en`
+  /// `About`
   String get settingAbout {
     return Intl.message(
-      '关于en',
+      'About',
       name: 'settingAbout',
       desc: '',
       args: [],
     );
   }
 
-  /// `退出登录en`
+  /// `Logout`
   String get logOut {
     return Intl.message(
-      '退出登录en',
+      'Logout',
       name: 'logOut',
       desc: '',
       args: [],
     );
   }
 
-  /// `确定登出吗?en`
+  /// `Sure to log out?`
   String get sureLogOut {
     return Intl.message(
-      '确定登出吗?en',
+      'Sure to log out?',
       name: 'sureLogOut',
       desc: '',
       args: [],
     );
   }
 
-  /// `退出失败en`
+  /// `Logout failure`
   String get logOutError {
     return Intl.message(
-      '退出失败en',
+      'Logout failure',
       name: 'logOutError',
       desc: '',
       args: [],
     );
   }
 
-  /// `头像en`
+  /// `Profile`
   String get avatar {
     return Intl.message(
-      '头像en',
+      'Profile',
       name: 'avatar',
       desc: '',
       args: [],
     );
   }
 
-  /// `昵称en`
+  /// `Nick name`
   String get nickName {
     return Intl.message(
-      '昵称en',
+      'Nick name',
       name: 'nickName',
       desc: '',
       args: [],
     );
   }
 
-  /// `手机号en`
+  /// `Phone number`
   String get phoneNumber {
     return Intl.message(
-      '手机号en',
+      'Phone number',
       name: 'phoneNumber',
       desc: '',
       args: [],
     );
   }
 
-  /// `绑定手机号en`
+  /// `Binding phone number`
   String get bindPhoneNumber {
     return Intl.message(
-      '绑定手机号en',
+      'Binding phone number',
       name: 'bindPhoneNumber',
       desc: '',
       args: [],
     );
   }
 
-  /// `绑定手机号成功en`
+  /// `The phone number is successfully bound.`
   String get bindPhoneNumberSuc {
     return Intl.message(
-      '绑定手机号成功en',
+      'The phone number is successfully bound.',
       name: 'bindPhoneNumberSuc',
       desc: '',
       args: [],
     );
   }
 
-  /// `绑定手机号失败en`
+  /// `Failed to bind the phone number`
   String get bindPhoneNumberError {
     return Intl.message(
-      '绑定手机号失败en',
+      'Failed to bind the phone number',
       name: 'bindPhoneNumberError',
       desc: '',
       args: [],
     );
   }
 
-  /// `交易通知en`
+  /// `transaction notification`
   String get noticeTransaction {
     return Intl.message(
-      '交易通知en',
+      'transaction notification',
       name: 'noticeTransaction',
       desc: '',
       args: [],
     );
   }
 
-  /// `系统通知en`
+  /// `System notification`
   String get noticeSystem {
     return Intl.message(
-      '系统通知en',
+      'System notification',
       name: 'noticeSystem',
       desc: '',
       args: [],
     );
   }
 
-  /// `全部已读en`
+  /// `All have been read`
   String get allHadRead {
     return Intl.message(
-      '全部已读en',
+      'All have been read',
       name: 'allHadRead',
       desc: '',
       args: [],
     );
   }
 
-  /// `关注en`
+  /// `Follow`
   String get follow {
     return Intl.message(
-      '关注en',
+      'Follow',
       name: 'follow',
       desc: '',
       args: [],
     );
   }
 
-  /// `已关注en`
+  /// `Followed`
   String get hadFollow {
     return Intl.message(
-      '已关注en',
+      'Followed',
       name: 'hadFollow',
       desc: '',
       args: [],
     );
   }
 
-  /// `卖家信息en`
+  /// `The seller information`
   String get sellerMsg {
     return Intl.message(
-      '卖家信息en',
+      'The seller information',
       name: 'sellerMsg',
       desc: '',
       args: [],
     );
   }
 
-  /// `外观en`
+  /// `Appearane`
   String get appearance {
     return Intl.message(
-      '外观en',
+      'Appearane',
       name: 'appearance',
       desc: '',
       args: [],
     );
   }
 
-  /// `图案模板：{code}`
+  /// `Design templates：{code}`
   String webPaintSeed(Object code) {
     return Intl.message(
-      '图案模板：$code',
+      'Design templates：$code',
       name: 'webPaintSeed',
       desc: '',
       args: [code],
     );
   }
 
-  /// `皮肤编号：{code}`
+  /// `Skin number：{code}`
   String webSkinNumber(Object code) {
     return Intl.message(
-      '皮肤编号：$code',
+      'Skin number：$code',
       name: 'webSkinNumber',
       desc: '',
       args: [code],
     );
   }
 
-  /// `印花en`
+  /// `Stickers`
   String get stickers {
     return Intl.message(
-      '印花en',
+      'Stickers',
       name: 'stickers',
       desc: '',
       args: [],
     );
   }
 
-  /// `印花磨损en`
+  /// `Stickers abrasion`
   String get stickersAbrasion {
     return Intl.message(
-      '印花磨损en',
+      'Stickers abrasion',
       name: 'stickersAbrasion',
       desc: '',
       args: [],
@@ -900,550 +900,550 @@ class S {
     );
   }
 
-  /// `共售出en`
+  /// `Total sell`
   String get totalSell {
     return Intl.message(
-      '共售出en',
+      'Total sell',
       name: 'totalSell',
       desc: '',
       args: [],
     );
   }
 
-  /// `7天发货成功率en`
+  /// `7 days delivery success rate`
   String get sevenSendSucRate {
     return Intl.message(
-      '7天发货成功率en',
+      '7 days delivery success rate',
       name: 'sevenSendSucRate',
       desc: '',
       args: [],
     );
   }
 
-  /// `7天平均发货时间en`
+  /// `7 days average delivery time`
   String get sevenSendTime {
     return Intl.message(
-      '7天平均发货时间en',
+      '7 days average delivery time',
       name: 'sevenSendTime',
       desc: '',
       args: [],
     );
   }
 
-  /// `30天发货成功率en`
+  /// `30 days delivery success rate`
   String get thirtySendSucRate {
     return Intl.message(
-      '30天发货成功率en',
+      '30 days delivery success rate',
       name: 'thirtySendSucRate',
       desc: '',
       args: [],
     );
   }
 
-  /// `30天平均发货时间en`
+  /// `30 days average delivery time`
   String get thirtySendTime {
     return Intl.message(
-      '30天平均发货时间en',
+      '30 days average delivery time',
       name: 'thirtySendTime',
       desc: '',
       args: [],
     );
   }
 
-  /// `请求失败，请稍后重试en`
+  /// `The request failed. Please try again later`
   String get loadErrorTryAgainLater {
     return Intl.message(
-      '请求失败，请稍后重试en',
+      'The request failed. Please try again later',
       name: 'loadErrorTryAgainLater',
       desc: '',
       args: [],
     );
   }
 
-  /// `名称标签en`
+  /// `Name tags`
   String get nameTags {
     return Intl.message(
-      '名称标签en',
+      'Name tags',
       name: 'nameTags',
       desc: '',
       args: [],
     );
   }
 
-  /// `饰品详情en`
+  /// `Items details`
   String get goodsDetail {
     return Intl.message(
-      '饰品详情en',
+      'Items details',
       name: 'goodsDetail',
       desc: '',
       args: [],
     );
   }
 
-  /// `无效饰品en`
+  /// `Invalid items`
   String get invalidGoods {
     return Intl.message(
-      '无效饰品en',
+      'Invalid items',
       name: 'invalidGoods',
       desc: '',
       args: [],
     );
   }
 
-  /// `购买记录en`
+  /// `Buy list`
   String get orderBuyLog {
     return Intl.message(
-      '购买记录en',
+      'Buy list',
       name: 'orderBuyLog',
       desc: '',
       args: [],
     );
   }
 
-  /// `请输入饰品名称en`
+  /// `Please enter items name`
   String get hintsSearchAccessory {
     return Intl.message(
-      '请输入饰品名称en',
+      'Please enter items name',
       name: 'hintsSearchAccessory',
       desc: '',
       args: [],
     );
   }
 
-  /// `全部en`
+  /// `All`
   String get all {
     return Intl.message(
-      '全部en',
+      'All',
       name: 'all',
       desc: '',
       args: [],
     );
   }
 
-  /// `购买成功en`
+  /// `Buy successfully`
   String get buySuc {
     return Intl.message(
-      '购买成功en',
+      'Buy successfully',
       name: 'buySuc',
       desc: '',
       args: [],
     );
   }
 
-  /// `购买失败en`
+  /// `Buy  failure`
   String get buyError {
     return Intl.message(
-      '购买失败en',
+      'Buy  failure',
       name: 'buyError',
       desc: '',
       args: [],
     );
   }
 
-  /// `出售成功en`
+  /// `Sell successfully`
   String get sellSuc {
     return Intl.message(
-      '出售成功en',
+      'Sell successfully',
       name: 'sellSuc',
       desc: '',
       args: [],
     );
   }
 
-  /// `出售失败en`
+  /// `Sell failure`
   String get sellError {
     return Intl.message(
-      '出售失败en',
+      'Sell failure',
       name: 'sellError',
       desc: '',
       args: [],
     );
   }
 
-  /// `求购成功en`
+  /// `purchase successfully`
   String get wantSuc {
     return Intl.message(
-      '求购成功en',
+      'purchase successfully',
       name: 'wantSuc',
       desc: '',
       args: [],
     );
   }
 
-  /// `求购失败en`
+  /// `purchase failure`
   String get wantError {
     return Intl.message(
-      '求购失败en',
+      'purchase failure',
       name: 'wantError',
       desc: '',
       args: [],
     );
   }
 
-  /// `供应成功en`
+  /// `Supply successfully`
   String get supplySuc {
     return Intl.message(
-      '供应成功en',
+      'Supply successfully',
       name: 'supplySuc',
       desc: '',
       args: [],
     );
   }
 
-  /// `供应失败en`
+  /// `Supply failure`
   String get supplyError {
     return Intl.message(
-      '供应失败en',
+      'Supply failure',
       name: 'supplyError',
       desc: '',
       args: [],
     );
   }
 
-  /// `等待支付en`
+  /// `waiting for pay`
   String get waitPay {
     return Intl.message(
-      '等待支付en',
+      'waiting for pay',
       name: 'waitPay',
       desc: '',
       args: [],
     );
   }
 
-  /// `等待报价en`
+  /// `Waiting for the offer`
   String get waitOffer {
     return Intl.message(
-      '等待报价en',
+      'Waiting for the offer',
       name: 'waitOffer',
       desc: '',
       args: [],
     );
   }
 
-  /// `等待发货en`
+  /// `waiting for delivery`
   String get waitSend {
     return Intl.message(
-      '等待发货en',
+      'waiting for delivery',
       name: 'waitSend',
       desc: '',
       args: [],
     );
   }
 
-  /// `等待收货en`
+  /// `Waiting for receive it`
   String get waitReceive {
     return Intl.message(
-      '等待收货en',
+      'Waiting for receive it',
       name: 'waitReceive',
       desc: '',
       args: [],
     );
   }
 
-  /// `等待卖家发货en`
+  /// `Waiting for the seller to deliver`
   String get waitSellerSend {
     return Intl.message(
-      '等待卖家发货en',
+      'Waiting for the seller to deliver',
       name: 'waitSellerSend',
       desc: '',
       args: [],
     );
   }
 
-  /// `交易暂挂中，请耐心等待en`
+  /// `Trading is pending, please be patient`
   String get transactionSuspendWait {
     return Intl.message(
-      '交易暂挂中，请耐心等待en',
+      'Trading is pending, please be patient',
       name: 'transactionSuspendWait',
       desc: '',
       args: [],
     );
   }
 
-  /// `购买订单en`
+  /// `Buy order`
   String get buyOrder {
     return Intl.message(
-      '购买订单en',
+      'Buy order',
       name: 'buyOrder',
       desc: '',
       args: [],
     );
   }
 
-  /// `出售订单en`
+  /// `Sell order`
   String get sellOrder {
     return Intl.message(
-      '出售订单en',
+      'Sell order',
       name: 'sellOrder',
       desc: '',
       args: [],
     );
   }
 
-  /// `求购订单en`
+  /// `Want order`
   String get wantOrder {
     return Intl.message(
-      '求购订单en',
+      'Want order',
       name: 'wantOrder',
       desc: '',
       args: [],
     );
   }
 
-  /// `供应订单en`
+  /// `Supply order`
   String get supplyOrder {
     return Intl.message(
-      '供应订单en',
+      'Supply order',
       name: 'supplyOrder',
       desc: '',
       args: [],
     );
   }
 
-  /// `未知订单类型en`
+  /// `Unknown order type`
   String get unknownOrderType {
     return Intl.message(
-      '未知订单类型en',
+      'Unknown order type',
       name: 'unknownOrderType',
       desc: '',
       args: [],
     );
   }
 
-  /// `余额支付en`
+  /// `BalancePay`
   String get balancePay {
     return Intl.message(
-      '余额支付en',
+      'BalancePay',
       name: 'balancePay',
       desc: '',
       args: [],
     );
   }
 
-  /// `支付宝支付en`
+  /// `AliPay`
   String get aliPay {
     return Intl.message(
-      '支付宝支付en',
+      'AliPay',
       name: 'aliPay',
       desc: '',
       args: [],
     );
   }
 
-  /// `微信支付en`
+  /// `WechatPay`
   String get wechatPay {
     return Intl.message(
-      '微信支付en',
+      'WechatPay',
       name: 'wechatPay',
       desc: '',
       args: [],
     );
   }
 
-  /// `未知方式en`
+  /// `Unknown way`
   String get unknownWay {
     return Intl.message(
-      '未知方式en',
+      'Unknown way',
       name: 'unknownWay',
       desc: '',
       args: [],
     );
   }
 
-  /// `继续支付en`
+  /// `continue to pay`
   String get continuePay {
     return Intl.message(
-      '继续支付en',
+      'continue to pay',
       name: 'continuePay',
       desc: '',
       args: [],
     );
   }
 
-  /// `等待买家支付en`
+  /// `wait buyer to pay`
   String get waitBuyerPay {
     return Intl.message(
-      '等待买家支付en',
+      'wait buyer to pay',
       name: 'waitBuyerPay',
       desc: '',
       args: [],
     );
   }
 
-  /// `等待您报价en`
+  /// `waiting for your offer`
   String get waitYourOffer {
     return Intl.message(
-      '等待您报价en',
+      'waiting for your offer',
       name: 'waitYourOffer',
       desc: '',
       args: [],
     );
   }
 
-  /// `立即发送报价en`
+  /// `send the offer immediately`
   String get immediatelySendOffer {
     return Intl.message(
-      '立即发送报价en',
+      'send the offer immediately',
       name: 'immediatelySendOffer',
       desc: '',
       args: [],
     );
   }
 
-  /// `等待买家报价en`
+  /// `wait the buyer's offer`
   String get waitBuyerOffer {
     return Intl.message(
-      '等待买家报价en',
+      'wait the buyer\'s offer',
       name: 'waitBuyerOffer',
       desc: '',
       args: [],
     );
   }
 
-  /// `等待您确认报价en`
+  /// `waiting for you to confirm the offer`
   String get waitYouConfirmOffer {
     return Intl.message(
-      '等待您确认报价en',
+      'waiting for you to confirm the offer',
       name: 'waitYouConfirmOffer',
       desc: '',
       args: [],
     );
   }
 
-  /// `等待您发货en`
+  /// `waiting for you to send it`
   String get waitYourSend {
     return Intl.message(
-      '等待您发货en',
+      'waiting for you to send it',
       name: 'waitYourSend',
       desc: '',
       args: [],
     );
   }
 
-  /// `等待您收货en`
+  /// `waiting for you to receive it`
   String get waitYourReceive {
     return Intl.message(
-      '等待您收货en',
+      'waiting for you to receive it',
       name: 'waitYourReceive',
       desc: '',
       args: [],
     );
   }
 
-  /// `立即收货en`
+  /// `Immediately receive it.`
   String get immediatelyReceive {
     return Intl.message(
-      '立即收货en',
+      'Immediately receive it.',
       name: 'immediatelyReceive',
       desc: '',
       args: [],
     );
   }
 
-  /// `前往Steam发货en`
+  /// `Go to Steam for delivery`
   String get turnToSteamSend {
     return Intl.message(
-      '前往Steam发货en',
+      'Go to Steam for delivery',
       name: 'turnToSteamSend',
       desc: '',
       args: [],
     );
   }
 
-  /// `等待买家收货en`
+  /// `Waiting for the buyer to receive`
   String get waitBuyerReceive {
     return Intl.message(
-      '等待买家收货en',
+      'Waiting for the buyer to receive',
       name: 'waitBuyerReceive',
       desc: '',
       args: [],
     );
   }
 
-  /// `前往令牌确认en`
+  /// `Go to token confirmation`
   String get turnToConfirm {
     return Intl.message(
-      '前往令牌确认en',
+      'Go to token confirmation',
       name: 'turnToConfirm',
       desc: '',
       args: [],
     );
   }
 
-  /// `订单详情en`
+  /// `Order detail`
   String get orderDetail {
     return Intl.message(
-      '订单详情en',
+      'Order detail',
       name: 'orderDetail',
       desc: '',
       args: [],
     );
   }
 
-  /// `买家en`
+  /// `buyer`
   String get buyer {
     return Intl.message(
-      '买家en',
+      'buyer',
       name: 'buyer',
       desc: '',
       args: [],
     );
   }
 
-  /// `卖家en`
+  /// `Seller`
   String get seller {
     return Intl.message(
-      '卖家en',
+      'Seller',
       name: 'seller',
       desc: '',
       args: [],
     );
   }
 
-  /// `买家加入Steam：en`
+  /// `Buyer join Steam：en`
   String get buyerJoinSteam {
     return Intl.message(
-      '买家加入Steam：en',
+      'Buyer join Steam：en',
       name: 'buyerJoinSteam',
       desc: '',
       args: [],
     );
   }
 
-  /// `卖家加入Steam：en`
+  /// `Seller join Steam：en`
   String get sellerJoinSteam {
     return Intl.message(
-      '卖家加入Steam：en',
+      'Seller join Steam：en',
       name: 'sellerJoinSteam',
       desc: '',
       args: [],
     );
   }
 
-  /// `缺少买卖方时间en`
+  /// `Lack of buyer and seller time`
   String get lackBuyerAndSellerTime {
     return Intl.message(
-      '缺少买卖方时间en',
+      'Lack of buyer and seller time',
       name: 'lackBuyerAndSellerTime',
       desc: '',
       args: [],
     );
   }
 
-  /// `过期时间en`
+  /// `Expires time`
   String get expiresTime {
     return Intl.message(
-      '过期时间en',
+      'Expires time',
       name: 'expiresTime',
       desc: '',
       args: [],
     );
   }
 
-  /// `未知错误en`
+  /// `Unknown error`
   String get unknownError {
     return Intl.message(
-      '未知错误en',
+      'Unknown error',
       name: 'unknownError',
       desc: '',
       args: [],
@@ -1470,200 +1470,200 @@ class S {
     );
   }
 
-  /// `确定en`
+  /// `confirm`
   String get commonBtnTitleConfirm {
     return Intl.message(
-      '确定en',
+      'confirm',
       name: 'commonBtnTitleConfirm',
       desc: '',
       args: [],
     );
   }
 
-  /// `重置en`
+  /// `Reset`
   String get commonBtnTitleReset {
     return Intl.message(
-      '重置en',
+      'Reset',
       name: 'commonBtnTitleReset',
       desc: '',
       args: [],
     );
   }
 
-  /// `请输入模板编号0-1000en`
+  /// `Please enter template number 0-1000`
   String get hintTextInputTemplateNumber {
     return Intl.message(
-      '请输入模板编号0-1000en',
+      'Please enter template number 0-1000',
       name: 'hintTextInputTemplateNumber',
       desc: '',
       args: [],
     );
   }
 
-  /// `最低价en`
+  /// `The min price`
   String get hintTextInputMinPrice {
     return Intl.message(
-      '最低价en',
+      'The min price',
       name: 'hintTextInputMinPrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `最高价en`
+  /// `The max price`
   String get hintTextInputMaxPrice {
     return Intl.message(
-      '最高价en',
+      'The max price',
       name: 'hintTextInputMaxPrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `请输入价格en`
+  /// `Please input price`
   String get hintTextInputPrice {
     return Intl.message(
-      '请输入价格en',
+      'Please input price',
       name: 'hintTextInputPrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `页面初始化错误en`
+  /// `Page initialization error`
   String get pageInitError {
     return Intl.message(
-      '页面初始化错误en',
+      'Page initialization error',
       name: 'pageInitError',
       desc: '',
       args: [],
     );
   }
 
-  /// `饰品交易en`
+  /// `Trade items`
   String get ornamentsTransaction {
     return Intl.message(
-      '饰品交易en',
+      'Trade items',
       name: 'ornamentsTransaction',
       desc: '',
       args: [],
     );
   }
 
-  /// `订单类型en`
+  /// `Order type`
   String get orderType {
     return Intl.message(
-      '订单类型en',
+      'Order type',
       name: 'orderType',
       desc: '',
       args: [],
     );
   }
 
-  /// `订单编号en`
+  /// `Order number`
   String get orderNumber {
     return Intl.message(
-      '订单编号en',
+      'Order number',
       name: 'orderNumber',
       desc: '',
       args: [],
     );
   }
 
-  /// `订单时间en`
+  /// `Order time`
   String get orderTime {
     return Intl.message(
-      '订单时间en',
+      'Order time',
       name: 'orderTime',
       desc: '',
       args: [],
     );
   }
 
-  /// `复制en`
+  /// `Copy`
   String get copy {
     return Intl.message(
-      '复制en',
+      'Copy',
       name: 'copy',
       desc: '',
       args: [],
     );
   }
 
-  /// `复制成功en`
+  /// `Copy successfully`
   String get copySuc {
     return Intl.message(
-      '复制成功en',
+      'Copy successfully',
       name: 'copySuc',
       desc: '',
       args: [],
     );
   }
 
-  /// `复制失败en`
+  /// `Copy failed`
   String get copyFail {
     return Intl.message(
-      '复制失败en',
+      'Copy failed',
       name: 'copyFail',
       desc: '',
       args: [],
     );
   }
 
-  /// `购买价格en`
+  /// `Purchase price`
   String get buyPrice {
     return Intl.message(
-      '购买价格en',
+      'Purchase price',
       name: 'buyPrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `实际收入en`
+  /// `Real income`
   String get realIncome {
     return Intl.message(
-      '实际收入en',
+      'Real income',
       name: 'realIncome',
       desc: '',
       args: [],
     );
   }
 
-  /// `支付方式en`
+  /// `Method of payment`
   String get payType {
     return Intl.message(
-      '支付方式en',
+      'Method of payment',
       name: 'payType',
       desc: '',
       args: [],
     );
   }
 
-  /// `交易成功en`
+  /// `Trade successfully`
   String get tradeSuc {
     return Intl.message(
-      '交易成功en',
+      'Trade successfully',
       name: 'tradeSuc',
       desc: '',
       args: [],
     );
   }
 
-  /// `交易结束en`
+  /// `Trade end`
   String get tradeEnd {
     return Intl.message(
-      '交易结束en',
+      'Trade end',
       name: 'tradeEnd',
       desc: '',
       args: [],
     );
   }
 
-  /// `求购价格en`
+  /// `Want price`
   String get wantPrice {
     return Intl.message(
-      '求购价格en',
+      'Want price',
       name: 'wantPrice',
       desc: '',
       args: [],
@@ -1800,930 +1800,930 @@ class S {
     );
   }
 
-  /// `饰品目录en`
+  /// `List of items`
   String get ornamentsCatalogue {
     return Intl.message(
-      '饰品目录en',
+      'List of items',
       name: 'ornamentsCatalogue',
       desc: '',
       args: [],
     );
   }
 
-  /// `热门推荐en`
+  /// `Hot recommend`
   String get hotRecommend {
     return Intl.message(
-      '热门推荐en',
+      'Hot recommend',
       name: 'hotRecommend',
       desc: '',
       args: [],
     );
   }
 
-  /// `发现好饰品en`
+  /// `Find the hot items`
   String get hotRecommendTitle {
     return Intl.message(
-      '发现好饰品en',
+      'Find the hot items',
       name: 'hotRecommendTitle',
       desc: '',
       args: [],
     );
   }
 
-  /// `精选饰品en`
+  /// `Selection of items`
   String get carefullyOrnaments {
     return Intl.message(
-      '精选饰品en',
+      'Selection of items',
       name: 'carefullyOrnaments',
       desc: '',
       args: [],
     );
   }
 
-  /// `饰品筛选en`
+  /// `Item screening`
   String get carefullyOrnamentsTitle {
     return Intl.message(
-      '饰品筛选en',
+      'Item screening',
       name: 'carefullyOrnamentsTitle',
       desc: '',
       args: [],
     );
   }
 
-  /// `更多en`
+  /// `More`
   String get more {
     return Intl.message(
-      '更多en',
+      'More',
       name: 'more',
       desc: '',
       args: [],
     );
   }
 
-  /// `参考价：en`
+  /// `Reference price`
   String get referencePrice {
     return Intl.message(
-      '参考价：en',
+      'Reference price',
       name: 'referencePrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `当前在售en`
+  /// `current selling`
   String get currentSelling {
     return Intl.message(
-      '当前在售en',
+      'current selling',
       name: 'currentSelling',
       desc: '',
       args: [],
     );
   }
 
-  /// `当前求购en`
+  /// `current Wanting`
   String get currentWanting {
     return Intl.message(
-      '当前求购en',
+      'current Wanting',
       name: 'currentWanting',
       desc: '',
       args: [],
     );
   }
 
-  /// `我要求购en`
+  /// `I want to buy`
   String get wantToBuy {
     return Intl.message(
-      '我要求购en',
+      'I want to buy',
       name: 'wantToBuy',
       desc: '',
       args: [],
     );
   }
 
-  /// `历史走势en`
+  /// `Historical trend`
   String get commonBtnTitleHistoricalTrend {
     return Intl.message(
-      '历史走势en',
+      'Historical trend',
       name: 'commonBtnTitleHistoricalTrend',
       desc: '',
       args: [],
     );
   }
 
-  /// `成交历史en`
+  /// `Deal history`
   String get commonBtnTitleDealHistory {
     return Intl.message(
-      '成交历史en',
+      'Deal history',
       name: 'commonBtnTitleDealHistory',
       desc: '',
       args: [],
     );
   }
 
-  /// `改价en`
+  /// `Change the price`
   String get commonBtnTitleChangePrice {
     return Intl.message(
-      '改价en',
+      'Change the price',
       name: 'commonBtnTitleChangePrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `供应en`
+  /// `Supply`
   String get commonBtnTitleSupply {
     return Intl.message(
-      '供应en',
+      'Supply',
       name: 'commonBtnTitleSupply',
       desc: '',
       args: [],
     );
   }
 
-  /// `终止en`
+  /// `Termination`
   String get commonBtnTitleTermination {
     return Intl.message(
-      '终止en',
+      'Termination',
       name: 'commonBtnTitleTermination',
       desc: '',
       args: [],
     );
   }
 
-  /// `终止求购en`
+  /// `Termination of wants`
   String get terminationWant {
     return Intl.message(
-      '终止求购en',
+      'Termination of wants',
       name: 'terminationWant',
       desc: '',
       args: [],
     );
   }
 
-  /// `预计解冻余额：en`
+  /// `Estimated unfrozen balance:`
   String get estimatedUnfreezingBalance {
     return Intl.message(
-      '预计解冻余额：en',
+      'Estimated unfrozen balance:',
       name: 'estimatedUnfreezingBalance',
       desc: '',
       args: [],
     );
   }
 
-  /// `确认终止en`
+  /// `Confirm temination`
   String get confirmTermination {
     return Intl.message(
-      '确认终止en',
+      'Confirm temination',
       name: 'confirmTermination',
       desc: '',
       args: [],
     );
   }
 
-  /// `求购已终止，余额已解冻en`
+  /// `The offer has been terminated and the balance unfrozen.`
   String get wantHadEndBalanceHadThaw {
     return Intl.message(
-      '求购已终止，余额已解冻en',
+      'The offer has been terminated and the balance unfrozen.',
       name: 'wantHadEndBalanceHadThaw',
       desc: '',
       args: [],
     );
   }
 
-  /// `当前饰品求购有订单在进行中，无法终止。请在订单完成后再终止求购。en`
+  /// `The current item purchase order is in progress and cannot be terminated. Please hold off until the order is completed.`
   String get hadWantingNoNewWanting {
     return Intl.message(
-      '当前饰品求购有订单在进行中，无法终止。请在订单完成后再终止求购。en',
+      'The current item purchase order is in progress and cannot be terminated. Please hold off until the order is completed.',
       name: 'hadWantingNoNewWanting',
       desc: '',
       args: [],
     );
   }
 
-  /// `查看求购en`
+  /// `check wants to buy`
   String get lookWant {
     return Intl.message(
-      '查看求购en',
+      'check wants to buy',
       name: 'lookWant',
       desc: '',
       args: [],
     );
   }
 
-  /// `返回en`
+  /// `return`
   String get commonBtnTitleBack {
     return Intl.message(
-      '返回en',
+      'return',
       name: 'commonBtnTitleBack',
       desc: '',
       args: [],
     );
   }
 
-  /// `总求购{param1}件，已完成{param2}件，是否终止订单en`
+  /// `Total purchase {param1} pieces, completed {param2} pieces, terminate order or not?`
   String endWantingToolTips(Object param1, Object param2) {
     return Intl.message(
-      '总求购$param1件，已完成$param2件，是否终止订单en',
+      'Total purchase $param1 pieces, completed $param2 pieces, terminate order or not?',
       name: 'endWantingToolTips',
       desc: '',
       args: [param1, param2],
     );
   }
 
-  /// `当前最高en`
+  /// `Current highest`
   String get currentHighest {
     return Intl.message(
-      '当前最高en',
+      'Current highest',
       name: 'currentHighest',
       desc: '',
       args: [],
     );
   }
 
-  /// `求购供应en`
+  /// `Wants supply`
   String get wantSupply {
     return Intl.message(
-      '求购供应en',
+      'Wants supply',
       name: 'wantSupply',
       desc: '',
       args: [],
     );
   }
 
-  /// `我的库存en`
+  /// `My inventory`
   String get myInventory {
     return Intl.message(
-      '我的库存en',
+      'My inventory',
       name: 'myInventory',
       desc: '',
       args: [],
     );
   }
 
-  /// `供应，发起报价en`
+  /// `Supply, send offer`
   String get supplyAndSendOffer {
     return Intl.message(
-      '供应，发起报价en',
+      'Supply, send offer',
       name: 'supplyAndSendOffer',
       desc: '',
       args: [],
     );
   }
 
-  /// `数量en`
+  /// `Number`
   String get number {
     return Intl.message(
-      '数量en',
+      'Number',
       name: 'number',
       desc: '',
       args: [],
     );
   }
 
-  /// `手续费en`
+  /// `Service charge`
   String get serviceCharge {
     return Intl.message(
-      '手续费en',
+      'Service charge',
       name: 'serviceCharge',
       desc: '',
       args: [],
     );
   }
 
-  /// `确认供应en`
+  /// `Confirm supply`
   String get confirmProvide {
     return Intl.message(
-      '确认供应en',
+      'Confirm supply',
       name: 'confirmProvide',
       desc: '',
       args: [],
     );
   }
 
-  /// `请前往出售记录查看订单失败原因。en`
+  /// `Please go to the Sale Record to find out why the order failed.`
   String get toSellOrderLookFailReason {
     return Intl.message(
-      '请前往出售记录查看订单失败原因。en',
+      'Please go to the Sale Record to find out why the order failed.',
       name: 'toSellOrderLookFailReason',
       desc: '',
       args: [],
     );
   }
 
-  /// `查看订单en`
+  /// `To check the order`
   String get lookOrder {
     return Intl.message(
-      '查看订单en',
+      'To check the order',
       name: 'lookOrder',
       desc: '',
       args: [],
     );
   }
 
-  /// `前往Steam令牌确认en`
+  /// `Go to the Steam token to confirm`
   String get toSteamConfirm {
     return Intl.message(
-      '前往Steam令牌确认en',
+      'Go to the Steam token to confirm',
       name: 'toSteamConfirm',
       desc: '',
       args: [],
     );
   }
 
-  /// `报价发送成功，需要您30分钟内前往steam令牌确认，否则取消您的供应权限。en`
+  /// `Offer sent successfully, you need to go to the Steam token within 30 minutes to confirm, otherwise your supply rights will be cancelled.`
   String get sendSucAndThirtyMinutesToConfirm {
     return Intl.message(
-      '报价发送成功，需要您30分钟内前往steam令牌确认，否则取消您的供应权限。en',
+      'Offer sent successfully, you need to go to the Steam token within 30 minutes to confirm, otherwise your supply rights will be cancelled.',
       name: 'sendSucAndThirtyMinutesToConfirm',
       desc: '',
       args: [],
     );
   }
 
-  /// `注意核对买家Steam信息，确认后，请等待买家接受报价en`
+  /// `Pay attention to check the buyer's Steam information, after confirmation, please wait for the buyer to accept the offer`
   String get checkBuyerMsgAndWaitBuyerReceive {
     return Intl.message(
-      '注意核对买家Steam信息，确认后，请等待买家接受报价en',
+      'Pay attention to check the buyer\'s Steam information, after confirmation, please wait for the buyer to accept the offer',
       name: 'checkBuyerMsgAndWaitBuyerReceive',
       desc: '',
       args: [],
     );
   }
 
-  /// `对方加入Steam日期：en`
+  /// `Date of joining Steam:`
   String get otherPartyJoinSteamTime {
     return Intl.message(
-      '对方加入Steam日期：en',
+      'Date of joining Steam:',
       name: 'otherPartyJoinSteamTime',
       desc: '',
       args: [],
     );
   }
 
-  /// `最近en`
+  /// `Recently`
   String get recently {
     return Intl.message(
-      '最近en',
+      'Recently',
       name: 'recently',
       desc: '',
       args: [],
     );
   }
 
-  /// `天en`
+  /// `Day`
   String get day {
     return Intl.message(
-      '天en',
+      'Day',
       name: 'day',
       desc: '',
       args: [],
     );
   }
 
-  /// `最低价格en`
+  /// `The min price`
   String get minPrice {
     return Intl.message(
-      '最低价格en',
+      'The min price',
       name: 'minPrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `最高价格en`
+  /// `The max price`
   String get maxPrice {
     return Intl.message(
-      '最高价格en',
+      'The max price',
       name: 'maxPrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `求购单价en`
+  /// `purchase unit price`
   String get wantUnitPrice {
     return Intl.message(
-      '求购单价en',
+      'purchase unit price',
       name: 'wantUnitPrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `求购数量en`
+  /// `purchase number`
   String get wantNum {
     return Intl.message(
-      '求购数量en',
+      'purchase number',
       name: 'wantNum',
       desc: '',
       args: [],
     );
   }
 
-  /// `求购须知en`
+  /// `Purchase instructions`
   String get wantInstructions {
     return Intl.message(
-      '求购须知en',
+      'Purchase instructions',
       name: 'wantInstructions',
       desc: '',
       args: [],
     );
   }
 
-  /// `1.卖家发起供应报价后，您（求购方）需要在{time}内接受报价，en`
+  /// `1. After the seller has initiated the supply offer, you (the purchaser) shall accept the offer within {time}.`
   String wantNoticeFirst(Object time) {
     return Intl.message(
-      '1.卖家发起供应报价后，您（求购方）需要在$time内接受报价，en',
+      '1. After the seller has initiated the supply offer, you (the purchaser) shall accept the offer within $time.',
       name: 'wantNoticeFirst',
       desc: '',
       args: [time],
     );
   }
 
-  /// `否则扣除2%求购金额给卖家作为补偿。en`
+  /// `Otherwise deduct 2% of the purchase amount to the seller as compensation.`
   String get wantNoticeFirstSuffix {
     return Intl.message(
-      '否则扣除2%求购金额给卖家作为补偿。en',
+      'Otherwise deduct 2% of the purchase amount to the seller as compensation.',
       name: 'wantNoticeFirstSuffix',
       desc: '',
       args: [],
     );
   }
 
-  /// `2.请不要修改和取消报价，将导致永久封禁求购功能。en`
+  /// `2. Please do not modify or cancel the offer, which will result in permanent blocking of the purchase function.`
   String get wantNoticeSecond {
     return Intl.message(
-      '2.请不要修改和取消报价，将导致永久封禁求购功能。en',
+      '2. Please do not modify or cancel the offer, which will result in permanent blocking of the purchase function.',
       name: 'wantNoticeSecond',
       desc: '',
       args: [],
     );
   }
 
-  /// `3.请合理使用求购功能，避免频繁发起和取消求购。en`
+  /// `3. Please use the purchase function reasonably and avoid frequent purchase initiation and cancellation`
   String get wantNoticeThird {
     return Intl.message(
-      '3.请合理使用求购功能，避免频繁发起和取消求购。en',
+      '3. Please use the purchase function reasonably and avoid frequent purchase initiation and cancellation',
       name: 'wantNoticeThird',
       desc: '',
       args: [],
     );
   }
 
-  /// `创建求购成功en`
+  /// `Create want to buy successfully`
   String get createWantResultToast {
     return Intl.message(
-      '创建求购成功en',
+      'Create want to buy successfully',
       name: 'createWantResultToast',
       desc: '',
       args: [],
     );
   }
 
-  /// `正在求购en`
+  /// `wanting`
   String get wanting {
     return Intl.message(
-      '正在求购en',
+      'wanting',
       name: 'wanting',
       desc: '',
       args: [],
     );
   }
 
-  /// `求购记录en`
+  /// `wants to buy list`
   String get wantRecords {
     return Intl.message(
-      '求购记录en',
+      'wants to buy list',
       name: 'wantRecords',
       desc: '',
       args: [],
     );
   }
 
-  /// `发起求购en`
+  /// `Launch a want to buy`
   String get wantLaunch {
     return Intl.message(
-      '发起求购en',
+      'Launch a want to buy',
       name: 'wantLaunch',
       desc: '',
       args: [],
     );
   }
 
-  /// `件饰品，冻结金额en`
+  /// `items, frozen amount`
   String get wantFrozenAmount {
     return Intl.message(
-      '件饰品，冻结金额en',
+      'items, frozen amount',
       name: 'wantFrozenAmount',
       desc: '',
       args: [],
     );
   }
 
-  /// `无效求购en`
+  /// `Invalid want to buy`
   String get invalidWant {
     return Intl.message(
-      '无效求购en',
+      'Invalid want to buy',
       name: 'invalidWant',
       desc: '',
       args: [],
     );
   }
 
-  /// `已退款 - 补偿供应方2%en`
+  /// `Refunded - 2% compensation to supplier`
   String get wantStopCompensateProvide {
     return Intl.message(
-      '已退款 - 补偿供应方2%en',
+      'Refunded - 2% compensation to supplier',
       name: 'wantStopCompensateProvide',
       desc: '',
       args: [],
     );
   }
 
-  /// `发货失败en`
+  /// `Delivery failure`
   String get sendError {
     return Intl.message(
-      '发货失败en',
+      'Delivery failure',
       name: 'sendError',
       desc: '',
       args: [],
     );
   }
 
-  /// `付款en`
+  /// `make a payment`
   String get payment {
     return Intl.message(
-      '付款en',
+      'make a payment',
       name: 'payment',
       desc: '',
       args: [],
     );
   }
 
-  /// `您支付成功后，请5分钟内发送Steam报价，卖家将在{time}内发货en`
+  /// `After payment successfully, please send Steam offer within 5 minutes, the seller will ship the items within {time}`
   String buyPaymentNotice(Object time) {
     return Intl.message(
-      '您支付成功后，请5分钟内发送Steam报价，卖家将在$time内发货en',
+      'After payment successfully, please send Steam offer within 5 minutes, the seller will ship the items within $time',
       name: 'buyPaymentNotice',
       desc: '',
       args: [time],
     );
   }
 
-  /// `包含不可提现余额en`
+  /// `Include non-withdrawal balance`
   String get includeNonWithdrawalBalance {
     return Intl.message(
-      '包含不可提现余额en',
+      'Include non-withdrawal balance',
       name: 'includeNonWithdrawalBalance',
       desc: '',
       args: [],
     );
   }
 
-  /// `支付en`
+  /// `Pay`
   String get pay {
     return Intl.message(
-      '支付en',
+      'Pay',
       name: 'pay',
       desc: '',
       args: [],
     );
   }
 
-  /// `支付成功en`
+  /// `Payment Successful`
   String get paymentSuccessful {
     return Intl.message(
-      '支付成功en',
+      'Payment Successful',
       name: 'paymentSuccessful',
       desc: '',
       args: [],
     );
   }
 
-  /// `向卖家发起报价，卖家接受报价后饰品直接到达你的Steam库存，无需再确认收货和取回。en`
+  /// `Make an offer to the seller, and once the seller accepts the offer, the item goes directly to your Steam inventory, with no need to confirm receipt and retrieval.`
   String get paySucSendOfferNotice {
     return Intl.message(
-      '向卖家发起报价，卖家接受报价后饰品直接到达你的Steam库存，无需再确认收货和取回。en',
+      'Make an offer to the seller, and once the seller accepts the offer, the item goes directly to your Steam inventory, with no need to confirm receipt and retrieval.',
       name: 'paySucSendOfferNotice',
       desc: '',
       args: [],
     );
   }
 
-  /// `发送报价en`
+  /// `Send offer`
   String get sendOffer {
     return Intl.message(
-      '发送报价en',
+      'Send offer',
       name: 'sendOffer',
       desc: '',
       args: [],
     );
   }
 
-  /// `报价发送成功en`
+  /// `Trade offer sent successfully`
   String get sendOfferSuc {
     return Intl.message(
-      '报价发送成功en',
+      'Trade offer sent successfully',
       name: 'sendOfferSuc',
       desc: '',
       args: [],
     );
   }
 
-  /// `请等待卖家回应报价，后续无需再确认。en`
+  /// `Please wait for the seller's response to the offer, and there is no need to confirm it later.`
   String get sendOfferSucNotice {
     return Intl.message(
-      '请等待卖家回应报价，后续无需再确认。en',
+      'Please wait for the seller\'s response to the offer, and there is no need to confirm it later.',
       name: 'sendOfferSucNotice',
       desc: '',
       args: [],
     );
   }
 
-  /// `关闭en`
+  /// `Close`
   String get close {
     return Intl.message(
-      '关闭en',
+      'Close',
       name: 'close',
       desc: '',
       args: [],
     );
   }
 
-  /// `确认报价en`
+  /// `Confirm offer`
   String get confirmOffer {
     return Intl.message(
-      '确认报价en',
+      'Confirm offer',
       name: 'confirmOffer',
       desc: '',
       args: [],
     );
   }
 
-  /// `其他en`
+  /// `Other`
   String get other {
     return Intl.message(
-      '其他en',
+      'Other',
       name: 'other',
       desc: '',
       args: [],
     );
   }
 
-  /// `确认求购en`
+  /// `Confirm to buy`
   String get confirmWant {
     return Intl.message(
-      '确认求购en',
+      'Confirm to buy',
       name: 'confirmWant',
       desc: '',
       args: [],
     );
   }
 
-  /// `发布求购成功en`
+  /// `Release for purchase successful`
   String get releaseWantSuc {
     return Intl.message(
-      '发布求购成功en',
+      'Release for purchase successful',
       name: 'releaseWantSuc',
       desc: '',
       args: [],
     );
   }
 
-  /// `最低售价en`
+  /// `the min sell price`
   String get minSellPrice {
     return Intl.message(
-      '最低售价en',
+      'the min sell price',
       name: 'minSellPrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `求购最高en`
+  /// `the max wants price`
   String get maxWantPrice {
     return Intl.message(
-      '求购最高en',
+      'the max wants price',
       name: 'maxWantPrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `饰品上架en`
+  /// `items on the shelves`
   String get goodsToTheShelves {
     return Intl.message(
-      '饰品上架en',
+      'items on the shelves',
       name: 'goodsToTheShelves',
       desc: '',
       args: [],
     );
   }
 
-  /// `上架en`
+  /// `On the shelves`
   String get toTheShelves {
     return Intl.message(
-      '上架en',
+      'On the shelves',
       name: 'toTheShelves',
       desc: '',
       args: [],
     );
   }
 
-  /// `上架确认en`
+  /// `On the shelves confirm`
   String get toTheShelvesConfirm {
     return Intl.message(
-      '上架确认en',
+      'On the shelves confirm',
       name: 'toTheShelvesConfirm',
       desc: '',
       args: [],
     );
   }
 
-  /// `下架en`
+  /// `Take down  from the shelves`
   String get downTheShelves {
     return Intl.message(
-      '下架en',
+      'Take down  from the shelves',
       name: 'downTheShelves',
       desc: '',
       args: [],
     );
   }
 
-  /// `下架确认en`
+  /// `take down  from the shelves confirm`
   String get downTheShelvesConfirm {
     return Intl.message(
-      '下架确认en',
+      'take down  from the shelves confirm',
       name: 'downTheShelvesConfirm',
       desc: '',
       args: [],
     );
   }
 
-  /// `一键定价en`
+  /// `One key to fix the price`
   String get oneKeyFixPrice {
     return Intl.message(
-      '一键定价en',
+      'One key to fix the price',
       name: 'oneKeyFixPrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `请确认全部价格en`
+  /// `Please confirm all prices`
   String get pleaseConfirmAllPrice {
     return Intl.message(
-      '请确认全部价格en',
+      'Please confirm all prices',
       name: 'pleaseConfirmAllPrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `成功上架 {param1} 件，失败 {param2} 件en`
+  /// `{param1} pieces successfully mounted, {param2} pieces failed`
   String toTheShelvesResultNumberNotice(Object param1, Object param2) {
     return Intl.message(
-      '成功上架 $param1 件，失败 $param2 件en',
+      '$param1 pieces successfully mounted, $param2 pieces failed',
       name: 'toTheShelvesResultNumberNotice',
       desc: '',
       args: [param1, param2],
     );
   }
 
-  /// `饰品改价en`
+  /// `Items to change price`
   String get goodsChangePrice {
     return Intl.message(
-      '饰品改价en',
+      'Items to change price',
       name: 'goodsChangePrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `确认改价en`
+  /// `Confirm the change of price`
   String get confirmChangePrice {
     return Intl.message(
-      '确认改价en',
+      'Confirm the change of price',
       name: 'confirmChangePrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `成功改价 {param1} 件，失败 {param2} 件en`
+  /// `Successful price change {param1} piece, failed {param2} piece`
   String changePriceResultNumberNotice(Object param1, Object param2) {
     return Intl.message(
-      '成功改价 $param1 件，失败 $param2 件en',
+      'Successful price change $param1 piece, failed $param2 piece',
       name: 'changePriceResultNumberNotice',
       desc: '',
       args: [param1, param2],
     );
   }
 
-  /// `成功下架 {param1} 件，失败 {param2} 件en`
+  /// `{param1} successfully removed, {param2} failed`
   String successDownTheShelvesResultNumberNotice(Object param1, Object param2) {
     return Intl.message(
-      '成功下架 $param1 件，失败 $param2 件en',
+      '$param1 successfully removed, $param2 failed',
       name: 'successDownTheShelvesResultNumberNotice',
       desc: '',
       args: [param1, param2],
     );
   }
 
-  /// `确认下架选中的饰品吗？（共{ {param1} }件）en`
+  /// `onfirm to remove the selected item from the shelves? (total {param1})`
   String confirmDownTheShelvesSelectedGoods(Object param1) {
     return Intl.message(
-      '确认下架选中的饰品吗？（共{ $param1 }件）en',
+      'onfirm to remove the selected item from the shelves? (total $param1)',
       name: 'confirmDownTheShelvesSelectedGoods',
       desc: '',
       args: [param1],
     );
   }
 
-  /// `请选择需要下架的饰品en`
+  /// `Please select the items you want to remove`
   String get selectDownTheShelvesGoods {
     return Intl.message(
-      '请选择需要下架的饰品en',
+      'Please select the items you want to remove',
       name: 'selectDownTheShelvesGoods',
       desc: '',
       args: [],
     );
   }
 
-  /// `请选择需要改价的饰品en`
+  /// `Please select the item whose price you want to change`
   String get selectNeedChangePriceGoods {
     return Intl.message(
-      '请选择需要改价的饰品en',
+      'Please select the item whose price you want to change',
       name: 'selectNeedChangePriceGoods',
       desc: '',
       args: [],
     );
   }
 
-  /// `全选en`
+  /// `select all`
   String get allSelect {
     return Intl.message(
-      '全选en',
+      'select all',
       name: 'allSelect',
       desc: '',
       args: [],
     );
   }
 
-  /// `预收益en`
+  /// `Preliminary earnings`
   String get preIncome {
     return Intl.message(
-      '预收益en',
+      'Preliminary earnings',
       name: 'preIncome',
       desc: '',
       args: [],
     );
   }
 
-  /// `在售en`
+  /// `On sale`
   String get sellingThird {
     return Intl.message(
-      '在售en',
+      'On sale',
       name: 'sellingThird',
       desc: '',
       args: [],
     );
   }
 
-  /// `Steam信息不完善en`
+  /// `Steam information is incomplete`
   String get steamIncompleteInformation {
     return Intl.message(
-      'Steam信息不完善en',
+      'Steam information is incomplete',
       name: 'steamIncompleteInformation',
       desc: '',
       args: [],
     );
   }
 
-  /// `完善Steam信息en`
+  /// `Complete Steam information`
   String get steamPerfectInformation {
     return Intl.message(
-      '完善Steam信息en',
+      'Complete Steam information',
       name: 'steamPerfectInformation',
       desc: '',
       args: [],
     );
   }
 
-  /// `搜索历史en`
+  /// `Search history`
   String get searchHistory {
     return Intl.message(
-      '搜索历史en',
+      'Search history',
       name: 'searchHistory',
       desc: '',
       args: [],
     );
   }
 
-  /// `磨损：{code}`
+  /// `Abrasion：{code}`
   String webAbrasion(Object code) {
     return Intl.message(
-      '磨损：$code',
+      'Abrasion：$code',
       name: 'webAbrasion',
       desc: '',
       args: [code],
@@ -2740,30 +2740,30 @@ class S {
     );
   }
 
-  /// `请选择供应的物品en`
+  /// `Please select the items to be supplied`
   String get selectSupplyGoods {
     return Intl.message(
-      '请选择供应的物品en',
+      'Please select the items to be supplied',
       name: 'selectSupplyGoods',
       desc: '',
       args: [],
     );
   }
 
-  /// `已失效en`
+  /// `No longer valid`
   String get hadInvalid {
     return Intl.message(
-      '已失效en',
+      'No longer valid',
       name: 'hadInvalid',
       desc: '',
       args: [],
     );
   }
 
-  /// `登录 / 注册en`
+  /// `Login/ Register`
   String get loginOrRegister {
     return Intl.message(
-      '登录 / 注册en',
+      'Login/ Register',
       name: 'loginOrRegister',
       desc: '',
       args: [],
@@ -2780,390 +2780,390 @@ class S {
     );
   }
 
-  /// `通过Steam登录en`
+  /// `Login by steam`
   String get loginBySteam {
     return Intl.message(
-      '通过Steam登录en',
+      'Login by steam',
       name: 'loginBySteam',
       desc: '',
       args: [],
     );
   }
 
-  /// `CS2GO交易流程en`
+  /// `CS2GO  process of trading`
   String get transactionProcessCS2GO {
     return Intl.message(
-      'CS2GO交易流程en',
+      'CS2GO  process of trading',
       name: 'transactionProcessCS2GO',
       desc: '',
       args: [],
     );
   }
 
-  /// `交易基本流程en`
+  /// `Basic process of trading`
   String get transactionBasicProcess {
     return Intl.message(
-      '交易基本流程en',
+      'Basic process of trading',
       name: 'transactionBasicProcess',
       desc: '',
       args: [],
     );
   }
 
-  /// `1.卖家从Steam库存上架；en`
+  /// `1. Sellers are listed to Steam inventory;`
   String get transactionProcessInfoFirst {
     return Intl.message(
-      '1.卖家从Steam库存上架；en',
+      '1. Sellers are listed to Steam inventory;',
       name: 'transactionProcessInfoFirst',
       desc: '',
       args: [],
     );
   }
 
-  /// `2.买家付款到CS2GO；en`
+  /// `2. Buyers pay to CS2GO;`
   String get transactionProcessInfoSecond {
     return Intl.message(
-      '2.买家付款到CS2GO；en',
+      '2. Buyers pay to CS2GO;',
       name: 'transactionProcessInfoSecond',
       desc: '',
       args: [],
     );
   }
 
-  /// `3.买家在CS2GO App内给卖家发起Steam交易报价；en`
+  /// `3. The buyer sends the Steam transaction offer to the seller in CS2GO App;`
   String get transactionProcessInfoThird {
     return Intl.message(
-      '3.买家在CS2GO App内给卖家发起Steam交易报价；en',
+      '3. The buyer sends the Steam transaction offer to the seller in CS2GO App;',
       name: 'transactionProcessInfoThird',
       desc: '',
       args: [],
     );
   }
 
-  /// `4.卖价回应交易报价，饰品到达买家库存，CS2GO打款给卖家，交易完成。en`
+  /// `4. The selling price responds to the transaction offer, the items arrive at the buyer's inventory, CS2GO makes payment to the seller, and the transaction is completed.`
   String get transactionProcessInfoFourth {
     return Intl.message(
-      '4.卖价回应交易报价，饰品到达买家库存，CS2GO打款给卖家，交易完成。en',
+      '4. The selling price responds to the transaction offer, the items arrive at the buyer\'s inventory, CS2GO makes payment to the seller, and the transaction is completed.',
       name: 'transactionProcessInfoFourth',
       desc: '',
       args: [],
     );
   }
 
-  /// `继续学习en`
+  /// `Continue to learn`
   String get continueLearning {
     return Intl.message(
-      '继续学习en',
+      'Continue to learn',
       name: 'continueLearning',
       desc: '',
       args: [],
     );
   }
 
-  /// `快速出售流程en`
+  /// `Quick selling process`
   String get quickSellProcess {
     return Intl.message(
-      '快速出售流程en',
+      'Quick selling process',
       name: 'quickSellProcess',
       desc: '',
       args: [],
     );
   }
 
-  /// `1.买家发布求购信息；en`
+  /// `1. Buyers publish purchase information;`
   String get quickSellProcessInfoFirst {
     return Intl.message(
-      '1.买家发布求购信息；en',
+      '1. Buyers publish purchase information;',
       name: 'quickSellProcessInfoFirst',
       desc: '',
       args: [],
     );
   }
 
-  /// `2.CS2GO冻结买家求购价值同等余额；en`
+  /// `2. CS2GO freezes the balance of the buyer's purchase value`
   String get quickSellProcessInfoSecond {
     return Intl.message(
-      '2.CS2GO冻结买家求购价值同等余额；en',
+      '2. CS2GO freezes the balance of the buyer\'s purchase value',
       name: 'quickSellProcessInfoSecond',
       desc: '',
       args: [],
     );
   }
 
-  /// `3.卖家在CS2GO APP内向买家发起Steam交易报价；en`
+  /// `3. The seller sends the Steam transaction offer to the buyer in CS2GO APP;`
   String get quickSellProcessInfoThird {
     return Intl.message(
-      '3.卖家在CS2GO APP内向买家发起Steam交易报价；en',
+      '3. The seller sends the Steam transaction offer to the buyer in CS2GO APP;',
       name: 'quickSellProcessInfoThird',
       desc: '',
       args: [],
     );
   }
 
-  /// `4.买家回应交易报价，饰品到达买家库存，CS2GO打款给卖家，交易完成。en`
+  /// `4. The buyer responds to the transaction offer, the items arrive at the buyer's inventory, CS2GO makes payment to the seller, and the transaction is completed.`
   String get quickSellProcessInfoFourth {
     return Intl.message(
-      '4.买家回应交易报价，饰品到达买家库存，CS2GO打款给卖家，交易完成。en',
+      '4. The buyer responds to the transaction offer, the items arrive at the buyer\'s inventory, CS2GO makes payment to the seller, and the transaction is completed.',
       name: 'quickSellProcessInfoFourth',
       desc: '',
       args: [],
     );
   }
 
-  /// `我明白了en`
+  /// `I see`
   String get iSee {
     return Intl.message(
-      '我明白了en',
+      'I see',
       name: 'iSee',
       desc: '',
       args: [],
     );
   }
 
-  /// `返回上一步en`
+  /// `Go back to previous step`
   String get backToPreviousStep {
     return Intl.message(
-      '返回上一步en',
+      'Go back to previous step',
       name: 'backToPreviousStep',
       desc: '',
       args: [],
     );
   }
 
-  /// `请选择需要上架的饰品en`
+  /// `Please select the items you want to stock`
   String get selectGoodsToSell {
     return Intl.message(
-      '请选择需要上架的饰品en',
+      'Please select the items you want to stock',
       name: 'selectGoodsToSell',
       desc: '',
       args: [],
     );
   }
 
-  /// `该物品不可交易en`
+  /// `This item is not tradable`
   String get goodsUnavailable {
     return Intl.message(
-      '该物品不可交易en',
+      'This item is not tradable',
       name: 'goodsUnavailable',
       desc: '',
       args: [],
     );
   }
 
-  /// `该物品上架中en`
+  /// `This item is on the shelf`
   String get goodsSelling {
     return Intl.message(
-      '该物品上架中en',
+      'This item is on the shelf',
       name: 'goodsSelling',
       desc: '',
       args: [],
     );
   }
 
-  /// `该物品冷却中en`
+  /// `The items is cooling`
   String get goodsCDing {
     return Intl.message(
-      '该物品冷却中en',
+      'The items is cooling',
       name: 'goodsCDing',
       desc: '',
       args: [],
     );
   }
 
-  /// `请在交易前完成以下设置en`
+  /// `Please complete the following Settings before trading`
   String get pleaseFinishSetBeforeTransaction {
     return Intl.message(
-      '请在交易前完成以下设置en',
+      'Please complete the following Settings before trading',
       name: 'pleaseFinishSetBeforeTransaction',
       desc: '',
       args: [],
     );
   }
 
-  /// `Steam 库存公开`
+  /// `Steam Inventory visible`
   String get inventoryDisclosureSteam {
     return Intl.message(
-      'Steam 库存公开',
+      'Steam Inventory visible',
       name: 'inventoryDisclosureSteam',
       desc: '',
       args: [],
     );
   }
 
-  /// `已公开en`
+  /// `Published`
   String get published {
     return Intl.message(
-      '已公开en',
+      'Published',
       name: 'published',
       desc: '',
       args: [],
     );
   }
 
-  /// `未公开en`
+  /// `Unpublished`
   String get unpublished {
     return Intl.message(
-      '未公开en',
+      'Unpublished',
       name: 'unpublished',
       desc: '',
       args: [],
     );
   }
 
-  /// `Steam 交易链接en`
+  /// `Steam Trade Links.`
   String get tradeUrlSteam {
     return Intl.message(
-      'Steam 交易链接en',
+      'Steam Trade Links.',
       name: 'tradeUrlSteam',
       desc: '',
       args: [],
     );
   }
 
-  /// `需要卖家公开库存并提供Steam API KEY 进行交易报价检测，API KEY可以查询和取消交易报价，但不能创建和接受报价。en`
+  /// `The seller is required to disclose inventory and provide Steam API KEY for trade offer detection. API KEY can query and cancel trade offers, but cannot create and accept offers.`
   String get getApiKeyReasonTips {
     return Intl.message(
-      '需要卖家公开库存并提供Steam API KEY 进行交易报价检测，API KEY可以查询和取消交易报价，但不能创建和接受报价。en',
+      'The seller is required to disclose inventory and provide Steam API KEY for trade offer detection. API KEY can query and cancel trade offers, but cannot create and accept offers.',
       name: 'getApiKeyReasonTips',
       desc: '',
       args: [],
     );
   }
 
-  /// `1.如果您未创建过 API KEY，点击获取前往设置（需开通Steam市场功能 充值5美元）en`
+  /// `1. If you haven't created an API KEY before, click Get and go to Settings ($5 recharge required with Steam Marketplace).`
   String get getSteamInfoRemindFirst {
     return Intl.message(
-      '1.如果您未创建过 API KEY，点击获取前往设置（需开通Steam市场功能 充值5美元）en',
+      '1. If you haven\'t created an API KEY before, click Get and go to Settings (\$5 recharge required with Steam Marketplace).',
       name: 'getSteamInfoRemindFirst',
       desc: '',
       args: [],
     );
   }
 
-  /// `2.Steam账号需绑定令牌，并超过7天en`
+  /// `2. The Steam account must be bound with a token for more than 7 days`
   String get getSteamInfoRemindSecond {
     return Intl.message(
-      '2.Steam账号需绑定令牌，并超过7天en',
+      '2. The Steam account must be bound with a token for more than 7 days',
       name: 'getSteamInfoRemindSecond',
       desc: '',
       args: [],
     );
   }
 
-  /// `也请您注意请勿乱点击外站链接，防止API KEY被劫持en`
+  /// `Please also pay attention not to click on the links of other sites, to prevent the API KEY from being hijacked`
   String get getSteamInfoRemindHighlight {
     return Intl.message(
-      '也请您注意请勿乱点击外站链接，防止API KEY被劫持en',
+      'Please also pay attention not to click on the links of other sites, to prevent the API KEY from being hijacked',
       name: 'getSteamInfoRemindHighlight',
       desc: '',
       args: [],
     );
   }
 
-  /// `一键设置en`
+  /// `One key set`
   String get oneKeySet {
     return Intl.message(
-      '一键设置en',
+      'One key set',
       name: 'oneKeySet',
       desc: '',
       args: [],
     );
   }
 
-  /// `完成设置en`
+  /// `Complete setup`
   String get completeSetup {
     return Intl.message(
-      '完成设置en',
+      'Complete setup',
       name: 'completeSetup',
       desc: '',
       args: [],
     );
   }
 
-  /// `跳过en`
+  /// `Skip`
   String get skip {
     return Intl.message(
-      '跳过en',
+      'Skip',
       name: 'skip',
       desc: '',
       args: [],
     );
   }
 
-  /// `Steam注册时间：en`
+  /// `Steam Registration Time:`
   String get registrationTimeSteam {
     return Intl.message(
-      'Steam注册时间：en',
+      'Steam Registration Time:',
       name: 'registrationTimeSteam',
       desc: '',
       args: [],
     );
   }
 
-  /// `正常交易en`
+  /// `Normal trading`
   String get normalTransaction {
     return Intl.message(
-      '正常交易en',
+      'Normal trading',
       name: 'normalTransaction',
       desc: '',
       args: [],
     );
   }
 
-  /// `不可交易en`
+  /// `Can't be traded`
   String get noneTransaction {
     return Intl.message(
-      '不可交易en',
+      'Can\'t be traded',
       name: 'noneTransaction',
       desc: '',
       args: [],
     );
   }
 
-  /// `前往获取en`
+  /// `Go to get`
   String get goToGet {
     return Intl.message(
-      '前往获取en',
+      'Go to get',
       name: 'goToGet',
       desc: '',
       args: [],
     );
   }
 
-  /// `前往公开en`
+  /// `To the public`
   String get goToPublic {
     return Intl.message(
-      '前往公开en',
+      'To the public',
       name: 'goToPublic',
       desc: '',
       args: [],
     );
   }
 
-  /// `设置公开en`
+  /// `Setting public`
   String get settingPublic {
     return Intl.message(
-      '设置公开en',
+      'Setting public',
       name: 'settingPublic',
       desc: '',
       args: [],
     );
   }
 
-  /// `获取en`
+  /// `Obtain`
   String get obtain {
     return Intl.message(
-      '获取en',
+      'Obtain',
       name: 'obtain',
       desc: '',
       args: [],
     );
   }
 
-  /// `绑定Steam遇到问题？请前往“帮助中心”“问题反馈”进行反馈en`
+  /// `Having problems binding to Steam? Please go to "Help Center" "Problem Feedback" for feedback`
   String get bindSteamHadProblemRemind {
     return Intl.message(
-      '绑定Steam遇到问题？请前往“帮助中心”“问题反馈”进行反馈en',
+      'Having problems binding to Steam? Please go to "Help Center" "Problem Feedback" for feedback',
       name: 'bindSteamHadProblemRemind',
       desc: '',
       args: [],
@@ -3180,130 +3180,130 @@ class S {
     );
   }
 
-  /// `库存未公开，请手动设置en`
+  /// `Inventory is not public, please set manually`
   String get inventoryNotDisclosedManualSetting {
     return Intl.message(
-      '库存未公开，请手动设置en',
+      'Inventory is not public, please set manually',
       name: 'inventoryNotDisclosedManualSetting',
       desc: '',
       args: [],
     );
   }
 
-  /// `获取失败，请重试en`
+  /// `Failed to get, please try again.`
   String get failedToGetPleaseTryAgain {
     return Intl.message(
-      '获取失败，请重试en',
+      'Failed to get, please try again.',
       name: 'failedToGetPleaseTryAgain',
       desc: '',
       args: [],
     );
   }
 
-  /// `账号异常，请联系客服en`
+  /// `The account is abnormal. Please contact customer service`
   String get accountExceptionContactCustomerService {
     return Intl.message(
-      '账号异常，请联系客服en',
+      'The account is abnormal. Please contact customer service',
       name: 'accountExceptionContactCustomerService',
       desc: '',
       args: [],
     );
   }
 
-  /// `API KEY未设置，请手动设置en`
+  /// `The API KEY is not set. Set it manually`
   String get pleaseManualSettingAPIKey {
     return Intl.message(
-      'API KEY未设置，请手动设置en',
+      'The API KEY is not set. Set it manually',
       name: 'pleaseManualSettingAPIKey',
       desc: '',
       args: [],
     );
   }
 
-  /// `报价状态核查中，请等待`
+  /// `The trade offer is being checked, please wait`
   String get pleaseWaitOfferCheck {
     return Intl.message(
-      '报价状态核查中，请等待',
+      'The trade offer is being checked, please wait',
       name: 'pleaseWaitOfferCheck',
       desc: '',
       args: [],
     );
   }
 
-  /// `需要验证`
+  /// `Need to verify`
   String get needVerify {
     return Intl.message(
-      '需要验证',
+      'Need to verify',
       name: 'needVerify',
       desc: '',
       args: [],
     );
   }
 
-  /// `需要验证您绑定的Steam账号，请登录完成验证`
+  /// `Need to verify your bound Steam account, please login to complete the verification`
   String get needVerifyYourSteamAccount {
     return Intl.message(
-      '需要验证您绑定的Steam账号，请登录完成验证',
+      'Need to verify your bound Steam account, please login to complete the verification',
       name: 'needVerifyYourSteamAccount',
       desc: '',
       args: [],
     );
   }
 
-  /// `前往登录`
+  /// `Go to login`
   String get goLogin {
     return Intl.message(
-      '前往登录',
+      'Go to login',
       name: 'goLogin',
       desc: '',
       args: [],
     );
   }
 
-  /// `流水明细en`
+  /// `Transaction flow details`
   String get flowDetails {
     return Intl.message(
-      '流水明细en',
+      'Transaction flow details',
       name: 'flowDetails',
       desc: '',
       args: [],
     );
   }
 
-  /// `售卖en`
+  /// `selling items`
   String get sellingGoods {
     return Intl.message(
-      '售卖en',
+      'selling items',
       name: 'sellingGoods',
       desc: '',
       args: [],
     );
   }
 
-  /// `饰品商城en`
+  /// `Items store`
   String get weaponMall {
     return Intl.message(
-      '饰品商城en',
+      'Items store',
       name: 'weaponMall',
       desc: '',
       args: [],
     );
   }
 
-  /// `Steam无法交易/未绑定令牌，无法开启店铺en`
+  /// `Steam cannot trade/ untokenized, cannot open shop`
   String get steamUnableToTradeShowMsg {
     return Intl.message(
-      'Steam无法交易/未绑定令牌，无法开启店铺en',
+      'Steam cannot trade/ untokenized, cannot open shop',
       name: 'steamUnableToTradeShowMsg',
       desc: '',
       args: [],
     );
   }
 
-  /// `设置 Steam en`
+  /// `Setting Steam`
   String get steamConfig {
     return Intl.message(
-      '设置 Steam en',
+      'Setting Steam',
       name: 'steamConfig',
       desc: '',
       args: [],
@@ -3320,130 +3320,130 @@ class S {
     );
   }
 
-  /// `检测到您的账号已违规，已封禁供应功能，请稍后再试en`
+  /// `We detected that your account has been violated and the supply function has been blocked. Please try again later`
   String get accountViolationRemindMsg {
     return Intl.message(
-      '检测到您的账号已违规，已封禁供应功能，请稍后再试en',
+      'We detected that your account has been violated and the supply function has been blocked. Please try again later',
       name: 'accountViolationRemindMsg',
       desc: '',
       args: [],
     );
   }
 
-  /// `供应封禁en`
+  /// `Supply banned`
   String get supplyViolation {
     return Intl.message(
-      '供应封禁en',
+      'Supply banned',
       name: 'supplyViolation',
       desc: '',
       args: [],
     );
   }
 
-  /// `查看帮助en`
+  /// `Go to the Helps`
   String get lookHelps {
     return Intl.message(
-      '查看帮助en',
+      'Go to the Helps',
       name: 'lookHelps',
       desc: '',
       args: [],
     );
   }
 
-  /// `单价en`
+  /// `The unit price`
   String get unitPrice {
     return Intl.message(
-      '单价en',
+      'The unit price',
       name: 'unitPrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `求购总价en`
+  /// `Wanted total price`
   String get wantTotalPrice {
     return Intl.message(
-      '求购总价en',
+      'Wanted total price',
       name: 'wantTotalPrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `用户协议en`
+  /// `User agreement`
   String get userAgreement {
     return Intl.message(
-      '用户协议en',
+      'User agreement',
       name: 'userAgreement',
       desc: '',
       args: [],
     );
   }
 
-  /// `隐私协议en`
+  /// `Privacy agreement`
   String get privacyAgreement {
     return Intl.message(
-      '隐私协议en',
+      'Privacy agreement',
       name: 'privacyAgreement',
       desc: '',
       args: [],
     );
   }
 
-  /// `cookie条款en`
+  /// `Terms of cookies`
   String get cookieClause {
     return Intl.message(
-      'cookie条款en',
+      'Terms of cookies',
       name: 'cookieClause',
       desc: '',
       args: [],
     );
   }
 
-  /// `账号信息en`
+  /// `Account information`
   String get accountMsg {
     return Intl.message(
-      '账号信息en',
+      'Account information',
       name: 'accountMsg',
       desc: '',
       args: [],
     );
   }
 
-  /// `报价助手en`
+  /// `Offer assistant`
   String get quotationAssistant {
     return Intl.message(
-      '报价助手en',
+      'Offer assistant',
       name: 'quotationAssistant',
       desc: '',
       args: [],
     );
   }
 
-  /// `发货和收货请核对对方Steam信息一致！！！en`
+  /// `Please check the Steam information for delivery and receipt!!`
   String get quotationAssistantRemindMsg {
     return Intl.message(
-      '发货和收货请核对对方Steam信息一致！！！en',
+      'Please check the Steam information for delivery and receipt!!',
       name: 'quotationAssistantRemindMsg',
       desc: '',
       args: [],
     );
   }
 
-  /// `将用于通知您的账号和交易信息en`
+  /// `Will be used to inform you of your account number and transaction information`
   String get bindPhoneRemindMsg {
     return Intl.message(
-      '将用于通知您的账号和交易信息en',
+      'Will be used to inform you of your account number and transaction information',
       name: 'bindPhoneRemindMsg',
       desc: '',
       args: [],
     );
   }
 
-  /// `确认绑定en`
+  /// `Confirm the binding`
   String get confirmBinding {
     return Intl.message(
-      '确认绑定en',
+      'Confirm the binding',
       name: 'confirmBinding',
       desc: '',
       args: [],
@@ -3540,510 +3540,510 @@ class S {
     );
   }
 
-  /// `此物品已无法交易en`
+  /// `This item is no longer tradable`
   String get goodsUnableToTrade {
     return Intl.message(
-      '此物品已无法交易en',
+      'This item is no longer tradable',
       name: 'goodsUnableToTrade',
       desc: '',
       args: [],
     );
   }
 
-  /// `账号封禁en`
+  /// `Account banned`
   String get accountForbidden {
     return Intl.message(
-      '账号封禁en',
+      'Account banned',
       name: 'accountForbidden',
       desc: '',
       args: [],
     );
   }
 
-  /// `检测到您绑定的steam账号【{account}】暂不能交易。无法使用购买，上架，求购，供应功能en`
-  String yourAccountForbidden(Object account) {
+  /// `Your bound Steam account [{Account}] has been detected to be unavailable for trading. Unable to use the Buy, stock, Purchase, Supply functions`
+  String yourAccountForbidden(Object Account) {
     return Intl.message(
-      '检测到您绑定的steam账号【$account】暂不能交易。无法使用购买，上架，求购，供应功能en',
+      'Your bound Steam account [$Account] has been detected to be unavailable for trading. Unable to use the Buy, stock, Purchase, Supply functions',
       name: 'yourAccountForbidden',
       desc: '',
-      args: [account],
+      args: [Account],
     );
   }
 
-  /// `购买禁封en`
+  /// `The purchase was banned`
   String get buyForbidden {
     return Intl.message(
-      '购买禁封en',
+      'The purchase was banned',
       name: 'buyForbidden',
       desc: '',
       args: [],
     );
   }
 
-  /// `检测到您的账号已违规，已禁封购买功能，请稍后再试en`
+  /// `It is detected that your account has been violated and the purchase function has been banned. Please try again later`
   String get yourAccountBuyForbidden {
     return Intl.message(
-      '检测到您的账号已违规，已禁封购买功能，请稍后再试en',
+      'It is detected that your account has been violated and the purchase function has been banned. Please try again later',
       name: 'yourAccountBuyForbidden',
       desc: '',
       args: [],
     );
   }
 
-  /// `库存上限en`
+  /// `Upper limit of the inventory`
   String get inventoryFull {
     return Intl.message(
-      '库存上限en',
+      'Upper limit of the inventory',
       name: 'inventoryFull',
       desc: '',
       args: [],
     );
   }
 
-  /// `steam csgo库存已达上限，请先清理库存后再进行购买。（清理后请前往饰品上架页面刷新库存）en`
+  /// `Steam CSGO stock has reached the upper limit, please clear the stock before making any purchase. (Please go to the items shelf page to refresh the inventory after cleaning)`
   String get csgoInventoryFullPleaseCleanFirst {
     return Intl.message(
-      'steam csgo库存已达上限，请先清理库存后再进行购买。（清理后请前往饰品上架页面刷新库存）en',
+      'Steam CSGO stock has reached the upper limit, please clear the stock before making any purchase. (Please go to the items shelf page to refresh the inventory after cleaning)',
       name: 'csgoInventoryFullPleaseCleanFirst',
       desc: '',
       args: [],
     );
   }
 
-  /// `当前存在购买订单过多，请稍后再试。en`
+  /// `There are too many purchase orders. Please try again later.`
   String get tooMuchBuyOrderPleaseTryAgainLater {
     return Intl.message(
-      '当前存在购买订单过多，请稍后再试。en',
+      'There are too many purchase orders. Please try again later.',
       name: 'tooMuchBuyOrderPleaseTryAgainLater',
       desc: '',
       args: [],
     );
   }
 
-  /// `当前等待报价订单过多，无法发起新的购买订单。en`
+  /// `There are too many currently waiting orders to initiate new purchase orders.`
   String get tooMuchOrderWaitingSendTrade {
     return Intl.message(
-      '当前等待报价订单过多，无法发起新的购买订单。en',
+      'There are too many currently waiting orders to initiate new purchase orders.',
       name: 'tooMuchOrderWaitingSendTrade',
       desc: '',
       args: [],
     );
   }
 
-  /// `当前购买待支付订单过多，无法发起新的购买订单。en`
+  /// `There are too many pending purchase orders to initiate new purchase orders.`
   String get tooMuchOrderWaitingPay {
     return Intl.message(
-      '当前购买待支付订单过多，无法发起新的购买订单。en',
+      'There are too many pending purchase orders to initiate new purchase orders.',
       name: 'tooMuchOrderWaitingPay',
       desc: '',
       args: [],
     );
   }
 
-  /// `请前往购买记录查看订单失败原因，支付金额原路退回。en`
+  /// `Please go to the buy list to check the reason of order failure, and the payment amount will be returned in the original way.`
   String get pleaseFindReasonInOrderList {
     return Intl.message(
-      '请前往购买记录查看订单失败原因，支付金额原路退回。en',
+      'Please go to the buy list to check the reason of order failure, and the payment amount will be returned in the original way.',
       name: 'pleaseFindReasonInOrderList',
       desc: '',
       args: [],
     );
   }
 
-  /// `发送报价过于频繁或待处理报价过多，请稍后再试。en`
+  /// `Sending trade offers too often or too many pending trade offers, please try again later.`
   String get sendTradeFrequentlyPleaseTryAgainLater {
     return Intl.message(
-      '发送报价过于频繁或待处理报价过多，请稍后再试。en',
+      'Sending trade offers too often or too many pending trade offers, please try again later.',
       name: 'sendTradeFrequentlyPleaseTryAgainLater',
       desc: '',
       args: [],
     );
   }
 
-  /// `发送报价成功en`
+  /// `Sending trade offer successfully`
   String get sendTradeSuccess {
     return Intl.message(
-      '发送报价成功en',
+      'Sending trade offer successfully',
       name: 'sendTradeSuccess',
       desc: '',
       args: [],
     );
   }
 
-  /// `发送报价中en`
+  /// `sending trade offer`
   String get sendingTrade {
     return Intl.message(
-      '发送报价中en',
+      'sending trade offer',
       name: 'sendingTrade',
       desc: '',
       args: [],
     );
   }
 
-  /// `可前往购买订单查看。en`
+  /// `Go to buy list to see`
   String get canSeeInBuyList {
     return Intl.message(
-      '可前往购买订单查看。en',
+      'Go to buy list to see',
       name: 'canSeeInBuyList',
       desc: '',
       args: [],
     );
   }
 
-  /// `余额不足en`
+  /// `Lack of balance`
   String get balanceNotEnough {
     return Intl.message(
-      '余额不足en',
+      'Lack of balance',
       name: 'balanceNotEnough',
       desc: '',
       args: [],
     );
   }
 
-  /// `操作失败，账号余额不足，请前往充值。en`
+  /// `Operation failed, the account balance is insufficient, please go to top up.`
   String get operationFailPleaseRecharge {
     return Intl.message(
-      '操作失败，账号余额不足，请前往充值。en',
+      'Operation failed, the account balance is insufficient, please go to top up.',
       name: 'operationFailPleaseRecharge',
       desc: '',
       args: [],
     );
   }
 
-  /// `您在操作前请先完善Steam信息en`
+  /// `Please complete the Steam information before you start`
   String get pleaseFillSteamBeforeOperation {
     return Intl.message(
-      '您在操作前请先完善Steam信息en',
+      'Please complete the Steam information before you start',
       name: 'pleaseFillSteamBeforeOperation',
       desc: '',
       args: [],
     );
   }
 
-  /// `饰品正在求购en`
+  /// `Wanting items`
   String get accessoryWanting {
     return Intl.message(
-      '饰品正在求购en',
+      'Wanting items',
       name: 'accessoryWanting',
       desc: '',
       args: [],
     );
   }
 
-  /// `饰品最多存在一个求购订单，请先终止后再发起新的求购订单。en`
+  /// `There is a maximum of one purchase order for the item. Please terminate before launching a new purchase order.`
   String get accessoryWantingPleaseTerminalIt {
     return Intl.message(
-      '饰品最多存在一个求购订单，请先终止后再发起新的求购订单。en',
+      'There is a maximum of one purchase order for the item. Please terminate before launching a new purchase order.',
       name: 'accessoryWantingPleaseTerminalIt',
       desc: '',
       args: [],
     );
   }
 
-  /// `终止求购失败en`
+  /// `Failed to terminate the purchase`
   String get terminalWantFail {
     return Intl.message(
-      '终止求购失败en',
+      'Failed to terminate the purchase',
       name: 'terminalWantFail',
       desc: '',
       args: [],
     );
   }
 
-  /// `库存未公开en`
+  /// `Inventory invisible`
   String get inventoryInvisible {
     return Intl.message(
-      '库存未公开en',
+      'Inventory invisible',
       name: 'inventoryInvisible',
       desc: '',
       args: [],
     );
   }
 
-  /// `检测到您的steam库存没有公开，请先设置为公开（设置生效后存在延迟）en`
+  /// `It is detected that your Steam inventory is not public, please set it to public first (there is a delay after setting takes effect)`
   String get yourSteamInventoryInvisiblePleaseOpenIt {
     return Intl.message(
-      '检测到您的steam库存没有公开，请先设置为公开（设置生效后存在延迟）en',
+      'It is detected that your Steam inventory is not public, please set it to public first (there is a delay after setting takes effect)',
       name: 'yourSteamInventoryInvisiblePleaseOpenIt',
       desc: '',
       args: [],
     );
   }
 
-  /// `求购信息已过期，请刷新页面en`
+  /// `Purchase information has expired, please refresh the page`
   String get wantExpirePleaseReload {
     return Intl.message(
-      '求购信息已过期，请刷新页面en',
+      'Purchase information has expired, please refresh the page',
       name: 'wantExpirePleaseReload',
       desc: '',
       args: [],
     );
   }
 
-  /// `可前往出售订单查看。en`
+  /// `Go to the Sale list to see`
   String get canSeeInSellList {
     return Intl.message(
-      '可前往出售订单查看。en',
+      'Go to the Sale list to see',
       name: 'canSeeInSellList',
       desc: '',
       args: [],
     );
   }
 
-  /// `店铺封禁en`
+  /// `Shop banned`
   String get shopForbidden {
     return Intl.message(
-      '店铺封禁en',
+      'Shop banned',
       name: 'shopForbidden',
       desc: '',
       args: [],
     );
   }
 
-  /// `店铺已封禁，已上架物品不会进行展示，无法上架新物品en`
+  /// `The store has been closed, the items already on the shelves will not be displayed, and new items cannot be put on the shelves`
   String get shopForbiddenGoodsInvisibleAndCannotSell {
     return Intl.message(
-      '店铺已封禁，已上架物品不会进行展示，无法上架新物品en',
+      'The store has been closed, the items already on the shelves will not be displayed, and new items cannot be put on the shelves',
       name: 'shopForbiddenGoodsInvisibleAndCannotSell',
       desc: '',
       args: [],
     );
   }
 
-  /// `已超过在售数量限制en`
+  /// `The quantity limit on sale has been exceeded`
   String get sellCountLimited {
     return Intl.message(
-      '已超过在售数量限制en',
+      'The quantity limit on sale has been exceeded',
       name: 'sellCountLimited',
       desc: '',
       args: [],
     );
   }
 
-  /// `店铺已离线，上架物品不会进行展示，是否继续上架？en`
+  /// `The store is offline, and the shelves will not be displayed. Do you want to continue the shelves?`
   String get shopOfflineAreYouSureSell {
     return Intl.message(
-      '店铺已离线，上架物品不会进行展示，是否继续上架？en',
+      'The store is offline, and the shelves will not be displayed. Do you want to continue the shelves?',
       name: 'shopOfflineAreYouSureSell',
       desc: '',
       args: [],
     );
   }
 
-  /// `已上架en`
+  /// `On selling`
   String get onSelling {
     return Intl.message(
-      '已上架en',
+      'On selling',
       name: 'onSelling',
       desc: '',
       args: [],
     );
   }
 
-  /// `已下架en`
+  /// `Has been off the shelves`
   String get deSelling {
     return Intl.message(
-      '已下架en',
+      'Has been off the shelves',
       name: 'deSelling',
       desc: '',
       args: [],
     );
   }
 
-  /// `买家购买后，需要您在{time}回应报价en`
+  /// `After the buyer buys, you need to respond to the offer at {time}`
   String youShouldResponseInTimeAfterBuy(Object time) {
     return Intl.message(
-      '买家购买后，需要您在$time回应报价en',
+      'After the buyer buys, you need to respond to the offer at $time',
       name: 'youShouldResponseInTimeAfterBuy',
       desc: '',
       args: [time],
     );
   }
 
-  /// `上架失败en`
+  /// `On sell failed`
   String get onSellFail {
     return Intl.message(
-      '上架失败en',
+      'On sell failed',
       name: 'onSellFail',
       desc: '',
       args: [],
     );
   }
 
-  /// `下架失败en`
+  /// `The takedown failed`
   String get deSellingFail {
     return Intl.message(
-      '下架失败en',
+      'The takedown failed',
       name: 'deSellingFail',
       desc: '',
       args: [],
     );
   }
 
-  /// `改价确认en`
+  /// `Modify price confirm`
   String get modifyPriceConfirm {
     return Intl.message(
-      '改价确认en',
+      'Modify price confirm',
       name: 'modifyPriceConfirm',
       desc: '',
       args: [],
     );
   }
 
-  /// `已改价en`
+  /// `Price modified`
   String get priceModified {
     return Intl.message(
-      '已改价en',
+      'Price modified',
       name: 'priceModified',
       desc: '',
       args: [],
     );
   }
 
-  /// `改价失败en`
+  /// `Failure to modify price`
   String get modifyPriceFail {
     return Intl.message(
-      '改价失败en',
+      'Failure to modify price',
       name: 'modifyPriceFail',
       desc: '',
       args: [],
     );
   }
 
-  /// `开启店铺需要en`
+  /// `Opening a store needs`
   String get openShopNeeds {
     return Intl.message(
-      '开启店铺需要en',
+      'Opening a store needs',
       name: 'openShopNeeds',
       desc: '',
       args: [],
     );
   }
 
-  /// `公开steam 库存en`
+  /// `Make the steam ventory visible`
   String get makeSteamInventoryVisible {
     return Intl.message(
-      '公开steam 库存en',
+      'Make the steam ventory visible',
       name: 'makeSteamInventoryVisible',
       desc: '',
       args: [],
     );
   }
 
-  /// `绑定steam 交易链接en`
+  /// `Bind to the Steam trade link`
   String get bindSteamTradeLink {
     return Intl.message(
-      '绑定steam 交易链接en',
+      'Bind to the Steam trade link',
       name: 'bindSteamTradeLink',
       desc: '',
       args: [],
     );
   }
 
-  /// `绑定steam API KEYen`
+  /// `Bind to the Steam API KEY`
   String get bindSteamApiKey {
     return Intl.message(
-      '绑定steam API KEYen',
+      'Bind to the Steam API KEY',
       name: 'bindSteamApiKey',
       desc: '',
       args: [],
     );
   }
 
-  /// `更新后再开启店铺。en`
+  /// `Open the store after updating.`
   String get openShopAfterUpdate {
     return Intl.message(
-      '更新后再开启店铺。en',
+      'Open the store after updating.',
       name: 'openShopAfterUpdate',
       desc: '',
       args: [],
     );
   }
 
-  /// `跳过Steam设置en`
+  /// `Skip Steam Settings`
   String get skipSteamSetting {
     return Intl.message(
-      '跳过Steam设置en',
+      'Skip Steam Settings',
       name: 'skipSteamSetting',
       desc: '',
       args: [],
     );
   }
 
-  /// `完善Steam信息为交易的前提，可在「我的」页面下方继续设置en`
+  /// `Improve Steam information as a prerequisite for trading, which can be continued at the bottom of the "My" page`
   String get tradeAfterFillSteamInfoInMyPageContinue {
     return Intl.message(
-      '完善Steam信息为交易的前提，可在「我的」页面下方继续设置en',
+      'Improve Steam information as a prerequisite for trading, which can be continued at the bottom of the "My" page',
       name: 'tradeAfterFillSteamInfoInMyPageContinue',
       desc: '',
       args: [],
     );
   }
 
-  /// `设置库存公开成功en`
+  /// `Set inventory visible successfully`
   String get openInventoryVisibleSuccess {
     return Intl.message(
-      '设置库存公开成功en',
+      'Set inventory visible successfully',
       name: 'openInventoryVisibleSuccess',
       desc: '',
       args: [],
     );
   }
 
-  /// `获取交易链接 / API KEy 成功en`
+  /// `The transaction link/API KEy was got successfully.`
   String get tradeLinkApiKeySuccess {
     return Intl.message(
-      '获取交易链接 / API KEy 成功en',
+      'The transaction link/API KEy was got successfully.',
       name: 'tradeLinkApiKeySuccess',
       desc: '',
       args: [],
     );
   }
 
-  /// `获取交易链接 / API KEy失败en`
+  /// `Failed to get the transaction link/API KEy.`
   String get tradeLinkApiKeyFail {
     return Intl.message(
-      '获取交易链接 / API KEy失败en',
+      'Failed to get the transaction link/API KEy.',
       name: 'tradeLinkApiKeyFail',
       desc: '',
       args: [],
     );
   }
 
-  /// `设置库存公开失败en`
+  /// `Failed to set inventory visible`
   String get openInventoryVisibleFail {
     return Intl.message(
-      '设置库存公开失败en',
+      'Failed to set inventory visible',
       name: 'openInventoryVisibleFail',
       desc: '',
       args: [],
     );
   }
 
-  /// `请手动设置en`
+  /// `Please set it manually.`
   String get pleaseOperationManual {
     return Intl.message(
-      '请手动设置en',
+      'Please set it manually.',
       name: 'pleaseOperationManual',
       desc: '',
       args: [],
     );
   }
 
-  /// `解封日期en`
+  /// `Unlock date`
   String get openDate {
     return Intl.message(
-      '解封日期en',
+      'Unlock date',
       name: 'openDate',
       desc: '',
       args: [],
     );
   }
 
-  /// `前往充值en`
+  /// `Go to top up`
   String get goRecharge {
     return Intl.message(
-      '前往充值en',
+      'Go to top up',
       name: 'goRecharge',
       desc: '',
       args: [],
@@ -4060,260 +4060,260 @@ class S {
     );
   }
 
-  /// `继续上架en`
+  /// `To continue on sell`
   String get continueOnSell {
     return Intl.message(
-      '继续上架en',
+      'To continue on sell',
       name: 'continueOnSell',
       desc: '',
       args: [],
     );
   }
 
-  /// `登录或注册即表示您同意en`
+  /// `By logging in or registering, means you agree to the terms.`
   String get agreementTips {
     return Intl.message(
-      '登录或注册即表示您同意en',
+      'By logging in or registering, means you agree to the terms.',
       name: 'agreementTips',
       desc: '',
       args: [],
     );
   }
 
-  /// `and`
+  /// `And`
   String get and {
     return Intl.message(
-      'and',
+      'And',
       name: 'and',
       desc: '',
       args: [],
     );
   }
 
-  /// `包括en`
+  /// `Include`
   String get include {
     return Intl.message(
-      '包括en',
+      'Include',
       name: 'include',
       desc: '',
       args: [],
     );
   }
 
-  /// `求购详情en`
+  /// `Purchase details`
   String get purchaseDetails {
     return Intl.message(
-      '求购详情en',
+      'Purchase details',
       name: 'purchaseDetails',
       desc: '',
       args: [],
     );
   }
 
-  /// `支付超时en`
+  /// `The payment is out of time`
   String get payTimeout {
     return Intl.message(
-      '支付超时en',
+      'The payment is out of time',
       name: 'payTimeout',
       desc: '',
       args: [],
     );
   }
 
-  /// `发起报价超时en`
+  /// `Time out for sending trade offer`
   String get sendTradeOfferTimeout {
     return Intl.message(
-      '发起报价超时en',
+      'Time out for sending trade offer',
       name: 'sendTradeOfferTimeout',
       desc: '',
       args: [],
     );
   }
 
-  /// `steam账号无法交易en`
+  /// `Steam accounts cannot be traded`
   String get steamAccountError {
     return Intl.message(
-      'steam账号无法交易en',
+      'Steam accounts cannot be traded',
       name: 'steamAccountError',
       desc: '',
       args: [],
     );
   }
 
-  /// `steam 交易链接失效en`
+  /// `The Steam transaction link is invalid`
   String get steamTradeUrlError {
     return Intl.message(
-      'steam 交易链接失效en',
+      'The Steam transaction link is invalid',
       name: 'steamTradeUrlError',
       desc: '',
       args: [],
     );
   }
 
-  /// `steam api key 失效en`
+  /// `Steam api key fails`
   String get steamApiKeyError {
     return Intl.message(
-      'steam api key 失效en',
+      'Steam api key fails',
       name: 'steamApiKeyError',
       desc: '',
       args: [],
     );
   }
 
-  /// `steam饰品不存在en`
+  /// `Steam inventory do not exist`
   String get steamInventoryNotExists {
     return Intl.message(
-      'steam饰品不存在en',
+      'Steam inventory do not exist',
       name: 'steamInventoryNotExists',
       desc: '',
       args: [],
     );
   }
 
-  /// `steam库存未公开en`
+  /// `Steam stock is not publicly available`
   String get steamInventoryPrivate {
     return Intl.message(
-      'steam库存未公开en',
+      'Steam stock is not publicly available',
       name: 'steamInventoryPrivate',
       desc: '',
       args: [],
     );
   }
 
-  /// `卖家取消报价en`
+  /// `Seller cancels the offer`
   String get sellerCancelTrade {
     return Intl.message(
-      '卖家取消报价en',
+      'Seller cancels the offer',
       name: 'sellerCancelTrade',
       desc: '',
       args: [],
     );
   }
 
-  /// `买家取消报价en`
+  /// `Buyer cancels the offer`
   String get buyerCancelTrade {
     return Intl.message(
-      '买家取消报价en',
+      'Buyer cancels the offer',
       name: 'buyerCancelTrade',
       desc: '',
       args: [],
     );
   }
 
-  /// `卖家发货超时en`
+  /// `Seller delivery timeout`
   String get sellerShipTimeout {
     return Intl.message(
-      '卖家发货超时en',
+      'Seller delivery timeout',
       name: 'sellerShipTimeout',
       desc: '',
       args: [],
     );
   }
 
-  /// `交易异常en`
+  /// `Trade error`
   String get tradeError {
     return Intl.message(
-      '交易异常en',
+      'Trade error',
       name: 'tradeError',
       desc: '',
       args: [],
     );
   }
 
-  /// `买家报价超时en`
+  /// `Buyer send offer timeout`
   String get buyerSendOfferTimeout {
     return Intl.message(
-      '买家报价超时en',
+      'Buyer send offer timeout',
       name: 'buyerSendOfferTimeout',
       desc: '',
       args: [],
     );
   }
 
-  /// `买家发送报价失败en`
+  /// `Buyer failed to send the offer`
   String get buyerSendOfferFailed {
     return Intl.message(
-      '买家发送报价失败en',
+      'Buyer failed to send the offer',
       name: 'buyerSendOfferFailed',
       desc: '',
       args: [],
     );
   }
 
-  /// `买家收货超时en`
+  /// `Buyers take time out in receiving it.`
   String get buyerReceiveTimeout {
     return Intl.message(
-      '买家收货超时en',
+      'Buyers take time out in receiving it.',
       name: 'buyerReceiveTimeout',
       desc: '',
       args: [],
     );
   }
 
-  /// `买家账号异常en`
+  /// `Buyer account is abnormal`
   String get buyerAccountError {
     return Intl.message(
-      '买家账号异常en',
+      'Buyer account is abnormal',
       name: 'buyerAccountError',
       desc: '',
       args: [],
     );
   }
 
-  /// `卖家账号异常en`
+  /// `Seller account is abnormal`
   String get sellerAccountError {
     return Intl.message(
-      '卖家账号异常en',
+      'Seller account is abnormal',
       name: 'sellerAccountError',
       desc: '',
       args: [],
     );
   }
 
-  /// `布章en`
+  /// `Chapter cloth`
   String get clothChapter {
     return Intl.message(
-      '布章en',
+      'Chapter cloth',
       name: 'clothChapter',
       desc: '',
       args: [],
     );
   }
 
-  /// `充值须知en`
+  /// `Top up notice`
   String get rechargeNote {
     return Intl.message(
-      '充值须知en',
+      'Top up notice',
       name: 'rechargeNote',
       desc: '',
       args: [],
     );
   }
 
-  /// `1.充值余额为不可提现余额，只能用于饰品购买和求购，不可用于提现。en`
+  /// `1. The top up balance is non-cash balance, which can only be used for items purchase and purchase, not cash withdrawal.`
   String get rechargeNote1 {
     return Intl.message(
-      '1.充值余额为不可提现余额，只能用于饰品购买和求购，不可用于提现。en',
+      '1. The top up balance is non-cash balance, which can only be used for items purchase and purchase, not cash withdrawal.',
       name: 'rechargeNote1',
       desc: '',
       args: [],
     );
   }
 
-  /// `2.充值额度为 {min}~{max}en`
-  String rechargeNote2(Object min, Object max) {
+  /// `2. The recharge limit is {min} to {Max}en`
+  String rechargeNote2(Object min, Object Max) {
     return Intl.message(
-      '2.充值额度为 $min~${max}en',
+      '2. The recharge limit is $min to ${Max}en',
       name: 'rechargeNote2',
       desc: '',
-      args: [min, max],
+      args: [min, Max],
     );
   }
 
-  /// `3.充值退款将收取充值金额的1%作为退款服务费。en`
+  /// `3.A refund service charge of 1% of the recharge amount will be charged for the refund.`
   String get rechargeNote3 {
     return Intl.message(
-      '3.充值退款将收取充值金额的1%作为退款服务费。en',
+      '3.A refund service charge of 1% of the recharge amount will be charged for the refund.',
       name: 'rechargeNote3',
       desc: '',
       args: [],
@@ -4330,10 +4330,10 @@ class S {
     );
   }
 
-  /// `please type in money to withdraw`
+  /// `Please enter the withdrawal amount`
   String get pleaseInputWithdrawAmount {
     return Intl.message(
-      'please type in money to withdraw',
+      'Please enter the withdrawal amount',
       name: 'pleaseInputWithdrawAmount',
       desc: '',
       args: [],
@@ -4570,20 +4570,20 @@ class S {
     );
   }
 
-  /// `go to set`
+  /// `Go to set`
   String get goToSet {
     return Intl.message(
-      'go to set',
+      'Go to set',
       name: 'goToSet',
       desc: '',
       args: [],
     );
   }
 
-  /// `network error`
+  /// `Network error`
   String get networkError {
     return Intl.message(
-      'network error',
+      'Network error',
       name: 'networkError',
       desc: '',
       args: [],
@@ -4630,20 +4630,20 @@ class S {
     );
   }
 
-  /// `立即登录`
+  /// `Login now`
   String get loginAtOnce {
     return Intl.message(
-      '立即登录',
+      'Login now',
       name: 'loginAtOnce',
       desc: '',
       args: [],
     );
   }
 
-  /// `登录CS2GO，可查看更多`
+  /// `Login to CS2GO to see more`
   String get loginLookMoreRemind {
     return Intl.message(
-      '登录CS2GO，可查看更多',
+      'Login to CS2GO to see more',
       name: 'loginLookMoreRemind',
       desc: '',
       args: [],
@@ -4670,80 +4670,80 @@ class S {
     );
   }
 
-  /// `支付剩余时间`
+  /// `Remaining time of payment`
   String get leftTimeToPay {
     return Intl.message(
-      '支付剩余时间',
+      'Remaining time of payment',
       name: 'leftTimeToPay',
       desc: '',
       args: [],
     );
   }
 
-  /// `总支付`
+  /// `The total payment`
   String get totalToPay {
     return Intl.message(
-      '总支付',
+      'The total payment',
       name: 'totalToPay',
       desc: '',
       args: [],
     );
   }
 
-  /// `（活动期间，暂免手续费）`
+  /// `(During the event, the handling fee will be waived)`
   String get noFeeInPromotionPeriod {
     return Intl.message(
-      '（活动期间，暂免手续费）',
+      '(During the event, the handling fee will be waived)',
       name: 'noFeeInPromotionPeriod',
       desc: '',
       args: [],
     );
   }
 
-  /// `请前往「我的钱包」查看`
+  /// `Please go to My Wallet to check`
   String get pleaseGotoWalletCheck {
     return Intl.message(
-      '请前往「我的钱包」查看',
+      'Please go to My Wallet to check',
       name: 'pleaseGotoWalletCheck',
       desc: '',
       args: [],
     );
   }
 
-  /// `最多可提现`
+  /// `Maximum withdraw`
   String get maxWithdraw {
     return Intl.message(
-      '最多可提现',
+      'Maximum withdraw',
       name: 'maxWithdraw',
       desc: '',
       args: [],
     );
   }
 
-  /// `银行卡`
+  /// `Bank card`
   String get bankCard {
     return Intl.message(
-      '银行卡',
+      'Bank card',
       name: 'bankCard',
       desc: '',
       args: [],
     );
   }
 
-  /// `敬请期待`
+  /// `Please wait for coming`
   String get pleaseWaitForComing {
     return Intl.message(
-      '敬请期待',
+      'Please wait for coming',
       name: 'pleaseWaitForComing',
       desc: '',
       args: [],
     );
   }
 
-  /// `请添加`
+  /// `Please add`
   String get pleaseAdd {
     return Intl.message(
-      '请添加',
+      'Please add',
       name: 'pleaseAdd',
       desc: '',
       args: [],
@@ -4760,290 +4760,290 @@ class S {
     );
   }
 
-  /// `联系客服`
+  /// `Contact the customer service`
   String get contactCustomerService {
     return Intl.message(
-      '联系客服',
+      'Contact the customer service',
       name: 'contactCustomerService',
       desc: '',
       args: [],
     );
   }
 
-  /// `添加`
+  /// `Add`
   String get add {
     return Intl.message(
-      '添加',
+      'Add',
       name: 'add',
       desc: '',
       args: [],
     );
   }
 
-  /// `请绑定持卡人本人的银行卡`
+  /// `Please bind the card holder's bank card`
   String get pleaseBindOwnerBankCard {
     return Intl.message(
-      '请绑定持卡人本人的银行卡',
+      'Please bind the card holder\'s bank card',
       name: 'pleaseBindOwnerBankCard',
       desc: '',
       args: [],
     );
   }
 
-  /// `姓名`
+  /// `Name`
   String get personName {
     return Intl.message(
-      '姓名',
+      'Name',
       name: 'personName',
       desc: '',
       args: [],
     );
   }
 
-  /// `请输入您的{object}`
+  /// `Please enter your {object}`
   String pleaseInputYour(Object object) {
     return Intl.message(
-      '请输入您的$object',
+      'Please enter your $object',
       name: 'pleaseInputYour',
       desc: '',
       args: [object],
     );
   }
 
-  /// `银行卡号`
+  /// `Bank card number`
   String get bankCardNumber {
     return Intl.message(
-      '银行卡号',
+      'Bank card number',
       name: 'bankCardNumber',
       desc: '',
       args: [],
     );
   }
 
-  /// `请输入{length}位银行卡号`
+  /// `Please enter {length}  bank card number`
   String pleaseInputBankCardNumberWithLength(Object length) {
     return Intl.message(
-      '请输入$length位银行卡号',
+      'Please enter $length  bank card number',
       name: 'pleaseInputBankCardNumberWithLength',
       desc: '',
       args: [length],
     );
   }
 
-  /// `已提交，预计{days}日内到账`
+  /// `It has been submitted and is expected to arrive within {days}`
   String submittedAndWillTransferredAfterDays(Object days) {
     return Intl.message(
-      '已提交，预计$days日内到账',
+      'It has been submitted and is expected to arrive within $days',
       name: 'submittedAndWillTransferredAfterDays',
       desc: '',
       args: [days],
     );
   }
 
-  /// `卖家将在 12 小时内发起报价，您需要在卖家发起报价后 12 小时内确认收货，请留意消息通知。en`
+  /// `The seller will send the offer within 12 hours, you need to confirm it within 12 hours after the seller send the offer, please pay attention to the message notification.`
   String get dqfBuySuccessMessage {
     return Intl.message(
-      '卖家将在 12 小时内发起报价，您需要在卖家发起报价后 12 小时内确认收货，请留意消息通知。en',
+      'The seller will send the offer within 12 hours, you need to confirm it within 12 hours after the seller send the offer, please pay attention to the message notification.',
       name: 'dqfBuySuccessMessage',
       desc: '',
       args: [],
     );
   }
 
-  /// `福利大放送!!`
+  /// `Welfare big broadcast!!`
   String get webSendWelfare {
     return Intl.message(
-      '福利大放送!!',
+      'Welfare big broadcast!!',
       name: 'webSendWelfare',
       desc: '',
       args: [],
     );
   }
 
-  /// `中奖记录`
+  /// `The winning record`
   String get webAwardRecord {
     return Intl.message(
-      '中奖记录',
+      'The winning record',
       name: 'webAwardRecord',
       desc: '',
       args: [],
     );
   }
 
-  /// `抽奖`
+  /// `Lottery`
   String get webLottery {
     return Intl.message(
-      '抽奖',
+      'Lottery',
       name: 'webLottery',
       desc: '',
       args: [],
     );
   }
 
-  /// `邀请好友，获取抽奖机会`
+  /// `Invite friends to get a chance to draw prizes.`
   String get webInviteFriendGetLotteryTime {
     return Intl.message(
-      '邀请好友，获取抽奖机会',
+      'Invite friends to get a chance to draw prizes.',
       name: 'webInviteFriendGetLotteryTime',
       desc: '',
       args: [],
     );
   }
 
-  /// `谢谢惠顾`
+  /// `Thank you for coming`
   String get webThankYouForYourPatronage {
     return Intl.message(
-      '谢谢惠顾',
+      'Thank you for coming',
       name: 'webThankYouForYourPatronage',
       desc: '',
       args: [],
     );
   }
 
-  /// `剩余次数`
+  /// `Remaining times`
   String get webLotteryTimes {
     return Intl.message(
-      '剩余次数',
+      'Remaining times',
       name: 'webLotteryTimes',
       desc: '',
       args: [],
     );
   }
 
-  /// `您已累计获取 {number} 次抽奖机会`
+  /// `You have received {number} lucky draw opportunities`
   String webYourTotalLotteryTimes(Object number) {
     return Intl.message(
-      '您已累计获取 $number 次抽奖机会',
+      'You have received $number lucky draw opportunities',
       name: 'webYourTotalLotteryTimes',
       desc: '',
       args: [number],
     );
   }
 
-  /// `填写邀请码 您和您的朋友各获得一次邀请机会`
+  /// `Enter he invitation code, you and your friend will get an invitation each.`
   String get webInputInviteCodeGetOneTime {
     return Intl.message(
-      '填写邀请码 您和您的朋友各获得一次邀请机会',
+      'Enter he invitation code, you and your friend will get an invitation each.',
       name: 'webInputInviteCodeGetOneTime',
       desc: '',
       args: [],
     );
   }
 
-  /// `绑定`
+  /// `Bind`
   String get webBind {
     return Intl.message(
-      '绑定',
+      'Bind',
       name: 'webBind',
       desc: '',
       args: [],
     );
   }
 
-  /// `活动规则`
+  /// `The activity rules`
   String get webActivityRules {
     return Intl.message(
-      '活动规则',
+      'The activity rules',
       name: 'webActivityRules',
       desc: '',
       args: [],
     );
   }
 
-  /// `立即领取`
+  /// `Get it now.`
   String get webGetItNow {
     return Intl.message(
-      '立即领取',
+      'Get it now.',
       name: 'webGetItNow',
       desc: '',
       args: [],
     );
   }
 
-  /// `领取失败`
+  /// `Failure to get it.`
   String get webReceiveFailed {
     return Intl.message(
-      '领取失败',
+      'Failure to get it.',
       name: 'webReceiveFailed',
       desc: '',
       args: [],
     );
   }
 
-  /// `领取成功`
+  /// `Get it successfully.`
   String get webReceiveSuccess {
     return Intl.message(
-      '领取成功',
+      'Get it successfully.',
       name: 'webReceiveSuccess',
       desc: '',
       args: [],
     );
   }
 
-  /// `充值`
+  /// `Top up`
   String get webRecharge {
     return Intl.message(
-      '充值',
+      'Top up',
       name: 'webRecharge',
       desc: '',
       args: [],
     );
   }
 
-  /// `正在发送报价，请您注意查收`
+  /// `We are sending the trade offer, please check.`
   String get webSendOfferPayAttentionToCheck {
     return Intl.message(
-      '正在发送报价，请您注意查收',
+      'We are sending the trade offer, please check.',
       name: 'webSendOfferPayAttentionToCheck',
       desc: '',
       args: [],
     );
   }
 
-  /// `运气真好！`
+  /// `Good luck!`
   String get webGoodLuck {
     return Intl.message(
-      '运气真好！',
+      'Good luck!',
       name: 'webGoodLuck',
       desc: '',
       args: [],
     );
   }
 
-  /// `立即前往`
+  /// `Go immediately`
   String get webGoNow {
     return Intl.message(
-      '立即前往',
+      'Go immediately',
       name: 'webGoNow',
       desc: '',
       args: [],
     );
   }
 
-  /// `您的Steam信息不完整，无法领取，请前往补全`
+  /// `Your Steam information is incomplete and cannot be collected, please go to complete it`
   String get webSteamMsgDefectUnableToCollect {
     return Intl.message(
-      '您的Steam信息不完整，无法领取，请前往补全',
+      'Your Steam information is incomplete and cannot be collected, please go to complete it',
       name: 'webSteamMsgDefectUnableToCollect',
       desc: '',
       args: [],
     );
   }
 
-  /// `Steam信息不完整`
+  /// `Steam information is incomplete.`
   String get webSteamMsgDefect {
     return Intl.message(
-      'Steam信息不完整',
+      'Steam information is incomplete.',
       name: 'webSteamMsgDefect',
       desc: '',
       args: [],
     );
   }
 
-  /// `请输入邀请码`
+  /// `Please enter the invite code`
   String get webPleaseInputInviteCode {
     return Intl.message(
-      '请输入邀请码',
+      'Please enter the invite code',
       name: 'webPleaseInputInviteCode',
       desc: '',
       args: [],
@@ -5070,10 +5070,10 @@ class S {
     );
   }
 
-  /// `bank agent`
+  /// `Bank agent`
   String get bankAgent {
     return Intl.message(
-      'bank agent',
+      'Bank agent',
       name: 'bankAgent',
       desc: '',
       args: [],
@@ -5090,10 +5090,10 @@ class S {
     );
   }
 
-  /// `卖CSGO皮肤就上CS2GO，手续费全世界最低`
+  /// `Sell CSGO skin on CS2GO, the lowest fee in the world`
   String get webSellOnCS2GOMinimumHandlingCharge {
     return Intl.message(
-      '卖CSGO皮肤就上CS2GO，手续费全世界最低',
+      'Sell CSGO skin on CS2GO, the lowest fee in the world',
       name: 'webSellOnCS2GOMinimumHandlingCharge',
       desc: '',
       args: [],
@@ -5110,20 +5110,20 @@ class S {
     );
   }
 
-  /// `明天再来吧，每日1次哟`
+  /// `Come back tomorrow, once a day`
   String get webComeBackTomorrowGetOnceTime {
     return Intl.message(
-      '明天再来吧，每日1次哟',
+      'Come back tomorrow, once a day',
       name: 'webComeBackTomorrowGetOnceTime',
       desc: '',
       args: [],
     );
   }
 
-  /// `邀请好友`
+  /// `Invite friends`
   String get webInviteFriend {
     return Intl.message(
-      '邀请好友',
+      'Invite friends',
       name: 'webInviteFriend',
       desc: '',
       args: [],
@@ -5140,60 +5140,60 @@ class S {
     );
   }
 
-  /// `恭喜您！获得武器名称`
+  /// `congratulations! get a weapon name`
   String get webCongratulationsOnGetting {
     return Intl.message(
-      '恭喜您！获得武器名称',
+      'congratulations! get a weapon name',
       name: 'webCongratulationsOnGetting',
       desc: '',
       args: [],
     );
   }
 
-  /// `1.每日每人可获得一次抽奖机会`
+  /// `1. Each person can win one lucky draw every day.`
   String get webActivityLotteryRulesFirst {
     return Intl.message(
-      '1.每日每人可获得一次抽奖机会',
+      '1. Each person can win one lucky draw every day.',
       name: 'webActivityLotteryRulesFirst',
       desc: '',
       args: [],
     );
   }
 
-  /// `2.绑定他人邀请码可获得一次抽奖机会`
+  /// `2. Bind others' invitation code will get a lucky draw.`
   String get webActivityLotteryRulesSecond {
     return Intl.message(
-      '2.绑定他人邀请码可获得一次抽奖机会',
+      '2. Bind others\' invitation code will get a lucky draw.',
       name: 'webActivityLotteryRulesSecond',
       desc: '',
       args: [],
     );
   }
 
-  /// `3.每邀请一个用户额外获得一次抽奖机会`
+  /// `3. Each user invited will get an extra chance to draw a prize`
   String get webActivityLotteryRulesThird {
     return Intl.message(
-      '3.每邀请一个用户额外获得一次抽奖机会',
+      '3. Each user invited will get an extra chance to draw a prize',
       name: 'webActivityLotteryRulesThird',
       desc: '',
       args: [],
     );
   }
 
-  /// `4.中奖的奖品仅在活动期间内有效`
+  /// `4. The winning prize is only valid for the duration of the event.`
   String get webActivityLotteryRulesFourth {
     return Intl.message(
-      '4.中奖的奖品仅在活动期间内有效',
+      '4. The winning prize is only valid for the duration of the event.',
       name: 'webActivityLotteryRulesFourth',
       desc: '',
       args: [],
     );
   }
 
-  /// `5.本次活动最终解释权归CS2GO所有`
+  /// `5. CS2GO reserves the right of final interpretation of this activity.`
   String get webActivityLotteryRulesFifth {
     return Intl.message(
-      '5.本次活动最终解释权归CS2GO所有',
+      '5. CS2GO reserves the right of final interpretation of this activity.',
       name: 'webActivityLotteryRulesFifth',
       desc: '',
       args: [],
@@ -5220,1110 +5220,1110 @@ class S {
     );
   }
 
-  /// `松开开始刷新数据`
+  /// `Release to refresh data`
   String get webLoosingText {
     return Intl.message(
-      '松开开始刷新数据',
+      'Release to refresh data',
       name: 'webLoosingText',
       desc: '',
       args: [],
     );
   }
 
-  /// `加载中…`
+  /// `loading`
   String get webLoadingText {
     return Intl.message(
-      '加载中…',
+      'loading',
       name: 'webLoadingText',
       desc: '',
       args: [],
     );
   }
 
-  /// `刷新成功`
+  /// `Refresh successfully`
   String get webSuccessText {
     return Intl.message(
-      '刷新成功',
+      'Refresh successfully',
       name: 'webSuccessText',
       desc: '',
       args: [],
     );
   }
 
-  /// `没有更多数据了`
+  /// `No more data`
   String get webFinishedText {
     return Intl.message(
-      '没有更多数据了',
+      'No more data',
       name: 'webFinishedText',
       desc: '',
       args: [],
     );
   }
 
-  /// `等待发放`
+  /// `waiting for providing`
   String get webPrizeWaitProvide {
     return Intl.message(
-      '等待发放',
+      'waiting for providing',
       name: 'webPrizeWaitProvide',
       desc: '',
       args: [],
     );
   }
 
-  /// `发放中`
+  /// `Provisioning in progress`
   String get webPrizeProviding {
     return Intl.message(
-      '发放中',
+      'Provisioning in progress',
       name: 'webPrizeProviding',
       desc: '',
       args: [],
     );
   }
 
-  /// `次数已用尽`
+  /// `Run out of times`
   String get webLotteryNoMoreTimes {
     return Intl.message(
-      '次数已用尽',
+      'Run out of times',
       name: 'webLotteryNoMoreTimes',
       desc: '',
       args: [],
     );
   }
 
-  /// `加载失败`
+  /// `Load failed`
   String get webLoadErrorText {
     return Intl.message(
-      '加载失败',
+      'Load failed',
       name: 'webLoadErrorText',
       desc: '',
       args: [],
     );
   }
 
-  /// `分享领取`
+  /// `share to get it`
   String get webGetItByShare {
     return Intl.message(
-      '分享领取',
+      'share to get it',
       name: 'webGetItByShare',
       desc: '',
       args: [],
     );
   }
 
-  /// `前往充值`
+  /// `Go to top up`
   String get webGoRecharge {
     return Intl.message(
-      '前往充值',
+      'Go to top up',
       name: 'webGoRecharge',
       desc: '',
       args: [],
     );
   }
 
-  /// `累计充值＞฿10 即可领取`
+  /// `The accumulated top-up > ฿ 10 can get it`
   String get webGetItByCumulativeRechargeTen {
     return Intl.message(
-      '累计充值＞฿10 即可领取',
+      'The accumulated top-up > ฿ 10 can get it',
       name: 'webGetItByCumulativeRechargeTen',
       desc: '',
       args: [],
     );
   }
 
-  /// `快把这个好消息分享给朋友吧`
+  /// `Share the good news to your friends.`
   String get webShareGoodNewsToFriend {
     return Intl.message(
-      '快把这个好消息分享给朋友吧',
+      'Share the good news to your friends.',
       name: 'webShareGoodNewsToFriend',
       desc: '',
       args: [],
     );
   }
 
-  /// `下载CS2GO，立刻抽取免费奖品`
+  /// `Download CS2GO and draw free prizes now`
   String get webDownloadLotteryPrizeAtNow {
     return Intl.message(
-      '下载CS2GO，立刻抽取免费奖品',
+      'Download CS2GO and draw free prizes now',
       name: 'webDownloadLotteryPrizeAtNow',
       desc: '',
       args: [],
     );
   }
 
-  /// `您朋友的邀请码：{code}`
+  /// `Your friend's invite code：{code}`
   String webYourFriendInviteCode(Object code) {
     return Intl.message(
-      '您朋友的邀请码：$code',
+      'Your friend\'s invite code：$code',
       name: 'webYourFriendInviteCode',
       desc: '',
       args: [code],
     );
   }
 
-  /// `登录后填写邀请码，您和您的朋友抽奖次数+1`
+  /// `login and put the invite code,  you and your friend will get one more change of the lottery.`
   String get webLoginAndInputInviteCodeAddOnce {
     return Intl.message(
-      '登录后填写邀请码，您和您的朋友抽奖次数+1',
+      'login and put the invite code,  you and your friend will get one more change of the lottery.',
       name: 'webLoginAndInputInviteCodeAddOnce',
       desc: '',
       args: [],
     );
   }
 
-  /// `复制`
+  /// `Copy`
   String get webCopy {
     return Intl.message(
-      '复制',
+      'Copy',
       name: 'webCopy',
       desc: '',
       args: [],
     );
   }
 
-  /// `复制成功`
+  /// `Copy successfully`
   String get webCopySuccess {
     return Intl.message(
-      '复制成功',
+      'Copy successfully',
       name: 'webCopySuccess',
       desc: '',
       args: [],
     );
   }
 
-  /// `复制失败`
+  /// `Copy failed`
   String get webCopyFail {
     return Intl.message(
-      '复制失败',
+      'Copy failed',
       name: 'webCopyFail',
       desc: '',
       args: [],
     );
   }
 
-  /// `change`
+  /// `Modify`
   String get modify {
     return Intl.message(
-      'change',
+      'Modify',
       name: 'modify',
       desc: '',
       args: [],
     );
   }
 
-  /// `请登录`
+  /// `Please log in`
   String get webPleaseLogin {
     return Intl.message(
-      '请登录',
+      'Please log in',
       name: 'webPleaseLogin',
       desc: '',
       args: [],
     );
   }
 
-  /// `前往库存`
+  /// `Go to inventory.`
   String get goToInventory {
     return Intl.message(
-      '前往库存',
+      'Go to inventory.',
       name: 'goToInventory',
       desc: '',
       args: [],
     );
   }
 
-  /// `您已充值`
+  /// `You have topped up.`
   String get webYouHavRecharge {
     return Intl.message(
-      '您已充值',
+      'You have topped up.',
       name: 'webYouHavRecharge',
       desc: '',
       args: [],
     );
   }
 
-  /// `三选一`
+  /// `Select one of the three.`
   String get webSelectOneFromThree {
     return Intl.message(
-      '三选一',
+      'Select one of the three.',
       name: 'webSelectOneFromThree',
       desc: '',
       args: [],
     );
   }
 
-  /// `领取`
+  /// `Receive`
   String get webReceive {
     return Intl.message(
-      '领取',
+      'Receive',
       name: 'webReceive',
       desc: '',
       args: [],
     );
   }
 
-  /// `已领取`
+  /// `Already received`
   String get webHadReceive {
     return Intl.message(
-      '已领取',
+      'Already received',
       name: 'webHadReceive',
       desc: '',
       args: [],
     );
   }
 
-  /// `选择`
+  /// `Select`
   String get webSelect {
     return Intl.message(
-      '选择',
+      'Select',
       name: 'webSelect',
       desc: '',
       args: [],
     );
   }
 
-  /// `已选择`
+  /// `Selected`
   String get webHadSelect {
     return Intl.message(
-      '已选择',
+      'Selected',
       name: 'webHadSelect',
       desc: '',
       args: [],
     );
   }
 
-  /// `CSGO皮肤免费抽奖`
+  /// `CSGO skin lottery free`
   String get webActivityFreeLottery {
     return Intl.message(
-      'CSGO皮肤免费抽奖',
+      'CSGO skin lottery free',
       name: 'webActivityFreeLottery',
       desc: '',
       args: [],
     );
   }
 
-  /// `累计充值奖`
+  /// `Cumulative top-up award`
   String get webActivityCumulativeRecharge {
     return Intl.message(
-      '累计充值奖',
+      'Cumulative top-up award',
       name: 'webActivityCumulativeRecharge',
       desc: '',
       args: [],
     );
   }
 
-  /// `操作失败，是否再次尝试`
+  /// `The operation failure, try it again?`
   String get failedPleaseTryOrNot {
     return Intl.message(
-      '操作失败，是否再次尝试',
+      'The operation failure, try it again?',
       name: 'failedPleaseTryOrNot',
       desc: '',
       args: [],
     );
   }
 
-  /// `该订单无需操作，请确认状态`
+  /// `No operation is required for this order. Please confirm the status`
   String get pleaseCheckOrderStatus {
     return Intl.message(
-      '该订单无需操作，请确认状态',
+      'No operation is required for this order. Please confirm the status',
       name: 'pleaseCheckOrderStatus',
       desc: '',
       args: [],
     );
   }
 
-  /// `请前往Steam令牌确认`
+  /// `Please go to the Steam Token  to confirm.`
   String get pleaseConfirmToken {
     return Intl.message(
-      '请前往Steam令牌确认',
+      'Please go to the Steam Token  to confirm.',
       name: 'pleaseConfirmToken',
       desc: '',
       args: [],
     );
   }
 
-  /// `饰品已售出`
+  /// `items sold`
   String get marketItemNotExist {
     return Intl.message(
-      '饰品已售出',
+      'items sold',
       name: 'marketItemNotExist',
       desc: '',
       args: [],
     );
   }
 
-  /// `解析en`
+  /// `parsing`
   String get parsingToPrepare {
     return Intl.message(
-      '解析en',
+      'parsing',
       name: 'parsingToPrepare',
       desc: '',
       args: [],
     );
   }
 
-  /// `解析中en`
+  /// `Being parsed`
   String get parsingOngoing {
     return Intl.message(
-      '解析中en',
+      'Being parsed',
       name: 'parsingOngoing',
       desc: '',
       args: [],
     );
   }
 
-  /// `检视图请求已发起，请耐心等待en`
+  /// `View diagram request has been initiated, please wait patiently`
   String get waitAMoment {
     return Intl.message(
-      '检视图请求已发起，请耐心等待en',
+      'View diagram request has been initiated, please wait patiently',
       name: 'waitAMoment',
       desc: '',
       args: [],
     );
   }
 
-  /// `已复制网址到粘贴板en`
+  /// `Copy URL to paste board`
   String get shareActiveLink {
     return Intl.message(
-      '已复制网址到粘贴板en',
+      'Copy URL to paste board',
       name: 'shareActiveLink',
       desc: '',
       args: [],
     );
   }
 
-  /// `取消en`
+  /// `Cancel`
   String get cancel {
     return Intl.message(
-      '取消en',
+      'Cancel',
       name: 'cancel',
       desc: '',
       args: [],
     );
   }
 
-  /// `查看Steam市场`
+  /// `Check the Steam Market`
   String get goSteam {
     return Intl.message(
-      '查看Steam市场',
+      'Check the Steam Market',
       name: 'goSteam',
       desc: '',
       args: [],
     );
   }
 
-  /// `帮助`
+  /// `Help`
   String get help {
     return Intl.message(
-      '帮助',
+      'Help',
       name: 'help',
       desc: '',
       args: [],
     );
   }
 
-  /// `Steam 市场`
+  /// `Steam market`
   String get steamMarket {
     return Intl.message(
-      'Steam 市场',
+      'Steam market',
       name: 'steamMarket',
       desc: '',
       args: [],
     );
   }
 
-  /// `预计到账`
+  /// `Expected arrival of account`
   String get estimatedWithdraw {
     return Intl.message(
-      '预计到账',
+      'Expected arrival of account',
       name: 'estimatedWithdraw',
       desc: '',
       args: [],
     );
   }
 
-  /// `保存成功`
+  /// `Save success`
   String get saveSuccess {
     return Intl.message(
-      '保存成功',
+      'Save success',
       name: 'saveSuccess',
       desc: '',
       args: [],
     );
   }
 
-  /// `保存失败`
+  /// `Save failed`
   String get saveFailed {
     return Intl.message(
-      '保存失败',
+      'Save failed',
       name: 'saveFailed',
       desc: '',
       args: [],
     );
   }
 
-  /// `图片加载失败...`
+  /// `Image loading failed...`
   String get imageLoadingFailed {
     return Intl.message(
-      '图片加载失败...',
+      'Image loading failed...',
       name: 'imageLoadingFailed',
       desc: '',
       args: [],
     );
   }
 
-  /// `页面加载出错，是否重试？en`
+  /// `Page loading error, try again?`
   String get pageErrorRetryOrNot {
     return Intl.message(
-      '页面加载出错，是否重试？en',
+      'Page loading error, try again?',
       name: 'pageErrorRetryOrNot',
       desc: '',
       args: [],
     );
   }
 
-  /// `可提现余额不在范围内`
+  /// `The withdrawal balance is out of the range`
   String get cashBalanceOutRange {
     return Intl.message(
-      '可提现余额不在范围内',
+      'The withdrawal balance is out of the range',
       name: 'cashBalanceOutRange',
       desc: '',
       args: [],
     );
   }
 
-  /// `当日提现次数已达上限`
+  /// `The number of withdrawals that day has reached the maximum.`
   String get tooManyWithdraw {
     return Intl.message(
-      '当日提现次数已达上限',
+      'The number of withdrawals that day has reached the maximum.',
       name: 'tooManyWithdraw',
       desc: '',
       args: [],
     );
   }
 
-  /// `contract damage`
+  /// `Contract damage`
   String get contractDamage {
     return Intl.message(
-      'contract damage',
+      'Contract damage',
       name: 'contractDamage',
       desc: '',
       args: [],
     );
   }
 
-  /// `refund`
+  /// `Refund`
   String get refund {
     return Intl.message(
-      'refund',
+      'Refund',
       name: 'refund',
       desc: '',
       args: [],
     );
   }
 
-  /// `award`
+  /// `Award`
   String get award {
     return Intl.message(
-      'award',
+      'Award',
       name: 'award',
       desc: '',
       args: [],
     );
   }
 
-  /// `请重新购买`
+  /// `Please buy again.`
   String get pleaseReTryBuy {
     return Intl.message(
-      '请重新购买',
+      'Please buy again.',
       name: 'pleaseReTryBuy',
       desc: '',
       args: [],
     );
   }
 
-  /// `等待您支付`
+  /// `Waiting for your payment`
   String get waitingToPay {
     return Intl.message(
-      '等待您支付',
+      'Waiting for your payment',
       name: 'waitingToPay',
       desc: '',
       args: [],
     );
   }
 
-  /// `等待获取付款码`
+  /// `Wait to get the payment code`
   String get waitingForPayCode {
     return Intl.message(
-      '等待获取付款码',
+      'Wait to get the payment code',
       name: 'waitingForPayCode',
       desc: '',
       args: [],
     );
   }
 
-  /// `报价发送失败，是否重试？th`
+  /// `Failed to send the trade offer, try it again?`
   String get sendTradeOfferFailedRetryOrNot {
     return Intl.message(
-      '报价发送失败，是否重试？th',
+      'Failed to send the trade offer, try it again?',
       name: 'sendTradeOfferFailedRetryOrNot',
       desc: '',
       args: [],
     );
   }
 
-  /// `立即下载`
+  /// `download it now`
   String get webDownloadNow {
     return Intl.message(
-      '立即下载',
+      'download it now',
       name: 'webDownloadNow',
       desc: '',
       args: [],
     );
   }
 
-  /// `扫码下载`
+  /// `scan code to download`
   String get webDownloadApp {
     return Intl.message(
-      '扫码下载',
+      'scan code to download',
       name: 'webDownloadApp',
       desc: '',
       args: [],
     );
   }
 
-  /// `磨损`
+  /// `Abrasion`
   String get abrasion {
     return Intl.message(
-      '磨损',
+      'Abrasion',
       name: 'abrasion',
       desc: '',
       args: [],
     );
   }
 
-  /// `图案模板`
+  /// `Design templates`
   String get paintSeed {
     return Intl.message(
-      '图案模板',
+      'Design templates',
       name: 'paintSeed',
       desc: '',
       args: [],
     );
   }
 
-  /// `皮肤编号`
+  /// `Skin number`
   String get skinNumber {
     return Intl.message(
-      '皮肤编号',
+      'Skin number',
       name: 'skinNumber',
       desc: '',
       args: [],
     );
   }
 
-  /// `您支付成功后，卖家12小时内发货，您需要在12小时内收货en`
+  /// `After you pay successfully, the seller will deliver the items within 12 hours, and you need to receive the items within 12 hours.`
   String get buyDqfPaymentNotice {
     return Intl.message(
-      '您支付成功后，卖家12小时内发货，您需要在12小时内收货en',
+      'After you pay successfully, the seller will deliver the items within 12 hours, and you need to receive the items within 12 hours.',
       name: 'buyDqfPaymentNotice',
       desc: '',
       args: [],
     );
   }
 
-  /// `获取交易链接成功en`
+  /// `Get the trade link successfully`
   String get getTradeOfferLinkSuccess {
     return Intl.message(
-      '获取交易链接成功en',
+      'Get the trade link successfully',
       name: 'getTradeOfferLinkSuccess',
       desc: '',
       args: [],
     );
   }
 
-  /// `获取交易链接失败en`
+  /// `Failed to get the trade link`
   String get getTradeOfferLinkFail {
     return Intl.message(
-      '获取交易链接失败en',
+      'Failed to get the trade link',
       name: 'getTradeOfferLinkFail',
       desc: '',
       args: [],
     );
   }
 
-  /// `获取 API KEY 成功en`
+  /// `Get the API KEY successfully`
   String get getApiKeySuccess {
     return Intl.message(
-      '获取 API KEY 成功en',
+      'Get the API KEY successfully',
       name: 'getApiKeySuccess',
       desc: '',
       args: [],
     );
   }
 
-  /// `获取 API KEY 失败en`
+  /// `Failed to get the API KEY`
   String get getApiKeyFail {
     return Intl.message(
-      '获取 API KEY 失败en',
+      'Failed to get the API KEY',
       name: 'getApiKeyFail',
       desc: '',
       args: [],
     );
   }
 
-  /// `收藏成功`
+  /// `mark successfully`
   String get webCollectionSuccess {
     return Intl.message(
-      '收藏成功',
+      'mark successfully',
       name: 'webCollectionSuccess',
       desc: '',
       args: [],
     );
   }
 
-  /// `取消收藏成功`
+  /// `Unbookmark successfully`
   String get webCancelCollection {
     return Intl.message(
-      '取消收藏成功',
+      'Unbookmark successfully',
       name: 'webCancelCollection',
       desc: '',
       args: [],
     );
   }
 
-  /// `关注成功`
+  /// `follow successfully`
   String get webFocusSuccess {
     return Intl.message(
-      '关注成功',
+      'follow successfully',
       name: 'webFocusSuccess',
       desc: '',
       args: [],
     );
   }
 
-  /// `取消关注成功`
+  /// `Unfollow successfully`
   String get webCancelFocus {
     return Intl.message(
-      '取消关注成功',
+      'Unfollow successfully',
       name: 'webCancelFocus',
       desc: '',
       args: [],
     );
   }
 
-  /// `上架饰品请先完善以下信息en`
+  /// `Please complete the following information before sell`
   String get pleaseFillNextInfoBeforeSell {
     return Intl.message(
-      '上架饰品请先完善以下信息en',
+      'Please complete the following information before sell',
       name: 'pleaseFillNextInfoBeforeSell',
       desc: '',
       args: [],
     );
   }
 
-  /// `Steam 信息未公开`
+  /// `Steam information is not public.`
   String get steamInfoNoPublic {
     return Intl.message(
-      'Steam 信息未公开',
+      'Steam information is not public.',
       name: 'steamInfoNoPublic',
       desc: '',
       args: [],
     );
   }
 
-  /// `你的Steam 信息未公开，请及时更新公开设置，避免交易失败`
+  /// `Your Steam information is not public, please update the public Settings to avoid failed transactions.`
   String get steamInfoNoPublicDescribe {
     return Intl.message(
-      '你的Steam 信息未公开，请及时更新公开设置，避免交易失败',
+      'Your Steam information is not public, please update the public Settings to avoid failed transactions.',
       name: 'steamInfoNoPublicDescribe',
       desc: '',
       args: [],
     );
   }
 
-  /// `你的API KEY已失效，请及时更新 API KEY，避免交易失败`
+  /// `Your API KEY is invalid. Please update the API KEY in time to avoid transaction failure.`
   String get steamApiKeyErrorDescribe {
     return Intl.message(
-      '你的API KEY已失效，请及时更新 API KEY，避免交易失败',
+      'Your API KEY is invalid. Please update the API KEY in time to avoid transaction failure.',
       name: 'steamApiKeyErrorDescribe',
       desc: '',
       args: [],
     );
   }
 
-  /// `你的交易链接已失效，请及时更新交易链接，避免交易失败`
+  /// `Your trading link is invalid, please update the trading link in time to avoid trading failure.`
   String get steamTradeUrlErrorDescribe {
     return Intl.message(
-      '你的交易链接已失效，请及时更新交易链接，避免交易失败',
+      'Your trading link is invalid, please update the trading link in time to avoid trading failure.',
       name: 'steamTradeUrlErrorDescribe',
       desc: '',
       args: [],
     );
   }
 
-  /// `报价待发送`
+  /// `trade offer wait to send`
   String get tradeOfferWaitSend {
     return Intl.message(
-      '报价待发送',
+      'trade offer wait to send',
       name: 'tradeOfferWaitSend',
       desc: '',
       args: [],
     );
   }
 
-  /// `当前有购买报价待发送，是否发起报价？`
+  /// `There is a trade offer wait to send, do you want to send it?`
   String get tradeOfferWaitSendDescribe {
     return Intl.message(
-      '当前有购买报价待发送，是否发起报价？',
+      'There is a trade offer wait to send, do you want to send it?',
       name: 'tradeOfferWaitSendDescribe',
       desc: '',
       args: [],
     );
   }
 
-  /// `您的Steam账号无法交易`
+  /// `Your Steam account cannot be traded.`
   String get steamAccountNotTrade {
     return Intl.message(
-      '您的Steam账号无法交易',
+      'Your Steam account cannot be traded.',
       name: 'steamAccountNotTrade',
       desc: '',
       args: [],
     );
   }
 
-  /// `您的Steam账号无法交易，点击查看详情`
+  /// `Your Steam account cannot be traded, click here for details.`
   String get steamAccountNotTradeDesc {
     return Intl.message(
-      '您的Steam账号无法交易，点击查看详情',
+      'Your Steam account cannot be traded, click here for details.',
       name: 'steamAccountNotTradeDesc',
       desc: '',
       args: [],
     );
   }
 
-  /// `前往查看`
+  /// `Go to look`
   String get goToLook {
     return Intl.message(
-      '前往查看',
+      'Go to look',
       name: 'goToLook',
       desc: '',
       args: [],
     );
   }
 
-  /// `您购买的物品，需要处理报价`
+  /// `The items you buy,  need to handle the quote.`
   String get needBuyOrderHandle {
     return Intl.message(
-      '您购买的物品，需要处理报价',
+      'The items you buy,  need to handle the quote.',
       name: 'needBuyOrderHandle',
       desc: '',
       args: [],
     );
   }
 
-  /// `您出售的物品，需要处理报价`
+  /// `The items you sell, need to handle the quote.`
   String get needSellOrderHandle {
     return Intl.message(
-      '您出售的物品，需要处理报价',
+      'The items you sell, need to handle the quote.',
       name: 'needSellOrderHandle',
       desc: '',
       args: [],
     );
   }
 
-  /// `购买待付款`
+  /// `Orders wait to pay`
   String get buyOrderWaitPay {
     return Intl.message(
-      '购买待付款',
+      'Orders wait to pay',
       name: 'buyOrderWaitPay',
       desc: '',
       args: [],
     );
   }
 
-  /// `您当前有购买待付款的物品，请前往付款`
+  /// `You currently have orders wait to pay, please go to payment.`
   String get buyOrderWaitPayDesc {
     return Intl.message(
-      '您当前有购买待付款的物品，请前往付款',
+      'You currently have orders wait to pay, please go to payment.',
       name: 'buyOrderWaitPayDesc',
       desc: '',
       args: [],
     );
   }
 
-  /// `您有交易等待令牌确认`
+  /// `You have a transaction need Guard confirmation`
   String get needGuardConfirmDesc {
     return Intl.message(
-      '您有交易等待令牌确认',
+      'You have a transaction need Guard confirmation',
       name: 'needGuardConfirmDesc',
       desc: '',
       args: [],
     );
   }
 
-  /// `card number error`
+  /// `The bank card number error`
   String get bankcardNumberError {
     return Intl.message(
-      'card number error',
+      'The bank card number error',
       name: 'bankcardNumberError',
       desc: '',
       args: [],
     );
   }
 
-  /// `最近7天`
+  /// `recently 7 days`
   String get recentlySevenDays {
     return Intl.message(
-      '最近7天',
+      'recently 7 days',
       name: 'recentlySevenDays',
       desc: '',
       args: [],
     );
   }
 
-  /// `最近30天`
+  /// `recently 30 days`
   String get recentlyThirtyDays {
     return Intl.message(
-      '最近30天',
+      'recently 30 days',
       name: 'recentlyThirtyDays',
       desc: '',
       args: [],
     );
   }
 
-  /// `最近60天`
+  /// `recently 60 days`
   String get recentlySixtyDays {
     return Intl.message(
-      '最近60天',
+      'recently 60 days',
       name: 'recentlySixtyDays',
       desc: '',
       args: [],
     );
   }
 
-  /// `加载中，请稍后`
+  /// `Loading, please wait.`
   String get loadingWaitMoment {
     return Intl.message(
-      '加载中，请稍后',
+      'Loading, please wait.',
       name: 'loadingWaitMoment',
       desc: '',
       args: [],
     );
   }
 
-  /// `加载出错，点击重试`
+  /// `Load error, click retry.`
   String get loadErrorClickRetry {
     return Intl.message(
-      '加载出错，点击重试',
+      'Load error, click retry.',
       name: 'loadErrorClickRetry',
       desc: '',
       args: [],
     );
   }
 
-  /// `没有数据`
+  /// `No data`
   String get noData {
     return Intl.message(
-      '没有数据',
+      'No data',
       name: 'noData',
       desc: '',
       args: [],
     );
   }
 
-  /// `完成`
+  /// `Complete`
   String get complete {
     return Intl.message(
-      '完成',
+      'Complete',
       name: 'complete',
       desc: '',
       args: [],
     );
   }
 
-  /// `数据不存在en`
+  /// `Data not found`
   String get dataNotFound {
     return Intl.message(
-      '数据不存在en',
+      'Data not found',
       name: 'dataNotFound',
       desc: '',
       args: [],
     );
   }
 
-  /// `小时`
+  /// `Hour`
   String get timeUnitHour {
     return Intl.message(
-      '小时',
+      'Hour',
       name: 'timeUnitHour',
       desc: '',
       args: [],
     );
   }
 
-  /// `分钟`
+  /// `Minute`
   String get timeUnitMinute {
     return Intl.message(
-      '分钟',
+      'Minute',
       name: 'timeUnitMinute',
       desc: '',
       args: [],
     );
   }
 
-  /// `秒`
+  /// `Second`
   String get timeUnitSecond {
     return Intl.message(
-      '秒',
+      'Second',
       name: 'timeUnitSecond',
       desc: '',
       args: [],
     );
   }
 
-  /// `{num} 年前`
+  /// `{num} years ago`
   String agoYears(Object num) {
     return Intl.message(
-      '$num 年前',
+      '$num years ago',
       name: 'agoYears',
       desc: '',
       args: [num],
     );
   }
 
-  /// `{num} 天前`
+  /// `{num} days ago`
   String agoDays(Object num) {
     return Intl.message(
-      '$num 天前',
+      '$num days ago',
       name: 'agoDays',
       desc: '',
       args: [num],
     );
   }
 
-  /// `{num} 小时前`
+  /// `{num} hours ago`
   String agoHours(Object num) {
     return Intl.message(
-      '$num 小时前',
+      '$num hours ago',
       name: 'agoHours',
       desc: '',
       args: [num],
     );
   }
 
-  /// `{num} 分钟前`
+  /// `{num} minutes ago`
   String agoMinutes(Object num) {
     return Intl.message(
-      '$num 分钟前',
+      '$num minutes ago',
       name: 'agoMinutes',
       desc: '',
       args: [num],
     );
   }
 
-  /// `最近交易`
+  /// `The recent order`
   String get recentOrders {
     return Intl.message(
-      '最近交易',
+      'The recent order',
       name: 'recentOrders',
       desc: '',
       args: [],
     );
   }
 
-  /// `总共成交{num}件饰品`
+  /// `A total of {num} items were transacted`
   String recentOrderNumbers(Object num) {
     return Intl.message(
-      '总共成交$num件饰品',
+      'A total of $num items were transacted',
       name: 'recentOrderNumbers',
       desc: '',
       args: [num],
     );
   }
 
-  /// `版本更新`
+  /// `Version update`
   String get versionUpdate {
     return Intl.message(
-      '版本更新',
+      'Version update',
       name: 'versionUpdate',
       desc: '',
       args: [],
     );
   }
 
-  /// `忽略`
+  /// `Ignore`
   String get ignore {
     return Intl.message(
-      '忽略',
+      'Ignore',
       name: 'ignore',
       desc: '',
       args: [],
     );
   }
 
-  /// `立即更新`
+  /// `Up date now`
   String get updateNow {
     return Intl.message(
-      '立即更新',
+      'Up date now',
       name: 'updateNow',
       desc: '',
       args: [],
     );
   }
 
-  /// `放弃`
+  /// `Give up`
   String get giveUp {
     return Intl.message(
-      '放弃',
+      'Give up',
       name: 'giveUp',
       desc: '',
       args: [],
     );
   }
 
-  /// `提示`
+  /// `Tips`
   String get tips {
     return Intl.message(
-      '提示',
+      'Tips',
       name: 'tips',
       desc: '',
       args: [],
     );
   }
 
-  /// `返回，视为您放弃本次“0元购”活动`
+  /// `If you return, you will be deemed to have given up this "0 yuan purchase" activity.`
   String get tipsZeroBuyActivityGiveUp {
     return Intl.message(
-      '返回，视为您放弃本次“0元购”活动',
+      'If you return, you will be deemed to have given up this "0 yuan purchase" activity.',
       name: 'tipsZeroBuyActivityGiveUp',
       desc: '',
       args: [],
     );
   }
 
-  /// `点击购买`
+  /// `Click to buy`
   String get clickToBuy {
     return Intl.message(
-      '点击购买',
+      'Click to buy',
       name: 'clickToBuy',
       desc: '',
       args: [],
     );
   }
 
-  /// `CS2GO Steam饰品交易平台 en`
+  /// `CS2GO Steam items trading platform`
   String get webCS2GOPlatform {
     return Intl.message(
-      'CS2GO Steam饰品交易平台 en',
+      'CS2GO Steam items trading platform',
       name: 'webCS2GOPlatform',
       desc: '',
       args: [],
     );
   }
 
-  /// `更快、更便宜、更安全en`
+  /// `Faster, cheaper and safer`
   String get webFasterCheaperSafer {
     return Intl.message(
-      '更快、更便宜、更安全en',
+      'Faster, cheaper and safer',
       name: 'webFasterCheaperSafer',
       desc: '',
       args: [],
@@ -6340,50 +6340,50 @@ class S {
     );
   }
 
-  /// `{num}求购`
+  /// `{num}wanting items`
   String currentWantingNum(Object num) {
     return Intl.message(
-      '$num求购',
+      '${num}wanting items',
       name: 'currentWantingNum',
       desc: '',
       args: [num],
     );
   }
 
-  /// `Balance`
+  /// `Balance can be withdrawn.`
   String get balanceWithdrawal {
     return Intl.message(
-      'Balance',
+      'Balance can be withdrawn.',
       name: 'balanceWithdrawal',
       desc: '',
       args: [],
     );
   }
 
-  /// `该余额是通过售卖饰品道具获得，可提现`
+  /// `The balance is obtained by selling items, which can be withdrawn.`
   String get balanceWithdrawalDesc {
     return Intl.message(
-      '该余额是通过售卖饰品道具获得，可提现',
+      'The balance is obtained by selling items, which can be withdrawn.',
       name: 'balanceWithdrawalDesc',
       desc: '',
       args: [],
     );
   }
 
-  /// `Balance no withdraw`
+  /// `Balance non-withdrawals.`
   String get balanceNoWithdrawal {
     return Intl.message(
-      'Balance no withdraw',
+      'Balance non-withdrawals.',
       name: 'balanceNoWithdrawal',
       desc: '',
       args: [],
     );
   }
 
-  /// `该余额是通过充值获得，只能用于饰品购买，不可提现（进行余额支出时，优先使用此余额）`
+  /// `The balance is obtained by topping up, which can only be used for items purchase and cannot be withdrawn (the balance is preferred when spending the balance)`
   String get balanceNoWithdrawalDesc {
     return Intl.message(
-      '该余额是通过充值获得，只能用于饰品购买，不可提现（进行余额支出时，优先使用此余额）',
+      'The balance is obtained by topping up, which can only be used for items purchase and cannot be withdrawn (the balance is preferred when spending the balance)',
       name: 'balanceNoWithdrawalDesc',
       desc: '',
       args: [],
@@ -6400,120 +6400,120 @@ class S {
     );
   }
 
-  /// `求购或账号违规冻结的余额，包含可提现和不可提现余额`
+  /// `Purchase or account violation of the frozen balance, including withdrawals and non-withdrawals.`
   String get balanceFrozenDesc {
     return Intl.message(
-      '求购或账号违规冻结的余额，包含可提现和不可提现余额',
+      'Purchase or account violation of the frozen balance, including withdrawals and non-withdrawals.',
       name: 'balanceFrozenDesc',
       desc: '',
       args: [],
     );
   }
 
-  /// `无法获取Steam注册时间 en`
+  /// `Unable to get Steam registration time.`
   String get steamRegisterTimeUnavailable {
     return Intl.message(
-      '无法获取Steam注册时间 en',
+      'Unable to get Steam registration time.',
       name: 'steamRegisterTimeUnavailable',
       desc: '',
       args: [],
     );
   }
 
-  /// `Steam账号不符，请重新验证 en`
+  /// `The Steam account does not match, please verify again.`
   String get steamAccountNotMatch {
     return Intl.message(
-      'Steam账号不符，请重新验证 en',
+      'The Steam account does not match, please verify again.',
       name: 'steamAccountNotMatch',
       desc: '',
       args: [],
     );
   }
 
-  /// `CS2GO 新功能`
+  /// `CS2GO new features`
   String get webBannerShareIntroduceTitle {
     return Intl.message(
-      'CS2GO 新功能',
+      'CS2GO new features',
       name: 'webBannerShareIntroduceTitle',
       desc: '',
       args: [],
     );
   }
 
-  /// `为了及时通知您发货，请验证手机号`
+  /// `In order to inform you of the delivery in time, please verify the phone number.`
   String get bindPhoneDescribe {
     return Intl.message(
-      '为了及时通知您发货，请验证手机号',
+      'In order to inform you of the delivery in time, please verify the phone number.',
       name: 'bindPhoneDescribe',
       desc: '',
       args: [],
     );
   }
 
-  /// `请验证您需要更换的手机号`
+  /// `Please verify the phone number which you want to change.`
   String get replaceBindPhoneDescribe {
     return Intl.message(
-      '请验证您需要更换的手机号',
+      'Please verify the phone number which you want to change.',
       name: 'replaceBindPhoneDescribe',
       desc: '',
       args: [],
     );
   }
 
-  /// `您的手机号仅用于接受交易信息，CS2GO不会通过手机号向您索要Steam账号或者其他信息`
+  /// `Your phone number will only be used to receive transaction information. CS2GO will not use your phone number to request your Steam account or other information.`
   String get bindPhoneDescribeDetailed {
     return Intl.message(
-      '您的手机号仅用于接受交易信息，CS2GO不会通过手机号向您索要Steam账号或者其他信息',
+      'Your phone number will only be used to receive transaction information. CS2GO will not use your phone number to request your Steam account or other information.',
       name: 'bindPhoneDescribeDetailed',
       desc: '',
       args: [],
     );
   }
 
-  /// `请输入手机号`
+  /// `Please enter your phone number`
   String get pleaseInputPhoneNumber {
     return Intl.message(
-      '请输入手机号',
+      'Please enter your phone number',
       name: 'pleaseInputPhoneNumber',
       desc: '',
       args: [],
     );
   }
 
-  /// `请您输入短信验证码`
+  /// `Please enter the SMS verification code`
   String get bindPhoneInputCodeDescribe {
     return Intl.message(
-      '请您输入短信验证码',
+      'Please enter the SMS verification code',
       name: 'bindPhoneInputCodeDescribe',
       desc: '',
       args: [],
     );
   }
 
-  /// `请输入验证码`
+  /// `Please enter the verification code`
   String get pleaseInputVerificationCode {
     return Intl.message(
-      '请输入验证码',
+      'Please enter the verification code',
       name: 'pleaseInputVerificationCode',
       desc: '',
       args: [],
     );
   }
 
-  /// `验证码错误，请重新输入`
+  /// `The verification code is incorrect. Please try again.`
   String get errorTipsVerificationCodePleaseInputAgain {
     return Intl.message(
-      '验证码错误，请重新输入',
+      'The verification code is incorrect. Please try again.',
       name: 'errorTipsVerificationCodePleaseInputAgain',
       desc: '',
       args: [],
     );
   }
 
-  /// `邀请码`
+  /// `Invite code`
   String get inviteCode {
     return Intl.message(
-      '邀请码',
+      'Invite code',
       name: 'inviteCode',
       desc: '',
       args: [],
@@ -6530,141 +6530,151 @@ class S {
     );
   }
 
-  /// `1.您发起报价后，卖家将在12小时内回应报价。en`
+  /// `1. After you initiate the offer, the seller will respond to the offer within 12 hours.`
   String get buyTips1 {
     return Intl.message(
-      '1.您发起报价后，卖家将在12小时内回应报价。en',
+      '1. After you initiate the offer, the seller will respond to the offer within 12 hours.',
       name: 'buyTips1',
       desc: '',
       args: [],
     );
   }
 
-  /// `2.卖家恶意取消、修改、超时将受到系统惩罚，并原路退款。en`
+  /// `2. Seller malicious cancellation, modification, timeout will be punished by the system,  and the payment will be refunded the way it came.`
   String get buyTips2 {
     return Intl.message(
-      '2.卖家恶意取消、修改、超时将受到系统惩罚，并原路退款。en',
+      '2. Seller malicious cancellation, modification, timeout will be punished by the system,  and the payment will be refunded the way it came.',
       name: 'buyTips2',
       desc: '',
       args: [],
     );
   }
 
-  /// `3.如需取消报价，请在付款30分钟后取消报价，否则将受到系统惩罚。en`
+  /// `3. If you want to cancel the offer, please cancel it within 30 minutes after payment, otherwise you will be punished by the system.`
   String get buyTips3 {
     return Intl.message(
-      '3.如需取消报价，请在付款30分钟后取消报价，否则将受到系统惩罚。en',
+      '3. If you want to cancel the offer, please cancel it within 30 minutes after payment, otherwise you will be punished by the system.',
       name: 'buyTips3',
       desc: '',
       args: [],
     );
   }
 
-  /// `*卖家回应报价后，您无需再确认收货，请不要接受卖家修改后的steam交易报价en`
+  /// `*After the seller responds to the offer, you do not need to confirm the receipt of the items. Please do not accept the seller's revised Steam offer.`
   String get buyTips4 {
     return Intl.message(
-      '*卖家回应报价后，您无需再确认收货，请不要接受卖家修改后的steam交易报价en',
+      '*After the seller responds to the offer, you do not need to confirm the receipt of the items. Please do not accept the seller\'s revised Steam offer.',
       name: 'buyTips4',
       desc: '',
       args: [],
     );
   }
 
-  /// `1.购买成功后，卖家将在12小时内发起报价。en`
+  /// `1. After a successful purchase, the seller will make an offer within 12 hours.`
   String get buyTips5 {
     return Intl.message(
-      '1.购买成功后，卖家将在12小时内发起报价。en',
+      '1. After a successful purchase, the seller will make an offer within 12 hours.',
       name: 'buyTips5',
       desc: '',
       args: [],
     );
   }
 
-  /// `2.买家恶意取消，超时和修改报价，将受到系统惩罚。en`
+  /// `2. Buyer will be punished by the system for malicious cancellations, timeouts and revised offers.`
   String get buyTips6 {
     return Intl.message(
-      '2.买家恶意取消，超时和修改报价，将受到系统惩罚。en',
+      '2. Buyer will be punished by the system for malicious cancellations, timeouts and revised offers.',
       name: 'buyTips6',
       desc: '',
       args: [],
     );
   }
 
-  /// `*卖家发起报价后，您需要在12小时内确认收货，请留意消息通知。en`
+  /// `*After the seller makes an offer,  you have to confirm the receipt of the items within 12 hours.  Please pay attention to the message notification.`
   String get buyTips7 {
     return Intl.message(
-      '*卖家发起报价后，您需要在12小时内确认收货，请留意消息通知。en',
+      '*After the seller makes an offer,  you have to confirm the receipt of the items within 12 hours.  Please pay attention to the message notification.',
       name: 'buyTips7',
       desc: '',
       args: [],
     );
   }
 
-  /// `自定义`
+  /// `Custom`
   String get custom {
     return Intl.message(
-      '自定义',
+      'Custom',
       name: 'custom',
       desc: '',
       args: [],
     );
   }
 
-  /// `订单不存在en`
+  /// `Order does not exist`
   String get orderNotExist {
     return Intl.message(
-      '订单不存在en',
+      'Order does not exist',
       name: 'orderNotExist',
       desc: '',
       args: [],
     );
   }
 
-  /// `属性描述`
+  /// `Property description`
   String get propertyDescription {
     return Intl.message(
-      '属性描述',
+      'Property description',
       name: 'propertyDescription',
       desc: '',
       args: [],
     );
   }
 
-  /// `确认手机号en`
+  /// `Confirm phone number`
   String get confirmPhoneNumber {
     return Intl.message(
-      '确认手机号en',
+      'Confirm phone number',
       name: 'confirmPhoneNumber',
       desc: '',
       args: [],
     );
   }
 
-  /// `确认验证码en`
+  /// `Confirm verification code`
   String get confirmVertificationCode {
     return Intl.message(
-      '确认验证码en',
+      'Confirm verification code',
       name: 'confirmVertificationCode',
       desc: '',
       args: [],
     );
   }
 
-  /// `支付失败，请重新操作en`
+  /// `Payment failed, please try again`
   String get payFailedPleaseRetry {
     return Intl.message(
-      '支付失败，请重新操作en',
+      'Payment failed, please try again',
       name: 'payFailedPleaseRetry',
       desc: '',
       args: [],
     );
   }
 
-  /// `重新发送`
+  /// `Resend`
   String get resendCode {
     return Intl.message(
-      '重新发送',
+      'Resend',
       name: 'resendCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请前往app发送报价！en`
+  String get pleaseSendTradeOfferInApp {
+    return Intl.message(
+      '请前往app发送报价！en',
+      name: 'pleaseSendTradeOfferInApp',
       desc: '',
       args: [],
     );
