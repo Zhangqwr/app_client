@@ -92,6 +92,7 @@ const String stepResultFailJS =
 
 const String errorJS = "Payment Failed";
 const String initialJS = "window.location.href=";
+String detail = "";
 
 class _TrueMoneyPageState extends State<TrueMoneyPage> {
   /// webview 相关
@@ -352,7 +353,8 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
       String st = ret.toString();
       if (js == stepResultSuccessJS || js == stepResultFailJS) {
         if (st.toIntOr(-1) >= 0) {
-          /// 支付成功，启动回调
+          /// 支付成功，主动告知订单成功，后端进行订单查询并设置状态
+          bool rs = await noticeRechargePaid();
           checkStatusTimer ??=
               Timer.periodic(const Duration(seconds: 10), (timer) {
             doCheck();
@@ -801,16 +803,6 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
                     },
                   ),
                 ),
-
-                // SafeAreaBottomSingleButton(
-                //     title: status == OrderStatusEnum.failed.statusCode
-                //         ? S.of(context).commonBtnTitleBack
-                //         : S.of(context).waitingToPay,
-                //     onPressed: status == OrderStatusEnum.failed.statusCode
-                //         ? () async {
-                //             NavigatorUtils.goBack(context);
-                //           }
-                //         : null),
               ])),
             ])),
       )),
@@ -842,10 +834,12 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
     String? ret = await doRecharge(amount, 9, 31);
     Log.info(ret);
     if (ret.isNotEmpty && ret != "failed") {
+      detail = ret;
       // 从url中截取订单ID
-      encodedOrderId = ret
+      detail = ret
           .replaceAll("https://pay.sn/cs2go/", "")
-          .split("/")[1]
+          .split("/")[1];
+      encodedOrderId = detail
           .split("%2C")[0];
       // webview开始加载，直到stage==2
       String initJs = "window.location.href=\"" + ret + "\"";
@@ -878,6 +872,19 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
     final api = BaseNetWork.instance.openapi.getAccountApi();
     try {
       Response<PackBool> resp = await api.rechargeFail(orderId: encodedOrderId);
+      if (resp.statusCode == 200 && resp.data!.code == 0) {
+        return resp.data!.data!;
+      }
+    } catch (e) {
+      Log.d(e);
+    }
+    return false;
+  }
+
+  Future<bool> noticeRechargePaid() async{
+    final api = BaseNetWork.instance.openapi.getAccountApi();
+    try {
+      Response<PackBool> resp = await api.rechargeSuccess(detail: detail);
       if (resp.statusCode == 200 && resp.data!.code == 0) {
         return resp.data!.data!;
       }

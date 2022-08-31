@@ -13,8 +13,8 @@ String getPayTypeText(int type) {
     S.current.bankAgent,
     S.current.unknownWay,
     S.current.unknownWay,
-    S.current.unknownWay,
     "True Money",
+    S.current.other,
   ];
   return payTypeTexts[type];
 }

@@ -56,6 +56,7 @@ class _PayResultPageState extends State<PayResultPage> {
     double headerHeight = 200;
     double headerBottomHeight = 32; // 底部特殊样式组件高度
     return SliverAppBar(
+      centerTitle: true,
       title: Text(getPayTypeText(widget.rechargeInfo!.payType!), style: TextStyle(color: Colors.white)),
       leading: const CustomBackButton(lightColor: true),
       toolbarHeight: toolBarHeight,
