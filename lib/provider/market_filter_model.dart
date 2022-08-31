@@ -619,8 +619,9 @@ class MarketFilterModel with ChangeNotifier {
               // 普通点击选择类型，还需要区分单选/多选、全部按钮、是否可以取消选中等多种逻辑
               // 已包含的进行处理，其他的不处理（需要匹配对应的字段）
               if (allFilterKeys.contains(key)) {
-                // 类型下的分类，默认展开
-                final defaultUnfold = key == keyFilterType;
+                // 默认展开(类型下的分类，款式)
+                final defaultUnfold =
+                    key == keyFilterType || key == keyFilterPhase;
 
                 // 遍历纵向分类
                 final list = itemSectionClass.list?.toList() ?? [];
