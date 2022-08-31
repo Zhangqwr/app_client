@@ -3,10 +3,13 @@ import 'package:flutter/services.dart';
 
 /// 更改浏览器标题
 class DocumentTitleModifier extends AutoRouterObserver {
-  _setTitle(dynamic title) {
+  _setTitleUsingMeta(Map<String, dynamic> meta) {
+    /// TODO: 获取route标题
+    String? title;
+    title ??= "CS2GO";
     SystemChrome.setApplicationSwitcherDescription(
       ApplicationSwitcherDescription(
-        label: (title ?? "CS2GO") as String,
+        label: title,
         primaryColor: 0xffaaaaaa, // Color is required
       ),
     );
@@ -14,11 +17,11 @@ class DocumentTitleModifier extends AutoRouterObserver {
 
   @override
   void didInitTabRoute(TabPageRoute route, TabPageRoute? previousRoute) {
-    _setTitle(route.routeInfo.meta["title"]);
+    _setTitleUsingMeta(route.routeInfo.meta);
   }
 
   @override
   void didChangeTabRoute(TabPageRoute route, TabPageRoute previousRoute) {
-    _setTitle(route.routeInfo.meta["title"]);
+    _setTitleUsingMeta(route.routeInfo.meta);
   }
 }
