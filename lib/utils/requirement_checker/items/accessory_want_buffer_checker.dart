@@ -1,6 +1,6 @@
 part of requirement_checker;
 
-/// 求购只能有一个
+/// 求购物品是否已存在
 class AccessoryWantBufferChecker
     implements RequirementItemChecker<DialogPopValue?> {
   @override
@@ -13,7 +13,7 @@ class AccessoryWantBufferChecker
   Future<bool> match({Response<dynamic>? response}) async {
     if (response != null) {
       try {
-        return response.serverCode == ServerErrorCode.accountForbidden;
+        return response.serverCode == ServerErrorCode.wantbuyItemExistence;
       } catch (_) {
         return false;
       }

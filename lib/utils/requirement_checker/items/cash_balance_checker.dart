@@ -25,7 +25,7 @@ class CashBalanceChecker implements RequirementItemChecker<DialogPopValue?> {
 
     /// 本地校验
     return defaultUserModel.user != null &&
-        (defaultUserModel.user!.balance ?? 0) < required;
+        (defaultUserModel.user!.cashBalance ?? 0) < required;
   }
 
   @override
