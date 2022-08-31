@@ -15,7 +15,6 @@ import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/payment_utils.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
-import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
@@ -71,10 +70,6 @@ class _WantCreationPropsState extends State<WantCreationProps> {
         pieces: _quantity,
         price: unitPrice);
 
-    // 打点：调起支付
-    EventTrackerBuy.payPanelShow(
-        PageNameEnum.wantPage, totalPrice.toDoubleOr(0));
-
     /// 条件校验
     final checker = RequirementChecker.only(items: [
       RequirementItem.account,
@@ -83,11 +78,16 @@ class _WantCreationPropsState extends State<WantCreationProps> {
     final processor = await checker.check();
     if (processor != null) {
       processor.process(context);
+      // 上报求购失败
+      EventTrackerWant.wantLaunchFail(reason: processor.eventTrackerReason);
       return;
     }
 
     /// 调起支付选择页面
     try {
+      // 打点：调起支付
+      EventTrackerBuy.payPanelShow(
+          PageNameEnum.wantPage, totalPrice.toDoubleOr(0));
       openPaySelectView(
           context: context,
           amount: totalPrice,
@@ -104,6 +104,9 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                 final match = await balanceChecker.match();
                 if (match) {
                   final ret = await balanceChecker.process(context);
+                  // 上报求购失败
+                  EventTrackerWant.wantLaunchFail(
+                      reason: balanceChecker.eventTrackerReason);
                   if (ret is DialogPopValueNavigate) {
                     EventTrackerBuy.payPanelRecharge(PageNameEnum.wantPage);
                     context.router.pushNamed(RouteName.myWallet);
@@ -125,10 +128,6 @@ class _WantCreationPropsState extends State<WantCreationProps> {
 
               /// TODO: 其他支付方式
               ///
-              final steamError = await resp.checkIfHaveSteamError();
-              if (steamError != 0) {
-                return null;
-              }
 
               /// 条件校验
               final checker = RequirementChecker.only(items: [
@@ -136,10 +135,16 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                 RequirementItem.accessoryWantBuffer,
                 RequirementItem.inventoryBuffer,
                 RequirementItem.balance,
+                RequirementItem.steamTradeLink,
+                RequirementItem.steamInventoryPublic,
+                RequirementItem.steamRegisterTime
               ]);
               final processor = await checker.check(response: resp);
               if (processor != null) {
                 final ret = await processor.process(context);
+                // 上报求购失败
+                EventTrackerWant.wantLaunchFail(
+                    reason: processor.eventTrackerReason);
                 if (processor is BalanceChecker &&
                     ret is DialogPopValueNavigate) {
                   context.router.pushNamed(RouteName.myWallet);
@@ -147,10 +152,15 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                 return;
               }
 
+              // 判断是否是成功
               if (resp.data!.code != 0 || resp.data!.data!.status != 1) {
                 toastInfo(resp.data!.msg ?? S.current.unknownError);
+                // 上报求购失败
+                EventTrackerWant.wantLaunchFail(reason: 'net_error');
                 return;
               }
+              // 上报求购发起成功
+              EventTrackerWant.wantLaunchSuccess();
               toastInfo(S.current.releaseWantSuc);
               eventBusUtil.emit(WantCreationEvent());
               Navigator.of(context).pop();

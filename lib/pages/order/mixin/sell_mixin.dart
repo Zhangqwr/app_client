@@ -139,10 +139,6 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
     } catch (e) {
       context.hideLoading();
       if (e is Response<dynamic>) {
-        final steamError = await e.checkIfHaveSteamError();
-        if (steamError != 0) {
-          return false;
-        }
         final checker = RequirementChecker.only(
           items: [
             RequirementItem.account,
@@ -150,6 +146,9 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
             RequirementItem.steamCookie,
             RequirementItem.tradeOfferBuffer,
             RequirementItem.steamTradeAble,
+            RequirementItem.steamTradeLink,
+            RequirementItem.steamInventoryPublic,
+            RequirementItem.steamRegisterTime
           ],
         );
         final anyChecker = await checker.check(response: e);
@@ -212,17 +211,15 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
           );
       context.hideLoading();
       if (offerResp.data!.code != 0) {
-        final steamError = await offerResp.checkIfHaveSteamError();
-        if (steamError != 0) {
-          return null;
-        }
-
         final checker = RequirementChecker.only(items: [
           RequirementItem.account,
           RequirementItem.offer,
           RequirementItem.steamCookie,
           RequirementItem.steamApiKey,
           RequirementItem.wantNotExist,
+          RequirementItem.steamTradeLink,
+          RequirementItem.steamInventoryPublic,
+          RequirementItem.steamRegisterTime
         ]);
         final anyChecker = await checker.check(response: offerResp);
         if (anyChecker != null) {

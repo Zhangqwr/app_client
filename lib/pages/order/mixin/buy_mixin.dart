@@ -406,11 +406,6 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       context.hideLoading();
 
       if (resp.data!.code != 0) {
-        final steamError = await resp.checkIfHaveSteamError();
-        if (steamError != 0) {
-          return null;
-        }
-
         /// 校验特殊错误类型
         final checker = RequirementChecker.only(
           items: [
@@ -424,14 +419,17 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             RequirementItem.tradeOfferBuffer,
             RequirementItem.waitingPayBuffer,
             RequirementItem.steamTradeAble,
+            RequirementItem.steamTradeLink,
+            RequirementItem.steamInventoryPublic,
+            RequirementItem.steamRegisterTime
           ],
         );
         final anyChecker = await checker.check(response: resp);
         if (anyChecker != null) {
+          final ret = await anyChecker.process(context);
           if (anyChecker is SteamCookieChecker) {
             EventTrackerBuy.buySteamCookieInvalid();
           }
-          final ret = await anyChecker.process(context);
           if (anyChecker is MarketNotExistChecker) {
             eventBusUtil.emit(MarketNotExistEvent(appAsset: asset));
           }
@@ -481,11 +479,6 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       context.hideLoading();
 
       if (buyResp.data!.code != 0) {
-        final steamError = await buyResp.checkIfHaveSteamError();
-        if (steamError != 0) {
-          return null;
-        }
-
         /// 校验特殊错误类型
         final checker = RequirementChecker.only(
           items: [
@@ -498,6 +491,9 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             RequirementItem.orderCountBuffer,
             RequirementItem.tradeOfferBuffer,
             RequirementItem.waitingPayBuffer,
+            RequirementItem.steamTradeLink,
+            RequirementItem.steamInventoryPublic,
+            RequirementItem.steamRegisterTime
           ],
         );
         final anyChecker = await checker.check(response: buyResp);
