@@ -17,7 +17,6 @@ import 'package:cs2go_app/pages/stocks/model/steam_inventory_wrapper.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
-import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:cs2go_app/widgets/modal_bottom_sheet.dart';
@@ -31,9 +30,21 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
   /// 求购供应
   /// item 求购对象
   sellForWant(Wanted wantItem) async {
-    /// 购买权限
-    final havePermission = await _checkIfHaveApplyPermission();
-    if (!havePermission) {
+    // 上报点击供应
+    EventTrackerSelling.clickMallSellingSupplyBtn();
+
+    /// 检查供应权限
+    final checker = RequirementChecker.only(items: [
+      RequirementItem.login,
+      RequirementItem.account,
+      RequirementItem.offer,
+    ]);
+    final anyChecker = await checker.check();
+    if (anyChecker != null) {
+      anyChecker.process(context);
+      // 上报点击供应失败
+      EventTrackerSelling.clickMallSellingSupplyFail(
+          reason: anyChecker.eventTrackerReason);
       return;
     }
 
@@ -257,8 +268,9 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
     return confirm == true;
   }
 
-  /// 选择库存页，进行筛选
+  /// 打开供应库存页选择
   Future<List<SteamInventoryWrapper>?> _choseInventoryToWant(Wanted item) {
+    // 上报供应弹窗显示
     EventTrackerSelling.supplyPanelShow();
     return ModalBottomSheet<List<SteamInventoryWrapper>>(
       heightFactor: 0.8,
@@ -269,20 +281,5 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
         },
       ),
     ).present(context);
-  }
-
-  /// 校验本地购买条件
-  Future<bool> _checkIfHaveApplyPermission() async {
-    final checker = RequirementChecker.only(items: [
-      RequirementItem.login,
-      RequirementItem.account,
-      RequirementItem.offer,
-    ]);
-    final anyChecker = await checker.check();
-    if (anyChecker != null) {
-      anyChecker.process(context);
-      return false;
-    }
-    return true;
   }
 }

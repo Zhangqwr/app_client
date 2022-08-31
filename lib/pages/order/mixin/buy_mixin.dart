@@ -12,6 +12,7 @@ import 'package:cs2go_app/events/buy_success_event.dart';
 import 'package:cs2go_app/events/market_not_exist_event.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/object.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/browser/invisible_paysolution_webview_page.dart';
 import 'package:cs2go_app/pages/browser/steam_info_page_result.dart';
@@ -22,7 +23,6 @@ import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
-import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_context.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
@@ -67,12 +67,11 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       return false;
     }
 
-    // 打点：调起支付
-    EventTrackerBuy.payPanelShow(fromPage, price);
-
     /// 选择支付方式
     final payArgs = await _choosePayment(
-        amount: price.toString(), businessType: BusinessTypeEnum.buyDqf);
+        fromPage: fromPage,
+        amount: price.toString(),
+        businessType: BusinessTypeEnum.buyDqf);
     if (payArgs == null) {
       return false;
     }
@@ -133,12 +132,11 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       return false;
     }
 
-    // 打点：调起支付
-    EventTrackerBuy.payPanelShow(fromPage, price);
-
     /// 选择支付方式
     final payArgs = await _choosePayment(
-        amount: price.toString(), businessType: BusinessTypeEnum.buy);
+        fromPage: fromPage,
+        amount: price.toString(),
+        businessType: BusinessTypeEnum.buy);
     if (payArgs == null) {
       return false;
     }
@@ -580,10 +578,14 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
   /// 选择支付方式。若没有合适的支付方式，则报错，出现错误时，方法内部进行处理。
   /// 若成功返回，调用方继续后续步骤。
   Future<PayArgs?> _choosePayment({
+    required PageNameEnum fromPage,
     required String amount,
     required BusinessTypeEnum businessType,
   }) async {
     context.showLoading();
+
+    // 打点：调起支付
+    EventTrackerBuy.payPanelShow(fromPage, amount.toDoubleOr(0));
     try {
       final paymentResp = await BaseNetWork.instance.openapi
           .getPaymentChannelApi()
@@ -604,6 +606,9 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             businessType: businessType,
             onPay: (int payType, String payFunction, int paymentChannelId,
                 String currency) {
+              // 上报确认支付
+              EventTrackerBuy.payPanelConfirm(
+                  fromPage, payFunction, amount.toDoubleOr(0));
               ModalBottomSheet.dismiss<PayArgs>(
                 context,
                 PayArgs(
@@ -637,6 +642,8 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     final anyChecker = await checker.check();
     if (anyChecker != null) {
       anyChecker.process(context);
+      EventTrackerBuy.clickMallSellingBuyFail(
+          reason: anyChecker.eventTrackerReason);
       return false;
     }
     return true;

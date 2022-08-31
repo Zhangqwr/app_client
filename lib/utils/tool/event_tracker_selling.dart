@@ -46,18 +46,6 @@ extension EventTrackerSelling on EventTracker {
     }
   }
 
-  /// 点击购买
-  static clickMallSellingBuyBtn(
-      String? hashName, String? weaponType, bool hadLogin) async {
-    if (hashName != null) {
-      EventTracker.unifiedReporting('click_mall_selling_buy_btn', {
-        'hash_name': hashName,
-        'weapon_type': weaponType ?? '',
-        'login_state': hadLogin ? '已登录' : '未登录',
-      });
-    }
-  }
-
   /// 点击我要求购
   static clickMallSellingWantBtn() async {
     EventTracker.unifiedReporting('click_mall_selling_want_btn', null);
@@ -72,6 +60,16 @@ extension EventTrackerSelling on EventTracker {
   /// 点击供应按钮
   static clickMallSellingSupplyBtn() async {
     EventTracker.unifiedReporting('click_mall_selling_supply_btn', null);
+  }
+
+  /// 点击供应失败
+  /// reason 失败原因
+  static clickMallSellingSupplyFail({String? reason}) {
+    if (reason != null && reason.isNotEmpty) {
+      EventTracker.unifiedReporting('click_mall_selling_supply_fail', {
+        'check_fail_reason': reason,
+      });
+    }
   }
 
   /// 【弹窗】供应弹窗

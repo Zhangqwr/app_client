@@ -2,6 +2,32 @@ part of 'event_tracker.dart';
 
 /// 购买相关的打点
 extension EventTrackerBuy on EventTracker {
+  /// 点击购买
+  static clickMallSellingBuyBtn(
+      {required PageNameEnum fromPage,
+      required String? hashName,
+      required String? weaponType,
+      required bool hadLogin}) async {
+    if (hashName != null) {
+      EventTracker.unifiedReporting('click_mall_selling_buy_btn', {
+        'hash_name': hashName,
+        'weapon_type': weaponType ?? '',
+        'login_state': hadLogin ? '已登录' : '未登录',
+        'from_page': PageNameEnumExtension.getPageNameByCode(fromPage),
+      });
+    }
+  }
+
+  /// 点击购买失败
+  /// reason 失败原因
+  static clickMallSellingBuyFail({String? reason}) {
+    if (reason != null && reason.isNotEmpty) {
+      EventTracker.unifiedReporting('click_mall_selling_buy_fail', {
+        'check_fail_reason': reason,
+      });
+    }
+  }
+
   /// 支付弹窗展示
   static payPanelShow(PageNameEnum fromPage, double price) async {
     EventTracker.unifiedReporting('pay_panel_show', {
