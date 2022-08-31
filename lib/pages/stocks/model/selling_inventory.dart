@@ -86,4 +86,10 @@ class SellingInventory implements SteamStockData, ModifyPriceStockDate {
 
   @override
   String? get assetsId => base.appAsset;
+
+  @override
+  String? get phaseName => base.phaseName;
+
+  @override
+  String? get phaseColor => base.phaseColor;
 }

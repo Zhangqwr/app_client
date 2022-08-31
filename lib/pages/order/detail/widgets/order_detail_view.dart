@@ -38,6 +38,7 @@ import '../../../browser/invisible_paysolution_webview_page.dart';
 import 'header.dart';
 import 'order_accessory.dart';
 
+/// 订单详情视图
 class OrderDetailView extends StatefulWidget {
   const OrderDetailView({Key? key, required this.orderId, this.pageFrom})
       : super(key: key);
@@ -56,6 +57,7 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
   // 用来表示第一次初始化
   bool customFirstInit = false;
   Future<Order>? _future;
+
   _setFuture(Future<Order>? future) {
     _future?.then((value) => Counter.removeByKey(value.orderId));
     _future = future;

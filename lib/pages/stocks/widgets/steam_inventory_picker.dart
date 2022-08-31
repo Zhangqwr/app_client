@@ -209,6 +209,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     _model.filterParameter.orderBy = newValue;
     _model.clearListData();
     _model.refresh();
+    _pocket.removeAll();
     setState(() {});
     _notifyChanged();
   }
@@ -577,6 +578,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     _filterModel.getLastedRequestParameters().then((filterParameters) {
       _model.clearListData();
       _model.setFilterParameterWithMap(filterParameterMap: filterParameters);
+      _pocket.removeAll();
     });
   }
 

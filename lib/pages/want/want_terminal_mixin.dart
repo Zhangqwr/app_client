@@ -11,7 +11,10 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:openapi/openapi.dart';
 
+/// 终止求购求购相关逻辑
 mixin WantTerminalMixin<T extends StatefulWidget> on State<T> {
+  /// 终止求购
+  /// item 求购对象
   terminalWant(Wanted item) async {
     final confirm = await presentTerminalWantDialog(
       context,

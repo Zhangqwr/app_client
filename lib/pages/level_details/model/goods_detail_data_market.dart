@@ -106,4 +106,7 @@ class GoodsDetailDataMarket with GoodsDetailData {
 
   /// 描述信息列表
   List<MarketDescription>? customDescriptionsList;
+
+  @override
+  String? get phaseName => base.phaseName;
 }

@@ -1,8 +1,11 @@
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 
 import 'accessory.dart';
 
@@ -19,7 +22,7 @@ class AccessoryAbrasion extends StatelessWidget with AccessoryBuilder {
   /// 磨损度文字颜色
   final Color textColor;
 
-  /// 磨损进度
+  /// 磨损进度文字尺寸
   final double textFontSize;
 
   /// 磨损文字四周的间距。在[enableText]为true时有效
@@ -31,6 +34,15 @@ class AccessoryAbrasion extends StatelessWidget with AccessoryBuilder {
   /// 磨损进度箭头颜色
   final String arrowColor;
 
+  /// 款式内容
+  final String? phaseValue;
+
+  /// 款式文字尺寸
+  final double phaseFontSize;
+
+  /// 款式颜色(不带#号：ff0000）
+  final String? phaseColor;
+
   const AccessoryAbrasion({
     Key? key,
     required this.value,
@@ -41,31 +53,59 @@ class AccessoryAbrasion extends StatelessWidget with AccessoryBuilder {
     this.backgroundColor,
     this.arrowColor = '#666666',
     this.textFontSize = 9,
+    this.phaseValue,
+    this.phaseFontSize = 9,
+    this.phaseColor,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     List<Widget> backLayerChildren = [];
     double heightForIndicator = 4;
+    final showPhaseColor =
+        phaseColor ?? AppColors.defaultAccessoryAbrasionPhaseColor;
 
-    /// 磨损描述字符
+    /// 磨损描述字符（磨损值）
     if (enableText) {
-      backLayerChildren.add(
-        Container(
-          child: buildAbrasionText(
-            text: '${S.current.abrasion}：' + value.toString(),
-            textColor: textColor,
-            textFontSize: (textFontSize * 2).customFit,
+      backLayerChildren.add(Row(
+        children: [
+          // 磨损值
+          Expanded(
+            child: Container(
+              child: buildAbrasionText(
+                text: ('${S.current.abrasion}：' + value.toString()).breakWord(),
+                textColor: textColor,
+                textFontSize: (textFontSize * 2).customFit,
+              ),
+              padding: textPadding,
+            ),
           ),
-          padding: textPadding,
-        ),
-      );
+          // 款式
+          if (phaseValue != null && phaseValue!.isNotEmpty)
+            Container(
+              padding: EdgeInsets.symmetric(vertical: 1, horizontal: 3),
+              decoration: BoxDecoration(
+                border: Border.all(
+                    color: AppColors.fromHex(showPhaseColor), width: 1),
+                borderRadius: BorderRadius.circular(2),
+              ),
+              child: Text(
+                phaseValue ?? '',
+                style: TextStyle(
+                    fontSize: phaseFontSize,
+                    color: AppColors.fromHex(showPhaseColor)),
+              ),
+            )
+        ],
+      ));
     }
     backLayerChildren.add(
       SizedBox(
         height: heightForIndicator,
       ),
     );
+
+    /// 磨损度图片指示条
     backLayerChildren.add(
       Container(
         height: 4,
@@ -88,6 +128,7 @@ class AccessoryAbrasion extends StatelessWidget with AccessoryBuilder {
             children: backLayerChildren,
           ),
 
+          /// 磨损度箭头
           /// Positioned用于辅助Align进行定位
           Positioned(
             left: 0,

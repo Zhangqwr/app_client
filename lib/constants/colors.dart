@@ -163,6 +163,9 @@ class AppColors {
   //登录禁用文字颜色
   static const Color loginTextDisableColor = Color(0xffBEBEBE);
 
+  /// 磨损度组件中默认的款式颜色
+  static const String defaultAccessoryAbrasionPhaseColor = '333333';
+
   /// 颜色创建方法
   /// - [colorString] 颜色值
   /// - [alpha] 透明度(默认1，0-1)
