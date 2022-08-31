@@ -190,6 +190,7 @@ class _SellingStockPageState extends State<SellingStockPage>
     _model.sort = newValue;
     _model.clearListData();
     _model.refresh();
+    _pocket.removeAll();
     setState(() {});
   }
 
