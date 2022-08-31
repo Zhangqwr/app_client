@@ -1,6 +1,6 @@
 {
-    "name": "cs2go",
-    "short_name": "cs2go",
+    "name": "CS2GO",
+    "short_name": "CS2GO",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

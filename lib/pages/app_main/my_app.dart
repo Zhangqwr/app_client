@@ -16,6 +16,7 @@ import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/provider/system_message_model.dart';
 import 'package:cs2go_app/provider/themeStore.p.dart';
 import 'package:cs2go_app/routes/app_router.dart';
+import 'package:cs2go_app/utils/document_title_modifier.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_router_observer.dart';
 import 'package:flutter/foundation.dart';
@@ -119,6 +120,7 @@ class _MyAppState extends State<MyApp> {
                 appRouter,
                 navigatorObservers: () => [
                   EventTrackerRouterObserver(),
+                  if (kIsWeb) DocumentTitleModifier(),
                 ],
               ),
               routeInformationProvider: appRouter.routeInfoProvider(),
