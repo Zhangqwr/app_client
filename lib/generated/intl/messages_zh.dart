@@ -543,6 +543,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("API KEY未设置，请手动设置"),
         "pleaseOperationManual": MessageLookupByLibrary.simpleMessage("请手动设置"),
         "pleaseReTryBuy": MessageLookupByLibrary.simpleMessage("请重新购买"),
+        "pleaseResponseTradeOfferInApp":
+            MessageLookupByLibrary.simpleMessage("请前往app回应报价！"),
         "pleaseRetry": MessageLookupByLibrary.simpleMessage("请重试"),
         "pleaseSelectBankAgent":
             MessageLookupByLibrary.simpleMessage("请选择银行机构"),

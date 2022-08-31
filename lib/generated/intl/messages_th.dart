@@ -663,6 +663,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("โปรดตั้งค่าด้วยตนเอง"),
         "pleaseReTryBuy":
             MessageLookupByLibrary.simpleMessage("กรุณาสั่งซื้อใหม่อีกครั้ง"),
+        "pleaseResponseTradeOfferInApp": MessageLookupByLibrary.simpleMessage(
+            "กรุณาไปที่แอพเพื่อตอบใบเสนอราคา！"),
         "pleaseRetry": MessageLookupByLibrary.simpleMessage("กรุณาลองอีกครั้ง"),
         "pleaseSelectBankAgent":
             MessageLookupByLibrary.simpleMessage("กรุณาเลือกธนาคาร"),

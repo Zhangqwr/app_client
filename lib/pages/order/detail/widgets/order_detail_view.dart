@@ -3,12 +3,12 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/api/cookie_jar.dart';
 import 'package:cs2go_app/dialogs/dqf_buy_success_dialog.dart';
 import 'package:cs2go_app/dialogs/send_trade_offer_success_dialog.dart';
+import 'package:cs2go_app/dialogs/to_app_receive_tradeoffer_dialog.dart';
 import 'package:cs2go_app/dialogs/to_app_send_tradeoffer_dialog.dart';
 import 'package:cs2go_app/events/buy_success_event.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/packages/counter/src/counter.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/join_steam_time.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/order_props.dart';
@@ -32,7 +32,6 @@ import 'package:ffcache/ffcache.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
-import 'package:provider/provider.dart';
 
 import '../../../browser/invisible_paysolution_webview_page.dart';
 import 'header.dart';
@@ -294,7 +293,10 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
 
   /// 待接收报价的需要接收报价
   _receiveOrder(Order data) async {
-    var _userModel = Provider.of<UserModel>(context, listen: false);
+    if (kIsWeb) {
+      presentToAppReceiveTradeOfferDialog(context);
+      return;
+    }
     String title = "STEAM";
     String? token = (await MyCookie.authorizationCookie())?.value;
     String url =

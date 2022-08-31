@@ -661,5 +661,6 @@
   "confirmVertificationCode":"确认验证码",
   "payFailedPleaseRetry":"支付失败，请重新操作",
   "resendCode":"重新发送",
-  "pleaseSendTradeOfferInApp":"请前往app发送报价！"
+  "pleaseSendTradeOfferInApp":"请前往app发送报价！",
+  "pleaseResponseTradeOfferInApp":"请前往app回应报价！"
 }

@@ -100,10 +100,10 @@ class S {
     );
   }
 
-  /// `sending trade offer`
+  /// `send the trade offer`
   String get sendTradeOffer {
     return Intl.message(
-      'sending trade offer',
+      'send the trade offer',
       name: 'sendTradeOffer',
       desc: '',
       args: [],
@@ -550,10 +550,10 @@ class S {
     );
   }
 
-  /// `purchase`
+  /// `buy`
   String get commonBtnTitleBuy {
     return Intl.message(
-      'purchase',
+      'buy',
       name: 'commonBtnTitleBuy',
       desc: '',
       args: [],
@@ -600,20 +600,20 @@ class S {
     );
   }
 
-  /// `No collected classes`
+  /// `No collection`
   String get noCollectClass {
     return Intl.message(
-      'No collected classes',
+      'No collection',
       name: 'noCollectClass',
       desc: '',
       args: [],
     );
   }
 
-  /// `Please type in class name`
+  /// `Please type in category name`
   String get hintTextInputClassName {
     return Intl.message(
-      'Please type in class name',
+      'Please type in category name',
       name: 'hintTextInputClassName',
       desc: '',
       args: [],
@@ -630,10 +630,10 @@ class S {
     );
   }
 
-  /// `Current selling number`
+  /// `(-) on sale`
   String get currentSellingNum {
     return Intl.message(
-      'Current selling number',
+      '(-) on sale',
       name: 'currentSellingNum',
       desc: '',
       args: [],
@@ -880,10 +880,10 @@ class S {
     );
   }
 
-  /// `Stickers abrasion`
+  /// `Stickers demage value`
   String get stickersAbrasion {
     return Intl.message(
-      'Stickers abrasion',
+      'Stickers demage value',
       name: 'stickersAbrasion',
       desc: '',
       args: [],
@@ -1490,10 +1490,10 @@ class S {
     );
   }
 
-  /// `Please enter template number 0-1000`
+  /// `Please enter the number 0-1000`
   String get hintTextInputTemplateNumber {
     return Intl.message(
-      'Please enter template number 0-1000',
+      'Please enter the number 0-1000',
       name: 'hintTextInputTemplateNumber',
       desc: '',
       args: [],
@@ -1610,10 +1610,10 @@ class S {
     );
   }
 
-  /// `Purchase price`
+  /// `buy price`
   String get buyPrice {
     return Intl.message(
-      'Purchase price',
+      'buy price',
       name: 'buyPrice',
       desc: '',
       args: [],
@@ -1660,20 +1660,20 @@ class S {
     );
   }
 
-  /// `Want price`
+  /// `purchase price`
   String get wantPrice {
     return Intl.message(
-      'Want price',
+      'purchase price',
       name: 'wantPrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `Sale from Steam`
+  /// `on sale in Steam`
   String get fromSteamRelease {
     return Intl.message(
-      'Sale from Steam',
+      'on sale in Steam',
       name: 'fromSteamRelease',
       desc: '',
       args: [],
@@ -1880,20 +1880,20 @@ class S {
     );
   }
 
-  /// `current Wanting`
+  /// `current purchase order`
   String get currentWanting {
     return Intl.message(
-      'current Wanting',
+      'current purchase order',
       name: 'currentWanting',
       desc: '',
       args: [],
     );
   }
 
-  /// `I want to buy`
+  /// `I want to purchase`
   String get wantToBuy {
     return Intl.message(
-      'I want to buy',
+      'I want to purchase',
       name: 'wantToBuy',
       desc: '',
       args: [],
@@ -1950,10 +1950,10 @@ class S {
     );
   }
 
-  /// `Termination of wants`
+  /// `Termination of purchase`
   String get terminationWant {
     return Intl.message(
-      'Termination of wants',
+      'Termination of purchase',
       name: 'terminationWant',
       desc: '',
       args: [],
@@ -1980,10 +1980,10 @@ class S {
     );
   }
 
-  /// `The offer has been terminated and the balance unfrozen.`
+  /// `The purchase offer has been terminated and the balance unfrozen.`
   String get wantHadEndBalanceHadThaw {
     return Intl.message(
-      'The offer has been terminated and the balance unfrozen.',
+      'The purchase offer has been terminated and the balance unfrozen.',
       name: 'wantHadEndBalanceHadThaw',
       desc: '',
       args: [],
@@ -2000,10 +2000,10 @@ class S {
     );
   }
 
-  /// `check wants to buy`
+  /// `check purchase order`
   String get lookWant {
     return Intl.message(
-      'check wants to buy',
+      'check purchase order',
       name: 'lookWant',
       desc: '',
       args: [],
@@ -2270,40 +2270,40 @@ class S {
     );
   }
 
-  /// `Create want to buy successfully`
+  /// `Create purchase order successfully`
   String get createWantResultToast {
     return Intl.message(
-      'Create want to buy successfully',
+      'Create purchase order successfully',
       name: 'createWantResultToast',
       desc: '',
       args: [],
     );
   }
 
-  /// `wanting`
+  /// `purchasing order`
   String get wanting {
     return Intl.message(
-      'wanting',
+      'purchasing order',
       name: 'wanting',
       desc: '',
       args: [],
     );
   }
 
-  /// `wants to buy list`
+  /// `purchase order list`
   String get wantRecords {
     return Intl.message(
-      'wants to buy list',
+      'purchase order list',
       name: 'wantRecords',
       desc: '',
       args: [],
     );
   }
 
-  /// `Launch a want to buy`
+  /// `Launch a purchase order`
   String get wantLaunch {
     return Intl.message(
-      'Launch a want to buy',
+      'Launch a purchase order',
       name: 'wantLaunch',
       desc: '',
       args: [],
@@ -2320,10 +2320,10 @@ class S {
     );
   }
 
-  /// `Invalid want to buy`
+  /// `Invalid purchase order`
   String get invalidWant {
     return Intl.message(
-      'Invalid want to buy',
+      'Invalid purchase order',
       name: 'invalidWant',
       desc: '',
       args: [],
@@ -2400,10 +2400,10 @@ class S {
     );
   }
 
-  /// `Make an offer to the seller, and once the seller accepts the offer, the item goes directly to your Steam inventory, with no need to confirm receipt and retrieval.`
+  /// `Send an offer to the seller, and once the seller accepts the offer, the item goes directly to your Steam inventory, with no need to confirm it and retrieval.`
   String get paySucSendOfferNotice {
     return Intl.message(
-      'Make an offer to the seller, and once the seller accepts the offer, the item goes directly to your Steam inventory, with no need to confirm receipt and retrieval.',
+      'Send an offer to the seller, and once the seller accepts the offer, the item goes directly to your Steam inventory, with no need to confirm it and retrieval.',
       name: 'paySucSendOfferNotice',
       desc: '',
       args: [],
@@ -2420,10 +2420,10 @@ class S {
     );
   }
 
-  /// `Trade offer sent successfully`
+  /// `offer sent`
   String get sendOfferSuc {
     return Intl.message(
-      'Trade offer sent successfully',
+      'offer sent',
       name: 'sendOfferSuc',
       desc: '',
       args: [],
@@ -2470,10 +2470,10 @@ class S {
     );
   }
 
-  /// `Confirm to buy`
+  /// `Confirm the purchase order`
   String get confirmWant {
     return Intl.message(
-      'Confirm to buy',
+      'Confirm the purchase order',
       name: 'confirmWant',
       desc: '',
       args: [],
@@ -2500,60 +2500,60 @@ class S {
     );
   }
 
-  /// `the max wants price`
+  /// `the max purchase order price`
   String get maxWantPrice {
     return Intl.message(
-      'the max wants price',
+      'the max purchase order price',
       name: 'maxWantPrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `items on the shelves`
+  /// `items on sale`
   String get goodsToTheShelves {
     return Intl.message(
-      'items on the shelves',
+      'items on sale',
       name: 'goodsToTheShelves',
       desc: '',
       args: [],
     );
   }
 
-  /// `On the shelves`
+  /// `on sale`
   String get toTheShelves {
     return Intl.message(
-      'On the shelves',
+      'on sale',
       name: 'toTheShelves',
       desc: '',
       args: [],
     );
   }
 
-  /// `On the shelves confirm`
+  /// `On sale confirm`
   String get toTheShelvesConfirm {
     return Intl.message(
-      'On the shelves confirm',
+      'On sale confirm',
       name: 'toTheShelvesConfirm',
       desc: '',
       args: [],
     );
   }
 
-  /// `Take down  from the shelves`
+  /// `off sale`
   String get downTheShelves {
     return Intl.message(
-      'Take down  from the shelves',
+      'off sale',
       name: 'downTheShelves',
       desc: '',
       args: [],
     );
   }
 
-  /// `take down  from the shelves confirm`
+  /// `off sale confirm`
   String get downTheShelvesConfirm {
     return Intl.message(
-      'take down  from the shelves confirm',
+      'off sale confirm',
       name: 'downTheShelvesConfirm',
       desc: '',
       args: [],
@@ -2580,10 +2580,10 @@ class S {
     );
   }
 
-  /// `{param1} pieces successfully mounted, {param2} pieces failed`
+  /// `{param1} pieces successfully on sale, {param2} pieces failed`
   String toTheShelvesResultNumberNotice(Object param1, Object param2) {
     return Intl.message(
-      '$param1 pieces successfully mounted, $param2 pieces failed',
+      '$param1 pieces successfully on sale, $param2 pieces failed',
       name: 'toTheShelvesResultNumberNotice',
       desc: '',
       args: [param1, param2],
@@ -2630,30 +2630,30 @@ class S {
     );
   }
 
-  /// `onfirm to remove the selected item from the shelves? (total {param1})`
+  /// `confirm to off sale the selected item ? (total {param1})`
   String confirmDownTheShelvesSelectedGoods(Object param1) {
     return Intl.message(
-      'onfirm to remove the selected item from the shelves? (total $param1)',
+      'confirm to off sale the selected item ? (total $param1)',
       name: 'confirmDownTheShelvesSelectedGoods',
       desc: '',
       args: [param1],
     );
   }
 
-  /// `Please select the items you want to remove`
+  /// `Please select the items you want to off sale`
   String get selectDownTheShelvesGoods {
     return Intl.message(
-      'Please select the items you want to remove',
+      'Please select the items you want to off sale',
       name: 'selectDownTheShelvesGoods',
       desc: '',
       args: [],
     );
   }
 
-  /// `Please select the item whose price you want to change`
+  /// `Please select the item whose price you want to modify the price.`
   String get selectNeedChangePriceGoods {
     return Intl.message(
-      'Please select the item whose price you want to change',
+      'Please select the item whose price you want to modify the price.',
       name: 'selectNeedChangePriceGoods',
       desc: '',
       args: [],
@@ -2720,10 +2720,10 @@ class S {
     );
   }
 
-  /// `Abrasion：{code}`
+  /// `demage value：{code}`
   String webAbrasion(Object code) {
     return Intl.message(
-      'Abrasion：$code',
+      'demage value：$code',
       name: 'webAbrasion',
       desc: '',
       args: [code],
@@ -2890,10 +2890,10 @@ class S {
     );
   }
 
-  /// `3. The seller sends the Steam transaction offer to the buyer in CS2GO APP;`
+  /// `3. The seller sends the Steam trade offer to the buyer in CS2GO APP;`
   String get quickSellProcessInfoThird {
     return Intl.message(
-      '3. The seller sends the Steam transaction offer to the buyer in CS2GO APP;',
+      '3. The seller sends the Steam trade offer to the buyer in CS2GO APP;',
       name: 'quickSellProcessInfoThird',
       desc: '',
       args: [],
@@ -3270,10 +3270,10 @@ class S {
     );
   }
 
-  /// `selling items`
+  /// `selling`
   String get sellingGoods {
     return Intl.message(
-      'selling items',
+      'selling',
       name: 'sellingGoods',
       desc: '',
       args: [],
@@ -3660,10 +3660,10 @@ class S {
     );
   }
 
-  /// `Sending trade offer successfully`
+  /// `Sent trade offer successfully`
   String get sendTradeSuccess {
     return Intl.message(
-      'Sending trade offer successfully',
+      'Sent trade offer successfully',
       name: 'sendTradeSuccess',
       desc: '',
       args: [],
@@ -3720,10 +3720,10 @@ class S {
     );
   }
 
-  /// `Wanting items`
+  /// `purchase order is exsting`
   String get accessoryWanting {
     return Intl.message(
-      'Wanting items',
+      'purchase order is exsting',
       name: 'accessoryWanting',
       desc: '',
       args: [],
@@ -3800,10 +3800,10 @@ class S {
     );
   }
 
-  /// `The store has been closed, the items already on the shelves will not be displayed, and new items cannot be put on the shelves`
+  /// `The store has been closed, the items on sale will not be displayed, and new items cannot be put on sale.`
   String get shopForbiddenGoodsInvisibleAndCannotSell {
     return Intl.message(
-      'The store has been closed, the items already on the shelves will not be displayed, and new items cannot be put on the shelves',
+      'The store has been closed, the items on sale will not be displayed, and new items cannot be put on sale.',
       name: 'shopForbiddenGoodsInvisibleAndCannotSell',
       desc: '',
       args: [],
@@ -3820,30 +3820,30 @@ class S {
     );
   }
 
-  /// `The store is offline, and the shelves will not be displayed. Do you want to continue the shelves?`
+  /// `The store is offline, and the items will not be displayed. Do you want to continueon sale?`
   String get shopOfflineAreYouSureSell {
     return Intl.message(
-      'The store is offline, and the shelves will not be displayed. Do you want to continue the shelves?',
+      'The store is offline, and the items will not be displayed. Do you want to continueon sale?',
       name: 'shopOfflineAreYouSureSell',
       desc: '',
       args: [],
     );
   }
 
-  /// `On selling`
+  /// `On sell`
   String get onSelling {
     return Intl.message(
-      'On selling',
+      'On sell',
       name: 'onSelling',
       desc: '',
       args: [],
     );
   }
 
-  /// `Has been off the shelves`
+  /// `off sale`
   String get deSelling {
     return Intl.message(
-      'Has been off the shelves',
+      'off sale',
       name: 'deSelling',
       desc: '',
       args: [],
@@ -3870,10 +3870,10 @@ class S {
     );
   }
 
-  /// `The takedown failed`
+  /// `off sale failed`
   String get deSellingFail {
     return Intl.message(
-      'The takedown failed',
+      'off sale failed',
       name: 'deSellingFail',
       desc: '',
       args: [],
@@ -4270,10 +4270,10 @@ class S {
     );
   }
 
-  /// `Chapter cloth`
+  /// `Patch`
   String get clothChapter {
     return Intl.message(
-      'Chapter cloth',
+      'Patch',
       name: 'clothChapter',
       desc: '',
       args: [],
@@ -4510,10 +4510,10 @@ class S {
     );
   }
 
-  /// `Waiting for seller's offer en`
+  /// `Waiting for seller sending offer`
   String get waitingSellerOffer {
     return Intl.message(
-      'Waiting for seller\'s offer en',
+      'Waiting for seller sending offer',
       name: 'waitingSellerOffer',
       desc: '',
       args: [],
@@ -4810,20 +4810,20 @@ class S {
     );
   }
 
-  /// `Bank card number`
+  /// `Bank account number`
   String get bankCardNumber {
     return Intl.message(
-      'Bank card number',
+      'Bank account number',
       name: 'bankCardNumber',
       desc: '',
       args: [],
     );
   }
 
-  /// `Please enter {length}  bank card number`
+  /// `Please enter {length}  bank account number`
   String pleaseInputBankCardNumberWithLength(Object length) {
     return Intl.message(
-      'Please enter $length  bank card number',
+      'Please enter $length  bank account number',
       name: 'pleaseInputBankCardNumberWithLength',
       desc: '',
       args: [length],
@@ -4880,10 +4880,10 @@ class S {
     );
   }
 
-  /// `Invite friends to get a chance to draw prizes.`
+  /// `Invite friends to get a chance to  get your free lottery.`
   String get webInviteFriendGetLotteryTime {
     return Intl.message(
-      'Invite friends to get a chance to draw prizes.',
+      'Invite friends to get a chance to  get your free lottery.',
       name: 'webInviteFriendGetLotteryTime',
       desc: '',
       args: [],
@@ -4910,10 +4910,10 @@ class S {
     );
   }
 
-  /// `You have received {number} lucky draw opportunities`
+  /// `****You have received {number} lucky draw opportunities`
   String webYourTotalLotteryTimes(Object number) {
     return Intl.message(
-      'You have received $number lucky draw opportunities',
+      '****You have received $number lucky draw opportunities',
       name: 'webYourTotalLotteryTimes',
       desc: '',
       args: [number],
@@ -4970,10 +4970,10 @@ class S {
     );
   }
 
-  /// `Get it successfully.`
+  /// `got it`
   String get webReceiveSuccess {
     return Intl.message(
-      'Get it successfully.',
+      'got it',
       name: 'webReceiveSuccess',
       desc: '',
       args: [],
@@ -5150,30 +5150,30 @@ class S {
     );
   }
 
-  /// `1. Each person can win one lucky draw every day.`
+  /// `***1. Each person can win one lucky draw every day.`
   String get webActivityLotteryRulesFirst {
     return Intl.message(
-      '1. Each person can win one lucky draw every day.',
+      '***1. Each person can win one lucky draw every day.',
       name: 'webActivityLotteryRulesFirst',
       desc: '',
       args: [],
     );
   }
 
-  /// `2. Bind others' invitation code will get a lucky draw.`
+  /// `***2. Bind others' invitation code will get a lucky draw.`
   String get webActivityLotteryRulesSecond {
     return Intl.message(
-      '2. Bind others\' invitation code will get a lucky draw.',
+      '***2. Bind others\' invitation code will get a lucky draw.',
       name: 'webActivityLotteryRulesSecond',
       desc: '',
       args: [],
     );
   }
 
-  /// `3. Each user invited will get an extra chance to draw a prize`
+  /// `****3. Each user invited will get an extra chance to draw a prize`
   String get webActivityLotteryRulesThird {
     return Intl.message(
-      '3. Each user invited will get an extra chance to draw a prize',
+      '****3. Each user invited will get an extra chance to draw a prize',
       name: 'webActivityLotteryRulesThird',
       desc: '',
       args: [],
@@ -5210,10 +5210,10 @@ class S {
     );
   }
 
-  /// `下拉刷新`
+  /// `pulling to refresh`
   String get webPullingText {
     return Intl.message(
-      '下拉刷新',
+      'pulling to refresh',
       name: 'webPullingText',
       desc: '',
       args: [],
@@ -5340,10 +5340,10 @@ class S {
     );
   }
 
-  /// `Download CS2GO and draw free prizes now`
+  /// `Download CS2GO and get your free lottery`
   String get webDownloadLotteryPrizeAtNow {
     return Intl.message(
-      'Download CS2GO and draw free prizes now',
+      'Download CS2GO and get your free lottery',
       name: 'webDownloadLotteryPrizeAtNow',
       desc: '',
       args: [],
@@ -5380,10 +5380,10 @@ class S {
     );
   }
 
-  /// `Copy successfully`
+  /// `Copyed`
   String get webCopySuccess {
     return Intl.message(
-      'Copy successfully',
+      'Copyed',
       name: 'webCopySuccess',
       desc: '',
       args: [],
@@ -5490,10 +5490,10 @@ class S {
     );
   }
 
-  /// `CSGO skin lottery free`
+  /// `CSGO skin loterry`
   String get webActivityFreeLottery {
     return Intl.message(
-      'CSGO skin lottery free',
+      'CSGO skin loterry',
       name: 'webActivityFreeLottery',
       desc: '',
       args: [],
@@ -5570,10 +5570,10 @@ class S {
     );
   }
 
-  /// `View diagram request has been initiated, please wait patiently`
+  /// `View diagram request has beensned, please wait patiently`
   String get waitAMoment {
     return Intl.message(
-      'View diagram request has been initiated, please wait patiently',
+      'View diagram request has beensned, please wait patiently',
       name: 'waitAMoment',
       desc: '',
       args: [],
@@ -5640,20 +5640,20 @@ class S {
     );
   }
 
-  /// `Save success`
+  /// `Saved`
   String get saveSuccess {
     return Intl.message(
-      'Save success',
+      'Saved',
       name: 'saveSuccess',
       desc: '',
       args: [],
     );
   }
 
-  /// `Save failed`
+  /// `not saved`
   String get saveFailed {
     return Intl.message(
-      'Save failed',
+      'not saved',
       name: 'saveFailed',
       desc: '',
       args: [],
@@ -5790,20 +5790,20 @@ class S {
     );
   }
 
-  /// `Abrasion`
+  /// `damega value`
   String get abrasion {
     return Intl.message(
-      'Abrasion',
+      'damega value',
       name: 'abrasion',
       desc: '',
       args: [],
     );
   }
 
-  /// `Design templates`
+  /// `skin plant`
   String get paintSeed {
     return Intl.message(
-      'Design templates',
+      'skin plant',
       name: 'paintSeed',
       desc: '',
       args: [],
@@ -5820,10 +5820,10 @@ class S {
     );
   }
 
-  /// `After you pay successfully, the seller will deliver the items within 12 hours, and you need to receive the items within 12 hours.`
+  /// `After you payment, the seller will deliver  the items within 12 hours, and you need to receive it within 12 hours.`
   String get buyDqfPaymentNotice {
     return Intl.message(
-      'After you pay successfully, the seller will deliver the items within 12 hours, and you need to receive the items within 12 hours.',
+      'After you payment, the seller will deliver  the items within 12 hours, and you need to receive it within 12 hours.',
       name: 'buyDqfPaymentNotice',
       desc: '',
       args: [],
@@ -5870,40 +5870,40 @@ class S {
     );
   }
 
-  /// `mark successfully`
+  /// `marked`
   String get webCollectionSuccess {
     return Intl.message(
-      'mark successfully',
+      'marked',
       name: 'webCollectionSuccess',
       desc: '',
       args: [],
     );
   }
 
-  /// `Unbookmark successfully`
+  /// `Unbookmark`
   String get webCancelCollection {
     return Intl.message(
-      'Unbookmark successfully',
+      'Unbookmark',
       name: 'webCancelCollection',
       desc: '',
       args: [],
     );
   }
 
-  /// `follow successfully`
+  /// `followed`
   String get webFocusSuccess {
     return Intl.message(
-      'follow successfully',
+      'followed',
       name: 'webFocusSuccess',
       desc: '',
       args: [],
     );
   }
 
-  /// `Unfollow successfully`
+  /// `unfollowed`
   String get webCancelFocus {
     return Intl.message(
-      'Unfollow successfully',
+      'unfollowed',
       name: 'webCancelFocus',
       desc: '',
       args: [],
@@ -5920,20 +5920,20 @@ class S {
     );
   }
 
-  /// `Steam information is not public.`
+  /// `Steam information is unpublished.`
   String get steamInfoNoPublic {
     return Intl.message(
-      'Steam information is not public.',
+      'Steam information is unpublished.',
       name: 'steamInfoNoPublic',
       desc: '',
       args: [],
     );
   }
 
-  /// `Your Steam information is not public, please update the public Settings to avoid failed transactions.`
+  /// `Your Steam information is not public, please update the settings to avoid failed transactions.`
   String get steamInfoNoPublicDescribe {
     return Intl.message(
-      'Your Steam information is not public, please update the public Settings to avoid failed transactions.',
+      'Your Steam information is not public, please update the settings to avoid failed transactions.',
       name: 'steamInfoNoPublicDescribe',
       desc: '',
       args: [],
@@ -6010,20 +6010,20 @@ class S {
     );
   }
 
-  /// `The items you buy,  need to handle the quote.`
+  /// `The items you buy,  need to handle the offer.`
   String get needBuyOrderHandle {
     return Intl.message(
-      'The items you buy,  need to handle the quote.',
+      'The items you buy,  need to handle the offer.',
       name: 'needBuyOrderHandle',
       desc: '',
       args: [],
     );
   }
 
-  /// `The items you sell, need to handle the quote.`
+  /// `The items you sell, need to handle the offer.`
   String get needSellOrderHandle {
     return Intl.message(
-      'The items you sell, need to handle the quote.',
+      'The items you sell, need to handle the offer.',
       name: 'needSellOrderHandle',
       desc: '',
       args: [],
@@ -6040,10 +6040,10 @@ class S {
     );
   }
 
-  /// `You currently have orders wait to pay, please go to payment.`
+  /// `You current have orders wait to pay, please go to pay.`
   String get buyOrderWaitPayDesc {
     return Intl.message(
-      'You currently have orders wait to pay, please go to payment.',
+      'You current have orders wait to pay, please go to pay.',
       name: 'buyOrderWaitPayDesc',
       desc: '',
       args: [],
@@ -6060,40 +6060,40 @@ class S {
     );
   }
 
-  /// `The bank card number error`
+  /// `The bank account is incorrect`
   String get bankcardNumberError {
     return Intl.message(
-      'The bank card number error',
+      'The bank account is incorrect',
       name: 'bankcardNumberError',
       desc: '',
       args: [],
     );
   }
 
-  /// `recently 7 days`
+  /// `recent 7 days`
   String get recentlySevenDays {
     return Intl.message(
-      'recently 7 days',
+      'recent 7 days',
       name: 'recentlySevenDays',
       desc: '',
       args: [],
     );
   }
 
-  /// `recently 30 days`
+  /// `recent 30 days`
   String get recentlyThirtyDays {
     return Intl.message(
-      'recently 30 days',
+      'recent 30 days',
       name: 'recentlyThirtyDays',
       desc: '',
       args: [],
     );
   }
 
-  /// `recently 60 days`
+  /// `recent 60 days`
   String get recentlySixtyDays {
     return Intl.message(
-      'recently 60 days',
+      'recent 60 days',
       name: 'recentlySixtyDays',
       desc: '',
       args: [],
@@ -6110,10 +6110,10 @@ class S {
     );
   }
 
-  /// `Load error, click retry.`
+  /// `Load error, click to try again`
   String get loadErrorClickRetry {
     return Intl.message(
-      'Load error, click retry.',
+      'Load error, click to try again',
       name: 'loadErrorClickRetry',
       desc: '',
       args: [],
@@ -6140,10 +6140,10 @@ class S {
     );
   }
 
-  /// `Data not found`
+  /// `Data not exsit`
   String get dataNotFound {
     return Intl.message(
-      'Data not found',
+      'Data not exsit',
       name: 'dataNotFound',
       desc: '',
       args: [],
@@ -6340,10 +6340,10 @@ class S {
     );
   }
 
-  /// `{num}wanting items`
+  /// `{num}purchase order`
   String currentWantingNum(Object num) {
     return Intl.message(
-      '${num}wanting items',
+      '${num}purchase order',
       name: 'currentWantingNum',
       desc: '',
       args: [num],
@@ -6380,10 +6380,10 @@ class S {
     );
   }
 
-  /// `The balance is obtained by topping up, which can only be used for items purchase and cannot be withdrawn (the balance is preferred when spending the balance)`
+  /// `The balance is obtained by toping up, which can only be used for items purchase and cannot be withdrawn (the balance is preferred when purchase items)`
   String get balanceNoWithdrawalDesc {
     return Intl.message(
-      'The balance is obtained by topping up, which can only be used for items purchase and cannot be withdrawn (the balance is preferred when spending the balance)',
+      'The balance is obtained by toping up, which can only be used for items purchase and cannot be withdrawn (the balance is preferred when purchase items)',
       name: 'balanceNoWithdrawalDesc',
       desc: '',
       args: [],
@@ -6400,10 +6400,10 @@ class S {
     );
   }
 
-  /// `Purchase or account violation of the frozen balance, including withdrawals and non-withdrawals.`
+  /// `Purchase or account violation frozen balance, including withdrawals and non-withdrawals.`
   String get balanceFrozenDesc {
     return Intl.message(
-      'Purchase or account violation of the frozen balance, including withdrawals and non-withdrawals.',
+      'Purchase or account violation frozen balance, including withdrawals and non-withdrawals.',
       name: 'balanceFrozenDesc',
       desc: '',
       args: [],
@@ -6440,10 +6440,10 @@ class S {
     );
   }
 
-  /// `In order to inform you of the delivery in time, please verify the phone number.`
+  /// `In order to inform you of the delivery in time, please bind the phone number.`
   String get bindPhoneDescribe {
     return Intl.message(
-      'In order to inform you of the delivery in time, please verify the phone number.',
+      'In order to inform you of the delivery in time, please bind the phone number.',
       name: 'bindPhoneDescribe',
       desc: '',
       args: [],
@@ -6460,10 +6460,10 @@ class S {
     );
   }
 
-  /// `Your phone number will only be used to receive transaction information. CS2GO will not use your phone number to request your Steam account or other information.`
+  /// `Your phone number will only be used to receive transaction information. CS2GO will not use your phone number to request your steam account or other information.`
   String get bindPhoneDescribeDetailed {
     return Intl.message(
-      'Your phone number will only be used to receive transaction information. CS2GO will not use your phone number to request your Steam account or other information.',
+      'Your phone number will only be used to receive transaction information. CS2GO will not use your phone number to request your steam account or other information.',
       name: 'bindPhoneDescribeDetailed',
       desc: '',
       args: [],
@@ -6530,20 +6530,20 @@ class S {
     );
   }
 
-  /// `1. After you initiate the offer, the seller will respond to the offer within 12 hours.`
+  /// `1. After you sending the trade offer, the seller will respond it within 12 hours.`
   String get buyTips1 {
     return Intl.message(
-      '1. After you initiate the offer, the seller will respond to the offer within 12 hours.',
+      '1. After you sending the trade offer, the seller will respond it within 12 hours.',
       name: 'buyTips1',
       desc: '',
       args: [],
     );
   }
 
-  /// `2. Seller malicious cancellation, modification, timeout will be punished by the system,  and the payment will be refunded the way it came.`
+  /// `2. Seller malicious cancellation,modification, timeout will be punished by the system,  and the payment will be refunded the way it came.`
   String get buyTips2 {
     return Intl.message(
-      '2. Seller malicious cancellation, modification, timeout will be punished by the system,  and the payment will be refunded the way it came.',
+      '2. Seller malicious cancellation,modification, timeout will be punished by the system,  and the payment will be refunded the way it came.',
       name: 'buyTips2',
       desc: '',
       args: [],
@@ -6560,40 +6560,40 @@ class S {
     );
   }
 
-  /// `*After the seller responds to the offer, you do not need to confirm the receipt of the items. Please do not accept the seller's revised Steam offer.`
+  /// `*After the seller responds to the offer, you do not need to confirm it. Please do not accept the seller's modified steam offer.`
   String get buyTips4 {
     return Intl.message(
-      '*After the seller responds to the offer, you do not need to confirm the receipt of the items. Please do not accept the seller\'s revised Steam offer.',
+      '*After the seller responds to the offer, you do not need to confirm it. Please do not accept the seller\'s modified steam offer.',
       name: 'buyTips4',
       desc: '',
       args: [],
     );
   }
 
-  /// `1. After a successful purchase, the seller will make an offer within 12 hours.`
+  /// `1. After buying, the seller will send the offer within 12 hours.`
   String get buyTips5 {
     return Intl.message(
-      '1. After a successful purchase, the seller will make an offer within 12 hours.',
+      '1. After buying, the seller will send the offer within 12 hours.',
       name: 'buyTips5',
       desc: '',
       args: [],
     );
   }
 
-  /// `2. Buyer will be punished by the system for malicious cancellations, timeouts and revised offers.`
+  /// `2. Buyer will be punished by the system for malicious cancellations, timeouts and modify offers.`
   String get buyTips6 {
     return Intl.message(
-      '2. Buyer will be punished by the system for malicious cancellations, timeouts and revised offers.',
+      '2. Buyer will be punished by the system for malicious cancellations, timeouts and modify offers.',
       name: 'buyTips6',
       desc: '',
       args: [],
     );
   }
 
-  /// `*After the seller makes an offer,  you have to confirm the receipt of the items within 12 hours.  Please pay attention to the message notification.`
+  /// `*After the seller send offer,  you have to confirm the it within 12 hours.  Please pay attention to the message notification.`
   String get buyTips7 {
     return Intl.message(
-      '*After the seller makes an offer,  you have to confirm the receipt of the items within 12 hours.  Please pay attention to the message notification.',
+      '*After the seller send offer,  you have to confirm the it within 12 hours.  Please pay attention to the message notification.',
       name: 'buyTips7',
       desc: '',
       args: [],
@@ -6670,11 +6670,21 @@ class S {
     );
   }
 
-  /// `请前往app发送报价！en`
+  /// `Please send trade offer in APP`
   String get pleaseSendTradeOfferInApp {
     return Intl.message(
-      '请前往app发送报价！en',
+      'Please send trade offer in APP',
       name: 'pleaseSendTradeOfferInApp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请前往app回应报价！\ten`
+  String get pleaseResponseTradeOfferInApp {
+    return Intl.message(
+      '请前往app回应报价！\ten',
+      name: 'pleaseResponseTradeOfferInApp',
       desc: '',
       args: [],
     );

@@ -661,5 +661,6 @@
   "confirmVertificationCode":"ยืนยันรหัสOTP",
   "payFailedPleaseRetry":"การชำระเงินล้มเหลว โปรดลองอีกครั้ง",
   "resendCode":"ส่งใหม่",
-  "pleaseSendTradeOfferInApp":"กรุณาไปที่แอพเพื่อส่งใบเสนอราคา！"
+  "pleaseSendTradeOfferInApp":"กรุณาไปที่แอพเพื่อส่งใบเสนอราคา！",
+  "pleaseResponseTradeOfferInApp":"กรุณาไปที่แอพเพื่อตอบใบเสนอราคา！"
 }
