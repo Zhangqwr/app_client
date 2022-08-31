@@ -1,9 +1,12 @@
 part of requirement_checker;
 
-/// 店铺是否封禁检查。
+/// 店铺在售数量过多检查。
 class ShopSellingBufferChecker implements RequirementItemChecker<bool?> {
   @override
   bool get isHeavy => true;
+
+  @override
+  String get eventTrackerReason => "shop_selling_exceed";
 
   int? selling;
 

@@ -45,6 +45,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
   final FocusNode _priceFocusNode = FocusNode();
   StateSetter? _stateSetter;
 
+  /// 求购数量
   int _quantity = 1;
 
   onWantCreationClick() async {
@@ -69,6 +70,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
         weaponType: widget.detailItem!.categoryType ?? '',
         pieces: _quantity,
         price: unitPrice);
+
     // 打点：调起支付
     EventTrackerBuy.payPanelShow(
         PageNameEnum.wantPage, totalPrice.toDoubleOr(0));
@@ -84,6 +86,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
       return;
     }
 
+    /// 调起支付选择页面
     try {
       openPaySelectView(
           context: context,

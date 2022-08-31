@@ -1,8 +1,12 @@
 part of requirement_checker;
 
+/// Steam 交易状态异常
 class SteamTradeAbleChecker implements RequirementItemChecker<DialogPopValue?> {
   @override
   bool get isHeavy => false;
+
+  @override
+  String get eventTrackerReason => 'steam_error_transaction_state_abnormal';
 
   @override
   Future<bool> match({Response<dynamic>? response}) async {

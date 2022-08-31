@@ -11,6 +11,9 @@ class PaymentBufferChecker implements RequirementItemChecker<DialogPopValue?> {
   bool get isHeavy => false;
 
   @override
+  String get eventTrackerReason => "waiting_pay_buffer";
+
+  @override
   Future<bool> match({Response<dynamic>? response}) async {
     if (response != null) {
       try {

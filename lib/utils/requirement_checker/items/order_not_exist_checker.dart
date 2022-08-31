@@ -1,8 +1,12 @@
 part of requirement_checker;
 
+/// 订单不存在
 class OrderNotExistChecker implements RequirementItemChecker<bool?> {
   @override
   bool get isHeavy => false;
+
+  @override
+  String get eventTrackerReason => "order_not_exist";
 
   @override
   Future<bool> match({Response<dynamic>? response}) async {

@@ -1,6 +1,6 @@
 part of requirement_checker;
 
-/// 报价数量检查
+/// 等待报价数量过多检查
 class TradeOfferBufferChecker
     implements RequirementItemChecker<DialogPopValue?> {
   @override
@@ -10,6 +10,9 @@ class TradeOfferBufferChecker
 
   @override
   bool get isHeavy => false;
+
+  @override
+  String get eventTrackerReason => 'trade_offer_buffer';
 
   @override
   Future<bool> match({Response<dynamic>? response}) async {

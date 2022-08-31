@@ -1,8 +1,12 @@
 part of requirement_checker;
 
+/// 检查Steam交易链接
 class SteamTradeLinkChecker implements RequirementItemChecker<DialogPopValue?> {
   @override
   bool get isHeavy => false;
+
+  @override
+  String get eventTrackerReason => 'steam_error_trade_link';
 
   @override
   Future<bool> match({Response<dynamic>? response}) async {

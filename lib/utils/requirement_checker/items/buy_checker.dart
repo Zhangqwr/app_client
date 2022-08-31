@@ -6,6 +6,9 @@ class BuyChecker implements RequirementItemChecker<DialogPopValue?> {
   bool get isHeavy => false;
 
   @override
+  String get eventTrackerReason => "buy_forbidden";
+
+  @override
   Future<bool> match({Response<dynamic>? response}) async {
     if (response != null) {
       try {

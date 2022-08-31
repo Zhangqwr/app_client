@@ -6,6 +6,9 @@ class PhoneBindingChecker implements RequirementItemChecker<bool?> {
   bool get isHeavy => false;
 
   @override
+  String get eventTrackerReason => "phone_not_binding";
+
+  @override
   Future<bool> match({Response<dynamic>? response}) async {
     /// 暂不知服务器状态码
     if (response != null) {

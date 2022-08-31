@@ -6,8 +6,12 @@ class CashBalanceChecker implements RequirementItemChecker<DialogPopValue?> {
   final double required;
 
   CashBalanceChecker({this.required = 0});
+
   @override
   bool get isHeavy => false;
+
+  @override
+  String get eventTrackerReason => "cash_balance_shortage";
 
   @override
   Future<bool> match({Response<dynamic>? response}) async {
