@@ -408,9 +408,16 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
         ..paymentChannelId = paymentChannelId,
     );
     try {
-      final resp = await BaseNetWork.instance.openapi
-          .getMarketApi()
-          .buy(appAssetBuyIn: appAssetBuyIn);
+      Response<PackStr> resp;
+      if (kIsWeb) {
+        resp = await BaseNetWork.instance.openapi
+            .getMarketApi()
+            .webBuy(appAssetBuyIn: appAssetBuyIn);
+      } else {
+        resp = await BaseNetWork.instance.openapi
+            .getMarketApi()
+            .buy(appAssetBuyIn: appAssetBuyIn);
+      }
       context.hideLoading();
 
       if (resp.data!.code != 0) {
