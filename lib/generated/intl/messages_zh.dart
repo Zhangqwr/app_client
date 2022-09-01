@@ -598,6 +598,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "requestCancelled": MessageLookupByLibrary.simpleMessage("请求已取消"),
         "resendCode": MessageLookupByLibrary.simpleMessage("重新发送"),
         "responseOffer": MessageLookupByLibrary.simpleMessage("回应报价"),
+        "save": MessageLookupByLibrary.simpleMessage("保存"),
         "saveFailed": MessageLookupByLibrary.simpleMessage("保存失败"),
         "saveSuccess": MessageLookupByLibrary.simpleMessage("保存成功"),
         "searchHistory": MessageLookupByLibrary.simpleMessage("搜索历史"),

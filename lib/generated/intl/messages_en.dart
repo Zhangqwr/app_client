@@ -735,6 +735,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Request cancelled"),
         "resendCode": MessageLookupByLibrary.simpleMessage("Resend"),
         "responseOffer": MessageLookupByLibrary.simpleMessage("Response Offer"),
+        "save": MessageLookupByLibrary.simpleMessage("Save"),
         "saveFailed": MessageLookupByLibrary.simpleMessage("not saved"),
         "saveSuccess": MessageLookupByLibrary.simpleMessage("Saved"),
         "searchHistory": MessageLookupByLibrary.simpleMessage("Search history"),

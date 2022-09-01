@@ -662,5 +662,6 @@
   "payFailedPleaseRetry":"Payment failed, please try again",
   "resendCode":"Resend",
   "pleaseSendTradeOfferInApp":"Please send trade offer in APP",
-  "pleaseResponseTradeOfferInApp":"请前往app回应报价！\ten"
+  "pleaseResponseTradeOfferInApp":"请前往app回应报价！\ten",
+  "save":"Save"
 }

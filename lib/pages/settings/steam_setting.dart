@@ -667,7 +667,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
             child: Column(
               children: <Widget>[
                 BtnCustomWidget(
-                    title: S.current.oneKeySet,
+                    title: kIsWeb ? S.current.save : S.current.oneKeySet,
                     titleColor: AppColors.colorFFF,
                     titleSize: duSetFontSize(28),
                     height: 40,
