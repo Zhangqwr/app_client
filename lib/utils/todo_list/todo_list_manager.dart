@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -13,9 +15,9 @@ import 'package:cs2go_app/widgets/activity/zero_buy.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
-import 'dart:async';
 
 /// 待完成列表类型
 enum TodoListType {
@@ -196,8 +198,12 @@ class TodoListManager {
   Future<List<TodoListItem>> loadData(bool firstLaunch) async {
     try {
       final api = BaseNetWork.instance.openapi.getMeApi();
-      Response<PackToDoList> resp =
-          await api.todoList(loc: firstLaunch == true ? "startup" : "front");
+      Response<PackToDoList> resp = await api.todoList(
+          loc: kIsWeb
+              ? "web"
+              : firstLaunch == true
+                  ? "startup"
+                  : "front");
       if (resp.statusCode == 200 && resp.data!.code == 0) {
         final result = resp.data!.data!;
         List<TodoListItem> resultList = [];
@@ -481,6 +487,14 @@ class TodoListManager {
           title: S.current.goToSet,
           onTap: () {
             AppDialog.dismiss(context, DialogPopValueOk());
+
+            /// 公开资料直接跳转到steam页面
+            if (handlingItem!.type == TodoListType.invalidPublicInfo &&
+                kIsWeb) {
+              NavigatorUtils.openSteamInventoryPublicTab(context);
+              dealWithTodoList();
+              return;
+            }
             final targetRouteName = RouteName.steamSetting;
             if (context.router.current.path != targetRouteName) {
               context.router.pushNamed(targetRouteName).then((value) {

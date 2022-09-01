@@ -115,19 +115,43 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
   late final steamTradeLinkController =
       TextEditingController(text: defaultUserModel.user!.steamTradeUrl);
 
-  /// web使用的更新steam apikey、交易链接。
-  /// 库存状态无法检查，就不更新了
-  _updateForWeb() async {
+  /// 更新交易链接
+  _updateTradeOfferUrl() async {
     context.showLoading();
     try {
-      await Future.wait([
-        SteamUtils.modifyApiKey(steamApiKeyController.text),
-        SteamUtils.modifyTradeUrl(steamTradeLinkController.text),
-      ]);
-    } catch (e) {
-      toastInfo(e.asErrorString());
-    } finally {
+      Response<PackBool> resp =
+          await BaseNetWork.instance.openapi.getAccountApi().modifyTradeUrl(
+                updateTradeURL: UpdateTradeURL(
+                  (b) => b..tradeUrl = steamTradeLinkController.text,
+                ),
+              );
       context.hideLoading();
+      toastInfo(resp.data?.data == true
+          ? S.current.success
+          : resp.data?.msg ?? S.current.unknownError);
+    } catch (e) {
+      context.hideLoading();
+      toastInfo(e.asErrorString());
+    }
+  }
+
+  /// 更新Api key
+  _updateApiKey() async {
+    context.showLoading();
+    try {
+      Response<PackBool> resp =
+          await BaseNetWork.instance.openapi.getAccountApi().modifySteamApi(
+                updateSteamApiKey: UpdateSteamApiKey(
+                  (b) => b..apiKey = steamApiKeyController.text,
+                ),
+              );
+      context.hideLoading();
+      toastInfo(resp.data?.data == true
+          ? S.current.success
+          : resp.data?.msg ?? S.current.unknownError);
+    } catch (e) {
+      context.hideLoading();
+      toastInfo(e.asErrorString());
     }
   }
 
@@ -269,7 +293,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
       case 0:
         String url = 'https://steamcommunity.com/profiles/' +
             _userModel.user!.steamId +
-            '/tradeoffers/privacy';
+            '/tradeoffers/privacy#trade_offer_access_url';
         url2 = Uri.encodeComponent(url);
         break;
       case 1:
@@ -381,31 +405,33 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
       ),
     );
     components.add(const Spacer());
-    bool isPublic = (userModel.user!.steamInventoryVisibility != null &&
-        userModel.user!.steamInventoryVisibility == 3);
-    if (isPublic) {
-      components.add(
-        Text(
-          S.current.published,
-          style: TextStyle(color: AppColors.okGreen, fontSize: fontSize),
-        ),
-      );
-    } else {
-      components.add(
-        Text(S.current.unpublished,
-            style: TextStyle(color: AppColors.alarmRed, fontSize: fontSize)),
-      );
-    }
-    if (loadings[2]) {
-      components.add(
-        SizedBox(
-          width: 22.w,
-          height: 22.w,
-          //默认 指示器
-          child: const CircularProgressIndicator(
-              strokeWidth: 2, color: AppColors.primaryYellow),
-        ),
-      );
+    if (!kIsWeb) {
+      bool isPublic = (userModel.user!.steamInventoryVisibility != null &&
+          userModel.user!.steamInventoryVisibility == 3);
+      if (isPublic) {
+        components.add(
+          Text(
+            S.current.published,
+            style: TextStyle(color: AppColors.okGreen, fontSize: fontSize),
+          ),
+        );
+      } else {
+        components.add(
+          Text(S.current.unpublished,
+              style: TextStyle(color: AppColors.alarmRed, fontSize: fontSize)),
+        );
+      }
+      if (loadings[2]) {
+        components.add(
+          SizedBox(
+            width: 22.w,
+            height: 22.w,
+            //默认 指示器
+            child: const CircularProgressIndicator(
+                strokeWidth: 2, color: AppColors.primaryYellow),
+          ),
+        );
+      }
     }
     return components;
   }
@@ -430,13 +456,15 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
             onPressedAutoGet: () async {
               triggerGetSetting(user, 0);
             },
+            onSave: _updateTradeOfferUrl,
           ),
           TextField(
-              readOnly: !kIsWeb,
-              style: TextStyle(
-                  color: AppColors.darkerText, fontSize: duSetFontSize(24)),
-              controller: TextEditingController(text: user.user!.steamTradeUrl),
-              decoration: greyInputDecoration),
+            readOnly: !kIsWeb,
+            style: TextStyle(
+                color: AppColors.darkerText, fontSize: duSetFontSize(24)),
+            controller: steamTradeLinkController,
+            decoration: greyInputDecoration,
+          ),
         ]),
         Container(
             margin: EdgeInsets.only(top: 36.h),
@@ -454,6 +482,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                 onPressedAutoGet: () async {
                   triggerGetSetting(user, 1);
                 },
+                onSave: _updateApiKey,
               ),
               TextField(
                   obscureText: true,
@@ -662,56 +691,53 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
               ],
             ),
           ),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 70.w, vertical: 30),
-            child: Column(
-              children: <Widget>[
-                BtnCustomWidget(
-                    title: kIsWeb ? S.current.save : S.current.oneKeySet,
-                    titleColor: AppColors.colorFFF,
-                    titleSize: duSetFontSize(28),
-                    height: 40,
-                    radius: 6,
-                    titleFontWeight: fontWeightMedium,
-                    onPressed: () async {
-                      if (kIsWeb) {
-                        _updateForWeb();
-                        return;
-                      }
-                      // 对三个设置按顺序轮流判断进行抓取
-                      isBusy = loadings[0] || loadings[1] || loadings[2];
-                      if (!isBusy) {
-                        var currentSettingStatusReady = [
-                          (user.user!.steamTradeUrl != null &&
-                              user.user!.steamTradeUrl != ""),
-                          (user.user!.steamApiKey != null &&
-                              user.user!.steamApiKey != ""),
-                          (user.user!.steamInventoryVisibility != null &&
-                              user.user!.steamInventoryVisibility == 3)
-                        ];
-                        int tempCurrentStage = (!currentSettingStatusReady[0])
-                            ? 0
-                            : (!currentSettingStatusReady[1])
-                                ? 1
-                                : (!currentSettingStatusReady[2])
-                                    ? 2
-                                    : 0;
-                        setState(() {
-                          settingStatusReady = currentSettingStatusReady;
-                          currentStage = tempCurrentStage;
-                        });
+          if (!kIsWeb)
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 70.w, vertical: 30),
+              child: Column(
+                children: <Widget>[
+                  BtnCustomWidget(
+                      title: kIsWeb ? S.current.save : S.current.oneKeySet,
+                      titleColor: AppColors.colorFFF,
+                      titleSize: duSetFontSize(28),
+                      height: 40,
+                      radius: 6,
+                      titleFontWeight: fontWeightMedium,
+                      onPressed: () async {
+                        // 对三个设置按顺序轮流判断进行抓取
+                        isBusy = loadings[0] || loadings[1] || loadings[2];
+                        if (!isBusy) {
+                          var currentSettingStatusReady = [
+                            (user.user!.steamTradeUrl != null &&
+                                user.user!.steamTradeUrl != ""),
+                            (user.user!.steamApiKey != null &&
+                                user.user!.steamApiKey != ""),
+                            (user.user!.steamInventoryVisibility != null &&
+                                user.user!.steamInventoryVisibility == 3)
+                          ];
+                          int tempCurrentStage = (!currentSettingStatusReady[0])
+                              ? 0
+                              : (!currentSettingStatusReady[1])
+                                  ? 1
+                                  : (!currentSettingStatusReady[2])
+                                      ? 2
+                                      : 0;
+                          setState(() {
+                            settingStatusReady = currentSettingStatusReady;
+                            currentStage = tempCurrentStage;
+                          });
 
-                        // 循环检测当前环节，直到环节结束
-                        doCheck(user);
-                        countdownTimer =
-                            Timer.periodic(const Duration(seconds: 3), (timer) {
+                          // 循环检测当前环节，直到环节结束
                           doCheck(user);
-                        });
-                      }
-                    }),
-              ],
+                          countdownTimer = Timer.periodic(
+                              const Duration(seconds: 3), (timer) {
+                            doCheck(user);
+                          });
+                        }
+                      }),
+                ],
+              ),
             ),
-          ),
         ],
       ),
     );

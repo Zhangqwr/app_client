@@ -4,6 +4,8 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
+import 'package:cs2go_app/widgets/button/button.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -30,15 +32,19 @@ class SteamSettingFormTitle extends StatelessWidget {
   /// 自动获取点击回调
   final VoidCallback? onPressedAutoGet;
 
+  /// 点击保存的回调
+  final VoidCallback? onSave;
+
   /// 获取状态
   final SteamMsgLoadingState loadingState;
 
   const SteamSettingFormTitle({
     Key? key,
     required this.title,
+    required this.loadingState,
     this.onPressedManualGet,
     this.onPressedAutoGet,
-    required this.loadingState,
+    this.onSave,
   }) : super(key: key);
 
   @override
@@ -76,6 +82,15 @@ class SteamSettingFormTitle extends StatelessWidget {
   }
 
   Widget buildActionView() {
+    if (kIsWeb) {
+      return AppButton.positive(
+        text: S.current.save,
+        padding: EdgeInsets.symmetric(horizontal: 15, vertical: 3),
+        onPressed: () {
+          onSave?.call();
+        },
+      );
+    }
     if (loadingState == SteamMsgLoadingState.loading) {
       return Container(
         margin: const EdgeInsets.only(right: 5),

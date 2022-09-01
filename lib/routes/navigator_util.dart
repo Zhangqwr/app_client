@@ -2,6 +2,7 @@ import 'dart:html';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/env_config.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -121,6 +122,17 @@ class NavigatorUtils {
       BrowserPageRoute(
         url: url,
       ),
+    );
+  }
+
+  /// 打开steam库存设置页
+  static void openSteamInventoryPublicTab(BuildContext context) {
+    push(
+      context,
+      BrowserPageRoute(
+          url: 'https://steamcommunity.com/profiles/' +
+              defaultUserModel.user!.steamId +
+              '/edit/settings'),
     );
   }
 }
