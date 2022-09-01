@@ -663,5 +663,9 @@
   "resendCode":"Resend",
   "pleaseSendTradeOfferInApp":"Please send trade offer in APP",
   "pleaseResponseTradeOfferInApp":"请前往app回应报价！\ten",
-  "save":"Save"
+  "save":"Save",
+  "appDownload":"APP下载en",
+  "pleaseDownloadAppToRevealOrders":"您需要在有限的时间内接收饰品，请下载APP，即时查看订单状态en",
+  "havingDownload":"我已下载en",
+  "downloadNow":"立即下载en"
 }

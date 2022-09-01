@@ -124,6 +124,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "allSelect": MessageLookupByLibrary.simpleMessage("select all"),
         "and": MessageLookupByLibrary.simpleMessage("And"),
         "anniversary": MessageLookupByLibrary.simpleMessage("anniversary"),
+        "appDownload": MessageLookupByLibrary.simpleMessage("APP下载en"),
         "appName": MessageLookupByLibrary.simpleMessage("appName"),
         "appearance": MessageLookupByLibrary.simpleMessage("Appearane"),
         "applePay": MessageLookupByLibrary.simpleMessage("Apple Pay"),
@@ -318,6 +319,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "downTheShelves": MessageLookupByLibrary.simpleMessage("off sale"),
         "downTheShelvesConfirm":
             MessageLookupByLibrary.simpleMessage("off sale confirm"),
+        "downloadNow": MessageLookupByLibrary.simpleMessage("立即下载en"),
         "dqfBuySuccessMessage": MessageLookupByLibrary.simpleMessage(
             "The seller will send the offer within 12 hours, you need to confirm it within 12 hours after the seller send the offer, please pay attention to the message notification."),
         "endWantingToolTips": m9,
@@ -400,6 +402,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "hadInvalid": MessageLookupByLibrary.simpleMessage("No longer valid"),
         "hadWantingNoNewWanting": MessageLookupByLibrary.simpleMessage(
             "The current item purchase order is in progress and cannot be terminated. Please hold off until the order is completed."),
+        "havingDownload": MessageLookupByLibrary.simpleMessage("我已下载en"),
         "help": MessageLookupByLibrary.simpleMessage("Help"),
         "hintTextInputClassName": MessageLookupByLibrary.simpleMessage(
             "Please type in category name"),
@@ -634,6 +637,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Please confirm all prices"),
         "pleaseConfirmToken": MessageLookupByLibrary.simpleMessage(
             "Please go to the Steam Token  to confirm."),
+        "pleaseDownloadAppToRevealOrders": MessageLookupByLibrary.simpleMessage(
+            "您需要在有限的时间内接收饰品，请下载APP，即时查看订单状态en"),
         "pleaseFillNextInfoBeforeSell": MessageLookupByLibrary.simpleMessage(
             "Please complete the following information before sell"),
         "pleaseFillSteamBeforeOperation": MessageLookupByLibrary.simpleMessage(

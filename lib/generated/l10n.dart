@@ -6699,6 +6699,46 @@ class S {
       args: [],
     );
   }
+
+  /// `APP下载en`
+  String get appDownload {
+    return Intl.message(
+      'APP下载en',
+      name: 'appDownload',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `您需要在有限的时间内接收饰品，请下载APP，即时查看订单状态en`
+  String get pleaseDownloadAppToRevealOrders {
+    return Intl.message(
+      '您需要在有限的时间内接收饰品，请下载APP，即时查看订单状态en',
+      name: 'pleaseDownloadAppToRevealOrders',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `我已下载en`
+  String get havingDownload {
+    return Intl.message(
+      '我已下载en',
+      name: 'havingDownload',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `立即下载en`
+  String get downloadNow {
+    return Intl.message(
+      '立即下载en',
+      name: 'downloadNow',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
