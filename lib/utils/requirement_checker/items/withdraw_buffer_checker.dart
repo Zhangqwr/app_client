@@ -11,6 +11,9 @@ class WithdrawBufferChecker implements RequirementItemChecker<bool?> {
   bool get isHeavy => false;
 
   @override
+  String get eventTrackerReason => 'withdraw_too_many';
+
+  @override
   Future<bool> match({Response<dynamic>? response}) async {
     if (response != null) {
       try {

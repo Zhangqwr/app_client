@@ -1,6 +1,6 @@
 part of requirement_checker;
 
-/// 现存订单数量校验
+/// 现存订单数量满了校验
 class OrderBufferChecker implements RequirementItemChecker<bool?> {
   @override
   Future<bool?> process(BuildContext context) {
@@ -9,6 +9,9 @@ class OrderBufferChecker implements RequirementItemChecker<bool?> {
 
   @override
   bool get isHeavy => false;
+
+  @override
+  String get eventTrackerReason => "order_no_buffer";
 
   @override
   Future<bool> match({Response<dynamic>? response}) async {

@@ -331,8 +331,12 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
       context: context,
       model: item,
       btnBuyAction: (Market value) async {
-        EventTrackerSelling.clickMallSellingBuyBtn(
-            value.marketHashName, value.categoryType, defaultUserModel.hasUser);
+        // 上报点击购买
+        EventTrackerBuy.clickMallSellingBuyBtn(
+            fromPage: PageNameEnum.skuDetail,
+            hashName: value.marketHashName,
+            weaponType: value.categoryType,
+            hadLogin: defaultUserModel.hasUser);
 
         // 购买dqf物品
         if (value.type == 1) {

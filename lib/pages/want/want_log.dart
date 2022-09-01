@@ -205,8 +205,8 @@ Widget buildNode(BuildContext context, Wanted item) {
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.only(left: 7.0),
-                    child: SizedBox(
-                      height: 55,
+                    child: Container(
+                      constraints: BoxConstraints(minHeight: 55),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -214,7 +214,7 @@ Widget buildNode(BuildContext context, Wanted item) {
                           SizedBox(
                             child: Text(
                               '${item.localMarket}',
-                              maxLines: 2,
+                              maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
                                 fontSize: 14.0,

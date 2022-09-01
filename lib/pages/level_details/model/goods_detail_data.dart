@@ -15,6 +15,9 @@ abstract class GoodsDetailData {
   /// Steam分类名称
   String? get marketHashName;
 
+  /// 道具类型
+  String? get categoryType;
+
   /// 是否可以购买
   bool get isCanBuy;
 
