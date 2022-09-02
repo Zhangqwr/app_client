@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/business_type.dart';
-import 'package:cs2go_app/dialogs/download_app_dialog.dart';
 import 'package:cs2go_app/dialogs/dqf_buy_success_dialog.dart';
 import 'package:cs2go_app/dialogs/failed_require_try_dialog.dart';
 import 'package:cs2go_app/dialogs/pay_fail_dialog.dart';
@@ -113,7 +112,11 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
         orderId: orderIdStr,
       ));
       await presentDQFBuySuccessDialog(context);
-      await presentDownloadAppDialog(context);
+
+      /// web 提醒去下载app
+      // if (kIsWeb) {
+      //   await presentDownloadAppDialog(context);
+      // }
     }
     return true;
   }
