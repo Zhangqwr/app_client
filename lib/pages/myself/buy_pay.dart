@@ -4,7 +4,7 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
-import 'package:cs2go_app/widgets/custom_refresh_header.dart';
+import 'package:cs2go_app/widgets/refresher.dart';
 import 'package:cs2go_app/widgets/skeleton.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -63,7 +63,7 @@ class _BuyPayPageState extends State<BuyPayPage> {
     }
     return SmartRefresher(
         controller: model.refreshController,
-        header: const CustomRefreshHeader(),
+        header: Refresher.header,
         footer: const RefresherFooter(),
         onRefresh: model.refresh,
         onLoading: model.loadMore,

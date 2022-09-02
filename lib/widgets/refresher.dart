@@ -2,6 +2,7 @@ import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/widgets/custom_refresh_header.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
@@ -14,6 +15,9 @@ typedef RefresherVoidCallback = Function();
 /// 需要配置依赖的 ViewStateRefreshListModel
 class Refresher<Element, ListModel extends ViewStateRefreshListModel<Element>>
     extends StatelessWidget {
+  static Widget? get header =>
+      kIsWeb ? const ClassicHeader() : const CustomRefreshHeader();
+
   const Refresher(
       {Key? key,
       required this.model,
@@ -42,7 +46,7 @@ class Refresher<Element, ListModel extends ViewStateRefreshListModel<Element>>
         return SmartRefresher(
           enablePullUp: true,
           controller: model.refreshController,
-          header: const CustomRefreshHeader(),
+          header: header,
           footer: const ClassicFooter(loadStyle: LoadStyle.ShowWhenLoading),
           onRefresh: () {
             model.refresh();

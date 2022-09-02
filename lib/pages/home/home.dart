@@ -33,7 +33,7 @@ import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
 import 'package:cs2go_app/widgets/custom_app_bar/blank_app_bar.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
-import 'package:cs2go_app/widgets/custom_refresh_header.dart';
+import 'package:cs2go_app/widgets/refresher.dart';
 import 'package:cs2go_app/widgets/small_horn.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -242,7 +242,7 @@ class _HomePageState extends State<HomePage>
                           enablePullUp: _enablePullUp,
                           //控制器
                           controller: listModel.refreshController,
-                          header: const CustomRefreshHeader(),
+                          header: Refresher.header,
                           footer: const ClassicFooter(
                             loadStyle: LoadStyle.ShowWhenLoading,
                           ),
