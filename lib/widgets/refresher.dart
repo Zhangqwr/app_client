@@ -15,8 +15,20 @@ typedef RefresherVoidCallback = Function();
 /// 需要配置依赖的 ViewStateRefreshListModel
 class Refresher<Element, ListModel extends ViewStateRefreshListModel<Element>>
     extends StatelessWidget {
+  /// 默认的header，字体偏灰
   static Widget? get header =>
       kIsWeb ? const ClassicHeader() : const CustomRefreshHeader();
+
+  /// 亮色header，字体白色
+  static Widget? get lightHeader => kIsWeb
+      ? const ClassicHeader(
+          textStyle: TextStyle(color: Colors.white),
+          idleIcon: const Icon(Icons.arrow_downward, color: Colors.white),
+          releaseIcon: const Icon(Icons.refresh, color: Colors.white),
+          completeIcon: const Icon(Icons.done, color: Colors.white),
+          failedIcon: const Icon(Icons.error, color: Colors.white),
+        )
+      : const CustomRefreshHeader();
 
   const Refresher(
       {Key? key,

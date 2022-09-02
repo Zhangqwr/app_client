@@ -242,7 +242,7 @@ class _HomePageState extends State<HomePage>
                           enablePullUp: _enablePullUp,
                           //控制器
                           controller: listModel.refreshController,
-                          header: Refresher.header,
+                          header: Refresher.lightHeader,
                           footer: const ClassicFooter(
                             loadStyle: LoadStyle.ShowWhenLoading,
                           ),
