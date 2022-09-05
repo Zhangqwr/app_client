@@ -6739,6 +6739,26 @@ class S {
       args: [],
     );
   }
+
+  /// `请输入交易链接en`
+  String get pleaseInputURTradeUrl {
+    return Intl.message(
+      '请输入交易链接en',
+      name: 'pleaseInputURTradeUrl',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请输入API key en`
+  String get pleaseInputApiKey {
+    return Intl.message(
+      '请输入API key en',
+      name: 'pleaseInputApiKey',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

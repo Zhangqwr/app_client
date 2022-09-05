@@ -121,7 +121,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "allSelect": MessageLookupByLibrary.simpleMessage("เลือกทั้งหมด"),
         "and": MessageLookupByLibrary.simpleMessage("และ"),
         "anniversary": MessageLookupByLibrary.simpleMessage("ครบรอบ"),
-        "appDownload": MessageLookupByLibrary.simpleMessage("APP下载th"),
+        "appDownload": MessageLookupByLibrary.simpleMessage("ดาวน์โหลดแอป"),
         "appName": MessageLookupByLibrary.simpleMessage("ภาษาไทย"),
         "appearance": MessageLookupByLibrary.simpleMessage("ภายนอก"),
         "applePay": MessageLookupByLibrary.simpleMessage("Apple Pay"),
@@ -313,7 +313,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "downTheShelves": MessageLookupByLibrary.simpleMessage("เอาสินค้าออก"),
         "downTheShelvesConfirm":
             MessageLookupByLibrary.simpleMessage("ยืนยันเอาสินค้าออก"),
-        "downloadNow": MessageLookupByLibrary.simpleMessage("立即下载th"),
+        "downloadNow": MessageLookupByLibrary.simpleMessage("ดาวน์โหลดทันที"),
         "dqfBuySuccessMessage": MessageLookupByLibrary.simpleMessage(
             "ผู้ขายจะเริ่มข้อเสนอภายใน 12 ชั่วโมง และคุณต้องยืนยันการรับภายใน 12 ชั่วโมงหลังจากที่ผู้ขายเริ่มต้นข้อเสนอ โปรดตรวจสอบข้อความแจ้งเตือน"),
         "endWantingToolTips": m9,
@@ -393,7 +393,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "hadInvalid": MessageLookupByLibrary.simpleMessage("หมดเวลา"),
         "hadWantingNoNewWanting": MessageLookupByLibrary.simpleMessage(
             "ตอนนี้มีออเดอร์กำลังซื้อขายอยู่ไม่สามารถยุติได้ กรุณายุติการสั่งซื้อหลังจากออเดอร์ซื้อขายเสร็จสมบูรณ์"),
-        "havingDownload": MessageLookupByLibrary.simpleMessage("我已下载th"),
+        "havingDownload": MessageLookupByLibrary.simpleMessage("ดาวน์โหลดแล้ว"),
         "help": MessageLookupByLibrary.simpleMessage("ช่วยหลือ"),
         "hintTextInputClassName":
             MessageLookupByLibrary.simpleMessage("กรอกชื่อประเภทสินค้า"),
@@ -636,7 +636,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "pleaseConfirmToken": MessageLookupByLibrary.simpleMessage(
             "กรุณาไปที่ Steam Token เพื่อยืนยัน"),
         "pleaseDownloadAppToRevealOrders": MessageLookupByLibrary.simpleMessage(
-            "您需要在有限的时间内接收饰品，请下载APP，即时查看订单状态th"),
+            "คุณต้องกดรับสกินภายในระยะเวลาที่จำกัด โปรดดาวน์โหลดแอปเพื่อตรวจสอบสถานะการสั่งซื้อทันที"),
         "pleaseFillNextInfoBeforeSell": MessageLookupByLibrary.simpleMessage(
             "กรุณากรอกข้อมูลต่อไปนี้ให้ครบก่อนวางขายสกิน"),
         "pleaseFillSteamBeforeOperation": MessageLookupByLibrary.simpleMessage(
@@ -649,6 +649,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("โปรดทำการตั้งค่าต่อไปนี้"),
         "pleaseGotoWalletCheck": MessageLookupByLibrary.simpleMessage(
             "กรุณาไปที่ 「กระเป๋าเงินของฉัน」 เพื่อดู"),
+        "pleaseInputApiKey":
+            MessageLookupByLibrary.simpleMessage("กรุณาใส่ API คีย์"),
         "pleaseInputBankCardNumberWithLength": m12,
         "pleaseInputPhoneNumber":
             MessageLookupByLibrary.simpleMessage("กรุณากรอกหมายเลขโทรศัพท์"),
@@ -656,6 +658,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("กรุณากรอกรหัส OTPที่ถูกต้อง"),
         "pleaseInputRealPhoneNumber": MessageLookupByLibrary.simpleMessage(
             "กรุณากรอกหมายเลขโทรศัพท์ที่ถูกต้อง"),
+        "pleaseInputURTradeUrl":
+            MessageLookupByLibrary.simpleMessage("กรุณาใส่ลิงค์การทำธุรกรรม"),
         "pleaseInputVerificationCode":
             MessageLookupByLibrary.simpleMessage("กรุณาใส่รหัสยืนยัน"),
         "pleaseInputWithdrawAmount":

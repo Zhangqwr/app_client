@@ -531,6 +531,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("请在交易前完成以下设置"),
         "pleaseGotoWalletCheck":
             MessageLookupByLibrary.simpleMessage("请前往「我的钱包」查看"),
+        "pleaseInputApiKey": MessageLookupByLibrary.simpleMessage("请输入API key"),
         "pleaseInputBankCardNumberWithLength": m12,
         "pleaseInputPhoneNumber":
             MessageLookupByLibrary.simpleMessage("请输入手机号"),
@@ -538,6 +539,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("请输入正确验证码"),
         "pleaseInputRealPhoneNumber":
             MessageLookupByLibrary.simpleMessage("请输入正确手机号"),
+        "pleaseInputURTradeUrl":
+            MessageLookupByLibrary.simpleMessage("请输入交易链接"),
         "pleaseInputVerificationCode":
             MessageLookupByLibrary.simpleMessage("请输入验证码"),
         "pleaseInputWithdrawAmount":

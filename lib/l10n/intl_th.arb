@@ -664,8 +664,10 @@
   "pleaseSendTradeOfferInApp":"กรุณาไปที่แอพเพื่อส่งใบเสนอราคา！",
   "pleaseResponseTradeOfferInApp":"กรุณาไปที่แอพเพื่อตอบใบเสนอราคา！",
   "save":"บันทึก",
-  "appDownload":"APP下载th",
-  "pleaseDownloadAppToRevealOrders":"您需要在有限的时间内接收饰品，请下载APP，即时查看订单状态th",
-  "havingDownload":"我已下载th",
-  "downloadNow":"立即下载th"
+  "appDownload":"ดาวน์โหลดแอป",
+  "pleaseDownloadAppToRevealOrders":"คุณต้องกดรับสกินภายในระยะเวลาที่จำกัด โปรดดาวน์โหลดแอปเพื่อตรวจสอบสถานะการสั่งซื้อทันที",
+  "havingDownload":"ดาวน์โหลดแล้ว",
+  "downloadNow":"ดาวน์โหลดทันที",
+  "pleaseInputURTradeUrl":"กรุณาใส่ลิงค์การทำธุรกรรม",
+  "pleaseInputApiKey":"กรุณาใส่ API คีย์"
 }

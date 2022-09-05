@@ -117,6 +117,10 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
 
   /// 更新交易链接
   _updateTradeOfferUrl() async {
+    if (steamTradeLinkController.text.isEmpty) {
+      toastInfo(S.current.pleaseInputURTradeUrl);
+      return;
+    }
     context.showLoading();
     try {
       Response<PackBool> resp =
@@ -137,6 +141,10 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
 
   /// 更新Api key
   _updateApiKey() async {
+    if (steamApiKeyController.text.isEmpty) {
+      toastInfo(S.current.pleaseInputApiKey);
+      return;
+    }
     context.showLoading();
     try {
       Response<PackBool> resp =
@@ -377,6 +385,33 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
     });
   }
 
+  InputDecoration _webInputInputDecoration({required String hintText}) {
+    final border = OutlineInputBorder(
+      gapPadding: 0,
+      borderSide: BorderSide(
+        color: AppColors.primaryYellow,
+      ),
+    );
+    return InputDecoration(
+      hintText: hintText,
+      //重点，必须设置为true，fillColor才有效
+      isCollapsed: true,
+      filled: true,
+      fillColor: AppColors.colorFFF,
+      //背景颜色，必须结合filled: true,才有效
+
+      // //obscureText: true,//密码模式
+      //重点，相当于高度包裹的意思，必须设置为true，不然有默认奇妙的最小高度
+      contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+      border: border,
+      focusedBorder: border,
+      disabledBorder: border,
+      enabledBorder: border,
+      errorBorder: border,
+      focusedErrorBorder: border,
+    );
+  }
+
   List<Widget> getVisibilityComponents(UserModel userModel) {
     final fontSize = duSetFontSize(24);
     List<Widget> components = [];
@@ -458,13 +493,22 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
             },
             onSave: _updateTradeOfferUrl,
           ),
-          TextField(
-            readOnly: !kIsWeb,
-            style: TextStyle(
-                color: AppColors.darkerText, fontSize: duSetFontSize(24)),
-            controller: steamTradeLinkController,
-            decoration: greyInputDecoration,
-          ),
+          if (kIsWeb)
+            TextField(
+              style: TextStyle(
+                  color: AppColors.darkerText, fontSize: duSetFontSize(24)),
+              controller: steamTradeLinkController,
+              decoration: _webInputInputDecoration(
+                  hintText: S.current.pleaseInputURTradeUrl),
+            )
+          else
+            TextField(
+              readOnly: true,
+              style: TextStyle(
+                  color: AppColors.darkerText, fontSize: duSetFontSize(24)),
+              controller: steamTradeLinkController,
+              decoration: greyInputDecoration,
+            ),
         ]),
         Container(
             margin: EdgeInsets.only(top: 36.h),
@@ -484,14 +528,24 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                 },
                 onSave: _updateApiKey,
               ),
-              TextField(
+              if (kIsWeb)
+                TextField(
                   obscureText: true,
-                  readOnly: !kIsWeb,
                   style: TextStyle(
                       color: AppColors.darkerText, fontSize: duSetFontSize(24)),
-                  controller:
-                      TextEditingController(text: user.user!.steamApiKey),
-                  decoration: greyInputDecoration),
+                  controller: steamApiKeyController,
+                  decoration: _webInputInputDecoration(
+                      hintText: S.current.pleaseInputApiKey),
+                )
+              else
+                TextField(
+                  obscureText: true,
+                  readOnly: true,
+                  style: TextStyle(
+                      color: AppColors.darkerText, fontSize: duSetFontSize(24)),
+                  controller: steamApiKeyController,
+                  decoration: greyInputDecoration,
+                ),
             ])),
         Container(
             margin: EdgeInsets.only(top: 10.h),

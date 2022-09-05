@@ -667,5 +667,7 @@
   "appDownload":"APP下载en",
   "pleaseDownloadAppToRevealOrders":"您需要在有限的时间内接收饰品，请下载APP，即时查看订单状态en",
   "havingDownload":"我已下载en",
-  "downloadNow":"立即下载en"
+  "downloadNow":"立即下载en",
+  "pleaseInputURTradeUrl":"请输入交易链接en",
+  "pleaseInputApiKey":"请输入API key en"
 }
