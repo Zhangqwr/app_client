@@ -2,7 +2,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/dialogs/logout_confirm_dialog.dart';
-import 'package:cs2go_app/env_config.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
@@ -15,6 +14,7 @@ import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:cs2go_app/widgets/safe_area_bottom_single_button.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -56,7 +56,7 @@ class SystemSettingPage extends StatelessWidget {
                     // }),
                     /// 获取FCM TOKEN，前往下面链接进行单个推送测试
                     /// https://console.firebase.google.com/project/cs2go-346009/notification/compose?campaignId=3271791258933316654&dupe=true
-                    if (!Env.envConfig.isReleaseMode)
+                    if (!kReleaseMode)
                       settingItemWidget('获取FCM TOKEN', '', true, true,
                           () async {
                         context.showLoading();
