@@ -108,6 +108,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "allSelect": MessageLookupByLibrary.simpleMessage("全选"),
         "and": MessageLookupByLibrary.simpleMessage("和"),
         "anniversary": MessageLookupByLibrary.simpleMessage("纪念"),
+        "appDownload": MessageLookupByLibrary.simpleMessage("APP下载"),
         "appName": MessageLookupByLibrary.simpleMessage("应用名称"),
         "appearance": MessageLookupByLibrary.simpleMessage("外观"),
         "applePay": MessageLookupByLibrary.simpleMessage("苹果支付"),
@@ -257,6 +258,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "decoding2D3D": MessageLookupByLibrary.simpleMessage("解析中"),
         "downTheShelves": MessageLookupByLibrary.simpleMessage("下架"),
         "downTheShelvesConfirm": MessageLookupByLibrary.simpleMessage("下架确认"),
+        "downloadNow": MessageLookupByLibrary.simpleMessage("立即下载"),
         "dqfBuySuccessMessage": MessageLookupByLibrary.simpleMessage(
             "卖家将在 12 小时内发起报价，您需要在卖家发起报价后 12 小时内确认收货，请留意消息通知。"),
         "endWantingToolTips": m9,
@@ -323,6 +325,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "hadInvalid": MessageLookupByLibrary.simpleMessage("已失效"),
         "hadWantingNoNewWanting": MessageLookupByLibrary.simpleMessage(
             "当前饰品求购有订单在进行中，无法终止。请在订单完成后再终止求购。"),
+        "havingDownload": MessageLookupByLibrary.simpleMessage("我已下载"),
         "help": MessageLookupByLibrary.simpleMessage("帮助"),
         "hintTextInputClassName":
             MessageLookupByLibrary.simpleMessage("请输入品类名称"),
@@ -515,6 +518,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("请确认全部价格"),
         "pleaseConfirmToken":
             MessageLookupByLibrary.simpleMessage("请前往Steam令牌确认"),
+        "pleaseDownloadAppToRevealOrders": MessageLookupByLibrary.simpleMessage(
+            "您需要在有限的时间内接收饰品，请下载APP，即时查看订单状态"),
         "pleaseFillNextInfoBeforeSell":
             MessageLookupByLibrary.simpleMessage("上架饰品请先完善以下信息"),
         "pleaseFillSteamBeforeOperation":
@@ -526,6 +531,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("请在交易前完成以下设置"),
         "pleaseGotoWalletCheck":
             MessageLookupByLibrary.simpleMessage("请前往「我的钱包」查看"),
+        "pleaseInputApiKey": MessageLookupByLibrary.simpleMessage("请输入API key"),
         "pleaseInputBankCardNumberWithLength": m12,
         "pleaseInputPhoneNumber":
             MessageLookupByLibrary.simpleMessage("请输入手机号"),
@@ -533,6 +539,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("请输入正确验证码"),
         "pleaseInputRealPhoneNumber":
             MessageLookupByLibrary.simpleMessage("请输入正确手机号"),
+        "pleaseInputURTradeUrl":
+            MessageLookupByLibrary.simpleMessage("请输入交易链接"),
         "pleaseInputVerificationCode":
             MessageLookupByLibrary.simpleMessage("请输入验证码"),
         "pleaseInputWithdrawAmount":
@@ -543,6 +551,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("API KEY未设置，请手动设置"),
         "pleaseOperationManual": MessageLookupByLibrary.simpleMessage("请手动设置"),
         "pleaseReTryBuy": MessageLookupByLibrary.simpleMessage("请重新购买"),
+        "pleaseResponseTradeOfferInApp":
+            MessageLookupByLibrary.simpleMessage("请前往app回应报价！"),
         "pleaseRetry": MessageLookupByLibrary.simpleMessage("请重试"),
         "pleaseSelectBankAgent":
             MessageLookupByLibrary.simpleMessage("请选择银行机构"),
@@ -596,6 +606,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "requestCancelled": MessageLookupByLibrary.simpleMessage("请求已取消"),
         "resendCode": MessageLookupByLibrary.simpleMessage("重新发送"),
         "responseOffer": MessageLookupByLibrary.simpleMessage("回应报价"),
+        "save": MessageLookupByLibrary.simpleMessage("保存"),
         "saveFailed": MessageLookupByLibrary.simpleMessage("保存失败"),
         "saveSuccess": MessageLookupByLibrary.simpleMessage("保存成功"),
         "searchHistory": MessageLookupByLibrary.simpleMessage("搜索历史"),
