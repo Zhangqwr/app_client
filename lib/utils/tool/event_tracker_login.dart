@@ -15,13 +15,19 @@ extension EventTrackerLogin on EventTracker {
 
   /// 登录成功
   static loginSuccess() async {
-    EventTracker.unifiedReporting('login_success', null);
+    EventTracker.unifiedReporting(
+      'login_success',
+      null,
+      reportToFirebase: false,
+    );
+    EventTracker.firebaseAnalytics.logLogin();
   }
 
-  /// 登录成功
+  /// 注册成功
   static registerSuccess() async {
     EventTracker.unifiedReporting('register_success', null,
         reportToFacebook: false);
     EventTracker.facebookAppEvents.logCompletedRegistration();
+    EventTracker.firebaseAnalytics.logLogin(loginMethod: "register");
   }
 }
