@@ -18,6 +18,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/payment_channel.dart';
 import 'package:cs2go_app/utils/payment_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_wallet.dart';
 import 'package:cs2go_app/widgets/button/button.dart';
@@ -390,6 +391,10 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                 context: context,
                 amount: _rechargeController.text,
                 businessType: BusinessTypeEnum.recharge,
+                payChannels: [
+                  PayChannel.paySolution,
+                  PayChannel.paySolutionTrueMoney,
+                ],
                 onPay: (int payType, String payFunction, int paymentChannelId,
                     String currency) async {
                   EventTrackerWallet.confirmRecharge();
@@ -416,7 +421,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                       break;
                     case "callWechatPay":
                       break;
-                    case "callPaySolutionQRCodeFromServer":
+                    case "callServerPaySolution":
                       context.showLoading();
 
                       /// 获取支付网址
