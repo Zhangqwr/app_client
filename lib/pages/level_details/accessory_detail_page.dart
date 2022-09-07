@@ -34,6 +34,7 @@ import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/share_link_builder.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_context.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_router_observer.dart';
@@ -715,6 +716,12 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                 text: model.paintIndex.toString(),
                 style: const TextStyle(color: AppColors.color333),
               ),
+              // 款式
+              if (model.phaseName != null && model.phaseName!.isNotEmpty)
+                TextSpan(
+                  text: ' (${model.phaseName})',
+                  style: const TextStyle(color: AppColors.color333),
+                )
             ],
           ),
         ),
@@ -1183,8 +1190,16 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                 padding:
                     const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
                 onPressed: () async {
+                  // 上报点击购买
+                  EventTrackerBuy.clickMallSellingBuyBtn(
+                      fromPage: PageNameEnum.skuDetail,
+                      hashName: model.marketHashName,
+                      weaponType: model.categoryType,
+                      hadLogin: defaultUserModel.hasUser);
+
                   /// sku
                   final success = await buyMarket(
+                    fromPage: PageNameEnum.skuDetail,
                     asset: model.appAsset,
                     price: model.price?.toDouble() ?? 0,
                     currency: model.currencyLocal,

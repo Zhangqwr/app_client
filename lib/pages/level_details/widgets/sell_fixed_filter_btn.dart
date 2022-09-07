@@ -8,6 +8,7 @@ import 'package:cs2go_app/utils/utils.dart';
 import 'package:cs2go_app/widgets/overlay/overlay.dart';
 import 'package:flutter/material.dart';
 
+/// 在售列表，头部固定筛选按钮
 class SellFixedFilterBtn extends StatefulWidget {
   const SellFixedFilterBtn(
       {Key? key,

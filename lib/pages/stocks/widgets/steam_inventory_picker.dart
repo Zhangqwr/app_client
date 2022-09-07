@@ -209,6 +209,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     _model.filterParameter.orderBy = newValue;
     _model.clearListData();
     _model.refresh();
+    _pocket.removeAll();
     setState(() {});
     _notifyChanged();
   }
@@ -514,12 +515,12 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
   }
 
   _onSellClick(BuildContext context) async {
-    // 点击上架打点
-    EventTrackerInventory.clickInventoryPageArriveBtn(_model.total);
     if (_pocket.isEmpty == true) {
       toastInfo(S.current.selectGoodsToSell);
       return;
     }
+    // 上报点击上架
+    EventTrackerInventory.clickInventoryPageArriveBtn(_model.total);
     final checker = RequirementChecker.only(items: [
       /// 账号封禁
       RequirementItem.account,
@@ -543,6 +544,9 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     final anyChecker = await checker.check();
     context.hideLoading();
     if (anyChecker != null) {
+      // 上报上架失败
+      EventTrackerInventory.inventoryPageArriveFail(
+          reason: anyChecker.eventTrackerReason);
       final ret = await anyChecker.process(context);
 
       /// 店铺离线，可以上架，特殊处理
@@ -559,6 +563,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     _navigateToConfirmPrice(context);
   }
 
+  /// 跳转到饰品上架页面
   _navigateToConfirmPrice(BuildContext context) async {
     final route = ConfirmPricePageRoute(
         items: _pocket.items,
@@ -577,6 +582,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     _filterModel.getLastedRequestParameters().then((filterParameters) {
       _model.clearListData();
       _model.setFilterParameterWithMap(filterParameterMap: filterParameters);
+      _pocket.removeAll();
     });
   }
 

@@ -10,6 +10,7 @@ import 'package:openapi/openapi.dart';
 
 typedef OrderTimerExpired = void Function();
 
+/// 头部视图（订单详情）
 class Header extends StatelessWidget {
   const Header({
     Key? key,

@@ -2,13 +2,16 @@ part of requirement_checker;
 
 /// 余额校验
 class BalanceChecker implements RequirementItemChecker<DialogPopValue?> {
-  /// 需要的金额
-  final double required;
+  @override
+  bool get isHeavy => false;
+
+  @override
+  String get eventTrackerReason => "balance_shortage";
 
   BalanceChecker({this.required = 0});
 
-  @override
-  bool get isHeavy => false;
+  /// 需要的金额
+  final double required;
 
   @override
   Future<bool> match({Response<dynamic>? response}) async {

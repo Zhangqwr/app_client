@@ -264,6 +264,9 @@ class ConfirmPricePage extends StatelessWidget
             ]);
             final anyChecker = await checker.check(response: response);
             if (anyChecker != null) {
+              // 上报上架失败原因
+              EventTrackerInventory.confirmPricePageArriveFail(
+                  reason: anyChecker.eventTrackerReason);
               final ret = await anyChecker.process(context);
               if (anyChecker is SteamCookieChecker && ret is DialogPopValueOk) {
                 context.router.pushNamed(RouteName.steamUpdateCookie);

@@ -6,6 +6,9 @@ class AccountChecker implements RequirementItemChecker<DialogPopValue?> {
   bool get isHeavy => false;
 
   @override
+  String get eventTrackerReason => "account_closure";
+
+  @override
   Future<bool> match({Response<dynamic>? response}) async {
     if (response != null) {
       try {

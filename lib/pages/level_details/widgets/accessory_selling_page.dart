@@ -331,12 +331,17 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
       context: context,
       model: item,
       btnBuyAction: (Market value) async {
-        EventTrackerSelling.clickMallSellingBuyBtn(
-            value.marketHashName, value.categoryType, defaultUserModel.hasUser);
+        // 上报点击购买
+        EventTrackerBuy.clickMallSellingBuyBtn(
+            fromPage: PageNameEnum.skuDetail,
+            hashName: value.marketHashName,
+            weaponType: value.categoryType,
+            hadLogin: defaultUserModel.hasUser);
 
         // 购买dqf物品
         if (value.type == 1) {
           await buyDQFMarket(
+              fromPage: PageNameEnum.spuDetail,
               marketHashName: value.marketHashName!,
               asset: value.appAsset,
               price: value.sellPrice.toDouble(),
@@ -346,6 +351,7 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
         // 购买普通上架物品
         else {
           await buyMarket(
+            fromPage: PageNameEnum.spuDetail,
             asset: value.appAsset,
             price: value.sellPrice.toDouble(),
             currency: value.currencyLocal,

@@ -7,6 +7,9 @@ class ShopOfflineChecker implements RequirementItemChecker<DialogPopValue?> {
   bool get isHeavy => true;
 
   @override
+  String get eventTrackerReason => "shop_offline";
+
+  @override
   Future<bool> match({Response<dynamic>? response}) async {
     try {
       if (response != null) {

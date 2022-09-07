@@ -47,6 +47,9 @@ class GoodsDetailDataMarket with GoodsDetailData {
   String? get marketHashName => base.marketHashName;
 
   @override
+  String? get categoryType => base.categoryType;
+
+  @override
   String? get name => base.localMarket;
 
   @override
@@ -106,4 +109,7 @@ class GoodsDetailDataMarket with GoodsDetailData {
 
   /// 描述信息列表
   List<MarketDescription>? customDescriptionsList;
+
+  @override
+  String? get phaseName => base.phaseName;
 }

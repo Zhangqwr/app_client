@@ -6,6 +6,9 @@ class ShopChecker implements RequirementItemChecker<bool?> {
   bool get isHeavy => true;
 
   @override
+  String get eventTrackerReason => "shop_forbidden";
+
+  @override
   Future<bool?> process(BuildContext context) {
     return presentShopForbiddenDialog(context);
   }

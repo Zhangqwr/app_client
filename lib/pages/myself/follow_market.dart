@@ -252,11 +252,14 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                     ),
                   ],
                 ),
+                // 磨损度、印花、款式
                 Opacity(
                   opacity: market.isCanBug ? 1.0 : 0.5,
                   child: AccessoryAbrasionSticker(
                     exteriorValue: item.market?.exteriorValue,
                     stickerJson: item.market?.stickerJson.toList(),
+                    phaseValue: item.market?.phaseName,
+                    phaseColor: item.market?.phaseColor,
                   ),
                 ),
                 Gaps.vGap10,

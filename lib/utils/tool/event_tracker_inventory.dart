@@ -27,11 +27,20 @@ extension EventTrackerInventory on EventTracker {
     EventTracker.unifiedReporting('click_inventory_cancel_select_btn', null);
   }
 
-  /// 点击上架
+  /// 点击上架（库存列表）
   static clickInventoryPageArriveBtn(int pieces) async {
     EventTracker.unifiedReporting('click_inventory_page_arrive_btn', {
       'pieces_level': EventTrackerWant.formatPiecesLevel(pieces),
     });
+  }
+
+  /// 点击上架失败（库存列表）
+  static inventoryPageArriveFail({String? reason}) async {
+    if (reason != null && reason.isNotEmpty) {
+      EventTracker.unifiedReporting('inventory_page_arrive_fail', {
+        'check_fail_reason': reason,
+      });
+    }
   }
 
   /// 【离线弹窗】店铺离线
@@ -67,5 +76,15 @@ extension EventTrackerInventory on EventTracker {
     EventTracker.unifiedReporting('confirm_price_page_arrive_result', {
       'arrive_result': result,
     });
+  }
+
+  /// 确认上架失败
+  /// reason 失败原因
+  static confirmPricePageArriveFail({String? reason}) {
+    if (reason != null && reason.isNotEmpty) {
+      EventTracker.unifiedReporting('confirm_price_page_arrive_fail', {
+        'check_fail_reason': reason,
+      });
+    }
   }
 }

@@ -15,6 +15,9 @@ abstract class GoodsDetailData {
   /// Steam分类名称
   String? get marketHashName;
 
+  /// 道具类型
+  String? get categoryType;
+
   /// 是否可以购买
   bool get isCanBuy;
 
@@ -73,7 +76,10 @@ abstract class GoodsDetailData {
 
   /// 是否是探员
   bool get isCharacter;
-  
+
   /// 描述信息列表
   List<MarketDescription>? get descriptionsList;
+
+  /// 款式
+  String? get phaseName;
 }

@@ -136,6 +136,8 @@ class SpuPageSellingListItem extends StatelessWidget {
             AccessoryAbrasionSticker(
               exteriorValue: model.base.exteriorValue,
               stickerJson: model.base.stickerJson.toList(),
+              phaseValue: model.base.phaseName,
+              phaseColor: model.base.phaseColor,
             ),
           ],
         ),
