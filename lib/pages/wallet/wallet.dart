@@ -424,16 +424,9 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                     case "callServerPaySolution":
                       context.showLoading();
 
-                      /// 获取支付网址
-                      String? ret = await recharge(
-                          _rechargeController.text, payType, paymentChannelId);
-                      if (ret.isEmpty || ret == "failed") {
-                        context.hideLoading();
-                        return;
-                      }
-
                       /// 获取支付二维码
                       String? qr;
+                      String? url;
                       try {
                         final resp = await BaseNetWork.instance.openapi
                             .getAccountApi()
@@ -449,7 +442,8 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                           toastInfo(resp.data?.msg ?? S.current.unknownError);
                           return;
                         }
-                        qr = resp.data?.data;
+                        qr = resp.data?.data?.qr;
+                        url = resp.data?.data?.url;
                       } catch (e) {
                         context.hideLoading();
                         toastInfo(e.asErrorString());
@@ -462,7 +456,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                           context,
                           PromptPayPageRoute(
                             qrcode: qr,
-                            url: ret,
+                            url: url,
                             currency: currency,
                             businessType: BusinessTypeEnum.recharge.typeCode,
                           )).then((data) async {

@@ -319,24 +319,22 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
         return false;
       case "callServerPaySolution":
         context.showLoading();
-
         /// 获取支付二维码
         String? qr;
         try {
           final resp =
-              await BaseNetWork.instance.openapi.getAccountApi().rechargeQR(
-                    accountRecharge: AccountRecharge((b) => b
-                      ..paymentChannelId = payArg.channelId
-                      ..payType = payArg.type
-                      ..amount = price),
-                  );
+          await BaseNetWork.instance.openapi.getPaymentChannelApi().promptPayQR(
+              amount: price,
+              channelId: payArg.channelId,
+              url: orderIdOrUrl
+          );
 
           context.hideLoading();
           if (resp.data?.code != 0) {
             toastInfo(resp.data?.msg ?? S.current.unknownError);
             return false;
           }
-          qr = resp.data?.data;
+          qr = resp.data?.data?.qr;
         } catch (e) {
           context.hideLoading();
           toastInfo(e.asErrorString());
