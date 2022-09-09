@@ -13,6 +13,7 @@ import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
+import 'package:cs2go_app/utils/payment_channel.dart';
 import 'package:cs2go_app/utils/payment_utils.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/screen.dart';
@@ -92,6 +93,11 @@ class _WantCreationPropsState extends State<WantCreationProps> {
           context: context,
           amount: totalPrice,
           businessType: BusinessTypeEnum.want,
+          payChannels: [
+            PayChannel.balance,
+            PayChannel.paySolution,
+            PayChannel.paySolutionTrueMoney,
+          ],
           onPay: (int payType, String payFunction, int paymentChannelId,
               String currency) async {
             EventTrackerBuy.payPanelConfirm(
