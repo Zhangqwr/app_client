@@ -1,6 +1,7 @@
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/local_storage.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 /*
@@ -147,7 +148,7 @@ class CurrentLocale with ChangeNotifier {
   /// 移除对英语的支持(2022.4.22)
   static List<Locale> get customSupportedLocales {
     List<Locale> result = S.delegate.supportedLocales
-        .where((element) => element.languageCode != 'en')
+        .where((element) => kIsWeb || element.languageCode != 'en')
         .toList();
     return result;
   }
