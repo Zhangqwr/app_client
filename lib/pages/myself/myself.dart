@@ -118,6 +118,7 @@ class _MyselfState extends State<Myself> {
     double headerContentHeight = avatarHeight + walletHeight;
 
     return SliverAppBar(
+      automaticallyImplyLeading: false,
       toolbarHeight: toolBarHeight,
       expandedHeight: toolBarHeight + headerContentHeight,
       actions: [
@@ -388,8 +389,9 @@ class _MyselfState extends State<Myself> {
             // 购买订单
             MenuMeta(
               name: S.of(context).mineMenuItemTitleBuyOrder,
-              badgeText: (model.hasUser && model.accountStatic?.sendBuyOrder != null &&
-                  model.accountStatic!.sendBuyOrder! > 0)
+              badgeText: (model.hasUser &&
+                      model.accountStatic?.sendBuyOrder != null &&
+                      model.accountStatic!.sendBuyOrder! > 0)
                   ? model.accountStatic?.sendBuyOrder.toString()
                   : '0',
               icon: Assets.images.my.iconMenuBuyOrder,
@@ -413,8 +415,9 @@ class _MyselfState extends State<Myself> {
             // 待收货
             MenuMeta(
               name: S.of(context).mineMenuItemTitleWaitReceive,
-              badgeText: (model.hasUser && model.accountStatic?.recvOrder != null &&
-                  model.accountStatic!.recvOrder! > 0)
+              badgeText: (model.hasUser &&
+                      model.accountStatic?.recvOrder != null &&
+                      model.accountStatic!.recvOrder! > 0)
                   ? model.accountStatic?.recvOrder.toString()
                   : '0',
               icon: Assets.images.my.iconMenuWaitReceive,
@@ -435,10 +438,14 @@ class _MyselfState extends State<Myself> {
             // 出售订单
             MenuMeta(
               name: S.of(context).mineMenuItemTitleSellingOrder,
-              badgeText: (model.hasUser && (model.accountStatic?.guard != null &&
-                  model.accountStatic!.guard! > 0) || (model.accountStatic?.sendOrder != null &&
-                  model.accountStatic!.sendOrder! > 0))
-                  ? ((model.accountStatic?.guard ?? 0) + (model.accountStatic?.sendOrder ?? 0)).toString()
+              badgeText: (model.hasUser &&
+                          (model.accountStatic?.guard != null &&
+                              model.accountStatic!.guard! > 0) ||
+                      (model.accountStatic?.sendOrder != null &&
+                          model.accountStatic!.sendOrder! > 0))
+                  ? ((model.accountStatic?.guard ?? 0) +
+                          (model.accountStatic?.sendOrder ?? 0))
+                      .toString()
                   : '0',
               icon: Assets.images.my.iconMenuSellOrder,
               command: (BuildContext context) {
@@ -450,8 +457,9 @@ class _MyselfState extends State<Myself> {
             // 待发货
             MenuMeta(
               name: S.of(context).mineMenuItemTitleWaitSend,
-              badgeText: (model.hasUser && model.accountStatic?.sendOrder != null &&
-                  model.accountStatic!.sendOrder! > 0)
+              badgeText: (model.hasUser &&
+                      model.accountStatic?.sendOrder != null &&
+                      model.accountStatic!.sendOrder! > 0)
                   ? model.accountStatic?.sendOrder.toString()
                   : '0',
               icon: Assets.images.my.iconMenuWaitSend,
@@ -667,7 +675,7 @@ class _MyselfState extends State<Myself> {
   //   } catch (_) {}
   //   return null;
   // }
-  
+
   // 店铺状态
   // Future<Seller> _getSellerInfo() async {
   //   try {
