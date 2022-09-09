@@ -5,6 +5,7 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
+import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -17,6 +18,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/payment_channel.dart';
 import 'package:cs2go_app/utils/payment_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_wallet.dart';
 import 'package:cs2go_app/widgets/button/button.dart';
@@ -33,8 +35,6 @@ import 'package:flutter/services.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
-
-import '../browser/invisible_paysolution_true_money_webview_page.dart';
 
 /// 我的钱包页面
 class WalletPage extends StatefulWidget with AppbarBuilder {
@@ -391,6 +391,10 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                 context: context,
                 amount: _rechargeController.text,
                 businessType: BusinessTypeEnum.recharge,
+                payChannels: [
+                  PayChannel.paySolution,
+                  PayChannel.paySolutionTrueMoney,
+                ],
                 onPay: (int payType, String payFunction, int paymentChannelId,
                     String currency) async {
                   EventTrackerWallet.confirmRecharge();
@@ -416,6 +420,52 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                     case "callApplePay":
                       break;
                     case "callWechatPay":
+                      break;
+                    case "callServerPaySolution":
+                      context.showLoading();
+
+                      /// 获取支付二维码
+                      String? qr;
+                      String? url;
+                      try {
+                        final resp = await BaseNetWork.instance.openapi
+                            .getAccountApi()
+                            .rechargeQR(
+                              accountRecharge: AccountRecharge((b) => b
+                                ..paymentChannelId = paymentChannelId
+                                ..payType = payType
+                                ..amount = _rechargeController.text),
+                            );
+
+                        context.hideLoading();
+                        if (resp.data?.code != 0) {
+                          toastInfo(resp.data?.msg ?? S.current.unknownError);
+                          return;
+                        }
+                        qr = resp.data?.data?.qr;
+                        url = resp.data?.data?.url;
+                      } catch (e) {
+                        context.hideLoading();
+                        toastInfo(e.asErrorString());
+                      }
+                      if (qr == null) {
+                        return;
+                      }
+
+                      NavigatorUtils.push(
+                          context,
+                          PromptPayPageRoute(
+                            qrcode: qr,
+                            url: url,
+                            currency: currency,
+                            businessType: BusinessTypeEnum.recharge.typeCode,
+                          )).then((data) async {
+                        /// 刷新
+                        await user?.refreshUserInfo();
+                        setState(() {
+                          user = context.read<UserModel>();
+                        });
+                      });
                       break;
                     case "callPaySolution":
                       context.showLoading();

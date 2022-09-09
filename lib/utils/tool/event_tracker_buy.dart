@@ -40,15 +40,24 @@ extension EventTrackerBuy on EventTracker {
   static payPanelConfirm(
       PageNameEnum fromPage, String payType, double price) async {
     EventTracker.unifiedReporting(
-        'pay_panel_confirm',
-        {
-          'from_page': PageNameEnumExtension.getPageNameByCode(fromPage),
-          'pay_type': payType,
-          'price_section': EventTracker.formatPriceSection(price)
-        },
-        reportToFacebook: false);
-    EventTracker.facebookAppEvents
-        .logInitiatedCheckout(totalPrice: price, contentType: payType);
+      'pay_panel_confirm',
+      {
+        'from_page': PageNameEnumExtension.getPageNameByCode(fromPage),
+        'pay_type': payType,
+        'price_section': EventTracker.formatPriceSection(price)
+      },
+      reportToFacebook: false,
+      reportToFirebase: false,
+    );
+    EventTracker.facebookAppEvents.logInitiatedCheckout(
+      totalPrice: price,
+      currency: defaultUserModel.currency(),
+      contentType: payType,
+    );
+    EventTracker.firebaseAnalytics.logBeginCheckout(
+      value: price,
+      currency: defaultUserModel.currency(),
+    );
   }
 
   /// 支付成功
@@ -62,6 +71,16 @@ extension EventTrackerBuy on EventTracker {
         "asset": asset,
         "dqf": isDQF,
       },
+    );
+    EventTracker.firebaseAnalytics.logPurchase(
+      value: price,
+      currency: defaultUserModel.currency(),
+      items: [
+        AnalyticsEventItem(
+          itemId: asset,
+          itemBrand: isDQF ? "DQF" : "Seller",
+        )
+      ],
     );
   }
 

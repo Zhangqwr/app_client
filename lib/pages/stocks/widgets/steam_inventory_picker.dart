@@ -525,11 +525,11 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
       /// 账号封禁
       RequirementItem.account,
 
-      /// 库存公开，api，交易链接
-      RequirementItem.steamAllInfo,
-
       /// 绑定手机号
       RequirementItem.phoneBinding,
+
+      /// 库存公开，api，交易链接
+      RequirementItem.steamAllInfo,
 
       /// 店铺封禁
       RequirementItem.shop,
