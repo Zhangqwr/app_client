@@ -349,7 +349,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
               qrcode: qr,
               url: orderIdOrUrl,
               currency: defaultUserModel.currency(),
-              businessType: BusinessTypeEnum.recharge.typeCode,
+              businessType: BusinessTypeEnum.buy.typeCode,
             ));
         return payRet != null && (payRet as String).isNotEmpty;
       case "callPaySolution":
