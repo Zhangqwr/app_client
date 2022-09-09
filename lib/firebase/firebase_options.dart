@@ -74,14 +74,4 @@ class DefaultFirebaseOptions {
         '601360214560-84ut4e5ejvon7rcg6k26n78hqvjqtvh3.apps.googleusercontent.com',
     iosBundleId: 'com.cs2go.thai',
   );
-
-  static const FirebaseOptions web = FirebaseOptions(
-    apiKey: "AIzaSyCRCETmND46AZji7PWR0Z5z_p6z1Ko5IMU",
-    authDomain: "cs2go-346009.firebaseapp.com",
-    projectId: "cs2go-346009",
-    storageBucket: "cs2go-346009.appspot.com",
-    messagingSenderId: "601360214560",
-    appId: "1:601360214560:web:4f1c1e389b0971dde42a45",
-    measurementId: "G-FDTBHEHBB4",
-  );
 }
