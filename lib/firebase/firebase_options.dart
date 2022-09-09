@@ -46,6 +46,16 @@ class DefaultFirebaseOptions {
     }
   }
 
+  static const FirebaseOptions web = FirebaseOptions(
+    apiKey: 'AIzaSyCRCETmND46AZji7PWR0Z5z_p6z1Ko5IMU',
+    appId: '1:601360214560:web:4f1c1e389b0971dde42a45',
+    messagingSenderId: '601360214560',
+    projectId: 'cs2go-346009',
+    authDomain: 'cs2go-346009.firebaseapp.com',
+    storageBucket: 'cs2go-346009.appspot.com',
+    measurementId: 'G-FDTBHEHBB4',
+  );
+
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyAzr2kRl8xwgRwhOZhGXu-mPZZNj0cRLE8',
     appId: '1:601360214560:android:e313b3f9e8e86411e42a45',
@@ -56,7 +66,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyAE-q2Ba2EkoVH1kXJGgFggRaVZ5Hwym90',
-    appId: '1:601360214560:ios:3ebbb36203d92f6ee42a45',
+    appId: '1:601360214560:ios:42463977bf72dd58e42a45',
     messagingSenderId: '601360214560',
     projectId: 'cs2go-346009',
     storageBucket: 'cs2go-346009.appspot.com',

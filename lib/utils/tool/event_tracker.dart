@@ -4,71 +4,69 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:facebook_app_events/facebook_app_events.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:rangers_applog_flutter_plugin/rangers_applog_flutter_plugin.dart';
 
 part 'event_tracker_buy.dart';
-
 part 'event_tracker_collect.dart';
-
 part 'event_tracker_common.dart';
-
 part 'event_tracker_common_filter.dart';
-
 part 'event_tracker_home.dart';
-
 part 'event_tracker_inventory.dart';
-
 part 'event_tracker_login.dart';
-
 part 'event_tracker_market.dart';
-
 part 'event_tracker_order.dart';
-
 part 'event_tracker_register.dart';
-
 part 'event_tracker_selling.dart';
-
 part 'event_tracker_setting.dart';
-
-part 'event_tracker_type.dart';
-
-part 'event_tracker_want.dart';
-
 part 'event_tracker_share.dart';
+part 'event_tracker_type.dart';
+part 'event_tracker_want.dart';
 
 /// 事件打点工具类
 class EventTracker {
+  /// 只支持iOS、Android
+  /// https://pub.dev/packages/facebook_app_events
   static final facebookAppEvents = FacebookAppEvents();
+
+  /// 支持iOS、Android、web
+  /// https://pub.dev/packages/firebase_analytics
+  static final firebaseAnalytics = FirebaseAnalytics.instance;
 
   /// 统一事件上报
   static unifiedReporting(String eventName, Map<String, dynamic>? params,
-      {bool reportToFacebook = true}) async {
-    if (kIsWeb) {
-      return;
+      {bool reportToFacebook = true, bool reportToFirebase = true}) async {
+    if (!kIsWeb) {
+      RangersApplogFlutterPlugin.onEventV3(eventName, params ?? {});
+      if (reportToFacebook) {
+        facebookAppEvents.logEvent(name: eventName, parameters: params);
+      }
     }
-    RangersApplogFlutterPlugin.onEventV3(eventName, params ?? {});
-    if (reportToFacebook) {
-      facebookAppEvents.logEvent(name: eventName, parameters: params);
+    if (reportToFirebase) {
+      firebaseAnalytics.logEvent(name: eventName, parameters: params);
     }
   }
 
   /// 更新事件打点的用户标识
   static updateDataRangersUserUniqueId() async {
-    if (kIsWeb) {
-      return;
-    }
     // 设置用户真实的业务 id
     if (defaultUserModel.hasUser) {
-      RangersApplogFlutterPlugin.setUserUniqueId(
-          defaultUserModel.user?.id.toString());
+      if (!kIsWeb) {
+        RangersApplogFlutterPlugin.setUserUniqueId(
+            defaultUserModel.user?.id.toString());
 
-      /// facebook 使用steamId标识用户
-      facebookAppEvents.setUserID(defaultUserModel.user!.steamId);
+        /// facebook 使用steamId标识用户
+        facebookAppEvents.setUserID(defaultUserModel.user!.steamId);
+      }
+      firebaseAnalytics.setUserId(id: defaultUserModel.user!.steamId);
     } else {
-      RangersApplogFlutterPlugin.setUserUniqueId(null);
-      facebookAppEvents.clearUserID();
+      if (!kIsWeb) {
+        RangersApplogFlutterPlugin.setUserUniqueId(null);
+        facebookAppEvents.clearUserID();
+      }
+      firebaseAnalytics.setUserId(id: null);
     }
   }
 

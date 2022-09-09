@@ -15,6 +15,7 @@ import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/browser/invisible_paysolution_webview_page.dart';
 import 'package:cs2go_app/pages/browser/steam_info_page_result.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
@@ -23,6 +24,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
+import 'package:cs2go_app/utils/payment_channel.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_context.dart';
@@ -95,7 +97,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       return false;
     }
 
-    final paySuccess = await payOrder(payArgs.function, orderId);
+    final paySuccess = await payOrder(payArgs, orderId, price.toString());
     if (paySuccess) {
       String orderIdStr = orderId;
       if (orderId.startsWith("https://pay.sn/cs2go/")) {
@@ -160,7 +162,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     }
 
     /// 支付
-    final paySuccess = await payOrder(payArgs.function, orderIdOrUrl);
+    final paySuccess = await payOrder(payArgs, orderIdOrUrl, price.toString());
     if (paySuccess == false) {
       return false;
     }
@@ -315,8 +317,9 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
   }
 
   /// 支付订单。错误情况已处理
-  Future<bool> payOrder(String payType, String orderIdOrUrl) async {
-    switch (payType) {
+  Future<bool> payOrder(
+      PayArgs payArg, String orderIdOrUrl, String price) async {
+    switch (payArg.function) {
       case "callBalancePay":
 
         /// 余额支付的，后台在购买接口会直接扣费，不在进行处理
@@ -327,6 +330,43 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
         return false;
       case "callWechatPay":
         return false;
+      case "callServerPaySolution":
+        context.showLoading();
+
+        /// 获取支付二维码
+        String? qr;
+        try {
+          final resp =
+              await BaseNetWork.instance.openapi.getAccountApi().rechargeQR(
+                    accountRecharge: AccountRecharge((b) => b
+                      ..paymentChannelId = payArg.channelId
+                      ..payType = payArg.type
+                      ..amount = price),
+                  );
+
+          context.hideLoading();
+          if (resp.data?.code != 0) {
+            toastInfo(resp.data?.msg ?? S.current.unknownError);
+            return false;
+          }
+          qr = resp.data?.data;
+        } catch (e) {
+          context.hideLoading();
+          toastInfo(e.asErrorString());
+        }
+        if (qr == null) {
+          return false;
+        }
+
+        final payRet = await NavigatorUtils.push(
+            context,
+            PromptPayPageRoute(
+              qrcode: qr,
+              url: orderIdOrUrl,
+              currency: defaultUserModel.currency(),
+              businessType: BusinessTypeEnum.recharge.typeCode,
+            ));
+        return payRet != null && (payRet as String).isNotEmpty;
       case "callPaySolution":
         context.showLoading();
         String? qrcode = await NavigatorUtils.pushTransparentPage<String>(
@@ -352,7 +392,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             PromptPayPageRoute(
               qrcode: qrcode,
               url: orderIdOrUrl,
-              currency: "thb",
+              currency: defaultUserModel.currency(),
               businessType: BusinessTypeEnum.buy.typeCode,
             ));
         final success = payRet != null && (payRet as String).isNotEmpty;
@@ -605,6 +645,11 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
                     ? 4
                     : (Platform.isIOS ? 3 : 2),
             businessType: businessType.typeCode,
+            channelSources: [
+              PayChannel.balance,
+              PayChannel.paySolution,
+              PayChannel.paySolutionTrueMoney,
+            ].asParameter,
           );
       context.hideLoading();
       if (paymentResp.data!.code != 0) {

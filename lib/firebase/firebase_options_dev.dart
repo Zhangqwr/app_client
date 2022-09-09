@@ -8,7 +8,7 @@ import 'package:flutter/foundation.dart'
 ///
 /// Example:
 /// ```dart
-/// import 'firebase_options_dev.dart';
+/// import 'firebase_options.dart';
 /// // ...
 /// await Firebase.initializeApp(
 ///   options: DefaultFirebaseOptions.currentPlatform,
@@ -45,6 +45,16 @@ class DefaultFirebaseOptions {
         );
     }
   }
+
+  static const FirebaseOptions web = FirebaseOptions(
+    apiKey: "AIzaSyCRCETmND46AZji7PWR0Z5z_p6z1Ko5IMU",
+    authDomain: "cs2go-346009.firebaseapp.com",
+    projectId: "cs2go-346009",
+    storageBucket: "cs2go-346009.appspot.com",
+    messagingSenderId: "601360214560",
+    appId: "1:601360214560:web:a66972064520baa6e42a45",
+    measurementId: "G-2K6RWBVW6Z",
+  );
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyAzr2kRl8xwgRwhOZhGXu-mPZZNj0cRLE8',

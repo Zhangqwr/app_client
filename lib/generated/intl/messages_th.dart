@@ -48,7 +48,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m11(name) => "เปลี่ยนเป็น${name}";
 
-  static String m12(length) => "โปรดกรอกหมายเลขบัตรธนาคาร ${length}";
+  static String m12(length) => "โปรดกรอกเลขบัญชีธนาคาร ${length}";
 
   static String m13(object) => "กรุณากรอก ${object}  ของคุณ";
 
@@ -147,9 +147,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "bankAgent": MessageLookupByLibrary.simpleMessage("ธนาคาร"),
         "bankCard": MessageLookupByLibrary.simpleMessage("บัตรธนาคาร"),
         "bankCardNumber":
-            MessageLookupByLibrary.simpleMessage("หมายเลขบัตรธนาคาร"),
-        "bankcardNumberError": MessageLookupByLibrary.simpleMessage(
-            "รูปแบบหมายเลขบัตรธนาคารผิดพลาด"),
+            MessageLookupByLibrary.simpleMessage("เลขบัญชีธนาคาร"),
+        "bankcardNumberError":
+            MessageLookupByLibrary.simpleMessage("รูปแบบเลขบัญชีธนาคารผิดพลาด"),
         "bindPhoneDescribe": MessageLookupByLibrary.simpleMessage(
             "โปรดยืนยันหมายเลขโทรศัพท์พื่อแจ้งให้คุณจัดส่งไอเทมทันเวลา"),
         "bindPhoneDescribeDetailed": MessageLookupByLibrary.simpleMessage(

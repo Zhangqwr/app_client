@@ -8,8 +8,9 @@ extension EventTrackerMessage on EventTracker {
     EventTracker.unifiedReporting('click_notification', null,
         reportToFacebook: false);
     if (!kIsWeb) {
-      EventTracker.facebookAppEvents
-          .logPushNotificationOpen(payload: {"message": message});
+      /// action 为了避免iOS崩溃填写的占位值
+      EventTracker.facebookAppEvents.logPushNotificationOpen(
+          payload: {"message": message}, action: "NONE");
     }
   }
 }
