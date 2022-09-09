@@ -259,7 +259,15 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
 
   /// 待发报价的需要发报价
   _deliverOrder(Order order) async {
-    final ret = await sendTradeOfferForOrder(order.orderId);
+    /// 发送报价成功？
+    final success = await sendTradeOfferForOrder(order.orderId);
+    if (success) {
+      final revealOrder = await _promptSendTradeOfferSuccess();
+      if (revealOrder == true) {
+        context.router.replaceNamed(BuyOrderPage.routeName);
+      }
+    }
+    return success;
     if (ret == true) {
       presentSendOfferSuccessDialog(
         context,
@@ -298,5 +306,21 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
         .then((data) async {
       _reloadOrder();
     });
+  }
+
+  /// 弹窗发送报价成功的弹窗。
+  /// 返回是否已经处理了路由。
+  Future<bool?> _promptSendTradeOfferSuccess() async {
+    return presentSendOfferSuccessDialog(
+      context,
+      onConfirm: () {
+        /// 关闭当前弹窗
+        AppDialog.dismiss(context, true);
+      },
+      onCancel: () {
+        /// 关闭当前弹窗
+        AppDialog.dismiss(context);
+      },
+    );
   }
 }
