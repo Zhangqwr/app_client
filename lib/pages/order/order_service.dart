@@ -15,7 +15,11 @@ abstract class OrderService {
   static Future<OrderTradeOfferSender> getOrderTradeOfferSender(
       String orderId) async {
     final resp = await BaseNetWork.instance.openapi.getMarketApi().confirmTrade(
-          confirmTrade: ConfirmTrade((b) => b..orderId = orderId),
+          confirmTrade: ConfirmTrade(
+            (b) => b
+              ..orderId = orderId
+              ..web = 1,
+          ),
         );
     if (resp.data?.code != 0) {
       throw resp;

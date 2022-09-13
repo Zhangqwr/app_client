@@ -4,7 +4,6 @@ import 'package:cs2go_app/api/cookie_jar.dart';
 import 'package:cs2go_app/dialogs/dqf_buy_success_dialog.dart';
 import 'package:cs2go_app/dialogs/send_trade_offer_success_dialog.dart';
 import 'package:cs2go_app/dialogs/to_app_receive_tradeoffer_dialog.dart';
-import 'package:cs2go_app/dialogs/to_app_send_tradeoffer_dialog.dart';
 import 'package:cs2go_app/events/buy_success_event.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/object.dart';
@@ -221,11 +220,6 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
                 if (order.type == 6) {
                   await presentDQFBuySuccessDialog(context);
                 } else {
-                  if (kIsWeb) {
-                    presentToAppSendTradeOfferDialog(context);
-                    return true;
-                  }
-
                   /// 发送报价流程。无论是否需要客户端发送报价，都显示弹窗。
                   final success =
                       await sendTradeOfferForOrder(payRet.toString());
@@ -266,10 +260,6 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
 
   /// 待发报价的需要发报价
   _deliverOrder(Order order) async {
-    if (kIsWeb) {
-      presentToAppSendTradeOfferDialog(context);
-      return;
-    }
     final ret = await sendTradeOfferForOrder(order.orderId);
     if (ret == true) {
       presentSendOfferSuccessDialog(

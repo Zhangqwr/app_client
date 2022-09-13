@@ -8,7 +8,6 @@ import 'package:cs2go_app/dialogs/failed_require_try_dialog.dart';
 import 'package:cs2go_app/dialogs/pay_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/pay_success_dialog.dart';
 import 'package:cs2go_app/dialogs/send_trade_offer_success_dialog.dart';
-import 'package:cs2go_app/dialogs/to_app_send_tradeoffer_dialog.dart';
 import 'package:cs2go_app/events/buy_success_event.dart';
 import 'package:cs2go_app/events/market_not_exist_event.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
@@ -181,12 +180,6 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       BuySuccessEvent(isDQF: false, orderId: orderId, appAsset: asset),
     );
 
-    /// web 提示用户去app发起报价
-    if (kIsWeb) {
-      presentToAppSendTradeOfferDialog(context);
-      return true;
-    }
-
     /// 发送报价流程。
     /// 无论是否需要客户端发送报价，都显示弹窗。
     final sendTradeOffer = await _confirmSendTradeOffer();
@@ -225,6 +218,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
         final checker = RequirementChecker.only(
           items: [
             RequirementItem.account,
+            RequirementItem.steamCookie,
             RequirementItem.steamTradeAble,
             RequirementItem.orderNotExist,
           ],
@@ -332,15 +326,16 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
         return false;
       case "callServerPaySolution":
         context.showLoading();
+
         /// 获取支付二维码
         String? qr;
         try {
-          final resp =
-          await BaseNetWork.instance.openapi.getPaymentChannelApi().promptPayQR(
-              amount: price,
-              channelId: payArg.channelId,
-              url: orderIdOrUrl
-          );
+          final resp = await BaseNetWork.instance.openapi
+              .getPaymentChannelApi()
+              .promptPayQR(
+                  amount: price,
+                  channelId: payArg.channelId,
+                  url: orderIdOrUrl);
 
           context.hideLoading();
           if (resp.data?.code != 0) {

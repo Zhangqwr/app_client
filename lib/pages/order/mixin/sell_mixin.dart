@@ -2,7 +2,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/dialogs/failed_require_try_dialog.dart';
-import 'package:cs2go_app/dialogs/to_app_send_tradeoffer_dialog.dart';
 import 'package:cs2go_app/dialogs/want_offer_confirm_dialog.dart';
 import 'package:cs2go_app/dialogs/want_offer_confirm_token_dialog.dart';
 import 'package:cs2go_app/dialogs/want_offer_fail_dialog.dart';
@@ -24,7 +23,6 @@ import 'package:cs2go_app/widgets/modal_bottom_sheet.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/foundation.dart';
 import 'package:openapi/openapi.dart';
 
 /// 供应 = 出售
@@ -76,11 +74,6 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
     final orderIds =
         await _confirmSellToServer(wantItem, selectedInventoryList);
     if (orderIds == null) {
-      return;
-    }
-
-    if (kIsWeb) {
-      presentToAppSendTradeOfferDialog(context);
       return;
     }
 
