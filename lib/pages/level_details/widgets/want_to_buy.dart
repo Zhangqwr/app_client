@@ -217,7 +217,8 @@ class _WantToBuyState extends State<WantToBuy>
         titleColor: AppColors.colorFFF,
         backgroundColor: AppColors.alarmRed,
         onPressed: () async {
-          terminalWant(item);
+          /// 终止成功后，父视图会刷新
+          terminalWant(item, popWhenSuccess: false);
         },
       );
     }

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/accessory_image_ratio.dart';
@@ -8,6 +9,7 @@ import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/events/buy_success_event.dart';
 import 'package:cs2go_app/events/market_not_exist_event.dart';
+import 'package:cs2go_app/events/want_terminal_event.dart';
 import 'package:cs2go_app/events/zero_buy_will_pop.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
@@ -158,6 +160,8 @@ class _AccessoryCategoryDetailPageState
   // 子类高亮索引
   int childIndex = 0;
 
+  StreamSubscription<WantTerminalEvent>? _terminalWantToBySubscription;
+
   @override
   onPayItemNotFound(MarketNotExistEvent event) {
     resetData(true);
@@ -193,6 +197,9 @@ class _AccessoryCategoryDetailPageState
   @override
   void initState() {
     super.initState();
+    _terminalWantToBySubscription = eventBusUtil.on<WantTerminalEvent>((event) {
+      resetData(true);
+    });
     _marketHashName = widget.marketHashName ?? '';
 
     // 0元购逻辑
@@ -210,6 +217,7 @@ class _AccessoryCategoryDetailPageState
 
   @override
   void dispose() {
+    _terminalWantToBySubscription?.cancel();
     _tabController.dispose();
     super.dispose();
   }
