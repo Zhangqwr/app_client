@@ -1,9 +1,7 @@
 import 'dart:async';
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
-
 // import 'dart:typed_data';
 // import 'dart:ui' as ui;
 
@@ -15,7 +13,6 @@ import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
-import 'package:cs2go_app/pages/browser/invisible_paysolution_true_money_webview_page.dart';
 import 'package:cs2go_app/pages/order/order_status_enum.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
@@ -24,25 +21,19 @@ import 'package:cs2go_app/utils/int_format.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_wallet.dart';
 import 'package:cs2go_app/utils/utils.dart';
 import 'package:cs2go_app/widgets/counter.dart';
-import 'package:cs2go_app/widgets/getPriceShow.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
-import 'package:cs2go_app/widgets/safe_area_bottom_single_button.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
-// import 'package:flutter/rendering.dart';
 import 'package:openapi/openapi.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 import '../../api/api.dart';
-import '../../constants/constant.dart';
 import '../../constants/fonts.dart';
 import '../../constants/gaps.dart';
 import '../../constants/webview_constants.dart';
-import '../../env_config.dart';
 import '../../gen/assets.gen.dart';
 import '../../widgets/btn_custom_widget.dart';
 import '../../widgets/toast.dart';
@@ -83,8 +74,7 @@ const String stepFiveJS = "document.getElementsByName(\"otp_ref\")[0].value";
 const String stepSixJS = "href=\"/tmapi/tm/otp\"";
 const String stepSevenJS = "document.getElementById(\"agreement\").click()";
 const String stepEightJS = "document.getElementById(\"submitForm\").click()";
-const String stepNineJS =
-    "document.location.reload();";
+const String stepNineJS = "document.location.reload();";
 const String stepResultSuccessJS =
     "document.documentElement.outerHTML.indexOf(\"Successful\")";
 const String stepResultFailJS =
@@ -341,6 +331,7 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
     //   doCheck();
     // });
   }
+
   void execJavascript(String js, BuildContext context) async {
     _controller.future.then((controller) async {
       String? ret = "";
@@ -368,11 +359,11 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
           context.hideLoading();
         }
       } else if (js == stepFiveJS) {
-        if(st.isNotEmpty && st!="null"){
+        if (st.isNotEmpty && st != "null") {
           setState(() {
             otpRef = st.replaceAll("\"", "");
           });
-        }else{
+        } else {
           bool rs = await makeRechargeFail();
           EventTrackerWallet.rechargeFail();
           setState(() {
@@ -380,7 +371,6 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
           });
           context.hideLoading();
         }
-
       }
     });
   }
@@ -518,7 +508,7 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
 
       // 提示
       Container(
-        margin: const EdgeInsets.only(top: 20,bottom:20),
+        margin: const EdgeInsets.only(top: 20, bottom: 20),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -539,56 +529,54 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
         child: Row(
           children: <Widget>[
             Expanded(
-                child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 5),
-              child: TextField(
-                style: TextStyle(
-                  color: AppColors.color333,
-                  fontSize: 13,
-                  decoration: TextDecoration.none,
-                  fontWeight: fontWeightRegular,
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 5),
+                child: TextField(
+                  style: TextStyle(
+                    color: AppColors.color333,
+                    fontSize: 13,
+                    decoration: TextDecoration.none,
+                    fontWeight: fontWeightRegular,
+                  ),
+                  decoration: InputDecoration(
+                      isCollapsed: true,
+                      contentPadding: EdgeInsets.symmetric(vertical: 10),
+                      hintText: S.current.pleaseInputVerificationCode,
+                      hintStyle: const TextStyle(
+                        color: AppColors.color999,
+                      ),
+                      border: InputBorder.none),
+                  cursorColor: AppColors.primaryYellow,
+                  keyboardType: TextInputType.number,
+                  textInputAction: null,
+                  onSubmitted: (text) {
+                    //回车按钮
+                    // setState(() {
+                    //   if (widget.onSubmitted != null) {
+                    //     widget.onSubmitted!(text);
+                    //   }
+                    // });
+                  },
+                  maxLines: 1,
+                  inputFormatters: [LengthLimitingTextInputFormatter(6)],
+                  onChanged: (textValue) {
+                    setState(() {
+                      legalOTPInput =
+                          textValue.isNotEmpty && textValue.length == 6; // 6位数
+                    });
+                  },
+                  controller: _otpEditingController,
+                  focusNode: null,
                 ),
-                decoration: InputDecoration(
-                    isCollapsed: true,
-                    contentPadding: EdgeInsets.symmetric(vertical: 10),
-                    hintText: S.current.pleaseInputVerificationCode,
-                    hintStyle: const TextStyle(
-                      color: AppColors.color999,
-                    ),
-                    border: InputBorder.none),
-                cursorColor: AppColors.primaryYellow,
-                keyboardType: TextInputType.number,
-                textInputAction: null,
-                onSubmitted: (text) {
-                  //回车按钮
-                  // setState(() {
-                  //   if (widget.onSubmitted != null) {
-                  //     widget.onSubmitted!(text);
-                  //   }
-                  // });
-                },
-                maxLines: 1,
-                inputFormatters: [LengthLimitingTextInputFormatter(6)],
-                onChanged: (textValue) {
-                  setState(() {
-                    legalOTPInput =
-                        textValue.isNotEmpty && textValue.length == 6; // 6位数
-                  });
-                },
-                controller: _otpEditingController,
-                focusNode: null,
               ),
-
-            ),),
+            ),
             Container(
-              padding: EdgeInsets.only(right:10),
-              child:VerificationCodeTimerWidget(
+              padding: EdgeInsets.only(right: 10),
+              child: VerificationCodeTimerWidget(
                 keyCounter: "sendOtpCode",
                 callbackMethod: sendOTP,
               ),
             )
-
-
           ],
         ),
       ),
@@ -836,11 +824,8 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
     if (ret.isNotEmpty && ret != "failed") {
       detail = ret;
       // 从url中截取订单ID
-      detail = ret
-          .replaceAll("https://pay.sn/cs2go/", "")
-          .split("/")[1];
-      encodedOrderId = detail
-          .split("%2C")[0];
+      detail = ret.replaceAll("https://pay.sn/cs2go/", "").split("/")[1];
+      encodedOrderId = detail.split("%2C")[0];
       // webview开始加载，直到stage==2
       String initJs = "window.location.href=\"" + ret + "\"";
       execJavascriptAfterCreated(initJs, context);
@@ -868,7 +853,7 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
     return true;
   }
 
-  Future<bool> makeRechargeFail() async{
+  Future<bool> makeRechargeFail() async {
     final api = BaseNetWork.instance.openapi.getAccountApi();
     try {
       Response<PackBool> resp = await api.rechargeFail(orderId: encodedOrderId);
@@ -881,7 +866,7 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
     return false;
   }
 
-  Future<bool> noticeRechargePaid() async{
+  Future<bool> noticeRechargePaid() async {
     final api = BaseNetWork.instance.openapi.getAccountApi();
     try {
       Response<PackBool> resp = await api.rechargeSuccess(detail: detail);

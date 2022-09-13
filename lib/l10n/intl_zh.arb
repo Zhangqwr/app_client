@@ -669,5 +669,7 @@
   "havingDownload":"我已下载",
   "downloadNow":"立即下载",
   "pleaseInputURTradeUrl":"请输入交易链接",
-  "pleaseInputApiKey":"请输入API key"
+  "pleaseInputApiKey":"请输入API key",
+  "steamUntradable":"Steam无法交易",
+  "yourSteamUntradablePleaseTryAgainLater":"您的Steam无法交易，请稍后再试"
 }

@@ -865,6 +865,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "ลิงก์ธุรกรรมของคุณหมดอายุแล้ว โปรดอัปเดตลิงก์ธุรกรรมให้ทันเวลาเพื่อหลีกเลี่ยงธุรกรรมไม่สำเร็จ"),
         "steamUnableToTradeShowMsg": MessageLookupByLibrary.simpleMessage(
             "Steam ไม่สามารถซื้อขาย/ยังไม่ได้ผูกโทเค็น ไม่สามารถเปิดร้านได้"),
+        "steamUntradable":
+            MessageLookupByLibrary.simpleMessage("Steam ของคุณเทรดไม่ได้"),
         "stickers": MessageLookupByLibrary.simpleMessage("สติกเกอร์"),
         "stickersAbrasion":
             MessageLookupByLibrary.simpleMessage("สติกเกอร์รอยขีด"),
@@ -1184,6 +1186,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "yourAccountForbidden": m29,
         "yourSteamInventoryInvisiblePleaseOpenIt":
             MessageLookupByLibrary.simpleMessage(
-                "ตรวจพบว่าช่องเก็บของ Steam ของคุณไม่ได้เปิดเผย โปรดตั้งค่าให้เป็นแบบสาธารณะ (จะมีความล่าช้าหลังจากการตั้งค่า)")
+                "ตรวจพบว่าช่องเก็บของ Steam ของคุณไม่ได้เปิดเผย โปรดตั้งค่าให้เป็นแบบสาธารณะ (จะมีความล่าช้าหลังจากการตั้งค่า)"),
+        "yourSteamUntradablePleaseTryAgainLater":
+            MessageLookupByLibrary.simpleMessage(
+                "Steam ของคุณเทรดไม่ได้ โปรดลองอีกครั้งในภายหลัง")
       };
 }

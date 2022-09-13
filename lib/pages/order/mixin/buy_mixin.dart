@@ -214,6 +214,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             RequirementItem.account,
             RequirementItem.steamTradeAble,
             RequirementItem.orderNotExist,
+            RequirementItem.steamCookie,
           ],
         );
         final anyChecker = await checker.check(response: e);
@@ -221,7 +222,13 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
           // 上报购买失败
           EventTrackerBuy.clickMallSellingBuyFail(
               reason: anyChecker.eventTrackerReason);
-          await anyChecker.process(context);
+          final ret = await anyChecker.process(context);
+
+          /// 更新cookie成功后自动再次报价
+          if (anyChecker is SteamCookieChecker && ret is DialogPopValueOk) {
+            context.router
+                .pushNamed<SteamInfoPageResult>(RouteName.steamUpdateCookie);
+          }
           return false;
         }
       }
@@ -319,15 +326,16 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
         return false;
       case "callServerPaySolution":
         context.showLoading();
+
         /// 获取支付二维码
         String? qr;
         try {
-          final resp =
-          await BaseNetWork.instance.openapi.getPaymentChannelApi().promptPayQR(
-              amount: price,
-              channelId: payArg.channelId,
-              url: orderIdOrUrl
-          );
+          final resp = await BaseNetWork.instance.openapi
+              .getPaymentChannelApi()
+              .promptPayQR(
+                  amount: price,
+                  channelId: payArg.channelId,
+                  url: orderIdOrUrl);
 
           context.hideLoading();
           if (resp.data?.code != 0) {

@@ -8,8 +8,8 @@ Future<DialogPopValue?> presentSteamUnTradAbleDialog(
   String? title,
 }) {
   return AppDialog<DialogPopValue>(
-    title: title ?? S.current.buyError,
-    content: S.current.pleaseFindReasonInOrderList,
+    title: title ?? S.current.steamUntradable,
+    content: S.current.yourSteamUntradablePleaseTryAgainLater,
     actions: [
       AppDialogAction.confirm(
         onTap: () {

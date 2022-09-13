@@ -705,6 +705,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("你的交易链接已失效，请及时更新交易链接，避免交易失败"),
         "steamUnableToTradeShowMsg":
             MessageLookupByLibrary.simpleMessage("Steam无法交易/未绑定令牌，无法开启店铺"),
+        "steamUntradable": MessageLookupByLibrary.simpleMessage("Steam无法交易"),
         "stickers": MessageLookupByLibrary.simpleMessage("印花"),
         "stickersAbrasion": MessageLookupByLibrary.simpleMessage("印花磨损"),
         "storeStatus": MessageLookupByLibrary.simpleMessage("店铺状态"),
@@ -960,6 +961,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "yourAccountForbidden": m29,
         "yourSteamInventoryInvisiblePleaseOpenIt":
             MessageLookupByLibrary.simpleMessage(
-                "检测到您的steam库存没有公开，请先设置为公开（设置生效后存在延迟）")
+                "检测到您的steam库存没有公开，请先设置为公开（设置生效后存在延迟）"),
+        "yourSteamUntradablePleaseTryAgainLater":
+            MessageLookupByLibrary.simpleMessage("您的Steam无法交易，请稍后再试")
       };
 }

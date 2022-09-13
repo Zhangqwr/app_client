@@ -864,6 +864,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "Your trading link is invalid, please update the trading link in time to avoid trading failure."),
         "steamUnableToTradeShowMsg": MessageLookupByLibrary.simpleMessage(
             "Steam cannot trade/ untokenized, cannot open shop"),
+        "steamUntradable": MessageLookupByLibrary.simpleMessage("Steam无法交易 en"),
         "stickers": MessageLookupByLibrary.simpleMessage("Stickers"),
         "stickersAbrasion":
             MessageLookupByLibrary.simpleMessage("Stickers demage value"),
@@ -1184,6 +1185,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "yourAccountForbidden": m29,
         "yourSteamInventoryInvisiblePleaseOpenIt":
             MessageLookupByLibrary.simpleMessage(
-                "It is detected that your Steam inventory is not public, please set it to public first (there is a delay after setting takes effect)")
+                "It is detected that your Steam inventory is not public, please set it to public first (there is a delay after setting takes effect)"),
+        "yourSteamUntradablePleaseTryAgainLater":
+            MessageLookupByLibrary.simpleMessage("您的Steam无法交易，请稍后再试en")
       };
 }
