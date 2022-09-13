@@ -9,7 +9,6 @@ import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/app_update.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
-import 'package:cs2go_app/widgets/activity/zero_buy.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:dio/dio.dart';
@@ -30,7 +29,6 @@ enum TodoListType {
   steamUnableToTrade, // Steam无法交易
   orderNeedSteamConfirm, // 订单需要令牌确认
   versionUpdate, // 版本更新
-  zeroBuyActivity, // 0元购活动
 }
 
 extension TodoListTypeExtension on TodoListType {
@@ -174,9 +172,6 @@ class TodoListManager {
           case TodoListType.versionUpdate:
             showVersionUpdateMsg(currentContext);
             break;
-          case TodoListType.zeroBuyActivity:
-            showZeroBuyDialog(currentContext);
-            break;
         }
       }
     }
@@ -187,9 +182,6 @@ class TodoListManager {
 
   // 升级提示
   String verNote = '';
-
-  // 0元购活动数据
-  BuyExperienceResp? buyExperience;
 
   /// 加载待完成数据
   /// 第一次启动
@@ -250,12 +242,6 @@ class TodoListManager {
         if (trade > 0) {
           resultList.add(TodoListItem(TodoListType.steamUnableToTrade));
         }
-        // 10、0元购活动
-        if (result.buyExperience != null) {
-          buyExperience = result.buyExperience;
-          resultList.add(TodoListItem(TodoListType.zeroBuyActivity));
-        }
-
         return resultList;
       }
       return [];
@@ -587,37 +573,6 @@ class TodoListManager {
     ).present(context).then((value) {
       closeDialog(value);
     });
-  }
-
-  /// 展示0元购活动弹窗
-  void showZeroBuyDialog(BuildContext context) {
-    if (buyExperience != null) {
-      ZeroBuy<DialogPopValue?>(buyExperience!, context)
-          .present(context)
-          .then((value) {
-        // 调用关闭流程，继续处理
-        closeDialog(value);
-        if (value is DialogPopValueOk) {
-          // 跳转到对应的页面
-          NavigatorUtils.push(
-            context,
-            AccessoryCategoryDetailPageRoute(
-              marketHashName: buyExperience?.marketHashName ?? '',
-              zeroBuyActivity: true,
-              activityCode: buyExperience?.activityCode,
-            ),
-          ).then((value) {
-            Log.d("结束此次处理流程");
-            dealWithTodoList();
-          });
-        } else {
-          // 普通关闭
-        }
-      });
-    } else {
-      // 数据有误，模拟关闭，继续下一个
-      closeDialog(DialogPopValueCancel());
-    }
   }
 
   /// 展示需要Steam令牌确认的弹窗

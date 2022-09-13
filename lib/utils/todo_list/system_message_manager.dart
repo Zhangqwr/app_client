@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:cs2go_app/api/api.dart';
@@ -10,7 +11,6 @@ import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
-import 'dart:async';
 
 // 用于弹窗显示的数据
 class SystemMessageWaitDealItem {
@@ -121,9 +121,6 @@ class SystemMessageManager {
 
   // 升级提示
   String verNote = '';
-
-  // 0元购活动数据
-  BuyExperienceResp? buyExperience;
 
   /// 加载待完成数据
   /// 第一次启动

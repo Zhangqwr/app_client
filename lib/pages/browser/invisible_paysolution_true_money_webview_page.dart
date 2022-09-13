@@ -13,7 +13,8 @@ import 'package:webview_flutter/webview_flutter.dart';
 
 class InvisiblePaySolutionTrueMoneyWebViewPage extends StatefulWidget {
   const InvisiblePaySolutionTrueMoneyWebViewPage(
-    @QueryParam("url") this.url, @QueryParam("phone") this.phone, {
+    @QueryParam("url") this.url,
+    @QueryParam("phone") this.phone, {
     Key? key,
   }) : super(key: key);
 
@@ -47,9 +48,9 @@ const String stepEightJS = "document.getElementById(\"submitForm\").click()";
 
 const String errorJS = "Payment Failed";
 
-
 class _InvisiblePaySolutionTrueMoneyWebViewPageState
-    extends State<InvisiblePaySolutionTrueMoneyWebViewPage> with AutomaticKeepAliveClientMixin {
+    extends State<InvisiblePaySolutionTrueMoneyWebViewPage>
+    with AutomaticKeepAliveClientMixin {
   final Completer<WebViewController> _controller =
       Completer<WebViewController>();
   int _progressValue = 0;
@@ -65,7 +66,9 @@ class _InvisiblePaySolutionTrueMoneyWebViewPageState
     }
     stepOneJSList = [
       "document.getElementsByName(\"email\")[0].value=\"test@test.com\"",
-      "document.getElementsByName(\"telno\")[0].value=\"" + widget.phone! + "\"",
+      "document.getElementsByName(\"telno\")[0].value=\"" +
+          widget.phone! +
+          "\"",
       "document.getElementsByClassName(\"btn-maxwidth\")[0].click()"
     ];
   }
@@ -89,6 +92,7 @@ class _InvisiblePaySolutionTrueMoneyWebViewPageState
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return FutureBuilder<WebViewController>(
         future: _controller.future,
         builder: (context, snapshot) {
@@ -159,8 +163,8 @@ class _InvisiblePaySolutionTrueMoneyWebViewPageState
                           for (int i = 0; i < stepTwoJSList.length; i++) {
                             execJavascript(stepTwoJSList[i], context);
                           }
-                        } else if (url
-                            .startsWith(WebViewConstants.paySolutionTrueMoneyOTP)) {
+                        } else if (url.startsWith(
+                            WebViewConstants.paySolutionTrueMoneyOTP)) {
                           execJavascript(stepThreeJS, context);
                         }
                       },

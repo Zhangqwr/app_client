@@ -1,37 +1,22 @@
-import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
-import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/utils.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:openapi/openapi.dart';
-import 'package:cs2go_app/extensions/string.dart';
 
 /// 零元购活动
 class ZeroBuy<T> {
-  final BuyExperienceResp data;
   final BuildContext context;
 
-  ZeroBuy(this.data, this.context);
+  ZeroBuy(this.context);
 
   // 放弃零元购活动
   static Future<bool> waiveBuyExperience() async {
-    if (defaultUserModel.login()) {
-      try {
-        Response<PackBool> resp =
-            await BaseNetWork.instance.openapi.getMeApi().waiveBuyExperience();
-        if (resp.statusCode == 200 && resp.data!.code == 0) {
-          return resp.data?.data ?? false;
-        }
-      } catch (_) {}
-    }
     return false;
   }
 
@@ -114,7 +99,7 @@ class ZeroBuy<T> {
                       width: 220.customFit,
                       height: 165.customFit,
                       fit: BoxFit.contain,
-                      url: SteamUtils.buildImage(withToken: data.imgUrl ?? ''),
+                      url: SteamUtils.buildImage(withToken: ''),
                     )),
                 // 饰品名称
                 Positioned(
@@ -122,7 +107,7 @@ class ZeroBuy<T> {
                     left: 104.customFit,
                     right: 104.customFit,
                     child: Text(
-                      data.marketName ?? '',
+                      '',
                       textAlign: TextAlign.center,
                       softWrap: false,
                       overflow: TextOverflow.ellipsis,
@@ -136,7 +121,7 @@ class ZeroBuy<T> {
                     left: 375.customFit,
                     right: 104.customFit,
                     child: Text(
-                      '${data.currency?.toCurrencySymbol()}${data.originalPrice ?? ''}',
+                      '',
                       textAlign: TextAlign.left,
                       softWrap: false,
                       overflow: TextOverflow.ellipsis,

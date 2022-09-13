@@ -3,6 +3,11 @@ import 'dart:isolate';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/cupertino.dart';
 
+///
+/// 奔溃统计不支持web
+/// https://firebase.google.com/docs/flutter/setup?platform=web
+///
+
 onZoneError(dynamic exception, StackTrace? stack) {
   FirebaseCrashlytics.instance.recordError(
     exception,
