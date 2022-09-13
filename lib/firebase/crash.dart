@@ -2,7 +2,6 @@ import 'dart:isolate';
 
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 
 ///
