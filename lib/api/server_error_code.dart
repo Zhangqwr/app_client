@@ -30,6 +30,9 @@ abstract class ServerErrorCode {
   /// 注册时间获取失败
   static int steamRegisterTimeUnavailable = 30014;
 
+  /// 没有绑定令牌
+  static int steamHasNoGuard = 30015;
+
   /// 存在太多未支付
   static int paymentNoBuffer = 41005;
 

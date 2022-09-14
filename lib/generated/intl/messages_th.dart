@@ -555,6 +555,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "noticeSystem": MessageLookupByLibrary.simpleMessage("ระบบแจ้งเตือน"),
         "noticeTransaction":
             MessageLookupByLibrary.simpleMessage("การแจ้งเตือน"),
+        "notification": MessageLookupByLibrary.simpleMessage("通知th"),
         "number": MessageLookupByLibrary.simpleMessage("จำนวน"),
         "obtain": MessageLookupByLibrary.simpleMessage("ได้รับ"),
         "offLine": MessageLookupByLibrary.simpleMessage("ออฟไลน์"),
@@ -1187,6 +1188,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "yourAccountBuyForbidden": MessageLookupByLibrary.simpleMessage(
             "ตรวจพบว่าไอดีของคุณละเมิดกฎและฟังก์ชั่นการซื้อถูกบล็อก โปรดลองอีกครั้งในภายหลัง"),
         "yourAccountForbidden": m29,
+        "yourSteamHasNoGuard": MessageLookupByLibrary.simpleMessage(
+            "บัญชีของคุณไม่มี Steam Guard"),
         "yourSteamInventoryInvisiblePleaseOpenIt":
             MessageLookupByLibrary.simpleMessage(
                 "ตรวจพบว่าช่องเก็บของ Steam ของคุณไม่ได้เปิดเผย โปรดตั้งค่าให้เป็นแบบสาธารณะ (จะมีความล่าช้าหลังจากการตั้งค่า)"),

@@ -563,6 +563,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("System notification"),
         "noticeTransaction":
             MessageLookupByLibrary.simpleMessage("transaction notification"),
+        "notification": MessageLookupByLibrary.simpleMessage("通知en"),
         "number": MessageLookupByLibrary.simpleMessage("Number"),
         "obtain": MessageLookupByLibrary.simpleMessage("Obtain"),
         "offLine": MessageLookupByLibrary.simpleMessage("offline"),
@@ -1186,6 +1187,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "yourAccountBuyForbidden": MessageLookupByLibrary.simpleMessage(
             "It is detected that your account has been violated and the purchase function has been banned. Please try again later"),
         "yourAccountForbidden": m29,
+        "yourSteamHasNoGuard": MessageLookupByLibrary.simpleMessage(
+            "Your Steam account has no guard"),
         "yourSteamInventoryInvisiblePleaseOpenIt":
             MessageLookupByLibrary.simpleMessage(
                 "It is detected that your Steam inventory is not public, please set it to public first (there is a delay after setting takes effect)"),

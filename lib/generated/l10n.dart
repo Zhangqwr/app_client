@@ -6799,6 +6799,26 @@ class S {
       args: [],
     );
   }
+
+  /// `通知en`
+  String get notification {
+    return Intl.message(
+      '通知en',
+      name: 'notification',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your Steam account has no guard`
+  String get yourSteamHasNoGuard {
+    return Intl.message(
+      'Your Steam account has no guard',
+      name: 'yourSteamHasNoGuard',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

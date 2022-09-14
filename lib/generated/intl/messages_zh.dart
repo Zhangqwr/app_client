@@ -454,6 +454,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "normalTransaction": MessageLookupByLibrary.simpleMessage("正常交易"),
         "noticeSystem": MessageLookupByLibrary.simpleMessage("系统通知"),
         "noticeTransaction": MessageLookupByLibrary.simpleMessage("交易通知"),
+        "notification": MessageLookupByLibrary.simpleMessage("通知"),
         "number": MessageLookupByLibrary.simpleMessage("数量"),
         "obtain": MessageLookupByLibrary.simpleMessage("获取"),
         "offLine": MessageLookupByLibrary.simpleMessage("离线"),
@@ -962,6 +963,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "yourAccountBuyForbidden":
             MessageLookupByLibrary.simpleMessage("检测到您的账号已违规，已禁封购买功能，请稍后再试"),
         "yourAccountForbidden": m29,
+        "yourSteamHasNoGuard":
+            MessageLookupByLibrary.simpleMessage("您的steam账号没有令牌"),
         "yourSteamInventoryInvisiblePleaseOpenIt":
             MessageLookupByLibrary.simpleMessage(
                 "检测到您的steam库存没有公开，请先设置为公开（设置生效后存在延迟）"),
