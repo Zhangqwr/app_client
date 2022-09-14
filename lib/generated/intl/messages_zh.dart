@@ -306,6 +306,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "getTradeOfferLinkSuccess":
             MessageLookupByLibrary.simpleMessage("获取交易链接成功"),
         "giveUp": MessageLookupByLibrary.simpleMessage("放弃"),
+        "goApp": MessageLookupByLibrary.simpleMessage("前往App"),
+        "goAppVerifySteamCookie": MessageLookupByLibrary.simpleMessage(
+            "需要验证您绑定的Steam账号，请前往App登录以完成验证"),
         "goLogin": MessageLookupByLibrary.simpleMessage("前往登录"),
         "goRecharge": MessageLookupByLibrary.simpleMessage("前往充值"),
         "goSteam": MessageLookupByLibrary.simpleMessage("查看Steam市场"),

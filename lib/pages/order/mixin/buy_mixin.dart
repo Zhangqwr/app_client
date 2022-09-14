@@ -221,7 +221,6 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             RequirementItem.steamCookie,
             RequirementItem.steamTradeAble,
             RequirementItem.orderNotExist,
-            RequirementItem.steamCookie,
           ],
         );
         final anyChecker = await checker.check(response: e);

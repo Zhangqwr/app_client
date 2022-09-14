@@ -6,6 +6,7 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 import '../utils/flutter_log.dart';
 
@@ -134,5 +135,12 @@ class NavigatorUtils {
               defaultUserModel.user!.steamId +
               '/edit/settings'),
     );
+  }
+
+  /// 再web跳转到app
+  static void goApp() {
+    if (kIsWeb) {
+      launchUrlString(Env.envConfig.webBaseUrl);
+    }
   }
 }

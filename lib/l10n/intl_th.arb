@@ -671,5 +671,7 @@
   "pleaseInputURTradeUrl":"กรุณาใส่ลิงค์การทำธุรกรรม",
   "pleaseInputApiKey":"กรุณาใส่ API คีย์",
   "steamUntradable":"Steam ของคุณเทรดไม่ได้",
-  "yourSteamUntradablePleaseTryAgainLater":"Steam ของคุณเทรดไม่ได้ โปรดลองอีกครั้งในภายหลัง"
+  "yourSteamUntradablePleaseTryAgainLater":"Steam ของคุณเทรดไม่ได้ โปรดลองอีกครั้งในภายหลัง",
+  "goAppVerifySteamCookie":"需要验证您绑定的Steam账号，请前往App登录以完成验证 th",
+  "goApp":"前往App th"
 }
