@@ -9,6 +9,11 @@ import 'package:flutter/foundation.dart';
 /// https://firebase.google.com/docs/flutter/setup?platform=web
 ///
 
+///
+/// 奔溃统计不支持web
+/// https://firebase.google.com/docs/flutter/setup?platform=web
+///
+
 onZoneError(dynamic exception, StackTrace? stack) {
   if (kIsWeb) {
     Log.e(exception.toString());

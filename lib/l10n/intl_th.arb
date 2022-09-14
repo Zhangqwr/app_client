@@ -669,5 +669,7 @@
   "havingDownload":"ดาวน์โหลดแล้ว",
   "downloadNow":"ดาวน์โหลดทันที",
   "pleaseInputURTradeUrl":"กรุณาใส่ลิงค์การทำธุรกรรม",
-  "pleaseInputApiKey":"กรุณาใส่ API คีย์"
+  "pleaseInputApiKey":"กรุณาใส่ API คีย์",
+  "steamUntradable":"Steam ของคุณเทรดไม่ได้",
+  "yourSteamUntradablePleaseTryAgainLater":"Steam ของคุณเทรดไม่ได้ โปรดลองอีกครั้งในภายหลัง"
 }

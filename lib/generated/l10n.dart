@@ -6759,6 +6759,26 @@ class S {
       args: [],
     );
   }
+
+  /// `Steam无法交易 en`
+  String get steamUntradable {
+    return Intl.message(
+      'Steam无法交易 en',
+      name: 'steamUntradable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `您的Steam无法交易，请稍后再试en`
+  String get yourSteamUntradablePleaseTryAgainLater {
+    return Intl.message(
+      '您的Steam无法交易，请稍后再试en',
+      name: 'yourSteamUntradablePleaseTryAgainLater',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

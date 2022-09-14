@@ -260,8 +260,9 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
 
   /// 待发报价的需要发报价
   _deliverOrder(Order order) async {
-    final ret = await sendTradeOfferForOrder(order.orderId);
-    if (ret == true) {
+    /// 发送报价成功？
+    final success = await sendTradeOfferForOrder(order.orderId);
+    if (success) {
       presentSendOfferSuccessDialog(
         context,
         enableConfirm: false,

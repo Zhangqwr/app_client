@@ -14,6 +14,7 @@ class BuyOrderListModel extends OrderListModel {
           status: filter.toServerStatus,
           page: pageNum,
           keyword: keyword,
+          size: OrderListModel.defaultPageSize,
         );
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();
