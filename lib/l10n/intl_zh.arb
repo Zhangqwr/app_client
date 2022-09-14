@@ -671,5 +671,9 @@
   "pleaseInputURTradeUrl":"请输入交易链接",
   "pleaseInputApiKey":"请输入API key",
   "steamUntradable":"Steam无法交易",
-  "yourSteamUntradablePleaseTryAgainLater":"您的Steam无法交易，请稍后再试"
+  "yourSteamUntradablePleaseTryAgainLater":"您的Steam无法交易，请稍后再试",
+  "goAppVerifySteamCookie":"需要验证您绑定的Steam账号，请前往App登录以完成验证",
+  "goApp":"前往App",
+  "notification":"通知",
+  "yourSteamHasNoGuard":"您的steam账号没有令牌"
 }

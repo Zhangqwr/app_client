@@ -55,6 +55,8 @@ extension Mapper on RequirementItem {
         return PhoneBindingChecker();
       case RequirementItem.orderNotExist:
         return OrderNotExistChecker();
+      case RequirementItem.steamGuard:
+        return SteamGuardChecker();
     }
   }
 }

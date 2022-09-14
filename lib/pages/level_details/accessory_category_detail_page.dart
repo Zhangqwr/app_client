@@ -728,6 +728,7 @@ class _AccessoryCategoryDetailPageState
               final checker = RequirementChecker.only(items: [
                 RequirementItem.account,
                 RequirementItem.steamTradeLink,
+                RequirementItem.steamGuard,
               ]);
               final processor = await checker.check();
               if (processor != null) {

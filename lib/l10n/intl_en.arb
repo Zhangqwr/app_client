@@ -671,5 +671,9 @@
   "pleaseInputURTradeUrl":"请输入交易链接en",
   "pleaseInputApiKey":"请输入API key en",
   "steamUntradable":"Steam无法交易 en",
-  "yourSteamUntradablePleaseTryAgainLater":"您的Steam无法交易，请稍后再试en"
+  "yourSteamUntradablePleaseTryAgainLater":"您的Steam无法交易，请稍后再试en",
+  "goAppVerifySteamCookie":"需要验证您绑定的Steam账号，请前往App登录以完成验证p en",
+  "goApp":"前往App en",
+  "notification":"通知en",
+  "yourSteamHasNoGuard":"Your Steam account has no guard"
 }

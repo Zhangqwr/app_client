@@ -17,7 +17,8 @@ extension Checker on Response<dynamic> {
         final checker = RequirementChecker.only(items: [
           RequirementItem.steamTradeLink,
           RequirementItem.steamInventoryPublic,
-          RequirementItem.steamRegisterTime
+          RequirementItem.steamRegisterTime,
+          RequirementItem.steamGuard,
         ]);
         final any = await checker.check(response: this);
         if (any != null) {

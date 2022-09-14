@@ -306,6 +306,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "getTradeOfferLinkSuccess":
             MessageLookupByLibrary.simpleMessage("获取交易链接成功"),
         "giveUp": MessageLookupByLibrary.simpleMessage("放弃"),
+        "goApp": MessageLookupByLibrary.simpleMessage("前往App"),
+        "goAppVerifySteamCookie": MessageLookupByLibrary.simpleMessage(
+            "需要验证您绑定的Steam账号，请前往App登录以完成验证"),
         "goLogin": MessageLookupByLibrary.simpleMessage("前往登录"),
         "goRecharge": MessageLookupByLibrary.simpleMessage("前往充值"),
         "goSteam": MessageLookupByLibrary.simpleMessage("查看Steam市场"),
@@ -451,6 +454,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "normalTransaction": MessageLookupByLibrary.simpleMessage("正常交易"),
         "noticeSystem": MessageLookupByLibrary.simpleMessage("系统通知"),
         "noticeTransaction": MessageLookupByLibrary.simpleMessage("交易通知"),
+        "notification": MessageLookupByLibrary.simpleMessage("通知"),
         "number": MessageLookupByLibrary.simpleMessage("数量"),
         "obtain": MessageLookupByLibrary.simpleMessage("获取"),
         "offLine": MessageLookupByLibrary.simpleMessage("离线"),
@@ -959,6 +963,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "yourAccountBuyForbidden":
             MessageLookupByLibrary.simpleMessage("检测到您的账号已违规，已禁封购买功能，请稍后再试"),
         "yourAccountForbidden": m29,
+        "yourSteamHasNoGuard":
+            MessageLookupByLibrary.simpleMessage("您的steam账号没有令牌"),
         "yourSteamInventoryInvisiblePleaseOpenIt":
             MessageLookupByLibrary.simpleMessage(
                 "检测到您的steam库存没有公开，请先设置为公开（设置生效后存在延迟）"),

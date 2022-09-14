@@ -261,6 +261,7 @@ class ConfirmPricePage extends StatelessWidget
               RequirementItem.shop,
               RequirementItem.steamCookie,
               RequirementItem.steamAllInfo,
+              RequirementItem.steamGuard,
             ]);
             final anyChecker = await checker.check(response: response);
             if (anyChecker != null) {
