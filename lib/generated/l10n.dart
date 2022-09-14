@@ -6779,6 +6779,46 @@ class S {
       args: [],
     );
   }
+
+  /// `需要验证您绑定的Steam账号，请前往App登录以完成验证p en`
+  String get goAppVerifySteamCookie {
+    return Intl.message(
+      '需要验证您绑定的Steam账号，请前往App登录以完成验证p en',
+      name: 'goAppVerifySteamCookie',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `前往App en`
+  String get goApp {
+    return Intl.message(
+      '前往App en',
+      name: 'goApp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `通知en`
+  String get notification {
+    return Intl.message(
+      '通知en',
+      name: 'notification',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your Steam account has no guard`
+  String get yourSteamHasNoGuard {
+    return Intl.message(
+      'Your Steam account has no guard',
+      name: 'yourSteamHasNoGuard',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

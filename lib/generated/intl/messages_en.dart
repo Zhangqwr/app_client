@@ -375,6 +375,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "getTradeOfferLinkSuccess": MessageLookupByLibrary.simpleMessage(
             "Get the trade link successfully"),
         "giveUp": MessageLookupByLibrary.simpleMessage("Give up"),
+        "goApp": MessageLookupByLibrary.simpleMessage("前往App en"),
+        "goAppVerifySteamCookie": MessageLookupByLibrary.simpleMessage(
+            "需要验证您绑定的Steam账号，请前往App登录以完成验证p en"),
         "goLogin": MessageLookupByLibrary.simpleMessage("Go to login"),
         "goRecharge": MessageLookupByLibrary.simpleMessage("Go to top up"),
         "goSteam":
@@ -560,6 +563,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("System notification"),
         "noticeTransaction":
             MessageLookupByLibrary.simpleMessage("transaction notification"),
+        "notification": MessageLookupByLibrary.simpleMessage("通知en"),
         "number": MessageLookupByLibrary.simpleMessage("Number"),
         "obtain": MessageLookupByLibrary.simpleMessage("Obtain"),
         "offLine": MessageLookupByLibrary.simpleMessage("offline"),
@@ -1183,6 +1187,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "yourAccountBuyForbidden": MessageLookupByLibrary.simpleMessage(
             "It is detected that your account has been violated and the purchase function has been banned. Please try again later"),
         "yourAccountForbidden": m29,
+        "yourSteamHasNoGuard": MessageLookupByLibrary.simpleMessage(
+            "Your Steam account has no guard"),
         "yourSteamInventoryInvisiblePleaseOpenIt":
             MessageLookupByLibrary.simpleMessage(
                 "It is detected that your Steam inventory is not public, please set it to public first (there is a delay after setting takes effect)"),

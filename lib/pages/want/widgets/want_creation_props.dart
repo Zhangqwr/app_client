@@ -143,7 +143,8 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                 RequirementItem.balance,
                 RequirementItem.steamTradeLink,
                 RequirementItem.steamInventoryPublic,
-                RequirementItem.steamRegisterTime
+                RequirementItem.steamRegisterTime,
+                RequirementItem.steamGuard,
               ]);
               final processor = await checker.check(response: resp);
               if (processor != null) {
