@@ -7,6 +7,7 @@ import 'package:facebook_app_events/facebook_app_events.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:google_tag_manager/google_tag_manager.dart' as gtm;
 import 'package:rangers_applog_flutter_plugin/rangers_applog_flutter_plugin.dart';
 
 part 'event_tracker_buy.dart';
@@ -38,6 +39,9 @@ class EventTracker {
   /// 统一事件上报
   static unifiedReporting(String eventName, Map<String, dynamic>? params,
       {bool reportToFacebook = true, bool reportToFirebase = true}) async {
+    if (kIsWeb) {
+      gtm.pushEvent(eventName, data: params ?? {});
+    }
     if (!kIsWeb) {
       RangersApplogFlutterPlugin.onEventV3(eventName, params ?? {});
       if (reportToFacebook) {
