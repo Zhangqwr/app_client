@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
+
 // import 'dart:typed_data';
 // import 'dart:ui' as ui;
 
@@ -251,7 +252,7 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
       case BusinessTypeEnum.recharge:
         Recharge? ret = await getRechargeInfo(encodedOrderId);
         if (ret?.orderStatus == OrderStatusEnum.successful.statusCode) {
-          EventTrackerWallet.rechargeSuccess();
+          EventTrackerWallet.rechargeSuccess(amount.toDoubleOr(0));
           checkStatusTimer?.cancel();
           context.hideLoading();
           NavigatorUtils.replaceRoute(

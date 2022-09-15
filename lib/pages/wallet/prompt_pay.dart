@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:auto_route/auto_route.dart';
+
 // import 'dart:typed_data';
 // import 'dart:ui' as ui;
 
@@ -24,6 +25,7 @@ import 'package:cs2go_app/widgets/safe_area_bottom_single_button.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+
 // import 'package:flutter/rendering.dart';
 import 'package:openapi/openapi.dart';
 import 'package:url_launcher/url_launcher_string.dart';
@@ -192,7 +194,7 @@ class _PromptPayPageState extends State<PromptPayPage> {
       case BusinessTypeEnum.recharge:
         Recharge? ret = await getRechargeInfo(encodedOrderId);
         if (ret?.orderStatus == OrderStatusEnum.successful.statusCode) {
-          EventTrackerWallet.rechargeSuccess();
+          EventTrackerWallet.rechargeSuccess(amount.toDoubleOr(0));
           checkStatusTimer?.cancel();
           NavigatorUtils.replaceRoute(
               context, PayResultPageRoute(rechargeInfo: ret));
