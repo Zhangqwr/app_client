@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/packages/facebook_pixel/facebook_pixel.dart';
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:facebook_app_events/facebook_app_events.dart';
@@ -32,6 +33,8 @@ class EventTracker {
   /// https://pub.dev/packages/facebook_app_events
   static final facebookAppEvents = FacebookAppEvents();
 
+  static final facebookPixel = FacebookPixel();
+
   /// 支持iOS、Android、web
   /// https://pub.dev/packages/firebase_analytics
   static final firebaseAnalytics = FirebaseAnalytics.instance;
@@ -41,6 +44,9 @@ class EventTracker {
       {bool reportToFacebook = true, bool reportToFirebase = true}) async {
     if (kIsWeb) {
       gtm.pushEvent(eventName, data: params ?? {});
+      if (reportToFacebook) {
+        facebookPixel.logEvent(eventName, params);
+      }
     }
     if (!kIsWeb) {
       RangersApplogFlutterPlugin.onEventV3(eventName, params ?? {});

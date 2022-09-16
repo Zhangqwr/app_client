@@ -29,6 +29,8 @@ extension EventTrackerLogin on EventTracker {
         reportToFacebook: false);
     if (!kIsWeb) {
       EventTracker.facebookAppEvents.logCompletedRegistration();
+    } else {
+      EventTracker.facebookPixel.logCompletedRegistration();
     }
     EventTracker.firebaseAnalytics.logLogin(loginMethod: "register");
   }

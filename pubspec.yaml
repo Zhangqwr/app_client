@@ -147,6 +147,7 @@ dependencies:
   facebook_app_events: 0.17.0
   firebase_analytics: ^9.3.3
   google_tag_manager: ^0.1.0
+  js:
 
 dependency_overrides:
 #  decimal: 1.5.0

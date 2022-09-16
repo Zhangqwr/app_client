@@ -55,6 +55,11 @@ extension EventTrackerBuy on EventTracker {
         currency: defaultUserModel.currency(),
         contentType: payType,
       );
+    } else {
+      EventTracker.facebookPixel.logInitiatedCheckout(
+        totalPrice: price,
+        currency: defaultUserModel.currency(),
+      );
     }
     EventTracker.firebaseAnalytics.logBeginCheckout(
       value: price,
@@ -75,6 +80,11 @@ extension EventTrackerBuy on EventTracker {
           "dqf": isDQF,
         },
       );
+    } else {
+      EventTracker.facebookPixel.logPurchase(
+          amount: price,
+          currency: defaultUserModel.currency(),
+          contentType: isDQF ? "DQF" : "");
     }
     EventTracker.firebaseAnalytics.logPurchase(
       value: price,
