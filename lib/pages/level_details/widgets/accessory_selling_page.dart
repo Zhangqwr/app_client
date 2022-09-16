@@ -170,6 +170,7 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
     if (_model.marketHashName != widget.marketHashName) {
       _model.marketHashName = widget.marketHashName;
       _model.activityCode = widget.activityCode;
+      _model.resetRequestParameter();
 
       updateFixedFilter();
       getFixedFilterData().then((value) {
@@ -177,7 +178,9 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
         _model.initData();
 
         // 初始化筛选项信息
-        initFilterData();
+        setState(() {
+          initFilterData();
+        });
       });
     }
   }

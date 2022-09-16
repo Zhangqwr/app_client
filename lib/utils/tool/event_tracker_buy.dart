@@ -69,7 +69,9 @@ extension EventTrackerBuy on EventTracker {
 
   /// 支付成功
   static paySuccess(double price, String asset, bool isDQF) {
-    EventTracker.unifiedReporting("pay_success", {"price": price},
+    String currency = defaultUserModel.currency();
+    EventTracker.unifiedReporting(
+        "pay_success", {"price": price, "currency": currency},
         reportToFacebook: false);
     if (!kIsWeb) {
       EventTracker.facebookAppEvents.logPurchase(
@@ -88,7 +90,7 @@ extension EventTrackerBuy on EventTracker {
     }
     EventTracker.firebaseAnalytics.logPurchase(
       value: price,
-      currency: defaultUserModel.currency(),
+      currency: currency,
       items: [
         AnalyticsEventItem(
           itemId: asset,
