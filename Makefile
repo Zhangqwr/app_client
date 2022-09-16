@@ -10,6 +10,10 @@ clean:
 api:
 	flutter pub upgrade openapi
 
+# 通过flutterGen更新本地资源引用
+assets:
+	fluttergen -c pubspec.yaml
+
 # 生成资源
 gen:
 	flutter packages pub run build_runner build
