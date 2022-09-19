@@ -511,7 +511,7 @@
   "webCongratulationsOnGetting":"congratulations! get a weapon name",
   "webActivityLotteryRulesFirst":"***1. Each person can win one lucky draw every day.",
   "webActivityLotteryRulesSecond":"***2. Bind others' invitation code will get a lucky draw.",
-  "webActivityLotteryRulesThird":"****3. Each user invited will get an extra chance to draw a prize",
+  "webActivityLotteryRulesThird":"****3. Each user invited will get an extra chance to draw a prize（Increase the number of draws to no more than 20 times）",
   "webActivityLotteryRulesFourth":"4. The winning prize is only valid for the duration of the event.",
   "webActivityLotteryRulesFifth":"5. CS2GO reserves the right of final interpretation of this activity.",
   "submitFailedPleaseRetryOrContactCS":"Submit failed, please retry or contact customer service.",
