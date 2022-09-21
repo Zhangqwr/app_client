@@ -93,11 +93,15 @@ class _HomePageState extends State<HomePage>
 
   Future<void>? _controllerData;
 
+  /// 是否允许上拉（登录之后才能加载更多）
+  bool get _enablePullUp => defaultUserModel.hasUser;
+
   /// 手动关闭登录引导
   bool manualCloseLoginGuide = false;
 
-  //是否允许上拉
-  bool get _enablePullUp => defaultUserModel.hasUser || manualCloseLoginGuide;
+  /// 显示底部登录引导（没有登录&没有手动关闭）
+  bool get _showBottomLoginGuide =>
+      !defaultUserModel.hasUser && !manualCloseLoginGuide;
 
   @override
   onUserLogin(LoginData user) {
@@ -254,8 +258,9 @@ class _HomePageState extends State<HomePage>
                           child: ListView(
                             controller: _scrollController,
                             padding: EdgeInsets.only(
-                                bottom:
-                                    _enablePullUp ? 0 : bottomGuideLoginHeight),
+                                bottom: _showBottomLoginGuide
+                                    ? bottomGuideLoginHeight
+                                    : 0),
                             children: [
                               Gaps.vGap8,
                               if (smallHornData != null)
@@ -293,7 +298,8 @@ class _HomePageState extends State<HomePage>
                             ],
                           ),
                         ),
-                        if (_enablePullUp == false)
+                        // 展示登录引导
+                        if (_showBottomLoginGuide == true)
                           buildBottomGuideLoginWidget()
                       ],
                     ),

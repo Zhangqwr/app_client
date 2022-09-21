@@ -438,10 +438,11 @@ class _MyselfState extends State<Myself> {
             // 出售订单
             MenuMeta(
               name: S.of(context).mineMenuItemTitleSellingOrder,
-              badgeText: (model.hasUser &&
-                          (model.accountStatic?.guard != null &&
-                              model.accountStatic!.guard! > 0) ||
-                      (model.accountStatic?.sendOrder != null &&
+              badgeText: ((model.hasUser &&
+                          model.accountStatic?.guard != null &&
+                          model.accountStatic!.guard! > 0) ||
+                      (model.hasUser &&
+                          model.accountStatic?.sendOrder != null &&
                           model.accountStatic!.sendOrder! > 0))
                   ? ((model.accountStatic?.guard ?? 0) +
                           (model.accountStatic?.sendOrder ?? 0))

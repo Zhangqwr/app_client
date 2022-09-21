@@ -511,7 +511,7 @@
   "webCongratulationsOnGetting":"恭喜您！获得武器名称",
   "webActivityLotteryRulesFirst":"1.每日每人可获得一次抽奖机会",
   "webActivityLotteryRulesSecond":"2.绑定他人邀请码可获得一次抽奖机会",
-  "webActivityLotteryRulesThird":"3.每邀请一个用户额外获得一次抽奖机会",
+  "webActivityLotteryRulesThird":"3.每邀请一个用户额外获得一次抽奖机会（增加抽奖次数不超过20次）",
   "webActivityLotteryRulesFourth":"4.中奖的奖品仅在活动期间内有效",
   "webActivityLotteryRulesFifth":"5.本次活动最终解释权归CS2GO所有",
   "submitFailedPleaseRetryOrContactCS":"提交失败，请重试或联系客服。",

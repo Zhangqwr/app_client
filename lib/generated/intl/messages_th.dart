@@ -368,9 +368,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "getTradeOfferLinkSuccess":
             MessageLookupByLibrary.simpleMessage("รับลิงก์ธุรกรรมสำเร็จ"),
         "giveUp": MessageLookupByLibrary.simpleMessage("สละสิทธิ์"),
-        "goApp": MessageLookupByLibrary.simpleMessage("前往App th"),
+        "goApp": MessageLookupByLibrary.simpleMessage("ไปที่App"),
         "goAppVerifySteamCookie": MessageLookupByLibrary.simpleMessage(
-            "需要验证您绑定的Steam账号，请前往App登录以完成验证 th"),
+            "คุณต้องยืนยันบัญชี Steam ที่ถูกผูกไว้ของคุณ โปรดลงชื่อเข้าใช้แอปเพื่อทำการยืนยันให้เสร็จสิ้น"),
         "goLogin": MessageLookupByLibrary.simpleMessage("เข้าระบบ"),
         "goRecharge": MessageLookupByLibrary.simpleMessage("ไปเติมเงิน"),
         "goSteam": MessageLookupByLibrary.simpleMessage("ตรวจสอบตลาด Steam"),
@@ -555,7 +555,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "noticeSystem": MessageLookupByLibrary.simpleMessage("ระบบแจ้งเตือน"),
         "noticeTransaction":
             MessageLookupByLibrary.simpleMessage("การแจ้งเตือน"),
-        "notification": MessageLookupByLibrary.simpleMessage("通知th"),
+        "notification": MessageLookupByLibrary.simpleMessage("การแจ้งเตือน"),
         "number": MessageLookupByLibrary.simpleMessage("จำนวน"),
         "obtain": MessageLookupByLibrary.simpleMessage("ได้รับ"),
         "offLine": MessageLookupByLibrary.simpleMessage("ออฟไลน์"),
@@ -1064,7 +1064,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "webActivityLotteryRulesSecond": MessageLookupByLibrary.simpleMessage(
             "2.ผูกรหัสเชิญของผู้อื่นได้โอกาสจับรางฟรีหนึ่งครั้ง"),
         "webActivityLotteryRulesThird": MessageLookupByLibrary.simpleMessage(
-            "3.ชวนเพื่อนหนึ่งคนได้โอกาสจับรางเพิ่มหนึ่งครั้ง"),
+            "3.ชวนเพื่อนหนึ่งคนได้โอกาสจับรางเพิ่มหนึ่งครั้ง（เพิ่มจำนวนครั้งสุ่มสกินไม่เกิน 20 ครั้ง）"),
         "webActivityRules":
             MessageLookupByLibrary.simpleMessage("เงื่อนไขกิจกรรม"),
         "webAwardRecord":

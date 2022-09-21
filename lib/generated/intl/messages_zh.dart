@@ -867,8 +867,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("4.中奖的奖品仅在活动期间内有效"),
         "webActivityLotteryRulesSecond":
             MessageLookupByLibrary.simpleMessage("2.绑定他人邀请码可获得一次抽奖机会"),
-        "webActivityLotteryRulesThird":
-            MessageLookupByLibrary.simpleMessage("3.每邀请一个用户额外获得一次抽奖机会"),
+        "webActivityLotteryRulesThird": MessageLookupByLibrary.simpleMessage(
+            "3.每邀请一个用户额外获得一次抽奖机会（增加抽奖次数不超过20次）"),
         "webActivityRules": MessageLookupByLibrary.simpleMessage("活动规则"),
         "webAwardRecord": MessageLookupByLibrary.simpleMessage("中奖记录"),
         "webBannerShareIntroduceTitle":

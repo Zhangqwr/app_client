@@ -1068,7 +1068,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "webActivityLotteryRulesSecond": MessageLookupByLibrary.simpleMessage(
             "***2. Bind others\' invitation code will get a lucky draw."),
         "webActivityLotteryRulesThird": MessageLookupByLibrary.simpleMessage(
-            "****3. Each user invited will get an extra chance to draw a prize"),
+            "****3. Each user invited will get an extra chance to draw a prize（Increase the number of draws to no more than 20 times）"),
         "webActivityRules":
             MessageLookupByLibrary.simpleMessage("The activity rules"),
         "webAwardRecord":

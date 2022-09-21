@@ -261,6 +261,10 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
             endIndent: Dimens.screenPadding,
           ),
           itemBuilder: (context, index) {
+            // 崩溃统计标示此处可能存在越界问题
+            if (index >= _model.list.length) {
+              return Container();
+            }
             SellingItemModel item = _model.list[index];
             if (zeroBuyActivityEffective == true && index == 0) {
               // 布局完成，更新到选中位置

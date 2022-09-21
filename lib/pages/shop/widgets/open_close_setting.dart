@@ -104,6 +104,7 @@ class _OpenCloseSettingState extends State<OpenCloseSetting> {
         final checker = RequirementChecker.only(items: [
           RequirementItem.shop,
           RequirementItem.steamTradeAble,
+          RequirementItem.partnerSteamTradeAble,
           RequirementItem.steamCookie,
           RequirementItem.steamGuard,
         ])

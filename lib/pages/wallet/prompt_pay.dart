@@ -214,7 +214,7 @@ class _PromptPayPageState extends State<PromptPayPage> {
             ret?.orderStatus == OrderStatusEnum.successful.statusCode ||
             ret?.orderStatus == OrderStatusEnum.waitReceive.statusCode) {
           checkStatusTimer?.cancel();
-          Navigator.of(context).pop(ret!.orderId);
+          Navigator.of(context).pop(ret?.orderId);
         } else if (ret?.orderStatus == OrderStatusEnum.failed.statusCode) {
           checkStatusTimer?.cancel();
           setState(() {

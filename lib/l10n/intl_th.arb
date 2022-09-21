@@ -511,7 +511,7 @@
   "webCongratulationsOnGetting":"ยินดีด้วย! คุณได้รับไอเท็ม",
   "webActivityLotteryRulesFirst":"1.แต่ละคนสามารถรจับรางฟรีหนึ่งครั้งต่อหนึ่งวัน",
   "webActivityLotteryRulesSecond":"2.ผูกรหัสเชิญของผู้อื่นได้โอกาสจับรางฟรีหนึ่งครั้ง",
-  "webActivityLotteryRulesThird":"3.ชวนเพื่อนหนึ่งคนได้โอกาสจับรางเพิ่มหนึ่งครั้ง",
+  "webActivityLotteryRulesThird":"3.ชวนเพื่อนหนึ่งคนได้โอกาสจับรางเพิ่มหนึ่งครั้ง（เพิ่มจำนวนครั้งสุ่มสกินไม่เกิน 20 ครั้ง）",
   "webActivityLotteryRulesFourth":"4.รางวัลที่ชนะใช้ได้เฉพาะในช่วงระยะเวลาของกิจกรรม",
   "webActivityLotteryRulesFifth":"5.สิทธิ์การตัดสินขั้นสุดท้ายของกิจกรรมนี้เป็นของ CS2GO",
   "submitFailedPleaseRetryOrContactCS":"ส่งไม่สำเร็จโปรดลองใหม่อีกครั้งหรือติดต่อฝ่ายบริการลูกค้า",
@@ -672,8 +672,8 @@
   "pleaseInputApiKey":"กรุณาใส่ API คีย์",
   "steamUntradable":"Steam ของคุณเทรดไม่ได้",
   "yourSteamUntradablePleaseTryAgainLater":"Steam ของคุณเทรดไม่ได้ โปรดลองอีกครั้งในภายหลัง",
-  "goAppVerifySteamCookie":"需要验证您绑定的Steam账号，请前往App登录以完成验证 th",
-  "goApp":"前往App th",
-  "notification":"通知th",
+  "goAppVerifySteamCookie":"คุณต้องยืนยันบัญชี Steam ที่ถูกผูกไว้ของคุณ โปรดลงชื่อเข้าใช้แอปเพื่อทำการยืนยันให้เสร็จสิ้น",
+  "goApp":"ไปที่App",
+  "notification":"การแจ้งเตือน",
   "yourSteamHasNoGuard":"บัญชีของคุณไม่มี Steam Guard"
 }

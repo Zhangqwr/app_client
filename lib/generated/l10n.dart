@@ -5170,10 +5170,10 @@ class S {
     );
   }
 
-  /// `****3. Each user invited will get an extra chance to draw a prize`
+  /// `****3. Each user invited will get an extra chance to draw a prize（Increase the number of draws to no more than 20 times）`
   String get webActivityLotteryRulesThird {
     return Intl.message(
-      '****3. Each user invited will get an extra chance to draw a prize',
+      '****3. Each user invited will get an extra chance to draw a prize（Increase the number of draws to no more than 20 times）',
       name: 'webActivityLotteryRulesThird',
       desc: '',
       args: [],
