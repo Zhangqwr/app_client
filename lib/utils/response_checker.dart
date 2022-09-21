@@ -10,7 +10,14 @@ extension Checker on Response<dynamic> {
   /// 获取服务器返回码
   String? serverMessage() {
     try {
-      return (data is Map<dynamic, dynamic>) ? data["msg"] as String? : null;
+      if (data is Map<dynamic, dynamic>) {
+        return data["msg"] as String;
+      }
+      try {
+        return data.msg as String;
+      } catch (_) {
+        return null;
+      }
     } catch (e) {
       return null;
     }

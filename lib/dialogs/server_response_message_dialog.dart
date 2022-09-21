@@ -12,7 +12,7 @@ Future<bool?> presentServerResponseMessageDialog(
 }) {
   final message = response?.serverMessage() ?? S.current.unknownError;
   return AppDialog<bool>(
-    title: title ?? S.current.notification,
+    title: title,
     content: message,
     actions: [
       AppDialogAction.confirm(

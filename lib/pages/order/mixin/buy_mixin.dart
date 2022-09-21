@@ -4,7 +4,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/business_type.dart';
 import 'package:cs2go_app/dialogs/dqf_buy_success_dialog.dart';
-import 'package:cs2go_app/dialogs/failed_require_try_dialog.dart';
 import 'package:cs2go_app/dialogs/pay_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/pay_success_dialog.dart';
 import 'package:cs2go_app/dialogs/send_trade_offer_success_dialog.dart';
@@ -222,6 +221,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             RequirementItem.steamTradeAble,
             RequirementItem.partnerSteamTradeAble,
             RequirementItem.orderNotExist,
+            RequirementItem.marketNotExist,
             RequirementItem.steamGuard,
           ],
         );
@@ -241,15 +241,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
         }
       }
 
-      /// 根据用户选择是否重试（重试？）
-      final retry = await presentFailedRequireTryDialog(
-          context, S.current.sendTradeOfferFailedRetryOrNot);
-      if (retry == true) {
-        /// 重试不在提示是否发送报价
-        return sendTradeOfferForOrder(orderId);
-      }
-
-      /// 之前提示了是否重试的弹窗，这里不在提示失败
+      await _promptSendTradeOfferFailed(message: e.asErrorString());
       return false;
     }
 
@@ -275,6 +267,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             RequirementItem.steamTradeAble,
             RequirementItem.partnerSteamTradeAble,
             RequirementItem.orderNotExist,
+            RequirementItem.marketNotExist,
             RequirementItem.steamGuard,
           ],
         );
