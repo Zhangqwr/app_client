@@ -1,6 +1,9 @@
 part of requirement_checker;
 
 enum RequirementItem {
+  /// 服务器提示信息
+  serverMessage,
+
   /// 是否处于登录状态
   login,
 

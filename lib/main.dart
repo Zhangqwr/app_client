@@ -10,6 +10,7 @@ import 'package:cs2go_app/provider/current_locale.dart';
 import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/http_proxy.dart';
+import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -46,6 +47,7 @@ Future<void> _beforeRunApp() async {
   await GlobalStore.initialize();
   await SpUtil.getInstance();
   await _setupOverlayStyle();
+  _setupCheckerPresets();
 }
 
 _afterRunApp() async {
@@ -104,4 +106,10 @@ _resolveInitialDeepLink() async {
   if (link != null) {
     deepLinkSubject.add(link);
   }
+}
+
+_setupCheckerPresets() {
+  RequirementChecker.resetPresets([
+    RequirementItem.serverMessage,
+  ]);
 }

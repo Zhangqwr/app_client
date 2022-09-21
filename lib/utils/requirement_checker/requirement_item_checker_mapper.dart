@@ -59,6 +59,8 @@ extension Mapper on RequirementItem {
         return OrderNotExistChecker();
       case RequirementItem.steamGuard:
         return SteamGuardChecker();
+      case RequirementItem.serverMessage:
+        return ServerMessageChecker();
     }
   }
 }

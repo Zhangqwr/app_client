@@ -57,6 +57,7 @@ part './items/order_not_exist_checker.dart';
 part './items/payment_buffer_checker.dart';
 part './items/phone_binding_checker.dart';
 part './items/requirement_item_checker.dart';
+part './items/server_message_checker.dart';
 part './items/shop_checker.dart';
 part './items/shop_offline_checker.dart';
 part './items/shop_selling_buffer_checker.dart';
@@ -77,6 +78,15 @@ part './requirement_item.dart';
 
 /// 异常状态检查器。
 class RequirementChecker {
+  /// 预设的检查项目。会自动添加到每次检查中
+  static List<RequirementItem> _preset = [];
+
+  /// 重置预设项目
+  static void resetPresets(List<RequirementItem> items) {
+    _preset.clear();
+    _preset.addAll(items);
+  }
+
   /// 需要检查的项目。默认全部检查。在所有检查项目中，只提醒第一个未通过的项目。
   final List<RequirementItem> items;
 
@@ -105,6 +115,7 @@ class RequirementChecker {
     if (_mixinItems.isEmpty && items.isNotEmpty) {
       _mixinItems.addAll(items);
     }
+    _mixinItems.addAll(_preset);
 
     _transactionProcessors = _mixinItems.map((e) {
       if (e is RequirementItem) {
