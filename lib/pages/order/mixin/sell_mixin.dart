@@ -1,7 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/dialogs/failed_require_try_dialog.dart';
 import 'package:cs2go_app/dialogs/want_offer_confirm_dialog.dart';
 import 'package:cs2go_app/dialogs/want_offer_confirm_token_dialog.dart';
 import 'package:cs2go_app/dialogs/want_offer_fail_dialog.dart';
@@ -259,15 +258,6 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
       if (match) {
         eventBusUtil.emit(WantNotExistEvent());
         await checker.process(context);
-        return null;
-      }
-
-      /// 根据用户选择是否重试
-      final retry =
-          await presentFailedRequireTryDialog(context, e.asErrorString());
-      if (retry == true) {
-        /// 重试不在提示是否发送报价
-        return _confirmSellToServer(wantItem, items);
       }
       return null;
     }
