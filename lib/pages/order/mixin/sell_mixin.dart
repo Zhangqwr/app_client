@@ -254,6 +254,13 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
       return offerResp.data!.data!.orderIds!.toList();
     } catch (e) {
       context.hideLoading();
+      final checker = WantNotExistChecker();
+      final match = await checker.match(error: e);
+      if (match) {
+        eventBusUtil.emit(WantNotExistEvent());
+        await checker.process(context);
+        return null;
+      }
 
       /// 根据用户选择是否重试
       final retry =
