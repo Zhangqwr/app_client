@@ -114,6 +114,7 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
     //       items: [
     //         RequirementItem.account,
     //         RequirementItem.steamTradeAble,
+    //         RequirementItem.partnerSteamTradeAble,
     //         RequirementItem.wantNotExist,
     //       ],
     //     );
@@ -157,6 +158,7 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
             RequirementItem.steamCookie,
             RequirementItem.tradeOfferBuffer,
             RequirementItem.steamTradeAble,
+            RequirementItem.partnerSteamTradeAble,
             RequirementItem.steamTradeLink,
             RequirementItem.steamInventoryPublic,
             RequirementItem.steamRegisterTime,

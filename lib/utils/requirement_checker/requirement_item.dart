@@ -34,6 +34,9 @@ enum RequirementItem {
   /// steam 交易状态是否正常
   steamTradeAble,
 
+  /// 对方steam 交易状态是否正常
+  partnerSteamTradeAble,
+
   /// steam令牌
   steamGuard,
 

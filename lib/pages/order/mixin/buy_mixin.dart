@@ -213,6 +213,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
           items: [
             RequirementItem.account,
             RequirementItem.steamTradeAble,
+            RequirementItem.partnerSteamTradeAble,
             RequirementItem.orderNotExist,
             RequirementItem.steamCookie,
             RequirementItem.steamGuard,
@@ -266,6 +267,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             RequirementItem.steamCookie,
             RequirementItem.tradeOfferBuffer,
             RequirementItem.steamTradeAble,
+            RequirementItem.partnerSteamTradeAble,
             RequirementItem.orderNotExist,
             RequirementItem.steamGuard,
           ],
@@ -467,6 +469,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             RequirementItem.tradeOfferBuffer,
             RequirementItem.waitingPayBuffer,
             RequirementItem.steamTradeAble,
+            RequirementItem.partnerSteamTradeAble,
             RequirementItem.steamTradeLink,
             RequirementItem.steamInventoryPublic,
             RequirementItem.steamRegisterTime,
