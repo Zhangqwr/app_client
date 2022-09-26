@@ -413,7 +413,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
             ),
             onTap: () {
               // 显示2D图片
-              if (model.viewUrl != null) {
+              if (model.view2d != null && model.viewStatus == 4) {
                 showDialog(
                   context: context,
                   barrierColor: const Color(0xE6000000),
@@ -421,7 +421,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                     child: Stack(children: [
                       Center(
                           child: ExtendedImage.network(
-                        model.viewUrl.toString() +
+                        model.view2d.toString() +
                             '?' +
                             DateTime.now().millisecondsSinceEpoch.toString(),
                         fit: BoxFit.contain,
@@ -460,13 +460,13 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                         },
                       )),
                       // 下载图片
-                      if (model.viewUrl != null)
+                      if (model.view2d != null)
                         Positioned(
                           bottom: 55.customFit,
                           left: 36.customFit,
                           child: GestureDetector(
                             onTap: () async {
-                              String _imagePath = model.viewUrl.toString();
+                              String _imagePath = model.view2d.toString();
                               // 是否开启访问权限
                               // await Permission.storage.request().isGranted
                               if (await Permission.storage
@@ -522,9 +522,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
             },
           ),
           // 屏蔽解析功能
-          if (model.exteriorValue != null &&
-              model.viewObjUrl == null &&
-              model.viewUvUrl == null)
+          if (model.exteriorValue != null && model.viewStatus == 0 || model.viewStatus == 1)
             Positioned(
               top: 8,
               left: 8,
@@ -566,9 +564,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
 
           /// 3D入口
           /// 解析状态：0-未解析 1-3d解析中 2-3d解析完成 3-2d解析中 4-2d解析完成 5-全部解析完成
-          if (model.viewObjUrl != null && model.viewUvUrl != 'ing' ||
-              model.viewStatus == 2 ||
-              model.viewStatus == 5)
+          if (model.viewStatus == 2 ||
+              model.viewStatus == 3 ||
+              model.viewStatus == 4)
             Positioned(
               top: 0,
               right: 0,

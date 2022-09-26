@@ -36,14 +36,8 @@ abstract class GoodsDetailData {
   /// 磨损值
   double? get exteriorValue;
 
-  /// 3D-uv环境贴图
-  String? get viewUvUrl;
-
-  /// 3D-obj模型
-  String? get viewObjUrl;
-
   /// 2D-检视图
-  String? get viewUrl;
+  String? get view2d;
 
   /// 名称标签
   String? get nameFlag;

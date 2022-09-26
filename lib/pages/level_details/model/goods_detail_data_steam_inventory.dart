@@ -94,13 +94,8 @@ class GoodsDetailDataSteamInventory with GoodsDetailData {
   String? get userName => null;
 
   @override
-  String? get viewObjUrl => base.viewObjUrl;
+  String? get view2d => base.view2d;
 
-  @override
-  String? get viewUrl => base.viewUrl;
-
-  @override
-  String? get viewUvUrl => base.viewUvUrl;
 
   @override
   bool get isCharacter => base.categoryType == 'Type_CustomPlayer';

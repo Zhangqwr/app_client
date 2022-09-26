@@ -93,13 +93,7 @@ class GoodsDetailDataMarket with GoodsDetailData {
   String? get userName => base.userName;
 
   @override
-  String? get viewObjUrl => base.viewObjUrl;
-
-  @override
-  String? get viewUrl => base.viewUrl;
-
-  @override
-  String? get viewUvUrl => base.viewUvUrl;
+  String? get view2d => base.view2d;
 
   @override
   bool get isCharacter => base.isCharacter;
