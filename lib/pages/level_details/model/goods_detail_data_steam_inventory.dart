@@ -96,7 +96,6 @@ class GoodsDetailDataSteamInventory with GoodsDetailData {
   @override
   String? get view2d => base.view2d;
 
-
   @override
   bool get isCharacter => base.categoryType == 'Type_CustomPlayer';
 
