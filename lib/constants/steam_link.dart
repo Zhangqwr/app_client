@@ -1,6 +1,12 @@
 import 'package:cs2go_app/api/api_config.dart';
 
 abstract class SteamLink {
+  /// Steam基础域名
+  static String steamBaseDomain = "https://steamcommunity.com";
+
+  /// Steam商店域名（通过Steam商店登录使用到的域名，用于Cookie失效，更新Cookie）
+  static String steamStoreDomain = "https://store.steampowered.com";
+
   /// 登陆入口页
   static String login = "${ApiConfig.baseURL}/api/login/steam";
 

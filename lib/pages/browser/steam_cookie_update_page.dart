@@ -23,7 +23,7 @@ class SteamCookieUpdatePage extends StatefulWidget {
 
 class _SteamCookieUpdatePageState extends State<SteamCookieUpdatePage> {
   String get _url =>
-      "https://steamcommunity.com/login/home/?from=need_steam_login";
+      "https://store.steampowered.com/login/?redir=account%2F&redir_ssl=1";
 
   Completer<WebViewController> webViewController =
       Completer<WebViewController>();

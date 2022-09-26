@@ -1,3 +1,4 @@
+import 'package:cs2go_app/constants/steam_link.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/widgets/browser/browser_widget.dart';
 import 'package:flutter/material.dart';
@@ -19,10 +20,13 @@ class SteamExpectIdChecker extends BrowserListener {
     this.continueAfterFail = false,
   });
 
-  Future<bool> _checkIfFail() async {
+  Future<bool> _checkIfFail({required String url}) async {
+    var currentDomain = SteamLink.steamBaseDomain;
+    if (url.contains(SteamLink.steamStoreDomain)) {
+      currentDomain = SteamLink.steamStoreDomain;
+    }
     final cookieManager = WebviewCookieManager();
-    final cookies =
-        await cookieManager.getCookies('https://steamcommunity.com');
+    final cookies = await cookieManager.getCookies(currentDomain);
     if (cookies.isEmpty) {
       return false;
     }
@@ -46,7 +50,7 @@ class SteamExpectIdChecker extends BrowserListener {
   @override
   void onWebViewFinishLoad(
       WebViewController controller, String url, BuildContext context) async {
-    final fail = await _checkIfFail();
+    final fail = await _checkIfFail(url: url);
     if (fail) {
       onFail();
       if (!continueAfterFail) {
