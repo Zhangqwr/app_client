@@ -18,7 +18,9 @@ class SteamCookiesUploader extends BrowserListener {
 
   SteamCookiesUploader({required this.callback});
 
-  Future<List<Cookie>> perform() async {
+  /// 保存SteamCookie
+  /// retry 是否是重试的
+  Future<List<Cookie>> perform({bool? retry}) async {
     // steamLoginSecure=76561199049473828%7¢%7C1C343A77D832DCC21D1BD763847DBCBFC8C98115:
     final cookies = await WebviewCookieManager().getCookies(targetDomain);
     final showUpload = cookies
@@ -34,6 +36,12 @@ class SteamCookiesUploader extends BrowserListener {
           cookiesRequest: CookiesRequest((c) => c..data = ret),
         );
     SteamUtils.setSteamCookies(cookies);
+    // 第一次保存，需要重试一次，防止第一次获取到的SteamCookie无效
+    if (retry != true) {
+      Future<void>.delayed(const Duration(seconds: 2), () {
+        perform(retry: true);
+      });
+    }
     return cookies;
   }
 

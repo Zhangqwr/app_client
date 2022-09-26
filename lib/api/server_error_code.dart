@@ -3,6 +3,13 @@ abstract class ServerErrorCode {
   static int inventoryNoBuffer = 70002;
 
   /// TODO: 确认以上代码值 👆👆👆
+
+  /// 服务器无法处理
+  static int cannotHandle = 10000;
+
+  /// 服务器出错
+  static int serverError = 10001;
+
   /// 账户封禁
   static int accountForbidden = 20007;
 

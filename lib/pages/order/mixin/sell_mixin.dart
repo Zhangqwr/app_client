@@ -1,7 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/dialogs/failed_require_try_dialog.dart';
 import 'package:cs2go_app/dialogs/want_offer_confirm_dialog.dart';
 import 'package:cs2go_app/dialogs/want_offer_confirm_token_dialog.dart';
 import 'package:cs2go_app/dialogs/want_offer_fail_dialog.dart';
@@ -99,49 +98,53 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
     /// 开始发送报价流程
     context.showLoading();
 
-    /// 检查是否需要客户端发送。❗️ 供应只支持客户端发送报价
-    // bool needsSendTradeOffer = true;
-    // try {
-    //   needsSendTradeOffer =
-    //       await OrderService.getOrderTradeOfferSender(orderId) ==
-    //           OrderTradeOfferSender.client;
-    // } catch (e) {
-    //   context.hideLoading();
-    //
-    //   /// 处理特殊情况
-    //   if (e is Response<dynamic>) {
-    //     final checker = RequirementChecker.only(
-    //       items: [
-    //         RequirementItem.account,
-    //         RequirementItem.steamTradeAble,
-    //         RequirementItem.wantNotExist,
-    //       ],
-    //     );
-    //     final anyChecker = await checker.check(response: e);
-    //     if (anyChecker != null) {
-    //       await anyChecker.process(context);
-    //       return false;
-    //     }
-    //   }
-    //
-    //   /// 根据用户选择是否重试
-    //   final retry =
-    //       await presentFailedRequireTryDialog(context, e.asErrorString());
-    //   if (retry == true) {
-    //     /// 重试不在提示是否发送报价
-    //     return sendSellTradeOfferForOrder(orderIds);
-    //   }
-    //
-    //   /// 之前提示了是否重试的弹窗，这里不在提示失败
-    //   return false;
-    // }
-    //
-    // /// 服务器返回不需要客户端发送报价，直接提示成功
-    // if (!needsSendTradeOffer) {
-    //   context.hideLoading();
-    //   // TODO: 无需发送报价的如何提示？
-    //   return true;
-    // }
+    /// 检查是否需要客户端发送
+    bool needsSendTradeOffer = false;
+    try {
+      needsSendTradeOffer =
+          await OrderService.getOrderTradeOfferSender(orderId) ==
+              OrderTradeOfferSender.client;
+    } catch (e) {
+      context.hideLoading();
+
+      /// 处理特殊情况
+      if (e is Response<dynamic>) {
+        final checker = RequirementChecker.only(
+          items: [
+            RequirementItem.account,
+            RequirementItem.steamCookie,
+            RequirementItem.steamTradeAble,
+            RequirementItem.partnerSteamTradeAble,
+            RequirementItem.orderNotExist,
+            RequirementItem.marketNotExist,
+            RequirementItem.steamGuard,
+          ],
+        );
+        final anyChecker = await checker.check(response: e);
+        if (anyChecker != null) {
+          EventTrackerSelling.clickMallSellingSupplyFail(
+              reason: anyChecker.eventTrackerReason);
+          final ret = await anyChecker.process(context);
+
+          /// 更新cookie成功后自动再次报价
+          if (anyChecker is SteamCookieChecker && ret is DialogPopValueOk) {
+            context.router
+                .pushNamed<SteamInfoPageResult>(RouteName.steamUpdateCookie);
+          }
+          return false;
+        }
+      }
+
+      await presentWantOfferFailDialog(context, message: e.asErrorString());
+      return false;
+    }
+
+    /// 服务器返回不需要客户端发送报价，直接提示成功
+    if (!needsSendTradeOffer) {
+      context.hideLoading();
+      // TODO: 无需发送报价的如何提示？
+      return true;
+    }
 
     /// 获取发送报价需要的数据
     TradeOfferRequest? tradeOfferRequest;
@@ -157,6 +160,7 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
             RequirementItem.steamCookie,
             RequirementItem.tradeOfferBuffer,
             RequirementItem.steamTradeAble,
+            RequirementItem.partnerSteamTradeAble,
             RequirementItem.steamTradeLink,
             RequirementItem.steamInventoryPublic,
             RequirementItem.steamRegisterTime,
@@ -252,13 +256,11 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
       return offerResp.data!.data!.orderIds!.toList();
     } catch (e) {
       context.hideLoading();
-
-      /// 根据用户选择是否重试
-      final retry =
-          await presentFailedRequireTryDialog(context, e.asErrorString());
-      if (retry == true) {
-        /// 重试不在提示是否发送报价
-        return _confirmSellToServer(wantItem, items);
+      final checker = WantNotExistChecker();
+      final match = await checker.match(error: e);
+      if (match) {
+        eventBusUtil.emit(WantNotExistEvent());
+        await checker.process(context);
       }
       return null;
     }

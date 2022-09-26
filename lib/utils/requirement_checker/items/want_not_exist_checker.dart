@@ -9,7 +9,7 @@ class WantNotExistChecker implements RequirementItemChecker<bool?> {
   String get eventTrackerReason => 'want_not_exist';
 
   @override
-  Future<bool> match({Response<dynamic>? response}) async {
+  Future<bool> match({Response<dynamic>? response, Object? error}) async {
     if (response != null) {
       try {
         return response.serverCode == ServerErrorCode.wantNotExist ||
@@ -17,6 +17,8 @@ class WantNotExistChecker implements RequirementItemChecker<bool?> {
       } catch (_) {
         return false;
       }
+    } else if (error != null) {
+      return error.is404();
     }
     return false;
   }
