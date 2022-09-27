@@ -19,10 +19,10 @@ class SteamCookiesUploader extends BrowserListener {
   SteamCookiesUploader({required this.callback});
 
   /// 保存SteamCookie
-  /// retry 是否是重试的
-  Future<List<Cookie>> perform({required String url, bool? retry}) async {
+  Future<List<Cookie>> perform({required String url}) async {
     // steamLoginSecure=76561199049473828%7¢%7C1C343A77D832DCC21D1BD763847DBCBFC8C98115:
     var currentDomain = SteamLink.steamBaseDomain;
+    // store相关的Cookie当前是上传不了的（store登录的重定向地址被拦截，没有走到这里）
     if (url.contains(SteamLink.steamStoreDomain)) {
       currentDomain = SteamLink.steamStoreDomain;
     }
@@ -42,12 +42,6 @@ class SteamCookiesUploader extends BrowserListener {
             ..host = currentDomain),
         );
     SteamUtils.setSteamCookies(cookies);
-    // 第一次保存，需要重试一次，防止第一次获取到的SteamCookie无效
-    if (retry != true) {
-      Future<void>.delayed(const Duration(seconds: 2), () {
-        perform(url: url, retry: true);
-      });
-    }
     return cookies;
   }
 
