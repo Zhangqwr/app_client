@@ -42,6 +42,9 @@ abstract class DefaultConfig {
 
   /// 在售最大数量
   static int maxOnSell = 200;
+
+  /// 更新Steam Cookie时是否上传Store的Cookie（0/1）
+  static int uploadSteamStoreCookie = 0;
 }
 
 /// 后台配置
@@ -183,6 +186,13 @@ class ConfigStore {
       getRealValue('max-on-sale', DefaultConfig.maxOnSell);
 
   int get maxOnSell => maxOnSellString.toIntOr(DefaultConfig.maxOnSell);
+
+  /// 更新Steam Cookie时是否上传Store的Cookie
+  bool get uploadSteamStoreCookie {
+    final value = getRealValue(
+        'upload-steam-store-cookie', DefaultConfig.uploadSteamStoreCookie);
+    return value == '1';
+  }
 
   String getRealValue(String key, dynamic defaultValue) {
     try {
