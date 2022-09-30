@@ -536,11 +536,11 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                   resolveAccept = S.current.parsingOngoing;
                   toastInfo(S.current.waitAMoment);
                   setState(() {});
-                  // 物品详情
+                  // 解析饰品
                   final api = BaseNetWork.instance.openapi.getInspectApi();
                   try {
                     final Response<Openapi.PackBool> res =
-                        await api.inspectDo(appAsset: model.appAsset);
+                        await api.inspectDo(appAsset: model.appAsset, marketHashName: model.marketHashName, actionLink: model.actionLink);
                     if (res.statusCode == 200 && res.data!.code == 0) {}
                   } catch (e) {
                     Log.e(e);

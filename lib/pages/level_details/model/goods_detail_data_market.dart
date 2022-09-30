@@ -96,6 +96,9 @@ class GoodsDetailDataMarket with GoodsDetailData {
   String? get view2d => base.view2d;
 
   @override
+  String? get actionLink => base.actionLink;
+
+  @override
   bool get isCharacter => base.isCharacter;
 
   @override
