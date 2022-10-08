@@ -96,6 +96,12 @@ class GoodsDetailDataMarket with GoodsDetailData {
   String? get view2d => base.view2d;
 
   @override
+  String? get view2dPositive => base.view2dPositive;
+
+  @override
+  String? get view2dOpposite => base.view2dOpposite;
+
+  @override
   String? get actionLink => base.actionLink;
 
   @override

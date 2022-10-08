@@ -39,6 +39,12 @@ abstract class GoodsDetailData {
   /// 2D-检视图
   String? get view2d;
 
+  /// 2D-检视图-正面
+  String? get view2dPositive;
+
+  /// 2D-检视图 - 反面
+  String? get view2dOpposite;
+
   /// 检视链接
   String? get actionLink;
 

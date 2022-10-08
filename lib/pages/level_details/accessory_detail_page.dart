@@ -403,13 +403,14 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
               decoration: BoxDecoration(
                 image: DecorationImage(
                   // image: Assets.images.my.backgroundPic,
-                  image: Assets.images.goods.goodsCoverBgBig.toImageProvider,
+                  image: model.view2dPositive != null ? Assets.images.goods.goodsCoverBgBig.toImageProvider : ExactAssetImage(Assets.images.accessoryBg.path),
                   fit: BoxFit.cover,
                 ),
               ),
               child: NetImage(
-                url: model.showIconUrl,
-              ),
+                fit: model.view2dPositive != null ? BoxFit.cover : BoxFit.contain,
+                url: model.view2dPositive != null ? model.view2dPositive : model.showIconUrl,
+              )
             ),
             onTap: () {
               // 显示2D图片
