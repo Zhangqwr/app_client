@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
+import 'package:cs2go_app/constants/business_type.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/events/hidden_overlay_event.dart';
 import 'package:cs2go_app/events/offline_selling_event.dart';
@@ -544,10 +545,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     final anyChecker = await checker.check();
     context.hideLoading();
     if (anyChecker != null) {
-      // 上报上架失败
-      EventTrackerInventory.inventoryPageArriveFail(
-          reason: anyChecker.eventTrackerReason);
-      final ret = await anyChecker.process(context);
+      final ret = await anyChecker.process(context, BusinessTypeEnum.sell);
 
       /// 店铺离线，可以上架，特殊处理
       if (anyChecker is ShopOfflineChecker) {

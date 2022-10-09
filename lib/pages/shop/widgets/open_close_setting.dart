@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/business_type.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/events/shop_state_change_event.dart';
@@ -113,7 +114,8 @@ class _OpenCloseSettingState extends State<OpenCloseSetting> {
           ]);
         final anyChecker = await checker.check(response: response);
         if (anyChecker != null) {
-          final ret = await anyChecker.process(context);
+          final ret =
+              await anyChecker.process(context, BusinessTypeEnum.shopSetting);
           if (anyChecker is SteamCookieChecker && ret is DialogPopValueOk) {
             context.router.pushNamed(RouteName.steamUpdateCookie);
           }

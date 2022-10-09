@@ -224,7 +224,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
           // 上报购买失败
           EventTrackerBuy.clickMallSellingBuyFail(
               reason: anyChecker.eventTrackerReason);
-          final ret = await anyChecker.process(context);
+          final ret = await anyChecker.process(context, BusinessTypeEnum.buy);
 
           /// 更新cookie成功后自动再次报价
           if (anyChecker is SteamCookieChecker && ret is DialogPopValueOk) {
@@ -267,10 +267,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
         );
         final anyChecker = await checker.check(response: e);
         if (anyChecker != null) {
-          // 上报购买失败
-          EventTrackerBuy.clickMallSellingBuyFail(
-              reason: anyChecker.eventTrackerReason);
-          final ret = await anyChecker.process(context);
+          final ret = await anyChecker.process(context, BusinessTypeEnum.buy);
 
           /// 更新cookie成功后自动再次报价
           if (anyChecker is SteamCookieChecker && ret is DialogPopValueOk) {
@@ -478,7 +475,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
           if (anyChecker is SteamCookieChecker) {
             EventTrackerBuy.buySteamCookieInvalid();
           }
-          final ret = await anyChecker.process(context);
+          final ret = await anyChecker.process(context, BusinessTypeEnum.buy);
           if (anyChecker is MarketNotExistChecker) {
             eventBusUtil.emit(MarketNotExistEvent(appAsset: asset));
           }
@@ -555,7 +552,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
           if (anyChecker is SteamCookieChecker) {
             EventTrackerBuy.buySteamCookieInvalid();
           }
-          final ret = await anyChecker.process(context);
+          final ret = await anyChecker.process(context, BusinessTypeEnum.buy);
           if (anyChecker is BalanceChecker && ret is DialogPopValueNavigate) {
             PageNameEnum? page =
                 _contextOfReadProvider?.read<EventTrackerContext?>()?.page;
@@ -682,7 +679,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       // 上报购买失败
       EventTrackerBuy.clickMallSellingBuyFail(
           reason: balanceChecker.eventTrackerReason);
-      final ret = await balanceChecker.process(context);
+      final ret = await balanceChecker.process(context, BusinessTypeEnum.buy);
       if (ret is DialogPopValueNavigate) {
         PageNameEnum? page =
             _contextOfReadProvider?.read<EventTrackerContext?>()?.page;
@@ -708,7 +705,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       // 上报购买失败
       EventTrackerBuy.clickMallSellingBuyFail(
           reason: anyChecker.eventTrackerReason);
-      anyChecker.process(context);
+      anyChecker.process(context, BusinessTypeEnum.buy);
       return false;
     }
     return true;

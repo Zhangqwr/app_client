@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/business_type.dart';
 import 'package:cs2go_app/dialogs/want_offer_confirm_dialog.dart';
 import 'package:cs2go_app/dialogs/want_offer_confirm_token_dialog.dart';
 import 'package:cs2go_app/dialogs/want_offer_fail_dialog.dart';
@@ -40,7 +41,7 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
     ]);
     final anyChecker = await checker.check();
     if (anyChecker != null) {
-      anyChecker.process(context);
+      anyChecker.process(context, BusinessTypeEnum.sell);
       // 上报点击供应失败
       EventTrackerSelling.clickMallSellingSupplyFail(
           reason: anyChecker.eventTrackerReason);
@@ -124,7 +125,7 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
         if (anyChecker != null) {
           EventTrackerSelling.clickMallSellingSupplyFail(
               reason: anyChecker.eventTrackerReason);
-          final ret = await anyChecker.process(context);
+          final ret = await anyChecker.process(context, BusinessTypeEnum.sell);
 
           /// 更新cookie成功后自动再次报价
           if (anyChecker is SteamCookieChecker && ret is DialogPopValueOk) {
@@ -169,7 +170,7 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
         );
         final anyChecker = await checker.check(response: e);
         if (anyChecker != null) {
-          final ret = await anyChecker.process(context);
+          final ret = await anyChecker.process(context, BusinessTypeEnum.sell);
 
           /// 更新cookie成功后自动再次报价
           if (anyChecker is SteamCookieChecker && ret is DialogPopValueOk) {
@@ -240,7 +241,7 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
         ]);
         final anyChecker = await checker.check(response: offerResp);
         if (anyChecker != null) {
-          final ret = await anyChecker.process(context);
+          final ret = await anyChecker.process(context, BusinessTypeEnum.sell);
           if (anyChecker is WantNotExistChecker) {
             eventBusUtil.emit(WantNotExistEvent());
           }
@@ -260,7 +261,7 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
       final match = await checker.match(error: e);
       if (match) {
         eventBusUtil.emit(WantNotExistEvent());
-        await checker.process(context);
+        await checker.process(context, BusinessTypeEnum.sell);
       }
       return null;
     }

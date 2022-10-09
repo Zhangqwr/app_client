@@ -1,3 +1,4 @@
+import 'package:cs2go_app/constants/business_type.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_picker.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
@@ -23,7 +24,7 @@ class _SteamToSellPageState extends State<SteamToSellPage> {
       if (value == null) {
         return;
       }
-      value.process(context);
+      value.process(context, BusinessTypeEnum.sell);
     });
   }
 

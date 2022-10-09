@@ -9,6 +9,7 @@ enum BusinessTypeEnum {
   sell, // 售卖
   want, // 求购
   buyDqf, // dqf购买
+  shopSetting, // 店铺设置
 }
 
 extension BusinessTypeEnumExtension on BusinessTypeEnum {
@@ -20,6 +21,7 @@ extension BusinessTypeEnumExtension on BusinessTypeEnum {
     BusinessTypeEnum.sell: 4,
     BusinessTypeEnum.want: 5,
     BusinessTypeEnum.buyDqf: 6,
+    BusinessTypeEnum.shopSetting: 101,
   };
 
   // 获取业务场景对应的code

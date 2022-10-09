@@ -9,7 +9,11 @@ class ShopChecker implements RequirementItemChecker<bool?> {
   String get eventTrackerReason => "shop_forbidden";
 
   @override
-  Future<bool?> process(BuildContext context) {
+  Future<bool?> process(BuildContext context, BusinessTypeEnum? forBusiness) {
+    EventTracker.unifiedReporting("check_fail_reason", {
+      "business": forBusiness.toString(),
+      "reason": this.eventTrackerReason,
+    });
     return presentShopForbiddenDialog(context);
   }
 
