@@ -7,6 +7,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/env_config.dart';
 import 'package:cs2go_app/events/buy_success_event.dart';
 import 'package:cs2go_app/events/market_not_exist_event.dart';
 import 'package:cs2go_app/events/modify_price_event.dart';
@@ -421,7 +422,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
               if (model.view2d != null && model.viewStatus == 4) {
                 showDialog(
                   context: context,
-                  barrierColor: const Color(0xE6000000),
+                  barrierColor: Colors.black.withOpacity(0.96),
                   builder: (context) => Material(
                     child: Stack(children: [
                       Center(
@@ -583,10 +584,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                   NavigatorUtils.push(
                     context,
                     BrowserPageRoute(
-                      // url: Env.envConfig.webBaseUrl +
-                      //     '/3d?appAsset=${model.appAsset}',
-                      url:
-                          'http://local.cs2go.com:4399/3d?appAsset=${model.appAsset}',
+                      url: Env.envConfig.webBaseUrl + '/3d?appAsset=${model.appAsset}',
                       title: model.name,
                     ),
                   );
