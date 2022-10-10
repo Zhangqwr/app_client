@@ -115,4 +115,7 @@ class GoodsDetailDataMarket with GoodsDetailData {
 
   @override
   String? get phaseName => base.phaseName;
+
+  @override
+  bool get isNotUserGoods => base.type == 1;
 }

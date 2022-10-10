@@ -26,6 +26,7 @@ class OrderAccessory extends StatelessWidget {
           turnToSecondaryDetails(
               context: context,
               appAsset: null,
+              hashName: null,
               steamAppAsset: order.itemSnap!.appAsset);
         }
       },

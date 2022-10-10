@@ -168,7 +168,10 @@ class _FollowMarketPageState extends State<FollowMarketPage>
     return CustomGestureDetector(
       onTap: () {
         turnToSecondaryDetails(
-            context: context, appAsset: market.appAsset, steamAppAsset: null);
+            context: context,
+            appAsset: market.appAsset,
+            hashName: market.marketHashName,
+            steamAppAsset: null);
       },
       child: Container(
         color: AppColors.colorFFF,
@@ -282,6 +285,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                                 turnToSecondaryDetails(
                                     context: context,
                                     appAsset: appAsset,
+                                    hashName: item.market?.marketHashName,
                                     steamAppAsset: null);
                               }
                             },

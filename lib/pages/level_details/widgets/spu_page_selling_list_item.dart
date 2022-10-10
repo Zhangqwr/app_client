@@ -38,8 +38,8 @@ class SpuPageSellingListItem extends StatelessWidget {
       onTap: () {
         turnToSecondaryDetails(
             context: context,
-            isNotUserGoods: model.base.isNotUserGoods,
             appAsset: model.base.appAsset,
+            hashName: model.base.marketHashName,
             steamAppAsset: null,
             fromMarket: true);
       },
