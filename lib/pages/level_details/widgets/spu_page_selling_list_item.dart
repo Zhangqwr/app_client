@@ -56,6 +56,7 @@ class SpuPageSellingListItem extends StatelessWidget {
                   width: AccessoryImageDimens.w152.customFit,
                   child: AccessoryCover(
                       data: model,
+                      view2dPositive: model.view2dPositive,
                       enabledMarkers: [AccessoryCoverMarker.nameFlag],
                       borderRadius:
                           BorderRadius.all(Radius.circular(4.customFit))),
