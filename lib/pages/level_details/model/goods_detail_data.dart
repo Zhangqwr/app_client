@@ -85,4 +85,7 @@ abstract class GoodsDetailData {
 
   /// 款式
   String? get phaseName;
+  
+  /// 是否不是用户上架物品（针对dqf上架的物品）
+  bool get isNotUserGoods;
 }

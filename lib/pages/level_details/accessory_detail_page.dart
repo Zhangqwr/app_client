@@ -59,25 +59,21 @@ import 'package:provider/provider.dart';
 
 /// 统一跳转物品详情页面
 /// context 上下文
-/// isNotUserGoods 是否不是用户物品
 /// appAsset 用于请求上架过的物品
+/// hashName 用于请求上架过的物品(上架的dqf物品，需要物品的marketHashName)
 /// steamAppAsset 用于请求未上架过的物品
 /// fromMarket 来自在架市场
 void turnToSecondaryDetails(
     {required BuildContext context,
-    bool? isNotUserGoods,
     required String? appAsset,
+    required String? hashName,
     required String? steamAppAsset,
     bool? fromMarket}) async {
-  // 用户上架的物品才能跳转
-  if (isNotUserGoods == true) {
-    Log.d('非用户上架物品');
-    return;
-  }
   NavigatorUtils.push(
     context,
     SecondaryDetailsRoute(
         appAsset: appAsset,
+        hashName: hashName,
         steamAppAsset: steamAppAsset,
         fromMarket: fromMarket),
   );
@@ -87,6 +83,9 @@ void turnToSecondaryDetails(
 class SecondaryDetails extends StatefulWidget {
   /// 用于请求上架过的物品
   final String? appAsset;
+
+  /// 用于请求上架过的物品(上架的dqf物品，需要物品的marketHashName)
+  final String? hashName;
 
   /// 用于请求未上架过的物品，或者不知道有没有上架(例如成交历史里边的供应订单，物品没有上架过，只能通过库存信息获取详细信息)
   final String? steamAppAsset;
@@ -98,6 +97,7 @@ class SecondaryDetails extends StatefulWidget {
   const SecondaryDetails(
       {Key? key,
       @QueryParam("appAsset") required this.appAsset,
+      @QueryParam("hashName") required this.hashName,
       @QueryParam("steamAppAsset") required this.steamAppAsset,
       this.fromMarket})
       : super(key: key);
@@ -195,7 +195,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
       if (getMarketDetail) {
         final respGoods = await BaseNetWork.instance.openapi
             .getMarketApi()
-            .marketInfo(appAsset: realAppAsset);
+            .marketInfo(
+                appAsset: realAppAsset, marketHashName: widget.hashName);
         if (respGoods.statusCode == 200 && respGoods.data!.code == 0) {
           final result = respGoods.data?.data;
           if (result != null && result.id > 0) {
@@ -398,20 +399,25 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
         children: [
           InkWell(
             child: Container(
-              padding: const EdgeInsets.all(16),
-              height: double.infinity,
-              decoration: BoxDecoration(
-                image: DecorationImage(
-                  // image: Assets.images.my.backgroundPic,
-                  image: model.view2dPositive != null ? ExactAssetImage(Assets.images.view2dPositiveBg.path) : ExactAssetImage(Assets.images.accessoryBg.path),
-                  fit: BoxFit.cover,
+                padding: const EdgeInsets.all(16),
+                height: double.infinity,
+                decoration: BoxDecoration(
+                  image: DecorationImage(
+                    // image: Assets.images.my.backgroundPic,
+                    image: model.view2dPositive != null
+                        ? ExactAssetImage(Assets.images.view2dPositiveBg.path)
+                        : ExactAssetImage(Assets.images.accessoryBg.path),
+                    fit: BoxFit.cover,
+                  ),
                 ),
-              ),
-              child: NetImage(
-                fit: model.view2dPositive != null ? BoxFit.cover : BoxFit.contain,
-                url: model.view2dPositive != null ? model.view2dPositive : model.showIconUrl,
-              )
-            ),
+                child: NetImage(
+                  fit: model.view2dPositive != null
+                      ? BoxFit.cover
+                      : BoxFit.contain,
+                  url: model.view2dPositive != null
+                      ? model.view2dPositive
+                      : model.showIconUrl,
+                )),
             onTap: () {
               // 显示2D图片
               if (model.view2d != null && model.viewStatus == 4) {
@@ -541,8 +547,10 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                   // 解析饰品
                   final api = BaseNetWork.instance.openapi.getInspectApi();
                   try {
-                    final Response<Openapi.PackBool> res =
-                        await api.inspectDo(appAsset: model.appAsset, marketHashName: model.marketHashName, actionLink: model.actionLink);
+                    final Response<Openapi.PackBool> res = await api.inspectDo(
+                        appAsset: model.appAsset,
+                        marketHashName: model.marketHashName,
+                        actionLink: model.actionLink);
                     if (res.statusCode == 200 && res.data!.code == 0) {}
                   } catch (e) {
                     Log.e(e);
@@ -1140,9 +1148,10 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
             // child: Padding(
             // padding:
             // const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
-            // 我自己的饰品，不显示关注按钮
+            // Ta人上架并且不是dqf物品时，才显示关注按钮
             Visibility(
-              visible: !defaultUserModel.isMe(model.accountId),
+              visible: !defaultUserModel.isMe(model.accountId) &&
+                  !model.isNotUserGoods,
               child: Consumer<FollowMarketIdsModel>(
                 builder: (BuildContext context, value, Widget? child) {
                   bool hadFollow = value.isFollowed(appAsset: widget.appAsset);
@@ -1196,13 +1205,27 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                       weaponType: model.categoryType,
                       hadLogin: defaultUserModel.hasUser);
 
-                  /// sku
-                  final success = await buyMarket(
-                    fromPage: PageNameEnum.skuDetail,
-                    asset: model.appAsset,
-                    price: model.price?.toDouble() ?? 0,
-                    currency: model.currencyLocal,
-                  );
+                  var success = false;
+                  // 购买dqf物品
+                  if (model.isNotUserGoods) {
+                    success = await buyDQFMarket(
+                        fromPage: PageNameEnum.spuDetail,
+                        marketHashName: model.marketHashName ?? "",
+                        asset: model.appAsset,
+                        price: model.price?.toDouble() ?? 0,
+                        currency: model.currencyLocal,
+                        activityCode: null);
+                  }
+                  // 购买普通上架物品
+                  else {
+                    success = await buyMarket(
+                      fromPage: PageNameEnum.skuDetail,
+                      asset: model.appAsset,
+                      price: model.price?.toDouble() ?? 0,
+                      currency: model.currencyLocal,
+                    );
+                  }
+
                   if (success) {
                     _markUnavailable();
                   }

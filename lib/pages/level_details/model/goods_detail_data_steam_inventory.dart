@@ -116,4 +116,7 @@ class GoodsDetailDataSteamInventory with GoodsDetailData {
 
   @override
   String? get phaseName => base.phaseName;
+
+  @override
+  bool get isNotUserGoods => true;
 }
