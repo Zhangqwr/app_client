@@ -7,7 +7,6 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
-import 'package:cs2go_app/env_config.dart';
 import 'package:cs2go_app/events/buy_success_event.dart';
 import 'package:cs2go_app/events/market_not_exist_event.dart';
 import 'package:cs2go_app/events/modify_price_event.dart';
@@ -523,7 +522,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
             },
           ),
           // 屏蔽解析功能
-          if (model.exteriorValue != null && model.viewStatus == 0 || model.viewStatus == 1)
+          if (model.exteriorValue != null && model.viewStatus == 0 ||
+              model.viewStatus == 1)
             Positioned(
               top: 8,
               left: 8,
@@ -576,8 +576,10 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                   NavigatorUtils.push(
                     context,
                     BrowserPageRoute(
-                      url: Env.envConfig.webBaseUrl +
-                          '/3d?appAsset=${model.appAsset}',
+                      // url: Env.envConfig.webBaseUrl +
+                      //     '/3d?appAsset=${model.appAsset}',
+                      url:
+                          'http://local.cs2go.com:4399/3d?appAsset=${model.appAsset}',
                       title: model.name,
                     ),
                   );

@@ -3,7 +3,11 @@ part of requirement_checker;
 /// 现存订单数量满了校验
 class OrderBufferChecker implements RequirementItemChecker<bool?> {
   @override
-  Future<bool?> process(BuildContext context) {
+  Future<bool?> process(BuildContext context, BusinessTypeEnum? forBusiness) {
+    EventTracker.unifiedReporting("check_fail_reason", {
+      "business": forBusiness.toString(),
+      "reason": this.eventTrackerReason,
+    });
     return presentTooMuchOrderDialog(context);
   }
 

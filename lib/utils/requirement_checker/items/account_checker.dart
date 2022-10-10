@@ -21,7 +21,12 @@ class AccountChecker implements RequirementItemChecker<DialogPopValue?> {
   }
 
   @override
-  Future<DialogPopValue?> process(BuildContext context) async {
+  Future<DialogPopValue?> process(
+      BuildContext context, BusinessTypeEnum? forBusiness) async {
+    EventTracker.unifiedReporting("check_fail_reason", {
+      "business": forBusiness.toString(),
+      "reason": this.eventTrackerReason,
+    });
     return presentAccountForbiddenDialog(
       context,
       // allowed: defaultUserModel.user!.lockEndDate,

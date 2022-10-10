@@ -11,7 +11,11 @@ class ServerMessageChecker implements RequirementItemChecker<bool?> {
   Response<dynamic>? response;
 
   @override
-  Future<bool?> process(BuildContext context) {
+  Future<bool?> process(BuildContext context, BusinessTypeEnum? forBusiness) {
+    EventTracker.unifiedReporting("check_fail_reason", {
+      "business": forBusiness.toString(),
+      "reason": this.eventTrackerReason,
+    });
     return presentServerResponseMessageDialog(context, response);
   }
 
