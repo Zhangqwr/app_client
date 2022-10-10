@@ -195,7 +195,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
       if (getMarketDetail) {
         final respGoods = await BaseNetWork.instance.openapi
             .getMarketApi()
-            .marketInfo(appAsset: realAppAsset);
+            .marketInfo(
+                appAsset: realAppAsset, marketHashName: widget.hashName);
         if (respGoods.statusCode == 200 && respGoods.data!.code == 0) {
           final result = respGoods.data?.data;
           if (result != null && result.id > 0) {
@@ -309,8 +310,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                         title: model.name,
                         url: widget.appAsset != null
                             ? ShareLinkBuilder.buildMarketAppAssetLink(
-                                widget.appAsset!,
-                              )
+                                widget.appAsset!, widget.hashName)
                             : widget.steamAppAsset != null
                                 ? ShareLinkBuilder
                                     .buildMarketSteamAssetItemLink(
@@ -584,7 +584,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                   NavigatorUtils.push(
                     context,
                     BrowserPageRoute(
-                      url: Env.envConfig.webBaseUrl + '/3d?appAsset=${model.appAsset}',
+                      url: Env.envConfig.webBaseUrl +
+                          '/3d?appAsset=${model.appAsset}',
                       title: model.name,
                     ),
                   );
