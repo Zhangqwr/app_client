@@ -403,7 +403,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
               decoration: BoxDecoration(
                 image: DecorationImage(
                   // image: Assets.images.my.backgroundPic,
-                  image: model.view2dPositive != null ? Assets.images.goods.goodsCoverBgBig.toImageProvider : ExactAssetImage(Assets.images.accessoryBg.path),
+                  image: model.view2dPositive != null ? ExactAssetImage(Assets.images.view2dPositiveBg.path) : ExactAssetImage(Assets.images.accessoryBg.path),
                   fit: BoxFit.cover,
                 ),
               ),
