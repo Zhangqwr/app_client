@@ -70,11 +70,11 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m20(time) =>
       "1. After the seller has initiated the supply offer, you (the purchaser) shall accept the offer within ${time}.";
 
-  static String m21(code) => "demage value：${code}";
+  static String m21(code) => "demage value:${code}";
 
-  static String m22(code) => "Design templates：${code}";
+  static String m22(code) => "Design templates:${code}";
 
-  static String m23(code) => "Skin number：${code}";
+  static String m23(code) => "Skin number:${code}";
 
   static String m24(code) => "Your friend\'s invite code：${code}";
 
@@ -213,10 +213,16 @@ class MessageLookup extends MessageLookupByLibrary {
             "Buyer failed to send the offer"),
         "buyerSendOfferTimeout":
             MessageLookupByLibrary.simpleMessage("Buyer send offer timeout"),
+        "canLoadingText":
+            MessageLookupByLibrary.simpleMessage("Release to load more"),
+        "canRefreshText":
+            MessageLookupByLibrary.simpleMessage("Release to refresh"),
         "canSeeInBuyList":
             MessageLookupByLibrary.simpleMessage("Go to buy list to see"),
         "canSeeInSellList":
             MessageLookupByLibrary.simpleMessage("Go to the Sale list to see"),
+        "canTwoLevelText": MessageLookupByLibrary.simpleMessage(
+            "Release to enter secondfloor"),
         "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
         "carefullyOrnaments":
             MessageLookupByLibrary.simpleMessage("Selection of items"),
@@ -393,6 +399,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "goodsChangePrice":
             MessageLookupByLibrary.simpleMessage("Items to change price"),
         "goodsDetail": MessageLookupByLibrary.simpleMessage("Items details"),
+        "goodsHadSellDetailTips":
+            MessageLookupByLibrary.simpleMessage("当前商品已被其他人买走啦，下次记得动作要快啊~"),
+        "goodsMsg": MessageLookupByLibrary.simpleMessage("饰品信息"),
         "goodsSelling":
             MessageLookupByLibrary.simpleMessage("This item is on the shelf"),
         "goodsToTheShelves":
@@ -426,6 +435,10 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Find the hot items"),
         "hour": MessageLookupByLibrary.simpleMessage("hour"),
         "iSee": MessageLookupByLibrary.simpleMessage("I see"),
+        "idleLoadingText":
+            MessageLookupByLibrary.simpleMessage("Pull up Load more"),
+        "idleRefreshText":
+            MessageLookupByLibrary.simpleMessage("Pull down Refresh"),
         "ignore": MessageLookupByLibrary.simpleMessage("Ignore"),
         "imageLoadingFailed":
             MessageLookupByLibrary.simpleMessage("Image loading failed..."),
@@ -474,6 +487,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "Load error, click to try again"),
         "loadErrorTryAgainLater": MessageLookupByLibrary.simpleMessage(
             "The request failed. Please try again later"),
+        "loadFailedText": MessageLookupByLibrary.simpleMessage("Load Failed"),
+        "loadingText": MessageLookupByLibrary.simpleMessage("Loading…"),
         "loadingWaitMoment":
             MessageLookupByLibrary.simpleMessage("Loading, please wait."),
         "logOut": MessageLookupByLibrary.simpleMessage("Logout"),
@@ -555,6 +570,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "noData": MessageLookupByLibrary.simpleMessage("No data"),
         "noFeeInPromotionPeriod": MessageLookupByLibrary.simpleMessage(
             "(During the event, the handling fee will be waived)"),
+        "noMoreText": MessageLookupByLibrary.simpleMessage("No more data"),
         "noneTransaction":
             MessageLookupByLibrary.simpleMessage("Can\'t be traded"),
         "normalTransaction":
@@ -692,6 +708,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "The trade offer is being checked, please wait"),
         "preIncome":
             MessageLookupByLibrary.simpleMessage("Preliminary earnings"),
+        "price": MessageLookupByLibrary.simpleMessage("价格"),
         "priceModified": MessageLookupByLibrary.simpleMessage("Price modified"),
         "privacyAgreement":
             MessageLookupByLibrary.simpleMessage("Privacy agreement"),
@@ -737,6 +754,11 @@ class MessageLookup extends MessageLookupByLibrary {
             "3.A refund service charge of 1% of the recharge amount will be charged for the refund."),
         "referencePrice":
             MessageLookupByLibrary.simpleMessage("Reference price"),
+        "refreshCompleteText":
+            MessageLookupByLibrary.simpleMessage("Refresh completed"),
+        "refreshFailedText":
+            MessageLookupByLibrary.simpleMessage("Refresh failed"),
+        "refreshingText": MessageLookupByLibrary.simpleMessage("Refreshing…"),
         "refund": MessageLookupByLibrary.simpleMessage("Refund"),
         "registrationTimeSteam":
             MessageLookupByLibrary.simpleMessage("Steam Registration Time:"),
@@ -828,6 +850,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "The store is offline, and the items will not be displayed. Do you want to continueon sale?"),
         "showWithdrawLog":
             MessageLookupByLibrary.simpleMessage("Check withdraw history"),
+        "sizer": MessageLookupByLibrary.simpleMessage("筛选器"),
         "skinNumber": MessageLookupByLibrary.simpleMessage("Skin number"),
         "skip": MessageLookupByLibrary.simpleMessage("Skip"),
         "skipSteamSetting":
@@ -902,6 +925,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "30 days delivery success rate"),
         "thirtySendTime": MessageLookupByLibrary.simpleMessage(
             "30 days average delivery time"),
+        "time": MessageLookupByLibrary.simpleMessage("时间"),
         "timeUnitHour": MessageLookupByLibrary.simpleMessage("Hour"),
         "timeUnitMinute": MessageLookupByLibrary.simpleMessage("Minute"),
         "timeUnitSecond": MessageLookupByLibrary.simpleMessage("Second"),
@@ -961,6 +985,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Go to token confirmation"),
         "turnToSteamSend":
             MessageLookupByLibrary.simpleMessage("Go to Steam for delivery"),
+        "type": MessageLookupByLibrary.simpleMessage("类型"),
         "unitPrice": MessageLookupByLibrary.simpleMessage("The unit price"),
         "unknownError": MessageLookupByLibrary.simpleMessage("Unknown error"),
         "unknownOrderType":
@@ -1090,6 +1115,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "webCopy": MessageLookupByLibrary.simpleMessage("Copy"),
         "webCopyFail": MessageLookupByLibrary.simpleMessage("Copy failed"),
         "webCopySuccess": MessageLookupByLibrary.simpleMessage("Copyed"),
+        "webDesc": MessageLookupByLibrary.simpleMessage(
+            "CS2GO 饰品交易平台，更便捷，更便宜，更安全的饰品交易平台，买饰品来2GO en"),
         "webDownloadApp":
             MessageLookupByLibrary.simpleMessage("scan code to download"),
         "webDownloadLotteryPrizeAtNow": MessageLookupByLibrary.simpleMessage(

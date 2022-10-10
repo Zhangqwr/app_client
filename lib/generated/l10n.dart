@@ -850,20 +850,20 @@ class S {
     );
   }
 
-  /// `Design templates：{code}`
+  /// `Design templates:{code}`
   String webPaintSeed(Object code) {
     return Intl.message(
-      'Design templates：$code',
+      'Design templates:$code',
       name: 'webPaintSeed',
       desc: '',
       args: [code],
     );
   }
 
-  /// `Skin number：{code}`
+  /// `Skin number:{code}`
   String webSkinNumber(Object code) {
     return Intl.message(
-      'Skin number：$code',
+      'Skin number:$code',
       name: 'webSkinNumber',
       desc: '',
       args: [code],
@@ -2720,10 +2720,10 @@ class S {
     );
   }
 
-  /// `demage value：{code}`
+  /// `demage value:{code}`
   String webAbrasion(Object code) {
     return Intl.message(
-      'demage value：$code',
+      'demage value:$code',
       name: 'webAbrasion',
       desc: '',
       args: [code],
@@ -6815,6 +6815,186 @@ class S {
     return Intl.message(
       'Your Steam account has no guard',
       name: 'yourSteamHasNoGuard',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `CS2GO 饰品交易平台，更便捷，更便宜，更安全的饰品交易平台，买饰品来2GO en`
+  String get webDesc {
+    return Intl.message(
+      'CS2GO 饰品交易平台，更便捷，更便宜，更安全的饰品交易平台，买饰品来2GO en',
+      name: 'webDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Release to load more`
+  String get canLoadingText {
+    return Intl.message(
+      'Release to load more',
+      name: 'canLoadingText',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Release to refresh`
+  String get canRefreshText {
+    return Intl.message(
+      'Release to refresh',
+      name: 'canRefreshText',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Release to enter secondfloor`
+  String get canTwoLevelText {
+    return Intl.message(
+      'Release to enter secondfloor',
+      name: 'canTwoLevelText',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pull up Load more`
+  String get idleLoadingText {
+    return Intl.message(
+      'Pull up Load more',
+      name: 'idleLoadingText',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pull down Refresh`
+  String get idleRefreshText {
+    return Intl.message(
+      'Pull down Refresh',
+      name: 'idleRefreshText',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Load Failed`
+  String get loadFailedText {
+    return Intl.message(
+      'Load Failed',
+      name: 'loadFailedText',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Loading…`
+  String get loadingText {
+    return Intl.message(
+      'Loading…',
+      name: 'loadingText',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No more data`
+  String get noMoreText {
+    return Intl.message(
+      'No more data',
+      name: 'noMoreText',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Refresh completed`
+  String get refreshCompleteText {
+    return Intl.message(
+      'Refresh completed',
+      name: 'refreshCompleteText',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Refresh failed`
+  String get refreshFailedText {
+    return Intl.message(
+      'Refresh failed',
+      name: 'refreshFailedText',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Refreshing…`
+  String get refreshingText {
+    return Intl.message(
+      'Refreshing…',
+      name: 'refreshingText',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `饰品信息`
+  String get goodsMsg {
+    return Intl.message(
+      '饰品信息',
+      name: 'goodsMsg',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `价格`
+  String get price {
+    return Intl.message(
+      '价格',
+      name: 'price',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `类型`
+  String get type {
+    return Intl.message(
+      '类型',
+      name: 'type',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `时间`
+  String get time {
+    return Intl.message(
+      '时间',
+      name: 'time',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `筛选器`
+  String get sizer {
+    return Intl.message(
+      '筛选器',
+      name: 'sizer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `当前商品已被其他人买走啦，下次记得动作要快啊~`
+  String get goodsHadSellDetailTips {
+    return Intl.message(
+      '当前商品已被其他人买走啦，下次记得动作要快啊~',
+      name: 'goodsHadSellDetailTips',
       desc: '',
       args: [],
     );

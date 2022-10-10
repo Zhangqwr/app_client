@@ -114,6 +114,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
   // 数据是否初始化成功
   bool initDataSuc = false;
 
+  // 饰品通过接口返回是404，表示饰品不存在，用于区分饰品名称无效导致的饰品无效，展示特定提示，支持刷新
+  bool goodsState404 = false;
+
   // 饰品信息
   late GoodsDetailData model;
 
@@ -232,25 +235,28 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
     } catch (e) {
       // 接口报错(找不到物品)
       if (e is DioError && e.response?.statusCode == 404) {
+        goodsState404 = true;
         throw ErrorCustomInit(S.current.invalidGoods);
-      } else if (e is ErrorCustomInit) {
+      } else {
         rethrow;
       }
     }
 
     // 解析商家详情(解析不到卖家，不展示错误)
-    final sellerId = model.accountId;
-    if (sellerId != null && sellerId > 0) {
-      try {
-        final respSellerInfo = await BaseNetWork.instance.openapi
-            .getAccountApi()
-            .sellerInfo(sellerId: sellerId);
-        final result = respSellerInfo.data?.data;
-        if (result != null && result.id > 0) {
-          sellerMsg = result;
+    if (initDataSuc) {
+      final sellerId = model.accountId;
+      if (sellerId != null && sellerId > 0) {
+        try {
+          final respSellerInfo = await BaseNetWork.instance.openapi
+              .getAccountApi()
+              .sellerInfo(sellerId: sellerId);
+          final result = respSellerInfo.data?.data;
+          if (result != null && result.id > 0) {
+            sellerMsg = result;
+          }
+        } catch (e) {
+          Log.d('获取不到卖家信息$e');
         }
-      } catch (e) {
-        Log.d('获取不到卖家信息$e');
       }
     }
   }
@@ -302,23 +308,24 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                       )),
                     ),
                   ),
-                ShareButton(
-                  theme: ShareButtonTheme.dark,
-                  rightPadding: 16,
-                  provider: () {
-                    return ShareContent(
-                        title: model.name,
-                        url: widget.appAsset != null
-                            ? ShareLinkBuilder.buildMarketAppAssetLink(
-                                widget.appAsset!, widget.hashName)
-                            : widget.steamAppAsset != null
-                                ? ShareLinkBuilder
-                                    .buildMarketSteamAssetItemLink(
-                                        widget.steamAppAsset!)
-                                : '',
-                        current: getCurrentRoutePath(context.router));
-                  },
-                ),
+                if (initDataSuc == true)
+                  ShareButton(
+                    theme: ShareButtonTheme.dark,
+                    rightPadding: 16,
+                    provider: () {
+                      return ShareContent(
+                          title: model.name,
+                          url: widget.appAsset != null
+                              ? ShareLinkBuilder.buildMarketAppAssetLink(
+                                  widget.appAsset!, widget.hashName)
+                              : widget.steamAppAsset != null
+                                  ? ShareLinkBuilder
+                                      .buildMarketSteamAssetItemLink(
+                                          widget.steamAppAsset!)
+                                  : '',
+                          current: getCurrentRoutePath(context.router));
+                    },
+                  ),
               ],
             ),
             body: FutureBuilder(
@@ -334,8 +341,20 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                   if (snapshot.hasError) {
                     if (snapshot.error is ErrorCustomInit) {
                       final error = snapshot.error as ErrorCustomInit;
-                      return showPlaceholderInvalidData(
-                          context: context, showText: error.message);
+                      if (goodsState404) {
+                        if (widget.appAsset != null) {
+                          eventBusUtil.emit(
+                              MarketNotExistEvent(appAsset: widget.appAsset!));
+                        }
+                        return showPlaceholderInvalidGoods(
+                            context: context,
+                            onTap: () {
+                              context.router.pop();
+                            });
+                      } else {
+                        return showPlaceholderInvalidData(
+                            context: context, showText: error.message);
+                      }
                     }
                     return showPlaceholderError(
                         context: context,
@@ -581,11 +600,15 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
               right: 0,
               child: GestureDetector(
                 onTap: () async {
+                  String url =
+                      "${Env.envConfig.webBaseUrl}/3d?appAsset=${model.appAsset.asUriQuery}";
+                  if (model.marketHashName != null) {
+                    url += "&hashName=${model.marketHashName!.asUriQuery}";
+                  }
                   NavigatorUtils.push(
                     context,
                     BrowserPageRoute(
-                      url: Env.envConfig.webBaseUrl +
-                          '/3d?appAsset=${model.appAsset}',
+                      url: url,
                       title: model.name,
                     ),
                   );
