@@ -205,6 +205,10 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
           if (result != null && result.id > 0) {
             initDataSuc = true;
             model = GoodsDetailDataMarket(result);
+            print(model.viewStatus);
+            if (model.viewStatus == 1) {
+              resolveAccept = S.current.parsingOngoing;
+            }
           } else {
             throw ErrorCustomInit(S.current.invalidGoods);
           }
@@ -547,8 +551,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
             },
           ),
           // 屏蔽解析功能
-          if (model.exteriorValue != null && model.viewStatus == 0 ||
-              model.viewStatus == 1)
+          if (model.exteriorValue != null && (model.viewStatus == 0 ||
+              model.viewStatus == 1))
             Positioned(
               top: 8,
               left: 8,
@@ -605,6 +609,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                   if (model.marketHashName != null) {
                     url += "&hashName=${model.marketHashName!.asUriQuery}";
                   }
+                  print(url);
                   NavigatorUtils.push(
                     context,
                     BrowserPageRoute(
