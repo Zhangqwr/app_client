@@ -390,8 +390,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "goodsChangePrice":
             MessageLookupByLibrary.simpleMessage("เปลี่ยนแปลงราคา"),
         "goodsDetail": MessageLookupByLibrary.simpleMessage("รายละเอียดสินค้า"),
-        "goodsHadSellDetailTips":
-            MessageLookupByLibrary.simpleMessage("当前商品已被其他人买走啦，下次记得动作要快啊~"),
+        "goodsHadSellDetailTips": MessageLookupByLibrary.simpleMessage(
+            "สกินชิ้นนี้ถูกซื้อไปแล้ว ครั้งต่อไปต้องกดเร็วๆนะ"),
         "goodsMsg": MessageLookupByLibrary.simpleMessage("ข้อมูลสกิน"),
         "goodsSelling": MessageLookupByLibrary.simpleMessage(
             "ไอเท็มชิ้นนี้กำลังวางขายอยู่"),
