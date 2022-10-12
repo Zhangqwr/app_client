@@ -278,105 +278,111 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
           Widget? child,
         ) {
           updateEventTrackerUsedContext(context);
-          return Scaffold(
-            // backgroundColor: AppColors.colorFFF,
-            appBar: AppBar(
-              leading: const CustomBackButton(),
-              backgroundColor: AppColors.colorFFF,
-              elevation: 0,
-              title: Text(S.current.goodsDetail),
-              centerTitle: true,
-              actions: [
-                if (widget.fromMarket != true)
-                  GestureDetector(
-                    onTap: () {
-                      if (!initDataSuc) {
-                        return;
-                      }
-                      NavigatorUtils.push(
-                        context,
-                        AccessoryCategoryDetailPageRoute(
-                          marketHashName: model.marketHashName.toString(),
-                        ),
-                      );
-                    },
-                    child: Container(
-                      padding: const EdgeInsets.only(right: 16),
-                      child: Center(
-                          child: Text(
-                        S.current.commonBtnTitleToMarket,
-                        style: const TextStyle(
-                            fontSize: 14,
-                            color: AppColors.color000,
-                            fontWeight: fontWeightMedium),
-                      )),
-                    ),
-                  ),
-                if (initDataSuc == true)
-                  ShareButton(
-                    theme: ShareButtonTheme.dark,
-                    rightPadding: 16,
-                    provider: () {
-                      return ShareContent(
-                          title: model.name,
-                          url: widget.appAsset != null
-                              ? ShareLinkBuilder.buildMarketAppAssetLink(
-                                  widget.appAsset!, widget.hashName)
-                              : widget.steamAppAsset != null
-                                  ? ShareLinkBuilder
-                                      .buildMarketSteamAssetItemLink(
-                                          widget.steamAppAsset!)
-                                  : '',
-                          current: getCurrentRoutePath(context.router));
-                    },
-                  ),
-              ],
-            ),
-            body: FutureBuilder(
-              future: _calculation,
-              builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
-                if (snapshot.connectionState == ConnectionState.none ||
-                    snapshot.connectionState == ConnectionState.waiting) {
-                  // return showPlaceholderLoading(
-                  //   context: context,
-                  // );
-                  return SkeletonAccessoryDetail();
-                } else {
-                  if (snapshot.hasError) {
-                    if (snapshot.error is ErrorCustomInit) {
-                      final error = snapshot.error as ErrorCustomInit;
-                      if (goodsState404) {
-                        if (widget.appAsset != null) {
-                          eventBusUtil.emit(
-                              MarketNotExistEvent(appAsset: widget.appAsset!));
-                        }
-                        return showPlaceholderInvalidGoods(
-                            context: context,
-                            onTap: () {
-                              context.router.pop();
-                            });
-                      } else {
-                        return showPlaceholderInvalidData(
-                            context: context, showText: error.message);
-                      }
-                    }
-                    return showPlaceholderError(
-                        context: context,
-                        onTap: () {
-                          setState(() {
-                            _calculation = _initPageData();
-                          });
-                        });
-                  } else {
-                    return _buildContent();
-                  }
-                }
-              },
-            ),
+          return FutureBuilder(
+            future: _calculation,
+            builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
+              return Scaffold(
+                  appBar: _buildAppBar(),
+                  body: _buildBaseContent(context, snapshot));
+            },
           );
         },
       ),
     );
+  }
+
+  AppBar _buildAppBar() {
+    return AppBar(
+      leading: const CustomBackButton(),
+      backgroundColor: AppColors.colorFFF,
+      elevation: 0,
+      title: Text(S.current.goodsDetail),
+      centerTitle: true,
+      actions: [
+        if (widget.fromMarket != true)
+          GestureDetector(
+            onTap: () {
+              if (!initDataSuc) {
+                return;
+              }
+              NavigatorUtils.push(
+                context,
+                AccessoryCategoryDetailPageRoute(
+                  marketHashName: model.marketHashName.toString(),
+                ),
+              );
+            },
+            child: Container(
+              padding: const EdgeInsets.only(right: 16),
+              child: Center(
+                  child: Text(
+                S.current.commonBtnTitleToMarket,
+                style: const TextStyle(
+                    fontSize: 14,
+                    color: AppColors.color000,
+                    fontWeight: fontWeightMedium),
+              )),
+            ),
+          ),
+        if (initDataSuc == true)
+          ShareButton(
+            theme: ShareButtonTheme.dark,
+            rightPadding: 16,
+            provider: () {
+              return ShareContent(
+                  title: model.name,
+                  url: widget.appAsset != null
+                      ? ShareLinkBuilder.buildMarketAppAssetLink(
+                          widget.appAsset!, widget.hashName)
+                      : widget.steamAppAsset != null
+                          ? ShareLinkBuilder.buildMarketSteamAssetItemLink(
+                              widget.steamAppAsset!)
+                          : '',
+                  current: getCurrentRoutePath(context.router));
+            },
+          ),
+      ],
+    );
+  }
+
+  Widget _buildBaseContent(
+      BuildContext context, AsyncSnapshot<dynamic> snapshot) {
+    if (snapshot.connectionState == ConnectionState.none ||
+        snapshot.connectionState == ConnectionState.waiting) {
+      // return showPlaceholderLoading(
+      //   context: context,
+      // );
+      return SkeletonAccessoryDetail();
+    } else {
+      if (snapshot.hasError) {
+        if (snapshot.error is ErrorCustomInit) {
+          final error = snapshot.error as ErrorCustomInit;
+          if (goodsState404) {
+            if (widget.appAsset != null) {
+              eventBusUtil
+                  .emit(MarketNotExistEvent(appAsset: widget.appAsset!));
+            }
+            return showPlaceholderInvalidGoods(
+                context: context,
+                onTap: () {
+                  context.router.pop();
+                });
+          } else {
+            return showPlaceholderInvalidData(
+                context: context, showText: error.message);
+          }
+        }
+        return showPlaceholderError(
+            context: context,
+            onTap: () {
+              setState(() {
+                _calculation = _initPageData();
+              });
+            });
+      } else {
+        return _buildContent();
+      }
+    }
   }
 
   // 内容
@@ -575,8 +581,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
             },
           ),
           // 屏蔽解析功能
-          if (model.exteriorValue != null && (model.viewStatus == 0 ||
-              model.viewStatus == 1))
+          if (model.exteriorValue != null &&
+              (model.viewStatus == 0 || model.viewStatus == 1))
             Positioned(
               top: 8,
               left: 8,
