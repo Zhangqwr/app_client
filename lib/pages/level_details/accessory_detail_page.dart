@@ -450,9 +450,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                     child: Stack(children: [
                       Center(
                           child: ExtendedImage.network(
-                        model.view2d.toString() +
-                            '?' +
-                            DateTime.now().millisecondsSinceEpoch.toString(),
+                        model.view2d.toString(),
                         fit: BoxFit.contain,
                         mode: ExtendedImageMode.gesture,
                         initGestureConfigHandler: (state) {
@@ -543,6 +541,32 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                             ),
                           ),
                         ),
+                      // 右上角关闭按钮
+                      Positioned(
+                        top: 55.customFit,
+                        right: 36.customFit,
+                        child: GestureDetector(
+                          onTap: () async {
+                            Navigator.pop(context);
+                          },
+                          child: Container(
+                            width: 54.customFit,
+                            height: 54.customFit,
+                            margin: const EdgeInsets.only(top: 0),
+                            decoration: BoxDecoration(
+                              color: AppColors.fromHex('#000000', alpha: 0.5),
+                              borderRadius:
+                              const BorderRadius.all(Radius.circular(4)),
+                            ),
+                            padding: const EdgeInsets.all(8),
+                            child: IconFont(
+                              IconNames.icon_close,
+                              size: 1,
+                              color: '#FFFFFF',
+                            ),
+                          ),
+                        ),
+                      ),
                     ]),
                     type: MaterialType.transparency,
                   ),
