@@ -6,23 +6,28 @@ import 'package:cs2go_app/pages/browser/steam_apikey_update_page.dart';
 import 'package:cs2go_app/pages/browser/steam_cookie_update_page.dart';
 import 'package:cs2go_app/pages/browser/steam_inventory_update_page.dart';
 import 'package:cs2go_app/pages/browser/steam_tradeoffer_update_page.dart';
+import 'package:cs2go_app/routes/auth_route_guard.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 
 const steamRoutes = <AutoRoute>[
   AutoRoute(
     path: RouteName.steamUpdateTradeOffer,
+    guards: [AuthGuard],
     page: SteamTradeOfferUpdatePage,
   ),
   AutoRoute(
     path: RouteName.steamUpdateApiKey,
+    guards: [AuthGuard],
     page: SteamApiKeyUpdatePage,
   ),
   AutoRoute(
     path: RouteName.steamUpdateInventoryPublic,
+    guards: [AuthGuard],
     page: SteamInventoryUpdatePage,
   ),
   AutoRoute(
     path: RouteName.steamUpdateCookie,
+    guards: [AuthGuard],
     page: SteamCookieUpdatePage,
   ),
 ];
