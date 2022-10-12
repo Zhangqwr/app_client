@@ -13,24 +13,26 @@ import 'package:webview_flutter/webview_flutter.dart';
 
 class InvisiblePaySolutionTrueMoneyWebViewPage extends StatefulWidget {
   const InvisiblePaySolutionTrueMoneyWebViewPage(
-    @QueryParam("url") this.url, {
+    @QueryParam("url") this.url,
+    @QueryParam("phone") this.phone, {
     Key? key,
   }) : super(key: key);
 
   final String? url;
+  final String? phone;
 
   @override
   _InvisiblePaySolutionTrueMoneyWebViewPageState createState() =>
       _InvisiblePaySolutionTrueMoneyWebViewPageState();
 }
 
-const List<String> stepOneJSList = [
+List<String> stepOneJSList = [
   "document.getElementsByName(\"email\")[0].value=\"test2@test.com\"",
-  "document.getElementsByName(\"telno\")[0].value=\"1333333334\"",
+  "document.getElementsByName(\"telno\")[0].value=\"\"",
   "document.getElementsByClassName(\"btn-maxwidth\")[0].click()"
 ];
 
-const List<String> stepTwoJSList = [
+List<String> stepTwoJSList = [
   "document.getElementById(\"LiAliPayWeChatPay_Scrollbar\").click()",
   "document.getElementById(\"LiTrueWallet_Scrollbar\").click()",
   "document.getElementById(\"ctl00_main_TxtTrueWalletName\").value=\"csgo\"",
@@ -40,18 +42,21 @@ const List<String> stepTwoJSList = [
 const String stepThreeJS = "document.getElementById(\"otp\").value=\"csgo\"";
 const String stepFourJS = "document.getElementById(\"otp\").value=\"csgo\"";
 const String stepFiveJS = "document.getElementByName(\"otp_ref\").value";
-const String stepSixJS = "href=\"/tmapi/tm/otp\"";
+const String stepSixJS = "/tmapi/tm/otp";
 const String stepSevenJS = "document.getElementById(\"agreement\").click()";
 const String stepEightJS = "document.getElementById(\"submitForm\").click()";
 
 const String errorJS = "Payment Failed";
 
-
 class _InvisiblePaySolutionTrueMoneyWebViewPageState
-    extends State<InvisiblePaySolutionTrueMoneyWebViewPage> {
+    extends State<InvisiblePaySolutionTrueMoneyWebViewPage>
+    with AutomaticKeepAliveClientMixin {
   final Completer<WebViewController> _controller =
       Completer<WebViewController>();
   int _progressValue = 0;
+
+  @override
+  bool get wantKeepAlive => true;
 
   @override
   void initState() {
@@ -59,6 +64,13 @@ class _InvisiblePaySolutionTrueMoneyWebViewPageState
     if (Platform.isAndroid) {
       WebView.platform = SurfaceAndroidWebView();
     }
+    stepOneJSList = [
+      "document.getElementsByName(\"email\")[0].value=\"test@test.com\"",
+      "document.getElementsByName(\"telno\")[0].value=\"" +
+          widget.phone! +
+          "\"",
+      "document.getElementsByClassName(\"btn-maxwidth\")[0].click()"
+    ];
   }
 
   void execJavascript(String js, BuildContext context) async {
@@ -71,7 +83,7 @@ class _InvisiblePaySolutionTrueMoneyWebViewPageState
       }
       var st = ret.toString();
       if (js == stepThreeJS) {
-        /// 最终页面存在定时刷新，需要让其跳转到指定页面
+        /// 输入OTP页面时，需要返回显示输入框，让用户输入otp后再返回webview填入
         controller.loadUrl(Env.envConfig.webBaseUrl);
         Navigator.of(context).pop(st);
       }
@@ -80,6 +92,7 @@ class _InvisiblePaySolutionTrueMoneyWebViewPageState
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return FutureBuilder<WebViewController>(
         future: _controller.future,
         builder: (context, snapshot) {
@@ -150,8 +163,8 @@ class _InvisiblePaySolutionTrueMoneyWebViewPageState
                           for (int i = 0; i < stepTwoJSList.length; i++) {
                             execJavascript(stepTwoJSList[i], context);
                           }
-                        } else if (url
-                            .startsWith(WebViewConstants.paySolutionQRCode)) {
+                        } else if (url.startsWith(
+                            WebViewConstants.paySolutionTrueMoneyOTP)) {
                           execJavascript(stepThreeJS, context);
                         }
                       },

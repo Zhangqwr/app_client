@@ -12,6 +12,7 @@ class AllOrderListModel extends OrderListModel {
     final resp = await BaseNetWork.instance.openapi.getOrderApi().allOrderLog(
           // status: filter.toServerStatus,
           page: pageNum,
+          size: OrderListModel.defaultPageSize,
         );
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();

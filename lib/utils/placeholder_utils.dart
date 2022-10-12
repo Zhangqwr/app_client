@@ -121,6 +121,57 @@ Widget showPlaceholderInvalidData(
   ]);
 }
 
+/*
+展示饰品已售出视图（适用于饰品详情）
+showImg 自定义图片，不传使用默认的
+showText 自定义文字，不传使用默认的
+onTap 加载回调
+*/
+Widget showPlaceholderInvalidGoods(
+    {required BuildContext context,
+    AssetGenImage? showImg,
+    String? showText,
+    GestureTapCallback? onTap}) {
+  return buildCustomWidgetContainer([
+    Image(
+      image: (showImg ?? Assets.images.placeholder.placeholderEmptyDefault)
+          .toImageProvider,
+    ),
+    const SizedBox(
+      height: 10,
+    ),
+    Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: Dimens.screenPadding,
+      ),
+      child: Text(
+        showText ?? S.of(context).goodsHadSellDetailTips,
+        style: const TextStyle(color: AppColors.color333, fontSize: 12),
+      ),
+    ),
+    const SizedBox(
+      height: 10,
+    ),
+    Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        BtnCustomWidget(
+          title: S.of(context).commonBtnTitleBack,
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 40),
+          radius: 6,
+          titleColor: AppColors.colorFFF,
+          titleSize: 15,
+          onPressed: () {
+            if (onTap != null) {
+              onTap();
+            }
+          },
+        ),
+      ],
+    ),
+  ], onTap: onTap);
+}
+
 /// 创建自定义视图的容器
 Widget buildCustomWidgetContainer(List<Widget> children,
     {GestureTapCallback? onTap}) {

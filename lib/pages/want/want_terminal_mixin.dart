@@ -11,8 +11,14 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:openapi/openapi.dart';
 
+/// 终止求购求购相关逻辑
 mixin WantTerminalMixin<T extends StatefulWidget> on State<T> {
-  terminalWant(Wanted item) async {
+  /// 终止求购
+  /// item 求购对象
+  Future<bool> terminalWant(
+    Wanted item, {
+    bool popWhenSuccess = true,
+  }) async {
     final confirm = await presentTerminalWantDialog(
       context,
       total: item.totalNum ?? 0,
@@ -20,7 +26,7 @@ mixin WantTerminalMixin<T extends StatefulWidget> on State<T> {
       money: item.localUnitPrice.toDouble() * item.remainNum!.toInt(),
     );
     if (confirm == null || confirm == false) {
-      return;
+      return false;
     }
     context.showLoading();
     try {
@@ -32,15 +38,19 @@ mixin WantTerminalMixin<T extends StatefulWidget> on State<T> {
       context.hideLoading();
       if (resp.data!.data != true) {
         await presentTerminalWantFailDialog(context);
-        return;
+        return false;
       }
 
       toastInfo(S.of(context).wantHadEndBalanceHadThaw);
       eventBusUtil.emit(WantTerminalEvent());
-      context.router.pop();
+      if (popWhenSuccess) {
+        context.router.pop();
+      }
+      return true;
     } catch (e) {
       context.hideLoading();
       toastInfo(e.asErrorString());
+      return false;
     }
   }
 }

@@ -6,6 +6,9 @@ class BuyChecker implements RequirementItemChecker<DialogPopValue?> {
   bool get isHeavy => false;
 
   @override
+  String get eventTrackerReason => "buy_forbidden";
+
+  @override
   Future<bool> match({Response<dynamic>? response}) async {
     if (response != null) {
       try {
@@ -19,7 +22,12 @@ class BuyChecker implements RequirementItemChecker<DialogPopValue?> {
   }
 
   @override
-  Future<DialogPopValue?> process(BuildContext context) {
+  Future<DialogPopValue?> process(
+      BuildContext context, BusinessTypeEnum? forBusiness) {
+    EventTracker.unifiedReporting("check_fail_reason", {
+      "business": forBusiness.toString(),
+      "reason": this.eventTrackerReason,
+    });
     return presentBuyForbiddenDialog(context);
   }
 }

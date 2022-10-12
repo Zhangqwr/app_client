@@ -21,7 +21,7 @@ class MarketFilterModel with ChangeNotifier {
   /// 没有数据
   bool emptyData = false;
 
-  // 需要特殊处理的key（价格、图案模板、磨损区间）（在解析时，没有子数据，需要自行添加）
+  // 需要特殊处理的key（价格、图案模板、磨损区间、渐变区间）（在解析时，没有子数据，需要自行添加）
   final specialKeys = specialFilterKeys;
 
   // 所有分类列表
@@ -75,6 +75,23 @@ class MarketFilterModel with ChangeNotifier {
 
   double? get maxExterior =>
       double.tryParse(maxExteriorValueEditingController.text);
+
+  // 渐变区间
+  /// 最低渐变值
+  TextEditingController minFadePhaseValueEditingController =
+      TextEditingController();
+  FocusNode minFadePhaseValueFocusNode = FocusNode();
+
+  double? get minFadePhase =>
+      double.tryParse(minFadePhaseValueEditingController.text);
+
+  /// 最高渐变值
+  TextEditingController maxFadePhaseValueEditingController =
+      TextEditingController();
+  FocusNode maxFadePhaseValueFocusNode = FocusNode();
+
+  double? get maxFadePhase =>
+      double.tryParse(maxFadePhaseValueEditingController.text);
 
   /*
    初始化之后，必须手动调用初始化数据方法（异步方法）
@@ -132,7 +149,7 @@ class MarketFilterModel with ChangeNotifier {
       }
     });
 
-    // 添加最低价输入框的焦点监听
+    // 添加最低磨损度输入框的焦点监听
     minExteriorValueFocusNode.addListener(() {
       if (!minExteriorValueFocusNode.hasFocus) {
         final value = minExterior;
@@ -145,7 +162,7 @@ class MarketFilterModel with ChangeNotifier {
       }
     });
 
-    // 添加最高价输入框的焦点监听
+    // 添加最高磨损度输入框的焦点监听
     maxExteriorValueFocusNode.addListener(() {
       if (!maxExteriorValueFocusNode.hasFocus) {
         final value = maxExterior;
@@ -155,6 +172,32 @@ class MarketFilterModel with ChangeNotifier {
           maxExteriorValueEditingController.text = '';
         }
         uploadExteriorConfig();
+      }
+    });
+
+    // 添加最低渐变输入框的焦点监听
+    minFadePhaseValueFocusNode.addListener(() {
+      if (!minFadePhaseValueFocusNode.hasFocus) {
+        final value = minFadePhase;
+        // 价格输入有效
+        if (!(value != null && value >= 0)) {
+          Log.d('输入的最低渐变区间无效');
+          minFadePhaseValueEditingController.text = '';
+        }
+        uploadFadePhaseConfig();
+      }
+    });
+
+    // 添加最高渐变输入框的焦点监听
+    maxFadePhaseValueFocusNode.addListener(() {
+      if (!maxFadePhaseValueFocusNode.hasFocus) {
+        final value = maxFadePhase;
+        // 价格输入有效
+        if (!(value != null && value >= 0)) {
+          Log.d('输入的最高渐变区间无效');
+          maxFadePhaseValueEditingController.text = '';
+        }
+        uploadFadePhaseConfig();
       }
     });
 
@@ -170,6 +213,12 @@ class MarketFilterModel with ChangeNotifier {
    更新图案模板配置
    */
   void uploadPaintSeedConfig() {
+    String name = '';
+    this.tabs.forEach((element) {
+      if (element.key == keyFilterPaintSeed) {
+        name = element.title;
+      }
+    });
     var value = int.tryParse(paintSeedEditingController.text);
 
     clearSelectedSpecialDataByKey(keyFilterPaintSeed);
@@ -181,7 +230,7 @@ class MarketFilterModel with ChangeNotifier {
       }
       Log.d('设置搜索模板$value');
       FilterSelectedItemData model = FilterSelectedItemData(
-          key: keyFilterPaintSeed, title: '图案模板$value', value: '$value');
+          key: keyFilterPaintSeed, title: '$name$value', value: '$value');
       selectedItems.add(FilterSelectedItem(specialData: model));
       paintSeedEditingController.text = '$value';
     }
@@ -224,9 +273,67 @@ class MarketFilterModel with ChangeNotifier {
   }
 
   /*
+   更新渐变区间区间配置
+   */
+  void uploadFadePhaseConfig() {
+    String name = '';
+    this.tabs.forEach((element) {
+      if (element.key == keyFilterFadePhase) {
+        name = element.title;
+      }
+    });
+
+    int? minValue = minFadePhase != null ? minFadePhase!.truncate() : null;
+    int? maxValue = maxFadePhase != null ? maxFadePhase!.truncate() : null;
+
+    // 验证区间有效性
+    if (minValue != null && minValue > 100) {
+      minValue = 100;
+    }
+    if (maxValue != null && maxValue > 100) {
+      maxValue = 100;
+    }
+    String? showTitle;
+    if (minValue != null && maxValue != null) {
+      // 交换区间大小
+      if (minValue > maxValue) {
+        final temp = minValue;
+        minValue = maxValue;
+        maxValue = temp;
+        minFadePhaseValueEditingController.text = '$minValue';
+        maxFadePhaseValueEditingController.text = '$maxValue';
+      }
+      showTitle = '$name$minValue%-$maxValue%';
+    } else if (minValue == null && maxValue != null) {
+      showTitle = '$name≤$maxValue%';
+    } else if (minValue != null && maxValue == null) {
+      showTitle = '$name≥$minValue%';
+    }
+    clearSelectedSpecialDataByKey(keyFilterFadePhase);
+    if (showTitle != null) {
+      Log.d('渐变区间$showTitle');
+      FilterSelectedItemData model = FilterSelectedItemData(
+          key: keyFilterFadePhase,
+          title: showTitle,
+          minValue: minValue != null ? '$minValue' : null,
+          maxValue: maxValue != null ? '$maxValue' : null);
+      selectedItems.add(FilterSelectedItem(specialData: model));
+      minFadePhaseValueEditingController.text = '${minValue ?? ''}';
+      maxFadePhaseValueEditingController.text = '${maxValue ?? ''}';
+    }
+    notifyListeners();
+  }
+
+  /*
    更新磨损区间区间配置
    */
   void uploadExteriorConfig() {
+    String name = '';
+    this.tabs.forEach((element) {
+      if (element.key == keyFilterExterior) {
+        name = element.title;
+      }
+    });
     double? minValue = minExterior;
     double? maxValue = maxExterior;
     // 验证区间有效性
@@ -246,15 +353,15 @@ class MarketFilterModel with ChangeNotifier {
         minExteriorValueEditingController.text = '$minValue';
         maxExteriorValueEditingController.text = '$maxValue';
       }
-      showTitle = '磨损区间$minValue-$maxValue';
+      showTitle = '$name$minValue-$maxValue';
     } else if (minValue == null && maxValue != null) {
-      showTitle = '磨损区间≤$maxValue';
+      showTitle = '$name≤$maxValue';
     } else if (minValue != null && maxValue == null) {
-      showTitle = '磨损区间≥$minValue';
+      showTitle = '$name≥$minValue';
     }
     clearSelectedSpecialDataByKey(keyFilterExterior);
     if (showTitle != null) {
-      Log.d('磨损区间区间$showTitle');
+      Log.d('磨损区间$showTitle');
       FilterSelectedItemData model = FilterSelectedItemData(
           key: keyFilterExterior,
           title: showTitle,
@@ -265,6 +372,20 @@ class MarketFilterModel with ChangeNotifier {
       maxExteriorValueEditingController.text = '${maxValue ?? ''}';
     }
     notifyListeners();
+  }
+
+  /// 清理磨损区间信息
+  void clearExteriorValue() {
+    minExteriorValueEditingController.text = '';
+    maxExteriorValueEditingController.text = '';
+    uploadExteriorConfig();
+  }
+
+  /// 清理渐变区间信息
+  void clearFadePhaseValue() {
+    minFadePhaseValueEditingController.text = '';
+    maxFadePhaseValueEditingController.text = '';
+    uploadFadePhaseConfig();
   }
 
   /*
@@ -345,6 +466,11 @@ class MarketFilterModel with ChangeNotifier {
         else if (key == keyFilterExterior) {
           minExteriorValueEditingController.text = '';
           maxExteriorValueEditingController.text = '';
+        }
+        // 渐变区间
+        else if (key == keyFilterFadePhase) {
+          minFadePhaseValueEditingController.text = '';
+          maxFadePhaseValueEditingController.text = '';
         }
       }
       // 清理对应的Model
@@ -477,6 +603,12 @@ class MarketFilterModel with ChangeNotifier {
                   GoodsFilterSectionClassItem(itemExplicitName);
               item.exteriorValueConfig = true;
               sectionClassList.add(item);
+            } else if (key == keyFilterFadePhase) {
+              // 渐变区间
+              GoodsFilterSectionClassItem item =
+                  GoodsFilterSectionClassItem(itemExplicitName);
+              item.fadePhaseValueConfig = true;
+              sectionClassList.add(item);
             } else if (key == keyFilterPaintSeed) {
               // 图案模板
               GoodsFilterSectionClassItem item =
@@ -487,8 +619,9 @@ class MarketFilterModel with ChangeNotifier {
               // 普通点击选择类型，还需要区分单选/多选、全部按钮、是否可以取消选中等多种逻辑
               // 已包含的进行处理，其他的不处理（需要匹配对应的字段）
               if (allFilterKeys.contains(key)) {
-                // 类型下的分类，默认展开
-                final defaultUnfold = key == keyFilterType;
+                // 默认展开(类型下的分类，款式)
+                final defaultUnfold =
+                    key == keyFilterType || key == keyFilterPhase;
 
                 // 遍历纵向分类
                 final list = itemSectionClass.list?.toList() ?? [];

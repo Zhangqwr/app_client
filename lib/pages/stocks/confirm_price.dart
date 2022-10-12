@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/business_type.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/dialogs/inventory_online_confirm_dialog.dart';
 import 'package:cs2go_app/dialogs/inventory_online_fail_dialog.dart';
@@ -216,7 +217,7 @@ class ConfirmPricePage extends StatelessWidget
       context.hideLoading();
     }
     if (anyChecker != null) {
-      anyChecker.process(context);
+      anyChecker.process(context, BusinessTypeEnum.sell);
       return;
     }
     _presentConfirmDialog(context);
@@ -261,10 +262,15 @@ class ConfirmPricePage extends StatelessWidget
               RequirementItem.shop,
               RequirementItem.steamCookie,
               RequirementItem.steamAllInfo,
+              RequirementItem.steamGuard,
             ]);
             final anyChecker = await checker.check(response: response);
             if (anyChecker != null) {
-              final ret = await anyChecker.process(context);
+              // 上报上架失败原因
+              EventTrackerInventory.confirmPricePageArriveFail(
+                  reason: anyChecker.eventTrackerReason);
+              final ret =
+                  await anyChecker.process(context, BusinessTypeEnum.sell);
               if (anyChecker is SteamCookieChecker && ret is DialogPopValueOk) {
                 context.router.pushNamed(RouteName.steamUpdateCookie);
               }

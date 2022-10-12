@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
+import 'package:cs2go_app/constants/business_type.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/events/hidden_overlay_event.dart';
 import 'package:cs2go_app/events/offline_selling_event.dart';
@@ -209,6 +210,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     _model.filterParameter.orderBy = newValue;
     _model.clearListData();
     _model.refresh();
+    _pocket.removeAll();
     setState(() {});
     _notifyChanged();
   }
@@ -514,21 +516,21 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
   }
 
   _onSellClick(BuildContext context) async {
-    // 点击上架打点
-    EventTrackerInventory.clickInventoryPageArriveBtn(_model.total);
     if (_pocket.isEmpty == true) {
       toastInfo(S.current.selectGoodsToSell);
       return;
     }
+    // 上报点击上架
+    EventTrackerInventory.clickInventoryPageArriveBtn(_model.total);
     final checker = RequirementChecker.only(items: [
       /// 账号封禁
       RequirementItem.account,
 
-      /// 库存公开，api，交易链接
-      RequirementItem.steamAllInfo,
-
       /// 绑定手机号
       RequirementItem.phoneBinding,
+
+      /// 库存公开，api，交易链接
+      RequirementItem.steamAllInfo,
 
       /// 店铺封禁
       RequirementItem.shop,
@@ -543,7 +545,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     final anyChecker = await checker.check();
     context.hideLoading();
     if (anyChecker != null) {
-      final ret = await anyChecker.process(context);
+      final ret = await anyChecker.process(context, BusinessTypeEnum.sell);
 
       /// 店铺离线，可以上架，特殊处理
       if (anyChecker is ShopOfflineChecker) {
@@ -559,6 +561,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     _navigateToConfirmPrice(context);
   }
 
+  /// 跳转到饰品上架页面
   _navigateToConfirmPrice(BuildContext context) async {
     final route = ConfirmPricePageRoute(
         items: _pocket.items,
@@ -577,6 +580,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     _filterModel.getLastedRequestParameters().then((filterParameters) {
       _model.clearListData();
       _model.setFilterParameterWithMap(filterParameterMap: filterParameters);
+      _pocket.removeAll();
     });
   }
 

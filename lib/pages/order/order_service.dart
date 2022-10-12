@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:openapi/openapi.dart';
 
 /// 负责发送报价的一端
@@ -15,7 +16,11 @@ abstract class OrderService {
   static Future<OrderTradeOfferSender> getOrderTradeOfferSender(
       String orderId) async {
     final resp = await BaseNetWork.instance.openapi.getMarketApi().confirmTrade(
-          confirmTrade: ConfirmTrade((b) => b..orderId = orderId),
+          confirmTrade: ConfirmTrade(
+            (b) => b
+              ..orderId = orderId
+              ..web = kIsWeb ? 1 : 0,
+          ),
         );
     if (resp.data?.code != 0) {
       throw resp;

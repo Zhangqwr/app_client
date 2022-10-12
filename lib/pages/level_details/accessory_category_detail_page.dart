@@ -4,11 +4,13 @@ import 'dart:io';
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/accessory_image_ratio.dart';
+import 'package:cs2go_app/constants/business_type.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/events/buy_success_event.dart';
 import 'package:cs2go_app/events/market_not_exist_event.dart';
+import 'package:cs2go_app/events/want_terminal_event.dart';
 import 'package:cs2go_app/events/zero_buy_will_pop.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
@@ -37,6 +39,7 @@ import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/share_link_builder.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_router_observer.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/activity/zero_buy.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
@@ -58,10 +61,15 @@ import 'package:intl/intl.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
-String AccessoryCategoryDetailPageMenuKeySell = "出售";
-String AccessoryCategoryDetailPageMenuKeyWant = "求购";
-String AccessoryCategoryDetailPageMenuKeyHistoricalTrend = "历史走势";
-String AccessoryCategoryDetailPageMenuKeyDealHistory = "成交历史";
+// 出售
+String AccessoryCategoryDetailPageMenuKeySell = "tab-sell";
+// 求购
+String AccessoryCategoryDetailPageMenuKeyWant = "tab-want";
+// 历史走势
+String AccessoryCategoryDetailPageMenuKeyHistoricalTrend =
+    "tab-historical-trend";
+// 历史成交
+String AccessoryCategoryDetailPageMenuKeyDealHistory = "tab-history";
 
 /// 饰品分类详情 - 推荐/商城 点击item后进入
 class AccessoryCategoryDetailPage extends StatefulWidget {
@@ -114,6 +122,7 @@ class _AccessoryCategoryDetailPageState
   // 用于页面数据异步初始化
   late Future<void>? _calculation;
 
+  /// 外观列表
   List<LowPriceOut>? appearanceList;
 
   // 出售列表的Key（用于控制列表是否重建）
@@ -144,12 +153,15 @@ class _AccessoryCategoryDetailPageState
 
   SteamItem? detailItem;
 
-  late String marketHashName;
+  /// 当前页面物品对应的HashName
+  late String _marketHashName;
 
   late CustomTabController _tabController;
 
   // 子类高亮索引
   int childIndex = 0;
+
+  StreamSubscription<WantTerminalEvent>? _terminalWantToBySubscription;
 
   @override
   onPayItemNotFound(MarketNotExistEvent event) {
@@ -186,7 +198,10 @@ class _AccessoryCategoryDetailPageState
   @override
   void initState() {
     super.initState();
-    marketHashName = widget.marketHashName ?? '';
+    _terminalWantToBySubscription = eventBusUtil.on<WantTerminalEvent>((event) {
+      resetData(true);
+    });
+    _marketHashName = widget.marketHashName ?? '';
 
     // 0元购逻辑
     _activityCode = widget.activityCode;
@@ -203,6 +218,7 @@ class _AccessoryCategoryDetailPageState
 
   @override
   void dispose() {
+    _terminalWantToBySubscription?.cancel();
     _tabController.dispose();
     super.dispose();
   }
@@ -233,14 +249,10 @@ class _AccessoryCategoryDetailPageState
   }
 
   void resetData(bool needSetState) {
+    _calculation = _initPageData();
+    _traceByFuture();
     if (needSetState) {
-      setState(() {
-        _calculation = _initPageData();
-        _traceByFuture();
-      });
-    } else {
-      _calculation = _initPageData();
-      _traceByFuture();
+      setState(() {});
     }
   }
 
@@ -300,14 +312,14 @@ class _AccessoryCategoryDetailPageState
         ShareButton(
           provider: () {
             return ShareContent(
-              title: detailItem?.localMarket,
-              url: ShareLinkBuilder.buildMarketCategoryLink(
-                detailItem?.marketHashName ?? "",
-              ),
-            );
+                title: detailItem?.localMarket,
+                url: ShareLinkBuilder.buildMarketCategoryLink(
+                  detailItem?.marketHashName ?? "",
+                ),
+                current: getCurrentRoutePath(context.router));
           },
         ),
-        MoreOptions(marketHashName: marketHashName),
+        MoreOptions(marketHashName: _marketHashName),
       ],
     );
   }
@@ -458,11 +470,11 @@ class _AccessoryCategoryDetailPageState
           if (appearanceList != null)
             ItemAppearance(
               appearanceList: appearanceList!,
-              marketHashName: marketHashName,
+              marketHashName: _marketHashName,
               exterior: detailItem!.exterior.toString(),
               currency: detailItem!.currencyLocal,
               callBack: (String item) {
-                marketHashName = item;
+                _marketHashName = item;
                 resetData(true);
               },
             ),
@@ -544,6 +556,7 @@ class _AccessoryCategoryDetailPageState
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    // 物品名称
                     Text(
                       detailItem!.localMarket ?? '',
                       maxLines: 2,
@@ -555,72 +568,94 @@ class _AccessoryCategoryDetailPageState
                         fontWeight: fontWeightBold,
                       ),
                     ),
-                    // 防止超出
-                    SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: GestureDetector(
-                        child: Row(
-                          children: [
-                            IconFont(
-                              IconNames.icon_steam_1,
-                              size: 12,
-                              color: '#656B70',
-                            ),
-                            Gaps.hGap4,
-                            Text(
-                              S.current.referencePrice,
-                              style: TextStyle(
-                                color: AppColors.grayText,
-                                fontSize: 24.customFit,
-                              ),
-                            ),
-                            GetPriceShowWidget(
-                              price: detailItem?.localSteamPrice,
-                              priceSize: 24,
-                              currency: detailItem!.currencyLocal,
-                              currencySize: 24,
-                            ),
-                            Text(
-                              '（',
-                              style: TextStyle(
-                                  color: AppColors.grayText,
-                                  fontSize: 20.customFit),
-                            ),
-                            GetPriceShowWidget(
-                              color: AppColors.grayText,
-                              price: detailItem?.steamPrice,
-                              priceSize: 20,
-                              currency: detailItem!.currency,
-                              currencySize: 20,
-                              fontWeight: null,
-                            ),
-                            Text(
-                              '）',
-                              style: TextStyle(
-                                  color: AppColors.grayText,
-                                  fontSize: 20.customFit),
-                            ),
-                          ],
-                        ),
-                        onTap: () {
-                          final url =
-                              "https://steamcommunity.com/market/listings/730/${Uri.encodeFull(marketHashName)}";
-                          NavigatorUtils.push(
-                            context,
-                            BrowserPageRoute(
-                              title: S.current.steamMarket,
-                              url: url,
-                            ),
-                          );
-                        },
-                      ),
-                    )
+                    _buildReferencePriceWidget(),
                   ],
                 ),
               ),
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  /// 构建参考价组件
+  Widget _buildReferencePriceWidget() {
+    final widgetsList = [
+      IconFont(
+        IconNames.icon_steam_1,
+        size: 12,
+        color: '#656B70',
+      ),
+      Gaps.hGap4,
+      Text(
+        S.current.referencePrice,
+        style: TextStyle(
+          color: AppColors.grayText,
+          fontSize: 24.customFit,
+        ),
+      ),
+    ];
+
+    // 价格无效
+    bool priceInvalid = true;
+    if (detailItem != null) {
+      final steamPrice = detailItem?.steamPrice ?? 0;
+      if (steamPrice > 0) {
+        priceInvalid = false;
+      }
+    }
+
+    if (priceInvalid) {
+      widgetsList.add(Text(
+        '-',
+        style: TextStyle(color: AppColors.grayText, fontSize: 20.customFit),
+      ));
+    } else {
+      widgetsList.addAll([
+        GetPriceShowWidget(
+          price: detailItem?.localSteamPrice,
+          priceSize: 24,
+          currency: detailItem!.currencyLocal,
+          currencySize: 24,
+        ),
+        Text(
+          '（',
+          style: TextStyle(color: AppColors.grayText, fontSize: 20.customFit),
+        ),
+        GetPriceShowWidget(
+          color: AppColors.grayText,
+          price: detailItem?.steamPrice,
+          priceSize: 20,
+          currency: detailItem!.currency,
+          currencySize: 20,
+          fontWeight: null,
+        ),
+        Text(
+          '）',
+          style: TextStyle(color: AppColors.grayText, fontSize: 20.customFit),
+        )
+      ]);
+    }
+
+    // 防止超出
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: GestureDetector(
+        child: Row(
+          children: widgetsList,
+        ),
+        onTap: () {
+          final url =
+              "https://steamcommunity.com/market/listings/730/${Uri.encodeFull(_marketHashName)}";
+          NavigatorUtils.push(
+            context,
+            BrowserPageRoute(
+              title: S.current.steamMarket,
+              url: url,
+            ),
+          );
+        },
       ),
     );
   }
@@ -694,10 +729,11 @@ class _AccessoryCategoryDetailPageState
               final checker = RequirementChecker.only(items: [
                 RequirementItem.account,
                 RequirementItem.steamTradeLink,
+                RequirementItem.steamGuard,
               ]);
               final processor = await checker.check();
               if (processor != null) {
-                processor.process(context);
+                processor.process(context, BusinessTypeEnum.want);
                 return;
               }
               NavigatorUtils.push(
@@ -721,48 +757,62 @@ class _AccessoryCategoryDetailPageState
       children: [
         AccessorySellingPage(
           key: _sellingListKey,
-          marketHashName: marketHashName,
+          marketHashName: _marketHashName,
           activityCode: _activityCode,
           zeroBuyActivity: _zeroBuyActivity,
           needFilter: detailItem?.isFilter ?? true,
         ),
-        WantToBuy(marketHashName: marketHashName),
-        PriceTrend(marketHashName: marketHashName),
-        TransactionHistory(marketHashName: detailItem!.marketHashName),
+        WantToBuy(marketHashName: _marketHashName),
+        PriceTrend(marketHashName: _marketHashName),
+        TransactionHistory(marketHashName: _marketHashName),
       ],
     );
   }
 
-  Future<void> _initPageData() async {
-    // 物品详情
-    final api = BaseNetWork.instance.openapi.getMarketApi();
-    try {
-      final Response<PackSteamItem> res =
-          await api.marketItemDetail(marketHashName: marketHashName);
-      if (res.statusCode == 200 && res.data!.code == 0) {
-        final data = res.data!.data!;
-        detailItem = data;
-      }
-    } catch (e) {
-      Log.e(e);
+  Future<int> neverEndingFuture(int number) async {
+    await Future.delayed(Duration(seconds: number));
+    if (number == 2) {
+      // throw '抛出错误';
     }
+    return number;
+  }
+
+  Future<void> _initPageData() async {
+    final requestHashName = _marketHashName;
+    final marketApi = BaseNetWork.instance.openapi.getMarketApi();
+    // 物品详情
+    final requestDetail =
+        marketApi.marketItemDetail(marketHashName: requestHashName);
+    // 价格列表
+    final requestLowPrice = marketApi.lowPrice(name: requestHashName);
 
     try {
-      final api = BaseNetWork.instance.openapi.getMarketApi();
-      Response<PackListAppModelsSchemasMarketLowPriceOut> resp =
-          await api.lowPrice(name: marketHashName);
-      if (resp.statusCode == 200 && resp.data!.code == 0) {
-        final data = resp.data!.data!.toList();
-        setState(() {
-          if (data.isNotEmpty) {
-            appearanceList = data;
-          } else {
-            appearanceList = null;
+      final responses = await Future.wait([requestDetail, requestLowPrice]);
+      if (responses.length != 2) {
+        throw '加载出错';
+      } else {
+        final respDetail = responses[0] as Response<PackSteamItem>;
+        final respLowPrice =
+            responses[1] as Response<PackListAppModelsSchemasMarketLowPriceOut>;
+        // 详情解析成功，才进行其他的解析
+        // 解析详情
+        if (respDetail.data!.code == 0) {
+          final data = respDetail.data!.data!;
+          detailItem = data;
+
+          // 解析价格列表
+          if (respLowPrice.data!.code == 0) {
+            final data = respLowPrice.data!.data!.toList();
+            if (data.isNotEmpty) {
+              appearanceList = data;
+            } else {
+              appearanceList = null;
+            }
           }
-        });
+        }
       }
     } catch (e) {
-      Log.e(e);
+      Log.d(e);
     }
   }
 

@@ -6,8 +6,13 @@ class ShareLinkBuilder {
     return "${Env.envConfig.webBaseUrl}/market/spu/page?name=${marketHashName.asUriQuery}";
   }
 
-  static String buildMarketAppAssetLink(String asset) {
-    return "${Env.envConfig.webBaseUrl}/market/sku/page?appAsset=${asset.asUriQuery}";
+  static String buildMarketAppAssetLink(String asset, String? hashName) {
+    String url =
+        "${Env.envConfig.webBaseUrl}/market/sku/page?appAsset=${asset.asUriQuery}";
+    if (hashName != null) {
+      url += "&hashName=${hashName.asUriQuery}";
+    }
+    return url;
   }
 
   static String buildMarketSteamAssetItemLink(String asset) {

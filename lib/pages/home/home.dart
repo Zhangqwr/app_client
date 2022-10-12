@@ -27,6 +27,7 @@ import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/reconnective_mixin.dart';
 import 'package:cs2go_app/utils/todo_list/system_message_manager.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/widget_utils.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
@@ -92,11 +93,15 @@ class _HomePageState extends State<HomePage>
 
   Future<void>? _controllerData;
 
+  /// 是否允许上拉（登录之后才能加载更多）
+  bool get _enablePullUp => defaultUserModel.hasUser;
+
   /// 手动关闭登录引导
   bool manualCloseLoginGuide = false;
 
-  //是否允许上拉
-  bool get _enablePullUp => defaultUserModel.hasUser || manualCloseLoginGuide;
+  /// 显示底部登录引导（没有登录&没有手动关闭）
+  bool get _showBottomLoginGuide =>
+      !defaultUserModel.hasUser && !manualCloseLoginGuide;
 
   @override
   onUserLogin(LoginData user) {
@@ -253,8 +258,9 @@ class _HomePageState extends State<HomePage>
                           child: ListView(
                             controller: _scrollController,
                             padding: EdgeInsets.only(
-                                bottom:
-                                    _enablePullUp ? 0 : bottomGuideLoginHeight),
+                                bottom: _showBottomLoginGuide
+                                    ? bottomGuideLoginHeight
+                                    : 0),
                             children: [
                               Gaps.vGap8,
                               if (smallHornData != null)
@@ -292,7 +298,8 @@ class _HomePageState extends State<HomePage>
                             ],
                           ),
                         ),
-                        if (_enablePullUp == false)
+                        // 展示登录引导
+                        if (_showBottomLoginGuide == true)
                           buildBottomGuideLoginWidget()
                       ],
                     ),
@@ -501,6 +508,9 @@ class HomeRecommendListModel
   @override
   Future<List<MarketListItemModel>> loadData({int pageNum = 1}) async {
     final api = BaseNetWork.instance.openapi.getMarketApi();
+    if (pageNum > 1) {
+      EventTrackerHome.recommendLoadMore(pageNum);
+    }
     final resp = await api.recommendItemV2(page: pageNum, size: pageSize);
     if (resp.data!.code == 0) {
       final result = resp.data!.items.asList();

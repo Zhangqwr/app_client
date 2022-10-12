@@ -12,10 +12,18 @@ class AccessoryAbrasionSticker extends StatefulWidget {
     this.exteriorValue,
     this.stickerJson,
     this.enableWear = true,
+    this.phaseValue,
+    this.phaseColor,
   }) : super(key: key);
 
   // 磨损值
   final num? exteriorValue;
+
+  /// 款式内容
+  final String? phaseValue;
+
+  /// 款式颜色(不带#号：ff0000）
+  final String? phaseColor;
 
   // 印花列表
   final List<SteamInventorySticker>? stickerJson;
@@ -57,6 +65,8 @@ class _AccessoryAbrasionStickerState extends State<AccessoryAbrasionSticker> {
               child: AccessoryAbrasion(
                 value: widget.exteriorValue!.toDouble(),
                 enableText: true,
+                phaseValue: widget.phaseValue,
+                phaseColor: widget.phaseColor,
               )));
     } else {
       if (showSticker) {

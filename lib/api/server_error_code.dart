@@ -3,6 +3,13 @@ abstract class ServerErrorCode {
   static int inventoryNoBuffer = 70002;
 
   /// TODO: 确认以上代码值 👆👆👆
+
+  /// 服务器无法处理
+  static int cannotHandle = 10000;
+
+  /// 服务器出错
+  static int serverError = 10001;
+
   /// 账户封禁
   static int accountForbidden = 20007;
 
@@ -29,6 +36,9 @@ abstract class ServerErrorCode {
 
   /// 注册时间获取失败
   static int steamRegisterTimeUnavailable = 30014;
+
+  /// 没有绑定令牌
+  static int steamHasNoGuard = 30015;
 
   /// 存在太多未支付
   static int paymentNoBuffer = 41005;

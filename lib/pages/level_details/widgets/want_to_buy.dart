@@ -41,7 +41,7 @@ class WantToBuyModel extends ViewStateRefreshListModel<Wanted> {
   }
 }
 
-/// 求购列表子页面
+/// 求购列表(在售页)
 class WantToBuy extends StatefulWidget {
   const WantToBuy({Key? key, required this.marketHashName}) : super(key: key);
 
@@ -205,8 +205,7 @@ class _WantToBuyState extends State<WantToBuy>
         title: S.current.commonBtnTitleSupply,
         titleColor: AppColors.colorFFF,
         onPressed: () async {
-          // _startOfferTransaction(item);
-          sellForWant(item, widget.marketHashName);
+          sellForWant(item);
         },
       );
     } else {
@@ -218,7 +217,11 @@ class _WantToBuyState extends State<WantToBuy>
         titleColor: AppColors.colorFFF,
         backgroundColor: AppColors.alarmRed,
         onPressed: () async {
-          terminalWant(item);
+          /// 终止成功后，父视图会刷新
+          final ret = await terminalWant(item, popWhenSuccess: false);
+          if (ret) {
+            _model.refresh();
+          }
         },
       );
     }

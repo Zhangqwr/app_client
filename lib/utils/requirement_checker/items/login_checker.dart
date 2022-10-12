@@ -7,6 +7,9 @@ class LoginChecker implements RequirementItemChecker<Account?> {
   bool get isHeavy => false;
 
   @override
+  String get eventTrackerReason => "no_login";
+
+  @override
   Future<bool> match({Response<dynamic>? response}) async {
     if (response != null) {
       return response.statusCode != 401;
@@ -15,7 +18,12 @@ class LoginChecker implements RequirementItemChecker<Account?> {
   }
 
   @override
-  Future<Account?> process(BuildContext context) async {
+  Future<Account?> process(
+      BuildContext context, BusinessTypeEnum? forBusiness) async {
+    EventTracker.unifiedReporting("check_fail_reason", {
+      "business": forBusiness.toString(),
+      "reason": this.eventTrackerReason,
+    });
     final route = LoginRoute();
     return context.router.push(route);
   }

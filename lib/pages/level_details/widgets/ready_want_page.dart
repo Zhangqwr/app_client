@@ -25,18 +25,11 @@ typedef ReadyWantPageFinished = Function(List<SteamInventoryWrapper>? items);
 
 /// 求购供应页面
 class ReadyWantPage extends StatefulWidget {
-  const ReadyWantPage(
-      {Key? key,
-      required this.item,
-      required this.marketHashName,
-      this.onFinished})
+  const ReadyWantPage({Key? key, required this.item, this.onFinished})
       : super(key: key);
 
   /// 求购详情
   final Wanted item;
-
-  /// 显示指定饰品
-  final String marketHashName;
 
   final ReadyWantPageFinished? onFinished;
 
@@ -152,7 +145,7 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                       enablePickSummary: false,
                       padding: EdgeInsets.zero,
                       modelBuilder: () => SteamInventoryPickerModel(
-                        filterName: widget.marketHashName,
+                        filterName: widget.item.marketHashName,
                         fixedItemPrice: widget.item.localUnitPrice,
                       )..afterLoadData = (data) {
                           _inventorySubject.value = _inventorySubject.value

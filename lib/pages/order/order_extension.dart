@@ -91,6 +91,8 @@ extension OrderExtension on Order {
         return S.current.applePay;
       case 4:
         return "Prompt Pay";
+      case 8:
+        return "True Money";
       default:
         return S.current.unknownWay;
     }

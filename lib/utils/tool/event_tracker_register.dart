@@ -12,14 +12,6 @@ extension EventTrackerRegister on EventTracker {
     EventTracker.unifiedReporting('register_click_one_key_set', null);
   }
 
-  /// 点击一键设置的结果
-  static registerOneKeySetResult(int result, double time) async {
-    EventTracker.unifiedReporting('register_one_key_set_result', {
-      'register_set_result': result,
-      'load_time_level': formatLoadTimeLevel(time),
-    });
-  }
-
   /// 点击完成设置
   static registerClickFinishSetBtn() async {
     EventTracker.unifiedReporting('register_click_finish_set_btn', null);

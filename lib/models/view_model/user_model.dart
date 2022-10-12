@@ -310,12 +310,18 @@ class UserModel extends ChangeNotifier {
     if (clear != null && clear == true) {
       overallFollowMarketIdsModel.clearListData();
       overallFollowClassIdsModel.clearListData();
+      // 恢复默认店铺 icon
+      await clearStateOfTheStore();
     }
     // 更新
     else {
       if (login()) {
         await overallFollowMarketIdsModel.refresh();
         await overallFollowClassIdsModel.refresh();
+        // 更新店铺状态
+        await loginUpdateStateOfTheStore();
+        // 更新我的 - 各种订单数量
+        await updateAccountStatic();
       } else {
         Log.d('未登录');
       }
@@ -360,6 +366,81 @@ class UserModel extends ChangeNotifier {
       }));
     } catch (_) {}
   }
+
+  // 店铺状态  0 开启  1 关闭
+  AssetGenImage stateOfTheStoreIcon = Assets.images.my.iconMenuShop;
+  loginUpdateStateOfTheStore() async {
+    if (_user == null) {
+      return;
+    }
+    try {
+      final response =
+      await BaseNetWork.instance.openapi.getMeApi().mySeller();
+      final result = response.data!.data!;
+      if (login()) {
+        updateStateOfTheStore(result.state);
+      };
+      notifyListeners();
+    } catch (_) {}
+  }
+
+  updateStateOfTheStore(int? state) async{
+    if (login()) {
+      switch(state){
+        case 0:
+          stateOfTheStoreIcon = Assets.images.my.iconMenuShopSet;
+          break;
+        case 1:
+          stateOfTheStoreIcon = Assets.images.my.iconMenuShopSetOff;
+          break;
+        case 2:
+          stateOfTheStoreIcon = Assets.images.my.iconMenuShopSetOff;
+          break;
+        default:
+          stateOfTheStoreIcon = Assets.images.my.iconMenuShop;
+          break;
+      }
+      notifyListeners();
+    };
+  }
+
+  clearStateOfTheStore() async{
+    stateOfTheStoreIcon = Assets.images.my.iconMenuShop;
+  }
+
+  // 获取用户统计信息
+  OrderStatics? accountStatic;
+  updateAccountStatic() async {
+    if (_user == null) {
+      return;
+    }
+    try {
+      final response =
+      await BaseNetWork.instance.openapi.getMeApi().orderStatics();
+      final result = response.data!.data!;
+      accountStatic = result;
+      notifyListeners();
+    } catch (_) {}
+  }
+
+
+  // steam 状态
+  AssetGenImage get verifyState {
+    if (login()) {
+      // steamInventoryVisibility 3: 公开 其他失败
+      // verifyState   0未验证，1已认证，能交易，2认证失败，不能交易
+      if (_user!.verifyState == 2) {
+        return Assets.images.my.iconMenuSteamSetNottrade;
+      }
+      if (_user!.steamTradeUrl != null && _user!.steamApiKey != null && _user!.steamInventoryVisibility == 3) {
+        return Assets.images.my.iconMenuSteamSet;
+      } else{
+        return Assets.images.my.iconMenuSteamSetWarn;
+      }
+    };
+    return Assets.images.my.iconMenuSteamSet;
+  }
+
 }
 
 /// 关于Steam信息的用户扩展

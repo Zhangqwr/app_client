@@ -12,6 +12,7 @@ import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
+/// 订单列表Item
 class OrderListItem extends StatelessWidget {
   const OrderListItem({Key? key, required this.data}) : super(key: key);
 
@@ -117,10 +118,12 @@ class OrderListItem extends StatelessWidget {
             ),
           ),
 
-          /// 磨损、印花
+          /// 磨损、印花、款式
           AccessoryAbrasionSticker(
             exteriorValue: data.itemSnap?.exteriorValue,
             stickerJson: data.itemSnap?.stickerJson?.toList(),
+            phaseValue: data.itemSnap?.phaseName,
+            phaseColor: data.itemSnap?.phaseColor,
             enableWear: false,
           ),
         ],

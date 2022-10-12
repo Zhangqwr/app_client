@@ -14,7 +14,7 @@ extension EventTrackerHome on EventTracker {
   }
 
   /// 首页精选饰品翻页次数
-  static recommendLoadMore() async {
-    EventTracker.unifiedReporting('recommend_load_more', null);
+  static recommendLoadMore(int page) async {
+    EventTracker.unifiedReporting('recommend_load_more', {'page_num': page});
   }
 }

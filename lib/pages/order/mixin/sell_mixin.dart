@@ -1,7 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/dialogs/failed_require_try_dialog.dart';
+import 'package:cs2go_app/constants/business_type.dart';
 import 'package:cs2go_app/dialogs/want_offer_confirm_dialog.dart';
 import 'package:cs2go_app/dialogs/want_offer_confirm_token_dialog.dart';
 import 'package:cs2go_app/dialogs/want_offer_fail_dialog.dart';
@@ -17,7 +17,6 @@ import 'package:cs2go_app/pages/stocks/model/steam_inventory_wrapper.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
-import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:cs2go_app/widgets/modal_bottom_sheet.dart';
@@ -28,37 +27,52 @@ import 'package:openapi/openapi.dart';
 
 /// 供应 = 出售
 mixin SellMixin<T extends StatefulWidget> on State<T> {
-  sellForWant(Wanted item, String marketHashName) async {
-    /// 购买权限
-    final havePermission = await _checkIfHaveApplyPermission();
-    if (!havePermission) {
+  /// 求购供应
+  /// item 求购对象
+  sellForWant(Wanted wantItem) async {
+    // 上报点击供应
+    EventTrackerSelling.clickMallSellingSupplyBtn();
+
+    /// 检查供应权限
+    final checker = RequirementChecker.only(items: [
+      RequirementItem.login,
+      RequirementItem.account,
+      RequirementItem.offer,
+    ]);
+    final anyChecker = await checker.check();
+    if (anyChecker != null) {
+      anyChecker.process(context, BusinessTypeEnum.sell);
+      // 上报点击供应失败
+      EventTrackerSelling.clickMallSellingSupplyFail(
+          reason: anyChecker.eventTrackerReason);
       return;
     }
 
-    /// 选择库存
-    final inventory = await _choseInventory(item, marketHashName);
+    /// 打开供应库存页选择
+    final selectedInventoryList = await _choseInventoryToWant(wantItem);
 
     /// 取消选择，直接返回
-    if (inventory == null) {
+    if (selectedInventoryList == null) {
       return;
     }
-    if (inventory.isEmpty) {
+    if (selectedInventoryList.isEmpty) {
       toastInfo(S.current.selectSupplyGoods);
       return;
     }
 
     /// 向用户确认
     EventTrackerSelling.supplyPanelConfirm(
-        hashName: item.marketHashName,
-        price: item.localUnitPrice.toDouble(),
-        pieces: item.remainNum ?? 0);
-    final confirmed = await _confirmInventory(inventory);
+        hashName: wantItem.marketHashName,
+        price: wantItem.localUnitPrice.toDouble(),
+        pieces: wantItem.remainNum ?? 0);
+    final confirmed = await _confirmInventory(selectedInventoryList);
     if (!confirmed) {
       return;
     }
 
     /// 服务器确认
-    final orderIds = await _confirmSellToServer(item, inventory);
+    final orderIds =
+        await _confirmSellToServer(wantItem, selectedInventoryList);
     if (orderIds == null) {
       return;
     }
@@ -67,12 +81,12 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
     final success = await sendSellTradeOfferForOrder(orderIds);
     if (success) {
       EventTrackerSelling.supplyGuideTokenConfirm(
-          hashName: item.marketHashName,
-          price: item.localUnitPrice.toDouble(),
-          pieces: item.remainNum ?? 0);
+          hashName: wantItem.marketHashName,
+          price: wantItem.localUnitPrice.toDouble(),
+          pieces: wantItem.remainNum ?? 0);
       presentSteamConfirmTokenDialog(
         context,
-        total: inventory.length,
+        total: selectedInventoryList.length,
         success: orderIds.length,
       );
     }
@@ -85,49 +99,53 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
     /// 开始发送报价流程
     context.showLoading();
 
-    /// 检查是否需要客户端发送。❗️ 供应只支持客户端发送报价
-    // bool needsSendTradeOffer = true;
-    // try {
-    //   needsSendTradeOffer =
-    //       await OrderService.getOrderTradeOfferSender(orderId) ==
-    //           OrderTradeOfferSender.client;
-    // } catch (e) {
-    //   context.hideLoading();
-    //
-    //   /// 处理特殊情况
-    //   if (e is Response<dynamic>) {
-    //     final checker = RequirementChecker.only(
-    //       items: [
-    //         RequirementItem.account,
-    //         RequirementItem.steamTradable,
-    //         RequirementItem.wantNotExist,
-    //       ],
-    //     );
-    //     final anyChecker = await checker.check(response: e);
-    //     if (anyChecker != null) {
-    //       await anyChecker.process(context);
-    //       return false;
-    //     }
-    //   }
-    //
-    //   /// 根据用户选择是否重试
-    //   final retry =
-    //       await presentFailedRequireTryDialog(context, e.asErrorString());
-    //   if (retry == true) {
-    //     /// 重试不在提示是否发送报价
-    //     return sendSellTradeOfferForOrder(orderIds);
-    //   }
-    //
-    //   /// 之前提示了是否重试的弹窗，这里不在提示失败
-    //   return false;
-    // }
-    //
-    // /// 服务器返回不需要客户端发送报价，直接提示成功
-    // if (!needsSendTradeOffer) {
-    //   context.hideLoading();
-    //   // TODO: 无需发送报价的如何提示？
-    //   return true;
-    // }
+    /// 检查是否需要客户端发送
+    bool needsSendTradeOffer = false;
+    try {
+      needsSendTradeOffer =
+          await OrderService.getOrderTradeOfferSender(orderId) ==
+              OrderTradeOfferSender.client;
+    } catch (e) {
+      context.hideLoading();
+
+      /// 处理特殊情况
+      if (e is Response<dynamic>) {
+        final checker = RequirementChecker.only(
+          items: [
+            RequirementItem.account,
+            RequirementItem.steamCookie,
+            RequirementItem.steamTradeAble,
+            RequirementItem.partnerSteamTradeAble,
+            RequirementItem.orderNotExist,
+            RequirementItem.marketNotExist,
+            RequirementItem.steamGuard,
+          ],
+        );
+        final anyChecker = await checker.check(response: e);
+        if (anyChecker != null) {
+          EventTrackerSelling.clickMallSellingSupplyFail(
+              reason: anyChecker.eventTrackerReason);
+          final ret = await anyChecker.process(context, BusinessTypeEnum.sell);
+
+          /// 更新cookie成功后自动再次报价
+          if (anyChecker is SteamCookieChecker && ret is DialogPopValueOk) {
+            context.router
+                .pushNamed<SteamInfoPageResult>(RouteName.steamUpdateCookie);
+          }
+          return false;
+        }
+      }
+
+      await presentWantOfferFailDialog(context, message: e.asErrorString());
+      return false;
+    }
+
+    /// 服务器返回不需要客户端发送报价，直接提示成功
+    if (!needsSendTradeOffer) {
+      context.hideLoading();
+      // TODO: 无需发送报价的如何提示？
+      return true;
+    }
 
     /// 获取发送报价需要的数据
     TradeOfferRequest? tradeOfferRequest;
@@ -136,22 +154,23 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
     } catch (e) {
       context.hideLoading();
       if (e is Response<dynamic>) {
-        final steamError = await e.checkIfHaveSteamError();
-        if (steamError != 0) {
-          return false;
-        }
         final checker = RequirementChecker.only(
           items: [
             RequirementItem.account,
             RequirementItem.buy,
             RequirementItem.steamCookie,
             RequirementItem.tradeOfferBuffer,
-            RequirementItem.steamTradable,
+            RequirementItem.steamTradeAble,
+            RequirementItem.partnerSteamTradeAble,
+            RequirementItem.steamTradeLink,
+            RequirementItem.steamInventoryPublic,
+            RequirementItem.steamRegisterTime,
+            RequirementItem.steamGuard,
           ],
         );
         final anyChecker = await checker.check(response: e);
         if (anyChecker != null) {
-          final ret = await anyChecker.process(context);
+          final ret = await anyChecker.process(context, BusinessTypeEnum.sell);
 
           /// 更新cookie成功后自动再次报价
           if (anyChecker is SteamCookieChecker && ret is DialogPopValueOk) {
@@ -195,7 +214,7 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
 
   /// 向服务器确认供应. 返回成功的订单id以及物品id
   Future<List<String>?> _confirmSellToServer(
-      Wanted item, List<SteamInventoryWrapper> items) async {
+      Wanted wantItem, List<SteamInventoryWrapper> items) async {
     context.showLoading();
     try {
       final offerResp = await BaseNetWork.instance.openapi
@@ -203,27 +222,26 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
           .supplyWanted(
             wantedSupplyParams: WantedSupplyParams(
               (b) => b
-                ..wantedId = item.id
+                ..wantedId = wantItem.id
                 ..appAssets = ListBuilder<String>(items.map((e) => e.appAsset)),
             ),
           );
       context.hideLoading();
       if (offerResp.data!.code != 0) {
-        final steamError = await offerResp.checkIfHaveSteamError();
-        if (steamError != 0) {
-          return null;
-        }
-
         final checker = RequirementChecker.only(items: [
           RequirementItem.account,
           RequirementItem.offer,
           RequirementItem.steamCookie,
           RequirementItem.steamApiKey,
           RequirementItem.wantNotExist,
+          RequirementItem.steamTradeLink,
+          RequirementItem.steamInventoryPublic,
+          RequirementItem.steamRegisterTime,
+          RequirementItem.steamGuard,
         ]);
         final anyChecker = await checker.check(response: offerResp);
         if (anyChecker != null) {
-          final ret = await anyChecker.process(context);
+          final ret = await anyChecker.process(context, BusinessTypeEnum.sell);
           if (anyChecker is WantNotExistChecker) {
             eventBusUtil.emit(WantNotExistEvent());
           }
@@ -239,13 +257,11 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
       return offerResp.data!.data!.orderIds!.toList();
     } catch (e) {
       context.hideLoading();
-
-      /// 根据用户选择是否重试
-      final retry =
-          await presentFailedRequireTryDialog(context, e.asErrorString());
-      if (retry == true) {
-        /// 重试不在提示是否发送报价
-        return _confirmSellToServer(item, items);
+      final checker = WantNotExistChecker();
+      final match = await checker.match(error: e);
+      if (match) {
+        eventBusUtil.emit(WantNotExistEvent());
+        await checker.process(context, BusinessTypeEnum.sell);
       }
       return null;
     }
@@ -257,34 +273,18 @@ mixin SellMixin<T extends StatefulWidget> on State<T> {
     return confirm == true;
   }
 
-  /// 选择库存
-  Future<List<SteamInventoryWrapper>?> _choseInventory(
-      Wanted item, String marketHashName) {
+  /// 打开供应库存页选择
+  Future<List<SteamInventoryWrapper>?> _choseInventoryToWant(Wanted item) {
+    // 上报供应弹窗显示
     EventTrackerSelling.supplyPanelShow();
     return ModalBottomSheet<List<SteamInventoryWrapper>>(
       heightFactor: 0.8,
       builder: (BuildContext sheetContext) => ReadyWantPage(
         item: item,
-        marketHashName: marketHashName,
         onFinished: (items) async {
           ModalBottomSheet.dismiss(sheetContext, items);
         },
       ),
     ).present(context);
-  }
-
-  /// 校验本地购买条件
-  Future<bool> _checkIfHaveApplyPermission() async {
-    final checker = RequirementChecker.only(items: [
-      RequirementItem.login,
-      RequirementItem.account,
-      RequirementItem.offer,
-    ]);
-    final anyChecker = await checker.check();
-    if (anyChecker != null) {
-      anyChecker.process(context);
-      return false;
-    }
-    return true;
   }
 }

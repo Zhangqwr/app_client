@@ -1,12 +1,22 @@
+import 'dart:convert';
+
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/pages/level_details/model/goods_detail_data.dart';
+import 'package:cs2go_app/pages/level_details/model/market_description.dart';
 import 'package:openapi/openapi.dart';
 
 /// 在架的物品详情
 class GoodsDetailDataMarket with GoodsDetailData {
   final Market base;
 
-  GoodsDetailDataMarket(this.base);
+  GoodsDetailDataMarket(this.base) {
+    // 解析描述信息列表
+    try {
+      List<dynamic> filterJsonList =
+          jsonDecode(this.base.descriptions ?? '') as List;
+      this.customDescriptionsList = getMarketDescriptionList(filterJsonList);
+    } catch (e) {}
+  }
 
   @override
   Object get originalData => base;
@@ -35,6 +45,9 @@ class GoodsDetailDataMarket with GoodsDetailData {
 
   @override
   String? get marketHashName => base.marketHashName;
+
+  @override
+  String? get categoryType => base.categoryType;
 
   @override
   String? get name => base.localMarket;
@@ -80,14 +93,29 @@ class GoodsDetailDataMarket with GoodsDetailData {
   String? get userName => base.userName;
 
   @override
-  String? get viewObjUrl => base.viewObjUrl;
+  String? get view2d => base.view2d;
 
   @override
-  String? get viewUrl => base.viewUrl;
+  String? get view2dPositive => base.view2dPositive;
 
   @override
-  String? get viewUvUrl => base.viewUvUrl;
+  String? get view2dOpposite => base.view2dOpposite;
+
+  @override
+  String? get actionLink => base.actionLink;
 
   @override
   bool get isCharacter => base.isCharacter;
+
+  @override
+  List<MarketDescription>? get descriptionsList => customDescriptionsList;
+
+  /// 描述信息列表
+  List<MarketDescription>? customDescriptionsList;
+
+  @override
+  String? get phaseName => base.phaseName;
+
+  @override
+  bool get isNotUserGoods => base.type == 1;
 }

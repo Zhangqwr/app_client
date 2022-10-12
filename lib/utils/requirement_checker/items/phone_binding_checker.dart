@@ -6,6 +6,9 @@ class PhoneBindingChecker implements RequirementItemChecker<bool?> {
   bool get isHeavy => false;
 
   @override
+  String get eventTrackerReason => "phone_not_binding";
+
+  @override
   Future<bool> match({Response<dynamic>? response}) async {
     /// 暂不知服务器状态码
     if (response != null) {
@@ -15,7 +18,12 @@ class PhoneBindingChecker implements RequirementItemChecker<bool?> {
   }
 
   @override
-  Future<bool?> process(BuildContext context) async {
+  Future<bool?> process(
+      BuildContext context, BusinessTypeEnum? forBusiness) async {
+    EventTracker.unifiedReporting("check_fail_reason", {
+      "business": forBusiness.toString(),
+      "reason": this.eventTrackerReason,
+    });
     NavigatorUtils.push(context, BindPhoneInputNumberPageRoute());
     return true;
   }

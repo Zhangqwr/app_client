@@ -11,7 +11,7 @@ class CustomTextFieldDefines {
       const TextInputType.numberWithOptions(decimal: true);
 
   /*
-   键盘类型（带小数点的数字）
+   键盘类型（不带小数点的数字）
    */
   static TextInputType inputTypeNumber = TextInputType.number;
 
