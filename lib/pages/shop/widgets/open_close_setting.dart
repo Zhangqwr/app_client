@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/business_type.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/events/shop_state_change_event.dart';
@@ -16,7 +17,6 @@ import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:cs2go_app/widgets/toast.dart';
-
 // import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -105,14 +105,17 @@ class _OpenCloseSettingState extends State<OpenCloseSetting> {
         final checker = RequirementChecker.only(items: [
           RequirementItem.shop,
           RequirementItem.steamTradeAble,
+          RequirementItem.partnerSteamTradeAble,
           RequirementItem.steamCookie,
+          RequirementItem.steamGuard,
         ])
           ..concat([
             SteamCompositeChecker(),
           ]);
         final anyChecker = await checker.check(response: response);
         if (anyChecker != null) {
-          final ret = await anyChecker.process(context);
+          final ret =
+              await anyChecker.process(context, BusinessTypeEnum.shopSetting);
           if (anyChecker is SteamCookieChecker && ret is DialogPopValueOk) {
             context.router.pushNamed(RouteName.steamUpdateCookie);
           }

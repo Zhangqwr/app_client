@@ -34,4 +34,7 @@ class SellingItemModel implements AccessoryCoverData {
   /// 改名信息
   @override
   String? get nameFlag => base.nameFlag;
+
+  /// 2D 正面图
+  String? get view2dPositive => base.view2dPositive;
 }

@@ -38,8 +38,8 @@ class SpuPageSellingListItem extends StatelessWidget {
       onTap: () {
         turnToSecondaryDetails(
             context: context,
-            isNotUserGoods: model.base.isNotUserGoods,
             appAsset: model.base.appAsset,
+            hashName: model.base.marketHashName,
             steamAppAsset: null,
             fromMarket: true);
       },
@@ -56,6 +56,7 @@ class SpuPageSellingListItem extends StatelessWidget {
                   width: AccessoryImageDimens.w152.customFit,
                   child: AccessoryCover(
                       data: model,
+                      view2dPositive: model.view2dPositive,
                       enabledMarkers: [AccessoryCoverMarker.nameFlag],
                       borderRadius:
                           BorderRadius.all(Radius.circular(4.customFit))),

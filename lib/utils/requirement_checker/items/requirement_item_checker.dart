@@ -15,5 +15,5 @@ abstract class RequirementItemChecker<Result> {
   Future<bool> match({Response<dynamic>? response});
 
   /// 处理过程
-  Future<Result> process(BuildContext context);
+  Future<Result> process(BuildContext context, BusinessTypeEnum? forBusiness);
 }

@@ -22,7 +22,12 @@ class MarketNotExistChecker implements RequirementItemChecker<void> {
   }
 
   @override
-  Future<void> process(BuildContext context) async {
+  Future<void> process(
+      BuildContext context, BusinessTypeEnum? forBusiness) async {
+    EventTracker.unifiedReporting("check_fail_reason", {
+      "business": forBusiness.toString(),
+      "reason": this.eventTrackerReason,
+    });
     toastInfo(S.current.marketItemNotExist);
     return;
   }

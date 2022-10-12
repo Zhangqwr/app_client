@@ -36,14 +36,17 @@ abstract class GoodsDetailData {
   /// 磨损值
   double? get exteriorValue;
 
-  /// 3D-uv环境贴图
-  String? get viewUvUrl;
-
-  /// 3D-obj模型
-  String? get viewObjUrl;
-
   /// 2D-检视图
-  String? get viewUrl;
+  String? get view2d;
+
+  /// 2D-检视图-正面
+  String? get view2dPositive;
+
+  /// 2D-检视图 - 反面
+  String? get view2dOpposite;
+
+  /// 检视链接
+  String? get actionLink;
 
   /// 名称标签
   String? get nameFlag;
@@ -82,4 +85,7 @@ abstract class GoodsDetailData {
 
   /// 款式
   String? get phaseName;
+  
+  /// 是否不是用户上架物品（针对dqf上架的物品）
+  bool get isNotUserGoods;
 }

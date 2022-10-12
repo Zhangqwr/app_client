@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/api/cookie_jar.dart';
+import 'package:cs2go_app/constants/steam_link.dart';
 import 'package:cs2go_app/events/login_process_done_event.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/object.dart';
@@ -46,7 +47,9 @@ class SteamLoginRedirectResolver implements BrowserNavigationResolver {
         }
         try {
           /// 向服务器刷新steam的cookie
-          await SteamCookiesUploader(callback: null).perform();
+          /// 通过服务器接口重定向到Steam进行登录，此处使用Steam官方链接模拟当前加载的链接，用于获取对应Domain下的Cookie上传
+          await SteamCookiesUploader(callback: null)
+              .perform(url: SteamLink.steamBaseDomain);
         } catch (_) {}
         context.hideLoading();
 

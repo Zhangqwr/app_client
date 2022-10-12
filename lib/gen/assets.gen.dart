@@ -77,6 +77,10 @@ class $AssetImagesGen {
   AssetGenImage get trueMoney =>
       const AssetGenImage('asset/images/trueMoney.png');
 
+  /// File path: asset/images/view2dPositive-bg.png
+  AssetGenImage get view2dPositiveBg =>
+      const AssetGenImage('asset/images/view2dPositive-bg.png');
+
   /// File path: asset/images/wallet_header.png
   AssetGenImage get walletHeader =>
       const AssetGenImage('asset/images/wallet_header.png');
@@ -161,13 +165,9 @@ class $AssetImagesFitLanguageGen {
   AssetGenImage get guideProcessSellZh => const AssetGenImage(
       'asset/images/fit_language/guide_process_sell_zh.png');
 
-  /// File path: asset/images/fit_language/home_carefully_recommend_th.png
-  AssetGenImage get homeCarefullyRecommendTh => const AssetGenImage(
-      'asset/images/fit_language/home_carefully_recommend_th.png');
-
-  /// File path: asset/images/fit_language/home_carefully_recommend_zh.png
-  AssetGenImage get homeCarefullyRecommendZh => const AssetGenImage(
-      'asset/images/fit_language/home_carefully_recommend_zh.png');
+  /// File path: asset/images/fit_language/zero_buy_en.webp
+  AssetGenImage get zeroBuyEn =>
+      const AssetGenImage('asset/images/fit_language/zero_buy_en.webp');
 
   /// File path: asset/images/fit_language/zero_buy_th.webp
   AssetGenImage get zeroBuyTh =>

@@ -101,6 +101,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                       turnToSecondaryDetails(
                           context: context,
                           appAsset: null,
+                          hashName: null,
                           steamAppAsset: data.appAsset);
                     },
                     child: AccessoryImage(

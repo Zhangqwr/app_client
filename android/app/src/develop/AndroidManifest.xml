@@ -4,9 +4,10 @@
         <meta-data
             android:name="com.facebook.sdk.ApplicationId"
             android:value="@string/facebook_app_id" />
+        <meta-data android:name="com.facebook.sdk.ClientToken" android:value="@string/facebook_client_token"/>
         <provider
             android:name="com.facebook.FacebookContentProvider"
-            android:authorities="com.facebook.app.FacebookContentProvider1402048020271164"
+            android:authorities="com.facebook.app.FacebookContentProvider487209626658278"
             android:exported="false" />
         <activity
             android:name=".MainActivity">

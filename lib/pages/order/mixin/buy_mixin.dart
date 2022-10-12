@@ -4,7 +4,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/business_type.dart';
 import 'package:cs2go_app/dialogs/dqf_buy_success_dialog.dart';
-import 'package:cs2go_app/dialogs/failed_require_try_dialog.dart';
 import 'package:cs2go_app/dialogs/pay_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/pay_success_dialog.dart';
 import 'package:cs2go_app/dialogs/send_trade_offer_success_dialog.dart';
@@ -213,8 +212,11 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
           items: [
             RequirementItem.account,
             RequirementItem.steamTradeAble,
+            RequirementItem.partnerSteamTradeAble,
             RequirementItem.orderNotExist,
+            RequirementItem.marketNotExist,
             RequirementItem.steamCookie,
+            RequirementItem.steamGuard,
           ],
         );
         final anyChecker = await checker.check(response: e);
@@ -222,7 +224,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
           // 上报购买失败
           EventTrackerBuy.clickMallSellingBuyFail(
               reason: anyChecker.eventTrackerReason);
-          final ret = await anyChecker.process(context);
+          final ret = await anyChecker.process(context, BusinessTypeEnum.buy);
 
           /// 更新cookie成功后自动再次报价
           if (anyChecker is SteamCookieChecker && ret is DialogPopValueOk) {
@@ -233,15 +235,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
         }
       }
 
-      /// 根据用户选择是否重试（重试？）
-      final retry = await presentFailedRequireTryDialog(
-          context, S.current.sendTradeOfferFailedRetryOrNot);
-      if (retry == true) {
-        /// 重试不在提示是否发送报价
-        return sendTradeOfferForOrder(orderId);
-      }
-
-      /// 之前提示了是否重试的弹窗，这里不在提示失败
+      await _promptSendTradeOfferFailed(message: e.asErrorString());
       return false;
     }
 
@@ -265,15 +259,15 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             RequirementItem.steamCookie,
             RequirementItem.tradeOfferBuffer,
             RequirementItem.steamTradeAble,
+            RequirementItem.partnerSteamTradeAble,
             RequirementItem.orderNotExist,
+            RequirementItem.marketNotExist,
+            RequirementItem.steamGuard,
           ],
         );
         final anyChecker = await checker.check(response: e);
         if (anyChecker != null) {
-          // 上报购买失败
-          EventTrackerBuy.clickMallSellingBuyFail(
-              reason: anyChecker.eventTrackerReason);
-          final ret = await anyChecker.process(context);
+          final ret = await anyChecker.process(context, BusinessTypeEnum.buy);
 
           /// 更新cookie成功后自动再次报价
           if (anyChecker is SteamCookieChecker && ret is DialogPopValueOk) {
@@ -465,9 +459,11 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             RequirementItem.tradeOfferBuffer,
             RequirementItem.waitingPayBuffer,
             RequirementItem.steamTradeAble,
+            RequirementItem.partnerSteamTradeAble,
             RequirementItem.steamTradeLink,
             RequirementItem.steamInventoryPublic,
-            RequirementItem.steamRegisterTime
+            RequirementItem.steamRegisterTime,
+            RequirementItem.steamGuard,
           ],
         );
         final anyChecker = await checker.check(response: resp);
@@ -479,7 +475,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
           if (anyChecker is SteamCookieChecker) {
             EventTrackerBuy.buySteamCookieInvalid();
           }
-          final ret = await anyChecker.process(context);
+          final ret = await anyChecker.process(context, BusinessTypeEnum.buy);
           if (anyChecker is MarketNotExistChecker) {
             eventBusUtil.emit(MarketNotExistEvent(appAsset: asset));
           }
@@ -543,7 +539,8 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             RequirementItem.waitingPayBuffer,
             RequirementItem.steamTradeLink,
             RequirementItem.steamInventoryPublic,
-            RequirementItem.steamRegisterTime
+            RequirementItem.steamRegisterTime,
+            RequirementItem.steamGuard,
           ],
         );
         final anyChecker = await checker.check(response: buyResp);
@@ -555,7 +552,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
           if (anyChecker is SteamCookieChecker) {
             EventTrackerBuy.buySteamCookieInvalid();
           }
-          final ret = await anyChecker.process(context);
+          final ret = await anyChecker.process(context, BusinessTypeEnum.buy);
           if (anyChecker is BalanceChecker && ret is DialogPopValueNavigate) {
             PageNameEnum? page =
                 _contextOfReadProvider?.read<EventTrackerContext?>()?.page;
@@ -682,7 +679,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       // 上报购买失败
       EventTrackerBuy.clickMallSellingBuyFail(
           reason: balanceChecker.eventTrackerReason);
-      final ret = await balanceChecker.process(context);
+      final ret = await balanceChecker.process(context, BusinessTypeEnum.buy);
       if (ret is DialogPopValueNavigate) {
         PageNameEnum? page =
             _contextOfReadProvider?.read<EventTrackerContext?>()?.page;
@@ -708,7 +705,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       // 上报购买失败
       EventTrackerBuy.clickMallSellingBuyFail(
           reason: anyChecker.eventTrackerReason);
-      anyChecker.process(context);
+      anyChecker.process(context, BusinessTypeEnum.buy);
       return false;
     }
     return true;

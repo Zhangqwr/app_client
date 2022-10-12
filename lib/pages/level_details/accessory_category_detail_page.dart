@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/accessory_image_ratio.dart';
+import 'package:cs2go_app/constants/business_type.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
@@ -728,10 +729,11 @@ class _AccessoryCategoryDetailPageState
               final checker = RequirementChecker.only(items: [
                 RequirementItem.account,
                 RequirementItem.steamTradeLink,
+                RequirementItem.steamGuard,
               ]);
               final processor = await checker.check();
               if (processor != null) {
-                processor.process(context);
+                processor.process(context, BusinessTypeEnum.want);
                 return;
               }
               NavigatorUtils.push(

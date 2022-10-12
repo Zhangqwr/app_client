@@ -113,6 +113,7 @@ class _TransactionHistoryState extends State<TransactionHistory> {
           turnToSecondaryDetails(
               context: context,
               appAsset: null,
+              hashName: null,
               steamAppAsset: appAsset,
               fromMarket: true);
         } else {

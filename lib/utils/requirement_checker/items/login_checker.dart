@@ -18,7 +18,12 @@ class LoginChecker implements RequirementItemChecker<Account?> {
   }
 
   @override
-  Future<Account?> process(BuildContext context) async {
+  Future<Account?> process(
+      BuildContext context, BusinessTypeEnum? forBusiness) async {
+    EventTracker.unifiedReporting("check_fail_reason", {
+      "business": forBusiness.toString(),
+      "reason": this.eventTrackerReason,
+    });
     final route = LoginRoute();
     return context.router.push(route);
   }

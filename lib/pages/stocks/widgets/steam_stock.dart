@@ -2,6 +2,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/pages/level_details/accessory_detail_page.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_status.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
@@ -236,14 +237,12 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
             /// 名称价格部分
             GestureDetector(
               onTap: () {
-                NavigatorUtils.push(
-                  context,
-                  SecondaryDetailsRoute(
-                    steamAppAsset: data.assetsId,
+                turnToSecondaryDetails(
+                    context: context,
                     fromMarket: true,
                     appAsset: null,
-                  ),
-                );
+                    hashName: null,
+                    steamAppAsset: data.assetsId);
               },
               child: Container(
                 padding: const EdgeInsets.symmetric(

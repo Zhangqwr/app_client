@@ -10,6 +10,10 @@ clean:
 api:
 	flutter pub upgrade openapi
 
+# 通过flutterGen更新本地资源引用
+assets:
+	fluttergen -c pubspec.yaml
+
 # 生成资源
 gen:
 	flutter packages pub run build_runner build
@@ -47,10 +51,17 @@ build_android_ppe:
 develop:
 	flutter clean
 	./scripts/release-ios.sh debug
-	./scripts/upload-pgyer.sh ./build/app/outputs/ipa/app_client.ipa
+	./scripts/upload-pgyer.sh -k 7bd1e321cd608de4d0d0a6f69143a4c6 ./build/app/outputs/ipa/app_client.ipa
 	./scripts/release-android.sh debug
-	./scripts/upload-pgyer.sh ./build/app/outputs/flutter-apk/app-develop-release.apk
+	./scripts/upload-pgyer.sh -k 7bd1e321cd608de4d0d0a6f69143a4c6 ./build/app/outputs/flutter-apk/app-develop-release.apk
 
+develop-ios:
+	./scripts/release-ios.sh debug
+	./scripts/upload-pgyer.sh -k 7bd1e321cd608de4d0d0a6f69143a4c6 ./build/app/outputs/ipa/app_client.ipa
+
+develop-android:
+	./scripts/release-android.sh debug
+	./scripts/upload-pgyer.sh -k 7bd1e321cd608de4d0d0a6f69143a4c6 ./build/app/outputs/flutter-apk/app-develop-release.apk
 # 发布 预上线环境 测试包
 staging:
 	flutter clean
@@ -61,6 +72,6 @@ staging:
 release:
 	flutter clean
 	./scripts/release-ios.sh release
-	./scripts/upload-pgyer.sh ./build/app/outputs/ipa/app_client.ipa
+	./scripts/upload-pgyer.sh -k 7bd1e321cd608de4d0d0a6f69143a4c6 ./build/app/outputs/ipa/app_client.ipa
 	./scripts/release-android.sh release
-	./scripts/upload-pgyer.sh ./build/app/outputs/flutter-apk/app-production-release.apk
+	./scripts/upload-pgyer.sh -k 7bd1e321cd608de4d0d0a6f69143a4c6 ./build/app/outputs/flutter-apk/app-production-release.apk

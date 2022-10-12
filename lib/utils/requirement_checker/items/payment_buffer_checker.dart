@@ -3,7 +3,12 @@ part of requirement_checker;
 /// 等待支付数量校验
 class PaymentBufferChecker implements RequirementItemChecker<DialogPopValue?> {
   @override
-  Future<DialogPopValue?> process(BuildContext context) {
+  Future<DialogPopValue?> process(
+      BuildContext context, BusinessTypeEnum? forBusiness) {
+    EventTracker.unifiedReporting("check_fail_reason", {
+      "business": forBusiness.toString(),
+      "reason": this.eventTrackerReason,
+    });
     return presentTooMuchWaitingPayDialog(context);
   }
 

@@ -21,7 +21,12 @@ class SteamApiKeyChecker implements RequirementItemChecker<DialogPopValue?> {
   }
 
   @override
-  Future<DialogPopValue?> process(BuildContext context) {
+  Future<DialogPopValue?> process(
+      BuildContext context, BusinessTypeEnum? forBusiness) {
+    EventTracker.unifiedReporting("check_fail_reason", {
+      "business": forBusiness.toString(),
+      "reason": this.eventTrackerReason,
+    });
     return presentSteamApiKeyInvalidDialog(context);
   }
 }

@@ -1,3 +1,4 @@
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 
 /// 钱相关打点
@@ -23,8 +24,11 @@ extension EventTrackerWallet on EventTracker {
   }
 
   /// 充值成功
-  static rechargeSuccess() async {
-    EventTracker.unifiedReporting('wallet_recharge_success', null);
+  /// price 充值金额
+  static rechargeSuccess(double price) async {
+    String currency = defaultUserModel.currency();
+    EventTracker.unifiedReporting(
+        "wallet_recharge_success", {"price": price, "currency": currency});
   }
 
   /// 充值失败

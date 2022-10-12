@@ -11,7 +11,12 @@ class ShopSellingBufferChecker implements RequirementItemChecker<bool?> {
   int? selling;
 
   @override
-  Future<bool?> process(BuildContext context) async {
+  Future<bool?> process(
+      BuildContext context, BusinessTypeEnum? forBusiness) async {
+    EventTracker.unifiedReporting("check_fail_reason", {
+      "business": forBusiness.toString(),
+      "reason": this.eventTrackerReason,
+    });
     toastInfo(
         '${S.current.sellCountLimited}（${ConfigStore.instance.maxOnSell} ${S.current.piece}）${S.current.currentSelling} ${selling ?? 0} ${S.current.piece}');
     return null;
