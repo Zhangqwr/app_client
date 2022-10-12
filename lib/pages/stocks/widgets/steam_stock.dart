@@ -2,9 +2,11 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/pages/level_details/accessory_detail_page.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_status.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
@@ -38,6 +40,9 @@ abstract class SteamStockData {
 
   /// 用于查看详情的id
   String? get assetsId;
+
+  /// 款式
+  String? get phaseName;
 
   List<SteamInventorySticker> get stickers;
 }
@@ -140,23 +145,52 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
                   bottomSafeArea: data.abrasion > 0 ? 20 : 0,
                 ),
 
-                /// 磨损
-                if (data.abrasion > 0)
-                  Positioned(
-                    left: 0,
-                    right: 0,
-                    bottom: 0,
-                    child: AccessoryAbrasion(
-                      value: data.abrasion,
-                      enableText: true,
-                      textPadding:
-                          const EdgeInsets.only(left: 4, right: 4, top: 4),
-                      backgroundColor: Colors.black.withOpacity(0.5),
-                      textColor: Colors.white,
-                      arrowColor: '#FFFFFF',
-                      textFontSize: 6,
-                    ),
+                /// 磨损+款式
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  child: Column(
+                    children: [
+                      /// 款式
+                      if (data.phaseName != null && data.phaseName!.isNotEmpty)
+                        Row(
+                          children: [
+                            Padding(
+                              padding: EdgeInsets.all(3),
+                              child: Container(
+                                decoration: BoxDecoration(
+                                    color: Colors.black.withOpacity(0.55),
+                                    borderRadius:
+                                        BorderRadius.all(Radius.circular(1))),
+                                padding: EdgeInsets.symmetric(
+                                    vertical: 1.5, horizontal: 6),
+                                child: Text(
+                                  data.phaseName ?? '',
+                                  style: TextStyle(
+                                      color: AppColors.colorFFF,
+                                      fontSize: 16.customFit),
+                                ),
+                              ),
+                            )
+                          ],
+                        ),
+
+                      /// 磨损
+                      if (data.abrasion > 0)
+                        AccessoryAbrasion(
+                          value: data.abrasion,
+                          enableText: true,
+                          textPadding:
+                              const EdgeInsets.only(left: 4, right: 4, top: 4),
+                          backgroundColor: Colors.black.withOpacity(0.5),
+                          textColor: Colors.white,
+                          arrowColor: '#FFFFFF',
+                          textFontSize: 6,
+                        )
+                    ],
                   ),
+                ),
 
                 /// 印花
                 if (data.stickers.isNotEmpty)
@@ -189,7 +223,7 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
                     ),
                   ),
                   Positioned(
-                    bottom: data.abrasion > 0 ? Dimens.gap24 : Dimens.gap12,
+                    bottom: data.abrasion > 0 ? Dimens.gap24 : Dimens.gap8,
                     right: Dimens.gap8,
                     child: IconFont(
                       IconNames.icon_select,
@@ -203,18 +237,15 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
             /// 名称价格部分
             GestureDetector(
               onTap: () {
-                NavigatorUtils.push(
-                  context,
-                  SecondaryDetailsRoute(
-                    steamAppAsset: data.assetsId,
+                turnToSecondaryDetails(
+                    context: context,
                     fromMarket: true,
                     appAsset: null,
-                  ),
-                );
+                    hashName: null,
+                    steamAppAsset: data.assetsId);
               },
               child: Container(
                 padding: const EdgeInsets.symmetric(
-                  // horizontal: Dimens.gap8,
                   vertical: Dimens.gap6,
                 ),
                 child: Column(
@@ -223,7 +254,6 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
                     buildNameText(
                         text: data.name ?? "", opacity: usable ? 1.0 : 0.5),
                     SizedBox(
-                      height: 20,
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [

@@ -83,6 +83,7 @@ class RouteName {
   static const String promptPay = '/my/wallet/promptPay';
   static const String payResult = '/my/wallet/payResult';
   static const String addBankCard = '/my/wallet/addBankCard';
+  static const String trueMoney = '/my/wallet/trueMoney';
 
   /// 我的关注页面
   static const String collectionPage = '/my/follow';
@@ -136,6 +137,7 @@ class RouteName {
   /// 帮助中心
   // static const String helpCenter = '/help';
   // static const String helpDetail = '/help/detail';
+  // 充值记录
   static const String chargeLog = "/my/wallet/charge";
   static const String flowLog = "/my/wallet/flow";
   static const String withdrawLog = "/wallet/withdraw/log";
@@ -147,7 +149,7 @@ class RouteName {
   static const String loginByPassword = '/loginByPassword';
 
   /// 浏览器页面。url参数需要编码
-  static const String browser = '/browser/:url';
+  static const String browser = '/browser';
 
   /// 测试浏览器页面。url参数需要编码
   static const String browserTester = '/browser/test';

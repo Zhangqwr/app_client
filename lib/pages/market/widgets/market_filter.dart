@@ -286,6 +286,12 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
               child: _sideExteriorValuePriceItem(actions),
             ));
           }
+          // 渐变区间组件
+          else if (sectionItem.fadePhaseValueConfig == true) {
+            tiles.add(SliverToBoxAdapter(
+              child: _sideFadePhaseValuePriceItem(actions),
+            ));
+          }
           // 图案模板组件
           else if (sectionItem.paintSpeedConfig == true) {
             tiles.add(SliverToBoxAdapter(
@@ -502,7 +508,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                   max: '999999.00',
                   keepEmptyValue: true,
                   focusNode: widget.filterModel.minFocusNode,
-                  keyboardType: CustomTextFieldDefines.inputTypeDecimals,
+                  keyboardTypeCustom: CustomTextFieldDefines.inputTypeDecimals,
                   inputFormatters:
                       CustomTextFieldDefines.inputFormatterIntegerAndDecimals,
                 )),
@@ -522,7 +528,61 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                   max: '999999.00',
                   keepEmptyValue: true,
                   focusNode: widget.filterModel.maxFocusNode,
-                  keyboardType: CustomTextFieldDefines.inputTypeDecimals,
+                  keyboardTypeCustom: CustomTextFieldDefines.inputTypeDecimals,
+                  inputFormatters:
+                      CustomTextFieldDefines.inputFormatterIntegerAndDecimals,
+                )),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// 渐变区间
+  Widget _sideFadePhaseValuePriceItem(List<KeyboardActionsItem> actions) {
+    actions.add(KeyboardActionsItem(
+        focusNode: widget.filterModel.minFadePhaseValueFocusNode));
+    actions.add(KeyboardActionsItem(
+        focusNode: widget.filterModel.maxFadePhaseValueFocusNode));
+    return Container(
+      padding: EdgeInsets.fromLTRB(
+          contentPadding.left, 10, contentPadding.right, 10),
+      alignment: Alignment.centerRight,
+      child: Center(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: <Widget>[
+            Expanded(
+                flex: 1,
+                child: _sideTextItem(
+                  widget.filterModel.minFadePhaseValueEditingController,
+                  "0",
+                  min: '0',
+                  max: '100',
+                  keepEmptyValue: true,
+                  focusNode: widget.filterModel.minFadePhaseValueFocusNode,
+                  keyboardTypeCustom: CustomTextFieldDefines.inputTypeNumber,
+                  inputFormatters:
+                      CustomTextFieldDefines.inputFormatterIntegerAndDecimals,
+                )),
+            Gaps.hGap10,
+            Container(
+              height: 1,
+              width: 10,
+              color: AppColors.fromHex('#D8D8D8'),
+            ),
+            Gaps.hGap10,
+            Expanded(
+                flex: 1,
+                child: _sideTextItem(
+                  widget.filterModel.maxFadePhaseValueEditingController,
+                  "100",
+                  min: '0',
+                  max: '100',
+                  keepEmptyValue: true,
+                  focusNode: widget.filterModel.maxFadePhaseValueFocusNode,
+                  keyboardTypeCustom: CustomTextFieldDefines.inputTypeNumber,
                   inputFormatters:
                       CustomTextFieldDefines.inputFormatterIntegerAndDecimals,
                 )),
@@ -556,7 +616,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                   max: '1.0',
                   keepEmptyValue: true,
                   focusNode: widget.filterModel.minExteriorValueFocusNode,
-                  keyboardType: CustomTextFieldDefines.inputTypeDecimals,
+                  keyboardTypeCustom: CustomTextFieldDefines.inputTypeDecimals,
                   inputFormatters:
                       CustomTextFieldDefines.inputFormatterIntegerAndDecimals,
                 )),
@@ -576,7 +636,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                   max: '1.0',
                   keepEmptyValue: true,
                   focusNode: widget.filterModel.maxExteriorValueFocusNode,
-                  keyboardType: CustomTextFieldDefines.inputTypeDecimals,
+                  keyboardTypeCustom: CustomTextFieldDefines.inputTypeDecimals,
                   inputFormatters:
                       CustomTextFieldDefines.inputFormatterIntegerAndDecimals,
                 )),
@@ -608,7 +668,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                     max: '1000',
                     keepEmptyValue: true,
                     focusNode: widget.filterModel.paintSeedFocusNode,
-                    keyboardType: CustomTextFieldDefines.inputTypeNumber)),
+                    keyboardTypeCustom:
+                        CustomTextFieldDefines.inputTypeNumber)),
           ],
         ),
       ),
@@ -621,7 +682,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
       required String max,
       required bool keepEmptyValue,
       FocusNode? focusNode,
-      TextInputType? keyboardType,
+      TextInputType? keyboardTypeCustom,
       List<TextInputFormatter>? inputFormatters}) {
     return Container(
       alignment: Alignment.center,
@@ -647,7 +708,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
             controller: textEditingController,
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 12),
-            keyboardType: keyboardType,
+            keyboardType: keyboardTypeCustom,
             inputFormatters: inputFormatters,
             maxLength: 8,
             decoration: InputDecoration(

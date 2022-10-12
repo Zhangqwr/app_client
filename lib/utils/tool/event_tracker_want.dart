@@ -51,6 +51,21 @@ extension EventTrackerWant on EventTracker {
     });
   }
 
+  /// 求购发起成功
+  static wantLaunchSuccess() {
+    EventTracker.unifiedReporting('want_launch_success', {});
+  }
+
+  /// 求购发起失败
+  /// reason 失败原因
+  static wantLaunchFail({String? reason}) {
+    if (reason != null && reason.isNotEmpty) {
+      EventTracker.unifiedReporting('want_launch_fail', {
+        'check_fail_reason': reason,
+      });
+    }
+  }
+
   /// 根据求购数量格式化求购数量区间
   /// 具体求购数量
   static String formatPiecesLevel(int pieces) {

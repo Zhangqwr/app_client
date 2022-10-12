@@ -4,7 +4,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/business_type.dart';
 import 'package:cs2go_app/dialogs/dqf_buy_success_dialog.dart';
-import 'package:cs2go_app/dialogs/failed_require_try_dialog.dart';
 import 'package:cs2go_app/dialogs/pay_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/pay_success_dialog.dart';
 import 'package:cs2go_app/dialogs/send_trade_offer_success_dialog.dart';
@@ -12,7 +11,9 @@ import 'package:cs2go_app/events/buy_success_event.dart';
 import 'package:cs2go_app/events/market_not_exist_event.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/object.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/browser/invisible_paysolution_webview_page.dart';
 import 'package:cs2go_app/pages/browser/steam_info_page_result.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
@@ -21,8 +22,8 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
+import 'package:cs2go_app/utils/payment_channel.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
-import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_context.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
@@ -48,31 +49,38 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
   }
 
   /// 购买DQF物品
-  buyDQFMarket(
-      {required String marketHashName,
+  /// fromPage 调起页面路由路径
+  /// marketHashName 物品对应的HashName
+  /// asset 购买物品对应的标识
+  /// price 购买物品对应的价格
+  /// currency 购买物品对应的价格的货币
+  /// activityCode 活动代码（例如：0元购）
+  Future<bool> buyDQFMarket(
+      {required PageNameEnum fromPage,
+      required String marketHashName,
       required String asset,
       required double price,
       required String currency,
       String? activityCode}) async {
-    /// 购买权限
+    /// 验证购买权限
     final haveBuyPermission = await _checkIfHaveBuyPermission();
     if (!haveBuyPermission) {
-      return;
+      return false;
     }
 
-    /// 支付方式
+    /// 选择支付方式
     final payArgs = await _choosePayment(
-        amount: price.toString(), businessType: BusinessTypeEnum.buyDqf);
+        fromPage: fromPage,
+        amount: price.toString(),
+        businessType: BusinessTypeEnum.buyDqf);
     if (payArgs == null) {
-      return;
+      return false;
     }
 
     /// 若为余额支付，检查余额是否充足
-    if (payArgs.function == "callBalancePay") {
-      final balanceEnough = await _checkIfBalanceEnough(payArgs, price);
-      if (!balanceEnough) {
-        return;
-      }
+    final balanceEnough = await _checkIfBalanceEnough(payArgs, price);
+    if (!balanceEnough) {
+      return false;
     }
 
     /// 创建订单
@@ -83,10 +91,10 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
         paymentChannelId: payArgs.channelId,
         activityCode: activityCode);
     if (orderId == null) {
-      return;
+      return false;
     }
 
-    final paySuccess = await payOrder(payArgs.function, orderId);
+    final paySuccess = await payOrder(payArgs, orderId, price.toString());
     if (paySuccess) {
       String orderIdStr = orderId;
       if (orderId.startsWith("https://pay.sn/cs2go/")) {
@@ -104,33 +112,38 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       ));
       await presentDQFBuySuccessDialog(context);
     }
+    return true;
   }
 
   /// 购买一个商城物品
+  /// fromPage 调起页面路由路径
+  /// asset 购买物品对应的标识
+  /// price 购买物品对应的价格
+  /// currency 购买物品对应的价格的货币
   Future<bool> buyMarket(
-      {required String asset,
+      {required PageNameEnum fromPage,
+      required String asset,
       required double price,
       required String currency}) async {
-    /// 购买权限
+    /// 校验本地购买权限
     final haveBuyPermission = await _checkIfHaveBuyPermission();
-
     if (!haveBuyPermission) {
       return false;
     }
 
-    /// 支付方式
+    /// 选择支付方式
     final payArgs = await _choosePayment(
-        amount: price.toString(), businessType: BusinessTypeEnum.buy);
+        fromPage: fromPage,
+        amount: price.toString(),
+        businessType: BusinessTypeEnum.buy);
     if (payArgs == null) {
       return false;
     }
 
     /// 若为余额支付，检查余额是否充足
-    if (payArgs.function == "callBalancePay") {
-      final balanceEnough = await _checkIfBalanceEnough(payArgs, price);
-      if (!balanceEnough) {
-        return false;
-      }
+    final balanceEnough = await _checkIfBalanceEnough(payArgs, price);
+    if (!balanceEnough) {
+      return false;
     }
 
     /// 创建购买订单 * 此处如果是三方支付，返回的不是orderId，是请求支付二维码的url
@@ -141,7 +154,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     }
 
     /// 支付
-    final paySuccess = await payOrder(payArgs.function, orderIdOrUrl);
+    final paySuccess = await payOrder(payArgs, orderIdOrUrl, price.toString());
     if (paySuccess == false) {
       return false;
     }
@@ -198,25 +211,31 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
         final checker = RequirementChecker.only(
           items: [
             RequirementItem.account,
-            RequirementItem.steamTradable,
+            RequirementItem.steamTradeAble,
+            RequirementItem.partnerSteamTradeAble,
+            RequirementItem.orderNotExist,
+            RequirementItem.marketNotExist,
+            RequirementItem.steamCookie,
+            RequirementItem.steamGuard,
           ],
         );
         final anyChecker = await checker.check(response: e);
         if (anyChecker != null) {
-          await anyChecker.process(context);
+          // 上报购买失败
+          EventTrackerBuy.clickMallSellingBuyFail(
+              reason: anyChecker.eventTrackerReason);
+          final ret = await anyChecker.process(context, BusinessTypeEnum.buy);
+
+          /// 更新cookie成功后自动再次报价
+          if (anyChecker is SteamCookieChecker && ret is DialogPopValueOk) {
+            context.router
+                .pushNamed<SteamInfoPageResult>(RouteName.steamUpdateCookie);
+          }
           return false;
         }
       }
 
-      /// 根据用户选择是否重试（重试？）
-      final retry = await presentFailedRequireTryDialog(
-          context, S.current.sendTradeOfferFailedRetryOrNot);
-      if (retry == true) {
-        /// 重试不在提示是否发送报价
-        return sendTradeOfferForOrder(orderId);
-      }
-
-      /// 之前提示了是否重试的弹窗，这里不在提示失败
+      await _promptSendTradeOfferFailed(message: e.asErrorString());
       return false;
     }
 
@@ -239,12 +258,16 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             RequirementItem.buy,
             RequirementItem.steamCookie,
             RequirementItem.tradeOfferBuffer,
-            RequirementItem.steamTradable,
+            RequirementItem.steamTradeAble,
+            RequirementItem.partnerSteamTradeAble,
+            RequirementItem.orderNotExist,
+            RequirementItem.marketNotExist,
+            RequirementItem.steamGuard,
           ],
         );
         final anyChecker = await checker.check(response: e);
         if (anyChecker != null) {
-          final ret = await anyChecker.process(context);
+          final ret = await anyChecker.process(context, BusinessTypeEnum.buy);
 
           /// 更新cookie成功后自动再次报价
           if (anyChecker is SteamCookieChecker && ret is DialogPopValueOk) {
@@ -282,8 +305,9 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
   }
 
   /// 支付订单。错误情况已处理
-  Future<bool> payOrder(String payType, String orderIdOrUrl) async {
-    switch (payType) {
+  Future<bool> payOrder(
+      PayArgs payArg, String orderIdOrUrl, String price) async {
+    switch (payArg.function) {
       case "callBalancePay":
 
         /// 余额支付的，后台在购买接口会直接扣费，不在进行处理
@@ -294,6 +318,42 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
         return false;
       case "callWechatPay":
         return false;
+      case "callServerPaySolution":
+        context.showLoading();
+
+        /// 获取支付二维码
+        String? qr;
+        try {
+          final resp = await BaseNetWork.instance.openapi
+              .getPaymentChannelApi()
+              .promptPayQR(
+                  amount: price,
+                  channelId: payArg.channelId,
+                  url: orderIdOrUrl);
+
+          context.hideLoading();
+          if (resp.data?.code != 0) {
+            toastInfo(resp.data?.msg ?? S.current.unknownError);
+            return false;
+          }
+          qr = resp.data?.data?.qr;
+        } catch (e) {
+          context.hideLoading();
+          toastInfo(e.asErrorString());
+        }
+        if (qr == null) {
+          return false;
+        }
+
+        final payRet = await NavigatorUtils.push(
+            context,
+            PromptPayPageRoute(
+              qrcode: qr,
+              url: orderIdOrUrl,
+              currency: defaultUserModel.currency(),
+              businessType: BusinessTypeEnum.buy.typeCode,
+            ));
+        return payRet != null && (payRet as String).isNotEmpty;
       case "callPaySolution":
         context.showLoading();
         String? qrcode = await NavigatorUtils.pushTransparentPage<String>(
@@ -319,7 +379,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             PromptPayPageRoute(
               qrcode: qrcode,
               url: orderIdOrUrl,
-              currency: "thb",
+              currency: defaultUserModel.currency(),
               businessType: BusinessTypeEnum.buy.typeCode,
             ));
         final success = payRet != null && (payRet as String).isNotEmpty;
@@ -386,11 +446,6 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       context.hideLoading();
 
       if (resp.data!.code != 0) {
-        final steamError = await resp.checkIfHaveSteamError();
-        if (steamError != 0) {
-          return null;
-        }
-
         /// 校验特殊错误类型
         final checker = RequirementChecker.only(
           items: [
@@ -403,12 +458,24 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             RequirementItem.orderCountBuffer,
             RequirementItem.tradeOfferBuffer,
             RequirementItem.waitingPayBuffer,
-            RequirementItem.steamTradable,
+            RequirementItem.steamTradeAble,
+            RequirementItem.partnerSteamTradeAble,
+            RequirementItem.steamTradeLink,
+            RequirementItem.steamInventoryPublic,
+            RequirementItem.steamRegisterTime,
+            RequirementItem.steamGuard,
           ],
         );
         final anyChecker = await checker.check(response: resp);
         if (anyChecker != null) {
-          final ret = await anyChecker.process(context);
+          // 上报购买失败
+          EventTrackerBuy.clickMallSellingBuyFail(
+              reason: anyChecker.eventTrackerReason);
+          // 上报Cookie失效，可能存在重复，考虑删除
+          if (anyChecker is SteamCookieChecker) {
+            EventTrackerBuy.buySteamCookieInvalid();
+          }
+          final ret = await anyChecker.process(context, BusinessTypeEnum.buy);
           if (anyChecker is MarketNotExistChecker) {
             eventBusUtil.emit(MarketNotExistEvent(appAsset: asset));
           }
@@ -437,7 +504,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     }
   }
 
-  /// 创建订单。返回order id
+  /// 创建dqf订单。返回order id
   Future<String?> _createDQFOrder(
       {required String marketHashName,
       required String asset,
@@ -458,11 +525,6 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       context.hideLoading();
 
       if (buyResp.data!.code != 0) {
-        final steamError = await buyResp.checkIfHaveSteamError();
-        if (steamError != 0) {
-          return null;
-        }
-
         /// 校验特殊错误类型
         final checker = RequirementChecker.only(
           items: [
@@ -475,11 +537,22 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             RequirementItem.orderCountBuffer,
             RequirementItem.tradeOfferBuffer,
             RequirementItem.waitingPayBuffer,
+            RequirementItem.steamTradeLink,
+            RequirementItem.steamInventoryPublic,
+            RequirementItem.steamRegisterTime,
+            RequirementItem.steamGuard,
           ],
         );
         final anyChecker = await checker.check(response: buyResp);
         if (anyChecker != null) {
-          final ret = await anyChecker.process(context);
+          // 上报购买失败
+          EventTrackerBuy.clickMallSellingBuyFail(
+              reason: anyChecker.eventTrackerReason);
+          // 上报Cookie失效，可能存在重复，考虑删除
+          if (anyChecker is SteamCookieChecker) {
+            EventTrackerBuy.buySteamCookieInvalid();
+          }
+          final ret = await anyChecker.process(context, BusinessTypeEnum.buy);
           if (anyChecker is BalanceChecker && ret is DialogPopValueNavigate) {
             PageNameEnum? page =
                 _contextOfReadProvider?.read<EventTrackerContext?>()?.page;
@@ -533,35 +606,17 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     }
   }
 
-  /// 检查余额是否充足
-  Future<bool> _checkIfBalanceEnough(PayArgs args, double required) async {
-    if (args.function != 'callBalancePay') {
-      return true;
-    }
-    final balanceChecker = BalanceChecker(required: required);
-    final matched = await balanceChecker.match();
-    if (matched) {
-      final ret = await balanceChecker.process(context);
-      if (ret is DialogPopValueNavigate) {
-        PageNameEnum? page =
-            _contextOfReadProvider?.read<EventTrackerContext?>()?.page;
-        if (page != null) {
-          EventTrackerBuy.payPanelRecharge(page);
-        }
-        context.router.pushNamed(RouteName.myWallet);
-      }
-      return false;
-    }
-    return true;
-  }
-
   /// 选择支付方式。若没有合适的支付方式，则报错，出现错误时，方法内部进行处理。
   /// 若成功返回，调用方继续后续步骤。
   Future<PayArgs?> _choosePayment({
+    required PageNameEnum fromPage,
     required String amount,
     required BusinessTypeEnum businessType,
   }) async {
     context.showLoading();
+
+    // 打点：调起支付
+    EventTrackerBuy.payPanelShow(fromPage, amount.toDoubleOr(0));
     try {
       final paymentResp = await BaseNetWork.instance.openapi
           .getPaymentChannelApi()
@@ -569,6 +624,11 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             amount: amount,
             clientType: Platform.isAndroid ? 4 : (Platform.isIOS ? 3 : 2),
             businessType: businessType.typeCode,
+            channelSources: [
+              PayChannel.balance,
+              PayChannel.paySolution,
+              PayChannel.paySolutionTrueMoney,
+            ].asParameter,
           );
       context.hideLoading();
       if (paymentResp.data!.code != 0) {
@@ -582,6 +642,9 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             businessType: businessType,
             onPay: (int payType, String payFunction, int paymentChannelId,
                 String currency) {
+              // 上报确认支付
+              EventTrackerBuy.payPanelConfirm(
+                  fromPage, payFunction, amount.toDoubleOr(0));
               ModalBottomSheet.dismiss<PayArgs>(
                 context,
                 PayArgs(
@@ -605,7 +668,32 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     }
   }
 
-  /// 校验本地购买条件
+  /// 检查余额是否充足（内部包含购买失败上报，只能用于购买流程）
+  Future<bool> _checkIfBalanceEnough(PayArgs args, double required) async {
+    if (args.function != 'callBalancePay') {
+      return true;
+    }
+    final balanceChecker = BalanceChecker(required: required);
+    final matched = await balanceChecker.match();
+    if (matched) {
+      // 上报购买失败
+      EventTrackerBuy.clickMallSellingBuyFail(
+          reason: balanceChecker.eventTrackerReason);
+      final ret = await balanceChecker.process(context, BusinessTypeEnum.buy);
+      if (ret is DialogPopValueNavigate) {
+        PageNameEnum? page =
+            _contextOfReadProvider?.read<EventTrackerContext?>()?.page;
+        if (page != null) {
+          EventTrackerBuy.payPanelRecharge(page);
+        }
+        context.router.pushNamed(RouteName.myWallet);
+      }
+      return false;
+    }
+    return true;
+  }
+
+  /// 校验本地购买条件（内部包含购买失败上报，只能用于购买流程）
   Future<bool> _checkIfHaveBuyPermission() async {
     final checker = RequirementChecker.only(items: [
       RequirementItem.login,
@@ -614,7 +702,10 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     ]);
     final anyChecker = await checker.check();
     if (anyChecker != null) {
-      anyChecker.process(context);
+      // 上报购买失败
+      EventTrackerBuy.clickMallSellingBuyFail(
+          reason: anyChecker.eventTrackerReason);
+      anyChecker.process(context, BusinessTypeEnum.buy);
       return false;
     }
     return true;

@@ -8,6 +8,7 @@ import 'package:flutter/cupertino.dart';
 
 mixin DeepLinkHandler<T extends StatefulWidget> on State<T> {
   StreamSubscription<String?>? _streamSubscription;
+
   @override
   void initState() {
     super.initState();
@@ -44,8 +45,9 @@ mixin DeepLinkHandler<T extends StatefulWidget> on State<T> {
         return;
       }
 
-      /// 和路由格式匹配的
-      final components = link.split(uri.host);
+      /// 和路由格式匹配的（过滤空，防止匹配单独域名）
+      final components =
+          link.split(uri.host).where((element) => element != '').toList();
       if (components.length > 1) {
         final routePath = components[1];
 
@@ -54,7 +56,11 @@ mixin DeepLinkHandler<T extends StatefulWidget> on State<T> {
         if (blackList.contains(uri.path)) {
           return;
         }
-        context.router.pushNamed(routePath);
+        context.router.pushNamed(routePath,
+            onFailure: (NavigationFailure failure) {
+          /// push失败，说明没有对应的路由，通过webView加载对应网页
+          PageSwitcher(context).switchByStringMessage(uri.toString());
+        });
       }
     } catch (e) {}
   }

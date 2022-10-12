@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -240,13 +241,13 @@ class _CustomInputState extends State<CustomInput> {
     }
     setState(() {
       changeFlag = true;
-      captchaText = '重新发送 ${seconds}s';
+      captchaText = '${S.current.resendCode} ${seconds}s';
     });
 
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       seconds--;
       setState(() {
-        captchaText = '重新发送 ${seconds}s';
+        captchaText = '${S.current.resendCode} ${seconds}s';
       });
       // 结束
       if (seconds <= 0) {

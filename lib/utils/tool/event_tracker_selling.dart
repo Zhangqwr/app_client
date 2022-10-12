@@ -37,22 +37,12 @@ extension EventTrackerSelling on EventTracker {
   }
 
   /// 点击固定筛选项
-  static clickMallSellingFixedFilter(int? filterSort) async {
-    if (filterSort != null) {
+  /// key (sort_排序、exterior_value_磨损区间、fade_phase_渐变区间)
+  static clickMallSellingFixedFilter(String key, dynamic value) async {
+    if (value != null) {
+      String keyStr = 'type_filter_' + key;
       EventTracker.unifiedReporting(
-          'click_mall_selling_fixed_filter', {'type_filter_sort': filterSort});
-    }
-  }
-
-  /// 点击购买
-  static clickMallSellingBuyBtn(
-      String? hashName, String? weaponType, bool hadLogin) async {
-    if (hashName != null) {
-      EventTracker.unifiedReporting('click_mall_selling_buy_btn', {
-        'hash_name': hashName,
-        'weapon_type': weaponType ?? '',
-        'login_state': hadLogin ? '已登录' : '未登录',
-      });
+          'click_mall_selling_fixed_filter', {keyStr: value});
     }
   }
 
@@ -70,6 +60,16 @@ extension EventTrackerSelling on EventTracker {
   /// 点击供应按钮
   static clickMallSellingSupplyBtn() async {
     EventTracker.unifiedReporting('click_mall_selling_supply_btn', null);
+  }
+
+  /// 点击供应失败
+  /// reason 失败原因
+  static clickMallSellingSupplyFail({String? reason}) {
+    if (reason != null && reason.isNotEmpty) {
+      EventTracker.unifiedReporting('click_mall_selling_supply_fail', {
+        'check_fail_reason': reason,
+      });
+    }
   }
 
   /// 【弹窗】供应弹窗

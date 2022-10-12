@@ -1,14 +1,22 @@
 part of requirement_checker;
 
-/// 店铺是否封禁检查。
+/// 店铺在售数量过多检查。
 class ShopSellingBufferChecker implements RequirementItemChecker<bool?> {
   @override
   bool get isHeavy => true;
 
+  @override
+  String get eventTrackerReason => "shop_selling_exceed";
+
   int? selling;
 
   @override
-  Future<bool?> process(BuildContext context) async {
+  Future<bool?> process(
+      BuildContext context, BusinessTypeEnum? forBusiness) async {
+    EventTracker.unifiedReporting("check_fail_reason", {
+      "business": forBusiness.toString(),
+      "reason": this.eventTrackerReason,
+    });
     toastInfo(
         '${S.current.sellCountLimited}（${ConfigStore.instance.maxOnSell} ${S.current.piece}）${S.current.currentSelling} ${selling ?? 0} ${S.current.piece}');
     return null;

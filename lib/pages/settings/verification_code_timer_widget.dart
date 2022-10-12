@@ -79,7 +79,7 @@ class _VerificationCodeTimerWidgetState
         }
         if (second < 0) {
           needSendAgain = true;
-          return builder('重新发送');
+          return builder(S.current.resendCode);
         }
         needSendAgain = false;
         return builder("${second}s");

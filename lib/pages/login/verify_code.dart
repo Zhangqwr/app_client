@@ -1,10 +1,8 @@
-import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/constant.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/timer_utils.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
@@ -38,7 +36,7 @@ class _LoginState extends State<VerifyCodePage> {
   Color boxBgColor = const Color(0xffF6F6F6);
   int inputCode = 0;
   bool changeFlag = false; // 是否正在变动中
-  String captchaText = '重新发送';
+  String captchaText = S.current.resendCode;
   late UserModel _userModel;
   double boxSize = 0;
 
@@ -231,10 +229,10 @@ class _LoginState extends State<VerifyCodePage> {
 
   void changeCaptText(int seconds) async {
     setState(() {
-      captchaText = '重新发送 ($seconds)';
+      captchaText = '${S.current.resendCode} ($seconds)';
       if (seconds <= 0) {
         changeFlag = false;
-        captchaText = '重新发送';
+        captchaText = '${S.current.resendCode}';
       }
     });
   }

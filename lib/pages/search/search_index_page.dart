@@ -14,6 +14,7 @@ import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/local_storage.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
+import 'package:cs2go_app/widgets/custom_app_bar/blank_app_bar.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -210,43 +211,39 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
   Widget build(BuildContext context) {
     _searchBarHeight = navBarHeight(context);
     return Scaffold(
-      body: Column(
-        children: <Widget>[
-          Container(
-            color: AppColors.colorFFF,
-            // color: Colors.red,
-            padding: EdgeInsets.only(top: duPaddingTop(context)),
-            child: SearchWidget(
-              searchHeight: _searchBarHeight,
-              allowEditing: true,
-              controller: _textFieldController,
-              focus: _focus,
-              onValueChangedCallBack: (value) {
-                setState(() {
-                  _textValue = value;
-                  if (value == '') {
-                    currentShowIndex = 0;
-                  }
-                });
+      appBar: BlankAppBar(
+        context: context,
+        horizontalFull: true,
+        child: Container(
+          child: SearchWidget(
+            searchHeight: _searchBarHeight,
+            allowEditing: true,
+            controller: _textFieldController,
+            focus: _focus,
+            onValueChangedCallBack: (value) {
+              setState(() {
+                _textValue = value;
                 if (value == '') {
-                  _textFieldController.text = '';
-                } else {
-                  _getSearchTips();
+                  currentShowIndex = 0;
                 }
-              },
-              onBtnClick: (value) {
-                Navigator.pop(context);
-              },
-              onSubmitted: (value) {
-                _getTipsResult();
-              },
-            ),
+              });
+              if (value == '') {
+                _textFieldController.text = '';
+              } else {
+                _getSearchTips();
+              }
+            },
+            onBtnClick: (value) {
+              Navigator.pop(context);
+            },
+            onSubmitted: (value) {
+              _getTipsResult();
+            },
           ),
-          Expanded(
-              child: Container(
-            child: _buildCurrentShowWidget(context),
-          ))
-        ],
+        ),
+      ),
+      body: Container(
+        child: _buildCurrentShowWidget(context),
       ),
     );
   }

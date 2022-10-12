@@ -1,11 +1,13 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/business_type.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/events/shop_state_change_event.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/shop/widgets/custom_cupertino_switch.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
@@ -102,15 +104,18 @@ class _OpenCloseSettingState extends State<OpenCloseSetting> {
       if (response.data!.code != 0) {
         final checker = RequirementChecker.only(items: [
           RequirementItem.shop,
-          RequirementItem.steamTradable,
+          RequirementItem.steamTradeAble,
+          RequirementItem.partnerSteamTradeAble,
           RequirementItem.steamCookie,
+          RequirementItem.steamGuard,
         ])
           ..concat([
             SteamCompositeChecker(),
           ]);
         final anyChecker = await checker.check(response: response);
         if (anyChecker != null) {
-          final ret = await anyChecker.process(context);
+          final ret =
+              await anyChecker.process(context, BusinessTypeEnum.shopSetting);
           if (anyChecker is SteamCookieChecker && ret is DialogPopValueOk) {
             context.router.pushNamed(RouteName.steamUpdateCookie);
           }
@@ -124,6 +129,8 @@ class _OpenCloseSettingState extends State<OpenCloseSetting> {
       EventTrackerSetting.clickShopConfigChangeBtn(value);
       _updateSwitchAppearance(value);
       eventBusUtil.emit(ShopStateChangeEvent(isOnline: value));
+      // 更新店铺设置 icon
+      defaultUserModel.updateStateOfTheStore(value ? 0 : 2);
     } catch (e) {
       toastInfo(e.asErrorString());
       context.hideLoading();

@@ -10,6 +10,7 @@ import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
+/// 基础内容（订单详情，图片、名称、磨损度等）
 class OrderAccessory extends StatelessWidget {
   const OrderAccessory({Key? key, required this.order}) : super(key: key);
 
@@ -25,6 +26,7 @@ class OrderAccessory extends StatelessWidget {
           turnToSecondaryDetails(
               context: context,
               appAsset: null,
+              hashName: null,
               steamAppAsset: order.itemSnap!.appAsset);
         }
       },
@@ -68,9 +70,12 @@ class OrderAccessory extends StatelessWidget {
                 ],
               ),
             ),
+            // 磨损度、印花、款式
             AccessoryAbrasionSticker(
               exteriorValue: order.itemSnap!.exteriorValue,
               stickerJson: stickers,
+              phaseValue: order.itemSnap?.phaseName,
+              phaseColor: order.itemSnap?.phaseColor,
             ),
           ],
         ),

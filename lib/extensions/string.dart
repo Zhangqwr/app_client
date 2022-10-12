@@ -80,4 +80,16 @@ extension StringExtension on String {
       .replaceAll(".", "%2E")
       .replaceAll("_", "%5F")
       .replaceAll("~", "%7E");
+
+  /// overflow: TextOverflow.ellipsis,
+  /// 缺陷：会将长字母、数字串整体显示省略
+  /// 解决办法：将每个字符串之间插入零宽空格
+  String breakWord() {
+    String breakWord = '';
+    this.runes.forEach((element) {
+      breakWord += String.fromCharCode(element);
+      breakWord += '\u200B';
+    });
+    return breakWord;
+  }
 }

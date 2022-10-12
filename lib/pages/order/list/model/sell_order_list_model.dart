@@ -15,6 +15,7 @@ class SellOrderListModel extends OrderListModel {
               status: filter.toServerStatus,
               page: pageNum,
               keyword: keyword,
+              size: OrderListModel.defaultPageSize,
             );
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();
@@ -35,6 +36,7 @@ class NeedSendSellOrderListModel extends OrderListModel {
         await BaseNetWork.instance.openapi.getOrderApi().allSellOrderLog(
               // status: filter.toServerStatus,
               page: pageNum,
+              size: OrderListModel.defaultPageSize,
             );
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();

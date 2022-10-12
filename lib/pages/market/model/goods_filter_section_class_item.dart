@@ -37,6 +37,10 @@ class GoodsFilterSectionClassItem extends Object {
   @JsonKey(name: 'exteriorValueConfig')
   bool? exteriorValueConfig = false;
 
+  // 渐变区间选项(表示渐变区间筛选)
+  @JsonKey(name: 'fadePhaseValueConfig')
+  bool? fadePhaseValueConfig = false;
+
   // 图案模板选项(表示图案模板筛选)
   @JsonKey(name: 'paintSpeedConfig')
   bool? paintSpeedConfig = false;

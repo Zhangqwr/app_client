@@ -18,6 +18,7 @@ GoodsFilterSectionClassItem _$GoodsFilterSectionClassItemFromJson(
       ..selected = json['selected'] as bool?
       ..priceConfig = json['priceConfig'] as bool?
       ..exteriorValueConfig = json['exteriorValueConfig'] as bool?
+      ..fadePhaseValueConfig = json['fadePhaseValueConfig'] as bool?
       ..paintSpeedConfig = json['paintSpeedConfig'] as bool?;
 
 Map<String, dynamic> _$GoodsFilterSectionClassItemToJson(
@@ -28,5 +29,6 @@ Map<String, dynamic> _$GoodsFilterSectionClassItemToJson(
       'selected': instance.selected,
       'priceConfig': instance.priceConfig,
       'exteriorValueConfig': instance.exteriorValueConfig,
+      'fadePhaseValueConfig': instance.fadePhaseValueConfig,
       'paintSpeedConfig': instance.paintSpeedConfig,
     };

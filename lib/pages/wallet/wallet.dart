@@ -5,6 +5,7 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
+import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -17,6 +18,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/payment_channel.dart';
 import 'package:cs2go_app/utils/payment_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_wallet.dart';
 import 'package:cs2go_app/widgets/button/button.dart';
@@ -34,8 +36,6 @@ import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../browser/invisible_paysolution_true_money_webview_page.dart';
-
 /// 我的钱包页面
 class WalletPage extends StatefulWidget with AppbarBuilder {
   const WalletPage({Key? key}) : super(key: key);
@@ -47,9 +47,39 @@ class WalletPage extends StatefulWidget with AppbarBuilder {
 class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
   late final TabController _tabController =
       TabController(length: 2, vsync: this);
+
+  /// 充值输入框控制器
   final TextEditingController _rechargeController = TextEditingController();
-  int selectedIndex = -1;
+
+  /// 选中的充值档位
+  int selectedRechargeGear = -1;
   UserModel? user;
+
+  @override
+  void initState() {
+    super.initState();
+
+    /// 上报充值、提现切换（布局改变时要及时更换）
+    eventTrackerTabChange();
+    _tabController.addListener(() {
+      final value = _tabController.index == _tabController.animation!.value;
+      // 防止点击造成两次回调
+      if (value == true) {
+        eventTrackerTabChange();
+      }
+    });
+  }
+
+  /// 上报充值、提现切换（布局改变时要及时更换）
+  void eventTrackerTabChange() async {
+    if (_tabController.index == 0) {
+      // 充值页面展示
+      EventTrackerWallet.showRechargePage();
+    } else if (_tabController.index == 1) {
+      // 提现页面展示
+      EventTrackerWallet.showWithdrawPage();
+    }
+  }
 
   @override
   void dispose() {
@@ -269,7 +299,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                   onTap: () {
                     _rechargeController.text = e.value.toStringAsFixed(0);
                     setState(() {
-                      selectedIndex = e.key;
+                      selectedRechargeGear = e.key;
                     });
                   },
                   child: Container(
@@ -281,7 +311,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                       borderRadius:
                           const BorderRadius.all(Radius.circular(8.0)),
                       border: Border.all(
-                        color: selectedIndex == e.key
+                        color: selectedRechargeGear == e.key
                             ? AppColors.primaryYellow
                             : AppColors.textFieldBackground,
                         width: 2,
@@ -290,7 +320,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                     child: Text(
                         e.value.toStringAsFixed(0).insertSymbolAtStart(),
                         style: TextStyle(
-                            color: selectedIndex == e.key
+                            color: selectedRechargeGear == e.key
                                 ? AppColors.primaryYellow
                                 : Colors.black)),
                   ),
@@ -317,10 +347,9 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                 child: TextField(
                   controller: _rechargeController,
                   inputFormatters: [LengthLimitingTextInputFormatter(5)],
-                  // focusNode: focusNode,
                   onChanged: (value) {
                     setState(() {
-                      selectedIndex = -1;
+                      selectedRechargeGear = -1;
                     });
                   },
                   keyboardType: const TextInputType.numberWithOptions(
@@ -362,8 +391,13 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                 context: context,
                 amount: _rechargeController.text,
                 businessType: BusinessTypeEnum.recharge,
+                payChannels: [
+                  PayChannel.paySolution,
+                  PayChannel.paySolutionTrueMoney,
+                ],
                 onPay: (int payType, String payFunction, int paymentChannelId,
                     String currency) async {
+                  EventTrackerWallet.confirmRecharge();
                   switch (payFunction) {
                     case "callAlipay":
                       context.showLoading();
@@ -386,6 +420,52 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                     case "callApplePay":
                       break;
                     case "callWechatPay":
+                      break;
+                    case "callServerPaySolution":
+                      context.showLoading();
+
+                      /// 获取支付二维码
+                      String? qr;
+                      String? url;
+                      try {
+                        final resp = await BaseNetWork.instance.openapi
+                            .getAccountApi()
+                            .rechargeQR(
+                              accountRecharge: AccountRecharge((b) => b
+                                ..paymentChannelId = paymentChannelId
+                                ..payType = payType
+                                ..amount = _rechargeController.text),
+                            );
+
+                        context.hideLoading();
+                        if (resp.data?.code != 0) {
+                          toastInfo(resp.data?.msg ?? S.current.unknownError);
+                          return;
+                        }
+                        qr = resp.data?.data?.qr;
+                        url = resp.data?.data?.url;
+                      } catch (e) {
+                        context.hideLoading();
+                        toastInfo(e.asErrorString());
+                      }
+                      if (qr == null) {
+                        return;
+                      }
+
+                      NavigatorUtils.push(
+                          context,
+                          PromptPayPageRoute(
+                            qrcode: qr,
+                            url: url,
+                            currency: currency,
+                            businessType: BusinessTypeEnum.recharge.typeCode,
+                          )).then((data) async {
+                        /// 刷新
+                        await user?.refreshUserInfo();
+                        setState(() {
+                          user = context.read<UserModel>();
+                        });
+                      });
                       break;
                     case "callPaySolution":
                       context.showLoading();
@@ -433,35 +513,21 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                       }
                       break;
                     case "callPaySolutionTrueMoney":
-                      // 手机号输入框
-
-                      // 2.发起
-                      String? ret = await recharge(
-                          _rechargeController.text, payType, paymentChannelId);
-                      if (ret.isNotEmpty && ret != "failed") {
-                        // 打开webview
-                        Navigator.push(
-                            context,
-                            PageRouteBuilder(
-                              opaque: false,
-                              pageBuilder: (_, __, ___) =>
-                                  InvisiblePaySolutionTrueMoneyWebViewPage(ret),
-                            )).then((data) async {
-                          context.hideLoading();
-                          if (data == "failed") {
-                            toastInfo(S.current.fail);
-                            return;
-                          }
-
-                          /// 显示输入验证码输入框
-
-                          /// 显示
-                          Navigator.pop(context);
+                      // 直接跳转到true money界面
+                      NavigatorUtils.push(
+                              context,
+                              TrueMoneyPageRoute(
+                                  money: _rechargeController.text,
+                                  currency: currency,
+                                  businessType:
+                                      BusinessTypeEnum.recharge.typeCode))
+                          .then((data) async {
+                        /// 刷新
+                        await user?.refreshUserInfo();
+                        setState(() {
+                          user = context.read<UserModel>();
                         });
-                      } else {
-                        context.hideLoading();
-                        toastInfo(S.current.fail);
-                      }
+                      });
                       break;
                     default:
                       toastInfo(S.current.fail);
@@ -523,6 +589,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           },
           user: user,
         ),
+        // 查看提现记录按钮
         TextButton(
           style: ButtonStyle(
             textStyle: MaterialStateProperty.all(
@@ -542,6 +609,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             style: const TextStyle(color: AppColors.color333),
           ),
         ),
+        // 提现须知
         Note(
           title: S.current.withdrawNote,
           titleStyle: const TextStyle(

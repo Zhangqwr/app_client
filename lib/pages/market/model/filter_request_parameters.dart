@@ -1,12 +1,16 @@
 import 'package:cs2go_app/pages/market/model/filter_selected_item_data.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 
+// 排序
+const String keyFilterOrderBy = 'order_by';
 // 价格区间（筛选项对应的Key）
 const String keyFilterPrice = 'price';
 // 磨损区间（筛选项对应的Key）
 const String keyFilterExterior = 'exterior_value';
 // 图案模板（筛选项对应的Key）
 const String keyFilterPaintSeed = 'paint_seed';
+// 渐变区间（筛选项对应的Key）
+const String keyFilterFadePhase = 'fade_phase';
 // 印花（筛选项对应的Key）
 const String keyFilterSticker = 'is_sticker';
 // 布章（筛选项对应的Key）
@@ -46,7 +50,8 @@ const allFilterKeys = [
 const specialFilterKeys = [
   keyFilterPrice,
   keyFilterExterior,
-  keyFilterPaintSeed
+  keyFilterPaintSeed,
+  keyFilterFadePhase
 ];
 
 /*
@@ -71,6 +76,12 @@ class FilterRequestParameter {
 
   // int | 最高磨损
   String? maxExterior;
+
+  // 渐变区间（最低）
+  String? minFadePhase;
+
+  // 渐变区间（最高）
+  String? maxFadePhase;
 
   // String | 武器类型：手枪、匕首、步枪等
   String? type;
@@ -132,6 +143,17 @@ class FilterRequestParameter {
           } else {
             minExterior = null;
             maxExterior = null;
+          }
+          break;
+        // 渐变区间
+        case keyFilterFadePhase:
+          if (value is FilterSelectedItemData) {
+            FilterSelectedItemData? data = value;
+            minFadePhase = data.minValue;
+            maxFadePhase = data.maxValue;
+          } else {
+            minFadePhase = null;
+            maxFadePhase = null;
           }
           break;
         // 图案模板

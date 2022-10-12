@@ -28,6 +28,7 @@ abstract class AccessoryCoverData {
 
   /// 改名信息
   String? get nameFlag;
+
 }
 
 /// 标记种类
@@ -54,9 +55,12 @@ class AccessoryCover extends StatelessWidget {
   /// 底部内容安全部高度（库存列表内可能会有一个磨损度组件叠加在饰品图片上层，需要留出来安全区）
   final double? bottomSafeArea;
 
+  final String? view2dPositive;
+
   const AccessoryCover({
     Key? key,
     required this.data,
+    this.view2dPositive,
     this.enabledMarkers = AccessoryCoverMarker.values,
     this.borderRadius,
     this.aspectRatio = AccessoryImageDimens.ratio340_220,
@@ -70,6 +74,7 @@ class AccessoryCover extends StatelessWidget {
     // 添加饰品图片
     children.add(AccessoryImage(
       url: data.cover,
+      view2dPositive: view2dPositive,
       borderRadius: borderRadius,
     ));
 

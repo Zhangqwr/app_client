@@ -1,8 +1,12 @@
 part of requirement_checker;
 
+/// 检查Steam Api Key
 class SteamApiKeyChecker implements RequirementItemChecker<DialogPopValue?> {
   @override
   bool get isHeavy => false;
+
+  @override
+  String get eventTrackerReason => 'steam_error_api_key';
 
   @override
   Future<bool> match({Response<dynamic>? response}) async {
@@ -17,7 +21,12 @@ class SteamApiKeyChecker implements RequirementItemChecker<DialogPopValue?> {
   }
 
   @override
-  Future<DialogPopValue?> process(BuildContext context) {
+  Future<DialogPopValue?> process(
+      BuildContext context, BusinessTypeEnum? forBusiness) {
+    EventTracker.unifiedReporting("check_fail_reason", {
+      "business": forBusiness.toString(),
+      "reason": this.eventTrackerReason,
+    });
     return presentSteamApiKeyInvalidDialog(context);
   }
 }

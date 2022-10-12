@@ -1,3 +1,4 @@
+import 'package:cs2go_app/constants/webview_constants.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/browser/browser_widget.dart';
 import 'package:flutter/cupertino.dart';
@@ -10,8 +11,7 @@ class SteamRememberMeRobot extends BrowserListener {
       WebViewController controller, String url, BuildContext context) async {
     if (url.contains('https://steamcommunity.com/login/home/')) {
       try {
-        await controller.runJavascript(
-            'window.document.getElementById("remember_login").click();');
+        await controller.runJavascript(WebViewConstants.clickRememberMeJs);
       } catch (_) {
         Log.d('$_');
       }

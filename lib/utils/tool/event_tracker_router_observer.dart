@@ -22,6 +22,19 @@ extension Tracker on Route<dynamic> {
   }
 }
 
+/// 获取当前路由对应的path
+/// 路由对象
+String getCurrentRoutePath(StackRouter? router) {
+  if (router != null) {
+    if (router.stack.length > 0) {
+      final current = router.stack.last;
+      final path = current.routeData.path;
+      return path;
+    }
+  }
+  return '';
+}
+
 late final EventTrackerRouterObserverStore _observerStore =
     EventTrackerRouterObserverStore();
 
@@ -48,8 +61,11 @@ class EventTrackerRouterObserver extends AutoRouterObserver {
     }
     final fromId = _checkIfRootPath(from, from?.trackId());
     final toId = to.trackId();
-    EventTrackerCommon.commonPageEnter(
-        from: fromId, to: toId, ext: to.settings.arguments);
+    // push一个弹窗，此时toId为空，不上报
+    if (toId.isNotEmpty) {
+      EventTrackerCommon.commonPageEnter(
+          from: fromId, to: toId, ext: to.settings.arguments);
+    }
   }
 
   /// 对tab切换类型的导航进行打点
