@@ -1153,18 +1153,22 @@ class AppRouter extends _i85.RootStackRouter {
         _i85.RouteConfig(
           SteamTradeOfferUpdatePageRoute.name,
           path: '/steam/update_trade_offer_link',
+          guards: [authGuard],
         ),
         _i85.RouteConfig(
           SteamApiKeyUpdatePageRoute.name,
           path: '/steam/update_api',
+          guards: [authGuard],
         ),
         _i85.RouteConfig(
           SteamInventoryUpdatePageRoute.name,
           path: '/steam/update_inventory',
+          guards: [authGuard],
         ),
         _i85.RouteConfig(
           SteamCookieUpdatePageRoute.name,
           path: '/steam/update_cookie',
+          guards: [authGuard],
         ),
         _i85.RouteConfig(
           SteamWebViewPageRoute.name,

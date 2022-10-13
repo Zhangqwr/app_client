@@ -562,7 +562,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                             decoration: BoxDecoration(
                               color: AppColors.fromHex('#000000', alpha: 0.5),
                               borderRadius:
-                              const BorderRadius.all(Radius.circular(4)),
+                                  const BorderRadius.all(Radius.circular(4)),
                             ),
                             padding: const EdgeInsets.all(8),
                             child: IconFont(
@@ -633,9 +633,12 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
               top: 0,
               right: 0,
               child: GestureDetector(
+                behavior: HitTestBehavior.translucent,
                 onTap: () async {
                   String url =
                       "${Env.envConfig.webBaseUrl}/3d?appAsset=${model.appAsset.asUriQuery}";
+                  // String url =
+                  //     "http://192.168.203.34:4399/3d?appAsset=${model.appAsset.asUriQuery}";
                   if (model.marketHashName != null) {
                     url += "&hashName=${model.marketHashName!.asUriQuery}";
                   }
