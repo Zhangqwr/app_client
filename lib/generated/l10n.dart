@@ -3230,20 +3230,20 @@ class S {
     );
   }
 
-  /// `Need to verify`
+  /// `steam login invalid`
   String get needVerify {
     return Intl.message(
-      'Need to verify',
+      'steam login invalid',
       name: 'needVerify',
       desc: '',
       args: [],
     );
   }
 
-  /// `Need to verify your bound Steam account, please login to complete the verification`
+  /// `Your steam login is invalid, please log in again`
   String get needVerifyYourSteamAccount {
     return Intl.message(
-      'Need to verify your bound Steam account, please login to complete the verification',
+      'Your steam login is invalid, please log in again',
       name: 'needVerifyYourSteamAccount',
       desc: '',
       args: [],
@@ -4425,16 +4425,6 @@ class S {
     return Intl.message(
       'processing',
       name: 'processing',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `resolving`
-  String get decoding2D3D {
-    return Intl.message(
-      'resolving',
-      name: 'decoding2D3D',
       desc: '',
       args: [],
     );
@@ -6995,6 +6985,16 @@ class S {
     return Intl.message(
       '当前商品已被其他人买走啦，下次记得动作要快啊~',
       name: 'goodsHadSellDetailTips',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `消息`
+  String get message {
+    return Intl.message(
+      '消息',
+      name: 'message',
       desc: '',
       args: [],
     );

@@ -315,7 +315,6 @@ class MessageLookup extends MessageLookupByLibrary {
         "deSelling": MessageLookupByLibrary.simpleMessage("เอาสินค้าออกแล้ว"),
         "deSellingFail":
             MessageLookupByLibrary.simpleMessage("เอาไอเท็มออกไม่สำเร็จ"),
-        "decoding2D3D": MessageLookupByLibrary.simpleMessage("การแยกวิเคราะห์"),
         "downTheShelves": MessageLookupByLibrary.simpleMessage("เอาสินค้าออก"),
         "downTheShelvesConfirm":
             MessageLookupByLibrary.simpleMessage("ยืนยันเอาสินค้าออก"),
@@ -488,7 +487,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "loginBySteam":
             MessageLookupByLibrary.simpleMessage("เข้าสู่ระบบโดย Steam"),
         "loginFailureReminder": MessageLookupByLibrary.simpleMessage(
-            "เข้าสู่ระบบ กรุณาเข้าสู่ระบบอีกครั้ง"),
+            "เข้าสู่ระบบล้มเหลวโปรดเข้าสู่ระบบอีกครั้ง"),
         "loginLookMoreRemind": MessageLookupByLibrary.simpleMessage(
             "เข้าสู่ระบบ CS2GO เพื่อดูเพิ่มเติม"),
         "loginOrRegister":
@@ -504,6 +503,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "maxWantPrice":
             MessageLookupByLibrary.simpleMessage("ราคาสูงสุดที่คาดหวัง"),
         "maxWithdraw": MessageLookupByLibrary.simpleMessage("ถอนได้สูงสุด"),
+        "message": MessageLookupByLibrary.simpleMessage("消息"),
         "minPrice": MessageLookupByLibrary.simpleMessage("ราคาต่ำสุด"),
         "minSellPrice": MessageLookupByLibrary.simpleMessage("ราคาขายต่ำสุด"),
         "mineMenuItemTitleBuyOrder":
@@ -550,9 +550,10 @@ class MessageLookup extends MessageLookupByLibrary {
             "คุณมีธุรกรรมที่รอการยืนยัน Steam Guard"),
         "needSellOrderHandle": MessageLookupByLibrary.simpleMessage(
             "กรุณาไปกดยืนยันตามข้อเสนอสินค้าที่คุณวางขาย"),
-        "needVerify": MessageLookupByLibrary.simpleMessage("ต้องยืนยันไอดี"),
+        "needVerify": MessageLookupByLibrary.simpleMessage(
+            "การเข้าสู่ระบบSteamไม่สำเร็จ"),
         "needVerifyYourSteamAccount": MessageLookupByLibrary.simpleMessage(
-            "คุณต้องยืนยันไอดี Steam ของคุณ โปรดเข้าสู่ระบบเพื่อทำการยืนยันให้เสร็จสิ้น"),
+            "การเข้าสู่ระบบ Steam ของคุณไม่ถูกต้อง โปรดเข้าสู่ระบบใหม่"),
         "networkError":
             MessageLookupByLibrary.simpleMessage("อินเตอร์เน็ตผิดพลาด"),
         "nickName": MessageLookupByLibrary.simpleMessage("ชื่อเล่น"),
