@@ -1,6 +1,4 @@
 import 'dart:async';
-import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
@@ -42,6 +40,7 @@ import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
+import 'package:cs2go_app/widgets/imagePreview/image-preview.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/share/share_button.dart';
 import 'package:cs2go_app/widgets/share/share_content.dart';
@@ -49,12 +48,9 @@ import 'package:cs2go_app/widgets/skeleton/skeleton_accessory_detail.dart';
 import 'package:cs2go_app/widgets/slivers.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
-import 'package:extended_image/extended_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
-import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:openapi/openapi.dart' as Openapi;
-import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 
 /// 统一跳转物品详情页面
@@ -452,130 +448,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                 showDialog(
                   context: context,
                   barrierColor: Colors.black.withOpacity(0.96),
-                  builder: (context) => Material(
-                    child: Stack(children: [
-                      Center(
-                          child: ExtendedImage.network(
-                        model.view2d.toString(),
-                        fit: BoxFit.contain,
-                        mode: ExtendedImageMode.gesture,
-                        initGestureConfigHandler: (state) {
-                          return GestureConfig(
-                            minScale: 0.9,
-                            animationMinScale: 0.7,
-                            maxScale: 3.0,
-                            animationMaxScale: 3.5,
-                            speed: 1.0,
-                            inertialSpeed: 100.0,
-                            initialScale: 1.0,
-                            inPageView: false,
-                            initialAlignment: InitialAlignment.center,
-                          );
-                        },
-                        loadStateChanged: (ExtendedImageState state) {
-                          switch (state.extendedImageLoadState) {
-                            case LoadState.loading:
-                              return Image(
-                                width: duSetRadiusSize(232),
-                                image: AssetImage(
-                                    Assets.images.loadingCommon.path),
-                              );
-                            case LoadState.failed:
-                              return Text(
-                                S.current.imageLoadingFailed.toString(),
-                                style: const TextStyle(color: Colors.white),
-                              );
-                            case LoadState.completed:
-                              // TODO: Handle this case.
-                              break;
-                          }
-                          return null;
-                        },
-                      )),
-                      // 下载图片
-                      if (model.view2d != null)
-                        Positioned(
-                          bottom: 55.customFit,
-                          left: 36.customFit,
-                          child: GestureDetector(
-                            onTap: () async {
-                              String _imagePath = model.view2d.toString();
-                              // 是否开启访问权限
-                              // await Permission.storage.request().isGranted
-                              if (await Permission.storage
-                                  .request()
-                                  .isGranted) {
-                                var response = await Dio().get(_imagePath,
-                                    options: Options(
-                                        responseType: ResponseType.bytes));
-                                final List<int> url =
-                                    response.data as List<int>;
-                                final result =
-                                    await ImageGallerySaver.saveImage(
-                                        Uint8List.fromList(url));
-                                // 判断ios还是android,故需要引入 import 'dart:io';
-                                if (Platform.isIOS) {
-                                  if (result != null) {
-                                    toastInfo(S.current.saveSuccess);
-                                  } else {
-                                    toastInfo(S.current.saveFailed);
-                                  }
-                                } else {
-                                  if (result != null) {
-                                    toastInfo(S.current.saveSuccess);
-                                  } else {
-                                    toastInfo(S.current.saveFailed);
-                                  }
-                                }
-                              }
-                            },
-                            child: Container(
-                              width: 54.customFit,
-                              height: 54.customFit,
-                              margin: const EdgeInsets.only(top: 0),
-                              decoration: BoxDecoration(
-                                color: AppColors.fromHex('#000000', alpha: 0.5),
-                                borderRadius:
-                                    const BorderRadius.all(Radius.circular(4)),
-                              ),
-                              padding: const EdgeInsets.all(6),
-                              child: IconFont(
-                                IconNames.icon_download,
-                                size: 30,
-                                color: '#FFFFFF',
-                              ),
-                            ),
-                          ),
-                        ),
-                      // 右上角关闭按钮
-                      Positioned(
-                        top: 55.customFit,
-                        right: 36.customFit,
-                        child: GestureDetector(
-                          onTap: () async {
-                            Navigator.pop(context);
-                          },
-                          child: Container(
-                            width: 54.customFit,
-                            height: 54.customFit,
-                            margin: const EdgeInsets.only(top: 0),
-                            decoration: BoxDecoration(
-                              color: AppColors.fromHex('#000000', alpha: 0.5),
-                              borderRadius:
-                                  const BorderRadius.all(Radius.circular(4)),
-                            ),
-                            padding: const EdgeInsets.all(8),
-                            child: IconFont(
-                              IconNames.icon_close,
-                              size: 1,
-                              color: '#FFFFFF',
-                            ),
-                          ),
-                        ),
-                      ),
-                    ]),
-                    type: MaterialType.transparency,
-                  ),
+                  builder: (context) => ImagePreview(
+                    model: model,
+                  )
                 );
               }
             },
