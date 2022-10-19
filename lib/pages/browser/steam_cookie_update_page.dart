@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/pages/browser/listeners/cookie_cleaner.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_cookies_uploader.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_expect_id_checker.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_remember_me_robot.dart';
@@ -43,6 +44,7 @@ class _SteamCookieUpdatePageState extends State<SteamCookieUpdatePage> {
   late final BrowserWidget _cachedBrowser = BrowserWidget(
     url: _urlDefault,
     listener: BrowserListener.chain([
+      CookieCleaner(),
       SteamRememberMeRobot(),
       SteamExpectIdChecker(
         onFail: _onSteamIdCheckFail,

@@ -258,7 +258,6 @@ class MessageLookup extends MessageLookupByLibrary {
         "day": MessageLookupByLibrary.simpleMessage("天"),
         "deSelling": MessageLookupByLibrary.simpleMessage("已下架"),
         "deSellingFail": MessageLookupByLibrary.simpleMessage("下架失败"),
-        "decoding2D3D": MessageLookupByLibrary.simpleMessage("解析中"),
         "downTheShelves": MessageLookupByLibrary.simpleMessage("下架"),
         "downTheShelvesConfirm": MessageLookupByLibrary.simpleMessage("下架确认"),
         "downloadNow": MessageLookupByLibrary.simpleMessage("立即下载"),
@@ -409,6 +408,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "maxPrice": MessageLookupByLibrary.simpleMessage("最高价格"),
         "maxWantPrice": MessageLookupByLibrary.simpleMessage("求购最高"),
         "maxWithdraw": MessageLookupByLibrary.simpleMessage("最多可提现"),
+        "message": MessageLookupByLibrary.simpleMessage("消息"),
         "minPrice": MessageLookupByLibrary.simpleMessage("最低价格"),
         "minSellPrice": MessageLookupByLibrary.simpleMessage("最低售价"),
         "mineMenuItemTitleBuyOrder":
@@ -450,9 +450,9 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("您有交易等待令牌确认"),
         "needSellOrderHandle":
             MessageLookupByLibrary.simpleMessage("您出售的物品，需要处理报价"),
-        "needVerify": MessageLookupByLibrary.simpleMessage("需要验证"),
+        "needVerify": MessageLookupByLibrary.simpleMessage("steam登录失效"),
         "needVerifyYourSteamAccount":
-            MessageLookupByLibrary.simpleMessage("需要验证您绑定的Steam账号，请登录完成验证"),
+            MessageLookupByLibrary.simpleMessage("您的steam登录已失效，请重新登录"),
         "networkError": MessageLookupByLibrary.simpleMessage("网络错误"),
         "nickName": MessageLookupByLibrary.simpleMessage("昵称"),
         "noCollectClass": MessageLookupByLibrary.simpleMessage("暂无收藏"),

@@ -317,8 +317,8 @@
   "accountExceptionContactCustomerService":"The account is abnormal. Please contact customer service",
   "pleaseManualSettingAPIKey":"The API KEY is not set. Set it manually",
   "pleaseWaitOfferCheck":"The trade offer is being checked, please wait",
-  "needVerify":"Need to verify",
-  "needVerifyYourSteamAccount":"Need to verify your bound Steam account, please login to complete the verification",
+  "needVerify":"steam login invalid",
+  "needVerifyYourSteamAccount":"Your steam login is invalid, please log in again",
   "goLogin":"Go to login",
   "flowDetails":"Transaction flow details",
   "sellingGoods":"selling",
@@ -437,7 +437,6 @@
   "withdrawLog":"Withdraw history",
   "rechargeLog":"Recharge history",
   "processing":"processing",
-  "decoding2D3D":"resolving",
   "ordinary":"ordinary",
   "anniversary":"anniversary",
   "applePay":"Apple Pay",
@@ -693,5 +692,6 @@
   "type":"类型",
   "time":"时间",
   "sizer":"筛选器",
-  "goodsHadSellDetailTips":"当前商品已被其他人买走啦，下次记得动作要快啊~"
+  "goodsHadSellDetailTips":"当前商品已被其他人买走啦，下次记得动作要快啊~",
+  "message":"消息"
 }

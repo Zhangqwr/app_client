@@ -321,7 +321,6 @@ class MessageLookup extends MessageLookupByLibrary {
         "deSelling": MessageLookupByLibrary.simpleMessage("off sale"),
         "deSellingFail":
             MessageLookupByLibrary.simpleMessage("off sale failed"),
-        "decoding2D3D": MessageLookupByLibrary.simpleMessage("resolving"),
         "downTheShelves": MessageLookupByLibrary.simpleMessage("off sale"),
         "downTheShelvesConfirm":
             MessageLookupByLibrary.simpleMessage("off sale confirm"),
@@ -513,6 +512,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "maxWantPrice": MessageLookupByLibrary.simpleMessage(
             "the max purchase order price"),
         "maxWithdraw": MessageLookupByLibrary.simpleMessage("Maximum withdraw"),
+        "message": MessageLookupByLibrary.simpleMessage("消息"),
         "minPrice": MessageLookupByLibrary.simpleMessage("The min price"),
         "minSellPrice":
             MessageLookupByLibrary.simpleMessage("the min sell price"),
@@ -559,9 +559,10 @@ class MessageLookup extends MessageLookupByLibrary {
             "You have a transaction need Guard confirmation"),
         "needSellOrderHandle": MessageLookupByLibrary.simpleMessage(
             "The items you sell, need to handle the offer."),
-        "needVerify": MessageLookupByLibrary.simpleMessage("Need to verify"),
+        "needVerify":
+            MessageLookupByLibrary.simpleMessage("steam login invalid"),
         "needVerifyYourSteamAccount": MessageLookupByLibrary.simpleMessage(
-            "Need to verify your bound Steam account, please login to complete the verification"),
+            "Your steam login is invalid, please log in again"),
         "networkError": MessageLookupByLibrary.simpleMessage("Network error"),
         "nickName": MessageLookupByLibrary.simpleMessage("Nick name"),
         "noCollectClass": MessageLookupByLibrary.simpleMessage("No collection"),
