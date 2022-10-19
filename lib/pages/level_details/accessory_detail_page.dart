@@ -130,6 +130,12 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
   /// 购买时服务器返回404，不可购买
   bool _available = true;
 
+  // 顶部进度条
+  double _count = 0;
+
+  // 计时器
+  late Timer _timer;
+
   @override
   void initState() {
     super.initState();
@@ -144,8 +150,23 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
     });
   }
 
+  void initTimer() {
+    // 轮询的定时器
+    _timer = Timer.periodic(Duration(milliseconds: 5), (timer) {
+      _count += 0.5;
+      if (_count > 100) {
+        // 清除定时器
+        _timer.cancel();
+        // 重置进度条的值
+        _count = 0;
+      }
+      setState(() {});
+    });
+  }
+
   @override
   void dispose() {
+    _timer.cancel();
     super.dispose();
     priceChangeSubscription.cancel();
   }
@@ -201,7 +222,6 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
           if (result != null && result.id > 0) {
             initDataSuc = true;
             model = GoodsDetailDataMarket(result);
-            print(model.viewStatus);
             if (model.viewStatus == 1) {
               resolveAccept = S.current.parsingOngoing;
             }
@@ -385,6 +405,16 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
   Widget _buildContent() {
     return Column(
       children: [
+        // 顶部进度条（点击解析之后，10s 一次查询。）
+        LinearProgressIndicator(
+          value: _count / 100.0,
+          // 当前进度
+          backgroundColor: Colors.white,
+          // 进度条背景色
+          valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFFF6B10)),
+          // 进度条当前进度颜色
+          minHeight: 2, // 最小宽度
+        ),
         Expanded(
           child: CustomScrollView(
             slivers: [
@@ -446,12 +476,11 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
               // 显示2D图片
               if (model.view2d != null && model.viewStatus == 4) {
                 showDialog(
-                  context: context,
-                  barrierColor: Colors.black.withOpacity(0.96),
-                  builder: (context) => ImagePreview(
-                    model: model,
-                  )
-                );
+                    context: context,
+                    barrierColor: Colors.black.withOpacity(0.96),
+                    builder: (context) => ImagePreview(
+                          model: model,
+                        ));
               }
             },
           ),
@@ -459,44 +488,47 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
           if (model.exteriorValue != null &&
               (model.viewStatus == 0 || model.viewStatus == 1))
             Positioned(
-              top: 8,
-              left: 8,
+              top: 18,
+              right: 16,
               child: GestureDetector(
-                onTap: () async {
-                  /// 解析状态：0-未解析 1-3d解析中 2-3d解析完成 3-2d解析中 4-2d解析完成 5-全部解析完成
-                  if (model.viewStatus == 1 ||
-                      resolveAccept == S.current.parsingOngoing) {
-                    return;
-                  }
-                  resolveAccept = S.current.parsingOngoing;
-                  toastInfo(S.current.waitAMoment);
-                  setState(() {});
-                  // 解析饰品
-                  final api = BaseNetWork.instance.openapi.getInspectApi();
-                  try {
-                    final Response<Openapi.PackBool> res = await api.inspectDo(
+                  onTap: () async {
+                    /// 解析状态：0-未解析 1-3d解析中 2-3d解析完成 3-2d解析中 4-2d解析完成 5-全部解析完成
+                    if (model.viewStatus == 1 ||
+                        resolveAccept == S.current.parsingOngoing) {
+                      return;
+                    }
+                    setState(() {
+                      resolveAccept = S.current.parsingOngoing;
+                    });
+                    // 提醒正在解析中
+                    toastInfo(S.current.waitAMoment);
+                    // 解析饰品
+                    final api = BaseNetWork.instance.openapi.getInspectApi();
+                    try {
+                      final Response<Openapi.PackBool> res =
+                          await api.inspectDo(
                         appAsset: model.appAsset,
                         marketHashName: model.marketHashName,
-                        actionLink: model.actionLink);
-                    if (res.statusCode == 200 && res.data!.code == 0) {}
-                  } catch (e) {
-                    Log.e(e);
-                  }
-                },
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: AppColors.fromHex('#000000', alpha: 0.5),
-                    borderRadius: const BorderRadius.all(Radius.circular(2)),
-                  ),
-                  padding:
-                      const EdgeInsets.symmetric(vertical: 4, horizontal: 15),
-                  child: Text(
-                    resolveAccept,
-                    style:
-                        TextStyle(fontSize: 22.customFit, color: Colors.white),
-                  ),
-                ),
-              ),
+                        actionLink: model.actionLink,
+                      );
+                      if (res.statusCode == 200 && res.data!.code == 0) {
+                        const period = const Duration(seconds: 10);
+                        _timer = Timer.periodic(period, (timer) {
+                          _initPageData();
+                          toastInfo(model.viewStatus.toString());
+                          if (model.viewStatus == 2) {
+                            _timer.cancel();
+                            // 加载进度条
+                            initTimer();
+                          }
+                        });
+                      }
+                    } catch (e) {
+                      Log.e(e);
+                    }
+                  },
+                  // 解析按钮
+                  child: _parseButtonStatus()),
             ),
 
           /// 3D入口
@@ -505,8 +537,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
               model.viewStatus == 3 ||
               model.viewStatus == 4)
             Positioned(
-              top: 0,
-              right: 0,
+              top: 18,
+              right: 16,
               child: GestureDetector(
                 behavior: HitTestBehavior.translucent,
                 onTap: () async {
@@ -526,30 +558,41 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                     ),
                   );
                 },
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 10,
-                  ),
-                  child: IconFont(
-                    IconNames.icon_s_3_d,
-                    size: 37.customFit,
-                    color: '#FFFFFF',
-                  ),
+                child: Column(
+                  children: [
+                    Container(
+                      height: 33,
+                      width: 33,
+                      decoration: BoxDecoration(
+                        color: AppColors.fromHex('#000000'),
+                        borderRadius:
+                            const BorderRadius.all(Radius.circular(50)),
+                      ),
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 4, horizontal: 6),
+                      child: IconFont(
+                        IconNames.icon_a_3_d_02,
+                      ),
+                    ),
+                    Gaps.vGap5,
+                    Text(S.current.viewing,
+                        style: TextStyle(color: Colors.white, fontSize: 12))
+                  ],
                 ),
               ),
             ),
           // if (model.hadSticker)
           //   Positioned(
-          //       bottom: 0,
-          //       left: 0,
-          //       right: 0,
-          //       child: Row(
-          //         mainAxisAlignment: MainAxisAlignment.end,
-          //         children: model.stickerJson
-          //             .map((p0) => coverDecalsWidget(p0))
-          //             .toList(),
-          //       ))
+          //     bottom: 0,
+          //     left: 0,
+          //     right: 0,
+          //     child: Row(
+          //       mainAxisAlignment: MainAxisAlignment.end,
+          //       children: model.stickerJson
+          //           .map((p0) => coverDecalsWidget(p0))
+          //           .toList(),
+          //     ),
+          //   )
         ],
       ),
     );
@@ -565,7 +608,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
             borderRadius: BorderRadius.circular(50), //圆角度数
             child: Container(
               padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
-              color: AppColors.colorFFF,
+              color: Color.fromRGBO(255, 255, 255, 0.2),
               child: Text(
                 '${sticker.wear}%',
                 style: const TextStyle(fontSize: 11),
@@ -574,8 +617,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
           ),
           Gaps.vGap4,
           SizedBox(
-            width: 30,
-            height: 30,
+            width: 40,
+            height: 40,
             child: NetImage(url: sticker.img),
           )
         ],
@@ -1193,6 +1236,39 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
         ),
       ),
     );
+  }
+
+  // 点击解析切换按钮样式
+  Widget _parseButtonStatus() {
+    if (model.viewStatus == 1 || resolveAccept == S.current.parsingOngoing) {
+      // 解析中
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(50), //圆角度数
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 15),
+          color: Color.fromRGBO(255, 255, 255, 0.2),
+          child: Text(
+            resolveAccept,
+            style: TextStyle(fontSize: 22.customFit, color: Color(0xFFFFFFFF)),
+          ),
+        ),
+      );
+    } else {
+      // 解析
+      return Container(
+        decoration: BoxDecoration(
+          color: AppColors.fromHex('#FFFFFF'),
+          borderRadius: const BorderRadius.all(Radius.circular(15)),
+          border:
+              new Border.all(color: Color(0xFFFF6B10), width: 0.5), // 边色与边宽度
+        ),
+        padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 15),
+        child: Text(
+          resolveAccept,
+          style: TextStyle(fontSize: 22.customFit, color: Color(0xFFFF6B10)),
+        ),
+      );
+    }
   }
 
   /*

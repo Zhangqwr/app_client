@@ -693,5 +693,15 @@
   "time":"时间",
   "sizer":"筛选器",
   "goodsHadSellDetailTips":"当前商品已被其他人买走啦，下次记得动作要快啊~",
-  "message":"消息"
+  "message":"消息",
+  "mineMenuItemTitleMyCollect":"收藏",
+  "viewing":"3D检视",
+  "trendRank":"趋势排行",
+  "discountRank":"折扣榜单",
+  "recommendSection":"套装推荐",
+  "hotSales":"热销",
+  "increaseRange":"涨幅",
+  "decreaseRange":"降幅",
+  "comparison":"对比",
+  "recommendSectionTitle":"最专业的CSGO饰品套装搭配"
 }

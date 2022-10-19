@@ -262,6 +262,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "commonBtnTitleToMarket":
             MessageLookupByLibrary.simpleMessage("Go to the market"),
         "commonBtnTitleWant": MessageLookupByLibrary.simpleMessage("Purchase"),
+        "comparison": MessageLookupByLibrary.simpleMessage("comparison"),
         "complete": MessageLookupByLibrary.simpleMessage("Complete"),
         "completeSetup": MessageLookupByLibrary.simpleMessage("Complete setup"),
         "confirmBinding":
@@ -321,6 +322,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "deSelling": MessageLookupByLibrary.simpleMessage("off sale"),
         "deSellingFail":
             MessageLookupByLibrary.simpleMessage("off sale failed"),
+        "decreaseRange": MessageLookupByLibrary.simpleMessage("decreaseRange"),
+        "discountRank": MessageLookupByLibrary.simpleMessage("discountRank"),
         "downTheShelves": MessageLookupByLibrary.simpleMessage("off sale"),
         "downTheShelvesConfirm":
             MessageLookupByLibrary.simpleMessage("off sale confirm"),
@@ -432,6 +435,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "hotRecommend": MessageLookupByLibrary.simpleMessage("Hot recommend"),
         "hotRecommendTitle":
             MessageLookupByLibrary.simpleMessage("Find the hot items"),
+        "hotSales": MessageLookupByLibrary.simpleMessage("hotSales"),
         "hour": MessageLookupByLibrary.simpleMessage("hour"),
         "iSee": MessageLookupByLibrary.simpleMessage("I see"),
         "idleLoadingText":
@@ -448,6 +452,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "include": MessageLookupByLibrary.simpleMessage("Include"),
         "includeNonWithdrawalBalance": MessageLookupByLibrary.simpleMessage(
             "Include non-withdrawal balance"),
+        "increaseRange": MessageLookupByLibrary.simpleMessage("increaseRange"),
         "inputCodeVerification": MessageLookupByLibrary.simpleMessage(
             "Please type in verification code"),
         "inputPhoneNumber": MessageLookupByLibrary.simpleMessage(
@@ -524,6 +529,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Followed item"),
         "mineMenuItemTitleHelpCenter":
             MessageLookupByLibrary.simpleMessage("Help center"),
+        "mineMenuItemTitleMyCollect":
+            MessageLookupByLibrary.simpleMessage("收藏"),
         "mineMenuItemTitleMyWant":
             MessageLookupByLibrary.simpleMessage("My purchasing"),
         "mineMenuItemTitleSellingManage":
@@ -753,6 +760,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "rechargeNote2": m15,
         "rechargeNote3": MessageLookupByLibrary.simpleMessage(
             "3.A refund service charge of 1% of the recharge amount will be charged for the refund."),
+        "recommendSection":
+            MessageLookupByLibrary.simpleMessage("recommendSection"),
+        "recommendSectionTitle":
+            MessageLookupByLibrary.simpleMessage("最专业的CSGO饰品套装搭配"),
         "referencePrice":
             MessageLookupByLibrary.simpleMessage("Reference price"),
         "refreshCompleteText":
@@ -982,6 +993,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "3. The buyer sends the Steam transaction offer to the seller in CS2GO App;"),
         "transactionSuspendWait": MessageLookupByLibrary.simpleMessage(
             "Trading is pending, please be patient"),
+        "trendRank": MessageLookupByLibrary.simpleMessage("trendRank"),
         "turnToConfirm":
             MessageLookupByLibrary.simpleMessage("Go to token confirmation"),
         "turnToSteamSend":
@@ -998,6 +1010,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "Use new bank card to withdraw"),
         "userAgreement": MessageLookupByLibrary.simpleMessage("User agreement"),
         "versionUpdate": MessageLookupByLibrary.simpleMessage("Version update"),
+        "viewing": MessageLookupByLibrary.simpleMessage("3D检视"),
         "waitAMoment": MessageLookupByLibrary.simpleMessage(
             "View diagram request has beensned, please wait patiently"),
         "waitBuyerOffer":

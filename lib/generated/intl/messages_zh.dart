@@ -218,6 +218,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "commonBtnTitleTermination": MessageLookupByLibrary.simpleMessage("终止"),
         "commonBtnTitleToMarket": MessageLookupByLibrary.simpleMessage("前往市场"),
         "commonBtnTitleWant": MessageLookupByLibrary.simpleMessage("求购"),
+        "comparison": MessageLookupByLibrary.simpleMessage("对比"),
         "complete": MessageLookupByLibrary.simpleMessage("完成"),
         "completeSetup": MessageLookupByLibrary.simpleMessage("完成设置"),
         "confirmBinding": MessageLookupByLibrary.simpleMessage("确认绑定"),
@@ -258,6 +259,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "day": MessageLookupByLibrary.simpleMessage("天"),
         "deSelling": MessageLookupByLibrary.simpleMessage("已下架"),
         "deSellingFail": MessageLookupByLibrary.simpleMessage("下架失败"),
+        "decreaseRange": MessageLookupByLibrary.simpleMessage("降幅"),
+        "discountRank": MessageLookupByLibrary.simpleMessage("折扣榜单"),
         "downTheShelves": MessageLookupByLibrary.simpleMessage("下架"),
         "downTheShelvesConfirm": MessageLookupByLibrary.simpleMessage("下架确认"),
         "downloadNow": MessageLookupByLibrary.simpleMessage("立即下载"),
@@ -347,6 +350,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "hintsSearchAccessory": MessageLookupByLibrary.simpleMessage("请输入饰品名称"),
         "hotRecommend": MessageLookupByLibrary.simpleMessage("热门推荐"),
         "hotRecommendTitle": MessageLookupByLibrary.simpleMessage("发现好饰品"),
+        "hotSales": MessageLookupByLibrary.simpleMessage("热销"),
         "hour": MessageLookupByLibrary.simpleMessage("时"),
         "iSee": MessageLookupByLibrary.simpleMessage("我明白了"),
         "idleLoadingText": MessageLookupByLibrary.simpleMessage("上拉加载"),
@@ -358,6 +362,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "include": MessageLookupByLibrary.simpleMessage("包括"),
         "includeNonWithdrawalBalance":
             MessageLookupByLibrary.simpleMessage("包含不可提现余额"),
+        "increaseRange": MessageLookupByLibrary.simpleMessage("涨幅"),
         "inputCodeVerification": MessageLookupByLibrary.simpleMessage("输入验证码"),
         "inputPhoneNumber": MessageLookupByLibrary.simpleMessage("输入您手机号"),
         "invalidGoods": MessageLookupByLibrary.simpleMessage("无效饰品"),
@@ -419,6 +424,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("关注单品"),
         "mineMenuItemTitleHelpCenter":
             MessageLookupByLibrary.simpleMessage("帮助中心"),
+        "mineMenuItemTitleMyCollect":
+            MessageLookupByLibrary.simpleMessage("收藏"),
         "mineMenuItemTitleMyWant": MessageLookupByLibrary.simpleMessage("我的求购"),
         "mineMenuItemTitleSellingManage":
             MessageLookupByLibrary.simpleMessage("在售管理"),
@@ -612,6 +619,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "rechargeNote2": m15,
         "rechargeNote3":
             MessageLookupByLibrary.simpleMessage("3.充值退款将收取充值金额的1%作为退款服务费。"),
+        "recommendSection": MessageLookupByLibrary.simpleMessage("套装推荐"),
+        "recommendSectionTitle":
+            MessageLookupByLibrary.simpleMessage("最专业的CSGO饰品套装搭配"),
         "referencePrice": MessageLookupByLibrary.simpleMessage("参考价："),
         "refreshCompleteText": MessageLookupByLibrary.simpleMessage("刷新成功"),
         "refreshFailedText": MessageLookupByLibrary.simpleMessage("刷新失败"),
@@ -800,6 +810,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "3.买家在CS2GO App内给卖家发起Steam交易报价；"),
         "transactionSuspendWait":
             MessageLookupByLibrary.simpleMessage("交易暂挂中，请耐心等待"),
+        "trendRank": MessageLookupByLibrary.simpleMessage("趋势排行"),
         "turnToConfirm": MessageLookupByLibrary.simpleMessage("前往令牌确认"),
         "turnToSteamSend": MessageLookupByLibrary.simpleMessage("前往Steam发货"),
         "type": MessageLookupByLibrary.simpleMessage("类型"),
@@ -813,6 +824,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("使用新银行卡提现"),
         "userAgreement": MessageLookupByLibrary.simpleMessage("用户协议"),
         "versionUpdate": MessageLookupByLibrary.simpleMessage("版本更新"),
+        "viewing": MessageLookupByLibrary.simpleMessage("3D检视"),
         "waitAMoment": MessageLookupByLibrary.simpleMessage("检视图请求已发起，请耐心等待"),
         "waitBuyerOffer": MessageLookupByLibrary.simpleMessage("等待买家报价"),
         "waitBuyerPay": MessageLookupByLibrary.simpleMessage("等待买家支付"),

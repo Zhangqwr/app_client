@@ -6999,6 +6999,106 @@ class S {
       args: [],
     );
   }
+
+  /// `收藏`
+  String get mineMenuItemTitleMyCollect {
+    return Intl.message(
+      '收藏',
+      name: 'mineMenuItemTitleMyCollect',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `3D检视`
+  String get viewing {
+    return Intl.message(
+      '3D检视',
+      name: 'viewing',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `trendRank`
+  String get trendRank {
+    return Intl.message(
+      'trendRank',
+      name: 'trendRank',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `discountRank`
+  String get discountRank {
+    return Intl.message(
+      'discountRank',
+      name: 'discountRank',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `recommendSection`
+  String get recommendSection {
+    return Intl.message(
+      'recommendSection',
+      name: 'recommendSection',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `hotSales`
+  String get hotSales {
+    return Intl.message(
+      'hotSales',
+      name: 'hotSales',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `increaseRange`
+  String get increaseRange {
+    return Intl.message(
+      'increaseRange',
+      name: 'increaseRange',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `decreaseRange`
+  String get decreaseRange {
+    return Intl.message(
+      'decreaseRange',
+      name: 'decreaseRange',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `comparison`
+  String get comparison {
+    return Intl.message(
+      'comparison',
+      name: 'comparison',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `最专业的CSGO饰品套装搭配`
+  String get recommendSectionTitle {
+    return Intl.message(
+      '最专业的CSGO饰品套装搭配',
+      name: 'recommendSectionTitle',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
