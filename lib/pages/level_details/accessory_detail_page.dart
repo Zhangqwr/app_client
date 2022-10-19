@@ -75,6 +75,32 @@ void turnToSecondaryDetails(
   );
 }
 
+/// 打开3D检视页面
+/// context 上下文
+/// appAsset 饰品标识
+/// hashName 饰品对应的HashName
+/// name 页面显示的标题
+void open3DAnalysisPage({
+  required BuildContext context,
+  required String appAsset,
+  required String? hashName,
+  required String? name,
+}) {
+  String url = "${Env.envConfig.webBaseUrl}/3d?appAsset=${appAsset.asUriQuery}";
+  // String url =
+  //     "http://192.168.203.34:4399/3d?appAsset=${model.appAsset.asUriQuery}";
+  if (hashName != null) {
+    url += "&hashName=${hashName.asUriQuery}";
+  }
+  NavigatorUtils.push(
+    context,
+    BrowserPageRoute(
+      url: url,
+      title: name,
+    ),
+  );
+}
+
 /// 单个饰品详情
 class SecondaryDetails extends StatefulWidget {
   /// 用于请求上架过的物品
@@ -479,7 +505,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                     context: context,
                     barrierColor: Colors.black.withOpacity(0.96),
                     builder: (context) => ImagePreview(
-                          model: model,
+                          url: model.view2d ?? "",
                         ));
               }
             },
@@ -542,21 +568,11 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
               child: GestureDetector(
                 behavior: HitTestBehavior.translucent,
                 onTap: () async {
-                  String url =
-                      "${Env.envConfig.webBaseUrl}/3d?appAsset=${model.appAsset.asUriQuery}";
-                  // String url =
-                  //     "http://192.168.203.34:4399/3d?appAsset=${model.appAsset.asUriQuery}";
-                  if (model.marketHashName != null) {
-                    url += "&hashName=${model.marketHashName!.asUriQuery}";
-                  }
-                  print(url);
-                  NavigatorUtils.push(
-                    context,
-                    BrowserPageRoute(
-                      url: url,
-                      title: model.name,
-                    ),
-                  );
+                  open3DAnalysisPage(
+                      context: context,
+                      appAsset: model.appAsset,
+                      hashName: model.marketHashName,
+                      name: model.name);
                 },
                 child: Column(
                   children: [

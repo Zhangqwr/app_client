@@ -6,9 +6,9 @@ import 'package:webview_flutter/webview_flutter.dart';
 class CookieCleaner extends BrowserListener {
   /// webview 创建了
   void onWebViewCreated(
-      WebViewController controller, BuildContext context) async {
+      WebViewController controller, State<BrowserWidget> state) async {
     final cookieManager = WebviewCookieManager();
     await cookieManager.clearCookies();
-    super.onWebViewCreated(controller, context);
+    super.onWebViewCreated(controller, state);
   }
 }

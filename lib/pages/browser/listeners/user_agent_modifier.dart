@@ -20,16 +20,16 @@ class UserAgentModifier extends BrowserListener {
   /// webview 创建了
   @override
   void onWebViewCreated(
-      WebViewController controller, BuildContext context) async {
+      WebViewController controller, State<BrowserWidget> state) async {
     await _modifyUserAgentByController(controller);
-    super.onWebViewCreated(controller, context);
+    super.onWebViewCreated(controller, state);
   }
 
   @override
-  void onWebViewStartLoad(
-      WebViewController controller, String url, BuildContext context) async {
+  void onWebViewStartLoad(WebViewController controller, String url,
+      State<BrowserWidget> state) async {
     await _modifyUserAgentByController(controller);
-    super.onWebViewStartLoad(controller, url, context);
+    super.onWebViewStartLoad(controller, url, state);
   }
 
   _modifyUserAgentByController(WebViewController controller) async {

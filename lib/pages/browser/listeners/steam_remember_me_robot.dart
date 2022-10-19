@@ -7,8 +7,8 @@ import 'package:webview_flutter/webview_flutter.dart';
 /// steam 登陆页，自动勾选记住我
 class SteamRememberMeRobot extends BrowserListener {
   @override
-  void onWebViewFinishLoad(
-      WebViewController controller, String url, BuildContext context) async {
+  void onWebViewFinishLoad(WebViewController controller, String url,
+      State<BrowserWidget> state) async {
     if (url.contains('https://steamcommunity.com/login/home/')) {
       try {
         await controller.runJavascript(WebViewConstants.clickRememberMeJs);
@@ -16,6 +16,6 @@ class SteamRememberMeRobot extends BrowserListener {
         Log.d('$_');
       }
     }
-    super.onWebViewFinishLoad(controller, url, context);
+    super.onWebViewFinishLoad(controller, url, state);
   }
 }
