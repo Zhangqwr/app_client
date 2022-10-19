@@ -26,7 +26,7 @@ class SteamTradeOfferURLUploader extends BrowserListener {
   }
 
   _fetchTradeOfferURL(
-      WebViewController controller, BuildContext context) async {
+      WebViewController controller, State<BrowserWidget> state) async {
     try {
       String tradeOfferURL = await controller.runJavascriptReturningResult("""
       window.document.getElementById("trade_offer_access_url").value
@@ -43,10 +43,10 @@ class SteamTradeOfferURLUploader extends BrowserListener {
       _callback(SteamInfoPageFailResult(reason: response.data!));
     } catch (e) {
       if (widgetVisible) {
-        final retry =
-            await presentFailedRequireTryDialog(context, e.asErrorString());
+        final retry = await presentFailedRequireTryDialog(
+            state.context, e.asErrorString());
         if (retry == true) {
-          return _fetchTradeOfferURL(controller, context);
+          return _fetchTradeOfferURL(controller, state);
         }
       }
       _callback(SteamInfoPageFailResult(reason: e));
@@ -64,20 +64,20 @@ class SteamTradeOfferURLUploader extends BrowserListener {
 
   /// 页面加载完成
   @override
-  void onWebViewFinishLoad(
-      WebViewController controller, String url, BuildContext context) async {
+  void onWebViewFinishLoad(WebViewController controller, String url,
+      State<BrowserWidget> state) async {
     if (_isSteamTradeOfferUrl(url)) {
-      await _fetchTradeOfferURL(controller, context);
+      await _fetchTradeOfferURL(controller, state);
     }
 
-    super.onWebViewFinishLoad(controller, url, context);
+    super.onWebViewFinishLoad(controller, url, state);
   }
 
   /// 加载出错
   @override
   void onWebViewError(WebViewController controller, WebResourceError error,
-      BuildContext context) {
+      State<BrowserWidget> state) {
     _callback(SteamInfoPageFailResult(reason: error));
-    super.onWebViewError(controller, error, context);
+    super.onWebViewError(controller, error, state);
   }
 }
