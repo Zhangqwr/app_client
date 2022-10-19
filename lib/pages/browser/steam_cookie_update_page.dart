@@ -44,11 +44,7 @@ class _SteamCookieUpdatePageState extends State<SteamCookieUpdatePage> {
   late final BrowserWidget _cachedBrowser = BrowserWidget(
     url: _urlDefault,
     listener: BrowserListener.chain([
-      CookieCleaner([
-        _urlSteamLogin,
-        _urlSteamLogin,
-        "https://steamcommunity.com/",
-      ]),
+      CookieCleaner(),
       SteamRememberMeRobot(),
       SteamExpectIdChecker(
         onFail: _onSteamIdCheckFail,
