@@ -6,7 +6,9 @@ import 'package:flutter/cupertino.dart';
 Future<bool?> presentFailedRequireTryDialog(
     BuildContext context, String? message) {
   return AppDialog<bool?>(
-    content: message ?? S.current.failedPleaseTryOrNot,
+    content: message == null
+        ? S.current.failedPleaseTryOrNot
+        : "${S.current.failedPleaseTryOrNot}（$message）",
     actions: [
       AppDialogAction.cancel(
         onTap: () {

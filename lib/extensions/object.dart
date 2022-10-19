@@ -55,4 +55,32 @@ extension ObjectExtension on Object {
         }
     }
   }
+
+  /// 判断该错误是不是404.
+  /// 包含 http 404，以及 { code: 404, ... }
+  bool is404() {
+    switch (runtimeType) {
+
+      /// 错误响应
+      case Response:
+        final r = this as Response<dynamic>;
+        if (r.statusCode == 404) {
+          return true;
+        }
+        if (r.data != null) {
+          try {
+            return (r.data.code as int) == 404;
+          } catch (_) {
+            return false;
+          }
+        }
+        return false;
+
+      /// 网络框架异常
+      case DioError:
+        return (this as DioError).response?.statusCode == 404;
+      default:
+        return false;
+    }
+  }
 }

@@ -15,12 +15,17 @@ class SellListModel extends ViewStateRefreshListModel<SellingItemModel> {
   bool get loadMoreNeedLogin => true;
 
   /// 过滤参数Model
-  final FilterRequestParameter _filterParameter = FilterRequestParameter();
+  FilterRequestParameter _filterParameter = FilterRequestParameter();
 
   FilterRequestParameter get filterParameter => _filterParameter;
 
   // 属于通用筛选器请求时需要上报搜索结果
   bool? needReportBelongToCommonFilter;
+
+  // 重置筛选条件
+  void resetRequestParameter() {
+    _filterParameter = FilterRequestParameter();
+  }
 
   // 设置排序参数，然后进行刷新
   void setFilterParameterWithOrderBy(int orderBy) {

@@ -3,7 +3,11 @@ part of requirement_checker;
 /// 当日提现订单数量校验
 class WithdrawBufferChecker implements RequirementItemChecker<bool?> {
   @override
-  Future<bool?> process(BuildContext context) {
+  Future<bool?> process(BuildContext context, BusinessTypeEnum? forBusiness) {
+    EventTracker.unifiedReporting("check_fail_reason", {
+      "business": forBusiness.toString(),
+      "reason": this.eventTrackerReason,
+    });
     return presentTooMuchWithdrawDialog(context);
   }
 

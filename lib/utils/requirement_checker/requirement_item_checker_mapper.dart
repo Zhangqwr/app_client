@@ -41,6 +41,8 @@ extension Mapper on RequirementItem {
         return ShopOfflineChecker();
       case RequirementItem.steamTradeAble:
         return SteamTradeAbleChecker();
+      case RequirementItem.partnerSteamTradeAble:
+        return SteamPartnerTradeAbleChecker();
       case RequirementItem.marketNotExist:
         return MarketNotExistChecker();
       case RequirementItem.wantNotExist:
@@ -55,6 +57,10 @@ extension Mapper on RequirementItem {
         return PhoneBindingChecker();
       case RequirementItem.orderNotExist:
         return OrderNotExistChecker();
+      case RequirementItem.steamGuard:
+        return SteamGuardChecker();
+      case RequirementItem.serverMessage:
+        return ServerMessageChecker();
     }
   }
 }

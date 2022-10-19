@@ -59,25 +59,21 @@ import 'package:provider/provider.dart';
 
 /// 统一跳转物品详情页面
 /// context 上下文
-/// isNotUserGoods 是否不是用户物品
 /// appAsset 用于请求上架过的物品
+/// hashName 用于请求上架过的物品(上架的dqf物品，需要物品的marketHashName)
 /// steamAppAsset 用于请求未上架过的物品
 /// fromMarket 来自在架市场
 void turnToSecondaryDetails(
     {required BuildContext context,
-    bool? isNotUserGoods,
     required String? appAsset,
+    required String? hashName,
     required String? steamAppAsset,
     bool? fromMarket}) async {
-  // 用户上架的物品才能跳转
-  if (isNotUserGoods == true) {
-    Log.d('非用户上架物品');
-    return;
-  }
   NavigatorUtils.push(
     context,
     SecondaryDetailsRoute(
         appAsset: appAsset,
+        hashName: hashName,
         steamAppAsset: steamAppAsset,
         fromMarket: fromMarket),
   );
@@ -87,6 +83,9 @@ void turnToSecondaryDetails(
 class SecondaryDetails extends StatefulWidget {
   /// 用于请求上架过的物品
   final String? appAsset;
+
+  /// 用于请求上架过的物品(上架的dqf物品，需要物品的marketHashName)
+  final String? hashName;
 
   /// 用于请求未上架过的物品，或者不知道有没有上架(例如成交历史里边的供应订单，物品没有上架过，只能通过库存信息获取详细信息)
   final String? steamAppAsset;
@@ -98,6 +97,7 @@ class SecondaryDetails extends StatefulWidget {
   const SecondaryDetails(
       {Key? key,
       @QueryParam("appAsset") required this.appAsset,
+      @QueryParam("hashName") required this.hashName,
       @QueryParam("steamAppAsset") required this.steamAppAsset,
       this.fromMarket})
       : super(key: key);
@@ -113,6 +113,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
 
   // 数据是否初始化成功
   bool initDataSuc = false;
+
+  // 饰品通过接口返回是404，表示饰品不存在，用于区分饰品名称无效导致的饰品无效，展示特定提示，支持刷新
+  bool goodsState404 = false;
 
   // 饰品信息
   late GoodsDetailData model;
@@ -195,12 +198,17 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
       if (getMarketDetail) {
         final respGoods = await BaseNetWork.instance.openapi
             .getMarketApi()
-            .marketInfo(appAsset: realAppAsset);
+            .marketInfo(
+                appAsset: realAppAsset, marketHashName: widget.hashName);
         if (respGoods.statusCode == 200 && respGoods.data!.code == 0) {
           final result = respGoods.data?.data;
           if (result != null && result.id > 0) {
             initDataSuc = true;
             model = GoodsDetailDataMarket(result);
+            print(model.viewStatus);
+            if (model.viewStatus == 1) {
+              resolveAccept = S.current.parsingOngoing;
+            }
           } else {
             throw ErrorCustomInit(S.current.invalidGoods);
           }
@@ -231,25 +239,28 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
     } catch (e) {
       // 接口报错(找不到物品)
       if (e is DioError && e.response?.statusCode == 404) {
+        goodsState404 = true;
         throw ErrorCustomInit(S.current.invalidGoods);
-      } else if (e is ErrorCustomInit) {
+      } else {
         rethrow;
       }
     }
 
     // 解析商家详情(解析不到卖家，不展示错误)
-    final sellerId = model.accountId;
-    if (sellerId != null && sellerId > 0) {
-      try {
-        final respSellerInfo = await BaseNetWork.instance.openapi
-            .getAccountApi()
-            .sellerInfo(sellerId: sellerId);
-        final result = respSellerInfo.data?.data;
-        if (result != null && result.id > 0) {
-          sellerMsg = result;
+    if (initDataSuc) {
+      final sellerId = model.accountId;
+      if (sellerId != null && sellerId > 0) {
+        try {
+          final respSellerInfo = await BaseNetWork.instance.openapi
+              .getAccountApi()
+              .sellerInfo(sellerId: sellerId);
+          final result = respSellerInfo.data?.data;
+          if (result != null && result.id > 0) {
+            sellerMsg = result;
+          }
+        } catch (e) {
+          Log.d('获取不到卖家信息$e');
         }
-      } catch (e) {
-        Log.d('获取不到卖家信息$e');
       }
     }
   }
@@ -267,93 +278,111 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
           Widget? child,
         ) {
           updateEventTrackerUsedContext(context);
-          return Scaffold(
-            // backgroundColor: AppColors.colorFFF,
-            appBar: AppBar(
-              leading: const CustomBackButton(),
-              backgroundColor: AppColors.colorFFF,
-              elevation: 0,
-              title: Text(S.current.goodsDetail),
-              centerTitle: true,
-              actions: [
-                if (widget.fromMarket != true)
-                  GestureDetector(
-                    onTap: () {
-                      if (!initDataSuc) {
-                        return;
-                      }
-                      NavigatorUtils.push(
-                        context,
-                        AccessoryCategoryDetailPageRoute(
-                          marketHashName: model.marketHashName.toString(),
-                        ),
-                      );
-                    },
-                    child: Container(
-                      padding: const EdgeInsets.only(right: 16),
-                      child: Center(
-                          child: Text(
-                        S.current.commonBtnTitleToMarket,
-                        style: const TextStyle(
-                            fontSize: 14,
-                            color: AppColors.color000,
-                            fontWeight: fontWeightMedium),
-                      )),
-                    ),
-                  ),
-                ShareButton(
-                  theme: ShareButtonTheme.dark,
-                  rightPadding: 16,
-                  provider: () {
-                    return ShareContent(
-                        title: model.name,
-                        url: widget.appAsset != null
-                            ? ShareLinkBuilder.buildMarketAppAssetLink(
-                                widget.appAsset!,
-                              )
-                            : widget.steamAppAsset != null
-                                ? ShareLinkBuilder
-                                    .buildMarketSteamAssetItemLink(
-                                        widget.steamAppAsset!)
-                                : '',
-                        current: getCurrentRoutePath(context.router));
-                  },
-                ),
-              ],
-            ),
-            body: FutureBuilder(
-              future: _calculation,
-              builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
-                if (snapshot.connectionState == ConnectionState.none ||
-                    snapshot.connectionState == ConnectionState.waiting) {
-                  // return showPlaceholderLoading(
-                  //   context: context,
-                  // );
-                  return SkeletonAccessoryDetail();
-                } else {
-                  if (snapshot.hasError) {
-                    if (snapshot.error is ErrorCustomInit) {
-                      final error = snapshot.error as ErrorCustomInit;
-                      return showPlaceholderInvalidData(
-                          context: context, showText: error.message);
-                    }
-                    return showPlaceholderError(
-                        context: context,
-                        onTap: () {
-                          setState(() {
-                            _calculation = _initPageData();
-                          });
-                        });
-                  } else {
-                    return _buildContent();
-                  }
-                }
-              },
-            ),
+          return FutureBuilder(
+            future: _calculation,
+            builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
+              return Scaffold(
+                  appBar: _buildAppBar(),
+                  body: _buildBaseContent(context, snapshot));
+            },
           );
         },
       ),
     );
+  }
+
+  AppBar _buildAppBar() {
+    return AppBar(
+      leading: const CustomBackButton(),
+      backgroundColor: AppColors.colorFFF,
+      elevation: 0,
+      title: Text(S.current.goodsDetail),
+      centerTitle: true,
+      actions: [
+        if (widget.fromMarket != true)
+          GestureDetector(
+            onTap: () {
+              if (!initDataSuc) {
+                return;
+              }
+              NavigatorUtils.push(
+                context,
+                AccessoryCategoryDetailPageRoute(
+                  marketHashName: model.marketHashName.toString(),
+                ),
+              );
+            },
+            child: Container(
+              padding: const EdgeInsets.only(right: 16),
+              child: Center(
+                  child: Text(
+                S.current.commonBtnTitleToMarket,
+                style: const TextStyle(
+                    fontSize: 14,
+                    color: AppColors.color000,
+                    fontWeight: fontWeightMedium),
+              )),
+            ),
+          ),
+        if (initDataSuc == true)
+          ShareButton(
+            theme: ShareButtonTheme.dark,
+            rightPadding: 16,
+            provider: () {
+              return ShareContent(
+                  title: model.name,
+                  url: widget.appAsset != null
+                      ? ShareLinkBuilder.buildMarketAppAssetLink(
+                          widget.appAsset!, widget.hashName)
+                      : widget.steamAppAsset != null
+                          ? ShareLinkBuilder.buildMarketSteamAssetItemLink(
+                              widget.steamAppAsset!)
+                          : '',
+                  current: getCurrentRoutePath(context.router));
+            },
+          ),
+      ],
+    );
+  }
+
+  Widget _buildBaseContent(
+      BuildContext context, AsyncSnapshot<dynamic> snapshot) {
+    if (snapshot.connectionState == ConnectionState.none ||
+        snapshot.connectionState == ConnectionState.waiting) {
+      // return showPlaceholderLoading(
+      //   context: context,
+      // );
+      return SkeletonAccessoryDetail();
+    } else {
+      if (snapshot.hasError) {
+        if (snapshot.error is ErrorCustomInit) {
+          final error = snapshot.error as ErrorCustomInit;
+          if (goodsState404) {
+            if (widget.appAsset != null) {
+              eventBusUtil
+                  .emit(MarketNotExistEvent(appAsset: widget.appAsset!));
+            }
+            return showPlaceholderInvalidGoods(
+                context: context,
+                onTap: () {
+                  context.router.pop();
+                });
+          } else {
+            return showPlaceholderInvalidData(
+                context: context, showText: error.message);
+          }
+        }
+        return showPlaceholderError(
+            context: context,
+            onTap: () {
+              setState(() {
+                _calculation = _initPageData();
+              });
+            });
+      } else {
+        return _buildContent();
+      }
+    }
   }
 
   // 内容
@@ -398,32 +427,36 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
         children: [
           InkWell(
             child: Container(
-              padding: const EdgeInsets.all(16),
-              height: double.infinity,
-              decoration: BoxDecoration(
-                image: DecorationImage(
-                  // image: Assets.images.my.backgroundPic,
-                  image: Assets.images.goods.goodsCoverBgBig.toImageProvider,
-                  fit: BoxFit.cover,
+                padding: const EdgeInsets.all(16),
+                height: double.infinity,
+                decoration: BoxDecoration(
+                  image: DecorationImage(
+                    // image: Assets.images.my.backgroundPic,
+                    image: model.view2dPositive != null
+                        ? ExactAssetImage(Assets.images.view2dPositiveBg.path)
+                        : ExactAssetImage(Assets.images.accessoryBg.path),
+                    fit: BoxFit.cover,
+                  ),
                 ),
-              ),
-              child: NetImage(
-                url: model.showIconUrl,
-              ),
-            ),
+                child: NetImage(
+                  fit: model.view2dPositive != null
+                      ? BoxFit.cover
+                      : BoxFit.contain,
+                  url: model.view2dPositive != null
+                      ? model.view2dPositive
+                      : model.showIconUrl,
+                )),
             onTap: () {
               // 显示2D图片
-              if (model.viewUrl != null) {
+              if (model.view2d != null && model.viewStatus == 4) {
                 showDialog(
                   context: context,
-                  barrierColor: const Color(0xE6000000),
+                  barrierColor: Colors.black.withOpacity(0.96),
                   builder: (context) => Material(
                     child: Stack(children: [
                       Center(
                           child: ExtendedImage.network(
-                        model.viewUrl.toString() +
-                            '?' +
-                            DateTime.now().millisecondsSinceEpoch.toString(),
+                        model.view2d.toString(),
                         fit: BoxFit.contain,
                         mode: ExtendedImageMode.gesture,
                         initGestureConfigHandler: (state) {
@@ -460,13 +493,13 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                         },
                       )),
                       // 下载图片
-                      if (model.viewUrl != null)
+                      if (model.view2d != null)
                         Positioned(
                           bottom: 55.customFit,
                           left: 36.customFit,
                           child: GestureDetector(
                             onTap: () async {
-                              String _imagePath = model.viewUrl.toString();
+                              String _imagePath = model.view2d.toString();
                               // 是否开启访问权限
                               // await Permission.storage.request().isGranted
                               if (await Permission.storage
@@ -514,6 +547,32 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                             ),
                           ),
                         ),
+                      // 右上角关闭按钮
+                      Positioned(
+                        top: 55.customFit,
+                        right: 36.customFit,
+                        child: GestureDetector(
+                          onTap: () async {
+                            Navigator.pop(context);
+                          },
+                          child: Container(
+                            width: 54.customFit,
+                            height: 54.customFit,
+                            margin: const EdgeInsets.only(top: 0),
+                            decoration: BoxDecoration(
+                              color: AppColors.fromHex('#000000', alpha: 0.5),
+                              borderRadius:
+                                  const BorderRadius.all(Radius.circular(4)),
+                            ),
+                            padding: const EdgeInsets.all(8),
+                            child: IconFont(
+                              IconNames.icon_close,
+                              size: 1,
+                              color: '#FFFFFF',
+                            ),
+                          ),
+                        ),
+                      ),
                     ]),
                     type: MaterialType.transparency,
                   ),
@@ -523,8 +582,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
           ),
           // 屏蔽解析功能
           if (model.exteriorValue != null &&
-              model.viewObjUrl == null &&
-              model.viewUvUrl == null)
+              (model.viewStatus == 0 || model.viewStatus == 1))
             Positioned(
               top: 8,
               left: 8,
@@ -538,11 +596,13 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                   resolveAccept = S.current.parsingOngoing;
                   toastInfo(S.current.waitAMoment);
                   setState(() {});
-                  // 物品详情
+                  // 解析饰品
                   final api = BaseNetWork.instance.openapi.getInspectApi();
                   try {
-                    final Response<Openapi.PackBool> res =
-                        await api.inspectDo(appAsset: model.appAsset);
+                    final Response<Openapi.PackBool> res = await api.inspectDo(
+                        appAsset: model.appAsset,
+                        marketHashName: model.marketHashName,
+                        actionLink: model.actionLink);
                     if (res.statusCode == 200 && res.data!.code == 0) {}
                   } catch (e) {
                     Log.e(e);
@@ -566,19 +626,27 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
 
           /// 3D入口
           /// 解析状态：0-未解析 1-3d解析中 2-3d解析完成 3-2d解析中 4-2d解析完成 5-全部解析完成
-          if (model.viewObjUrl != null && model.viewUvUrl != 'ing' ||
-              model.viewStatus == 2 ||
-              model.viewStatus == 5)
+          if (model.viewStatus == 2 ||
+              model.viewStatus == 3 ||
+              model.viewStatus == 4)
             Positioned(
               top: 0,
               right: 0,
               child: GestureDetector(
+                behavior: HitTestBehavior.translucent,
                 onTap: () async {
+                  String url =
+                      "${Env.envConfig.webBaseUrl}/3d?appAsset=${model.appAsset.asUriQuery}";
+                  // String url =
+                  //     "http://192.168.203.34:4399/3d?appAsset=${model.appAsset.asUriQuery}";
+                  if (model.marketHashName != null) {
+                    url += "&hashName=${model.marketHashName!.asUriQuery}";
+                  }
+                  print(url);
                   NavigatorUtils.push(
                     context,
                     BrowserPageRoute(
-                      url: Env.envConfig.webBaseUrl +
-                          '/3d?appAsset=${model.appAsset}',
+                      url: url,
                       title: model.name,
                     ),
                   );
@@ -1141,9 +1209,10 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
             // child: Padding(
             // padding:
             // const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
-            // 我自己的饰品，不显示关注按钮
+            // Ta人上架并且不是dqf物品时，才显示关注按钮
             Visibility(
-              visible: !defaultUserModel.isMe(model.accountId),
+              visible: !defaultUserModel.isMe(model.accountId) &&
+                  !model.isNotUserGoods,
               child: Consumer<FollowMarketIdsModel>(
                 builder: (BuildContext context, value, Widget? child) {
                   bool hadFollow = value.isFollowed(appAsset: widget.appAsset);
@@ -1197,13 +1266,27 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                       weaponType: model.categoryType,
                       hadLogin: defaultUserModel.hasUser);
 
-                  /// sku
-                  final success = await buyMarket(
-                    fromPage: PageNameEnum.skuDetail,
-                    asset: model.appAsset,
-                    price: model.price?.toDouble() ?? 0,
-                    currency: model.currencyLocal,
-                  );
+                  var success = false;
+                  // 购买dqf物品
+                  if (model.isNotUserGoods) {
+                    success = await buyDQFMarket(
+                        fromPage: PageNameEnum.spuDetail,
+                        marketHashName: model.marketHashName ?? "",
+                        asset: model.appAsset,
+                        price: model.price?.toDouble() ?? 0,
+                        currency: model.currencyLocal,
+                        activityCode: null);
+                  }
+                  // 购买普通上架物品
+                  else {
+                    success = await buyMarket(
+                      fromPage: PageNameEnum.skuDetail,
+                      asset: model.appAsset,
+                      price: model.price?.toDouble() ?? 0,
+                      currency: model.currencyLocal,
+                    );
+                  }
+
                   if (success) {
                     _markUnavailable();
                   }

@@ -1,6 +1,9 @@
 part of requirement_checker;
 
 enum RequirementItem {
+  /// 服务器提示信息
+  serverMessage,
+
   /// 是否处于登录状态
   login,
 
@@ -33,6 +36,12 @@ enum RequirementItem {
 
   /// steam 交易状态是否正常
   steamTradeAble,
+
+  /// 对方steam 交易状态是否正常
+  partnerSteamTradeAble,
+
+  /// steam令牌
+  steamGuard,
 
   /// 库存空间是否充足
   inventoryBuffer,

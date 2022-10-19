@@ -94,13 +94,16 @@ class GoodsDetailDataSteamInventory with GoodsDetailData {
   String? get userName => null;
 
   @override
-  String? get viewObjUrl => base.viewObjUrl;
+  String? get view2d => base.view2d;
 
   @override
-  String? get viewUrl => base.viewUrl;
+  String? get view2dPositive => base.view2dPositive;
 
   @override
-  String? get viewUvUrl => base.viewUvUrl;
+  String? get view2dOpposite => base.view2dOpposite;
+
+  @override
+  String? get actionLink => base.actionLink;
 
   @override
   bool get isCharacter => base.categoryType == 'Type_CustomPlayer';
@@ -113,4 +116,7 @@ class GoodsDetailDataSteamInventory with GoodsDetailData {
 
   @override
   String? get phaseName => base.phaseName;
+
+  @override
+  bool get isNotUserGoods => true;
 }

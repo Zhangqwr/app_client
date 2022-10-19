@@ -78,7 +78,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
     ]);
     final processor = await checker.check();
     if (processor != null) {
-      processor.process(context);
+      processor.process(context, BusinessTypeEnum.want);
       // 上报求购失败
       EventTrackerWant.wantLaunchFail(reason: processor.eventTrackerReason);
       return;
@@ -109,7 +109,8 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                     BalanceChecker(required: totalPrice.toDoubleOr(0));
                 final match = await balanceChecker.match();
                 if (match) {
-                  final ret = await balanceChecker.process(context);
+                  final ret = await balanceChecker.process(
+                      context, BusinessTypeEnum.want);
                   // 上报求购失败
                   EventTrackerWant.wantLaunchFail(
                       reason: balanceChecker.eventTrackerReason);
@@ -143,11 +144,13 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                 RequirementItem.balance,
                 RequirementItem.steamTradeLink,
                 RequirementItem.steamInventoryPublic,
-                RequirementItem.steamRegisterTime
+                RequirementItem.steamRegisterTime,
+                RequirementItem.steamGuard,
               ]);
               final processor = await checker.check(response: resp);
               if (processor != null) {
-                final ret = await processor.process(context);
+                final ret =
+                    await processor.process(context, BusinessTypeEnum.want);
                 // 上报求购失败
                 EventTrackerWant.wantLaunchFail(
                     reason: processor.eventTrackerReason);

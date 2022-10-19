@@ -35,7 +35,7 @@ class ZeroBuy<T> {
   /// 获取引导视图
   AssetImage getGuideImage() {
     // 默认使用英文
-    AssetGenImage result = Assets.images.fitLanguage.zeroBuyTh;
+    AssetGenImage result = Assets.images.fitLanguage.zeroBuyEn;
     switch (currentLocale.localeEnum) {
       case SupportedLocales.zh:
         result = Assets.images.fitLanguage.zeroBuyZh;

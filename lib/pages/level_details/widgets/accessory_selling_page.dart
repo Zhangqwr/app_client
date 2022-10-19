@@ -170,6 +170,7 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
     if (_model.marketHashName != widget.marketHashName) {
       _model.marketHashName = widget.marketHashName;
       _model.activityCode = widget.activityCode;
+      _model.resetRequestParameter();
 
       updateFixedFilter();
       getFixedFilterData().then((value) {
@@ -177,7 +178,9 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
         _model.initData();
 
         // 初始化筛选项信息
-        initFilterData();
+        setState(() {
+          initFilterData();
+        });
       });
     }
   }
@@ -258,6 +261,10 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
             endIndent: Dimens.screenPadding,
           ),
           itemBuilder: (context, index) {
+            // 崩溃统计标示此处可能存在越界问题
+            if (index >= _model.list.length) {
+              return Container();
+            }
             SellingItemModel item = _model.list[index];
             if (zeroBuyActivityEffective == true && index == 0) {
               // 布局完成，更新到选中位置

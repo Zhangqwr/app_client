@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/business_type.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
@@ -388,7 +389,7 @@ class _WithdrawFormState extends State<WithdrawForm> {
               ]);
               final processor = await checker.check(response: resp);
               if (processor != null) {
-                processor.process(context);
+                processor.process(context, BusinessTypeEnum.withdrawal);
                 return;
               }
               if (resp.statusCode == 200 &&

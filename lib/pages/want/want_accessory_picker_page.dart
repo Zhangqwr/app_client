@@ -1,3 +1,4 @@
+import 'package:cs2go_app/constants/business_type.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -190,7 +191,7 @@ Widget buildNode(BuildContext context, WantAccessoryPickerItemModel item) {
       ]);
       final processor = await checker.check();
       if (processor != null) {
-        processor.process(context);
+        processor.process(context, BusinessTypeEnum.want);
         return;
       }
       NavigatorUtils.push(
