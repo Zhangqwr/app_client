@@ -19,6 +19,9 @@ class AccessoryAbrasion extends StatelessWidget with AccessoryBuilder {
   /// 是否显示磨损文字描述
   final bool enableText;
 
+  /// 是否显示磨损文字描述的标题（磨损：）
+  final bool enableTextTitle;
+
   /// 磨损度文字颜色
   final Color textColor;
 
@@ -47,6 +50,7 @@ class AccessoryAbrasion extends StatelessWidget with AccessoryBuilder {
     Key? key,
     required this.value,
     this.enableText = false,
+    this.enableTextTitle = true,
     this.textColor = const Color(0xFF666666),
     this.padding,
     this.textPadding = const EdgeInsets.only(left: 0, right: 4),
@@ -67,13 +71,17 @@ class AccessoryAbrasion extends StatelessWidget with AccessoryBuilder {
 
     /// 磨损描述字符（磨损值）
     if (enableText) {
+      String abrasionText = enableTextTitle ? '${S.current.abrasion}：' : '';
+      abrasionText += value.toString();
+      abrasionText = abrasionText.breakWord();
+
       backLayerChildren.add(Row(
         children: [
           // 磨损值
           Expanded(
             child: Container(
               child: buildAbrasionText(
-                text: ('${S.current.abrasion}：' + value.toString()).breakWord(),
+                text: abrasionText,
                 textColor: textColor,
                 textFontSize: (textFontSize * 2).customFit,
               ),

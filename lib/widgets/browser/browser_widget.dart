@@ -14,9 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 part 'browser_dependency.dart';
-
 part 'browser_dependency_provider.dart';
-
 part 'browser_listener.dart';
 
 /// 浏览器页面
@@ -71,6 +69,31 @@ class _BrowserWidgetState extends State<BrowserWidget> {
 
   late final WebViewJavaScriptBridge _defaultBridge = WebViewJavaScriptBridge();
 
+  /// 记录指定的url webview事件是否被调用过。
+  /// { url: { event: bool } }
+  late final Map<String, Map<String, bool>> _eventMap = {};
+  _initEventMapForURL(String url) {
+    if (_eventMap[url] != null) {
+      return;
+    }
+    _eventMap[url] = {};
+  }
+
+  /// 检查一个url对应的事件是否触发过
+  bool _ifEventFired(String event, String url) {
+    _initEventMapForURL(url);
+    final map = _eventMap[url];
+    // _initEventMapForURL 保证了map一定有值
+    return map![url] == true;
+  }
+
+  /// 标记一个事件触发过
+  _fireEvent(String event, String url) {
+    _initEventMapForURL(url);
+    var map = _eventMap[url];
+    map![event] = true;
+  }
+
   WebViewJavaScriptBridge get _bridge =>
       widget.javascriptBridge ?? _defaultBridge;
 
@@ -82,7 +105,7 @@ class _BrowserWidgetState extends State<BrowserWidget> {
       _webViewController.complete(controller);
     }
     _bridge.updateWebViewController(controller);
-    widget.listener?.onWebViewCreated(controller, context);
+    widget.listener?.onWebViewCreated(controller, this);
   }
 
   FutureOr<NavigationDecision> _dispatchNavigationDecisionEvent(
@@ -98,11 +121,14 @@ class _BrowserWidgetState extends State<BrowserWidget> {
   }
 
   _dispatchPageStartedEvent(String url) async {
-    if (!mounted || widget.listener == null) {
+    if (!mounted ||
+        widget.listener == null ||
+        _ifEventFired("_dispatchPageStartedEvent", url)) {
       return;
     }
+    _fireEvent("_dispatchPageStartedEvent", url);
     widget.listener
-        ?.onWebViewStartLoad(await _webViewController.future, url, context);
+        ?.onWebViewStartLoad(await _webViewController.future, url, this);
   }
 
   _dispatchProgressEvent(int progress) async {
@@ -114,16 +140,19 @@ class _BrowserWidgetState extends State<BrowserWidget> {
       return;
     }
     widget.listener?.onWebViewProgressChanged(
-        await _webViewController.future, progress, context);
+        await _webViewController.future, progress, this);
   }
 
   _dispatchFinishedEvent(String url) async {
     Log.d('BrowserWidget load finished. ($url})');
-    if (!mounted || widget.listener == null) {
+    if (!mounted ||
+        widget.listener == null ||
+        _ifEventFired("_dispatchFinishedEvent", url)) {
       return;
     }
+    _fireEvent("_dispatchFinishedEvent", url);
     widget.listener
-        ?.onWebViewFinishLoad(await _webViewController.future, url, context);
+        ?.onWebViewFinishLoad(await _webViewController.future, url, this);
   }
 
   _dispatchErrorEvent(WebResourceError error) async {
@@ -131,7 +160,7 @@ class _BrowserWidgetState extends State<BrowserWidget> {
       return;
     }
     widget.listener
-        ?.onWebViewError(await _webViewController.future, error, context);
+        ?.onWebViewError(await _webViewController.future, error, this);
   }
 
   @override

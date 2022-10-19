@@ -48,8 +48,8 @@ class SteamExpectIdChecker extends BrowserListener {
 
   /// 页面加载完成
   @override
-  void onWebViewFinishLoad(
-      WebViewController controller, String url, BuildContext context) async {
+  void onWebViewFinishLoad(WebViewController controller, String url,
+      State<BrowserWidget> state) async {
     final fail = await _checkIfFail(url: url);
     if (fail) {
       onFail();
@@ -57,6 +57,6 @@ class SteamExpectIdChecker extends BrowserListener {
         return;
       }
     }
-    super.onWebViewFinishLoad(controller, url, context);
+    super.onWebViewFinishLoad(controller, url, state);
   }
 }

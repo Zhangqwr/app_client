@@ -104,7 +104,7 @@ class AppDialogDemoPage extends StatelessWidget {
                 AppDialog(
                   title: '自定义的组件都需要自己实现',
                   contentWidgets: [
-                    IconFont(IconNames.icon_alipay),
+                    IconFont(IconNames.icon_a_1_pc),
                   ],
                   actions: [
                     AppDialogAction.cancel(

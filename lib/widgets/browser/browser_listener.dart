@@ -5,32 +5,48 @@ class BrowserListener {
   BrowserListener? nextListener;
 
   /// webview 创建了
-  void onWebViewCreated(WebViewController controller, BuildContext context) {
-    nextListener?.onWebViewCreated(controller, context);
+  void onWebViewCreated(
+      WebViewController controller, State<BrowserWidget> state) {
+    if (!state.mounted) {
+      return;
+    }
+    nextListener?.onWebViewCreated(controller, state);
   }
 
   /// 开始加载页面
   void onWebViewStartLoad(
-      WebViewController controller, String url, BuildContext context) {
-    nextListener?.onWebViewStartLoad(controller, url, context);
+      WebViewController controller, String url, State<BrowserWidget> state) {
+    if (!state.mounted) {
+      return;
+    }
+    nextListener?.onWebViewStartLoad(controller, url, state);
   }
 
   /// 更新加载进度
   void onWebViewProgressChanged(
-      WebViewController controller, int progress, BuildContext context) {
-    nextListener?.onWebViewProgressChanged(controller, progress, context);
+      WebViewController controller, int progress, State<BrowserWidget> state) {
+    if (!state.mounted) {
+      return;
+    }
+    nextListener?.onWebViewProgressChanged(controller, progress, state);
   }
 
   /// 页面加载完成
   void onWebViewFinishLoad(
-      WebViewController controller, String url, BuildContext context) {
-    nextListener?.onWebViewFinishLoad(controller, url, context);
+      WebViewController controller, String url, State<BrowserWidget> state) {
+    if (!state.mounted) {
+      return;
+    }
+    nextListener?.onWebViewFinishLoad(controller, url, state);
   }
 
   /// 加载出错
   void onWebViewError(WebViewController controller, WebResourceError error,
-      BuildContext context) {
-    nextListener?.onWebViewError(controller, error, context);
+      State<BrowserWidget> state) {
+    if (!state.mounted) {
+      return;
+    }
+    nextListener?.onWebViewError(controller, error, state);
   }
 
   BrowserListener();

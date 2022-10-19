@@ -3230,20 +3230,20 @@ class S {
     );
   }
 
-  /// `Need to verify`
+  /// `steam login invalid`
   String get needVerify {
     return Intl.message(
-      'Need to verify',
+      'steam login invalid',
       name: 'needVerify',
       desc: '',
       args: [],
     );
   }
 
-  /// `Need to verify your bound Steam account, please login to complete the verification`
+  /// `Your steam login is invalid, please log in again`
   String get needVerifyYourSteamAccount {
     return Intl.message(
-      'Need to verify your bound Steam account, please login to complete the verification',
+      'Your steam login is invalid, please log in again',
       name: 'needVerifyYourSteamAccount',
       desc: '',
       args: [],
@@ -4425,16 +4425,6 @@ class S {
     return Intl.message(
       'processing',
       name: 'processing',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `resolving`
-  String get decoding2D3D {
-    return Intl.message(
-      'resolving',
-      name: 'decoding2D3D',
       desc: '',
       args: [],
     );
@@ -6995,6 +6985,116 @@ class S {
     return Intl.message(
       '当前商品已被其他人买走啦，下次记得动作要快啊~',
       name: 'goodsHadSellDetailTips',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `消息`
+  String get message {
+    return Intl.message(
+      '消息',
+      name: 'message',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `收藏`
+  String get mineMenuItemTitleMyCollect {
+    return Intl.message(
+      '收藏',
+      name: 'mineMenuItemTitleMyCollect',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `3D检视`
+  String get viewing {
+    return Intl.message(
+      '3D检视',
+      name: 'viewing',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `trendRank`
+  String get trendRank {
+    return Intl.message(
+      'trendRank',
+      name: 'trendRank',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `discountRank`
+  String get discountRank {
+    return Intl.message(
+      'discountRank',
+      name: 'discountRank',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `recommendSection`
+  String get recommendSection {
+    return Intl.message(
+      'recommendSection',
+      name: 'recommendSection',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `hotSales`
+  String get hotSales {
+    return Intl.message(
+      'hotSales',
+      name: 'hotSales',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `increaseRange`
+  String get increaseRange {
+    return Intl.message(
+      'increaseRange',
+      name: 'increaseRange',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `decreaseRange`
+  String get decreaseRange {
+    return Intl.message(
+      'decreaseRange',
+      name: 'decreaseRange',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `comparison`
+  String get comparison {
+    return Intl.message(
+      'comparison',
+      name: 'comparison',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `最专业的CSGO饰品套装搭配`
+  String get recommendSectionTitle {
+    return Intl.message(
+      '最专业的CSGO饰品套装搭配',
+      name: 'recommendSectionTitle',
       desc: '',
       args: [],
     );
