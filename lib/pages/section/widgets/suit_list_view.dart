@@ -97,11 +97,11 @@ class SuitDataListModel
     List<SuitWithItems> ret = [];
     final api = BaseNetWork.instance.openapi.getMarketApi();
     // 筛选器参数更新，打点需要同步更新
-    Response<PackListAppModelsSchemasSuitSuitWithItems> resp = await api.sectionSuit();
+    Response<PackListAppModelsSchemasSuitSuitWithItems> suits = await api.sectionSuit(
+        page: pageNum);
 
-    if (resp.statusCode == 200 && resp.data!.code == 0) {
-      List<SuitWithItems> realResult = resp.data!.data!.toList();
-      ret.addAll(realResult);
+    if (suits.data!.code == 0) {
+      ret = suits.data!.data!.toList();
     }
 
     if (needReportBelongToSearchPage == true) {

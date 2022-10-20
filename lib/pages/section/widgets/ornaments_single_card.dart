@@ -95,6 +95,12 @@ class OrnamentsSingleCard extends StatelessWidget {
         currency: item.base.currencyLocal));
     widgets.add(Gaps.hGap8);
     // 趋势标记（-3 -2 -1 1 2 3）
+    // -3: 24h降幅40%以上
+    // -2: 24h降幅20%以上
+    // -1: 24h降幅5%以上
+    //  1: 24h销售2件以上/涨幅5%以上
+    //  2: 24h销售5件以上/涨幅20%以上
+    //  3: 24h销售10件以上/涨幅40%以上
     // int trendFlag = item.trending;
     widgets.add(
         Flexible(
