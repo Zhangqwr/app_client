@@ -101,24 +101,35 @@ class OrnamentsSingleCard extends StatelessWidget {
     //  1: 24h销售2件以上/涨幅5%以上
     //  2: 24h销售5件以上/涨幅20%以上
     //  3: 24h销售10件以上/涨幅40%以上
-    // int trendFlag = item.trending;
-    widgets.add(
-        Flexible(
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: [
-            IconFont(
-              IconNames.icon_rise_icon,
-              color: '#30AF50',
-              size: 9,
-            ),
+    int trendFlag = item.base.trending!;
+    List<Widget> trendingIcons = [];
+    if(trendFlag<0){
+      for(int i=0;i<0-trendFlag;i++){
+        trendingIcons.add(
             IconFont(
               IconNames.icon_decline,
               color: '#F43040',
               size: 9,
             )
-          ],
+        );
+      }
+    }else{
+      for(int i=0;i<trendFlag;i++){
+        trendingIcons.add(
+          IconFont(
+            IconNames.icon_rise_icon,
+            color: '#30AF50',
+            size: 9,
+          ),
+        );
+      }
+    }
+    widgets.add(
+        Flexible(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: trendingIcons,
         ))
     );
 
