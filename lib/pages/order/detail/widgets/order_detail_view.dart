@@ -268,19 +268,19 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
       }
     }
     return success;
-    if (ret == true) {
-      presentSendOfferSuccessDialog(
-        context,
-        enableConfirm: false,
-        onCancel: () {
-          /// 关闭当前弹窗
-          AppDialog.dismiss(context, true);
-        },
-      );
-    }
-
-    /// 发送报价之后，不管结果如何都刷新一次订单信息
-    _reloadOrder();
+    // if (ret == true) {
+    //   presentSendOfferSuccessDialog(
+    //     context,
+    //     enableConfirm: false,
+    //     onCancel: () {
+    //       /// 关闭当前弹窗
+    //       AppDialog.dismiss(context, true);
+    //     },
+    //   );
+    // }
+    //
+    // /// 发送报价之后，不管结果如何都刷新一次订单信息
+    // _reloadOrder();
   }
 
   /// 确认令牌。只提醒
