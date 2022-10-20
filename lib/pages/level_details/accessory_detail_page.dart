@@ -255,6 +255,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
             throw ErrorCustomInit(S.current.invalidGoods);
           }
         } else {
+          _timer.cancel();
           throw ErrorCustomInit(S.current.invalidGoods);
         }
       } else if (getSteamItemDetail) {
@@ -275,6 +276,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
             throw ErrorCustomInit(S.current.invalidGoods);
           }
         } else {
+          _timer.cancel();
           throw ErrorCustomInit(S.current.invalidGoods);
         }
       }
@@ -542,7 +544,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                         _timer = Timer.periodic(period, (timer) {
                           _initPageData();
                           toastInfo(model.viewStatus.toString());
-                          if (model.viewStatus == 2) {
+                          if (model.viewStatus == 2 || model.viewStatus == 4) {
                             _timer.cancel();
                             // 加载进度条
                             initTimer();
@@ -577,22 +579,25 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                 child: Column(
                   children: [
                     Container(
-                      height: 33,
-                      width: 33,
+                      height: 30,
+                      width: 30,
                       decoration: BoxDecoration(
-                        color: AppColors.fromHex('#000000'),
+                        color: AppColors.fromHex('#000000', alpha: 0.5),
                         borderRadius:
                             const BorderRadius.all(Radius.circular(50)),
                       ),
                       padding: const EdgeInsets.symmetric(
-                          vertical: 4, horizontal: 6),
+                          vertical: 4, horizontal: 8),
                       child: IconFont(
-                        IconNames.icon_a_3_d_02,
+                        IconNames.icon_a_3_d_021,
+                        color: '#FFFFFF',
                       ),
                     ),
                     Gaps.vGap5,
-                    Text(S.current.viewing,
-                        style: TextStyle(color: Colors.white, fontSize: 12))
+                    Text(
+                      S.current.viewing,
+                      style: TextStyle(color: Colors.white, fontSize: 12),
+                    )
                   ],
                 ),
               ),
