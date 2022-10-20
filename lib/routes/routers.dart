@@ -31,6 +31,7 @@ import 'package:cs2go_app/routes/routers_demo.dart';
 import 'package:cs2go_app/routes/routers_login.dart';
 import 'package:cs2go_app/routes/routers_market.dart';
 import 'package:cs2go_app/routes/routers_private.dart';
+import 'package:cs2go_app/routes/routers_section.dart';
 import 'package:cs2go_app/routes/routers_shop.dart';
 import 'package:cs2go_app/routes/routers_stocks.dart';
 import 'package:cs2go_app/routes/routes_browser.dart';
@@ -58,6 +59,7 @@ import '../pages/browser/steam_webview_page.dart';
     ),
     ...privateRoutes,
     ...marketRoutes, // 添加商城相关的路由
+    ...sectionRoutes, // 添加专题相关的路由
     ...demoRoutes, // 添加组件列表相关的路由
     ...loginRoutes, // 添加登录相关的路由
     ...toolsRoutes, // 工具相关的路由

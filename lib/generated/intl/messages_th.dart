@@ -69,7 +69,7 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m20(time) =>
       "1.หลังจากที่ผู้จัดหาไอเท็มเริ่มเสนอราคาสินค้า ผู้ซื้อต้องยอมรับใบเสนอราคาภายใน ${time} ，";
 
-  static String m21(code) => "รอยขีด:${code}";
+  static String m21(code) => "ค่าFloat:${code}";
 
   static String m22(code) => "แม่แบบรูปแบบ:${code}";
 
@@ -94,7 +94,7 @@ class MessageLookup extends MessageLookupByLibrary {
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "Resend": MessageLookupByLibrary.simpleMessage("ส่งใหม่"),
-        "abrasion": MessageLookupByLibrary.simpleMessage("สวมใส่"),
+        "abrasion": MessageLookupByLibrary.simpleMessage("Float"),
         "accessoryWanting":
             MessageLookupByLibrary.simpleMessage("กำลังขอสั่งซื้อไอเท็มอยู่"),
         "accessoryWantingPleaseTerminalIt": MessageLookupByLibrary.simpleMessage(
@@ -909,7 +909,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Steam ของคุณเทรดไม่ได้"),
         "stickers": MessageLookupByLibrary.simpleMessage("สติกเกอร์"),
         "stickersAbrasion":
-            MessageLookupByLibrary.simpleMessage("สติกเกอร์รอยขีด"),
+            MessageLookupByLibrary.simpleMessage("ค่าFloatสติกเกอร์"),
         "storeStatus": MessageLookupByLibrary.simpleMessage("สถานะร้าน"),
         "submitFailedPleaseRetryOrContactCS":
             MessageLookupByLibrary.simpleMessage(

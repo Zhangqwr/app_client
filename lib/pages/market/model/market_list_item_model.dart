@@ -48,6 +48,17 @@ class MarketListItemModel implements AccessoryCoverData {
     return result.isNotEmpty ? null : result;
   }
 
+  /// Steam价格百分比显示内容
+  String? get steamPricePercentageStr {
+    var percent = pricePercentage;
+    if (percent == null) {
+      return null;
+    }
+
+    String result = (percent * 100).toStringAsFixed(2) + '%';
+    return result.isNotEmpty ? result : null;
+  }
+
   /// 价格百分比颜色
   String get pricePercentageColor {
     var percent = pricePercentage;
@@ -56,9 +67,9 @@ class MarketListItemModel implements AccessoryCoverData {
       return "#FFFFFF";
     }
     if (percent > 0) {
-      return "#FF6800";
-    } else {
       return "#30AF50";
+    } else {
+      return "#FF6800";
     }
   }
 

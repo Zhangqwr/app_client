@@ -12,6 +12,7 @@ import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/home/widgets/advertisement.dart';
 import 'package:cs2go_app/pages/home/widgets/last_trade.dart';
+import 'package:cs2go_app/pages/home/widgets/section.dart';
 import 'package:cs2go_app/pages/home/widgets/suggestion_market_list.dart';
 import 'package:cs2go_app/pages/home/widgets/swiper.dart';
 import 'package:cs2go_app/pages/login/model/login_data.dart';
@@ -283,7 +284,11 @@ class _HomePageState extends State<HomePage>
                                 SwiperPage(data: homeData!.swiper),
 
                               // 推荐位
-                              AdvertisementPage(
+                              // AdvertisementPage(
+                              //   data: homeData!.operationPositionList,
+                              // ),
+                              // 专题位
+                              SectionPage(
                                 data: homeData!.operationPositionList,
                               ),
 
@@ -415,35 +420,39 @@ class _HomePageState extends State<HomePage>
         // null 代表请求失败（包括网络错误及服务器错误）
         if (swiperResp != null && recentOrdersResp != null) {
           // 解析轮播图
-          // **status** | **int** | 状态, 0：enable  1:disable 2:左下侧 3:右下侧 |
+          // **status** | **int** | 状态, 0：enable  1:disable 2:左下侧 3:右下侧 4:专题列表|
           final swiperList =
               swiperResp.where((element) => element.status < 2).toList();
           // 运营位临时列表(筛选出符合条件的)
-          final operationPositionTMPList = swiperResp
-              .where((element) => (element.status == 2 || element.status == 3))
+          // final operationPositionTMPList = swiperResp
+          //     .where((element) => (element.status == 2 || element.status == 3))
+          //     .toList();
+          // 1.0.17 运营位改为专题页
+          List<openapi.Swiper> operationPositionList = swiperResp
+              .where((element) => (element.status == 4))
               .toList();
           // 最终的运营位列表
-          List<openapi.Swiper> operationPositionList = [];
-          // 添加左侧内容
-          for (int i = 0; i < operationPositionTMPList.length; i++) {
-            final element = operationPositionTMPList[i];
-            if (element.status == 2) {
-              operationPositionList.add(element);
-              break;
-            }
-          }
+          // List<openapi.Swiper> operationPositionList = [];
+          // 添加专题内容
+          // for (int i = 0; i < operationPositionTMPList.length; i++) {
+          //   final element = operationPositionTMPList[i];
+          //   if (element.status == 2) {
+          //     operationPositionList.add(element);
+          //     break;
+          //   }
+          // }
           // 添加右侧内容
-          for (int i = 0; i < operationPositionTMPList.length; i++) {
-            final element = operationPositionTMPList[i];
-            if (element.status == 3) {
-              operationPositionList.add(element);
-              break;
-            }
-          }
+          // for (int i = 0; i < operationPositionTMPList.length; i++) {
+          //   final element = operationPositionTMPList[i];
+          //   if (element.status == 3) {
+          //     operationPositionList.add(element);
+          //     break;
+          //   }
+          // }
           // 如果不是2个就不显示
-          if (operationPositionList.length != 2) {
-            operationPositionList.clear();
-          }
+          // if (operationPositionList.length != 2) {
+          //   operationPositionList.clear();
+          // }
 
           // 解析最近成交订单
           final recentOrdersList = recentOrdersResp.recent?.toList() ?? [];

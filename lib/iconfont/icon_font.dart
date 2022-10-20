@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_svg/svg.dart';
 
 enum IconNames {
-  icon_a_3_d_021, icon_open_3_d, icon_stow_3_d, icon_rise_icon, icon_decline, icon_a_3_d_02, icon_a_3_d_01, icon_see_icon, icon_complete_icon, icon_store_pc, icon_a_google_pc_2_x, icon_a_1_pc, icon_a_2_pc, icon_a_3_pc, icon_recharge_pc, icon_buy_pc, icon_news_pc, icon_sell_pc, icon_a_fill_11, icon_jiexi, icon_bianzu, icon_tuijian, icon_a_2_d_pc_2, icon_a_3_d_pc_2, icon_follow_1_pc, icon_collection_1_pc, icon_follow_2_pc, icon_drop_down_pc, icon_switch_pc, icon_collection_2_pc, icon_a_fill_1, icon_a_fill_2, icon_plus_1, icon_reduce_1, icon_refresh, icon_shop_off, icon_a_turemoney, icon_steam_complete_1, icon_facebook_2, icon_line_1, icon_mail, icon_guanbi, icon_tongzhi, icon_steam_1, icon_download_1, icon_more_1, icon_facebook_1, icon_share_icon, icon_line, icon_copy, icon_shop_off_1, icon_shop_on, icon_gaiming_01, icon_gaiming_02, icon_riqi, icon_kuaisushengjix, icon_jinzhi, icon_chenggong, icon_shibai, icon_more_2, icon_steam_unfinished, icon_phone, icon_help_31, icon_steam_complete, icon_fuzhi, icon_facebook, icon_act_qingchu_full, icon_shezhi, icon_xiaoxi, icon_gengduo, icon_tianjia, icon_a_promptpay, icon_yinhangqia, icon_balance, icon_time_1, icon_qiehuan_3, icon_reduce, icon_brightness, icon_plus, icon_rotate, icon_s_3_d, icon_more, icon_apple, icon_logo, icon_select, icon_collection_1, icon_supply, icon_quality, icon_abrasion, icon_complete, icon_normal, icon_abnormal, icon_eliminate, icon_fail, icon_success, icon_warning, icon_a_mobilephone, icon_help_3, icon_shop, icon_steam_2, icon_a_setup, icon_prohibit, icon_time, icon_download, icon_details, icon_help_2, icon_help, icon_share, icon_steam, icon_collection, icon_down, icon_a_putaway, icon_open, icon_all, icon_screen, icon_return, icon_delete, icon_close, icon_assistant, icon_news, icon_search, icon_a_homepage, icon_my, icon_stock, icon_a_shopping_mall
+  icon_open_3_d, icon_stow_3_d, icon_rise_icon, icon_decline, icon_a_3_d_02, icon_a_3_d_01, icon_see_icon, icon_complete_icon, icon_store_pc, icon_a_google_pc_2_x, icon_a_1_pc, icon_a_2_pc, icon_a_3_pc, icon_recharge_pc, icon_buy_pc, icon_news_pc, icon_sell_pc, icon_a_fill_11, icon_jiexi, icon_bianzu, icon_tuijian, icon_a_2_d_pc_2, icon_a_3_d_pc_2, icon_follow_1_pc, icon_collection_1_pc, icon_follow_2_pc, icon_drop_down_pc, icon_switch_pc, icon_collection_2_pc, icon_a_fill_1, icon_a_fill_2, icon_plus_1, icon_reduce_1, icon_refresh, icon_shop_off, icon_a_turemoney, icon_steam_complete_1, icon_facebook_2, icon_line_1, icon_mail, icon_guanbi, icon_tongzhi, icon_steam_1, icon_download_1, icon_more_1, icon_facebook_1, icon_share_icon, icon_line, icon_copy, icon_shop_off_1, icon_shop_on, icon_gaiming_01, icon_gaiming_02, icon_riqi, icon_kuaisushengjix, icon_jinzhi, icon_chenggong, icon_shibai, icon_more_2, icon_steam_unfinished, icon_phone, icon_help_31, icon_steam_complete, icon_fuzhi, icon_facebook, icon_act_qingchu_full, icon_shezhi, icon_xiaoxi, icon_gengduo, icon_tianjia, icon_a_promptpay, icon_yinhangqia, icon_balance, icon_time_1, icon_qiehuan_3, icon_reduce, icon_brightness, icon_plus, icon_rotate, icon_s_3_d, icon_more, icon_apple, icon_logo, icon_select, icon_collection_1, icon_supply, icon_quality, icon_abrasion, icon_complete, icon_normal, icon_abnormal, icon_eliminate, icon_fail, icon_success, icon_warning, icon_a_mobilephone, icon_help_3, icon_shop, icon_steam_2, icon_a_setup, icon_prohibit, icon_time, icon_download, icon_details, icon_help_2, icon_help, icon_share, icon_steam, icon_collection, icon_down, icon_a_putaway, icon_open, icon_all, icon_screen, icon_return, icon_delete, icon_close, icon_assistant, icon_news, icon_search, icon_a_homepage, icon_my, icon_stock, icon_a_shopping_mall
 }
 
 extension parseString on IconNames {
@@ -36,9 +36,6 @@ class IconFont extends StatelessWidget {
 
   static IconNames getIconNames(dynamic iconName) {
     switch (iconName) {
-      case 'icon_a_3_d_021':
-        iconName = IconNames.icon_a_3_d_021;
-        break;
       case 'icon_open_3_d':
         iconName = IconNames.icon_open_3_d;
         break;
@@ -433,16 +430,6 @@ class IconFont extends StatelessWidget {
     String svgXml;
 
     switch (this.name!) {
-      case IconNames.icon_a_3_d_021:
-        svgXml = '''
-          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
-            <path
-              d="M389.399273 517.771636L129.117091 376.413091C86.667636 356.538182 51.665455 374.923636 51.293091 417.373091l-2.56 307.153454c-0.372364 42.402909 34.024727 93.463273 76.474182 113.384728l260.282182 141.358545c42.402909 19.921455 77.405091 1.489455 77.777454-40.96l2.606546-307.153454c0.325818-42.402909-34.071273-93.416727-76.474182-113.384728zM917.876364 290.443636c47.941818-32.256 50.688-80.942545 6.050909-108.171636L589.125818 19.642182c-47.150545-24.389818-88.343273-26.344727-145.221818 3.258182L107.566545 184.226909c-47.941818 32.256-50.688 80.989091-6.050909 108.218182l323.258182 174.173091c44.637091 27.275636 110.452364 26.530909 168.354909-3.258182L917.876364 290.443636z m56.645818 121.157819c-0.325818-42.449455-35.374545-60.881455-77.777455-40.96l-280.529454 150.016c-42.356364 19.921455-76.8 70.981818-76.474182 113.384727l2.606545 312.971636c0.325818 42.402909 35.374545 60.834909 77.777455 40.913455l280.482909-150.016c42.449455-19.921455 76.846545-70.981818 76.520727-113.384728l-2.606545-312.92509z"
-              fill="''' + getColor(0, color, colors, '#333333') + '''"
-            />
-          </svg>
-        ''';
-        break;
       case IconNames.icon_open_3_d:
         svgXml = '''
           <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
@@ -495,8 +482,16 @@ class IconFont extends StatelessWidget {
         svgXml = '''
           <svg viewBox="0 0 2048 1024" xmlns="http://www.w3.org/2000/svg">
             <path
-              d="M389.399273 517.771636L129.117091 376.413091C86.667636 356.538182 51.665455 374.923636 51.293091 417.373091l-2.56 307.153454c-0.372364 42.402909 34.024727 93.463273 76.474182 113.384728l260.282182 141.358545c42.402909 19.921455 77.405091 1.489455 77.777454-40.96l2.606546-307.153454c0.325818-42.402909-34.071273-93.416727-76.474182-113.384728zM917.876364 290.443636c47.941818-32.256 50.688-80.942545 6.050909-108.171636L589.125818 19.642182c-47.150545-24.389818-88.343273-26.344727-145.221818 3.258182L107.566545 184.226909c-47.941818 32.256-50.688 80.989091-6.050909 108.218182l323.258182 174.173091c44.637091 27.275636 110.452364 26.530909 168.354909-3.258182L917.876364 290.443636z m56.645818 121.157819c-0.325818-42.449455-35.374545-60.881455-77.777455-40.96l-280.529454 150.016c-42.356364 19.921455-76.8 70.981818-76.474182 113.384727l2.606545 312.971636c0.325818 42.402909 35.374545 60.834909 77.777455 40.913455l280.482909-150.016c42.449455-19.921455 76.846545-70.981818 76.520727-113.384728l-2.606545-312.92509z"
-              fill="''' + getColor(0, color, colors, '#FFFFFF') + '''"
+              d="M1703.992889 0H297.927111C226.417778 0 164.807111 50.346667 150.528 120.433778L3.072 842.467556a150.755556 150.755556 0 0 0 147.342222 180.792888h1310.151111c284.273778 0 518.769778-222.776889 533.560889-506.936888l10.353778-199.452445A301.056 301.056 0 0 0 1703.992889 0z"
+              fill="''' + getColor(0, color, colors, '#000000') + '''"
+            />
+            <path
+              d="M1703.992889 0H297.927111C226.417778 0 164.807111 50.346667 150.528 120.433778L3.072 842.467556a150.755556 150.755556 0 0 0 147.342222 180.792888h1310.151111c284.273778 0 518.769778-222.776889 533.560889-506.936888l10.353778-199.452445A301.056 301.056 0 0 0 1703.992889 0z m0 90.339556a210.716444 210.716444 0 0 1 210.375111 221.866666l-10.410667 199.395556a444.188444 444.188444 0 0 1-443.392 421.262222H150.414222a60.188444 60.188444 0 0 1-58.936889-72.248889L238.933333 138.524444c5.745778-28.046222 30.378667-48.184889 58.993778-48.184888h1406.065778z"
+              fill="''' + getColor(1, color, colors, '#FFFFFF') + '''"
+            />
+            <path
+              d="M1125.603556 330.524444l34.133333-150.584888h362.211555a284.444444 284.444444 0 0 1 282.680889 316.245333l-1.706666 15.075555a372.963556 372.963556 0 0 1-370.631111 331.264h-422.798223l88.803556-391.566222h210.545778l-58.595556 240.981334h152.234667a205.596444 205.596444 0 0 0 204.060444-180.679112 161.166222 161.166222 0 0 0-159.971555-180.679111h-320.967111zM915.000889 179.939556a113.777778 113.777778 0 0 1 110.933333 139.264l-100.124444 435.029333a113.777778 113.777778 0 0 1-110.819556 88.291555h-490.382222a113.777778 113.777778 0 0 1-110.933333-139.320888l16.497777-71.509334h208.668445l-13.824 60.302222h239.957333a113.777778 113.777778 0 0 0 108.373334-79.246222l2.446222-8.931555 7.509333-32.369778H541.923556l11.150222-99.953778a56.888889 56.888889 0 0 1 56.547555-50.631111h208.554667l11.719111-50.744889a56.888889 56.888889 0 0 0-55.409778-69.688889H515.242667l-20.821334 90.282667H285.582222l28.330667-122.538667a113.777778 113.777778 0 0 1 110.933333-88.177778h490.097778z"
+              fill="''' + getColor(2, color, colors, '#FFFFFF') + '''"
             />
           </svg>
         ''';
