@@ -2,9 +2,7 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/pages/browser/message_handler/page_switcher.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
-import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
-import 'package:cs2go_app/generated/l10n.dart';
 import 'package:openapi/openapi.dart' as openapi;
 
 import '../../../utils/string_util.dart';

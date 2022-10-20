@@ -311,6 +311,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "getTradeOfferLinkSuccess":
             MessageLookupByLibrary.simpleMessage("获取交易链接成功"),
         "giveUp": MessageLookupByLibrary.simpleMessage("放弃"),
+        "gladToServe": MessageLookupByLibrary.simpleMessage("很高兴为您服务"),
         "goApp": MessageLookupByLibrary.simpleMessage("前往App"),
         "goAppVerifySteamCookie": MessageLookupByLibrary.simpleMessage(
             "需要验证您绑定的Steam账号，请前往App登录以完成验证"),
@@ -319,6 +320,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "goSteam": MessageLookupByLibrary.simpleMessage("查看Steam市场"),
         "goToGet": MessageLookupByLibrary.simpleMessage("前往获取"),
         "goToInventory": MessageLookupByLibrary.simpleMessage("前往库存"),
+        "goToLineDeedBack":
+            MessageLookupByLibrary.simpleMessage("点击前往 line 与客服反馈"),
         "goToLook": MessageLookupByLibrary.simpleMessage("前往查看"),
         "goToPublic": MessageLookupByLibrary.simpleMessage("前往公开"),
         "goToSet": MessageLookupByLibrary.simpleMessage("前往设置"),
@@ -476,11 +479,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "number": MessageLookupByLibrary.simpleMessage("数量"),
         "obtain": MessageLookupByLibrary.simpleMessage("获取"),
         "offLine": MessageLookupByLibrary.simpleMessage("离线"),
+        "offcialCustomerService": MessageLookupByLibrary.simpleMessage("官方客服"),
         "onLine": MessageLookupByLibrary.simpleMessage("在线"),
         "onSellFail": MessageLookupByLibrary.simpleMessage("上架失败"),
         "onSelling": MessageLookupByLibrary.simpleMessage("已上架"),
         "oneKeyFixPrice": MessageLookupByLibrary.simpleMessage("一键定价"),
         "oneKeySet": MessageLookupByLibrary.simpleMessage("一键设置"),
+        "onlineCustomerService": MessageLookupByLibrary.simpleMessage("在线客服"),
         "open": MessageLookupByLibrary.simpleMessage("打开"),
         "openDate": MessageLookupByLibrary.simpleMessage("解封日期"),
         "openInventoryVisibleFail":
@@ -658,6 +663,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "selling": MessageLookupByLibrary.simpleMessage("正在售卖"),
         "sellingGoods": MessageLookupByLibrary.simpleMessage("售卖"),
         "sellingThird": MessageLookupByLibrary.simpleMessage("在售"),
+        "sendEmail": MessageLookupByLibrary.simpleMessage("发送邮件"),
         "sendError": MessageLookupByLibrary.simpleMessage("发货失败"),
         "sendOffer": MessageLookupByLibrary.simpleMessage("发送报价"),
         "sendOfferSuc": MessageLookupByLibrary.simpleMessage("报价发送成功"),

@@ -702,6 +702,11 @@
   "hotSales":"สินค้ายอดนิยม",
   "increaseRange":"ช่วงราคาขาขึ้น",
   "decreaseRange":"ช่วงราคาขาลด",
-  "comparison":"เปรียบเทียบ",
-  "recommendSectionTitle":"การจับคู่ชุดสกินCSGO ที่เป็นมืออาชีพมากที่สุด"
+  "comparison":"เปรียบเทียบกับ",
+  "recommendSectionTitle":"การจับคู่ชุดสกินCSGO ที่เป็นมืออาชีพมากที่สุด",
+  "onlineCustomerService":"在线客服",
+  "gladToServe":"很高兴为您服务",
+  "offcialCustomerService":"官方客服",
+  "sendEmail":"发送邮件",
+  "goToLineDeedBack":"点击前往 line 与客服反馈"
 }
