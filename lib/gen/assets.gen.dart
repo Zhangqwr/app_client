@@ -66,6 +66,7 @@ class $AssetImagesGen {
   $AssetImagesOrderGen get order => const $AssetImagesOrderGen();
   $AssetImagesPlaceholderGen get placeholder =>
       const $AssetImagesPlaceholderGen();
+  $AssetImagesSectionGen get section => const $AssetImagesSectionGen();
 
   /// File path: asset/images/steam_setting_header.png
   AssetGenImage get steamSettingHeader =>
@@ -320,6 +321,22 @@ class $AssetImagesPlaceholderGen {
   /// File path: asset/images/placeholder/placeholder_ornaments.png
   AssetGenImage get placeholderOrnaments =>
       const AssetGenImage('asset/images/placeholder/placeholder_ornaments.png');
+}
+
+class $AssetImagesSectionGen {
+  const $AssetImagesSectionGen();
+
+  /// File path: asset/images/section/discount_pic.png
+  AssetGenImage get discountPic =>
+      const AssetGenImage('asset/images/section/discount_pic.png');
+
+  /// File path: asset/images/section/ranking_pic.png
+  AssetGenImage get rankingPic =>
+      const AssetGenImage('asset/images/section/ranking_pic.png');
+
+  /// File path: asset/images/section/recommend_pic.png
+  AssetGenImage get recommendPic =>
+      const AssetGenImage('asset/images/section/recommend_pic.png');
 }
 
 class $AssetImagesTabBarGen {
