@@ -12,6 +12,7 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:openapi/openapi.dart';
@@ -96,10 +97,10 @@ class SuitDataListModel
     List<SuitWithItems> ret = [];
     final api = BaseNetWork.instance.openapi.getMarketApi();
     // 筛选器参数更新，打点需要同步更新
-    final resp = await api.sectionSuit(page: pageNum);
+    Response<PackListAppModelsSchemasSuitSuitWithItems> resp = await api.sectionSuit();
 
     if (resp.statusCode == 200 && resp.data!.code == 0) {
-      List<SuitWithItems> realResult = resp.data as List<SuitWithItems>;
+      List<SuitWithItems> realResult = resp.data!.data!.toList();
       ret.addAll(realResult);
     }
 
