@@ -91,7 +91,7 @@ class SteamInventoryUploader extends BrowserListener {
     await Future.delayed(const Duration(microseconds: 2000));
   }
 
-  _do(WebViewController controller, BuildContext context) async {
+  _do(WebViewController controller, State<BrowserWidget> state) async {
     try {
       bool public = await _isRequiredInfoPublic(controller);
 
@@ -109,10 +109,10 @@ class SteamInventoryUploader extends BrowserListener {
       _callback(SteamInfoPageSuccessResult<bool>(info: public));
     } catch (e) {
       if (widgetVisible) {
-        final retry =
-            await presentFailedRequireTryDialog(context, e.asErrorString());
+        final retry = await presentFailedRequireTryDialog(
+            state.context, e.asErrorString());
         if (retry == true) {
-          return _do(controller, context);
+          return _do(controller, state);
         }
       }
       _callback(SteamInfoPageFailResult(reason: e));
@@ -121,22 +121,22 @@ class SteamInventoryUploader extends BrowserListener {
 
   /// 页面加载完成
   @override
-  void onWebViewFinishLoad(
-      WebViewController controller, String url, BuildContext context) async {
+  void onWebViewFinishLoad(WebViewController controller, String url,
+      State<BrowserWidget> state) async {
     if (_isInventoryURL(url) == false) {
       return;
     }
 
-    await _do(controller, context);
+    await _do(controller, state);
 
-    super.onWebViewFinishLoad(controller, url, context);
+    super.onWebViewFinishLoad(controller, url, state);
   }
 
   /// 加载出错
   @override
   void onWebViewError(WebViewController controller, WebResourceError error,
-      BuildContext context) {
+      State<BrowserWidget> state) {
     _callback(SteamInfoPageFailResult(reason: error));
-    super.onWebViewError(controller, error, context);
+    super.onWebViewError(controller, error, state);
   }
 }

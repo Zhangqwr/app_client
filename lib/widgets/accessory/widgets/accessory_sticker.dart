@@ -12,11 +12,17 @@ class AccessorySticker extends StatelessWidget {
   /// 两个贴纸之间的距离
   final double spacing;
 
+  final Size? stickerSize;
+
   /// 显示数据
   final List<SteamInventorySticker> urls;
 
   const AccessorySticker(
-      {Key? key, required this.urls, this.enableWear = true, this.spacing = 4})
+      {Key? key,
+      required this.urls,
+      this.enableWear = true,
+      this.spacing = 4,
+      this.stickerSize})
       : super(key: key);
 
   @override
@@ -38,6 +44,7 @@ class AccessorySticker extends StatelessWidget {
   }
 
   Widget _buildItem(SteamInventorySticker data) {
+    final imgSize = stickerSize ?? Size(16, 16);
     List<Widget> children = [];
     if (enableWear) {
       children.add(const SizedBox(
@@ -52,8 +59,8 @@ class AccessorySticker extends StatelessWidget {
     }
     children.add(
       NetImage(
-        height: 16,
-        width: 16,
+        height: imgSize.width,
+        width: imgSize.height,
         fit: BoxFit.contain,
         url: data.img,
       ),

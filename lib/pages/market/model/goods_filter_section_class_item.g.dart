@@ -10,6 +10,7 @@ GoodsFilterSectionClassItem _$GoodsFilterSectionClassItemFromJson(
         Map<String, dynamic> json) =>
     GoodsFilterSectionClassItem(
       json['title'] as String,
+      json['value'] as String,
     )
       ..list = (json['list'] as List<dynamic>?)
           ?.map(
@@ -25,6 +26,7 @@ Map<String, dynamic> _$GoodsFilterSectionClassItemToJson(
         GoodsFilterSectionClassItem instance) =>
     <String, dynamic>{
       'title': instance.title,
+      'value': instance.value,
       'list': instance.list,
       'selected': instance.selected,
       'priceConfig': instance.priceConfig,

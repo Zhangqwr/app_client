@@ -17,6 +17,9 @@ typedef SteamCookiesUploaderCallback = Function(SteamInfoPageResult result);
 class SteamCookiesUploader extends BrowserListener {
   final SteamCookiesUploaderCallback? callback;
 
+  /// 回调函数是否执行过。防止steam登陆快速跳转多个地址，造成多次回调
+  bool didCallback = false;
+
   SteamCookiesUploader({required this.callback});
 
   /// 保存SteamCookie
@@ -71,13 +74,19 @@ class SteamCookiesUploader extends BrowserListener {
     if (callback == null) {
       return;
     }
+
+    didCallback = true;
     callback!(result);
   }
 
   /// 页面加载完成
   @override
-  void onWebViewFinishLoad(
-      WebViewController controller, String url, BuildContext context) async {
+  void onWebViewFinishLoad(WebViewController controller, String url,
+      State<BrowserWidget> state) async {
+    if (!state.mounted || didCallback) {
+      return;
+    }
+
     try {
       final cookies = await perform(url: url);
 
@@ -89,13 +98,13 @@ class SteamCookiesUploader extends BrowserListener {
     } catch (error) {
       _callback(SteamInfoPageFailResult(reason: error));
     }
-    super.onWebViewFinishLoad(controller, url, context);
+    super.onWebViewFinishLoad(controller, url, state);
   }
 
   /// 加载出错
   void onWebViewError(WebViewController controller, WebResourceError error,
-      BuildContext context) {
+      State<BrowserWidget> state) {
     _callback(SteamInfoPageFailResult(reason: error));
-    super.onWebViewError(controller, error, context);
+    super.onWebViewError(controller, error, state);
   }
 }
