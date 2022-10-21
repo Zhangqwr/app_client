@@ -255,6 +255,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "currentWanting": MessageLookupByLibrary.simpleMessage("当前求购"),
         "currentWantingNum": m8,
         "custom": MessageLookupByLibrary.simpleMessage("自定义"),
+        "customerServiceCenter": MessageLookupByLibrary.simpleMessage("客服中心"),
         "dataNotFound": MessageLookupByLibrary.simpleMessage("数据不存在"),
         "day": MessageLookupByLibrary.simpleMessage("天"),
         "deSelling": MessageLookupByLibrary.simpleMessage("已下架"),

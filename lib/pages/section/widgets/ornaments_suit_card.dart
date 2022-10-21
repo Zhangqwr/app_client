@@ -42,7 +42,7 @@ class OrnamentsSuitCard extends StatelessWidget {
               Column(
                 children: <Widget>[
                   // 套装名
-                  Text(item.name),
+                  Text(""),
                   OrnamentsCard(
                     item: MarketListItemModel(item.suitItems![0]),
                     onTap: () {

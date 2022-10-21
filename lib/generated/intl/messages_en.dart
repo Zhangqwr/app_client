@@ -317,6 +317,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("current purchase order"),
         "currentWantingNum": m8,
         "custom": MessageLookupByLibrary.simpleMessage("Custom"),
+        "customerServiceCenter": MessageLookupByLibrary.simpleMessage("客服中心en"),
         "dataNotFound": MessageLookupByLibrary.simpleMessage("Data not exsit"),
         "day": MessageLookupByLibrary.simpleMessage("Day"),
         "deSelling": MessageLookupByLibrary.simpleMessage("off sale"),
@@ -395,7 +396,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "goToInventory":
             MessageLookupByLibrary.simpleMessage("Go to inventory."),
         "goToLineFeedBack":
-            MessageLookupByLibrary.simpleMessage("点击前往 line 与客服反馈"),
+            MessageLookupByLibrary.simpleMessage("点击前往 line 与客服反馈en"),
         "goToLook": MessageLookupByLibrary.simpleMessage("Go to look"),
         "goToPublic": MessageLookupByLibrary.simpleMessage("To the public"),
         "goToSet": MessageLookupByLibrary.simpleMessage("Go to set"),
@@ -594,14 +595,15 @@ class MessageLookup extends MessageLookupByLibrary {
         "number": MessageLookupByLibrary.simpleMessage("Number"),
         "obtain": MessageLookupByLibrary.simpleMessage("Obtain"),
         "offLine": MessageLookupByLibrary.simpleMessage("offline"),
-        "offcialCustomerService": MessageLookupByLibrary.simpleMessage("官方客服"),
+        "offcialCustomerService":
+            MessageLookupByLibrary.simpleMessage("官方客服en"),
         "onLine": MessageLookupByLibrary.simpleMessage("online"),
         "onSellFail": MessageLookupByLibrary.simpleMessage("On sell failed"),
         "onSelling": MessageLookupByLibrary.simpleMessage("On sell"),
         "oneKeyFixPrice":
             MessageLookupByLibrary.simpleMessage("One key to fix the price"),
         "oneKeySet": MessageLookupByLibrary.simpleMessage("One key set"),
-        "onlineCustomerService": MessageLookupByLibrary.simpleMessage("在线客服"),
+        "onlineCustomerService": MessageLookupByLibrary.simpleMessage("在线客服en"),
         "open": MessageLookupByLibrary.simpleMessage("open"),
         "openDate": MessageLookupByLibrary.simpleMessage("Unlock date"),
         "openInventoryVisibleFail": MessageLookupByLibrary.simpleMessage(
@@ -768,7 +770,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "recommendSection":
             MessageLookupByLibrary.simpleMessage("recommendSection"),
         "recommendSectionTitle":
-            MessageLookupByLibrary.simpleMessage("最专业的CSGO饰品套装搭配"),
+            MessageLookupByLibrary.simpleMessage("最专业的CSGO饰品套装搭配en"),
         "referencePrice":
             MessageLookupByLibrary.simpleMessage("Reference price"),
         "refreshCompleteText":
@@ -818,7 +820,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "selling": MessageLookupByLibrary.simpleMessage("On sale"),
         "sellingGoods": MessageLookupByLibrary.simpleMessage("selling"),
         "sellingThird": MessageLookupByLibrary.simpleMessage("On sale"),
-        "sendEmail": MessageLookupByLibrary.simpleMessage("发送邮件"),
+        "sendEmail": MessageLookupByLibrary.simpleMessage("发送邮件en"),
         "sendError": MessageLookupByLibrary.simpleMessage("Delivery failure"),
         "sendOffer": MessageLookupByLibrary.simpleMessage("Send offer"),
         "sendOfferSuc": MessageLookupByLibrary.simpleMessage("offer sent"),
