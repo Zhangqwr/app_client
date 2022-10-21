@@ -11,12 +11,17 @@ class AccessoryImage extends StatelessWidget {
   }
 
   const AccessoryImage(
-      {Key? key, this.borderRadius, required this.url, this.view2dPositive, this.aspectRatio})
+      {Key? key,
+      this.borderRadius,
+      required this.url,
+      this.view2dPositive,
+      this.aspectRatio})
       : super(key: key);
   final BorderRadius? borderRadius;
   final String url;
   final String? view2dPositive;
   final double? aspectRatio;
+
   @override
   Widget build(BuildContext context) {
     final content = Container(
@@ -30,12 +35,11 @@ class AccessoryImage extends StatelessWidget {
         ),
       ),
       child: Center(
-        child: AspectRatio(
-          aspectRatio: 85 / (view2dPositive != null ? 60 : 84), // 图片呈现比例，在图像框里边自适应
+        child: FractionallySizedBox(
+          heightFactor: 0.8,
+          widthFactor: 0.9,
           child: NetImage(
-            fit: view2dPositive != null
-                ? BoxFit.cover
-                : BoxFit.contain,
+            fit: BoxFit.contain,
             url: view2dPositive != null ? view2dPositive : url,
             placeholder:
                 Assets.images.placeholder.placeholderOrnaments.toImageProvider,
