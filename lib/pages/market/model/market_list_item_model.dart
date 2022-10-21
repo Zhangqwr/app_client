@@ -36,6 +36,33 @@ class MarketListItemModel implements AccessoryCoverData {
     return percent;
   }
 
+  // 价格百分比（当前最小在售价格相对与steam价格的比例）
+  num? get minSellPricePercentage {
+    num? currentPrice = base.localMinSellPrice;
+    num? steamPrice = base.localSteamPrice;
+    // 当前价格无效
+    if (currentPrice <= 0) {
+      return null;
+    }
+    // steam价格无效
+    if (steamPrice <= 0) {
+      return null;
+    }
+    // 两者相等不计算
+    if (currentPrice == steamPrice) {
+      return null;
+    }
+
+    num percent = currentPrice / steamPrice;
+    if (percent > 1) {
+      percent = percent - 1;
+    } else {
+      percent = 0 - (1 - percent);
+    }
+
+    return percent;
+  }
+
   /// 价格百分比显示内容
   String? get pricePercentageStr {
     // 暂时屏蔽价格百分比功能
@@ -50,7 +77,7 @@ class MarketListItemModel implements AccessoryCoverData {
 
   /// Steam价格百分比显示内容
   String? get steamPricePercentageStr {
-    var percent = pricePercentage;
+    var percent = minSellPricePercentage;
     if (percent == null) {
       return null;
     }
@@ -62,6 +89,20 @@ class MarketListItemModel implements AccessoryCoverData {
   /// 价格百分比颜色
   String get pricePercentageColor {
     var percent = pricePercentage;
+    // 基本不会出现
+    if (percent == null) {
+      return "#FFFFFF";
+    }
+    if (percent > 0) {
+      return "#30AF50";
+    } else {
+      return "#FF6800";
+    }
+  }
+
+  /// minSellPrice、steam价格百分比颜色
+  String get steamPricePercentageColor {
+    var percent = minSellPricePercentage;
     // 基本不会出现
     if (percent == null) {
       return "#FFFFFF";

@@ -95,7 +95,7 @@ class OrnamentsDiscountCard extends StatelessWidget {
         widgets.add(Container(
               alignment:Alignment.centerLeft,
             decoration: BoxDecoration(
-              color: AppColors.fromHex(item.pricePercentageColor, alpha: 0.2),
+              color: AppColors.fromHex(item.steamPricePercentageColor, alpha: 0.2),
               borderRadius: const BorderRadius.all(Radius.circular(10)),
             ),
             padding: const EdgeInsets.all(3),
@@ -105,7 +105,7 @@ class OrnamentsDiscountCard extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 // decoration: TextDecoration.lineThrough,
-                color: AppColors.fromHex(item.pricePercentageColor),
+                color: AppColors.fromHex(item.steamPricePercentageColor),
                 fontSize: 14.customFit,
               ),
             ),
