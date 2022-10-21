@@ -111,6 +111,7 @@ Widget buildMarket(BuildContext context, MarketListItemModel? item) {
       width: width,
       child: OrnamentsCard(
         item: item,
+        clean: true,
         onTap: () {
           NavigatorUtils.push(
             context,
