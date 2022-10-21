@@ -64,6 +64,17 @@ class RouteName {
   static const String transactionQuotationAssistant =
       '/tool/transactionQuotationAssistant';
 
+  // 专题相关界面
+
+  /// 趋势排行
+  static const String trendRank = '/section/trend_rank';
+
+  /// 折扣排行
+  static const String discountRank = '/section/discount_rank';
+
+  /// 套装推荐
+  static const String suit = '/section/suit';
+
   // 市场相关界面
 
   // 物品品类在售详情（单个产品单元）
@@ -137,6 +148,8 @@ class RouteName {
   /// 帮助中心
   // static const String helpCenter = '/help';
   // static const String helpDetail = '/help/detail';
+  /// 客服中心
+  static const String customerServiceCenter = '/customer_service';
   // 充值记录
   static const String chargeLog = "/my/wallet/charge";
   static const String flowLog = "/my/wallet/flow";

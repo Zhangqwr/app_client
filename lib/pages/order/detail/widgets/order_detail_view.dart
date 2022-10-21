@@ -259,20 +259,28 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
 
   /// 待发报价的需要发报价
   _deliverOrder(Order order) async {
-    final ret = await sendTradeOfferForOrder(order.orderId);
-    if (ret == true) {
-      presentSendOfferSuccessDialog(
-        context,
-        enableConfirm: false,
-        onCancel: () {
-          /// 关闭当前弹窗
-          AppDialog.dismiss(context, true);
-        },
-      );
+    /// 发送报价成功？
+    final success = await sendTradeOfferForOrder(order.orderId);
+    if (success) {
+      final revealOrder = await _promptSendTradeOfferSuccess();
+      if (revealOrder == true) {
+        context.router.replaceNamed(BuyOrderPage.routeName);
+      }
     }
-
-    /// 发送报价之后，不管结果如何都刷新一次订单信息
-    _reloadOrder();
+    return success;
+    // if (ret == true) {
+    //   presentSendOfferSuccessDialog(
+    //     context,
+    //     enableConfirm: false,
+    //     onCancel: () {
+    //       /// 关闭当前弹窗
+    //       AppDialog.dismiss(context, true);
+    //     },
+    //   );
+    // }
+    //
+    // /// 发送报价之后，不管结果如何都刷新一次订单信息
+    // _reloadOrder();
   }
 
   /// 确认令牌。只提醒
@@ -298,5 +306,21 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
         .then((data) async {
       _reloadOrder();
     });
+  }
+
+  /// 弹窗发送报价成功的弹窗。
+  /// 返回是否已经处理了路由。
+  Future<bool?> _promptSendTradeOfferSuccess() async {
+    return presentSendOfferSuccessDialog(
+      context,
+      onConfirm: () {
+        /// 关闭当前弹窗
+        AppDialog.dismiss(context, true);
+      },
+      onCancel: () {
+        /// 关闭当前弹窗
+        AppDialog.dismiss(context);
+      },
+    );
   }
 }

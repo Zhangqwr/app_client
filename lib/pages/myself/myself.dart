@@ -501,6 +501,15 @@ class _MyselfState extends State<Myself> {
             NavigatorUtils.turnToHelpCenter(context);
           },
         ),
+        // 在线客服
+        MenuMeta(
+          name: S.of(context).onlineCustomerService,
+          icon: Assets.images.my.customerserviceIcon,
+          command: (BuildContext context) {
+            NavigatorUtils.push(
+                context, CustomerServiceCenterRoute());
+          },
+        ),
       ])
     ];
   }

@@ -11,8 +11,10 @@ class ErrorPresenter extends BrowserListener {
 
   /// 加载出错
   void onWebViewError(WebViewController controller, WebResourceError error,
-      BuildContext context) async {
-    /// 判断 mounted ，需要传入 State对象，重构入参
+      State<BrowserWidget> state) async {
+    if (!state.mounted) {
+      return;
+    }
     if (!_presenting) {
       _presenting = true;
       await AppDialog(
@@ -21,20 +23,20 @@ class ErrorPresenter extends BrowserListener {
           AppDialogAction.cancel(
             onTap: () {
               _presenting = false;
-              AppDialog.dismiss(context);
-              context.router.pop();
+              AppDialog.dismiss(state.context);
+              state.context.router.pop();
             },
           ),
           AppDialogAction.confirm(
             onTap: () {
               _presenting = false;
-              AppDialog.dismiss(context);
+              AppDialog.dismiss(state.context);
               controller.reload();
             },
           )
         ],
-      ).present(context);
+      ).present(state.context);
     }
-    super.onWebViewError(controller, error, context);
+    super.onWebViewError(controller, error, state);
   }
 }

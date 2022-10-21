@@ -21,7 +21,7 @@ extension EventTrackerCommon on EventTracker {
   /// 进入后台
   static appTerminate(BuildContext context) async {
     try {
-      final path_target = context.router.topRoute.match;
+      final path_target = getCurrentRoutePath(context.router);
       if (path_target.isNotEmpty) {
         EventTracker.unifiedReporting(
             'custom_app_terminate', {'path_target': path_target});

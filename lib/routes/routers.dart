@@ -4,6 +4,7 @@ import 'package:cs2go_app/pages/browser/browser_page.dart';
 import 'package:cs2go_app/pages/browser/browser_test_page.dart';
 import 'package:cs2go_app/pages/browser/invisible_paysolution_webview_page.dart';
 import 'package:cs2go_app/pages/browser/invisible_steam_webview_page.dart';
+import 'package:cs2go_app/pages/customer_service/customer_service_center.dart';
 import 'package:cs2go_app/pages/login/guide_one.dart';
 import 'package:cs2go_app/pages/login/guide_two.dart';
 import 'package:cs2go_app/pages/login/password_setting.dart';
@@ -31,6 +32,7 @@ import 'package:cs2go_app/routes/routers_demo.dart';
 import 'package:cs2go_app/routes/routers_login.dart';
 import 'package:cs2go_app/routes/routers_market.dart';
 import 'package:cs2go_app/routes/routers_private.dart';
+import 'package:cs2go_app/routes/routers_section.dart';
 import 'package:cs2go_app/routes/routers_shop.dart';
 import 'package:cs2go_app/routes/routers_stocks.dart';
 import 'package:cs2go_app/routes/routes_browser.dart';
@@ -58,6 +60,7 @@ import '../pages/browser/steam_webview_page.dart';
     ),
     ...privateRoutes,
     ...marketRoutes, // 添加商城相关的路由
+    ...sectionRoutes, // 添加专题相关的路由
     ...demoRoutes, // 添加组件列表相关的路由
     ...loginRoutes, // 添加登录相关的路由
     ...toolsRoutes, // 工具相关的路由
@@ -79,6 +82,7 @@ import '../pages/browser/steam_webview_page.dart';
         path: RouteName.invisiblePaySolutionTrueMoneyWebViewPage,
         page: InvisiblePaySolutionTrueMoneyWebViewPage),
     AutoRoute(path: RouteName.splashPage, page: SplashPage),
+    AutoRoute(path: RouteName.customerServiceCenter, page: CustomerServiceCenter),
     // AutoRoute(path: RouteName.helpCenter, page: HelpCenter),
     // AutoRoute(path: RouteName.helpDetail, page: HelpDetail),
     AutoRoute(path: RouteName.signup, page: SignUpPage),
