@@ -32,7 +32,7 @@ class _SectionPageState extends State<SectionPage> {
 
     return Container(
       height: height,
-      margin: const EdgeInsets.only(top: 10, left: 0, right: 0),
+      margin: const EdgeInsets.only(top: 20, left: 0, right: 0),
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         padding: EdgeInsets.symmetric(horizontal: Dimens.screenPadding),
@@ -108,13 +108,16 @@ class SectionItem extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.center,
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Text(
-                                  strToI10n(data.title!),
-                                  softWrap: false,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontSize: 22.customFit,
-                                    color: Colors.black,
+                                Expanded(
+                                  child: Text(
+                                    strToI10n(data.title!),
+                                    softWrap: false,
+                                    overflow: TextOverflow.ellipsis,
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      fontSize: 22.customFit,
+                                      color: Colors.black,
+                                    ),
                                   ),
                                 )
                               ],

@@ -10,7 +10,6 @@ import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/mixins/user_observer_mixin.dart';
 import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/pages/home/widgets/advertisement.dart';
 import 'package:cs2go_app/pages/home/widgets/last_trade.dart';
 import 'package:cs2go_app/pages/home/widgets/section.dart';
 import 'package:cs2go_app/pages/home/widgets/suggestion_market_list.dart';
@@ -428,9 +427,8 @@ class _HomePageState extends State<HomePage>
           //     .where((element) => (element.status == 2 || element.status == 3))
           //     .toList();
           // 1.0.17 运营位改为专题页
-          List<openapi.Swiper> operationPositionList = swiperResp
-              .where((element) => (element.status == 4))
-              .toList();
+          List<openapi.Swiper> operationPositionList =
+              swiperResp.where((element) => (element.status == 4)).toList();
           // 最终的运营位列表
           // List<openapi.Swiper> operationPositionList = [];
           // 添加专题内容
