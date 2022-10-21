@@ -13,13 +13,14 @@ import 'package:flutter/material.dart';
 */
 class OrnamentsSingleCard extends StatelessWidget {
   final MarketListItemModel item;
+  final int flag;
   final GestureTapCallback? onTap;
 
   // 求购卡片视图
   final bool? want;
 
   const OrnamentsSingleCard(
-      {Key? key, required this.item, this.onTap, this.want})
+      {Key? key, required this.item, required this.flag, this.onTap, this.want})
       : super(key: key);
 
   @override
@@ -89,9 +90,7 @@ class OrnamentsSingleCard extends StatelessWidget {
   Widget _buildPrice(BuildContext context) {
     List<Widget> widgets = [];
     widgets.add(GetPriceShowWidget(
-        price: want == true
-            ? item.base.localMaxWantedPrice
-            : item.base.localMinSellPrice,
+        price: item.base.localMinSellPrice,
         currency: item.base.currencyLocal));
     widgets.add(Gaps.hGap8);
     // 趋势标记（-3 -2 -1 1 2 3）
@@ -101,7 +100,37 @@ class OrnamentsSingleCard extends StatelessWidget {
     //  1: 24h销售2件以上/涨幅5%以上
     //  2: 24h销售5件以上/涨幅20%以上
     //  3: 24h销售10件以上/涨幅40%以上
-    int trendFlag = item.base.trending!;
+
+    // flag：1: 看销量 2、3：看价格百分比
+    int trendFlag = 1;
+    if(flag==1 && item.base.saleCount!=null){
+      if(item.base.saleCount! > 10){
+        trendFlag = 3;
+      }else if(item.base.saleCount! > 5){
+        trendFlag = 2;
+      }else if(item.base.saleCount! > 2){
+        trendFlag = 1;
+      }else{
+        trendFlag = 0;
+      }
+    }
+    if((flag == 2 || flag == 3) && item.base.priceTrending!=null){
+      if(item.base.priceTrending! > 0.4){
+        trendFlag = 3;
+      }else if(item.base.priceTrending! > 0.2){
+        trendFlag = 2;
+      }else if(item.base.priceTrending! > 0.05){
+        trendFlag = 1;
+      }else if(item.base.priceTrending! > -0.05){
+        trendFlag = 0;
+      }else if(item.base.priceTrending! > -0.2){
+        trendFlag = -1;
+      }else if(item.base.priceTrending! > -0.4){
+        trendFlag = -2;
+      }else{
+        trendFlag = -3;
+      }
+    }
     List<Widget> trendingIcons = [];
     if(trendFlag<0){
       for(int i=0;i<0-trendFlag;i++){

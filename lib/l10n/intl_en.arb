@@ -703,5 +703,10 @@
   "increaseRange":"increaseRange",
   "decreaseRange":"decreaseRange",
   "comparison":"comparison",
-  "recommendSectionTitle":"最专业的CSGO饰品套装搭配"
+  "recommendSectionTitle":"最专业的CSGO饰品套装搭配",
+  "onlineCustomerService":"在线客服",
+  "gladToServe":"gladToServe",
+  "offcialCustomerService":"官方客服",
+  "sendEmail":"发送邮件",
+  "goToLineFeedBack":"点击前往 line 与客服反馈"
 }

@@ -7099,6 +7099,56 @@ class S {
       args: [],
     );
   }
+
+  /// `在线客服`
+  String get onlineCustomerService {
+    return Intl.message(
+      '在线客服',
+      name: 'onlineCustomerService',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `gladToServe`
+  String get gladToServe {
+    return Intl.message(
+      'gladToServe',
+      name: 'gladToServe',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `官方客服`
+  String get offcialCustomerService {
+    return Intl.message(
+      '官方客服',
+      name: 'offcialCustomerService',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `发送邮件`
+  String get sendEmail {
+    return Intl.message(
+      '发送邮件',
+      name: 'sendEmail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `点击前往 line 与客服反馈`
+  String get goToLineFeedBack {
+    return Intl.message(
+      '点击前往 line 与客服反馈',
+      name: 'goToLineFeedBack',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

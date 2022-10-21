@@ -375,7 +375,8 @@ class _ShoppingMallState extends State<ShoppingMall>
               ),
             ),
             // 筛选结果项
-            showFilterResult(filterModel: _filterModel)
+            showFilterResult(
+                filterModel: _filterModel, menuHeight: _menuBarHeight)
           ],
         )
       ]),
