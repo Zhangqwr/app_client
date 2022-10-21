@@ -3,6 +3,7 @@ import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/getPriceShow.dart';
 import 'package:flutter/material.dart';
 
@@ -23,7 +24,7 @@ class OrnamentsDiscountCard extends StatelessWidget {
 
   Widget _buildItem(BuildContext context) {
     const double borderRadius = 4;
-    return GestureDetector(
+    return CustomGestureDetector(
       onTap: onTap,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(borderRadius),

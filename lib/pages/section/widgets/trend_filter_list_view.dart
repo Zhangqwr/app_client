@@ -3,7 +3,6 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
-import 'package:cs2go_app/pages/market/widgets/ornaments_card.dart';
 import 'package:cs2go_app/pages/section/widgets/ornaments_single_card.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';

@@ -22,6 +22,9 @@ class GoodsFilterSectionClassItem extends Object {
   @JsonKey(name: 'title')
   String title;
 
+  @JsonKey(name: 'value')
+  String value;
+
   @JsonKey(name: 'list')
   List<GoodsFilterSectionItem>? list;
 
@@ -45,7 +48,7 @@ class GoodsFilterSectionClassItem extends Object {
   @JsonKey(name: 'paintSpeedConfig')
   bool? paintSpeedConfig = false;
 
-  GoodsFilterSectionClassItem(this.title);
+  GoodsFilterSectionClassItem(this.title, this.value);
 
   factory GoodsFilterSectionClassItem.fromJson(Map<String, dynamic> srcJson) =>
       _$GoodsFilterSectionClassItemFromJson(srcJson);

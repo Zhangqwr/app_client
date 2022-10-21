@@ -30,4 +30,15 @@ extension EventTrackerSection on EventTracker {
       'hash_name': hashName
     });
   }
+
+  /// 点击专区页面的tab切换
+  /// context context
+  /// weaponTypes 筛选的武器类型列表
+  static clickSectionFilter(
+      BuildContext context, List<String>? weaponTypes) async {
+    final weaponTypesStr = (weaponTypes ?? []).join(',');
+    final path_from = getCurrentRoutePath(context.router);
+    EventTracker.unifiedReporting('click_section_list_filter',
+        {'path_from': path_from, 'types': weaponTypesStr});
+  }
 }

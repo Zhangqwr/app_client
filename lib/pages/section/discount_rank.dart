@@ -1,4 +1,3 @@
-import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
@@ -8,7 +7,6 @@ import 'package:cs2go_app/mixins/user_observer_mixin.dart';
 import 'package:cs2go_app/models/error_custom_init.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/login/model/login_data.dart';
-import 'package:cs2go_app/pages/market/model/goods_filter_section_item.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_sort.dart';
 import 'package:cs2go_app/pages/market/widgets/common_filter_mixin.dart';
 import 'package:cs2go_app/pages/section/widgets/discount_filter_list_view.dart';
@@ -26,9 +24,7 @@ import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/custom_preferred_size.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
 /// 折扣排行页面
@@ -53,7 +49,6 @@ class _DiscountRankState extends State<DiscountRank>
 
   // 当前选中的菜单数据
   GoodsFilterSort? _currentSelectedFilterMenu;
-  final List<GoodsFilterSectionItem> _typeEntranceData = [];
 
   // 用于主菜单
   late TabController _tabController;
@@ -69,7 +64,6 @@ class _DiscountRankState extends State<DiscountRank>
 
   // 负责主体列表数据及刷新
   late DiscountRankDataListModel _listModel;
-  DiscountFilterListView? _contentList;
 
   // 负责筛选器数据
   late MarketFilterModel _filterModel;
@@ -163,47 +157,24 @@ class _DiscountRankState extends State<DiscountRank>
   }
 
   Future<void> _initPageData() async {
-    // 解析物品分类
-    final api = BaseNetWork.instance.openapi.getFilterApi();
     try {
-      Response<PackListAppModelsSchemasSteamFilterFilterItem> resp =
-          await api.topFilter();
+      // 解析排序选项
+      Future<List<GoodsFilterSort>> filterSortLoadStr =
+          generateDiscountRankSortFilter();
+      // 初始化筛选项信息
+      _filterModel = MarketFilterModel(context);
+      Future<void> loadFilterData = _filterModel.initData();
 
-      if (resp.data!.code == 0) {
-        if (resp.data != null) {
-          List<FilterItem> resourceList = resp.data!.data?.toList() ?? [];
-          if (resourceList.isNotEmpty) {
-            // 类型数据偶发出现获取两边的情况，可能是多次请求造成，在赋值时清空，防止多次添加
-            _typeEntranceData.clear();
-            for (var item in resourceList) {
-              final itemName = item.name;
-              final itemValue = item.value;
-              if (itemName != null && itemValue != null) {
-                _typeEntranceData.add(GoodsFilterSectionItem(
-                    title: itemName, value: itemValue, icon: item.icon ?? ''));
-              }
-            }
-          }
+      await Future.wait([filterSortLoadStr, loadFilterData]).then((value) {
+        try {
+          _listSortData = value[0] as List<GoodsFilterSort>;
+          _currentSelectedFilterMenu = _listSortData.first;
+          _tabController =
+              TabController(length: _listSortData.length, vsync: this);
+        } catch (e) {
+          Log.e('筛选类型解析报错 $e');
         }
-
-        // 解析排序选项
-        Future<List<GoodsFilterSort>> filterSortLoadStr =
-            generateDiscountRankSortFilter();
-        // 初始化筛选项信息
-        _filterModel = MarketFilterModel(context);
-        Future<void> loadFilterData = _filterModel.initData();
-
-        await Future.wait([filterSortLoadStr, loadFilterData]).then((value) {
-          try {
-            _listSortData = value[0] as List<GoodsFilterSort>;
-            _currentSelectedFilterMenu = _listSortData.first;
-            _tabController =
-                TabController(length: _listSortData.length, vsync: this);
-          } catch (e) {
-            Log.e('筛选类型解析报错 $e');
-          }
-        });
-      }
+      });
     } catch (e) {
       Log.d(e);
       throw ErrorCustomInit(S.current.placeholderErrorMsg);
@@ -317,15 +288,12 @@ class _DiscountRankState extends State<DiscountRank>
     if (_currentSelectedFilterMenu == null) {
       return Container();
     } else {
-      if (_contentList == null) {
-        _contentList = DiscountFilterListView(
-          backgroundColor: AppColors.colorFFF,
-          model: _listModel,
-          menuKey: _currentSelectedFilterMenu?.key,
-          paddingTap: 16,
-        );
-      }
-      return _contentList!;
+      return DiscountFilterListView(
+        backgroundColor: AppColors.colorFFF,
+        model: _listModel,
+        menuKey: _currentSelectedFilterMenu?.key,
+        paddingTap: 16,
+      );
     }
   }
 
@@ -333,6 +301,8 @@ class _DiscountRankState extends State<DiscountRank>
   @override
   void reloadDataWithFilterChanged() {
     _filterModel.getLastedRequestParameters().then((filterParameters) {
+      final weaponTypes = _filterModel.hadSelectedWeaponType.toList();
+      EventTrackerSection.clickSectionFilter(context, weaponTypes);
       _listModel.setFilterParameterWithMap(
           filterParameterMap: filterParameters);
     });
