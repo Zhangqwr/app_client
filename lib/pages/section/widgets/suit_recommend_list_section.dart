@@ -1,8 +1,10 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/pages/market/widgets/ornaments_card.dart';
+import 'package:cs2go_app/provider/current_locale.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:flutter/material.dart';
@@ -42,7 +44,10 @@ class SuitRecommendListSection extends StatelessWidget {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 8),
               child: Text(
-                this.item.name,
+                // 多语言
+                (currentLocale.value?.languageCode=="zh"?this.item.nameZh:
+                  (currentLocale.value?.languageCode=="en"?this.item.nameEn:
+                    (currentLocale.value?.languageCode=="thai"?this.item.nameThai:this.item.nameThai))),
                 style: TextStyle(
                     color: AppColors.color333,
                     fontSize: 15,

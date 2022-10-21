@@ -101,31 +101,31 @@ class OrnamentsSingleCard extends StatelessWidget {
     //  2: 24h销售5件以上/涨幅20%以上
     //  3: 24h销售10件以上/涨幅40%以上
 
-    // flag：1: 看销量 2、3：看价格百分比
+    // flag：0、1: 看销量 2、3：看价格百分比
     int trendFlag = 1;
-    if(flag==1 && item.base.saleCount!=null){
-      if(item.base.saleCount! > 10){
+    if((flag==0 || flag ==1 ) && item.base.hotOrder!=null){
+      if(item.base.hotOrder! > 10){
         trendFlag = 3;
-      }else if(item.base.saleCount! > 5){
+      }else if(item.base.hotOrder! > 5){
         trendFlag = 2;
-      }else if(item.base.saleCount! > 2){
+      }else if(item.base.hotOrder! > 2){
         trendFlag = 1;
       }else{
         trendFlag = 0;
       }
     }
-    if((flag == 2 || flag == 3) && item.base.priceTrending!=null){
-      if(item.base.priceTrending! > 0.4){
+    if((flag == 2 || flag == 3) && item.base.increaseOrder!=null){
+      if(item.base.increaseOrder! > 4000){
         trendFlag = 3;
-      }else if(item.base.priceTrending! > 0.2){
+      }else if(item.base.increaseOrder! > 2000){
         trendFlag = 2;
-      }else if(item.base.priceTrending! > 0.05){
+      }else if(item.base.increaseOrder! > 500){
         trendFlag = 1;
-      }else if(item.base.priceTrending! > -0.05){
+      }else if(item.base.increaseOrder! > -500){
         trendFlag = 0;
-      }else if(item.base.priceTrending! > -0.2){
+      }else if(item.base.increaseOrder! > -2000){
         trendFlag = -1;
-      }else if(item.base.priceTrending! > -0.4){
+      }else if(item.base.increaseOrder! > -4000){
         trendFlag = -2;
       }else{
         trendFlag = -3;
@@ -142,7 +142,7 @@ class OrnamentsSingleCard extends StatelessWidget {
             )
         );
       }
-    }else{
+    }else if(trendFlag>0){
       for(int i=0;i<trendFlag;i++){
         trendingIcons.add(
           IconFont(

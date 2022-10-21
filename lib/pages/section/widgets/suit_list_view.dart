@@ -193,8 +193,5 @@ class _GoodsFilterListViewState extends State<GoodsFilterListView> {
       item: item,
       isFirst: index == 0,
     );
-    return OrnamentsSuitCard(
-      item: item,
-    );
   }
 }
