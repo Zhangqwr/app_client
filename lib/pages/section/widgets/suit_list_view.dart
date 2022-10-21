@@ -118,12 +118,12 @@ class SuitDataListModel extends ViewStateRefreshListModel<SuitListItemModel> {
 }
 
 /// Steam分类物品筛选结果列表
-class GoodsFilterListView extends StatefulWidget {
+class SuitFilterListView extends StatefulWidget {
   final SuitDataListModel model;
   final Color? backgroundColor;
   final double? paddingTap;
 
-  const GoodsFilterListView(
+  const SuitFilterListView(
       {Key? key,
       required this.model,
       this.backgroundColor = AppColors.mainBackground,
@@ -131,10 +131,10 @@ class GoodsFilterListView extends StatefulWidget {
       : super(key: key);
 
   @override
-  State<StatefulWidget> createState() => _GoodsFilterListViewState();
+  State<StatefulWidget> createState() => _SuitFilterListViewState();
 }
 
-class _GoodsFilterListViewState extends State<GoodsFilterListView> {
+class _SuitFilterListViewState extends State<SuitFilterListView> {
   /// 是否具有下拉加载功能
   final bool enablePullUp = true;
 

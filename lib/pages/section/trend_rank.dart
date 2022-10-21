@@ -69,7 +69,7 @@ class _TrendRankState extends State<TrendRank>
 
   // 负责主体列表数据及刷新
   late TrendRankDataListModel _listModel;
-  GoodsFilterListView? _contentList;
+  TrendRankFilterListView? _contentList;
 
   // 负责筛选器数据
   late MarketFilterModel _filterModel;
@@ -320,10 +320,10 @@ class _TrendRankState extends State<TrendRank>
       return Container();
     } else {
       if (_contentList == null) {
-        _contentList = GoodsFilterListView(
+        _contentList = TrendRankFilterListView(
           backgroundColor: AppColors.colorFFF,
           model: _listModel,
-          paddingTap: 8,
+          paddingTap: 16,
         );
       }
       return _contentList!;

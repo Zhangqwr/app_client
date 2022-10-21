@@ -69,7 +69,7 @@ class _DiscountRankState extends State<DiscountRank>
 
   // 负责主体列表数据及刷新
   late DiscountRankDataListModel _listModel;
-  GoodsFilterListView? _contentList;
+  DiscountFilterListView? _contentList;
 
   // 负责筛选器数据
   late MarketFilterModel _filterModel;
@@ -318,10 +318,10 @@ class _DiscountRankState extends State<DiscountRank>
       return Container();
     } else {
       if (_contentList == null) {
-        _contentList = GoodsFilterListView(
+        _contentList = DiscountFilterListView(
           backgroundColor: AppColors.colorFFF,
           model: _listModel,
-          paddingTap: 8,
+          paddingTap: 16,
         );
       }
       return _contentList!;
