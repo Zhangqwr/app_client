@@ -5,6 +5,7 @@ import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/getPriceShow.dart';
 import 'package:flutter/material.dart';
 
@@ -30,7 +31,7 @@ class OrnamentsSingleCard extends StatelessWidget {
 
   Widget _buildItem(BuildContext context) {
     const double borderRadius = 4;
-    return GestureDetector(
+    return CustomGestureDetector(
       onTap: onTap,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(borderRadius),
@@ -103,30 +104,30 @@ class OrnamentsSingleCard extends StatelessWidget {
 
     // flag：0、1: 看销量 2、3：看价格百分比
     int trendFlag = 1;
-    if((flag==0 || flag ==1 ) && item.base.hotOrder!=null){
-      if(item.base.hotOrder! > 10){
+    if ((flag == 0 || flag == 1) && item.base.hotOrder != null) {
+      if (item.base.hotOrder! > 10) {
         trendFlag = 3;
-      }else if(item.base.hotOrder! > 5){
+      } else if (item.base.hotOrder! > 5) {
         trendFlag = 2;
-      }else if(item.base.hotOrder! > 2){
+      } else if (item.base.hotOrder! > 2) {
         trendFlag = 1;
       } else {
         trendFlag = 0;
       }
     }
 
-    if((flag == 2 || flag == 3) && item.base.increaseOrder!=null){
-      if(item.base.increaseOrder! > 4000){
+    if ((flag == 2 || flag == 3) && item.base.increaseOrder != null) {
+      if (item.base.increaseOrder! > 4000) {
         trendFlag = 3;
-      }else if(item.base.increaseOrder! > 2000){
+      } else if (item.base.increaseOrder! > 2000) {
         trendFlag = 2;
-      }else if(item.base.increaseOrder! > 500){
+      } else if (item.base.increaseOrder! > 500) {
         trendFlag = 1;
-      }else if(item.base.increaseOrder! > -500){
+      } else if (item.base.increaseOrder! > -500) {
         trendFlag = 0;
-      }else if(item.base.increaseOrder! > -2000){
+      } else if (item.base.increaseOrder! > -2000) {
         trendFlag = -1;
-      }else if(item.base.increaseOrder! > -4000){
+      } else if (item.base.increaseOrder! > -4000) {
         trendFlag = -2;
       } else {
         trendFlag = -3;
@@ -141,8 +142,8 @@ class OrnamentsSingleCard extends StatelessWidget {
           size: 9,
         ));
       }
-    }else if(trendFlag>0){
-      for(int i=0;i<trendFlag;i++){
+    } else if (trendFlag > 0) {
+      for (int i = 0; i < trendFlag; i++) {
         trendingIcons.add(
           IconFont(
             IconNames.icon_rise_icon,

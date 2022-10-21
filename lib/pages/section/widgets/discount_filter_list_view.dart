@@ -144,10 +144,12 @@ class DiscountFilterListView extends StatefulWidget {
   final DiscountRankDataListModel model;
   final Color? backgroundColor;
   final double? paddingTap;
+  final int? menuKey;
 
   const DiscountFilterListView(
       {Key? key,
       required this.model,
+      this.menuKey,
       this.backgroundColor = AppColors.mainBackground,
       this.paddingTap})
       : super(key: key);
@@ -219,6 +221,8 @@ class _DiscountFilterListViewState extends State<DiscountFilterListView> {
     return OrnamentsDiscountCard(
       item: item,
       onTap: () {
+        EventTrackerSection.clickSectionListItem(
+            context, widget.menuKey, item.base.marketHashName.toString());
         NavigatorUtils.push(
           context,
           AccessoryCategoryDetailPageRoute(

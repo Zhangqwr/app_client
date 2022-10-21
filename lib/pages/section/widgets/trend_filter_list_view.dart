@@ -3,7 +3,6 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
-import 'package:cs2go_app/pages/market/widgets/ornaments_card.dart';
 import 'package:cs2go_app/pages/section/widgets/ornaments_single_card.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
@@ -145,10 +144,12 @@ class TrendRankFilterListView extends StatefulWidget {
   final TrendRankDataListModel model;
   final Color? backgroundColor;
   final double? paddingTap;
+  final int? menuKey;
 
   const TrendRankFilterListView(
       {Key? key,
       required this.model,
+      this.menuKey,
       this.backgroundColor = AppColors.mainBackground,
       this.paddingTap})
       : super(key: key);
@@ -221,6 +222,8 @@ class _TrendRankFilterListViewState extends State<TrendRankFilterListView> {
       item: item,
       flag: widget.model._filterParameter.orderBy!,
       onTap: () {
+        EventTrackerSection.clickSectionListItem(
+            context, widget.menuKey, item.base.marketHashName.toString());
         NavigatorUtils.push(
           context,
           AccessoryCategoryDetailPageRoute(

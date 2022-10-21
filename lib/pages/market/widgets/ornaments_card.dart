@@ -4,6 +4,7 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/getPriceShow.dart';
 import 'package:flutter/material.dart';
 
@@ -16,10 +17,12 @@ class OrnamentsCard extends StatelessWidget {
 
   // 求购卡片视图
   final bool? want;
+
   // 清理附加信息标记
   final bool? clean;
 
-  const OrnamentsCard({Key? key, required this.item, this.onTap, this.want, this.clean})
+  const OrnamentsCard(
+      {Key? key, required this.item, this.onTap, this.want, this.clean})
       : super(key: key);
 
   @override
@@ -29,7 +32,7 @@ class OrnamentsCard extends StatelessWidget {
 
   Widget _buildItem(BuildContext context) {
     const double borderRadius = 4;
-    return GestureDetector(
+    return CustomGestureDetector(
       onTap: onTap,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(borderRadius),
@@ -101,14 +104,14 @@ class OrnamentsCard extends StatelessWidget {
       if (want == true) {
         widgets.add(Flexible(
             child: Text(
-              '${S.of(context).currentWantingNum('${formatNumberShow(item.base.wantedVolume)} ')}',
-              softWrap: false,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: AppColors.color999,
-                fontSize: 18.customFit,
-              ),
-            )));
+          '${S.of(context).currentWantingNum('${formatNumberShow(item.base.wantedVolume)} ')}',
+          softWrap: false,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            color: AppColors.color999,
+            fontSize: 18.customFit,
+          ),
+        )));
       } else {
         // 在售数量
         if (item.pricePercentageStr != null)
@@ -133,17 +136,16 @@ class OrnamentsCard extends StatelessWidget {
           ));
         widgets.add(Flexible(
             child: Text(
-              '${formatNumberShow(item.base.sellVolume)} ${S.of(context).currentSellingNum}',
-              softWrap: false,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: AppColors.color999,
-                fontSize: 18.customFit,
-              ),
-            )));
+          '${formatNumberShow(item.base.sellVolume)} ${S.of(context).currentSellingNum}',
+          softWrap: false,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            color: AppColors.color999,
+            fontSize: 18.customFit,
+          ),
+        )));
       }
     }
-
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
