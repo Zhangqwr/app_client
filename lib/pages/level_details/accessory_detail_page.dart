@@ -578,15 +578,15 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                 child: Column(
                   children: [
                     Container(
-                      height: 30,
-                      width: 30,
+                      height: 60.customFit,
+                      width: 60.customFit,
                       decoration: BoxDecoration(
                         color: AppColors.fromHex('#000000', alpha: 0.5),
                         borderRadius:
                             const BorderRadius.all(Radius.circular(50)),
                       ),
                       padding: const EdgeInsets.symmetric(
-                          vertical: 4, horizontal: 8),
+                          vertical: 8, horizontal: 8),
                       child: IconFont(
                         IconNames.icon_a_3_d_021,
                         color: '#FFFFFF',
