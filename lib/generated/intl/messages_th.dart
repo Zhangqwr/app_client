@@ -385,7 +385,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "goSteam": MessageLookupByLibrary.simpleMessage("ตรวจสอบตลาด Steam"),
         "goToGet": MessageLookupByLibrary.simpleMessage("ไปรับ"),
         "goToInventory": MessageLookupByLibrary.simpleMessage("ไปที่สต็อก"),
-        "goToLineDeedBack":
+        "goToLineFeedBack":
             MessageLookupByLibrary.simpleMessage("点击前往 line 与客服反馈"),
         "goToLook": MessageLookupByLibrary.simpleMessage("ไปตรวจสอบ"),
         "goToPublic": MessageLookupByLibrary.simpleMessage("เปิดเผย"),

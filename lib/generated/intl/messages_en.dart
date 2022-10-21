@@ -394,7 +394,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "goToGet": MessageLookupByLibrary.simpleMessage("Go to get"),
         "goToInventory":
             MessageLookupByLibrary.simpleMessage("Go to inventory."),
-        "goToLineDeedBack":
+        "goToLineFeedBack":
             MessageLookupByLibrary.simpleMessage("点击前往 line 与客服反馈"),
         "goToLook": MessageLookupByLibrary.simpleMessage("Go to look"),
         "goToPublic": MessageLookupByLibrary.simpleMessage("To the public"),

@@ -320,7 +320,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "goSteam": MessageLookupByLibrary.simpleMessage("查看Steam市场"),
         "goToGet": MessageLookupByLibrary.simpleMessage("前往获取"),
         "goToInventory": MessageLookupByLibrary.simpleMessage("前往库存"),
-        "goToLineDeedBack":
+        "goToLineFeedBack":
             MessageLookupByLibrary.simpleMessage("点击前往 line 与客服反馈"),
         "goToLook": MessageLookupByLibrary.simpleMessage("前往查看"),
         "goToPublic": MessageLookupByLibrary.simpleMessage("前往公开"),

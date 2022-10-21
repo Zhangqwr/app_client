@@ -7141,10 +7141,10 @@ class S {
   }
 
   /// `点击前往 line 与客服反馈`
-  String get goToLineDeedBack {
+  String get goToLineFeedBack {
     return Intl.message(
       '点击前往 line 与客服反馈',
-      name: 'goToLineDeedBack',
+      name: 'goToLineFeedBack',
       desc: '',
       args: [],
     );

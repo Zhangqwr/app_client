@@ -219,6 +219,7 @@ class _GoodsFilterListViewState extends State<GoodsFilterListView> {
   Widget buildMarket(BuildContext context, MarketListItemModel item) {
     return OrnamentsSingleCard(
       item: item,
+      flag: widget.model._filterParameter.orderBy!,
       onTap: () {
         NavigatorUtils.push(
           context,

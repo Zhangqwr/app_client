@@ -86,7 +86,7 @@ class SectionItem extends StatelessWidget {
                         fit: BoxFit.fill,
                       )),
                   Positioned(
-                      left: 20,
+                      width: 200.customFit,
                       child: Container(
                         padding:
                             EdgeInsets.symmetric(vertical: 10, horizontal: 10),

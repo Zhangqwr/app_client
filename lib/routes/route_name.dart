@@ -148,6 +148,8 @@ class RouteName {
   /// 帮助中心
   // static const String helpCenter = '/help';
   // static const String helpDetail = '/help/detail';
+  /// 客服中心
+  static const String customerServiceCenter = '/customer_service';
   // 充值记录
   static const String chargeLog = "/my/wallet/charge";
   static const String flowLog = "/my/wallet/flow";
