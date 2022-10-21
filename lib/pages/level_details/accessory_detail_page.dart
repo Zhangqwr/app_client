@@ -543,8 +543,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                         const period = const Duration(seconds: 10);
                         _timer = Timer.periodic(period, (timer) {
                           _initPageData();
-                          toastInfo(model.viewStatus.toString());
-                          if (model.viewStatus == 2 || model.viewStatus == 4) {
+                          if (model.viewStatus == 4) {
                             _timer.cancel();
                             // 加载进度条
                             initTimer();
