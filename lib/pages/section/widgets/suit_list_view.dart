@@ -2,7 +2,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
-import 'package:cs2go_app/pages/section/widgets/ornaments_suit_card.dart';
+import 'package:cs2go_app/pages/section/model/suit_list_item_model.dart';
 import 'package:cs2go_app/pages/section/widgets/suit_recommend_list_section.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
@@ -14,7 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:openapi/openapi.dart';
 
-class SuitDataListModel extends ViewStateRefreshListModel<SuitWithItems> {
+class SuitDataListModel extends ViewStateRefreshListModel<SuitListItemModel> {
   @override
   bool get loadMoreNeedLogin => true;
 
@@ -89,15 +89,16 @@ class SuitDataListModel extends ViewStateRefreshListModel<SuitWithItems> {
 
   /// 自定义请求方法
   @override
-  Future<List<SuitWithItems>> loadData({int pageNum = 1}) async {
-    List<SuitWithItems> ret = [];
+  Future<List<SuitListItemModel>> loadData({int pageNum = 1}) async {
+    List<SuitListItemModel> ret = [];
     final api = BaseNetWork.instance.openapi.getMarketApi();
     // 筛选器参数更新，打点需要同步更新
     Response<PackListAppModelsSchemasSuitSuitWithItems> suits =
         await api.sectionSuit(page: pageNum);
 
     if (suits.data!.code == 0) {
-      ret = suits.data!.data!.toList();
+      final result = suits.data!.data?.asList() ?? [];
+      ret = result.map((e) => SuitListItemModel(e)).toList();
     }
 
     if (needReportBelongToSearchPage == true) {
@@ -188,13 +189,10 @@ class _GoodsFilterListViewState extends State<GoodsFilterListView> {
 
   /// 创建单个套装卡片
   Widget buildSuit(BuildContext context, int index) {
-    SuitWithItems item = widget.model.list[index];
+    SuitListItemModel item = widget.model.list[index];
     return SuitRecommendListSection(
       item: item,
       isFirst: index == 0,
-    );
-    return OrnamentsSuitCard(
-      item: item,
     );
   }
 }
