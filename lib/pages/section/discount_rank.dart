@@ -305,7 +305,7 @@ class _DiscountRankState extends State<DiscountRank>
                 _listModel.setFilterParameterWithOrderBy(item.key);
               }
             });
-            EventTrackerMarket.clickMallTabChange(item.key);
+            EventTrackerSection.clickCommonTabChange(context, item.key);
           },
           isScrollable: true,
           tabs: _listSortData.map((e) => Tab(text: e.title)).toList(),
