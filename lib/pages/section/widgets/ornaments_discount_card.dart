@@ -1,6 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
-import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
@@ -87,31 +86,32 @@ class OrnamentsDiscountCard extends StatelessWidget {
   Widget _buildPrice(BuildContext context) {
     List<Widget> widgets = [];
     widgets.add(GetPriceShowWidget(
-        price: item.base.localMinSellPrice,
-        currency: item.base.currencyLocal));
+        price: item.base.localMinSellPrice, currency: item.base.currencyLocal));
     widgets.add(Gaps.hGap8);
-      // steam价格折扣
-      if (item.steamPricePercentageStr != null)
-        widgets.add(Container(
-              alignment:Alignment.centerLeft,
-            decoration: BoxDecoration(
-              color: AppColors.fromHex(item.steamPricePercentageColor, alpha: 0.2),
-              borderRadius: const BorderRadius.all(Radius.circular(10)),
-            ),
-            padding: const EdgeInsets.all(3),
-            child: Text(
-              '${item.steamPricePercentageStr}',
-              softWrap: false,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                // decoration: TextDecoration.lineThrough,
-                color: AppColors.fromHex(item.steamPricePercentageColor),
-                fontSize: 14.customFit,
-              ),
+    // steam价格折扣
+    if (item.steamPricePercentageStr != null)
+      widgets.add(
+        Container(
+          alignment: Alignment.centerLeft,
+          decoration: BoxDecoration(
+            color:
+                AppColors.fromHex(item.steamPricePercentageColor, alpha: 0.2),
+            borderRadius: const BorderRadius.all(Radius.circular(10)),
+          ),
+          padding: const EdgeInsets.all(3),
+          child: Text(
+            '${item.steamPricePercentageStr}',
+            softWrap: false,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              // decoration: TextDecoration.lineThrough,
+              color: AppColors.fromHex(item.steamPricePercentageColor),
+              fontSize: 14.customFit,
             ),
           ),
-        );
-    widgets.add(Flexible(child:Container()));
+        ),
+      );
+    widgets.add(Flexible(child: Container()));
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,

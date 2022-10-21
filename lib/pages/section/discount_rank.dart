@@ -321,6 +321,7 @@ class _DiscountRankState extends State<DiscountRank>
         _contentList = DiscountFilterListView(
           backgroundColor: AppColors.colorFFF,
           model: _listModel,
+          menuKey: _currentSelectedFilterMenu?.key,
           paddingTap: 16,
         );
       }

@@ -323,6 +323,7 @@ class _TrendRankState extends State<TrendRank>
         _contentList = TrendRankFilterListView(
           backgroundColor: AppColors.colorFFF,
           model: _listModel,
+          menuKey: _currentSelectedFilterMenu?.key,
           paddingTap: 16,
         );
       }
