@@ -2,13 +2,10 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
-import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
-import 'package:cs2go_app/pages/market/widgets/ornaments_card.dart';
-import 'package:cs2go_app/pages/section/widgets/ornaments_suit_card.dart';
+import 'package:cs2go_app/pages/section/model/suit_list_item_model.dart';
+import 'package:cs2go_app/pages/section/widgets/suit_recommend_list_section.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
-import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
@@ -17,8 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:openapi/openapi.dart';
 
-class SuitDataListModel
-    extends ViewStateRefreshListModel<SuitWithItems> {
+class SuitDataListModel extends ViewStateRefreshListModel<SuitListItemModel> {
   @override
   bool get loadMoreNeedLogin => true;
 
@@ -93,15 +89,16 @@ class SuitDataListModel
 
   /// 自定义请求方法
   @override
-  Future<List<SuitWithItems>> loadData({int pageNum = 1}) async {
-    List<SuitWithItems> ret = [];
+  Future<List<SuitListItemModel>> loadData({int pageNum = 1}) async {
+    List<SuitListItemModel> ret = [];
     final api = BaseNetWork.instance.openapi.getMarketApi();
     // 筛选器参数更新，打点需要同步更新
-    Response<PackListAppModelsSchemasSuitSuitWithItems> suits = await api.sectionSuit(
-        page: pageNum);
+    Response<PackListAppModelsSchemasSuitSuitWithItems> suits =
+        await api.sectionSuit(page: pageNum);
 
     if (suits.data!.code == 0) {
-      ret = suits.data!.data!.toList();
+      final result = suits.data!.data?.asList() ?? [];
+      ret = result.map((e) => SuitListItemModel(e)).toList();
     }
 
     if (needReportBelongToSearchPage == true) {
@@ -121,12 +118,12 @@ class SuitDataListModel
 }
 
 /// Steam分类物品筛选结果列表
-class GoodsFilterListView extends StatefulWidget {
+class SuitFilterListView extends StatefulWidget {
   final SuitDataListModel model;
   final Color? backgroundColor;
   final double? paddingTap;
 
-  const GoodsFilterListView(
+  const SuitFilterListView(
       {Key? key,
       required this.model,
       this.backgroundColor = AppColors.mainBackground,
@@ -134,10 +131,10 @@ class GoodsFilterListView extends StatefulWidget {
       : super(key: key);
 
   @override
-  State<StatefulWidget> createState() => _GoodsFilterListViewState();
+  State<StatefulWidget> createState() => _SuitFilterListViewState();
 }
 
-class _GoodsFilterListViewState extends State<GoodsFilterListView> {
+class _SuitFilterListViewState extends State<SuitFilterListView> {
   /// 是否具有下拉加载功能
   final bool enablePullUp = true;
 
@@ -166,22 +163,17 @@ class _GoodsFilterListViewState extends State<GoodsFilterListView> {
   Widget buildContentList(
       BuildContext context, SuitDataListModel model, Widget? child) {
     return Container(
-      color: widget.backgroundColor,
+      color: Colors.white,
       child: CustomRefreshListWidget(
         productRealWidget: () {
           return AlignedGridView.count(
-            padding: EdgeInsets.fromLTRB(
-                Dimens.screenPadding,
-                widget.paddingTap ?? 0,
-                Dimens.screenPadding,
-                Dimens.screenPadding),
-            crossAxisCount: 2,
-            mainAxisSpacing: 10,
+            padding: EdgeInsets.fromLTRB(0, 0, 0, Dimens.screenPadding),
+            crossAxisCount: 1,
+            mainAxisSpacing: 0,
             crossAxisSpacing: 10,
             itemCount: model.list.length,
             itemBuilder: (context, index) {
-              SuitWithItems item = model.list[index];
-              return buildSuit(context, item);
+              return buildSuit(context, index);
             },
           );
         },
@@ -196,9 +188,11 @@ class _GoodsFilterListViewState extends State<GoodsFilterListView> {
   }
 
   /// 创建单个套装卡片
-  Widget buildSuit(BuildContext context, SuitWithItems item) {
-    return OrnamentsSuitCard(
+  Widget buildSuit(BuildContext context, int index) {
+    SuitListItemModel item = widget.model.list[index];
+    return SuitRecommendListSection(
       item: item,
+      isFirst: index == 0,
     );
   }
 }

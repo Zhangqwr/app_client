@@ -259,7 +259,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ไปตลาดซื้อขาย"),
         "commonBtnTitleWant":
             MessageLookupByLibrary.simpleMessage("คำสั่งซื้อ"),
-        "comparison": MessageLookupByLibrary.simpleMessage("เปรียบเทียบ"),
+        "comparison": MessageLookupByLibrary.simpleMessage("เปรียบเทียบกับ"),
         "complete": MessageLookupByLibrary.simpleMessage("เสร็จ"),
         "completeSetup":
             MessageLookupByLibrary.simpleMessage("ตั้งค่าให้เสร็จสมบูรณ์"),
@@ -311,12 +311,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "currentWanting": MessageLookupByLibrary.simpleMessage("ประกาศซื้อ"),
         "currentWantingNum": m8,
         "custom": MessageLookupByLibrary.simpleMessage("ปรับแต่ง"),
+        "customerServiceCenter":
+            MessageLookupByLibrary.simpleMessage("ศูนย์บริการลูกค้า"),
         "dataNotFound": MessageLookupByLibrary.simpleMessage("ไม่มีข้อมูล"),
         "day": MessageLookupByLibrary.simpleMessage("วัน"),
         "deSelling": MessageLookupByLibrary.simpleMessage("เอาสินค้าออกแล้ว"),
         "deSellingFail":
             MessageLookupByLibrary.simpleMessage("เอาไอเท็มออกไม่สำเร็จ"),
-        "decreaseRange": MessageLookupByLibrary.simpleMessage("ช่วงราคาขาลด"),
+        "decreaseRange": MessageLookupByLibrary.simpleMessage("ช่วงราคาขาลง"),
         "discountRank": MessageLookupByLibrary.simpleMessage("อันดับส่วนลด"),
         "downTheShelves": MessageLookupByLibrary.simpleMessage("เอาสินค้าออก"),
         "downTheShelvesConfirm":
@@ -376,6 +378,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "getTradeOfferLinkSuccess":
             MessageLookupByLibrary.simpleMessage("รับลิงก์ธุรกรรมสำเร็จ"),
         "giveUp": MessageLookupByLibrary.simpleMessage("สละสิทธิ์"),
+        "gladToServe":
+            MessageLookupByLibrary.simpleMessage("ยินดีให้บริการครับ"),
         "goApp": MessageLookupByLibrary.simpleMessage("ไปที่App"),
         "goAppVerifySteamCookie": MessageLookupByLibrary.simpleMessage(
             "คุณต้องยืนยันบัญชี Steam ที่ถูกผูกไว้ของคุณ โปรดลงชื่อเข้าใช้แอปเพื่อทำการยืนยันให้เสร็จสิ้น"),
@@ -384,6 +388,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "goSteam": MessageLookupByLibrary.simpleMessage("ตรวจสอบตลาด Steam"),
         "goToGet": MessageLookupByLibrary.simpleMessage("ไปรับ"),
         "goToInventory": MessageLookupByLibrary.simpleMessage("ไปที่สต็อก"),
+        "goToLineFeedBack": MessageLookupByLibrary.simpleMessage(
+            "คลิกที่นี้เพื่อติดต่อ Line ฝ่ายบริการลูกค้า"),
         "goToLook": MessageLookupByLibrary.simpleMessage("ไปตรวจสอบ"),
         "goToPublic": MessageLookupByLibrary.simpleMessage("เปิดเผย"),
         "goToSet": MessageLookupByLibrary.simpleMessage("ไปที่การตั้งค่า"),
@@ -584,6 +590,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "number": MessageLookupByLibrary.simpleMessage("จำนวน"),
         "obtain": MessageLookupByLibrary.simpleMessage("ได้รับ"),
         "offLine": MessageLookupByLibrary.simpleMessage("ออฟไลน์"),
+        "offcialCustomerService":
+            MessageLookupByLibrary.simpleMessage("บริการลูกค้าเป็นทางการ"),
         "onLine": MessageLookupByLibrary.simpleMessage("ออนไลน์"),
         "onSellFail":
             MessageLookupByLibrary.simpleMessage("วางขายสินค้าไม่สำเร็จ"),
@@ -591,6 +599,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "oneKeyFixPrice":
             MessageLookupByLibrary.simpleMessage("แก้ไขราคาในปุ่มเดียว"),
         "oneKeySet": MessageLookupByLibrary.simpleMessage("ตั้งค่าปุ่มเดียว"),
+        "onlineCustomerService":
+            MessageLookupByLibrary.simpleMessage("บริการออนไลน์"),
         "open": MessageLookupByLibrary.simpleMessage("เปิด"),
         "openDate": MessageLookupByLibrary.simpleMessage("กำหนดเวลา"),
         "openInventoryVisibleFail": MessageLookupByLibrary.simpleMessage(
@@ -814,6 +824,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "sellingGoods": MessageLookupByLibrary.simpleMessage("การขาย"),
         "sellingThird":
             MessageLookupByLibrary.simpleMessage("สินค้ากำลังขายอยู่"),
+        "sendEmail": MessageLookupByLibrary.simpleMessage("ส่งอีเมล"),
         "sendError": MessageLookupByLibrary.simpleMessage("ส่งสินค้าไม่สำเร็จ"),
         "sendOffer": MessageLookupByLibrary.simpleMessage("ส่งใบเสนอราคา"),
         "sendOfferSuc":

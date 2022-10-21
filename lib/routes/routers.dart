@@ -4,6 +4,7 @@ import 'package:cs2go_app/pages/browser/browser_page.dart';
 import 'package:cs2go_app/pages/browser/browser_test_page.dart';
 import 'package:cs2go_app/pages/browser/invisible_paysolution_webview_page.dart';
 import 'package:cs2go_app/pages/browser/invisible_steam_webview_page.dart';
+import 'package:cs2go_app/pages/customer_service/customer_service_center.dart';
 import 'package:cs2go_app/pages/login/guide_one.dart';
 import 'package:cs2go_app/pages/login/guide_two.dart';
 import 'package:cs2go_app/pages/login/password_setting.dart';
@@ -81,6 +82,7 @@ import '../pages/browser/steam_webview_page.dart';
         path: RouteName.invisiblePaySolutionTrueMoneyWebViewPage,
         page: InvisiblePaySolutionTrueMoneyWebViewPage),
     AutoRoute(path: RouteName.splashPage, page: SplashPage),
+    AutoRoute(path: RouteName.customerServiceCenter, page: CustomerServiceCenter),
     // AutoRoute(path: RouteName.helpCenter, page: HelpCenter),
     // AutoRoute(path: RouteName.helpDetail, page: HelpDetail),
     AutoRoute(path: RouteName.signup, page: SignUpPage),

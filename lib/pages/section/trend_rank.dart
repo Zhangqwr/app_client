@@ -15,7 +15,6 @@ import 'package:cs2go_app/pages/section/widgets/trend_filter_list_view.dart';
 import 'package:cs2go_app/pages/section/widgets/section_header.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/provider/system_message_model.dart';
-import 'package:cs2go_app/provider/trend_filter_model.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/generate_trend_rank_sort_filter_utils.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
@@ -31,8 +30,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
-import '../market/model/gridview_calculate_size_msg.dart';
 
+/// 趋势排行页面
 class TrendRank extends StatefulWidget {
   const TrendRank({Key? key}) : super(key: key);
 
@@ -48,20 +47,16 @@ class _TrendRankState extends State<TrendRank>
         UserObserverMixin {
   // 用于页面数据异步初始化
   late Future<void>? _calculation;
-  late TextEditingController _controller;
 
   // 筛选Menu的数据
   List<GoodsFilterSort> _listSortData = [];
 
   // 当前选中的菜单数据
   GoodsFilterSort? _currentSelectedFilterMenu;
-  late GridViewCalculateSizeMsg _typeEntranceSizeMsg;
   final List<GoodsFilterSectionItem> _typeEntranceData = [];
 
   // 用于主菜单
   late TabController _tabController;
-
-  double _searchBarHeight = 0;
 
   // 菜单栏高度
   double _menuBarHeight = 38;
@@ -74,11 +69,12 @@ class _TrendRankState extends State<TrendRank>
 
   // 负责主体列表数据及刷新
   late TrendRankDataListModel _listModel;
-  GoodsFilterListView? _contentList;
+  TrendRankFilterListView? _contentList;
 
   // 负责筛选器数据
   late MarketFilterModel _filterModel;
-  final String backgroundImg = "https://cs2go-thai.oss-cn-hongkong.aliyuncs.com/images/banners/Ranking_pic.png";
+  final String backgroundImg =
+      "https://cs2go-thai.oss-cn-hongkong.aliyuncs.com/images/banners/Ranking_pic.png";
 
   @override
   onUserLogin(LoginData user) {
@@ -91,11 +87,6 @@ class _TrendRankState extends State<TrendRank>
     _listModel = TrendRankDataListModel(pageName: currentPageName());
     _listModel.belongToCommonFilter = true;
 
-    // 顶部快捷入口计算相关属性
-    _typeEntranceSizeMsg = GridViewCalculateSizeMsg(
-        5, 16, 64.customFit, 1.0, const EdgeInsets.fromLTRB(16, 18, 16, 10));
-    _typeEntranceSizeMsg.titleHeight = 30.customFit;
-
     _calculation = _initPageData();
   }
 
@@ -103,7 +94,6 @@ class _TrendRankState extends State<TrendRank>
   void dispose() {
     // TODO: implement dispose
     _tabController.dispose();
-    _controller.dispose();
     super.dispose();
   }
 
@@ -114,66 +104,62 @@ class _TrendRankState extends State<TrendRank>
         selector: (_, systemMessage) => systemMessage.smallHornMarket,
         builder: (_, smallHornData, child) {
           return Consumer<UserModel>(builder: (context, model, child) {
-            return Theme(
-              data: Theme.of(context).copyWith(
-                scaffoldBackgroundColor: Colors.transparent,
-              ),
-              child: Scaffold(
-                  body: FutureBuilder(
-                future: _calculation,
-                builder:
-                    (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
-                  if (snapshot.connectionState == ConnectionState.none ||
-                      snapshot.connectionState == ConnectionState.waiting) {
-                    return showPlaceholderLoading(context: context);
+            return Scaffold(
+                body: FutureBuilder(
+              future: _calculation,
+              builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
+                if (snapshot.connectionState == ConnectionState.none ||
+                    snapshot.connectionState == ConnectionState.waiting) {
+                  return showPlaceholderLoading(context: context);
+                } else {
+                  if (snapshot.hasError) {
+                    return _showInitErrorWidget(snapshot.error);
                   } else {
-                    if (snapshot.hasError) {
-                      return _showInitErrorWidget(snapshot.error);
-                    } else {
-                      _searchBarHeight = navBarHeight(context);
-                      // 计算中间筛选TabBar高度
-                      _allTabBarHeight = _menuBarHeight;
-                      if (_filterModel.selectedItems.isNotEmpty) {
-                        _allTabBarHeight += _menuBarHeight;
-                      }
-                      // 计算顶部内容区域高度
-                      _allHeight = navBarHeight(context) +
-                          MediaQuery.of(context).padding.top +
-                          _searchBarHeight +
-                          _topTypeEntranceViewHeight() +
-                          _allTabBarHeight;
-                      return Stack(
-                        children: [
-                          NestedScrollView(
-                            headerSliverBuilder: (BuildContext context,
-                                    bool innerBoxIsScrolled) =>
-                                [
-                              SliverPersistentHeader(
-                                pinned: true,
-                                delegate: SectionHeader(
-                                    title: strToI10n('trendRank'),
-                                    backgroundImg: Assets.images.section.rankingPic.toImageProvider,
-                                    collapsedHeight:
-                                        MediaQuery.of(context).padding.top +
-                                            navBarHeight(context) +
-                                            _allTabBarHeight,
-                                    expandedHeight: _allHeight,
-                                    paddingTop: 0,
-                                    bottom: CustomPreferredSizeWidget(
-                                      child: _initTabBar(),
-                                      height: _allTabBarHeight,
-                                    )),
-                              )
-                            ],
-                            body: _buildTabBarView(),
-                          )
-                        ],
-                      );
+                    // 计算中间筛选TabBar高度
+                    _allTabBarHeight = _menuBarHeight;
+                    if (_filterModel.selectedItems.isNotEmpty) {
+                      _allTabBarHeight += _menuBarHeight;
                     }
+
+                    final imageHeight =
+                        MediaQuery.of(context).size.width * (208.0 / 375.0);
+                    // 计算顶部内容区域高度
+                    _allHeight = imageHeight + _allTabBarHeight;
+                    print(imageHeight);
+                    return Stack(
+                      children: [
+                        NestedScrollView(
+                          headerSliverBuilder:
+                              (BuildContext context, bool innerBoxIsScrolled) =>
+                                  [
+                            SliverPersistentHeader(
+                              pinned: true,
+                              delegate: SectionHeader(
+                                title: strToI10n('trendRank'),
+                                collapsedHeight:
+                                    MediaQuery.of(context).padding.top +
+                                        navBarHeight(context) +
+                                        _allTabBarHeight,
+                                expandedHeight: _allHeight,
+                                imagePaddingBottom: _allTabBarHeight,
+                                paddingTop: 0,
+                                bottom: CustomPreferredSizeWidget(
+                                  child: _initTabBar(),
+                                  height: _allTabBarHeight,
+                                ),
+                                backgroundImg: Assets
+                                    .images.section.rankingPic.toImageProvider,
+                              ),
+                            )
+                          ],
+                          body: _buildTabBarView(),
+                        )
+                      ],
+                    );
                   }
-                },
-              )),
-            );
+                }
+              },
+            ));
           });
         });
   }
@@ -253,7 +239,7 @@ class _TrendRankState extends State<TrendRank>
   Widget _initTabBar() {
     return Container(
       decoration: BoxDecoration(
-          color: AppColors.mainBackground,
+          color: AppColors.colorFFF,
           border: Border(
             bottom: BorderSide(
               width: 0.5, //宽度
@@ -299,7 +285,8 @@ class _TrendRankState extends State<TrendRank>
               ),
             ),
             // 筛选结果项
-            showFilterResult(filterModel: _filterModel)
+            showFilterResult(
+                filterModel: _filterModel, menuHeight: _menuBarHeight)
           ],
         )
       ]),
@@ -320,7 +307,7 @@ class _TrendRankState extends State<TrendRank>
                 _listModel.setFilterParameterWithOrderBy(item.key);
               }
             });
-            EventTrackerMarket.clickMallTabChange(item.key);
+            EventTrackerSection.clickCommonTabChange(context, item.key);
           },
           isScrollable: true,
           tabs: _listSortData.map((e) => Tab(text: e.title)).toList(),
@@ -333,9 +320,10 @@ class _TrendRankState extends State<TrendRank>
       return Container();
     } else {
       if (_contentList == null) {
-        _contentList = GoodsFilterListView(
+        _contentList = TrendRankFilterListView(
+          backgroundColor: AppColors.colorFFF,
           model: _listModel,
-          paddingTap: 8,
+          paddingTap: 16,
         );
       }
       return _contentList!;
@@ -349,35 +337,6 @@ class _TrendRankState extends State<TrendRank>
       _listModel.setFilterParameterWithMap(
           filterParameterMap: filterParameters);
     });
-  }
-
-  /// 计算顶部分类入口高度
-  double _topTypeEntranceViewHeight() {
-    final double itemWidth = (MediaQuery.of(context).size.width -
-            _typeEntranceSizeMsg.padding.left -
-            _typeEntranceSizeMsg.padding.right -
-            (_typeEntranceSizeMsg.crossAxisSpacing *
-                (_typeEntranceSizeMsg.crossAxisCount - 1))) /
-        _typeEntranceSizeMsg.crossAxisCount;
-
-    // 根据名称高度，重新计算比例
-    _typeEntranceSizeMsg.childAspectRatio = itemWidth /
-        (itemWidth * _typeEntranceSizeMsg.iconAspectRatio +
-            _typeEntranceSizeMsg.contentSpace +
-            _typeEntranceSizeMsg.titleHeight);
-
-    final double itemHeight = itemWidth / _typeEntranceSizeMsg.childAspectRatio;
-    final int row =
-        (_typeEntranceData.length / _typeEntranceSizeMsg.crossAxisCount).ceil();
-    // 防止没有数据，计算出负值
-    if (row < 1) {
-      return 0;
-    }
-    final resultHeight = _typeEntranceSizeMsg.padding.top +
-        _typeEntranceSizeMsg.padding.bottom +
-        itemHeight * row +
-        _typeEntranceSizeMsg.mainAxisSpacing * (row - 1);
-    return resultHeight;
   }
 
   @override

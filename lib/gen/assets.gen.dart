@@ -226,6 +226,14 @@ class $AssetImagesMyGen {
   AssetGenImage get backgroundPic =>
       const AssetGenImage('asset/images/my/background_pic.png');
 
+  /// File path: asset/images/my/customer_service_bg.png
+  AssetGenImage get customerServiceBg =>
+      const AssetGenImage('asset/images/my/customer_service_bg.png');
+
+  /// File path: asset/images/my/customerservice_icon.png
+  AssetGenImage get customerserviceIcon =>
+      const AssetGenImage('asset/images/my/customerservice_icon.png');
+
   /// File path: asset/images/my/default_avatar.png
   AssetGenImage get defaultAvatar =>
       const AssetGenImage('asset/images/my/default_avatar.png');

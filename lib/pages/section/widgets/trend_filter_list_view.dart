@@ -141,12 +141,12 @@ class TrendRankDataListModel
 }
 
 /// Steam分类物品筛选结果列表
-class GoodsFilterListView extends StatefulWidget {
+class TrendRankFilterListView extends StatefulWidget {
   final TrendRankDataListModel model;
   final Color? backgroundColor;
   final double? paddingTap;
 
-  const GoodsFilterListView(
+  const TrendRankFilterListView(
       {Key? key,
       required this.model,
       this.backgroundColor = AppColors.mainBackground,
@@ -154,10 +154,10 @@ class GoodsFilterListView extends StatefulWidget {
       : super(key: key);
 
   @override
-  State<StatefulWidget> createState() => _GoodsFilterListViewState();
+  State<StatefulWidget> createState() => _TrendRankFilterListViewState();
 }
 
-class _GoodsFilterListViewState extends State<GoodsFilterListView> {
+class _TrendRankFilterListViewState extends State<TrendRankFilterListView> {
   /// 是否具有下拉加载功能
   final bool enablePullUp = true;
 
@@ -219,6 +219,7 @@ class _GoodsFilterListViewState extends State<GoodsFilterListView> {
   Widget buildMarket(BuildContext context, MarketListItemModel item) {
     return OrnamentsSingleCard(
       item: item,
+      flag: widget.model._filterParameter.orderBy!,
       onTap: () {
         NavigatorUtils.push(
           context,

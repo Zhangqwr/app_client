@@ -7090,11 +7090,71 @@ class S {
     );
   }
 
-  /// `最专业的CSGO饰品套装搭配`
+  /// `最专业的CSGO饰品套装搭配en`
   String get recommendSectionTitle {
     return Intl.message(
-      '最专业的CSGO饰品套装搭配',
+      '最专业的CSGO饰品套装搭配en',
       name: 'recommendSectionTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `在线客服en`
+  String get onlineCustomerService {
+    return Intl.message(
+      '在线客服en',
+      name: 'onlineCustomerService',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `gladToServe`
+  String get gladToServe {
+    return Intl.message(
+      'gladToServe',
+      name: 'gladToServe',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `官方客服en`
+  String get offcialCustomerService {
+    return Intl.message(
+      '官方客服en',
+      name: 'offcialCustomerService',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `发送邮件en`
+  String get sendEmail {
+    return Intl.message(
+      '发送邮件en',
+      name: 'sendEmail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `点击前往 line 与客服反馈en`
+  String get goToLineFeedBack {
+    return Intl.message(
+      '点击前往 line 与客服反馈en',
+      name: 'goToLineFeedBack',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `客服中心en`
+  String get customerServiceCenter {
+    return Intl.message(
+      '客服中心en',
+      name: 'customerServiceCenter',
       desc: '',
       args: [],
     );

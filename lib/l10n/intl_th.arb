@@ -701,7 +701,13 @@
   "recommendSection":"แนะนำชุดเซตสกิน",
   "hotSales":"สินค้ายอดนิยม",
   "increaseRange":"ช่วงราคาขาขึ้น",
-  "decreaseRange":"ช่วงราคาขาลด",
-  "comparison":"เปรียบเทียบ",
-  "recommendSectionTitle":"การจับคู่ชุดสกินCSGO ที่เป็นมืออาชีพมากที่สุด"
+  "decreaseRange":"ช่วงราคาขาลง",
+  "comparison":"เปรียบเทียบกับ",
+  "recommendSectionTitle":"การจับคู่ชุดสกินCSGO ที่เป็นมืออาชีพมากที่สุด",
+  "onlineCustomerService":"บริการออนไลน์",
+  "gladToServe":"ยินดีให้บริการครับ",
+  "offcialCustomerService":"บริการลูกค้าเป็นทางการ",
+  "sendEmail":"ส่งอีเมล",
+  "goToLineFeedBack":"คลิกที่นี้เพื่อติดต่อ Line ฝ่ายบริการลูกค้า",
+  "customerServiceCenter":"ศูนย์บริการลูกค้า"
 }
