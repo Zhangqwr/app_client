@@ -1,10 +1,10 @@
-import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/gaps.dart';
-import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
+import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/screen.dart';
-import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/getPriceShow.dart';
 import 'package:flutter/material.dart';
 
@@ -40,14 +40,15 @@ class OrnamentsSingleCard extends StatelessWidget {
               children: <Widget>[
                 // 封面组件
                 Expanded(
-                    flex: 1,
-                    child: AccessoryCover(
-                        data: item,
-                        borderRadius: BorderRadius.all(Radius.circular(4)))),
+                  flex: 1,
+                  child: AccessorySimpleCover(
+                    url: item.cover,
+                    rarityColor: showRarityStrColor(item.rarityColorStr),
+                    aspectRatio: AccessoryImageDimens.ratio340_220,
+                  ),
+                ),
                 // 标题、价格内容显示
-          Expanded(
-              flex:2,
-                child:_buildItemInfo(context)),
+                Expanded(flex: 2, child: _buildItemInfo(context)),
               ]),
         ),
       ),
@@ -59,7 +60,7 @@ class OrnamentsSingleCard extends StatelessWidget {
   */
   Widget _buildItemInfo(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 10, top: 10, left:10),
+      margin: const EdgeInsets.only(bottom: 10, top: 10, left: 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -90,8 +91,7 @@ class OrnamentsSingleCard extends StatelessWidget {
   Widget _buildPrice(BuildContext context) {
     List<Widget> widgets = [];
     widgets.add(GetPriceShowWidget(
-        price: item.base.localMinSellPrice,
-        currency: item.base.currencyLocal));
+        price: item.base.localMinSellPrice, currency: item.base.currencyLocal));
     widgets.add(Gaps.hGap8);
     // 趋势标记（-3 -2 -1 1 2 3）
     // -3: 24h降幅40%以上
@@ -110,10 +110,11 @@ class OrnamentsSingleCard extends StatelessWidget {
         trendFlag = 2;
       }else if(item.base.hotOrder! > 2){
         trendFlag = 1;
-      }else{
+      } else {
         trendFlag = 0;
       }
     }
+
     if((flag == 2 || flag == 3) && item.base.increaseOrder!=null){
       if(item.base.increaseOrder! > 4000){
         trendFlag = 3;
@@ -127,20 +128,18 @@ class OrnamentsSingleCard extends StatelessWidget {
         trendFlag = -1;
       }else if(item.base.increaseOrder! > -4000){
         trendFlag = -2;
-      }else{
+      } else {
         trendFlag = -3;
       }
     }
     List<Widget> trendingIcons = [];
-    if(trendFlag<0){
-      for(int i=0;i<0-trendFlag;i++){
-        trendingIcons.add(
-            IconFont(
-              IconNames.icon_decline,
-              color: '#F43040',
-              size: 9,
-            )
-        );
+    if (trendFlag < 0) {
+      for (int i = 0; i < 0 - trendFlag; i++) {
+        trendingIcons.add(IconFont(
+          IconNames.icon_decline,
+          color: '#F43040',
+          size: 9,
+        ));
       }
     }else if(trendFlag>0){
       for(int i=0;i<trendFlag;i++){
@@ -153,14 +152,12 @@ class OrnamentsSingleCard extends StatelessWidget {
         );
       }
     }
-    widgets.add(
-        Flexible(
+    widgets.add(Flexible(
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: trendingIcons,
-        ))
-    );
+      crossAxisAlignment: CrossAxisAlignment.end,
+      mainAxisAlignment: MainAxisAlignment.end,
+      children: trendingIcons,
+    )));
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,

@@ -38,7 +38,7 @@ class _SuitPageState extends State<SuitPage>
 
   // 负责主体列表数据及刷新
   late SuitDataListModel _listModel;
-  GoodsFilterListView? _contentList;
+  SuitFilterListView? _contentList;
 
   @override
   onUserLogin(LoginData user) {
@@ -140,9 +140,9 @@ class _SuitPageState extends State<SuitPage>
   /// 创建主体列表
   Widget _buildTabBarView() {
     if (_contentList == null) {
-      _contentList = GoodsFilterListView(
+      _contentList = SuitFilterListView(
         model: _listModel,
-        paddingTap: 8,
+        paddingTap: 16,
       );
     }
     return _contentList!;

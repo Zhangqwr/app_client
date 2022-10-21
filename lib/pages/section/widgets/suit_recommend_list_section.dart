@@ -4,15 +4,15 @@ import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/pages/market/widgets/ornaments_card.dart';
+import 'package:cs2go_app/pages/section/model/suit_list_item_model.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:flutter/material.dart';
-import 'package:openapi/openapi.dart';
 
 /// 套装推荐列表分组视图
 class SuitRecommendListSection extends StatelessWidget {
-  final SuitWithItems item;
+  final SuitListItemModel item;
   final bool isFirst;
 
   const SuitRecommendListSection(
@@ -21,9 +21,9 @@ class SuitRecommendListSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final subItems = this.item.suitItems?.toList() ?? [];
-    List<SteamItem> leftDataList = [];
-    List<SteamItem> rightDataList = [];
+    final subItems = this.item.items;
+    List<MarketListItemModel> leftDataList = [];
+    List<MarketListItemModel> rightDataList = [];
 
     List<Widget> rowsList = [
       if (!this.isFirst)
@@ -45,9 +45,9 @@ class SuitRecommendListSection extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 8),
               child: Text(
                 // 多语言
-                (currentLocale.value?.languageCode=="zh"?this.item.nameZh:
-                  (currentLocale.value?.languageCode=="en"?this.item.nameEn:
-                    (currentLocale.value?.languageCode=="thai"?this.item.nameThai:this.item.nameThai))),
+                (currentLocale.value?.languageCode=="zh"?this.item.base.nameZh:
+                  (currentLocale.value?.languageCode=="en"?this.item.base.nameEn:
+                    (currentLocale.value?.languageCode=="thai"?this.item.base.nameThai:this.item.base.nameThai))),
                 style: TextStyle(
                     color: AppColors.color333,
                     fontSize: 15,
@@ -76,19 +76,18 @@ class SuitRecommendListSection extends StatelessWidget {
     }
     for (int i = 0; i < leftDataList.length; i++) {
       final itemLeft = leftDataList[i];
-      SteamItem? itemRight;
+      MarketListItemModel? itemRight;
       if (rightDataList.length > i) {
         itemRight = rightDataList[i];
       }
       rowsList.add(Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          buildMarket(context, MarketListItemModel(itemLeft)),
+          buildMarket(context, itemLeft),
           SizedBox(
             width: 10,
           ),
-          buildMarket(context,
-              itemRight != null ? MarketListItemModel(itemRight) : null),
+          buildMarket(context, itemRight != null ? itemRight : null),
         ],
       ));
     }

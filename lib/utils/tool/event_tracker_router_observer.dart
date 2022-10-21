@@ -25,14 +25,16 @@ extension Tracker on Route<dynamic> {
 /// 获取当前路由对应的path
 /// 路由对象
 String getCurrentRoutePath(StackRouter? router) {
-  if (router != null) {
-    if (router.stack.length > 0) {
-      final current = router.stack.last;
-      final path = current.routeData.path;
-      return path;
-    }
-  }
-  return '';
+  final path_target = router?.topRoute.match ?? "";
+  return path_target;
+  // 有点麻烦，也无法区分页面内的子路由
+  // if (router != null) {
+  //   if (router.stack.length > 0) {
+  //     final current = router.stack.last;
+  //     final path = current.routeData.path;
+  //     return path;
+  //   }
+  // }
 }
 
 late final EventTrackerRouterObserverStore _observerStore =

@@ -3,7 +3,6 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
-import 'package:cs2go_app/pages/market/widgets/ornaments_card.dart';
 import 'package:cs2go_app/pages/section/widgets/ornaments_discount_card.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
@@ -141,12 +140,12 @@ class DiscountRankDataListModel
 }
 
 /// Steam分类物品筛选结果列表
-class GoodsFilterListView extends StatefulWidget {
+class DiscountFilterListView extends StatefulWidget {
   final DiscountRankDataListModel model;
   final Color? backgroundColor;
   final double? paddingTap;
 
-  const GoodsFilterListView(
+  const DiscountFilterListView(
       {Key? key,
       required this.model,
       this.backgroundColor = AppColors.mainBackground,
@@ -154,10 +153,10 @@ class GoodsFilterListView extends StatefulWidget {
       : super(key: key);
 
   @override
-  State<StatefulWidget> createState() => _GoodsFilterListViewState();
+  State<StatefulWidget> createState() => _DiscountFilterListViewState();
 }
 
-class _GoodsFilterListViewState extends State<GoodsFilterListView> {
+class _DiscountFilterListViewState extends State<DiscountFilterListView> {
   /// 是否具有下拉加载功能
   final bool enablePullUp = true;
 
