@@ -160,7 +160,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
   double _count = 0;
 
   // 计时器
-  late Timer _timer;
+  Timer? _timer;
 
   @override
   void initState() {
@@ -182,7 +182,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
       _count += 0.5;
       if (_count > 100) {
         // 清除定时器
-        _timer.cancel();
+        _timer?.cancel();
         // 重置进度条的值
         _count = 0;
       }
@@ -192,9 +192,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
 
   @override
   void dispose() {
-    _timer.cancel();
-    super.dispose();
+    _timer?.cancel();
     priceChangeSubscription.cancel();
+    super.dispose();
   }
 
   @override
@@ -255,7 +255,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
             throw ErrorCustomInit(S.current.invalidGoods);
           }
         } else {
-          _timer.cancel();
+          _timer?.cancel();
           throw ErrorCustomInit(S.current.invalidGoods);
         }
       } else if (getSteamItemDetail) {
@@ -276,7 +276,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
             throw ErrorCustomInit(S.current.invalidGoods);
           }
         } else {
-          _timer.cancel();
+          _timer?.cancel();
           throw ErrorCustomInit(S.current.invalidGoods);
         }
       }
@@ -544,7 +544,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                         _timer = Timer.periodic(period, (timer) {
                           _initPageData();
                           if (model.viewStatus == 4) {
-                            _timer.cancel();
+                            _timer?.cancel();
                             // 加载进度条
                             initTimer();
                           }

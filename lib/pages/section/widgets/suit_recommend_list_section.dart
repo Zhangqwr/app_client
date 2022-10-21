@@ -8,6 +8,7 @@ import 'package:cs2go_app/pages/section/model/suit_list_item_model.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:flutter/material.dart';
 
 /// 套装推荐列表分组视图
@@ -45,9 +46,13 @@ class SuitRecommendListSection extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 8),
               child: Text(
                 // 多语言
-                (currentLocale.value?.languageCode=="zh"?this.item.base.nameZh:
-                  (currentLocale.value?.languageCode=="en"?this.item.base.nameEn:
-                    (currentLocale.value?.languageCode=="thai"?this.item.base.nameThai:this.item.base.nameThai))),
+                (currentLocale.value?.languageCode == "zh"
+                    ? this.item.base.nameZh
+                    : (currentLocale.value?.languageCode == "en"
+                        ? this.item.base.nameEn
+                        : (currentLocale.value?.languageCode == "thai"
+                            ? this.item.base.nameThai
+                            : this.item.base.nameThai))),
                 style: TextStyle(
                     color: AppColors.color333,
                     fontSize: 15,
@@ -100,31 +105,34 @@ class SuitRecommendListSection extends StatelessWidget {
       ),
     );
   }
-}
 
-/// 创建单个物品卡片
-Widget buildMarket(BuildContext context, MarketListItemModel? item) {
-  final width =
-      (MediaQuery.of(context).size.width - Dimens.screenPadding * 2 - 10) * 0.5;
-  if (item != null) {
-    return Container(
-      width: width,
-      child: OrnamentsCard(
-        item: item,
-        clean: true,
-        onTap: () {
-          NavigatorUtils.push(
-            context,
-            AccessoryCategoryDetailPageRoute(
-              marketHashName: item.base.marketHashName.toString(),
-            ),
-          );
-        },
-      ),
-    );
-  } else {
-    return Container(
-      width: width,
-    );
+  /// 创建单个物品卡片
+  Widget buildMarket(BuildContext context, MarketListItemModel? item) {
+    final width =
+        (MediaQuery.of(context).size.width - Dimens.screenPadding * 2 - 10) *
+            0.5;
+    if (item != null) {
+      return Container(
+        width: width,
+        child: OrnamentsCard(
+          item: item,
+          clean: true,
+          onTap: () {
+            EventTrackerSection.clickSuitRecommendSection(context,
+                this.item.base.suitId, item.base.marketHashName.toString());
+            NavigatorUtils.push(
+              context,
+              AccessoryCategoryDetailPageRoute(
+                marketHashName: item.base.marketHashName.toString(),
+              ),
+            );
+          },
+        ),
+      );
+    } else {
+      return Container(
+        width: width,
+      );
+    }
   }
 }
