@@ -6670,10 +6670,10 @@ class S {
     );
   }
 
-  /// `请前往app回应报价！\ten`
+  /// `Please go to the app to respond to the offer`
   String get pleaseResponseTradeOfferInApp {
     return Intl.message(
-      '请前往app回应报价！\ten',
+      'Please go to the app to respond to the offer',
       name: 'pleaseResponseTradeOfferInApp',
       desc: '',
       args: [],
@@ -6690,110 +6690,110 @@ class S {
     );
   }
 
-  /// `APP下载en`
+  /// `APP download`
   String get appDownload {
     return Intl.message(
-      'APP下载en',
+      'APP download',
       name: 'appDownload',
       desc: '',
       args: [],
     );
   }
 
-  /// `您需要在有限的时间内接收饰品，请下载APP，即时查看订单状态en`
+  /// `You need to receive items within a limited time. Please download the APP to check the order status immediately`
   String get pleaseDownloadAppToRevealOrders {
     return Intl.message(
-      '您需要在有限的时间内接收饰品，请下载APP，即时查看订单状态en',
+      'You need to receive items within a limited time. Please download the APP to check the order status immediately',
       name: 'pleaseDownloadAppToRevealOrders',
       desc: '',
       args: [],
     );
   }
 
-  /// `我已下载en`
+  /// `downloaded`
   String get havingDownload {
     return Intl.message(
-      '我已下载en',
+      'downloaded',
       name: 'havingDownload',
       desc: '',
       args: [],
     );
   }
 
-  /// `立即下载en`
+  /// `Download Now`
   String get downloadNow {
     return Intl.message(
-      '立即下载en',
+      'Download Now',
       name: 'downloadNow',
       desc: '',
       args: [],
     );
   }
 
-  /// `请输入交易链接en`
+  /// `Please enter the transaction URL`
   String get pleaseInputURTradeUrl {
     return Intl.message(
-      '请输入交易链接en',
+      'Please enter the transaction URL',
       name: 'pleaseInputURTradeUrl',
       desc: '',
       args: [],
     );
   }
 
-  /// `请输入API key en`
+  /// `Please enter the API key`
   String get pleaseInputApiKey {
     return Intl.message(
-      '请输入API key en',
+      'Please enter the API key',
       name: 'pleaseInputApiKey',
       desc: '',
       args: [],
     );
   }
 
-  /// `Steam无法交易 en`
+  /// `Steam unable to trade`
   String get steamUntradable {
     return Intl.message(
-      'Steam无法交易 en',
+      'Steam unable to trade',
       name: 'steamUntradable',
       desc: '',
       args: [],
     );
   }
 
-  /// `您的Steam无法交易，请稍后再试en`
+  /// `Your Steam unable to trade, please try again later`
   String get yourSteamUntradablePleaseTryAgainLater {
     return Intl.message(
-      '您的Steam无法交易，请稍后再试en',
+      'Your Steam unable to trade, please try again later',
       name: 'yourSteamUntradablePleaseTryAgainLater',
       desc: '',
       args: [],
     );
   }
 
-  /// `需要验证您绑定的Steam账号，请前往App登录以完成验证p en`
+  /// `You need to verify your bound Steam account. Please log in to the App to complete the verification`
   String get goAppVerifySteamCookie {
     return Intl.message(
-      '需要验证您绑定的Steam账号，请前往App登录以完成验证p en',
+      'You need to verify your bound Steam account. Please log in to the App to complete the verification',
       name: 'goAppVerifySteamCookie',
       desc: '',
       args: [],
     );
   }
 
-  /// `前往App en`
+  /// `go to APP`
   String get goApp {
     return Intl.message(
-      '前往App en',
+      'go to APP',
       name: 'goApp',
       desc: '',
       args: [],
     );
   }
 
-  /// `通知en`
+  /// `notice`
   String get notification {
     return Intl.message(
-      '通知en',
+      'notice',
       name: 'notification',
       desc: '',
       args: [],
@@ -6810,10 +6810,10 @@ class S {
     );
   }
 
-  /// `CS2GO 饰品交易平台，更便捷，更便宜，更安全的饰品交易平台，买饰品来2GO en`
+  /// `CS2GO is a more convenient, cheaper and safer item trading platform. Buy item from 2GO`
   String get webDesc {
     return Intl.message(
-      'CS2GO 饰品交易平台，更便捷，更便宜，更安全的饰品交易平台，买饰品来2GO en',
+      'CS2GO is a more convenient, cheaper and safer item trading platform. Buy item from 2GO',
       name: 'webDesc',
       desc: '',
       args: [],
@@ -6930,90 +6930,90 @@ class S {
     );
   }
 
-  /// `饰品信息`
+  /// `item info`
   String get goodsMsg {
     return Intl.message(
-      '饰品信息',
+      'item info',
       name: 'goodsMsg',
       desc: '',
       args: [],
     );
   }
 
-  /// `价格`
+  /// `price`
   String get price {
     return Intl.message(
-      '价格',
+      'price',
       name: 'price',
       desc: '',
       args: [],
     );
   }
 
-  /// `类型`
+  /// `type`
   String get type {
     return Intl.message(
-      '类型',
+      'type',
       name: 'type',
       desc: '',
       args: [],
     );
   }
 
-  /// `时间`
+  /// `time`
   String get time {
     return Intl.message(
-      '时间',
+      'time',
       name: 'time',
       desc: '',
       args: [],
     );
   }
 
-  /// `筛选器`
+  /// `Filter`
   String get sizer {
     return Intl.message(
-      '筛选器',
+      'Filter',
       name: 'sizer',
       desc: '',
       args: [],
     );
   }
 
-  /// `当前商品已被其他人买走啦，下次记得动作要快啊~`
+  /// `The current product has been bought by others. Next time, remember to act quickly~`
   String get goodsHadSellDetailTips {
     return Intl.message(
-      '当前商品已被其他人买走啦，下次记得动作要快啊~',
+      'The current product has been bought by others. Next time, remember to act quickly~',
       name: 'goodsHadSellDetailTips',
       desc: '',
       args: [],
     );
   }
 
-  /// `消息`
+  /// `message`
   String get message {
     return Intl.message(
-      '消息',
+      'message',
       name: 'message',
       desc: '',
       args: [],
     );
   }
 
-  /// `收藏`
+  /// `Collection`
   String get mineMenuItemTitleMyCollect {
     return Intl.message(
-      '收藏',
+      'Collection',
       name: 'mineMenuItemTitleMyCollect',
       desc: '',
       args: [],
     );
   }
 
-  /// `3D检视`
+  /// `3D View`
   String get viewing {
     return Intl.message(
-      '3D检视',
+      '3D View',
       name: 'viewing',
       desc: '',
       args: [],
@@ -7090,70 +7090,70 @@ class S {
     );
   }
 
-  /// `最专业的CSGO饰品套装搭配en`
+  /// `The most professional CSGO item set`
   String get recommendSectionTitle {
     return Intl.message(
-      '最专业的CSGO饰品套装搭配en',
+      'The most professional CSGO item set',
       name: 'recommendSectionTitle',
       desc: '',
       args: [],
     );
   }
 
-  /// `在线客服en`
+  /// `Online Service`
   String get onlineCustomerService {
     return Intl.message(
-      '在线客服en',
+      'Online Service',
       name: 'onlineCustomerService',
       desc: '',
       args: [],
     );
   }
 
-  /// `gladToServe`
+  /// `Glad to serve you`
   String get gladToServe {
     return Intl.message(
-      'gladToServe',
+      'Glad to serve you',
       name: 'gladToServe',
       desc: '',
       args: [],
     );
   }
 
-  /// `官方客服en`
+  /// `Official customer service`
   String get offcialCustomerService {
     return Intl.message(
-      '官方客服en',
+      'Official customer service',
       name: 'offcialCustomerService',
       desc: '',
       args: [],
     );
   }
 
-  /// `发送邮件en`
+  /// `Send Mail`
   String get sendEmail {
     return Intl.message(
-      '发送邮件en',
+      'Send Mail',
       name: 'sendEmail',
       desc: '',
       args: [],
     );
   }
 
-  /// `点击前往 line 与客服反馈en`
+  /// `Click to go to line to contact customer service`
   String get goToLineFeedBack {
     return Intl.message(
-      '点击前往 line 与客服反馈en',
+      'Click to go to line to contact customer service',
       name: 'goToLineFeedBack',
       desc: '',
       args: [],
     );
   }
 
-  /// `客服中心en`
+  /// `Customer Service`
   String get customerServiceCenter {
     return Intl.message(
-      '客服中心en',
+      'Customer Service',
       name: 'customerServiceCenter',
       desc: '',
       args: [],
