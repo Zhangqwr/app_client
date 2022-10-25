@@ -681,10 +681,17 @@ class _AccessoryCategoryDetailPageState
                         fontWeight: FontWeight.w400,
                       ),
                     ),
-                    Text(
-                      S.current.currentSelling,
-                      style: const TextStyle(
-                          color: Color(0xFF707478), fontSize: 10),
+                    Container(
+                      constraints: BoxConstraints(maxWidth: 100),
+                      child: Text(
+                        S.current.currentSelling,
+                        softWrap: true,
+                        maxLines: 1,
+                        textAlign: TextAlign.center,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                            color: Color(0xFF707478), fontSize: 10),
+                      ),
                     ),
                   ],
                 ),
@@ -708,10 +715,19 @@ class _AccessoryCategoryDetailPageState
                             color: AppColors.color000,
                             fontSize: 12,
                             fontWeight: FontWeight.w400)),
-                    Text(
-                      S.current.currentWanting,
-                      style: const TextStyle(
-                          color: Color(0xFF707478), fontSize: 10),
+                    Container(
+                      constraints: BoxConstraints(maxWidth: 100),
+                      child: Text(
+                        S.current.currentWanting,
+                        softWrap: true,
+                        maxLines: 1,
+                        textAlign: TextAlign.center,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: Color(0xFF707478),
+                          fontSize: 10,
+                        ),
+                      ),
                     ),
                   ],
                 ),
