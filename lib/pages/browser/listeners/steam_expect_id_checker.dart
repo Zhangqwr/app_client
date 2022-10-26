@@ -38,7 +38,8 @@ class SteamExpectIdChecker extends BrowserListener {
     if (steamLoginSecureCookies.isEmpty) {
       return false;
     }
-    if (steamLoginSecureCookies.first.value.split("%7C")[0] != steamId) {
+    final id = steamLoginSecureCookies.first.value.split("%7C")[0];
+    if (id != steamId) {
       await cookieManager.clearCookies();
       return true;
     }
