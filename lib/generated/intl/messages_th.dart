@@ -280,7 +280,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ยืนยันการถอน"),
         "confirmToken":
             MessageLookupByLibrary.simpleMessage("ยืนยันโทเค็นทันที"),
-        "confirmVertificationCode":
+        "confirmVerificationCode":
             MessageLookupByLibrary.simpleMessage("ยืนยันรหัสOTP"),
         "confirmWant": MessageLookupByLibrary.simpleMessage("ยืนยันการซื้อ"),
         "connectServerTimeout": MessageLookupByLibrary.simpleMessage(
@@ -590,7 +590,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "number": MessageLookupByLibrary.simpleMessage("จำนวน"),
         "obtain": MessageLookupByLibrary.simpleMessage("ได้รับ"),
         "offLine": MessageLookupByLibrary.simpleMessage("ออฟไลน์"),
-        "offcialCustomerService":
+        "officialCustomerService":
             MessageLookupByLibrary.simpleMessage("บริการลูกค้าเป็นทางการ"),
         "onLine": MessageLookupByLibrary.simpleMessage("ออนไลน์"),
         "onSellFail":
@@ -914,10 +914,10 @@ class MessageLookup extends MessageLookupByLibrary {
             "ลิงก์ธุรกรรม Steam  ไม่ถูกต้อง"),
         "steamTradeUrlErrorDescribe": MessageLookupByLibrary.simpleMessage(
             "ลิงก์ธุรกรรมของคุณหมดอายุแล้ว โปรดอัปเดตลิงก์ธุรกรรมให้ทันเวลาเพื่อหลีกเลี่ยงธุรกรรมไม่สำเร็จ"),
+        "steamUnableToTrade":
+            MessageLookupByLibrary.simpleMessage("Steam ของคุณเทรดไม่ได้"),
         "steamUnableToTradeShowMsg": MessageLookupByLibrary.simpleMessage(
             "Steam ไม่สามารถซื้อขาย/ยังไม่ได้ผูกโทเค็น ไม่สามารถเปิดร้านได้"),
-        "steamUntradable":
-            MessageLookupByLibrary.simpleMessage("Steam ของคุณเทรดไม่ได้"),
         "stickers": MessageLookupByLibrary.simpleMessage("สติกเกอร์"),
         "stickersAbrasion":
             MessageLookupByLibrary.simpleMessage("ค่าFloatสติกเกอร์"),
@@ -1130,6 +1130,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ลบออกจากสินค้าที่ถูกใจแล้ว"),
         "webCancelFocus":
             MessageLookupByLibrary.simpleMessage("เลิกติดตามแล้ว"),
+        "webChangePhoneNumber":
+            MessageLookupByLibrary.simpleMessage("เปลี่ยนหมายเลขโทรศัพท์"),
         "webClose": MessageLookupByLibrary.simpleMessage("ปิด"),
         "webCollectionSuccess": MessageLookupByLibrary.simpleMessage(
             "เพิ่มไปยังสินค้าที่ถูกใจแล้ว"),
@@ -1182,6 +1184,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("จำนวนที่เหลือ"),
         "webOk": MessageLookupByLibrary.simpleMessage("ตกลง"),
         "webPaintSeed": m22,
+        "webPhoneNotBind": MessageLookupByLibrary.simpleMessage("ไม่ได้ผูก"),
         "webPleaseInputInviteCode":
             MessageLookupByLibrary.simpleMessage("กรุณาใส่รหัสเชิญ"),
         "webPleaseLogin":
@@ -1198,6 +1201,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "webReceiveSuccess":
             MessageLookupByLibrary.simpleMessage("ได้รับเรียบร้อยแล้ว"),
         "webRecharge": MessageLookupByLibrary.simpleMessage("เติมเงิน"),
+        "webRegain": MessageLookupByLibrary.simpleMessage("กดรับใหม่"),
+        "webRegistrationTimeSteam":
+            MessageLookupByLibrary.simpleMessage("เวลาลงทะเบียน Steam"),
+        "webRestsSet": MessageLookupByLibrary.simpleMessage("การตั้งค่าอื่น ๆ"),
         "webSelect": MessageLookupByLibrary.simpleMessage("เลือก"),
         "webSelectOneFromThree":
             MessageLookupByLibrary.simpleMessage("เลือกหนึ่งจากสาม"),
@@ -1211,10 +1218,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "webShareGoodNewsToFriend": MessageLookupByLibrary.simpleMessage(
             "รีบแชร์ข่าวดีนี้กับเพื่อนๆนะ"),
         "webSkinNumber": m23,
+        "webSteamDescrip":
+            MessageLookupByLibrary.simpleMessage("สถานะการซื้อขาย Steam"),
         "webSteamMsgDefect":
             MessageLookupByLibrary.simpleMessage("ข้อมูล Steam ไม่สมบูรณ์"),
         "webSteamMsgDefectUnableToCollect": MessageLookupByLibrary.simpleMessage(
             "ข้อมูล Steam ของคุณไม่สมบูรณ์ ไม่สามารถรับรางวัลได้ กรุณากรอกข้อมูลให้ครบถ้วน"),
+        "webStoreClose": MessageLookupByLibrary.simpleMessage("ปิด"),
+        "webStoreOpen": MessageLookupByLibrary.simpleMessage("เปิด"),
         "webSuccessText": MessageLookupByLibrary.simpleMessage("รีเฟรชสำเร็จ"),
         "webThankYouForYourPatronage":
             MessageLookupByLibrary.simpleMessage("ขอบคุณที่เข้าร่วม"),
@@ -1247,7 +1258,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "yourSteamInventoryInvisiblePleaseOpenIt":
             MessageLookupByLibrary.simpleMessage(
                 "ตรวจพบว่าช่องเก็บของ Steam ของคุณไม่ได้เปิดเผย โปรดตั้งค่าให้เป็นแบบสาธารณะ (จะมีความล่าช้าหลังจากการตั้งค่า)"),
-        "yourSteamUntradablePleaseTryAgainLater":
+        "yourSteamUnableToTradePleaseTryAgainLater":
             MessageLookupByLibrary.simpleMessage(
                 "Steam ของคุณเทรดไม่ได้ โปรดลองอีกครั้งในภายหลัง")
       };

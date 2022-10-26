@@ -230,7 +230,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirmTermination": MessageLookupByLibrary.simpleMessage("确认终止"),
         "confirmToWithdraw": MessageLookupByLibrary.simpleMessage("确认提现"),
         "confirmToken": MessageLookupByLibrary.simpleMessage("立即确认令牌"),
-        "confirmVertificationCode":
+        "confirmVerificationCode":
             MessageLookupByLibrary.simpleMessage("确认验证码"),
         "confirmWant": MessageLookupByLibrary.simpleMessage("确认求购"),
         "connectServerTimeout": MessageLookupByLibrary.simpleMessage("链接服务器超时"),
@@ -480,7 +480,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "number": MessageLookupByLibrary.simpleMessage("数量"),
         "obtain": MessageLookupByLibrary.simpleMessage("获取"),
         "offLine": MessageLookupByLibrary.simpleMessage("离线"),
-        "offcialCustomerService": MessageLookupByLibrary.simpleMessage("官方客服"),
+        "officialCustomerService": MessageLookupByLibrary.simpleMessage("官方客服"),
         "onLine": MessageLookupByLibrary.simpleMessage("在线"),
         "onSellFail": MessageLookupByLibrary.simpleMessage("上架失败"),
         "onSelling": MessageLookupByLibrary.simpleMessage("已上架"),
@@ -740,9 +740,9 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("steam 交易链接失效"),
         "steamTradeUrlErrorDescribe":
             MessageLookupByLibrary.simpleMessage("你的交易链接已失效，请及时更新交易链接，避免交易失败"),
+        "steamUnableToTrade": MessageLookupByLibrary.simpleMessage("Steam无法交易"),
         "steamUnableToTradeShowMsg":
             MessageLookupByLibrary.simpleMessage("Steam无法交易/未绑定令牌，无法开启店铺"),
-        "steamUntradable": MessageLookupByLibrary.simpleMessage("Steam无法交易"),
         "stickers": MessageLookupByLibrary.simpleMessage("印花"),
         "stickersAbrasion": MessageLookupByLibrary.simpleMessage("印花磨损"),
         "storeStatus": MessageLookupByLibrary.simpleMessage("店铺状态"),
@@ -915,6 +915,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("CS2GO Steam饰品交易平台"),
         "webCancelCollection": MessageLookupByLibrary.simpleMessage("取消收藏成功"),
         "webCancelFocus": MessageLookupByLibrary.simpleMessage("取消关注成功"),
+        "webChangePhoneNumber": MessageLookupByLibrary.simpleMessage("更换手机号"),
         "webClose": MessageLookupByLibrary.simpleMessage("关闭"),
         "webCollectionSuccess": MessageLookupByLibrary.simpleMessage("收藏成功"),
         "webComeBackTomorrowGetOnceTime":
@@ -958,6 +959,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "webLotteryTimes": MessageLookupByLibrary.simpleMessage("剩余次数"),
         "webOk": MessageLookupByLibrary.simpleMessage("好的"),
         "webPaintSeed": m22,
+        "webPhoneNotBind": MessageLookupByLibrary.simpleMessage("未绑定"),
         "webPleaseInputInviteCode":
             MessageLookupByLibrary.simpleMessage("请输入邀请码"),
         "webPleaseLogin": MessageLookupByLibrary.simpleMessage("请登录"),
@@ -968,6 +970,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "webReceiveFailed": MessageLookupByLibrary.simpleMessage("领取失败"),
         "webReceiveSuccess": MessageLookupByLibrary.simpleMessage("领取成功"),
         "webRecharge": MessageLookupByLibrary.simpleMessage("充值"),
+        "webRegain": MessageLookupByLibrary.simpleMessage("重新获取"),
+        "webRegistrationTimeSteam":
+            MessageLookupByLibrary.simpleMessage("Steam 注册时间"),
+        "webRestsSet": MessageLookupByLibrary.simpleMessage("其他设置"),
         "webSelect": MessageLookupByLibrary.simpleMessage("选择"),
         "webSelectOneFromThree": MessageLookupByLibrary.simpleMessage("三选一"),
         "webSellOnCS2GOMinimumHandlingCharge":
@@ -978,9 +984,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "webShareGoodNewsToFriend":
             MessageLookupByLibrary.simpleMessage("快把这个好消息分享给朋友吧"),
         "webSkinNumber": m23,
+        "webSteamDescrip": MessageLookupByLibrary.simpleMessage("Steam 交易状态"),
         "webSteamMsgDefect": MessageLookupByLibrary.simpleMessage("Steam信息不完整"),
         "webSteamMsgDefectUnableToCollect":
             MessageLookupByLibrary.simpleMessage("您的Steam信息不完整，无法领取，请前往补全"),
+        "webStoreClose": MessageLookupByLibrary.simpleMessage("关闭"),
+        "webStoreOpen": MessageLookupByLibrary.simpleMessage("开启"),
         "webSuccessText": MessageLookupByLibrary.simpleMessage("刷新成功"),
         "webThankYouForYourPatronage":
             MessageLookupByLibrary.simpleMessage("谢谢惠顾"),
@@ -1007,7 +1016,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "yourSteamInventoryInvisiblePleaseOpenIt":
             MessageLookupByLibrary.simpleMessage(
                 "检测到您的steam库存没有公开，请先设置为公开（设置生效后存在延迟）"),
-        "yourSteamUntradablePleaseTryAgainLater":
+        "yourSteamUnableToTradePleaseTryAgainLater":
             MessageLookupByLibrary.simpleMessage("您的Steam无法交易，请稍后再试")
       };
 }

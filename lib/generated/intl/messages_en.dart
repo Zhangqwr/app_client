@@ -281,7 +281,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Confirm withdraw"),
         "confirmToken": MessageLookupByLibrary.simpleMessage(
             "Please confirm your token now"),
-        "confirmVertificationCode":
+        "confirmVerificationCode":
             MessageLookupByLibrary.simpleMessage("Confirm verification code"),
         "confirmWant":
             MessageLookupByLibrary.simpleMessage("Confirm the purchase order"),
@@ -597,7 +597,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "number": MessageLookupByLibrary.simpleMessage("Number"),
         "obtain": MessageLookupByLibrary.simpleMessage("Obtain"),
         "offLine": MessageLookupByLibrary.simpleMessage("offline"),
-        "offcialCustomerService":
+        "officialCustomerService":
             MessageLookupByLibrary.simpleMessage("Official customer service"),
         "onLine": MessageLookupByLibrary.simpleMessage("online"),
         "onSellFail": MessageLookupByLibrary.simpleMessage("On sell failed"),
@@ -912,10 +912,10 @@ class MessageLookup extends MessageLookupByLibrary {
             "The Steam transaction link is invalid"),
         "steamTradeUrlErrorDescribe": MessageLookupByLibrary.simpleMessage(
             "Your trading link is invalid, please update the trading link in time to avoid trading failure."),
+        "steamUnableToTrade":
+            MessageLookupByLibrary.simpleMessage("Steam unable to trade"),
         "steamUnableToTradeShowMsg": MessageLookupByLibrary.simpleMessage(
             "Steam cannot trade/ untokenized, cannot open shop"),
-        "steamUntradable":
-            MessageLookupByLibrary.simpleMessage("Steam unable to trade"),
         "stickers": MessageLookupByLibrary.simpleMessage("Stickers"),
         "stickersAbrasion":
             MessageLookupByLibrary.simpleMessage("Stickers demage value"),
@@ -1132,6 +1132,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "webCancelCollection":
             MessageLookupByLibrary.simpleMessage("Unbookmark"),
         "webCancelFocus": MessageLookupByLibrary.simpleMessage("unfollowed"),
+        "webChangePhoneNumber": MessageLookupByLibrary.simpleMessage("更换手机号"),
         "webClose": MessageLookupByLibrary.simpleMessage("Close"),
         "webCollectionSuccess": MessageLookupByLibrary.simpleMessage("marked"),
         "webComeBackTomorrowGetOnceTime": MessageLookupByLibrary.simpleMessage(
@@ -1183,6 +1184,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Remaining times"),
         "webOk": MessageLookupByLibrary.simpleMessage("OK"),
         "webPaintSeed": m22,
+        "webPhoneNotBind": MessageLookupByLibrary.simpleMessage("未绑定"),
         "webPleaseInputInviteCode": MessageLookupByLibrary.simpleMessage(
             "Please enter the invite code"),
         "webPleaseLogin": MessageLookupByLibrary.simpleMessage("Please log in"),
@@ -1197,6 +1199,10 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Failure to get it."),
         "webReceiveSuccess": MessageLookupByLibrary.simpleMessage("got it"),
         "webRecharge": MessageLookupByLibrary.simpleMessage("Top up"),
+        "webRegain": MessageLookupByLibrary.simpleMessage("重新获取"),
+        "webRegistrationTimeSteam":
+            MessageLookupByLibrary.simpleMessage("Steam 注册时间"),
+        "webRestsSet": MessageLookupByLibrary.simpleMessage("其他设置"),
         "webSelect": MessageLookupByLibrary.simpleMessage("Select"),
         "webSelectOneFromThree":
             MessageLookupByLibrary.simpleMessage("Select one of the three."),
@@ -1210,10 +1216,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "webShareGoodNewsToFriend": MessageLookupByLibrary.simpleMessage(
             "Share the good news to your friends."),
         "webSkinNumber": m23,
+        "webSteamDescrip": MessageLookupByLibrary.simpleMessage("Steam 交易状态"),
         "webSteamMsgDefect": MessageLookupByLibrary.simpleMessage(
             "Steam information is incomplete."),
         "webSteamMsgDefectUnableToCollect": MessageLookupByLibrary.simpleMessage(
             "Your Steam information is incomplete and cannot be collected, please go to complete it"),
+        "webStoreClose": MessageLookupByLibrary.simpleMessage("关闭"),
+        "webStoreOpen": MessageLookupByLibrary.simpleMessage("开启"),
         "webSuccessText":
             MessageLookupByLibrary.simpleMessage("Refresh successfully"),
         "webThankYouForYourPatronage":
@@ -1245,7 +1254,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "yourSteamInventoryInvisiblePleaseOpenIt":
             MessageLookupByLibrary.simpleMessage(
                 "It is detected that your Steam inventory is not public, please set it to public first (there is a delay after setting takes effect)"),
-        "yourSteamUntradablePleaseTryAgainLater":
+        "yourSteamUnableToTradePleaseTryAgainLater":
             MessageLookupByLibrary.simpleMessage(
                 "Your Steam unable to trade, please try again later")
       };
