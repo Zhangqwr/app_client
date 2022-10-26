@@ -665,7 +665,8 @@ class _AccessoryCategoryDetailPageState
     return Padding(
       padding: const EdgeInsets.only(left: 15, right: 15, bottom: 10),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        mainAxisAlignment: MainAxisAlignment.start,
+        mainAxisSize: MainAxisSize.max,
         children: [
           Row(
             children: [
@@ -681,17 +682,14 @@ class _AccessoryCategoryDetailPageState
                         fontWeight: FontWeight.w400,
                       ),
                     ),
-                    Container(
-                      constraints: BoxConstraints(maxWidth: 100),
-                      child: Text(
-                        S.current.currentSelling,
-                        softWrap: true,
-                        maxLines: 1,
-                        textAlign: TextAlign.center,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                            color: Color(0xFF707478), fontSize: 10),
-                      ),
+                    Text(
+                      S.current.currentSelling,
+                      softWrap: true,
+                      maxLines: 1,
+                      textAlign: TextAlign.center,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                          color: Color(0xFF707478), fontSize: 10),
                     ),
                   ],
                 ),
@@ -706,18 +704,25 @@ class _AccessoryCategoryDetailPageState
                   ),
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.only(left: 10, right: 10),
-                child: Column(
-                  children: [
-                    Text(formatShowNum(detailItem!.wantedVolume),
+            ],
+          ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment:  CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(left: 10, right: 10),
+                  child: Column(
+                    children: [
+                      Text(
+                        formatShowNum(detailItem!.wantedVolume),
                         style: const TextStyle(
-                            color: AppColors.color000,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w400)),
-                    Container(
-                      constraints: BoxConstraints(maxWidth: 100),
-                      child: Text(
+                          color: AppColors.color000,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                      Text(
                         S.current.currentWanting,
                         softWrap: true,
                         maxLines: 1,
@@ -728,11 +733,11 @@ class _AccessoryCategoryDetailPageState
                           fontSize: 10,
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              )
-            ],
+              ],
+            ),
           ),
           YellowButtonWidget(
             text: S.current.wantToBuy,
