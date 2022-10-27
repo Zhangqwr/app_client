@@ -583,7 +583,7 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
       ),
       Gaps.vGap20,
       BtnCustomWidget(
-        title: S.current.confirmVertificationCode,
+        title: S.current.confirmVerificationCode,
         titleColor: AppColors.colorFFF,
         titleSize: 14,
         minHeight: 40,

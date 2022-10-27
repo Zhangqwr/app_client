@@ -40,7 +40,7 @@ import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
-import 'package:cs2go_app/widgets/imagePreview/image-preview.dart';
+import 'package:cs2go_app/widgets/goods_2d_preview/goods_2d_preview.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/share/share_button.dart';
 import 'package:cs2go_app/widgets/share/share_content.dart';
@@ -503,12 +503,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
             onTap: () {
               // 显示2D图片
               if (model.view2d != null && model.viewStatus == 4) {
-                showDialog(
-                    context: context,
-                    barrierColor: Colors.black.withOpacity(0.96),
-                    builder: (context) => ImagePreview(
-                          url: model.view2d ?? "",
-                        ));
+                preview2DImage(context, model.view2d ?? "");
               }
             },
           ),

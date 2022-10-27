@@ -6631,10 +6631,10 @@ class S {
   }
 
   /// `Confirm verification code`
-  String get confirmVertificationCode {
+  String get confirmVerificationCode {
     return Intl.message(
       'Confirm verification code',
-      name: 'confirmVertificationCode',
+      name: 'confirmVerificationCode',
       desc: '',
       args: [],
     );
@@ -6751,20 +6751,20 @@ class S {
   }
 
   /// `Steam unable to trade`
-  String get steamUntradable {
+  String get steamUnableToTrade {
     return Intl.message(
       'Steam unable to trade',
-      name: 'steamUntradable',
+      name: 'steamUnableToTrade',
       desc: '',
       args: [],
     );
   }
 
   /// `Your Steam unable to trade, please try again later`
-  String get yourSteamUntradablePleaseTryAgainLater {
+  String get yourSteamUnableToTradePleaseTryAgainLater {
     return Intl.message(
       'Your Steam unable to trade, please try again later',
-      name: 'yourSteamUntradablePleaseTryAgainLater',
+      name: 'yourSteamUnableToTradePleaseTryAgainLater',
       desc: '',
       args: [],
     );
@@ -7121,10 +7121,10 @@ class S {
   }
 
   /// `Official customer service`
-  String get offcialCustomerService {
+  String get officialCustomerService {
     return Intl.message(
       'Official customer service',
-      name: 'offcialCustomerService',
+      name: 'officialCustomerService',
       desc: '',
       args: [],
     );
@@ -7155,6 +7155,86 @@ class S {
     return Intl.message(
       'Customer Service',
       name: 'customerServiceCenter',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Steam 交易状态`
+  String get webSteamDescrip {
+    return Intl.message(
+      'Steam 交易状态',
+      name: 'webSteamDescrip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `其他设置`
+  String get webRestsSet {
+    return Intl.message(
+      '其他设置',
+      name: 'webRestsSet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `重新获取`
+  String get webRegain {
+    return Intl.message(
+      '重新获取',
+      name: 'webRegain',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `开启`
+  String get webStoreOpen {
+    return Intl.message(
+      '开启',
+      name: 'webStoreOpen',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `关闭`
+  String get webStoreClose {
+    return Intl.message(
+      '关闭',
+      name: 'webStoreClose',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `未绑定`
+  String get webPhoneNotBind {
+    return Intl.message(
+      '未绑定',
+      name: 'webPhoneNotBind',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `更换手机号`
+  String get webChangePhoneNumber {
+    return Intl.message(
+      '更换手机号',
+      name: 'webChangePhoneNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Steam 注册时间`
+  String get webRegistrationTimeSteam {
+    return Intl.message(
+      'Steam 注册时间',
+      name: 'webRegistrationTimeSteam',
       desc: '',
       args: [],
     );

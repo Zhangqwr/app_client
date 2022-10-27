@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_svg/svg.dart';
 
 enum IconNames {
-  icon_telephone_icon, icon_a_customerservice_icon, icon_mail_icon, icon_line_icon, icon_a_3_d_021, icon_open_3_d, icon_stow_3_d, icon_rise_icon, icon_decline, icon_a_3_d_02, icon_a_3_d_01, icon_see_icon, icon_complete_icon, icon_store_pc, icon_a_google_pc_2_x, icon_a_1_pc, icon_a_2_pc, icon_a_3_pc, icon_recharge_pc, icon_buy_pc, icon_news_pc, icon_sell_pc, icon_a_fill_11, icon_jiexi, icon_bianzu, icon_tuijian, icon_a_2_d_pc_2, icon_a_3_d_pc_2, icon_follow_1_pc, icon_collection_1_pc, icon_follow_2_pc, icon_drop_down_pc, icon_switch_pc, icon_collection_2_pc, icon_a_fill_1, icon_a_fill_2, icon_plus_1, icon_reduce_1, icon_refresh, icon_shop_off, icon_a_turemoney, icon_steam_complete_1, icon_facebook_2, icon_line_1, icon_mail, icon_guanbi, icon_tongzhi, icon_steam_1, icon_download_1, icon_more_1, icon_facebook_1, icon_share_icon, icon_line, icon_copy, icon_shop_off_1, icon_shop_on, icon_gaiming_01, icon_gaiming_02, icon_riqi, icon_kuaisushengjix, icon_jinzhi, icon_chenggong, icon_shibai, icon_more_2, icon_steam_unfinished, icon_phone, icon_help_31, icon_steam_complete, icon_fuzhi, icon_facebook, icon_act_qingchu_full, icon_shezhi, icon_xiaoxi, icon_gengduo, icon_tianjia, icon_a_promptpay, icon_yinhangqia, icon_balance, icon_time_1, icon_qiehuan_3, icon_reduce, icon_brightness, icon_plus, icon_rotate, icon_s_3_d, icon_more, icon_apple, icon_logo, icon_select, icon_collection_1, icon_supply, icon_quality, icon_abrasion, icon_complete, icon_normal, icon_abnormal, icon_eliminate, icon_fail, icon_success, icon_warning, icon_a_mobilephone, icon_help_3, icon_shop, icon_steam_2, icon_a_setup, icon_prohibit, icon_time, icon_download, icon_details, icon_help_2, icon_help, icon_share, icon_steam, icon_collection, icon_down, icon_a_putaway, icon_open, icon_all, icon_screen, icon_return, icon_delete, icon_close, icon_assistant, icon_news, icon_search, icon_a_homepage, icon_my, icon_stock, icon_a_shopping_mall
+  icon_download_2, icon_close_1, icon_share_1, icon_telephone_icon, icon_a_customerservice_icon, icon_mail_icon, icon_line_icon, icon_a_3_d_021, icon_open_3_d, icon_stow_3_d, icon_rise_icon, icon_decline, icon_a_3_d_02, icon_a_3_d_01, icon_see_icon, icon_complete_icon, icon_store_pc, icon_a_google_pc_2_x, icon_a_1_pc, icon_a_2_pc, icon_a_3_pc, icon_recharge_pc, icon_buy_pc, icon_news_pc, icon_sell_pc, icon_a_fill_11, icon_jiexi, icon_bianzu, icon_tuijian, icon_a_2_d_pc_2, icon_a_3_d_pc_2, icon_follow_1_pc, icon_collection_1_pc, icon_follow_2_pc, icon_drop_down_pc, icon_switch_pc, icon_collection_2_pc, icon_a_fill_1, icon_a_fill_2, icon_plus_1, icon_reduce_1, icon_refresh, icon_shop_off, icon_a_turemoney, icon_steam_complete_1, icon_facebook_2, icon_line_1, icon_mail, icon_guanbi, icon_tongzhi, icon_steam_1, icon_download_1, icon_more_1, icon_facebook_1, icon_share_icon, icon_line, icon_copy, icon_shop_off_1, icon_shop_on, icon_gaiming_01, icon_gaiming_02, icon_riqi, icon_kuaisushengjix, icon_jinzhi, icon_chenggong, icon_shibai, icon_more_2, icon_steam_unfinished, icon_phone, icon_help_31, icon_steam_complete, icon_fuzhi, icon_facebook, icon_act_qingchu_full, icon_shezhi, icon_xiaoxi, icon_gengduo, icon_tianjia, icon_a_promptpay, icon_yinhangqia, icon_balance, icon_time_1, icon_qiehuan_3, icon_reduce, icon_brightness, icon_plus, icon_rotate, icon_s_3_d, icon_more, icon_apple, icon_logo, icon_select, icon_collection_1, icon_supply, icon_quality, icon_abrasion, icon_complete, icon_normal, icon_abnormal, icon_eliminate, icon_fail, icon_success, icon_warning, icon_a_mobilephone, icon_help_3, icon_shop, icon_steam_2, icon_a_setup, icon_prohibit, icon_time, icon_download, icon_details, icon_help_2, icon_help, icon_share, icon_steam, icon_collection, icon_down, icon_a_putaway, icon_open, icon_all, icon_screen, icon_return, icon_delete, icon_close, icon_assistant, icon_news, icon_search, icon_a_homepage, icon_my, icon_stock, icon_a_shopping_mall
 }
 
 extension parseString on IconNames {
@@ -36,6 +36,15 @@ class IconFont extends StatelessWidget {
 
   static IconNames getIconNames(dynamic iconName) {
     switch (iconName) {
+      case 'icon_download_2':
+        iconName = IconNames.icon_download_2;
+        break;
+      case 'icon_close_1':
+        iconName = IconNames.icon_close_1;
+        break;
+      case 'icon_share_1':
+        iconName = IconNames.icon_share_1;
+        break;
       case 'icon_telephone_icon':
         iconName = IconNames.icon_telephone_icon;
         break;
@@ -445,6 +454,36 @@ class IconFont extends StatelessWidget {
     String svgXml;
 
     switch (this.name!) {
+      case IconNames.icon_download_2:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M937.1648 955.733333a34.133333 34.133333 0 0 1 0 68.266667H68.266667a34.133333 34.133333 0 0 1 0-68.266667h868.898133zM503.125333 0a34.133333 34.133333 0 0 1 34.133334 34.133333l-0.034134 692.974934 375.808-375.808a34.133333 34.133333 0 0 1 48.264534 48.298666L526.848 834.048a33.962667 33.962667 0 0 1-18.090667 9.454933l-4.027733 0.477867h-4.027733a33.9968 33.9968 0 0 1-22.1184-9.9328L44.1344 399.598933a34.133333 34.133333 0 0 1 48.264533-48.264533L468.992 727.8592V34.133333a34.133333 34.133333 0 0 1 34.133333-34.133333z"
+              fill="''' + getColor(0, color, colors, '#333333') + '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_close_1:
+        svgXml = '''
+          <svg viewBox="0 0 1025 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M67.127185 11.520772L511.954795 456.348382 956.861045 11.520772a39.32004 39.32004 0 0 1 55.598536 55.598536L567.592651 511.946918l444.86693 444.90625a39.32004 39.32004 0 0 1-55.598536 55.598536L511.954795 567.584774 67.127185 1012.451704a39.32004 39.32004 0 0 1-55.598536-55.598536L456.356259 511.946918 11.528649 67.119308A39.32004 39.32004 0 0 1 67.127185 11.520772z"
+              fill="''' + getColor(0, color, colors, '#333333') + '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_share_1:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M479.991742 0v63.983484h-95.991742c-173.749677 0-315.127742 138.471226-319.884387 311.064774l-0.132129 8.951742v256c0 173.749677 138.471226 315.127742 311.064774 319.884387l8.951742 0.099097h256c173.749677 0 315.127742-138.438194 319.884387-311.031742l0.099097-8.951742v-96.024774H1024v96.024774C1024 852.067097 852.067097 1024 640 1024h-256C171.932903 1024 0 852.067097 0 640v-256C0 171.932903 171.932903 0 384 0h95.991742zM1024 0v396.387097h-66.064516V94.769548L525.212903 527.525161l-45.254193-45.254193L896.132129 66.064516H627.612903V0h396.387097z"
+              fill="''' + getColor(0, color, colors, '#333333') + '''"
+            />
+          </svg>
+        ''';
+        break;
       case IconNames.icon_telephone_icon:
         svgXml = '''
           <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">

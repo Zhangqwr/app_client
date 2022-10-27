@@ -137,7 +137,7 @@ class _CustomerServiceCenterState extends State<CustomerServiceCenter> {
                     IconNames.icon_line_icon,
                     size: 34,
                   ),
-                  S.current.offcialCustomerService,
+                  S.current.officialCustomerService,
                   S.current.goToLineFeedBack, () {
                 PageSwitcher(context).switchByStringMessage(lineLink);
               });
