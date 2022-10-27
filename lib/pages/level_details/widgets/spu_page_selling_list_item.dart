@@ -20,7 +20,7 @@ import 'package:cs2go_app/widgets/accessory/widgets/accessory_selling_list_cover
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/getPriceShow.dart';
-import 'package:cs2go_app/widgets/imagePreview/image-preview.dart';
+import 'package:cs2go_app/widgets/goods_2d_preview/goods_2d_preview.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -53,12 +53,7 @@ class SpuPageSellingListItem extends StatelessWidget {
                   onTap: () {
                     final image2D = model.base.view2d;
                     if (image2D != null) {
-                      showDialog(
-                          context: context,
-                          barrierColor: Colors.black.withOpacity(0.96),
-                          builder: (context) => ImagePreview(
-                                url: image2D,
-                              ));
+                      preview2DImage(context, image2D);
                     } else {
                       openDetailPage();
                     }

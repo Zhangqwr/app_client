@@ -28,7 +28,16 @@ enum SharePlatform {
 class SharePlatformPicker {
   final ShareContent content;
 
-  SharePlatformPicker({required this.content});
+  /// 选择回调（如果设置了，就不会继续处理链接分享）
+  final void Function(SharePlatform)? selectedCallBack;
+
+  /// 允许的分享渠道列表（默认全部支持，特殊需求需要单独配置）
+  final List<SharePlatform> enabledPlatforms;
+
+  SharePlatformPicker(
+      {required this.content,
+      this.enabledPlatforms = SharePlatform.values,
+      this.selectedCallBack});
 
   present(BuildContext context) {
     ModalBottomSheet(
@@ -39,81 +48,85 @@ class SharePlatformPicker {
             child: Row(
               children: [
                 // 分享选项（facebook）
-                Expanded(
-                  child: InkWell(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        IconFont(
-                          IconNames.icon_facebook,
-                          size: 42,
-                        ),
-                        Gaps.vGap10,
-                        Text('FaceBook')
-                      ],
+                if (this.enabledPlatforms.contains(SharePlatform.facebook))
+                  Expanded(
+                    child: InkWell(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          IconFont(
+                            IconNames.icon_facebook,
+                            size: 42,
+                          ),
+                          Gaps.vGap10,
+                          Text('FaceBook')
+                        ],
+                      ),
+                      onTap: () {
+                        dealWithMethod(SharePlatform.facebook, context);
+                      },
                     ),
-                    onTap: () {
-                      dealWithMethod(SharePlatform.facebook, context);
-                    },
                   ),
-                ),
-
-                Expanded(
-                  child: InkWell(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        IconFont(
-                          IconNames.icon_line,
-                          size: 42,
-                        ),
-                        Gaps.vGap10,
-                        Text('LINE')
-                      ],
+                // Line
+                if (this.enabledPlatforms.contains(SharePlatform.line))
+                  Expanded(
+                    child: InkWell(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          IconFont(
+                            IconNames.icon_line,
+                            size: 42,
+                          ),
+                          Gaps.vGap10,
+                          Text('LINE')
+                        ],
+                      ),
+                      onTap: () {
+                        dealWithMethod(SharePlatform.line, context);
+                      },
                     ),
-                    onTap: () {
-                      dealWithMethod(SharePlatform.line, context);
-                    },
                   ),
-                ),
                 // 拷贝（链接）
-                Expanded(
-                  child: InkWell(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        IconFont(
-                          IconNames.icon_copy,
-                          size: 42,
-                        ),
-                        Gaps.vGap10,
-                        Text(S.current.webCopy)
-                      ],
+                if (this.enabledPlatforms.contains(SharePlatform.copy))
+                  Expanded(
+                    child: InkWell(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          IconFont(
+                            IconNames.icon_copy,
+                            size: 42,
+                          ),
+                          Gaps.vGap10,
+                          Text(S.current.webCopy)
+                        ],
+                      ),
+                      onTap: () {
+                        dealWithMethod(SharePlatform.copy, context);
+                      },
                     ),
-                    onTap: () {
-                      dealWithMethod(SharePlatform.copy, context);
-                    },
                   ),
-                ),
                 // 系统分享
-                Expanded(
-                  child: InkWell(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        IconFont(
-                          IconNames.icon_more_1,
-                          size: 42,
-                        ),
-                        Gaps.vGap10,
-                        Text(S.current.more)
-                      ],
+                if (this.enabledPlatforms.contains(SharePlatform.system))
+                  Expanded(
+                    child: InkWell(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          IconFont(
+                            IconNames.icon_more_1,
+                            size: 42,
+                          ),
+                          Gaps.vGap10,
+                          Text(S.current.more)
+                        ],
+                      ),
+                      onTap: () {
+                        dealWithMethod(SharePlatform.system, context);
+                      },
                     ),
-                    onTap: () {
-                      dealWithMethod(SharePlatform.system, context);
-                    },
-                  ),
-                )
+                  )
               ],
             ),
           ),
@@ -152,6 +165,10 @@ class SharePlatformPicker {
   /// context
   dealWithMethod(SharePlatform platform, BuildContext context) {
     ModalBottomSheet.dismiss(context);
+    if (this.selectedCallBack != null) {
+      this.selectedCallBack!(platform);
+      return;
+    }
     switch (platform) {
       case SharePlatform.none:
         // TODO: Handle this case.
