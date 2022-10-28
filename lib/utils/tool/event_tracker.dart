@@ -64,11 +64,12 @@ class EventTracker {
       /// facebook 使用steamId标识用户
       facebookAppEvents.setUserID(defaultUserModel.user!.steamId);
       firebaseAnalytics.setUserId(id: defaultUserModel.user!.steamId);
-      // appsFlyer.
+      appsFlyer?.setAdditionalData({"userId": defaultUserModel.user!.steamId});
     } else {
       RangersApplogFlutterPlugin.setUserUniqueId(null);
       facebookAppEvents.clearUserID();
       firebaseAnalytics.setUserId(id: null);
+      appsFlyer?.setAdditionalData({});
     }
   }
 
