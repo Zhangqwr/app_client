@@ -50,7 +50,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m14(num) => "总共成交${num}件饰品";
 
-  static String m15(min, Max) => "2.充值额度为 ${min}~${Max}。";
+  static String m15(min, max) => "2.充值额度为 ${min}~${max}。";
 
   static String m16(days) => "已提交，预计${days}日内到账";
 
@@ -192,9 +192,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "cashBalanceOutRange":
             MessageLookupByLibrary.simpleMessage("可提现余额不在范围内"),
         "changePriceResultNumberNotice": m5,
+        "changesAmount": MessageLookupByLibrary.simpleMessage("变动金额"),
         "checkBuyerMsgAndWaitBuyerReceive":
             MessageLookupByLibrary.simpleMessage("注意核对买家Steam信息，确认后，请等待买家接受报价"),
         "clickToBuy": MessageLookupByLibrary.simpleMessage("点击购买"),
+        "clickToViewDetails": MessageLookupByLibrary.simpleMessage("点击查看详情"),
         "close": MessageLookupByLibrary.simpleMessage("关闭"),
         "clothChapter": MessageLookupByLibrary.simpleMessage("布章"),
         "codeVerification": MessageLookupByLibrary.simpleMessage("验证码"),
@@ -336,6 +338,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "goodsToTheShelves": MessageLookupByLibrary.simpleMessage("饰品上架"),
         "goodsUnableToTrade": MessageLookupByLibrary.simpleMessage("此物品已无法交易"),
         "goodsUnavailable": MessageLookupByLibrary.simpleMessage("该物品不可交易"),
+        "guideAnalyzing3DTips":
+            MessageLookupByLibrary.simpleMessage("点击这里开始解析3D"),
+        "guideViewDetailsAnalyzing2DTips":
+            MessageLookupByLibrary.simpleMessage("点击图片查看2D解析"),
+        "guideViewDetailsAnalyzing3DTips":
+            MessageLookupByLibrary.simpleMessage("点击这里查看3D解析"),
         "hadFollow": MessageLookupByLibrary.simpleMessage("已关注"),
         "hadInvalid": MessageLookupByLibrary.simpleMessage("已失效"),
         "hadWantingNoNewWanting": MessageLookupByLibrary.simpleMessage(
@@ -891,6 +899,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "wantUnitPrice": MessageLookupByLibrary.simpleMessage("求购单价"),
         "wanting": MessageLookupByLibrary.simpleMessage("正在求购"),
         "weaponMall": MessageLookupByLibrary.simpleMessage("饰品商城"),
+        "web2dView": MessageLookupByLibrary.simpleMessage("2D 检视"),
         "webAbrasion": m21,
         "webActivityCumulativeRecharge":
             MessageLookupByLibrary.simpleMessage("累计充值奖"),
@@ -908,6 +917,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "3.每邀请一个用户额外获得一次抽奖机会（增加抽奖次数不超过20次）"),
         "webActivityRules": MessageLookupByLibrary.simpleMessage("活动规则"),
         "webAwardRecord": MessageLookupByLibrary.simpleMessage("中奖记录"),
+        "webBalance": MessageLookupByLibrary.simpleMessage("余额"),
+        "webBankSlip": MessageLookupByLibrary.simpleMessage("流水单号"),
         "webBannerShareIntroduceTitle":
             MessageLookupByLibrary.simpleMessage("CS2GO 新功能"),
         "webBind": MessageLookupByLibrary.simpleMessage("绑定"),
@@ -925,6 +936,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "webCopy": MessageLookupByLibrary.simpleMessage("复制"),
         "webCopyFail": MessageLookupByLibrary.simpleMessage("复制失败"),
         "webCopySuccess": MessageLookupByLibrary.simpleMessage("复制成功"),
+        "webDealMoney": MessageLookupByLibrary.simpleMessage("应付"),
         "webDesc": MessageLookupByLibrary.simpleMessage(
             "CS2GO 饰品交易平台，更便捷，更便宜，更安全的饰品交易平台，买饰品来2GO"),
         "webDownloadApp": MessageLookupByLibrary.simpleMessage("扫码下载"),
@@ -946,6 +958,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "webHadSelect": MessageLookupByLibrary.simpleMessage("已选择"),
         "webInputInviteCodeGetOneTime":
             MessageLookupByLibrary.simpleMessage("填写邀请码 您和您的朋友各获得一次邀请机会"),
+        "webInputRechargeAmount":
+            MessageLookupByLibrary.simpleMessage("请输入购买金额"),
         "webInviteFriend": MessageLookupByLibrary.simpleMessage("邀请好友"),
         "webInviteFriendGetLotteryTime":
             MessageLookupByLibrary.simpleMessage("邀请好友，获取抽奖机会"),
@@ -958,7 +972,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "webLotteryNoMoreTimes": MessageLookupByLibrary.simpleMessage("次数已用尽"),
         "webLotteryTimes": MessageLookupByLibrary.simpleMessage("剩余次数"),
         "webOk": MessageLookupByLibrary.simpleMessage("好的"),
+        "webPaidMyDues": MessageLookupByLibrary.simpleMessage("我已支付"),
         "webPaintSeed": m22,
+        "webPayMethods": MessageLookupByLibrary.simpleMessage("支付渠道"),
+        "webPaymentIntroduced": MessageLookupByLibrary.simpleMessage(
+            "付款后5分钟内请前往CS2GO  APP发送报价，发送报价成功后卖家在12小时内发货"),
+        "webPaymentMethod": MessageLookupByLibrary.simpleMessage("选择支付方式"),
         "webPhoneNotBind": MessageLookupByLibrary.simpleMessage("未绑定"),
         "webPleaseInputInviteCode":
             MessageLookupByLibrary.simpleMessage("请输入邀请码"),
@@ -970,14 +989,19 @@ class MessageLookup extends MessageLookupByLibrary {
         "webReceiveFailed": MessageLookupByLibrary.simpleMessage("领取失败"),
         "webReceiveSuccess": MessageLookupByLibrary.simpleMessage("领取成功"),
         "webRecharge": MessageLookupByLibrary.simpleMessage("充值"),
+        "webRechargeAmount": MessageLookupByLibrary.simpleMessage("购买金额"),
+        "webRechargePrice": MessageLookupByLibrary.simpleMessage("充值金额"),
+        "webRechargeState": MessageLookupByLibrary.simpleMessage("状态"),
         "webRegain": MessageLookupByLibrary.simpleMessage("重新获取"),
         "webRegistrationTimeSteam":
             MessageLookupByLibrary.simpleMessage("Steam 注册时间"),
         "webRestsSet": MessageLookupByLibrary.simpleMessage("其他设置"),
+        "webScanCode": MessageLookupByLibrary.simpleMessage("【扫码可快速完成验证哦】"),
         "webSelect": MessageLookupByLibrary.simpleMessage("选择"),
         "webSelectOneFromThree": MessageLookupByLibrary.simpleMessage("三选一"),
         "webSellOnCS2GOMinimumHandlingCharge":
             MessageLookupByLibrary.simpleMessage("卖CSGO皮肤就上CS2GO，手续费全世界最低"),
+        "webSeller": MessageLookupByLibrary.simpleMessage("卖家"),
         "webSendOfferPayAttentionToCheck":
             MessageLookupByLibrary.simpleMessage("正在发送报价，请您注意查收"),
         "webSendWelfare": MessageLookupByLibrary.simpleMessage("福利大放送!!"),
@@ -993,6 +1017,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "webSuccessText": MessageLookupByLibrary.simpleMessage("刷新成功"),
         "webThankYouForYourPatronage":
             MessageLookupByLibrary.simpleMessage("谢谢惠顾"),
+        "webWantBid": MessageLookupByLibrary.simpleMessage("求购出价"),
         "webYouHavRecharge": MessageLookupByLibrary.simpleMessage("您已充值"),
         "webYourFriendInviteCode": m24,
         "webYourTotalLotteryTimes": m25,

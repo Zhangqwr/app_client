@@ -4300,13 +4300,13 @@ class S {
     );
   }
 
-  /// `2. The recharge limit is {min} to {Max}en`
-  String rechargeNote2(Object min, Object Max) {
+  /// `2.The recharge limit is {min}~{max}.`
+  String rechargeNote2(Object min, Object max) {
     return Intl.message(
-      '2. The recharge limit is $min to ${Max}en',
+      '2.The recharge limit is $min~$max.',
       name: 'rechargeNote2',
       desc: '',
-      args: [min, Max],
+      args: [min, max],
     );
   }
 
@@ -7160,81 +7160,281 @@ class S {
     );
   }
 
-  /// `Steam 交易状态`
+  /// `Steam trade status`
   String get webSteamDescrip {
     return Intl.message(
-      'Steam 交易状态',
+      'Steam trade status',
       name: 'webSteamDescrip',
       desc: '',
       args: [],
     );
   }
 
-  /// `其他设置`
+  /// `Other settings`
   String get webRestsSet {
     return Intl.message(
-      '其他设置',
+      'Other settings',
       name: 'webRestsSet',
       desc: '',
       args: [],
     );
   }
 
-  /// `重新获取`
+  /// `Reacquire`
   String get webRegain {
     return Intl.message(
-      '重新获取',
+      'Reacquire',
       name: 'webRegain',
       desc: '',
       args: [],
     );
   }
 
-  /// `开启`
+  /// `open`
   String get webStoreOpen {
     return Intl.message(
-      '开启',
+      'open',
       name: 'webStoreOpen',
       desc: '',
       args: [],
     );
   }
 
-  /// `关闭`
+  /// `close`
   String get webStoreClose {
     return Intl.message(
-      '关闭',
+      'close',
       name: 'webStoreClose',
       desc: '',
       args: [],
     );
   }
 
-  /// `未绑定`
+  /// `Unbound`
   String get webPhoneNotBind {
     return Intl.message(
-      '未绑定',
+      'Unbound',
       name: 'webPhoneNotBind',
       desc: '',
       args: [],
     );
   }
 
-  /// `更换手机号`
+  /// `Change phone number`
   String get webChangePhoneNumber {
     return Intl.message(
-      '更换手机号',
+      'Change phone number',
       name: 'webChangePhoneNumber',
       desc: '',
       args: [],
     );
   }
 
-  /// `Steam 注册时间`
+  /// `Steam registration time`
   String get webRegistrationTimeSteam {
     return Intl.message(
-      'Steam 注册时间',
+      'Steam registration time',
       name: 'webRegistrationTimeSteam',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `2D view`
+  String get web2dView {
+    return Intl.message(
+      '2D view',
+      name: 'web2dView',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `购买金额`
+  String get webRechargeAmount {
+    return Intl.message(
+      '购买金额',
+      name: 'webRechargeAmount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter the purchase amount`
+  String get webInputRechargeAmount {
+    return Intl.message(
+      'Please enter the purchase amount',
+      name: 'webInputRechargeAmount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bank Slip number`
+  String get webBankSlip {
+    return Intl.message(
+      'Bank Slip number',
+      name: 'webBankSlip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Recharge amount`
+  String get webRechargePrice {
+    return Intl.message(
+      'Recharge amount',
+      name: 'webRechargePrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `payment Methods`
+  String get webPayMethods {
+    return Intl.message(
+      'payment Methods',
+      name: 'webPayMethods',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `status`
+  String get webRechargeState {
+    return Intl.message(
+      'status',
+      name: 'webRechargeState',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `seller`
+  String get webSeller {
+    return Intl.message(
+      'seller',
+      name: 'webSeller',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select payment method`
+  String get webPaymentMethod {
+    return Intl.message(
+      'Select payment method',
+      name: 'webPaymentMethod',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please go to CS2GO APP to send a offer within 5 minutes after payment, and the seller will deliver the items within 12 hours after the offer is sent successfully。`
+  String get webPaymentIntroduced {
+    return Intl.message(
+      'Please go to CS2GO APP to send a offer within 5 minutes after payment, and the seller will deliver the items within 12 hours after the offer is sent successfully。',
+      name: 'webPaymentIntroduced',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `I have paid`
+  String get webPaidMyDues {
+    return Intl.message(
+      'I have paid',
+      name: 'webPaidMyDues',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `bid`
+  String get webWantBid {
+    return Intl.message(
+      'bid',
+      name: 'webWantBid',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Amount payable`
+  String get webDealMoney {
+    return Intl.message(
+      'Amount payable',
+      name: 'webDealMoney',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `[Scan the code to quickly complete verification]`
+  String get webScanCode {
+    return Intl.message(
+      '[Scan the code to quickly complete verification]',
+      name: 'webScanCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `变动金额`
+  String get changesAmount {
+    return Intl.message(
+      '变动金额',
+      name: 'changesAmount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `余额`
+  String get webBalance {
+    return Intl.message(
+      '余额',
+      name: 'webBalance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `点击查看详情`
+  String get clickToViewDetails {
+    return Intl.message(
+      '点击查看详情',
+      name: 'clickToViewDetails',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `点击这里开始解析3D`
+  String get guideAnalyzing3DTips {
+    return Intl.message(
+      '点击这里开始解析3D',
+      name: 'guideAnalyzing3DTips',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `点击图片查看2D解析`
+  String get guideViewDetailsAnalyzing2DTips {
+    return Intl.message(
+      '点击图片查看2D解析',
+      name: 'guideViewDetailsAnalyzing2DTips',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `点击这里查看3D解析`
+  String get guideViewDetailsAnalyzing3DTips {
+    return Intl.message(
+      '点击这里查看3D解析',
+      name: 'guideViewDetailsAnalyzing3DTips',
       desc: '',
       args: [],
     );

@@ -54,7 +54,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m14(num) => "A total of ${num} items were transacted";
 
-  static String m15(min, Max) => "2. The recharge limit is ${min} to ${Max}en";
+  static String m15(min, max) => "2.The recharge limit is ${min}~${max}.";
 
   static String m16(days) =>
       "It has been submitted and is expected to arrive within ${days}";
@@ -231,9 +231,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "cashBalanceOutRange": MessageLookupByLibrary.simpleMessage(
             "The withdrawal balance is out of the range"),
         "changePriceResultNumberNotice": m5,
+        "changesAmount": MessageLookupByLibrary.simpleMessage("变动金额"),
         "checkBuyerMsgAndWaitBuyerReceive": MessageLookupByLibrary.simpleMessage(
             "Pay attention to check the buyer\'s Steam information, after confirmation, please wait for the buyer to accept the offer"),
         "clickToBuy": MessageLookupByLibrary.simpleMessage("Click to buy"),
+        "clickToViewDetails": MessageLookupByLibrary.simpleMessage("点击查看详情"),
         "close": MessageLookupByLibrary.simpleMessage("Close"),
         "clothChapter": MessageLookupByLibrary.simpleMessage("Patch"),
         "codeVerification":
@@ -418,6 +420,12 @@ class MessageLookup extends MessageLookupByLibrary {
             "This item is no longer tradable"),
         "goodsUnavailable":
             MessageLookupByLibrary.simpleMessage("This item is not tradable"),
+        "guideAnalyzing3DTips":
+            MessageLookupByLibrary.simpleMessage("点击这里开始解析3D"),
+        "guideViewDetailsAnalyzing2DTips":
+            MessageLookupByLibrary.simpleMessage("点击图片查看2D解析"),
+        "guideViewDetailsAnalyzing3DTips":
+            MessageLookupByLibrary.simpleMessage("点击这里查看3D解析"),
         "hadFollow": MessageLookupByLibrary.simpleMessage("Followed"),
         "hadInvalid": MessageLookupByLibrary.simpleMessage("No longer valid"),
         "hadWantingNoNewWanting": MessageLookupByLibrary.simpleMessage(
@@ -1105,6 +1113,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("purchase unit price"),
         "wanting": MessageLookupByLibrary.simpleMessage("purchasing order"),
         "weaponMall": MessageLookupByLibrary.simpleMessage("Items store"),
+        "web2dView": MessageLookupByLibrary.simpleMessage("2D view"),
         "webAbrasion": m21,
         "webActivityCumulativeRecharge":
             MessageLookupByLibrary.simpleMessage("Cumulative top-up award"),
@@ -1124,6 +1133,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("The activity rules"),
         "webAwardRecord":
             MessageLookupByLibrary.simpleMessage("The winning record"),
+        "webBalance": MessageLookupByLibrary.simpleMessage("余额"),
+        "webBankSlip": MessageLookupByLibrary.simpleMessage("Bank Slip number"),
         "webBannerShareIntroduceTitle":
             MessageLookupByLibrary.simpleMessage("CS2GO new features"),
         "webBind": MessageLookupByLibrary.simpleMessage("Bind"),
@@ -1132,7 +1143,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "webCancelCollection":
             MessageLookupByLibrary.simpleMessage("Unbookmark"),
         "webCancelFocus": MessageLookupByLibrary.simpleMessage("unfollowed"),
-        "webChangePhoneNumber": MessageLookupByLibrary.simpleMessage("更换手机号"),
+        "webChangePhoneNumber":
+            MessageLookupByLibrary.simpleMessage("Change phone number"),
         "webClose": MessageLookupByLibrary.simpleMessage("Close"),
         "webCollectionSuccess": MessageLookupByLibrary.simpleMessage("marked"),
         "webComeBackTomorrowGetOnceTime": MessageLookupByLibrary.simpleMessage(
@@ -1142,6 +1154,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "webCopy": MessageLookupByLibrary.simpleMessage("Copy"),
         "webCopyFail": MessageLookupByLibrary.simpleMessage("Copy failed"),
         "webCopySuccess": MessageLookupByLibrary.simpleMessage("Copyed"),
+        "webDealMoney": MessageLookupByLibrary.simpleMessage("Amount payable"),
         "webDesc": MessageLookupByLibrary.simpleMessage(
             "CS2GO is a more convenient, cheaper and safer item trading platform. Buy item from 2GO"),
         "webDownloadApp":
@@ -1167,6 +1180,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "webHadSelect": MessageLookupByLibrary.simpleMessage("Selected"),
         "webInputInviteCodeGetOneTime": MessageLookupByLibrary.simpleMessage(
             "Enter he invitation code, you and your friend will get an invitation each."),
+        "webInputRechargeAmount": MessageLookupByLibrary.simpleMessage(
+            "Please enter the purchase amount"),
         "webInviteFriend":
             MessageLookupByLibrary.simpleMessage("Invite friends"),
         "webInviteFriendGetLotteryTime": MessageLookupByLibrary.simpleMessage(
@@ -1183,8 +1198,15 @@ class MessageLookup extends MessageLookupByLibrary {
         "webLotteryTimes":
             MessageLookupByLibrary.simpleMessage("Remaining times"),
         "webOk": MessageLookupByLibrary.simpleMessage("OK"),
+        "webPaidMyDues": MessageLookupByLibrary.simpleMessage("I have paid"),
         "webPaintSeed": m22,
-        "webPhoneNotBind": MessageLookupByLibrary.simpleMessage("未绑定"),
+        "webPayMethods":
+            MessageLookupByLibrary.simpleMessage("payment Methods"),
+        "webPaymentIntroduced": MessageLookupByLibrary.simpleMessage(
+            "Please go to CS2GO APP to send a offer within 5 minutes after payment, and the seller will deliver the items within 12 hours after the offer is sent successfully。"),
+        "webPaymentMethod":
+            MessageLookupByLibrary.simpleMessage("Select payment method"),
+        "webPhoneNotBind": MessageLookupByLibrary.simpleMessage("Unbound"),
         "webPleaseInputInviteCode": MessageLookupByLibrary.simpleMessage(
             "Please enter the invite code"),
         "webPleaseLogin": MessageLookupByLibrary.simpleMessage("Please log in"),
@@ -1199,16 +1221,23 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Failure to get it."),
         "webReceiveSuccess": MessageLookupByLibrary.simpleMessage("got it"),
         "webRecharge": MessageLookupByLibrary.simpleMessage("Top up"),
-        "webRegain": MessageLookupByLibrary.simpleMessage("重新获取"),
+        "webRechargeAmount": MessageLookupByLibrary.simpleMessage("购买金额"),
+        "webRechargePrice":
+            MessageLookupByLibrary.simpleMessage("Recharge amount"),
+        "webRechargeState": MessageLookupByLibrary.simpleMessage("status"),
+        "webRegain": MessageLookupByLibrary.simpleMessage("Reacquire"),
         "webRegistrationTimeSteam":
-            MessageLookupByLibrary.simpleMessage("Steam 注册时间"),
-        "webRestsSet": MessageLookupByLibrary.simpleMessage("其他设置"),
+            MessageLookupByLibrary.simpleMessage("Steam registration time"),
+        "webRestsSet": MessageLookupByLibrary.simpleMessage("Other settings"),
+        "webScanCode": MessageLookupByLibrary.simpleMessage(
+            "[Scan the code to quickly complete verification]"),
         "webSelect": MessageLookupByLibrary.simpleMessage("Select"),
         "webSelectOneFromThree":
             MessageLookupByLibrary.simpleMessage("Select one of the three."),
         "webSellOnCS2GOMinimumHandlingCharge":
             MessageLookupByLibrary.simpleMessage(
                 "Sell CSGO skin on CS2GO, the lowest fee in the world"),
+        "webSeller": MessageLookupByLibrary.simpleMessage("seller"),
         "webSendOfferPayAttentionToCheck": MessageLookupByLibrary.simpleMessage(
             "We are sending the trade offer, please check."),
         "webSendWelfare":
@@ -1216,17 +1245,19 @@ class MessageLookup extends MessageLookupByLibrary {
         "webShareGoodNewsToFriend": MessageLookupByLibrary.simpleMessage(
             "Share the good news to your friends."),
         "webSkinNumber": m23,
-        "webSteamDescrip": MessageLookupByLibrary.simpleMessage("Steam 交易状态"),
+        "webSteamDescrip":
+            MessageLookupByLibrary.simpleMessage("Steam trade status"),
         "webSteamMsgDefect": MessageLookupByLibrary.simpleMessage(
             "Steam information is incomplete."),
         "webSteamMsgDefectUnableToCollect": MessageLookupByLibrary.simpleMessage(
             "Your Steam information is incomplete and cannot be collected, please go to complete it"),
-        "webStoreClose": MessageLookupByLibrary.simpleMessage("关闭"),
-        "webStoreOpen": MessageLookupByLibrary.simpleMessage("开启"),
+        "webStoreClose": MessageLookupByLibrary.simpleMessage("close"),
+        "webStoreOpen": MessageLookupByLibrary.simpleMessage("open"),
         "webSuccessText":
             MessageLookupByLibrary.simpleMessage("Refresh successfully"),
         "webThankYouForYourPatronage":
             MessageLookupByLibrary.simpleMessage("Thank you for coming"),
+        "webWantBid": MessageLookupByLibrary.simpleMessage("bid"),
         "webYouHavRecharge":
             MessageLookupByLibrary.simpleMessage("You have topped up."),
         "webYourFriendInviteCode": m24,
