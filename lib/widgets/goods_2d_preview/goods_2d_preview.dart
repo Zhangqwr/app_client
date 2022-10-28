@@ -1,9 +1,11 @@
 import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui';
+import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/share/facebook_share.dart';
@@ -15,6 +17,7 @@ import 'package:dio/dio.dart';
 import 'package:extended_image/extended_image.dart';
 import 'package:flutter/material.dart';
 import 'package:image_gallery_saver/image_gallery_saver.dart';
+import 'package:openapi/openapi.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 /// 预览2D检视图
@@ -234,7 +237,21 @@ class _Goods2dPreviewState extends State<Goods2dPreview> {
   }
 
   /// 上报完成2D分享
-  reportShareFinished() {}
+  reportShareFinished() async {
+    try {
+      final respSellerInfo = await BaseNetWork.instance.openapi
+          .getPromotionApi()
+          .inspectResultReported(
+              inspectResultReportReq:
+                  InspectResultReportReq((b) => b..type = 1));
+      final result = respSellerInfo.data?.data;
+      if (result == true) {
+        Log.d('2D分享上报成功');
+      }
+    } catch (e) {
+      Log.d('2D分享上报失败');
+    }
+  }
 
   /// 关闭预览
   closeMethod() {

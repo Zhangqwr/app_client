@@ -51,6 +51,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:openapi/openapi.dart' as Openapi;
+import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
 /// 统一跳转物品详情页面
@@ -535,6 +536,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                         actionLink: model.actionLink,
                       );
                       if (res.statusCode == 200 && res.data!.code == 0) {
+                        // 上报解析完成，更新活动进度
+                        reportAnalysisFinished();
                         const period = const Duration(seconds: 10);
                         _timer = Timer.periodic(period, (timer) {
                           _initPageData();
@@ -1283,6 +1286,23 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
           style: TextStyle(fontSize: 22.customFit, color: Color(0xFFFF6B10)),
         ),
       );
+    }
+  }
+
+  /// 上报完成3D解析（点击解析就算完成）
+  reportAnalysisFinished() async {
+    try {
+      final respSellerInfo = await BaseNetWork.instance.openapi
+          .getPromotionApi()
+          .inspectResultReported(
+              inspectResultReportReq:
+                  InspectResultReportReq((b) => b..type = 0));
+      final result = respSellerInfo.data?.data;
+      if (result == true) {
+        Log.d('3D解析上报成功');
+      }
+    } catch (e) {
+      Log.d('3D解析上报失败');
     }
   }
 
