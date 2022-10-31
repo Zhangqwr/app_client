@@ -21,6 +21,7 @@ extension EventTrackerLogin on EventTracker {
       reportToFirebase: false,
     );
     EventTracker.firebaseAnalytics.logLogin();
+    gtag.logLogin(null);
   }
 
   /// 注册成功
@@ -31,6 +32,7 @@ extension EventTrackerLogin on EventTracker {
       EventTracker.facebookAppEvents.logCompletedRegistration();
     } else {
       EventTracker.facebookPixel.logCompletedRegistration();
+      gtag.logRegister(null);
     }
     EventTracker.firebaseAnalytics.logLogin(loginMethod: "register");
   }

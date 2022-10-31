@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/packages/facebook_pixel/facebook_pixel.dart';
+import 'package:cs2go_app/packages/gtag/index.dart' as gtag;
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:facebook_app_events/facebook_app_events.dart';
