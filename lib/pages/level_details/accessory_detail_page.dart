@@ -11,6 +11,7 @@ import 'package:cs2go_app/events/market_not_exist_event.dart';
 import 'package:cs2go_app/events/modify_price_event.dart';
 import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
+import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -146,8 +147,16 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
   // 卖家信息
   Openapi.Seller? sellerMsg;
 
-  // 解析状态
-  String resolveAccept = S.current.parsingToPrepare;
+  /// 解析状态(解析状态：0-未解析 1-3d解析中 2-3d解析完成 3-2d解析中 4-2d解析完成(全部解析完成))
+  int? viewStatus;
+
+  // 解析状态对应的文案
+  String get resolveAccept {
+    if (viewStatus == 1) {
+      return S.current.parsingOngoing;
+    }
+    return S.current.parsingToPrepare;
+  }
 
   /// 监听改价成功通知
   late final StreamSubscription<ModifyPriceEvent> priceChangeSubscription;
@@ -249,9 +258,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
           if (result != null && result.id > 0) {
             initDataSuc = true;
             model = GoodsDetailDataMarket(result);
-            if (model.viewStatus == 1) {
-              resolveAccept = S.current.parsingOngoing;
-            }
+            viewStatus = model.viewStatus;
           } else {
             throw ErrorCustomInit(S.current.invalidGoods);
           }
@@ -268,11 +275,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
           if (result != null && result.id > 0) {
             initDataSuc = true;
             model = GoodsDetailDataSteamInventory(result);
-
-            /// 解析状态：0-未解析 1-3d解析中 2-3d解析完成 3-2d解析中 4-2d解析完成 5-全部解析完成
-            if (model.viewStatus == 1) {
-              resolveAccept = S.current.parsingOngoing;
-            }
+            viewStatus = model.viewStatus;
           } else {
             throw ErrorCustomInit(S.current.invalidGoods);
           }
@@ -503,114 +506,30 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                 )),
             onTap: () {
               // 显示2D图片
-              if (model.view2d != null && model.viewStatus == 4) {
+              if (model.view2d != null && viewStatus == 4) {
                 preview2DImage(context, model.view2d ?? "");
               }
             },
           ),
-          // 屏蔽解析功能
+          // 展示3D解析状态按钮
           if (model.exteriorValue != null &&
-              (model.viewStatus == 0 || model.viewStatus == 1))
+              (viewStatus == 0 || viewStatus == 1))
             Positioned(
               top: 18,
               right: 16,
               child: GestureDetector(
-                  onTap: () async {
-                    /// 解析状态：0-未解析 1-3d解析中 2-3d解析完成 3-2d解析中 4-2d解析完成 5-全部解析完成
-                    if (model.viewStatus == 1 ||
-                        resolveAccept == S.current.parsingOngoing) {
-                      return;
-                    }
-                    setState(() {
-                      resolveAccept = S.current.parsingOngoing;
-                    });
-                    // 提醒正在解析中
-                    toastInfo(S.current.waitAMoment);
-                    // 解析饰品
-                    final api = BaseNetWork.instance.openapi.getInspectApi();
-                    try {
-                      final Response<Openapi.PackBool> res =
-                          await api.inspectDo(
-                        appAsset: model.appAsset,
-                        marketHashName: model.marketHashName,
-                        actionLink: model.actionLink,
-                      );
-                      if (res.statusCode == 200 && res.data!.code == 0) {
-                        // 上报解析完成，更新活动进度
-                        reportAnalysisFinished();
-                        const period = const Duration(seconds: 10);
-                        _timer = Timer.periodic(period, (timer) {
-                          _initPageData();
-                          if (model.viewStatus == 4) {
-                            _timer?.cancel();
-                            // 加载进度条
-                            initTimer();
-                          }
-                        });
-                      }
-                    } catch (e) {
-                      Log.e(e);
-                    }
-                  },
+                  onTap: click3DAnalysis,
                   // 解析按钮
                   child: _parseButtonStatus()),
             ),
 
           /// 3D入口
-          /// 解析状态：0-未解析 1-3d解析中 2-3d解析完成 3-2d解析中 4-2d解析完成 5-全部解析完成
-          if (model.viewStatus == 2 ||
-              model.viewStatus == 3 ||
-              model.viewStatus == 4)
+          if (viewStatus == 2 || viewStatus == 3 || viewStatus == 4)
             Positioned(
               top: 18,
               right: 16,
-              child: GestureDetector(
-                behavior: HitTestBehavior.translucent,
-                onTap: () async {
-                  open3DAnalysisPage(
-                      context: context,
-                      appAsset: model.appAsset,
-                      hashName: model.marketHashName,
-                      name: model.name);
-                },
-                child: Column(
-                  children: [
-                    Container(
-                      height: 60.customFit,
-                      width: 60.customFit,
-                      decoration: BoxDecoration(
-                        color: AppColors.fromHex('#000000', alpha: 0.5),
-                        borderRadius:
-                            const BorderRadius.all(Radius.circular(50)),
-                      ),
-                      padding: const EdgeInsets.symmetric(
-                          vertical: 8, horizontal: 8),
-                      child: IconFont(
-                        IconNames.icon_a_3_d_021,
-                        color: '#FFFFFF',
-                      ),
-                    ),
-                    Gaps.vGap5,
-                    Text(
-                      S.current.viewing,
-                      style: TextStyle(color: Colors.white, fontSize: 12),
-                    )
-                  ],
-                ),
-              ),
+              child: _open3DBtnWidget(),
             ),
-          // if (model.hadSticker)
-          //   Positioned(
-          //     bottom: 0,
-          //     left: 0,
-          //     right: 0,
-          //     child: Row(
-          //       mainAxisAlignment: MainAxisAlignment.end,
-          //       children: model.stickerJson
-          //           .map((p0) => coverDecalsWidget(p0))
-          //           .toList(),
-          //     ),
-          //   )
         ],
       ),
     );
@@ -1140,11 +1059,6 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                 ),
               ),
             ),
-            // GestureDetector(
-            // onTap: _changeCollectState,
-            // child: Padding(
-            // padding:
-            // const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
             // Ta人上架并且不是dqf物品时，才显示关注按钮
             Visibility(
               visible: !defaultUserModel.isMe(model.accountId) &&
@@ -1258,7 +1172,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
 
   // 点击解析切换按钮样式
   Widget _parseButtonStatus() {
-    if (model.viewStatus == 1 || resolveAccept == S.current.parsingOngoing) {
+    if (viewStatus == 1) {
       // 解析中
       return ClipRRect(
         borderRadius: BorderRadius.circular(50), //圆角度数
@@ -1286,6 +1200,82 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
           style: TextStyle(fontSize: 22.customFit, color: Color(0xFFFF6B10)),
         ),
       );
+    }
+  }
+
+  /// 查看3D的按钮
+  Widget _open3DBtnWidget() {
+    return GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      onTap: () async {
+        open3DAnalysisPage(
+            context: context,
+            appAsset: model.appAsset,
+            hashName: model.marketHashName,
+            name: model.name);
+      },
+      child: Column(
+        children: [
+          Container(
+            height: 60.customFit,
+            width: 60.customFit,
+            decoration: BoxDecoration(
+              color: AppColors.fromHex('#000000', alpha: 0.5),
+              borderRadius: const BorderRadius.all(Radius.circular(50)),
+            ),
+            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+            child: IconFont(
+              IconNames.icon_a_3_d_021,
+              color: '#FFFFFF',
+            ),
+          ),
+          Gaps.vGap5,
+          Text(
+            S.current.viewing,
+            style: TextStyle(color: Colors.white, fontSize: 12),
+          )
+        ],
+      ),
+    );
+  }
+
+  /// 点击3D解析
+  click3DAnalysis() async {
+    if (viewStatus == 1) {
+      return;
+    }
+    context.showLoading();
+    try {
+      // 解析饰品
+      final api = BaseNetWork.instance.openapi.getInspectApi();
+      final Response<Openapi.PackBool> res = await api.inspectDo(
+        appAsset: model.appAsset,
+        marketHashName: model.marketHashName,
+        actionLink: model.actionLink,
+      );
+      if (res.statusCode == 200 && res.data!.code == 0) {
+        // 提醒正在解析中
+        toastInfo(S.current.waitAMoment);
+        setState(() {
+          viewStatus = 1;
+        });
+        // 上报解析完成，更新活动进度
+        reportAnalysisFinished();
+        const period = const Duration(seconds: 10);
+        _timer = Timer.periodic(period, (timer) {
+          _initPageData();
+          if (viewStatus == 4) {
+            _timer?.cancel();
+            // 加载进度条
+            initTimer();
+          }
+        });
+      }
+    } catch (e) {
+      Log.e(e);
+      toastInfo(e.asErrorString());
+    } finally {
+      context.hideLoading();
     }
   }
 
