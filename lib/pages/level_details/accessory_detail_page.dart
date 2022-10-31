@@ -26,6 +26,8 @@ import 'package:cs2go_app/pages/level_details/model/goods_detail_data_market.dar
 import 'package:cs2go_app/pages/level_details/model/goods_detail_data_steam_inventory.dart';
 import 'package:cs2go_app/pages/order/mixin/buy_mixin.dart';
 import 'package:cs2go_app/pages/stocks/model/selling_inventory.dart';
+import 'package:cs2go_app/provider/global.p.dart';
+import 'package:cs2go_app/provider/guide_function_tools.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
@@ -54,6 +56,7 @@ import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart
 import 'package:openapi/openapi.dart' as Openapi;
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
+import 'package:showcaseview/showcaseview.dart';
 
 /// 统一跳转物品详情页面
 /// context 上下文
@@ -172,6 +175,18 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
   // 计时器
   Timer? _timer;
 
+  // 引导视图所用的Context
+  BuildContext? _guideContext;
+
+  // 引导进行3D解析的Key
+  final GlobalKey _guide3DAnalysis = GlobalKey();
+
+  // 引导进行3D查看的Key
+  final GlobalKey _guideLook3DAnalysis = GlobalKey();
+
+  // 引导进行2D查看的Key
+  final GlobalKey _guideLook2DAnalysis = GlobalKey();
+
   @override
   void initState() {
     super.initState();
@@ -259,6 +274,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
             initDataSuc = true;
             model = GoodsDetailDataMarket(result);
             viewStatus = model.viewStatus;
+            handleUserActionGuide();
           } else {
             throw ErrorCustomInit(S.current.invalidGoods);
           }
@@ -276,6 +292,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
             initDataSuc = true;
             model = GoodsDetailDataSteamInventory(result);
             viewStatus = model.viewStatus;
+            handleUserActionGuide();
           } else {
             throw ErrorCustomInit(S.current.invalidGoods);
           }
@@ -313,6 +330,65 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
     }
   }
 
+  /// 处理用户操作引导
+  handleUserActionGuide() {
+    if (_guideContext != null) {
+      WidgetsBinding.instance.addPostFrameCallback((callback) {
+        // 能够被解析
+        final canAnalysis = model.exteriorValue != null;
+        if (canAnalysis) {
+          // 3D检视（引导是否应该展示）
+          final guideShouldShow3DAnalysis = defaultGlobalStore
+                  .guideFunctionTools
+                  ?.guideShouldShow(GuideFunctionTools.keySkuClick3DAnalysis) ??
+              false;
+          // 3D检视查看（引导是否应该展示）
+          final guideShouldShow3DLook = defaultGlobalStore.guideFunctionTools
+                  ?.guideShouldShow(GuideFunctionTools.keySkuClick3DLook) ??
+              false;
+          // 2D检视查看（引导是否应该展示）
+          final guideShouldShow2DLook = defaultGlobalStore.guideFunctionTools
+                  ?.guideShouldShow(GuideFunctionTools.keySkuClick2DLook) ??
+              false;
+          bool hadShow = false;
+
+          // 引导3D解析
+          if (guideShouldShow3DAnalysis && viewStatus == 0) {
+            hadShow = true;
+            defaultGlobalStore.guideFunctionTools
+                ?.saveKey(GuideFunctionTools.keySkuClick3DAnalysis);
+            ShowCaseWidget.of(_guideContext!).startShowCase([_guide3DAnalysis]);
+          }
+
+          // 引导3D查看
+          if (!hadShow && guideShouldShow3DLook) {
+            final finish3D =
+                viewStatus == 2 || viewStatus == 3 || viewStatus == 4;
+            if (finish3D) {
+              hadShow = true;
+              defaultGlobalStore.guideFunctionTools
+                  ?.saveKey(GuideFunctionTools.keySkuClick3DLook);
+              ShowCaseWidget.of(_guideContext!)
+                  .startShowCase([_guideLook3DAnalysis]);
+            }
+          }
+
+          // 引导2D查看
+          if (!hadShow && guideShouldShow2DLook) {
+            final finish2D = model.view2d != null && viewStatus == 4;
+            if (finish2D) {
+              hadShow = true;
+              defaultGlobalStore.guideFunctionTools
+                  ?.saveKey(GuideFunctionTools.keySkuClick2DLook);
+              ShowCaseWidget.of(_guideContext!)
+                  .startShowCase([_guideLook2DAnalysis]);
+            }
+          }
+        }
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Provider(
@@ -329,9 +405,16 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
           return FutureBuilder(
             future: _calculation,
             builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
-              return Scaffold(
-                  appBar: _buildAppBar(),
-                  body: _buildBaseContent(context, snapshot));
+              return ShowCaseWidget(
+                builder: Builder(
+                  builder: (context) {
+                    _guideContext = context;
+                    return Scaffold(
+                        appBar: _buildAppBar(),
+                        body: _buildBaseContent(context, snapshot));
+                  },
+                ),
+              );
             },
           );
         },
@@ -478,60 +561,89 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
 
   // 顶部封面组件
   Widget coverWidget() {
-    return AspectRatio(
-      aspectRatio: 100 / 65.6, // 横纵比(小图)
-      // aspectRatio: 100 / 113.86, // 横纵比(大图)
-      child: Stack(
-        children: [
-          InkWell(
-            child: Container(
-                padding: const EdgeInsets.all(16),
-                height: double.infinity,
-                decoration: BoxDecoration(
-                  image: DecorationImage(
-                    // image: Assets.images.my.backgroundPic,
-                    image: model.view2dPositive != null
-                        ? ExactAssetImage(Assets.images.view2dPositiveBg.path)
-                        : ExactAssetImage(Assets.images.accessoryBg.path),
-                    fit: BoxFit.cover,
+    double guideWidgetWidth = MediaQuery.of(context).size.width;
+    return Showcase.withWidget(
+      key: _guideLook2DAnalysis,
+      child: AspectRatio(
+        aspectRatio: 100 / 65.6, // 横纵比(小图)
+        // aspectRatio: 100 / 113.86, // 横纵比(大图)
+        child: Stack(
+          children: [
+            InkWell(
+              child: Container(
+                  padding: const EdgeInsets.all(16),
+                  height: double.infinity,
+                  decoration: BoxDecoration(
+                    image: DecorationImage(
+                      // image: Assets.images.my.backgroundPic,
+                      image: model.view2dPositive != null
+                          ? ExactAssetImage(Assets.images.view2dPositiveBg.path)
+                          : ExactAssetImage(Assets.images.accessoryBg.path),
+                      fit: BoxFit.cover,
+                    ),
                   ),
-                ),
-                child: NetImage(
-                  fit: model.view2dPositive != null
-                      ? BoxFit.cover
-                      : BoxFit.contain,
-                  url: model.view2dPositive != null
-                      ? model.view2dPositive
-                      : model.showIconUrl,
-                )),
-            onTap: () {
-              // 显示2D图片
-              if (model.view2d != null && viewStatus == 4) {
-                preview2DImage(context, model.view2d ?? "");
-              }
-            },
-          ),
-          // 展示3D解析状态按钮
-          if (model.exteriorValue != null &&
-              (viewStatus == 0 || viewStatus == 1))
-            Positioned(
-              top: 18,
-              right: 16,
-              child: GestureDetector(
-                  onTap: click3DAnalysis,
-                  // 解析按钮
-                  child: _parseButtonStatus()),
+                  child: NetImage(
+                    fit: model.view2dPositive != null
+                        ? BoxFit.cover
+                        : BoxFit.contain,
+                    url: model.view2dPositive != null
+                        ? model.view2dPositive
+                        : model.showIconUrl,
+                  )),
+              onTap: () {
+                // 显示2D图片
+                if (model.view2d != null && viewStatus == 4) {
+                  preview2DImage(context, model.view2d ?? "");
+                }
+              },
             ),
+            // 展示3D解析状态按钮
+            if (model.exteriorValue != null &&
+                (viewStatus == 0 || viewStatus == 1))
+              Positioned(
+                top: 18,
+                right: 16,
+                child: GestureDetector(
+                    onTap: click3DAnalysis,
+                    // 解析按钮
+                    child: _parseButtonStatus()),
+              ),
 
-          /// 3D入口
-          if (viewStatus == 2 || viewStatus == 3 || viewStatus == 4)
-            Positioned(
-              top: 18,
-              right: 16,
-              child: _open3DBtnWidget(),
-            ),
-        ],
+            /// 3D入口
+            if (viewStatus == 2 || viewStatus == 3 || viewStatus == 4)
+              Positioned(
+                top: 18,
+                right: 16,
+                child: _open3DBtnWidget(),
+              ),
+          ],
+        ),
       ),
+      container: Container(
+        width: guideWidgetWidth,
+        padding: EdgeInsets.only(right: 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: <Widget>[
+            Container(
+              width: 45,
+              height: 45,
+              child: Image(
+                image: Assets.images.market.guideArrowZeroBuy.toImageProvider,
+              ),
+            ),
+            const SizedBox(
+              height: 10,
+            ),
+            Text(
+              S.current.guideViewDetailsAnalyzing2DTips,
+              style: TextStyle(color: Colors.white, fontSize: 20),
+            )
+          ],
+        ),
+      ),
+      height: 500,
+      width: guideWidgetWidth,
     );
   }
 
@@ -1187,55 +1299,115 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
       );
     } else {
       // 解析
-      return Container(
-        decoration: BoxDecoration(
-          color: AppColors.fromHex('#FFFFFF'),
-          borderRadius: const BorderRadius.all(Radius.circular(15)),
-          border:
-              new Border.all(color: Color(0xFFFF6B10), width: 0.5), // 边色与边宽度
+      double guideWidgetWidth = MediaQuery.of(context).size.width;
+      return Showcase.withWidget(
+        key: _guide3DAnalysis,
+        overlayPadding: const EdgeInsets.all(5),
+        child: Container(
+          decoration: BoxDecoration(
+            color: AppColors.fromHex('#FFFFFF'),
+            borderRadius: const BorderRadius.all(Radius.circular(15)),
+            border:
+                new Border.all(color: Color(0xFFFF6B10), width: 0.5), // 边色与边宽度
+          ),
+          padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 15),
+          child: Text(
+            resolveAccept,
+            style: TextStyle(fontSize: 22.customFit, color: Color(0xFFFF6B10)),
+          ),
         ),
-        padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 15),
-        child: Text(
-          resolveAccept,
-          style: TextStyle(fontSize: 22.customFit, color: Color(0xFFFF6B10)),
+        container: Container(
+          width: guideWidgetWidth,
+          padding: EdgeInsets.only(right: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: <Widget>[
+              Container(
+                width: 45,
+                height: 45,
+                child: Image(
+                  image: Assets.images.market.guideArrowZeroBuy.toImageProvider,
+                ),
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              Text(
+                S.current.guideAnalyzing3DTips,
+                style: TextStyle(color: Colors.white, fontSize: 20),
+              )
+            ],
+          ),
         ),
+        height: 500,
+        width: guideWidgetWidth,
       );
     }
   }
 
   /// 查看3D的按钮
   Widget _open3DBtnWidget() {
-    return GestureDetector(
-      behavior: HitTestBehavior.translucent,
-      onTap: () async {
-        open3DAnalysisPage(
-            context: context,
-            appAsset: model.appAsset,
-            hashName: model.marketHashName,
-            name: model.name);
-      },
-      child: Column(
-        children: [
-          Container(
-            height: 60.customFit,
-            width: 60.customFit,
-            decoration: BoxDecoration(
-              color: AppColors.fromHex('#000000', alpha: 0.5),
-              borderRadius: const BorderRadius.all(Radius.circular(50)),
+    double guideWidgetWidth = MediaQuery.of(context).size.width;
+    return Showcase.withWidget(
+      key: _guideLook3DAnalysis,
+      overlayPadding: const EdgeInsets.all(5),
+      child: GestureDetector(
+        behavior: HitTestBehavior.translucent,
+        onTap: () async {
+          open3DAnalysisPage(
+              context: context,
+              appAsset: model.appAsset,
+              hashName: model.marketHashName,
+              name: model.name);
+        },
+        child: Column(
+          children: [
+            Container(
+              height: 60.customFit,
+              width: 60.customFit,
+              decoration: BoxDecoration(
+                color: AppColors.fromHex('#000000', alpha: 0.5),
+                borderRadius: const BorderRadius.all(Radius.circular(50)),
+              ),
+              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+              child: IconFont(
+                IconNames.icon_a_3_d_021,
+                color: '#FFFFFF',
+              ),
             ),
-            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
-            child: IconFont(
-              IconNames.icon_a_3_d_021,
-              color: '#FFFFFF',
-            ),
-          ),
-          Gaps.vGap5,
-          Text(
-            S.current.viewing,
-            style: TextStyle(color: Colors.white, fontSize: 12),
-          )
-        ],
+            Gaps.vGap5,
+            Text(
+              S.current.viewing,
+              style: TextStyle(color: Colors.white, fontSize: 12),
+            )
+          ],
+        ),
       ),
+      container: Container(
+        width: guideWidgetWidth,
+        padding: EdgeInsets.only(right: 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: <Widget>[
+            Container(
+              width: 45,
+              height: 45,
+              child: Image(
+                image: Assets.images.market.guideArrowZeroBuy.toImageProvider,
+              ),
+            ),
+            const SizedBox(
+              height: 10,
+            ),
+            Text(
+              S.current.guideViewDetailsAnalyzing3DTips,
+              style: TextStyle(color: Colors.white, fontSize: 20),
+            )
+          ],
+        ),
+      ),
+      height: 500,
+      width: guideWidgetWidth,
     );
   }
 
