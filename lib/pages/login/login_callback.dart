@@ -30,7 +30,7 @@ class _LoginCallbackPageState extends State<LoginCallbackPage> {
     /// 通知登陆页面
     window.opener
         ?.postMessage("LOGIN_SUCCESS:${url.path}", window.location.origin);
-    window.close();
+    // window.close();
   }
 
   @override
