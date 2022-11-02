@@ -7,7 +7,7 @@
         <meta-data android:name="com.facebook.sdk.ClientToken" android:value="@string/facebook_client_token"/>
         <provider
             android:name="com.facebook.FacebookContentProvider"
-            android:authorities="com.facebook.app.FacebookContentProvider487209626658278"
+            android:authorities="com.facebook.app.FacebookContentProvider530867628444831"
             android:exported="false" />
         <activity
             android:name=".MainActivity">
