@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:html' as html;
 import 'dart:io';
 
 import 'package:cs2go_app/api/cookie_jar.dart';
@@ -11,6 +12,7 @@ import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/http_proxy.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
+import 'package:cs2go_app/utils/url_query/query.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -112,4 +114,9 @@ _setupCheckerPresets() {
   RequirementChecker.resetPresets([
     RequirementItem.serverMessage,
   ]);
+}
+
+/// 处理初始化的传入参数
+_resolveURLQuery() {
+  URLQueryResolver.resolve(html.window.location.href);
 }
