@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:html';
-import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/cookie_jar.dart';
@@ -62,10 +61,6 @@ class _LoginState extends State<Login> {
   @override
   void initState() {
     super.initState();
-    // Cookie
-    final cookie = Cookie.fromSetCookieValue(
-        '_octo=GH1.1.129205772.1653918866; color_mode=%7B%22color_mode%22%3A%22light%22%2C%22light_theme%22%3A%7B%22name%22%3A%22light%22%2C%22color_mode%22%3A%22light%22%7D%2C%22dark_theme%22%3A%7B%22name%22%3A%22dark%22%2C%22color_mode%22%3A%22dark%22%7D%7D; preferred_color_mode=dark; tz=Asia%2FShanghai');
-    print(cookie);
 
     /// 监听登陆回调页面的消息
     window.addEventListener("message", _onWindowEvent, false);
@@ -104,10 +99,11 @@ class _LoginState extends State<Login> {
   }
 
   _onWindowEvent(event) async {
+    final data = event.data;
+    if (!(data is String) || !data.contains("LOGIN_SUCCESS")) {
+      return;
+    }
     try {
-      if (event.data != "LOGIN_SUCCESS") {
-        return;
-      }
       context.showLoading();
 
       /// 成功的情况，刷新用户信息。若刷新失败，认为登陆失败
@@ -121,7 +117,11 @@ class _LoginState extends State<Login> {
 
       eventBusUtil.emit(
         LoginProcessSuccessfulEvent(
-            user: LoginData(account: account, regedit: null)),
+          user: LoginData(
+            account: account,
+            isNewUser: data.contains("new_user=1"),
+          ),
+        ),
       );
     } catch (_) {}
   }

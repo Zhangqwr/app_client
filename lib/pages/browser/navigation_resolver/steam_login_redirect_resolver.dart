@@ -50,8 +50,9 @@ class SteamLoginRedirectResolver implements BrowserNavigationResolver {
         } catch (_) {}
         context.hideLoading();
 
+        /// web 版本登陆不会走这里的逻辑，isNewUser默认传入false使编译过期
         eventBusUtil.emit(LoginProcessSuccessfulEvent(
-            user: LoginData(account: account, regedit: model.data)));
+            user: LoginData(account: account, isNewUser: false)));
 
         return NavigationDecision.prevent;
       } catch (e) {

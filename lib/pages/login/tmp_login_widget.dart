@@ -102,7 +102,8 @@ class _TmpLoginWidgetState extends State<TmpLoginWidget> {
       if (result.data!.code == 0) {
         // TimerUtils.finishTimer();
         widget.userModel.saveUser(result.data!.data!);
-        eventBusUtil.emit(LoginEvent(LoginData(account: result.data!.data!)));
+        eventBusUtil.emit(LoginEvent(
+            LoginData(account: result.data!.data!, isNewUser: false)));
         if (widget.onResult != null) {
           widget.onResult!(user: widget.userModel.user);
           context.router.pop();

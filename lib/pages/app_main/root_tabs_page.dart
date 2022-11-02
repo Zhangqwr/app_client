@@ -146,13 +146,13 @@ class _RootTabsPageState extends State<RootTabsPage>
     //   TodoListManager.instance.getData(context, true);
     // });
     // context.router.push(const SteamInfoPageRoute());
-    if (data.regedit?.newAccount == 1) {
+    if (data.isNewUser) {
       EventTrackerLogin.registerSuccess();
-      _stydyEndSubscription?.cancel();
-      _stydyEndSubscription = eventBusUtil.on<TradeFlowStudyEndEvent>((event) {
-        TodoListManager.instance.getData(context, true);
-      });
-      context.router.push(const SteamInfoPageRoute());
+      // _stydyEndSubscription?.cancel();
+      // _stydyEndSubscription = eventBusUtil.on<TradeFlowStudyEndEvent>((event) {
+      //   TodoListManager.instance.getData(context, true);
+      // });
+      // context.router.push(const SteamInfoPageRoute());
     } else {
       TodoListManager.instance.getData(context, true);
     }

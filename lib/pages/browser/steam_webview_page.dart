@@ -264,7 +264,8 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
           Account? user = await _userModel.refreshUserInfoWithNotLogin();
 
           if (user != null) {
-            eventBusUtil.emit(LoginEvent(LoginData(account: user)));
+            eventBusUtil
+                .emit(LoginEvent(LoginData(account: user, isNewUser: false)));
 
             ///  如果交易链接不为空，就是登录，跳转到我的页面
             if (tet?.data?.steamTradeUrl != null &&
