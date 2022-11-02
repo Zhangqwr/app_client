@@ -26,12 +26,29 @@ class FacebookPixel {
   logPurchase({
     required double amount,
     required String currency,
-    String? contentType,
+    required String id,
   }) {
-    _fbq('track', 'InitiateCheckout', {
+    _fbq('track', 'Purchase', {
       "currency": currency,
       "value": amount,
-      "content_type": contentType,
+      "content_type": "product",
+      "content_ids": [id],
+    });
+  }
+
+  /// 查看Spu
+  logViewSpu(String id) {
+    _fbq('track', 'ViewContent', {
+      "content_ids": [id],
+      "content_type": "product_group",
+    });
+  }
+
+  /// 查看Sku
+  logViewSku(String id) {
+    _fbq('track', 'ViewContent', {
+      "content_ids": [id],
+      "content_type": "product",
     });
   }
 

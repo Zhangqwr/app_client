@@ -84,9 +84,10 @@ extension EventTrackerBuy on EventTracker {
       );
     } else {
       EventTracker.facebookPixel.logPurchase(
-          amount: price,
-          currency: defaultUserModel.currency(),
-          contentType: isDQF ? "DQF" : "");
+        amount: price,
+        currency: defaultUserModel.currency(),
+        id: asset,
+      );
     }
     EventTracker.firebaseAnalytics.logPurchase(
       value: price,
