@@ -30,7 +30,7 @@ dependencies:
   ota_update:
   #  package_info: 2.0.0 # app相关信息获取
   url_launcher: ^6.0.4
-  permission_handler: ^9.2.0 # 权限
+  permission_handler: ^10.2.0 # 权限
   fluttertoast: ^8.0.7 # toast提醒
   crypto: ^3.0.1 # 加密工具
   dio: ^4.0.1 # 网络请求

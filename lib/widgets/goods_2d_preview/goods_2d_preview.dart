@@ -179,26 +179,27 @@ class _Goods2dPreviewState extends State<Goods2dPreview> {
   /// 下载图片
   downloadMethod() async {
     String _imagePath = widget.url;
-    // 是否开启访问权限
-    if (await Permission.storage.request().isGranted) {
+
+    Permission filePermission =
+        Platform.isIOS ? Permission.photos : Permission.storage;
+    var status = await filePermission.status;
+    if (!status.isGranted) {
+      status = await filePermission.request();
+    }
+    // 全部授权&部分授权都可以保存照片，都视为允许
+    final allowSave = status.isGranted || status.isLimited;
+    if (allowSave) {
       var response = await Dio()
           .get(_imagePath, options: Options(responseType: ResponseType.bytes));
       final List<int> url = response.data as List<int>;
       final result = await ImageGallerySaver.saveImage(Uint8List.fromList(url));
-      // 判断ios还是android,故需要引入 import 'dart:io';
-      if (Platform.isIOS) {
-        if (result != null) {
-          toastInfo(S.current.saveSuccess);
-        } else {
-          toastInfo(S.current.saveFailed);
-        }
+      if (result != null) {
+        toastInfo(S.current.saveSuccess);
       } else {
-        if (result != null) {
-          toastInfo(S.current.saveSuccess);
-        } else {
-          toastInfo(S.current.saveFailed);
-        }
+        toastInfo(S.current.saveFailed);
       }
+    } else {
+      toastInfo(S.current.saveFailed);
     }
   }
 
