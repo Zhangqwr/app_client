@@ -74,7 +74,6 @@ dependencies:
   auto_route: ^4.0.1  # 路由管理
   pedantic: ^1.11.0
   package_info: 2.0.2
-  open_file: ^3.2.1
   simple_animated_icon:
     git: git@github.com:liu-junyong/simple_animated_icon.git
   cupertino_icons: ^1.0.3
