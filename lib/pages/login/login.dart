@@ -24,6 +24,7 @@ import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:cs2go_app/utils/url_query/query.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/foundation.dart';
@@ -209,8 +210,21 @@ class _LoginState extends State<Login> {
                           //       initialCookies: null),
                           // );
                           if (kIsWeb) {
-                            final url =
-                                "${SteamLink.login}?web=1&ref=${Uri.encodeQueryComponent("${window.location.origin}${RouteName.webLoginCallback}")}";
+                            final query = <String, String?>{
+                              "web": "1",
+                              "ref":
+                                  "${window.location.origin}${RouteName.webLoginCallback}",
+                              "invite_code":
+                                  await URLQueryWorker.getInviteCode(),
+                              "keyword": await URLQueryWorker.getKeyword()
+                            };
+                            final string = query.keys
+                                .where((e) => query[e] != null)
+                                .map((e) =>
+                                    "$e=${Uri.encodeQueryComponent(query[e]!)}")
+                                .join("&");
+
+                            final url = "${SteamLink.login}?$string";
                             Log.d(url);
                             window.open(url, "_blank",
                                 "height=700, width=1000, top=0, left=0, toolbar=no, menubar=no, scrollbars=no,resizable=no, location=no, status=no");
