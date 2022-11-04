@@ -54,6 +54,7 @@ Future<void> _beforeRunApp() async {
 
 _afterRunApp() async {
   _resolveInitialDeepLink();
+  _resolveURLQuery();
 }
 
 _setupOrientation() async {
@@ -118,5 +119,5 @@ _setupCheckerPresets() {
 
 /// 处理初始化的传入参数
 _resolveURLQuery() {
-  URLQueryResolver.resolve(html.window.location.href);
+  URLQueryWorker.saveFromURL(html.window.location.href);
 }
