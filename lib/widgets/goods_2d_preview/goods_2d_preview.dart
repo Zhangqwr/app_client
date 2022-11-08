@@ -7,6 +7,7 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/share/facebook_share.dart';
 import 'package:cs2go_app/widgets/share/line_share.dart';
@@ -21,7 +22,12 @@ import 'package:openapi/openapi.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 /// 预览2D检视图
-preview2DImage(BuildContext context, String url) {
+preview2DImage({
+  required BuildContext context,
+  required String? hashName,
+  required String? categoryType,
+  required String url}) {
+  EventTrackerSku.look2DAnalysis(context, hashName, categoryType);
   showDialog(
       context: context,
       useSafeArea: false,

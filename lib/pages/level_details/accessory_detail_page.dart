@@ -596,7 +596,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
               onTap: () {
                 // 显示2D图片
                 if (model.view2d != null && viewStatus == 4) {
-                  preview2DImage(context, model.view2d ?? "");
+                  preview2DImage(context: context, hashName: model.marketHashName, categoryType: model.categoryType, url: model.view2d ?? "");
                 }
               },
             ),
