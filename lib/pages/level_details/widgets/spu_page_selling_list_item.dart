@@ -143,7 +143,8 @@ class SpuPageSellingListItem extends StatelessWidget {
                           context: context,
                           appAsset: model.base.appAsset,
                           hashName: model.base.marketHashName,
-                          name: model.base.localMarket);
+                          name: model.base.localMarket,
+                          categoryType: model.base.categoryType);
                     },
                     child: Padding(
                       padding: EdgeInsets.fromLTRB(5, 12, 10, 12),

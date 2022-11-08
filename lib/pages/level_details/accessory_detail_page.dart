@@ -66,10 +66,10 @@ import 'package:showcaseview/showcaseview.dart';
 /// fromMarket 来自在架市场
 void turnToSecondaryDetails(
     {required BuildContext context,
-    required String? appAsset,
-    required String? hashName,
-    required String? steamAppAsset,
-    bool? fromMarket}) async {
+      required String? appAsset,
+      required String? hashName,
+      required String? steamAppAsset,
+      bool? fromMarket}) async {
   NavigatorUtils.push(
     context,
     SecondaryDetailsRoute(
@@ -85,12 +85,15 @@ void turnToSecondaryDetails(
 /// appAsset 饰品标识
 /// hashName 饰品对应的HashName
 /// name 页面显示的标题
+/// categoryType 武器类型
 void open3DAnalysisPage({
   required BuildContext context,
   required String appAsset,
   required String? hashName,
   required String? name,
+  required String? categoryType,
 }) {
+  EventTrackerSku.look3DAnalysis(context, hashName, categoryType);
   String url = "${Env.envConfig.webBaseUrl}/3d?appAsset=${appAsset.asUriQuery}";
   // String url =
   //     "http://192.168.203.34:4399/3d?appAsset=${model.appAsset.asUriQuery}";
@@ -123,10 +126,10 @@ class SecondaryDetails extends StatefulWidget {
   // 通过路由拼接参数跳转只关心id，不关心fromMarket（全部显示）
   const SecondaryDetails(
       {Key? key,
-      @QueryParam("appAsset") required this.appAsset,
-      @QueryParam("hashName") required this.hashName,
-      @QueryParam("steamAppAsset") required this.steamAppAsset,
-      this.fromMarket})
+        @QueryParam("appAsset") required this.appAsset,
+        @QueryParam("hashName") required this.hashName,
+        @QueryParam("steamAppAsset") required this.steamAppAsset,
+        this.fromMarket})
       : super(key: key);
 
   @override
@@ -267,7 +270,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
         final respGoods = await BaseNetWork.instance.openapi
             .getMarketApi()
             .marketInfo(
-                appAsset: realAppAsset, marketHashName: widget.hashName);
+            appAsset: realAppAsset, marketHashName: widget.hashName);
         if (respGoods.statusCode == 200 && respGoods.data!.code == 0) {
           final result = respGoods.data?.data;
           if (result != null && result.id > 0) {
@@ -339,16 +342,16 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
         if (canAnalysis) {
           // 3D检视（引导是否应该展示）
           final guideShouldShow3DAnalysis = defaultGlobalStore
-                  .guideFunctionTools
-                  ?.guideShouldShow(GuideFunctionTools.keySkuClick3DAnalysis) ??
+              .guideFunctionTools
+              ?.guideShouldShow(GuideFunctionTools.keySkuClick3DAnalysis) ??
               false;
           // 3D检视查看（引导是否应该展示）
           final guideShouldShow3DLook = defaultGlobalStore.guideFunctionTools
-                  ?.guideShouldShow(GuideFunctionTools.keySkuClick3DLook) ??
+              ?.guideShouldShow(GuideFunctionTools.keySkuClick3DLook) ??
               false;
           // 2D检视查看（引导是否应该展示）
           final guideShouldShow2DLook = defaultGlobalStore.guideFunctionTools
-                  ?.guideShouldShow(GuideFunctionTools.keySkuClick2DLook) ??
+              ?.guideShouldShow(GuideFunctionTools.keySkuClick2DLook) ??
               false;
           bool hadShow = false;
 
@@ -397,10 +400,10 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
       lazy: false,
       child: Consumer<EventTrackerContext>(
         builder: (
-          BuildContext context,
-          EventTrackerContext value,
-          Widget? child,
-        ) {
+            BuildContext context,
+            EventTrackerContext value,
+            Widget? child,
+            ) {
           updateEventTrackerUsedContext(context);
           return FutureBuilder(
             future: _calculation,
@@ -447,12 +450,12 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
               padding: const EdgeInsets.only(right: 16),
               child: Center(
                   child: Text(
-                S.current.commonBtnTitleToMarket,
-                style: const TextStyle(
-                    fontSize: 14,
-                    color: AppColors.color000,
-                    fontWeight: fontWeightMedium),
-              )),
+                    S.current.commonBtnTitleToMarket,
+                    style: const TextStyle(
+                        fontSize: 14,
+                        color: AppColors.color000,
+                        fontWeight: fontWeightMedium),
+                  )),
             ),
           ),
         if (initDataSuc == true)
@@ -464,11 +467,11 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                   title: model.name,
                   url: widget.appAsset != null
                       ? ShareLinkBuilder.buildMarketAppAssetLink(
-                          widget.appAsset!, widget.hashName)
+                      widget.appAsset!, widget.hashName)
                       : widget.steamAppAsset != null
-                          ? ShareLinkBuilder.buildMarketSteamAssetItemLink(
-                              widget.steamAppAsset!)
-                          : '',
+                      ? ShareLinkBuilder.buildMarketSteamAssetItemLink(
+                      widget.steamAppAsset!)
+                      : '',
                   current: getCurrentRoutePath(context.router));
             },
           ),
@@ -699,19 +702,19 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
               TextSpan(children: [
                 WidgetSpan(
                     child: Container(
-                  height: 15,
-                  width: 15,
-                  child: Center(
-                    child: IconFont(
-                      IconNames.icon_gaiming_02,
-                      size: 12,
-                    ),
-                  ),
-                )),
+                      height: 15,
+                      width: 15,
+                      child: Center(
+                        child: IconFont(
+                          IconNames.icon_gaiming_02,
+                          size: 12,
+                        ),
+                      ),
+                    )),
                 WidgetSpan(
                     child: SizedBox(
-                  width: 5,
-                )),
+                      width: 5,
+                    )),
                 TextSpan(
                   text: '${S.current.nameTags}：${model.nameFlag}',
                 )
@@ -810,22 +813,22 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
     // 添加印花列表
     widgets.addAll(model.stickerJson
         .map((item) => _buildStickersItemWidget(item, onTap: () {
-              // 物品有效
-              final hashNameEffective = item.marketHashName != null &&
-                  item.marketHashName!.isNotEmpty;
-              // 物品在全量表
-              final itemIdEffective = item.itemId != null && item.itemId! > 0;
-              if (hashNameEffective && itemIdEffective) {
-                NavigatorUtils.push(
-                  context,
-                  AccessoryCategoryDetailPageRoute(
-                    marketHashName: item.marketHashName!,
-                  ),
-                );
-              } else {
-                toastInfo(S.current.goodsUnableToTrade);
-              }
-            }))
+      // 物品有效
+      final hashNameEffective = item.marketHashName != null &&
+          item.marketHashName!.isNotEmpty;
+      // 物品在全量表
+      final itemIdEffective = item.itemId != null && item.itemId! > 0;
+      if (hashNameEffective && itemIdEffective) {
+        NavigatorUtils.push(
+          context,
+          AccessoryCategoryDetailPageRoute(
+            marketHashName: item.marketHashName!,
+          ),
+        );
+      } else {
+        toastInfo(S.current.goodsUnableToTrade);
+      }
+    }))
         .toList());
     List<Widget> showWidgets = [];
     for (final item in widgets) {
@@ -860,33 +863,33 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
           ),
           Expanded(
               child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 5),
-            child: Container(
-              constraints: BoxConstraints(minHeight: itemHeight),
-              padding: EdgeInsets.symmetric(vertical: 5),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    sticker.name.toString(),
-                    maxLines: 2,
-                    style: TextStyle(
-                        fontWeight: fontWeightBold,
-                        fontSize: 24.customFit,
-                        color: AppColors.color333),
+                padding: const EdgeInsets.symmetric(horizontal: 5),
+                child: Container(
+                  constraints: BoxConstraints(minHeight: itemHeight),
+                  padding: EdgeInsets.symmetric(vertical: 5),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        sticker.name.toString(),
+                        maxLines: 2,
+                        style: TextStyle(
+                            fontWeight: fontWeightBold,
+                            fontSize: 24.customFit,
+                            color: AppColors.color333),
+                      ),
+                      Gaps.vGap5,
+                      if (sticker.wear != null && model.isCharacter == false)
+                        Text(
+                          '${S.current.stickersAbrasion}：${sticker.wear}%',
+                          style: TextStyle(
+                              fontSize: 20.customFit, color: AppColors.color666),
+                        ),
+                    ],
                   ),
-                  Gaps.vGap5,
-                  if (sticker.wear != null && model.isCharacter == false)
-                    Text(
-                      '${S.current.stickersAbrasion}：${sticker.wear}%',
-                      style: TextStyle(
-                          fontSize: 20.customFit, color: AppColors.color666),
-                    ),
-                ],
-              ),
-            ),
-          )),
+                ),
+              )),
           if (sticker.price != null &&
               sticker.price!.isNotEmpty &&
               sticker.price != '0')
@@ -935,7 +938,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                           height: 18,
                           fit: BoxFit.cover,
                           placeholder:
-                              Assets.images.my.defaultAvatar.toImageProvider,
+                          Assets.images.my.defaultAvatar.toImageProvider,
                           url: model.userAvatar,
                         ),
                       ),
@@ -1013,7 +1016,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                                   TextSpan(text: '${S.current.sevenSendTime} '),
                                   TextSpan(
                                     text:
-                                        '${sellerMsg?.showDeliveryTimeSevenDays}',
+                                    '${sellerMsg?.showDeliveryTimeSevenDays}',
                                     style: const TextStyle(
                                         color: AppColors.color000,
                                         fontWeight: fontWeightBold),
@@ -1061,7 +1064,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                                       text: '${S.current.thirtySendTime} '),
                                   TextSpan(
                                     text:
-                                        '${sellerMsg?.showDeliveryTimeThirtyDays}',
+                                    '${sellerMsg?.showDeliveryTimeThirtyDays}',
                                     style: const TextStyle(
                                         color: AppColors.color000,
                                         fontWeight: fontWeightBold),
@@ -1219,7 +1222,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                 titleFontWeight: fontWeightMedium,
                 titleColor: AppColors.colorFFF,
                 padding:
-                    const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
+                const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
                 onPressed: () async {
                   // 上报点击购买
                   EventTrackerBuy.clickMallSellingBuyBtn(
@@ -1263,10 +1266,10 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                 backgroundColor: Colors.transparent,
                 borderColor: AppColors.primaryYellow,
                 padding:
-                    const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
+                const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
                 onPressed: () {
                   Openapi.Market? modifyPriceData =
-                      model.originalData as Openapi.Market?;
+                  model.originalData as Openapi.Market?;
                   if (modifyPriceData != null) {
                     final route = ModifyPricePageRoute(
                       items: [SellingInventory(modifyPriceData)],
@@ -1308,7 +1311,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
             color: AppColors.fromHex('#FFFFFF'),
             borderRadius: const BorderRadius.all(Radius.circular(15)),
             border:
-                new Border.all(color: Color(0xFFFF6B10), width: 0.5), // 边色与边宽度
+            new Border.all(color: Color(0xFFFF6B10), width: 0.5), // 边色与边宽度
           ),
           padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 15),
           child: Text(
@@ -1358,7 +1361,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
               context: context,
               appAsset: model.appAsset,
               hashName: model.marketHashName,
-              name: model.name);
+              name: model.name,
+              categoryType: model.categoryType
+          );
         },
         child: Column(
           children: [
@@ -1419,6 +1424,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
     context.showLoading();
     try {
       // 解析饰品
+      EventTrackerSku.click3DAnalysis(context, model.marketHashName, model.categoryType);
       final api = BaseNetWork.instance.openapi.getInspectApi();
       final Response<Openapi.PackBool> res = await api.inspectDo(
         appAsset: model.appAsset,
@@ -1457,8 +1463,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
       final respSellerInfo = await BaseNetWork.instance.openapi
           .getPromotionApi()
           .inspectResultReported(
-              inspectResultReportReq:
-                  InspectResultReportReq((b) => b..type = 0));
+          inspectResultReportReq:
+          InspectResultReportReq((b) => b..type = 0));
       final result = respSellerInfo.data?.data;
       if (result == true) {
         Log.d('3D解析上报成功');
@@ -1480,7 +1486,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
         m.action = flag ? 0 : 1;
       });
       Response<Openapi.PackBool> resp =
-          await api.followMarket(addFollowAsset: addFollowAsset);
+      await api.followMarket(addFollowAsset: addFollowAsset);
       if (resp.statusCode == 200 && resp.data!.code == 0) {
         Log.d('执行完收藏操作');
         if (resp.data?.data == true) {
