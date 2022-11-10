@@ -681,7 +681,7 @@ packages:
     description:
       path: "."
       ref: HEAD
-      resolved-ref: fb58c348fd4d333e5f7b569effd45ce7bef6dbdc
+      resolved-ref: e7d83982f2f54446494e87944de57cae10d597a7
       url: "https://github.com/niwaguan/flutter_share_me.git"
     source: git
     version: "1.2.0"
