@@ -27,13 +27,13 @@ extension EventTrackerLogin on EventTracker {
   /// 注册成功
   static registerSuccess() async {
     EventTracker.unifiedReporting('register_success', null,
-        reportToFacebook: false);
+        reportToFacebook: false, reportToFirebase: false);
     if (!kIsWeb) {
       EventTracker.facebookAppEvents.logCompletedRegistration();
     } else {
       EventTracker.facebookPixel.logCompletedRegistration();
       gtag.logRegister(null);
     }
-    EventTracker.firebaseAnalytics.logLogin(loginMethod: "register");
+    EventTracker.firebaseAnalytics.logSignUp(signUpMethod: "Steam");
   }
 }

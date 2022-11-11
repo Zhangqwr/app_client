@@ -28,8 +28,8 @@ class _LoginCallbackPageState extends State<LoginCallbackPage> {
     MyCookie.saveAuthorizationCookie(token);
 
     /// 通知登陆页面
-    window.opener
-        ?.postMessage("LOGIN_SUCCESS:${url.path}", window.location.origin);
+    window.opener?.postMessage(
+        "LOGIN_SUCCESS:${window.location.href}", window.location.origin);
     window.close();
   }
 
