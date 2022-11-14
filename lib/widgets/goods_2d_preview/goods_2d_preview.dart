@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui';
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -8,6 +9,7 @@ import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_router_observer.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/share/facebook_share.dart';
 import 'package:cs2go_app/widgets/share/line_share.dart';
@@ -50,6 +52,7 @@ class Goods2dPreview extends StatefulWidget {
 
 class _Goods2dPreviewState extends State<Goods2dPreview> {
   final double toolBarHeight = 60;
+  final String customMark = "look_2D_analysis";
 
   @override
   Widget build(BuildContext context) {
@@ -211,6 +214,7 @@ class _Goods2dPreviewState extends State<Goods2dPreview> {
 
   /// 分享图片
   shareMethod() async {
+    EventTrackerShare.clickShareBtn(current: getCurrentRoutePath(context.router), customMark: customMark);
     final content = ShareContent();
     SharePlatformPicker(
             content: content,
@@ -230,11 +234,11 @@ class _Goods2dPreviewState extends State<Goods2dPreview> {
     Future<void>.delayed(const Duration(milliseconds: 500), () {
       switch (platform) {
         case SharePlatform.facebook:
-          reportShareFinished();
+          reportShareFinished("facebook");
           FacebookShare.justOpen();
           break;
         case SharePlatform.line:
-          reportShareFinished();
+          reportShareFinished("line");
           LineShare.justOpen();
           break;
         default:
@@ -244,8 +248,10 @@ class _Goods2dPreviewState extends State<Goods2dPreview> {
   }
 
   /// 上报完成2D分享
-  reportShareFinished() async {
+  reportShareFinished(String channel) async {
     try {
+
+      EventTrackerShare.clickShareChannelBtn(current: getCurrentRoutePath(context.router), channel: channel, customMark: customMark);
       final respSellerInfo = await BaseNetWork.instance.openapi
           .getPromotionApi()
           .inspectResultReported(
