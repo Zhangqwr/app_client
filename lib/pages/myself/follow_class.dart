@@ -222,10 +222,10 @@ class _FollowClassPageState extends State<FollowClassPage>
                                     TextSpan(
                                         text: S.of(context).commonBtnTitleSell),
                                     TextSpan(
-                                      text: steamItem.showMinSellPrice
+                                      text: steamItem.showPublicPrice
                                           .insertSymbolAtStart(
                                               currency:
-                                                  steamItem.currencyLocal),
+                                                  steamItem.publicCurrency),
                                       style: const TextStyle(
                                           color: AppColors.primaryYellow,
                                           fontSize: 13),

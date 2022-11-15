@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/deeplink/deeplink_stream.dart';
+import 'package:cs2go_app/deeplink/path_map.dart';
 import 'package:cs2go_app/pages/browser/message_handler/page_switcher.dart';
+import 'package:cs2go_app/utils/apps_flyer_event.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_deeplink.dart';
 import 'package:flutter/cupertino.dart';
 
@@ -13,6 +15,10 @@ mixin DeepLinkHandler<T extends StatefulWidget> on State<T> {
   void initState() {
     super.initState();
     _streamSubscription = deepLinkSubject.listen((value) {
+      final oneLink = appsFlyerOptions.appInviteOneLink;
+      if (value != null && oneLink != null && value.contains(oneLink)) {
+        return;
+      }
       _handleDeepLink(value);
     });
   }
@@ -49,7 +55,21 @@ mixin DeepLinkHandler<T extends StatefulWidget> on State<T> {
       final components =
           link.split(uri.host).where((element) => element != '').toList();
       if (components.length > 1) {
-        final routePath = components[1];
+        /// 防止url的path被编码
+        var routePath = Uri.decodeComponent(components[1]);
+
+        /// 过滤 us/th 站点路由
+        final exp = new RegExp(r"^/(us|th)/");
+        if (routePath.startsWith(exp)) {
+          routePath = routePath.replaceFirst(exp, "/");
+        }
+
+        /// 特殊匹配路由
+        final mapped = PathMap.resolve(routePath);
+        if (mapped != null) {
+          PageSwitcher(context).switchByStringMessage(mapped);
+          return;
+        }
 
         /// 黑名单
         final blackList = ["/"];

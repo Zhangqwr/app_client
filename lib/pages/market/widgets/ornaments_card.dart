@@ -97,8 +97,10 @@ class OrnamentsCard extends StatelessWidget {
     widgets.add(GetPriceShowWidget(
         price: want == true
             ? item.base.localMaxWantedPrice
-            : item.base.localMinSellPrice,
-        currency: item.base.currencyLocal));
+            : item.base.publicPrice,
+        currency: want == true
+            ? item.base.currencyLocal
+            : item.base.publicCurrency));
     widgets.add(Gaps.hGap8);
     if (clean != true) {
       if (want == true) {

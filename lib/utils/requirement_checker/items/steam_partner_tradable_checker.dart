@@ -29,7 +29,7 @@ class SteamPartnerTradeAbleChecker implements RequirementItemChecker<bool?> {
     return presentServerResponseMessageDialog(
       context,
       response,
-      title: S.current.steamUntradable,
+      title: S.current.steamUnableToTrade,
     );
   }
 }

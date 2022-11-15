@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:cs2go_app/api/api.dart';
@@ -20,7 +21,7 @@ class SteamCookiesUploader extends BrowserListener {
   /// 回调函数是否执行过。防止steam登陆快速跳转多个地址，造成多次回调
   bool didCallback = false;
 
-  SteamCookiesUploader({required this.callback});
+  SteamCookiesUploader({this.callback});
 
   /// 保存SteamCookie
   Future<List<Cookie>> perform({required String url}) async {
@@ -79,6 +80,16 @@ class SteamCookiesUploader extends BrowserListener {
     callback!(result);
   }
 
+  /// 更新加载进度
+  void onWebViewProgressChanged(WebViewController controller, int progress,
+      State<BrowserWidget> state) async {
+    final url = await controller.currentUrl();
+    if (url != null) {
+      perform(url: url);
+    }
+    super.onWebViewProgressChanged(controller, progress, state);
+  }
+
   /// 页面加载完成
   @override
   void onWebViewFinishLoad(WebViewController controller, String url,
@@ -104,6 +115,9 @@ class SteamCookiesUploader extends BrowserListener {
   /// 加载出错
   void onWebViewError(WebViewController controller, WebResourceError error,
       State<BrowserWidget> state) {
+    if (didCallback) {
+      return;
+    }
     _callback(SteamInfoPageFailResult(reason: error));
     super.onWebViewError(controller, error, state);
   }
