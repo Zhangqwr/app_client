@@ -20,7 +20,7 @@ class SteamCookiesUploader extends BrowserListener {
   /// 回调函数是否执行过。防止steam登陆快速跳转多个地址，造成多次回调
   bool didCallback = false;
 
-  SteamCookiesUploader({required this.callback});
+  SteamCookiesUploader({this.callback});
 
   /// 保存SteamCookie
   Future<List<Cookie>> perform({required String url}) async {
