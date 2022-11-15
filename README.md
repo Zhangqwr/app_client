@@ -41,6 +41,7 @@ git push origin master
 3、'${S.of(context).xxx}',
 4、使用多语言，需要在Android Studio安装插件‘Flutter Intl’，添加完对应字段即可生成响应代码，如果插件无法自动生成，可以执行命令‘flutter --no-color pub global run intl_utils:generate’进行生成
 5、快捷生成请执行 make intl
+6、如果更新一直提示对应的库有问题（查找旧版库），flutter pub global list（查看intl_utils版本是否过时），flutter pub global deactivate intl_utils（若过时，卸载），flutter pub global activate intl_utils xxx（安装最新版本）
 
 # 图片加载框架使用
 通过组件NetImage进行调用
