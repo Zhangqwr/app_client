@@ -26,8 +26,7 @@ class SteamCookiesUploader extends BrowserListener {
   /// 保存SteamCookie
   Future<List<Cookie>> perform({required String url}) async {
     /// 通过Store进行登录时(跟更新Steam Cookie相关)，不上传（后续会加载Steam的登录页面，如果上传，可能获取到原来的Steam相关的Cookie造成上传失效的Cookie）
-    if (url.contains(SteamLink.steamStoreDomain) ||
-        url.contains(SteamLink.steamBaseDomain)) {
+    if (url.contains(SteamLink.steamStoreDomain)) {
       return [];
     }
 
@@ -81,25 +80,14 @@ class SteamCookiesUploader extends BrowserListener {
     callback!(result);
   }
 
-  /// 开始加载页面
-  void onWebViewStartLoad(WebViewController controller, String url,
+  /// 更新加载进度
+  void onWebViewProgressChanged(WebViewController controller, int progress,
       State<BrowserWidget> state) async {
-    if (!state.mounted || didCallback) {
-      return;
+    final url = await controller.currentUrl();
+    if (url != null) {
+      perform(url: url);
     }
-
-    try {
-      final cookies = await perform(url: url);
-
-      /// 没有cookie表示用户没有登陆，此时等待用户登陆
-      if (cookies.isEmpty) {
-        return;
-      }
-      _callback(SteamInfoPageSuccessResult(info: cookies));
-    } catch (error) {
-      _callback(SteamInfoPageFailResult(reason: error));
-    }
-    super.onWebViewStartLoad(controller, url, state);
+    super.onWebViewProgressChanged(controller, progress, state);
   }
 
   /// 页面加载完成

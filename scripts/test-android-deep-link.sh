@@ -26,6 +26,14 @@
 #com.cs2go.thai
 
 # test.cs2go.com
-adb shell am start -W -a android.intent.action.VIEW \
--d https://cs2go.onelink.me/5hQc/nifq1lf0 \
-com.cs2go.thai
+#adb shell am start -W -a android.intent.action.VIEW \
+#-d https://cs2go.onelink.me/5hQc/nifq1lf0 \
+#com.cs2go.thai
+
+ adb shell am start -a android.intent.action.VIEW \
+      -c android.intent.category.BROWSABLE \
+      -d https://us.cs2go.com/
+
+#adb shell am start -W -a android.intent.action.VIEW \
+#-d https://us.cs2go.com/ \
+#com.cs2go.thai
