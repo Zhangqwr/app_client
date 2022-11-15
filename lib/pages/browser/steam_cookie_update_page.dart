@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
-import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/browser/listeners/cookie_cleaner.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_cookies_uploader.dart';
@@ -96,11 +95,9 @@ class _SteamCookieUpdatePageState extends State<SteamCookieUpdatePage> {
   Widget build(BuildContext context) {
     return WillPopScope(
       onWillPop: () async {
-        context.showLoading();
         try {
-          await SteamCookiesUploader().perform(url: _urlSteamLogin);
+          SteamCookiesUploader().perform(url: _urlSteamLogin);
         } catch (_) {}
-        context.hideLoading();
         return true;
       },
       child: Scaffold(

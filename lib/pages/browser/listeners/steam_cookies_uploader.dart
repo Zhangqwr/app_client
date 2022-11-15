@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:cs2go_app/api/api.dart';
@@ -25,7 +26,8 @@ class SteamCookiesUploader extends BrowserListener {
   /// 保存SteamCookie
   Future<List<Cookie>> perform({required String url}) async {
     /// 通过Store进行登录时(跟更新Steam Cookie相关)，不上传（后续会加载Steam的登录页面，如果上传，可能获取到原来的Steam相关的Cookie造成上传失效的Cookie）
-    if (url.contains(SteamLink.steamStoreDomain)) {
+    if (url.contains(SteamLink.steamStoreDomain) ||
+        url.contains(SteamLink.steamBaseDomain)) {
       return [];
     }
 
@@ -79,6 +81,27 @@ class SteamCookiesUploader extends BrowserListener {
     callback!(result);
   }
 
+  /// 开始加载页面
+  void onWebViewStartLoad(WebViewController controller, String url,
+      State<BrowserWidget> state) async {
+    if (!state.mounted || didCallback) {
+      return;
+    }
+
+    try {
+      final cookies = await perform(url: url);
+
+      /// 没有cookie表示用户没有登陆，此时等待用户登陆
+      if (cookies.isEmpty) {
+        return;
+      }
+      _callback(SteamInfoPageSuccessResult(info: cookies));
+    } catch (error) {
+      _callback(SteamInfoPageFailResult(reason: error));
+    }
+    super.onWebViewStartLoad(controller, url, state);
+  }
+
   /// 页面加载完成
   @override
   void onWebViewFinishLoad(WebViewController controller, String url,
@@ -104,6 +127,9 @@ class SteamCookiesUploader extends BrowserListener {
   /// 加载出错
   void onWebViewError(WebViewController controller, WebResourceError error,
       State<BrowserWidget> state) {
+    if (didCallback) {
+      return;
+    }
     _callback(SteamInfoPageFailResult(reason: error));
     super.onWebViewError(controller, error, state);
   }
