@@ -141,7 +141,7 @@ class _TransactionHistoryState extends State<TransactionHistory> {
             // 价格
             Expanded(
                 child: Text(
-              item.amount.toStringAsFixed(2).insertSymbolAtStart(),
+              item.openPrice.toStringAsFixed(2).insertSymbolAtStart(currency: item.openCurrency),
               style: TextStyle(
                 color: AppColors.primaryYellow,
                 fontSize: 26.customFit,

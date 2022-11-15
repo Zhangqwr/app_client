@@ -30,7 +30,7 @@ dependencies:
   ota_update:
   #  package_info: 2.0.0 # app相关信息获取
   url_launcher: ^6.0.4
-  permission_handler: ^9.2.0 # 权限
+  permission_handler: ^10.2.0 # 权限
   fluttertoast: ^8.0.7 # toast提醒
   crypto: ^3.0.1 # 加密工具
   dio: ^4.0.1 # 网络请求
@@ -74,7 +74,6 @@ dependencies:
   auto_route: ^4.0.1  # 路由管理
   pedantic: ^1.11.0
   package_info: 2.0.2
-  open_file: ^3.2.1
   simple_animated_icon:
     git: git@github.com:liu-junyong/simple_animated_icon.git
   cupertino_icons: ^1.0.3
@@ -91,7 +90,7 @@ dependencies:
 
   webview_cookie_manager: ^2.0.6
   flutter_share_me:
-    #    path: /Users/stormyang/OpenSource/flutter_share_me
+    #path: /Users/stormyang/OpenSource/flutter_share_me
     git: https://github.com/niwaguan/flutter_share_me.git
   # 系统分享
   share_plus:
@@ -137,12 +136,14 @@ dependencies:
   ffcache: ^1.1.0
   connectivity_plus: ^2.3.6
   firebase_core: 1.19.0
+  firebase_core_platform_interface: 4.5.1
   firebase_messaging: 11.4.4
   flutter_local_notifications: 9.6.1
   firebase_crashlytics: 2.8.4
   system_boot_time:
-  facebook_app_events: 0.17.0
+  facebook_app_events: 0.18.0
   firebase_analytics: ^9.3.3
+  appsflyer_sdk: ^6.8.2
   fwfh_text_style: 2.22.08+1
 
 dependency_overrides:
