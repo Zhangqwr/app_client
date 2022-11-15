@@ -54,7 +54,14 @@ mixin DeepLinkHandler<T extends StatefulWidget> on State<T> {
       final components =
           link.split(uri.host).where((element) => element != '').toList();
       if (components.length > 1) {
-        final routePath = components[1];
+        /// 防止url的path被编码
+        var routePath = Uri.decodeComponent(components[1]);
+
+        /// 过滤 us/th 站点路由
+        final exp = new RegExp(r"^/(us|th)");
+        if (routePath.startsWith(exp)) {
+          routePath = routePath.replaceFirst(exp, "");
+        }
 
         /// 黑名单
         final blackList = ["/"];
