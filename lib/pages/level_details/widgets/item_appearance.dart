@@ -14,14 +14,14 @@ class ItemAppearance extends StatefulWidget {
     Key? key,
     required this.marketHashName,
     required this.appearanceList,
-    required this.exterior,
+    required this.exteriorShort,
     required this.callBack,
     required this.currency,
   }) : super(key: key);
 
   final List<LowPriceOut> appearanceList;
   final String marketHashName;
-  final String exterior;
+  final String exteriorShort;
   final Function callBack;
   final String currency;
 
@@ -45,6 +45,9 @@ class _ItemAppearanceState extends State<ItemAppearance> {
   // 切换按钮显示St还是纪念品
   String specialTypeName = '';
 
+  // 切换按钮显示 普通 还是 ★
+  String ordinaryTypeName = '';
+
   // 切换按钮状态（false表示当前是普通状态，显示特殊状态的切换按钮）
   bool switchingState = false;
 
@@ -62,6 +65,14 @@ class _ItemAppearanceState extends State<ItemAppearance> {
         listOrdinary.add(value);
       }
     }
+    print(listSpecial);
+    print(listOrdinary);
+
+    // 普通
+    // 普通    StatTrak™
+    // 普通    Souvenir
+    // ★   ★ StatTrak™
+    // ★
 
     /// 确认切换类型是St还是纪念品
     if (listSpecial.isNotEmpty) {
@@ -71,8 +82,25 @@ class _ItemAppearanceState extends State<ItemAppearance> {
         }
         if (value.marketHashName?.contains('Souvenir') == true) {
           specialTypeName = S.current.anniversary;
+        } else if (value.marketHashName?.contains('★ StatTrak™') == true) {
+          specialTypeName = '★ St';
         } else {
           specialTypeName = 'St';
+        }
+      }
+    }
+
+    /// 确认切换类型是  普通  还是  ★
+    if (listOrdinary.isNotEmpty) {
+      for (var value in listOrdinary) {
+        if (ordinaryTypeName.isNotEmpty) {
+          break;
+        }
+        if (value.marketHashName?.contains('★') == true
+        ) {
+          ordinaryTypeName = '★';
+        } else {
+          ordinaryTypeName = S.current.ordinary;
         }
       }
     }
@@ -125,7 +153,7 @@ class _ItemAppearanceState extends State<ItemAppearance> {
             LowPriceOut? targetValue;
             final targetListData = switchingState ? listOrdinary : listSpecial;
             for (var value in targetListData) {
-              if (value.exterior == widget.exterior) {
+              if (value.exteriorShort == widget.exteriorShort) {
                 targetValue = value;
                 break;
               }
@@ -157,7 +185,7 @@ class _ItemAppearanceState extends State<ItemAppearance> {
                     Padding(
                       padding: const EdgeInsets.only(left: 3),
                       child: Text(
-                        switchingState ? S.current.ordinary : specialTypeName,
+                        switchingState ? ordinaryTypeName : specialTypeName,
                         style: TextStyle(
                           fontSize: 24.customFit,
                           color: Color(0xFF999999),
@@ -264,8 +292,9 @@ class _ItemAppearanceState extends State<ItemAppearance> {
     // 防止St和普通的磨损度不对应（例如St有略有磨损，而普通上边没有）
     childIndexLowPrice = null;
     final targetListData = switchingState ? listOrdinary : listSpecial;
+
     for (var value in targetListData) {
-      if (value.exterior == widget.exterior) {
+      if (value.exteriorShort == widget.exteriorShort) {
         childIndexLowPrice = value.lowPrice.toString();
         break;
       }

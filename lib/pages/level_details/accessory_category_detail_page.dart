@@ -471,7 +471,7 @@ class _AccessoryCategoryDetailPageState
             ItemAppearance(
               appearanceList: appearanceList!,
               marketHashName: _marketHashName,
-              exterior: detailItem!.exterior.toString(),
+              exteriorShort: detailItem!.exteriorShort.toString(),
               currency: detailItem!.currencyLocal,
               callBack: (String item) {
                 _marketHashName = item;
