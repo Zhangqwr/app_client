@@ -70,7 +70,7 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m20(time) =>
       "1. After the seller has initiated the supply offer, you (the purchaser) shall accept the offer within ${time}.";
 
-  static String m21(code) => "Demage value:${code}";
+  static String m21(code) => "Wear value: ${code}";
 
   static String m22(code) => "Design templates:${code}";
 
@@ -96,9 +96,9 @@ class MessageLookup extends MessageLookupByLibrary {
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "Resend": MessageLookupByLibrary.simpleMessage("Resend"),
-        "abrasion": MessageLookupByLibrary.simpleMessage("Damega value"),
+        "abrasion": MessageLookupByLibrary.simpleMessage("Wear value"),
         "accessoryWanting":
-            MessageLookupByLibrary.simpleMessage("purchase order is exsting"),
+            MessageLookupByLibrary.simpleMessage("item is being purchased"),
         "accessoryWantingPleaseTerminalIt": MessageLookupByLibrary.simpleMessage(
             "There is a maximum of one purchase order for the item. Please terminate before launching a new purchase order."),
         "accountExceptionContactCustomerService":
@@ -126,7 +126,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "anniversary": MessageLookupByLibrary.simpleMessage("Anniversary"),
         "appDownload": MessageLookupByLibrary.simpleMessage("APP download"),
         "appName": MessageLookupByLibrary.simpleMessage("APPName"),
-        "appearance": MessageLookupByLibrary.simpleMessage("Appearane"),
+        "appearance": MessageLookupByLibrary.simpleMessage("Exterior"),
         "applePay": MessageLookupByLibrary.simpleMessage("Apple Pay"),
         "avatar": MessageLookupByLibrary.simpleMessage("Profile"),
         "award": MessageLookupByLibrary.simpleMessage("Award"),
@@ -139,7 +139,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "balanceNoWithdrawal":
             MessageLookupByLibrary.simpleMessage("Balance non-withdrawals."),
         "balanceNoWithdrawalDesc": MessageLookupByLibrary.simpleMessage(
-            "The balance is obtained by toping up, which can only be used for items purchase and cannot be withdrawn (the balance is preferred when purchase items)"),
+            "The balance is obtained by recharging and can only be used for item purchase, not withdrawal (this balance is preferred for balance expenditure)"),
         "balanceNotEnough":
             MessageLookupByLibrary.simpleMessage("Lack of balance"),
         "balancePay": MessageLookupByLibrary.simpleMessage("BalancePay"),
@@ -294,7 +294,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirmProvide":
             MessageLookupByLibrary.simpleMessage("Confirm supply"),
         "confirmTermination":
-            MessageLookupByLibrary.simpleMessage("Confirm temination"),
+            MessageLookupByLibrary.simpleMessage("Confirm Termination"),
         "confirmToWithdraw":
             MessageLookupByLibrary.simpleMessage("Confirm withdraw"),
         "confirmToken": MessageLookupByLibrary.simpleMessage(
@@ -333,7 +333,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "currentLanguage": m7,
         "currentSelling":
             MessageLookupByLibrary.simpleMessage("Current selling"),
-        "currentSellingNum": MessageLookupByLibrary.simpleMessage("(-)On sale"),
+        "currentSellingNum": MessageLookupByLibrary.simpleMessage("On sale"),
         "currentWanting":
             MessageLookupByLibrary.simpleMessage("Current purchase order"),
         "currentWantingNum": m8,
@@ -343,7 +343,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Custom Fade section"),
         "customerServiceCenter":
             MessageLookupByLibrary.simpleMessage("Customer Service"),
-        "dataNotFound": MessageLookupByLibrary.simpleMessage("Data not exsit"),
+        "dataNotFound":
+            MessageLookupByLibrary.simpleMessage("Data does not exist"),
         "day": MessageLookupByLibrary.simpleMessage("Day"),
         "deSelling": MessageLookupByLibrary.simpleMessage("Off sale"),
         "deSellingFail":
@@ -445,9 +446,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "goodsToTheShelves":
             MessageLookupByLibrary.simpleMessage("Items on sale"),
         "goodsUnableToTrade": MessageLookupByLibrary.simpleMessage(
-            "This item is no longer tradable"),
+            "This item can no longer be traded"),
         "goodsUnavailable":
-            MessageLookupByLibrary.simpleMessage("This item is not tradable"),
+            MessageLookupByLibrary.simpleMessage("This item cannot be traded"),
         "guideAnalyzing3DTips": MessageLookupByLibrary.simpleMessage(
             "Click here to start parsing 3D"),
         "guideViewDetailsAnalyzing2DTips": MessageLookupByLibrary.simpleMessage(
@@ -561,7 +562,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "lowPriceInfo": MessageLookupByLibrary.simpleMessage(
             "CS2GO provide the lowest price"),
         "makeSteamInventoryVisible": MessageLookupByLibrary.simpleMessage(
-            "Make the steam ventory visible"),
+            "Make the steam inventory visible"),
         "marketItemNotExist":
             MessageLookupByLibrary.simpleMessage("Items sold"),
         "mattersNeedAttention":
@@ -836,7 +837,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Reference price"),
         "referencePrices":
             MessageLookupByLibrary.simpleMessage("Reference price"),
-        "refresh": MessageLookupByLibrary.simpleMessage("Reresh"),
+        "refresh": MessageLookupByLibrary.simpleMessage("Refresh"),
         "refreshCompleteText":
             MessageLookupByLibrary.simpleMessage("Refresh completed"),
         "refreshFailedText":
@@ -936,7 +937,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "Your on sale items and purchasing orders will unavailable when your store is offline,but items paid will not affected"),
         "shopOffline": MessageLookupByLibrary.simpleMessage("Store offline"),
         "shopOfflineAreYouSureSell": MessageLookupByLibrary.simpleMessage(
-            "The store is offline, and the items will not be displayed. Do you want to continueon sale?"),
+            "The store is offline, and the items will not be displayed. Do you want to continue?"),
         "showWithdrawLog":
             MessageLookupByLibrary.simpleMessage("Check withdraw history"),
         "sizer": MessageLookupByLibrary.simpleMessage("Filter"),
@@ -983,7 +984,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "steamUnableToTrade":
             MessageLookupByLibrary.simpleMessage("Steam unable to trade"),
         "steamUnableToTradeShowMsg": MessageLookupByLibrary.simpleMessage(
-            "Steam cannot trade/ untokenized, cannot open shop"),
+            "Steam cannot trade/no token is bound, unable to open the shop"),
         "step": MessageLookupByLibrary.simpleMessage("Step"),
         "step1Info": MessageLookupByLibrary.simpleMessage(
             "Add your Steam trade URL for sellers to ship to your inventory"),
@@ -1000,7 +1001,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Delivery by seller"),
         "stickers": MessageLookupByLibrary.simpleMessage("Stickers"),
         "stickersAbrasion":
-            MessageLookupByLibrary.simpleMessage("Stickers demage value"),
+            MessageLookupByLibrary.simpleMessage("Stickers Wear value"),
         "storeStatus": MessageLookupByLibrary.simpleMessage("Store status"),
         "submitFailedPleaseRetryOrContactCS":
             MessageLookupByLibrary.simpleMessage(
@@ -1106,7 +1107,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "versionUpdate": MessageLookupByLibrary.simpleMessage("Version update"),
         "viewing": MessageLookupByLibrary.simpleMessage("3D view"),
         "waitAMoment": MessageLookupByLibrary.simpleMessage(
-            "View diagram request has beensned, please wait patiently"),
+            "View request has been initiated, please wait patiently"),
         "waitBuyerOffer":
             MessageLookupByLibrary.simpleMessage("Wait the buyer\'s offer"),
         "waitBuyerPay":
@@ -1192,7 +1193,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "webActivityCumulativeRecharge":
             MessageLookupByLibrary.simpleMessage("Cumulative top-up award"),
         "webActivityFreeLottery":
-            MessageLookupByLibrary.simpleMessage("CSGO skin loterry"),
+            MessageLookupByLibrary.simpleMessage("CSGO skin free lottery"),
         "webActivityLotteryRulesFifth": MessageLookupByLibrary.simpleMessage(
             "5. CS2GO reserves the right of final interpretation of this activity."),
         "webActivityLotteryRulesFirst": MessageLookupByLibrary.simpleMessage(
@@ -1213,8 +1214,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "webBind": MessageLookupByLibrary.simpleMessage("Bind"),
         "webCS2GOPlatform": MessageLookupByLibrary.simpleMessage(
             "CS2GO Steam items trading platform"),
-        "webCancelCollection":
-            MessageLookupByLibrary.simpleMessage("Unbookmark"),
+        "webCancelCollection": MessageLookupByLibrary.simpleMessage(
+            "Cancel collection successfully"),
         "webCancelFocus": MessageLookupByLibrary.simpleMessage("Unfollowed"),
         "webChangePhoneNumber":
             MessageLookupByLibrary.simpleMessage("Change phone number"),
@@ -1226,7 +1227,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "Congratulations! get a weapon name"),
         "webCopy": MessageLookupByLibrary.simpleMessage("Copy"),
         "webCopyFail": MessageLookupByLibrary.simpleMessage("Copy failed"),
-        "webCopySuccess": MessageLookupByLibrary.simpleMessage("Copyed"),
+        "webCopySuccess": MessageLookupByLibrary.simpleMessage("Copied"),
         "webDealMoney": MessageLookupByLibrary.simpleMessage("Amount payable"),
         "webDesc": MessageLookupByLibrary.simpleMessage(
             "CS2GO is a more convenient, cheaper and safer item trading platform. Buy items from CS2GO"),

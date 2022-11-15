@@ -109,7 +109,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "and": MessageLookupByLibrary.simpleMessage("和"),
         "anniversary": MessageLookupByLibrary.simpleMessage("纪念"),
         "appDownload": MessageLookupByLibrary.simpleMessage("APP下载"),
-        "appName": MessageLookupByLibrary.simpleMessage("应用名称2"),
+        "appName": MessageLookupByLibrary.simpleMessage("应用名称"),
         "appearance": MessageLookupByLibrary.simpleMessage("外观"),
         "applePay": MessageLookupByLibrary.simpleMessage("苹果支付"),
         "avatar": MessageLookupByLibrary.simpleMessage("头像"),

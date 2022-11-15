@@ -630,10 +630,10 @@ class S {
     );
   }
 
-  /// `(-)On sale`
+  /// `On sale`
   String get currentSellingNum {
     return Intl.message(
-      '(-)On sale',
+      'On sale',
       name: 'currentSellingNum',
       desc: '',
       args: [],
@@ -840,10 +840,10 @@ class S {
     );
   }
 
-  /// `Appearane`
+  /// `Exterior`
   String get appearance {
     return Intl.message(
-      'Appearane',
+      'Exterior',
       name: 'appearance',
       desc: '',
       args: [],
@@ -880,10 +880,10 @@ class S {
     );
   }
 
-  /// `Stickers demage value`
+  /// `Stickers Wear value`
   String get stickersAbrasion {
     return Intl.message(
-      'Stickers demage value',
+      'Stickers Wear value',
       name: 'stickersAbrasion',
       desc: '',
       args: [],
@@ -1970,10 +1970,10 @@ class S {
     );
   }
 
-  /// `Confirm temination`
+  /// `Confirm Termination`
   String get confirmTermination {
     return Intl.message(
-      'Confirm temination',
+      'Confirm Termination',
       name: 'confirmTermination',
       desc: '',
       args: [],
@@ -2720,10 +2720,10 @@ class S {
     );
   }
 
-  /// `Demage value:{code}`
+  /// `Wear value: {code}`
   String webAbrasion(Object code) {
     return Intl.message(
-      'Demage value:$code',
+      'Wear value: $code',
       name: 'webAbrasion',
       desc: '',
       args: [code],
@@ -2940,10 +2940,10 @@ class S {
     );
   }
 
-  /// `This item is not tradable`
+  /// `This item cannot be traded`
   String get goodsUnavailable {
     return Intl.message(
-      'This item is not tradable',
+      'This item cannot be traded',
       name: 'goodsUnavailable',
       desc: '',
       args: [],
@@ -3290,10 +3290,10 @@ class S {
     );
   }
 
-  /// `Steam cannot trade/ untokenized, cannot open shop`
+  /// `Steam cannot trade/no token is bound, unable to open the shop`
   String get steamUnableToTradeShowMsg {
     return Intl.message(
-      'Steam cannot trade/ untokenized, cannot open shop',
+      'Steam cannot trade/no token is bound, unable to open the shop',
       name: 'steamUnableToTradeShowMsg',
       desc: '',
       args: [],
@@ -3540,10 +3540,10 @@ class S {
     );
   }
 
-  /// `This item is no longer tradable`
+  /// `This item can no longer be traded`
   String get goodsUnableToTrade {
     return Intl.message(
-      'This item is no longer tradable',
+      'This item can no longer be traded',
       name: 'goodsUnableToTrade',
       desc: '',
       args: [],
@@ -3720,10 +3720,10 @@ class S {
     );
   }
 
-  /// `purchase order is exsting`
+  /// `item is being purchased`
   String get accessoryWanting {
     return Intl.message(
-      'purchase order is exsting',
+      'item is being purchased',
       name: 'accessoryWanting',
       desc: '',
       args: [],
@@ -3820,10 +3820,10 @@ class S {
     );
   }
 
-  /// `The store is offline, and the items will not be displayed. Do you want to continueon sale?`
+  /// `The store is offline, and the items will not be displayed. Do you want to continue?`
   String get shopOfflineAreYouSureSell {
     return Intl.message(
-      'The store is offline, and the items will not be displayed. Do you want to continueon sale?',
+      'The store is offline, and the items will not be displayed. Do you want to continue?',
       name: 'shopOfflineAreYouSureSell',
       desc: '',
       args: [],
@@ -3920,10 +3920,10 @@ class S {
     );
   }
 
-  /// `Make the steam ventory visible`
+  /// `Make the steam inventory visible`
   String get makeSteamInventoryVisible {
     return Intl.message(
-      'Make the steam ventory visible',
+      'Make the steam inventory visible',
       name: 'makeSteamInventoryVisible',
       desc: '',
       args: [],
@@ -5360,10 +5360,10 @@ class S {
     );
   }
 
-  /// `Copyed`
+  /// `Copied`
   String get webCopySuccess {
     return Intl.message(
-      'Copyed',
+      'Copied',
       name: 'webCopySuccess',
       desc: '',
       args: [],
@@ -5470,10 +5470,10 @@ class S {
     );
   }
 
-  /// `CSGO skin loterry`
+  /// `CSGO skin free lottery`
   String get webActivityFreeLottery {
     return Intl.message(
-      'CSGO skin loterry',
+      'CSGO skin free lottery',
       name: 'webActivityFreeLottery',
       desc: '',
       args: [],
@@ -5550,10 +5550,10 @@ class S {
     );
   }
 
-  /// `View diagram request has beensned, please wait patiently`
+  /// `View request has been initiated, please wait patiently`
   String get waitAMoment {
     return Intl.message(
-      'View diagram request has beensned, please wait patiently',
+      'View request has been initiated, please wait patiently',
       name: 'waitAMoment',
       desc: '',
       args: [],
@@ -5770,10 +5770,10 @@ class S {
     );
   }
 
-  /// `Damega value`
+  /// `Wear value`
   String get abrasion {
     return Intl.message(
-      'Damega value',
+      'Wear value',
       name: 'abrasion',
       desc: '',
       args: [],
@@ -5860,10 +5860,10 @@ class S {
     );
   }
 
-  /// `Unbookmark`
+  /// `Cancel collection successfully`
   String get webCancelCollection {
     return Intl.message(
-      'Unbookmark',
+      'Cancel collection successfully',
       name: 'webCancelCollection',
       desc: '',
       args: [],
@@ -6120,10 +6120,10 @@ class S {
     );
   }
 
-  /// `Data not exsit`
+  /// `Data does not exist`
   String get dataNotFound {
     return Intl.message(
-      'Data not exsit',
+      'Data does not exist',
       name: 'dataNotFound',
       desc: '',
       args: [],
@@ -6360,10 +6360,10 @@ class S {
     );
   }
 
-  /// `The balance is obtained by toping up, which can only be used for items purchase and cannot be withdrawn (the balance is preferred when purchase items)`
+  /// `The balance is obtained by recharging and can only be used for item purchase, not withdrawal (this balance is preferred for balance expenditure)`
   String get balanceNoWithdrawalDesc {
     return Intl.message(
-      'The balance is obtained by toping up, which can only be used for items purchase and cannot be withdrawn (the balance is preferred when purchase items)',
+      'The balance is obtained by recharging and can only be used for item purchase, not withdrawal (this balance is preferred for balance expenditure)',
       name: 'balanceNoWithdrawalDesc',
       desc: '',
       args: [],
@@ -7660,10 +7660,10 @@ class S {
     );
   }
 
-  /// `Reresh`
+  /// `Refresh`
   String get refresh {
     return Intl.message(
-      'Reresh',
+      'Refresh',
       name: 'refresh',
       desc: '',
       args: [],
