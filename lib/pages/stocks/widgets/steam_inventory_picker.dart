@@ -557,6 +557,11 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
           _navigateToConfirmPrice(context);
         }
       }
+
+      /// 绑定手机号流程完毕，可以继续上架
+      else if (anyChecker is PhoneBindingChecker && ret == true) {
+        _navigateToConfirmPrice(context);
+      }
       return;
     }
     _navigateToConfirmPrice(context);
