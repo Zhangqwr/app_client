@@ -114,8 +114,7 @@ class _TransactionHistoryState extends State<TransactionHistory> {
               context: context,
               appAsset: null,
               hashName: null,
-              steamAppAsset: appAsset,
-              fromMarket: true);
+              steamAppAsset: appAsset);
         } else {
           Log.d('成交记录数据无效');
         }

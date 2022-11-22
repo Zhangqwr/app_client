@@ -238,7 +238,6 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
               onTap: () {
                 turnToSecondaryDetails(
                     context: context,
-                    fromMarket: true,
                     appAsset: null,
                     hashName: null,
                     steamAppAsset: data.assetsId);
