@@ -357,15 +357,12 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
                       onModelReady: (ChangeNotifier model) {},
                       builder: (BuildContext context,
                           SteamInventoryPickerModel value, Widget? child) {
-                        if (_pocket.isNotEmpty) {
-                          return SafeAreaBar(children: [
-                            _buildPickSummary(context),
-                            const Divider(
-                              height: 1,
-                            ),
-                          ]);
-                        }
-                        return Container();
+                        return SafeAreaBar(children: [
+                          _buildPickSummary(context),
+                          const Divider(
+                            height: 1,
+                          ),
+                        ]);
                       },
                     ),
                 ],
@@ -504,9 +501,13 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
       onCancel: () {
         // 打点点击取消
         EventTrackerInventory.clickInventoryCancelSelectBtn();
+        if (_pocket.isEmpty) {
+          return;
+        }
         setState(() {
           _pocket.removeAll();
         });
+        toastInfo(S.current.selectionCleaned);
         _notifyChanged();
       },
       onOnline: () {

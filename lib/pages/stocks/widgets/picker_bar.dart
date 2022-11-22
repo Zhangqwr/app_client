@@ -107,7 +107,7 @@ class PickerBar extends StatelessWidget {
               height: 37,
               alignment: Alignment.center,
               padding: AppButton.defaultHorizontal,
-              text: S.current.commonBtnTitleCancel,
+              text: S.current.reset,
               onPressed: () {
                 onCancel?.call();
               },
