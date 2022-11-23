@@ -345,20 +345,16 @@ class _ShoppingMallState extends State<ShoppingMall>
               height: _menuBarHeight,
               width: double.infinity,
               color: Colors.transparent,
-              child: Stack(
+              child: Row(
                 children: [
-                  _initTabItem(),
-                  Positioned(
-                    right: 0,
-                    top: 0,
-                    bottom: 0,
-                    child: EntranceCommonFilter(
-                      onTap: () {
-                        showMarketFilterView(filterModel: _filterModel);
-                      },
-                      rightSize: Dimens.screenPadding,
-                    ),
-                  ),
+                  Expanded(child: _initTabItem()),
+                  EntranceCommonFilter(
+                    onTap: () {
+                      showMarketFilterView(filterModel: _filterModel);
+                    },
+                    leftSize: 5,
+                    rightSize: Dimens.screenPadding,
+                  )
                 ],
               ),
             ),
@@ -374,27 +370,26 @@ class _ShoppingMallState extends State<ShoppingMall>
   /// 初始化每一个tabBar的每一个item ,主要用于[_initTabBar]
   Widget _initTabItem() {
     return Container(
-        margin: const EdgeInsets.only(right: 50),
         child: CustomTabBar(
-          controller: _tabController,
-          onTap: (tab) {
-            final item = _listSortData[tab];
-            setState(() {
-              _currentSelectedFilterMenu = item;
-              if (_currentSelectedFilterMenu != null) {
-                if (_currentSelectedFilterMenu!.key == MarketHomeWantMenu) {
-                  // 这个列表传了也没有，只是起到触发刷新的功能
-                  _wantListModel.setFilterParameterWithOrderBy(item.key);
-                } else {
-                  _listModel.setFilterParameterWithOrderBy(item.key);
-                }
-              }
-            });
-            EventTrackerMarket.clickMallTabChange(item.key);
-          },
-          isScrollable: true,
-          tabs: _listSortData.map((e) => Tab(text: e.title)).toList(),
-        ));
+      controller: _tabController,
+      onTap: (tab) {
+        final item = _listSortData[tab];
+        setState(() {
+          _currentSelectedFilterMenu = item;
+          if (_currentSelectedFilterMenu != null) {
+            if (_currentSelectedFilterMenu!.key == MarketHomeWantMenu) {
+              // 这个列表传了也没有，只是起到触发刷新的功能
+              _wantListModel.setFilterParameterWithOrderBy(item.key);
+            } else {
+              _listModel.setFilterParameterWithOrderBy(item.key);
+            }
+          }
+        });
+        EventTrackerMarket.clickMallTabChange(item.key);
+      },
+      isScrollable: true,
+      tabs: _listSortData.map((e) => Tab(text: e.title)).toList(),
+    ));
   }
 
   /// 创建主体列表
