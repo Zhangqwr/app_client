@@ -96,6 +96,9 @@ class MarketFilterModel with ChangeNotifier {
   // 用于统计最终结果的所包含的武器类型
   Set<String> hadSelectedWeaponType = new Set();
 
+  /// 款式筛选项，用于在售列表等固定筛选项数据同步使用
+  GoodsFilterSectionClassItem? itemFilterPhase;
+
   /*
    初始化之后，必须手动调用初始化数据方法（异步方法）
    */
@@ -377,6 +380,35 @@ class MarketFilterModel with ChangeNotifier {
     notifyListeners();
   }
 
+  /// 通过固定筛选项同步款式信息
+  void updatePhaseValueByFixedFilter(String value) {
+    final list = itemFilterPhase?.list ?? [];
+    GoodsFilterSectionItem? modelSelected;
+    GoodsFilterSectionItem? modelSelectTarget;
+    list.forEach((element) {
+      if (element.selected == true) {
+        modelSelected = element;
+      }
+      if (element.value == value) {
+        modelSelectTarget = element;
+      }
+    });
+
+    // 目标值有效
+    if (modelSelectTarget != null) {
+      // 选中的这个当前状态为未选中
+      if (modelSelectTarget?.selected != true) {
+        // 模拟点击，触发选中
+        changeItemSelected(modelSelectTarget!);
+      }
+    }
+    // 目标值无效（表示全部，需要清理当前已选中的）
+    else if (modelSelected != null) {
+      // 模拟点击，触发取消选中
+      changeItemSelected(modelSelected!);
+    }
+  }
+
   /// 清理磨损区间信息
   void clearExteriorValue() {
     minExteriorValueEditingController.text = '';
@@ -633,6 +665,9 @@ class MarketFilterModel with ChangeNotifier {
                       GoodsFilterSectionClassItem(
                           itemSectionClassItem.name ?? '',
                           itemSectionClassItem.value ?? '');
+                  if (key == keyFilterPhase) {
+                    itemFilterPhase = itemVertical;
+                  }
                   itemVertical.selected = defaultUnfold;
                   List<GoodsFilterSectionItem> itemVerticalList = [];
 
