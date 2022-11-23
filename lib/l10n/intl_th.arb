@@ -829,5 +829,6 @@
   "merge":"合并th",
   "split":"展开th",
   "mineMenuItemTitleMerchantSet":"商家中心",
-  "screenBtn":"筛选"
+  "screenBtn":"筛选",
+  "maximumDiscount":"优惠最大"
 }

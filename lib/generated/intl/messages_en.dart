@@ -612,6 +612,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "maxWantPrice": MessageLookupByLibrary.simpleMessage(
             "The max purchase order price"),
         "maxWithdraw": MessageLookupByLibrary.simpleMessage("Maximum withdraw"),
+        "maximumDiscount": MessageLookupByLibrary.simpleMessage("优惠最大"),
         "merge": MessageLookupByLibrary.simpleMessage("合并en"),
         "message": MessageLookupByLibrary.simpleMessage("Message"),
         "minPrice": MessageLookupByLibrary.simpleMessage("The min price"),

@@ -8359,6 +8359,16 @@ class S {
       args: [],
     );
   }
+
+  /// `优惠最大`
+  String get maximumDiscount {
+    return Intl.message(
+      '优惠最大',
+      name: 'maximumDiscount',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
