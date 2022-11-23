@@ -6,6 +6,7 @@ import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/models/model_extension/extension_order.dart';
 import 'package:cs2go_app/pages/level_details/accessory_detail_page.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
@@ -105,6 +106,9 @@ class _TransactionHistoryState extends State<TransactionHistory> {
   }
 
   Widget buildNode(BuildContext context, Order item) {
+    final phaseValue = item.itemPhaseName;
+    final showPhaseColor =
+        item.itemPhaseColor ?? AppColors.defaultAccessoryAbrasionPhaseColor;
     return InkWell(
       onTap: () {
         final appAsset = item.itemSnap?.appAsset;
@@ -138,12 +142,48 @@ class _TransactionHistoryState extends State<TransactionHistory> {
             ),
             Gaps.hGap8,
             // 价格
+            // Expanded(
+            //     child: Text(
+            //   item.openPrice.toStringAsFixed(2).insertSymbolAtStart(currency: item.openCurrency),
+            //   style: TextStyle(
+            //     color: AppColors.primaryYellow,
+            //     fontSize: 26.customFit,
+            //   ),
+            // )),
             Expanded(
-                child: Text(
-              item.openPrice.toStringAsFixed(2).insertSymbolAtStart(currency: item.openCurrency),
-              style: TextStyle(
-                color: AppColors.primaryYellow,
-                fontSize: 26.customFit,
+                child: Container(
+              constraints: BoxConstraints(
+                  minHeight: AccessoryImageDimens.hW152.customFit),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    item.openPrice
+                        .toStringAsFixed(2)
+                        .insertSymbolAtStart(currency: item.openCurrency),
+                    style: TextStyle(
+                      color: AppColors.primaryYellow,
+                      fontSize: 26.customFit,
+                    ),
+                  ),
+                  // 款式
+                  if (phaseValue != null && phaseValue!.isNotEmpty)
+                    Container(
+                      padding: EdgeInsets.symmetric(vertical: 1, horizontal: 3),
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                            color: AppColors.fromHex(showPhaseColor), width: 1),
+                        borderRadius: BorderRadius.circular(2),
+                      ),
+                      child: Text(
+                        phaseValue ?? '',
+                        style: TextStyle(
+                            fontSize: 9,
+                            color: AppColors.fromHex(showPhaseColor)),
+                      ),
+                    )
+                ],
               ),
             )),
             Column(
