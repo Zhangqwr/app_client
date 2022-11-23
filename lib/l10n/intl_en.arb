@@ -819,5 +819,15 @@
   "sellerCancelOrder":"Seller cancels order",
   "cancellingByBuyer":"Buyer has applied for cancellation",
   "cancellingBySeller":"The seller has applied for cancellation",
-  "cancelOrderDidSummitTips":"We will help you apply for cancellation of the order. If the order is successfully cancelled, it will be closed and refunded to the balance. Please be patient"
+  "cancelOrderDidSummitTips":"We will help you apply for cancellation of the order. If the order is successfully cancelled, it will be closed and refunded to the balance. Please be patient",
+  "checkNothing":"No results",
+  "selectionCleaned":"The selected items have been cleared",
+  "reset":"Reset",
+  "sellEarningsTips":"共 {count} 件，预收益 {amount}en",
+  "setPrice":"设置价格en",
+  "confirmSell":"确认上架en",
+  "merge":"合并en",
+  "split":"展开en",
+  "mineMenuItemTitleMerchantSet":"商家中心",
+  "screenBtn":"筛选"
 }

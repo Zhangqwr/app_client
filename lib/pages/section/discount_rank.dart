@@ -1,14 +1,15 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/mixins/user_observer_mixin.dart';
 import 'package:cs2go_app/models/error_custom_init.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/login/model/login_data.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_sort.dart';
 import 'package:cs2go_app/pages/market/widgets/common_filter_mixin.dart';
+import 'package:cs2go_app/pages/market/widgets/entrance_common_filter.dart';
 import 'package:cs2go_app/pages/section/widgets/discount_filter_list_view.dart';
 import 'package:cs2go_app/pages/section/widgets/section_header.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
@@ -21,7 +22,6 @@ import 'package:cs2go_app/utils/string_util.dart';
 import 'package:cs2go_app/utils/todo_list/system_message_manager.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
-import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/custom_preferred_size.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:flutter/material.dart';
@@ -230,24 +230,11 @@ class _DiscountRankState extends State<DiscountRank>
                     right: 0,
                     top: 0,
                     bottom: 0,
-                    width: 60,
-                    child: CustomGestureDetector(
+                    child: EntranceCommonFilter(
                       onTap: () {
                         showMarketFilterView(filterModel: _filterModel);
                       },
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          IconFont(
-                            IconNames.icon_screen,
-                            size: 12,
-                            color: '#666666',
-                          ),
-                          const SizedBox(
-                            width: 16,
-                          ),
-                        ],
-                      ),
+                      rightSize: Dimens.screenPadding,
                     ),
                   ),
                 ],

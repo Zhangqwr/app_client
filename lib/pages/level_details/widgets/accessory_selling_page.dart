@@ -10,7 +10,6 @@ import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/mixins/buy_transaction_observer_mixin.dart';
 import 'package:cs2go_app/mixins/selling_price_observer_mixin.dart';
 import 'package:cs2go_app/mixins/user_observer_mixin.dart';
@@ -24,6 +23,7 @@ import 'package:cs2go_app/pages/login/model/login_data.dart';
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/pages/market/model/filter_selected_item_data.dart';
 import 'package:cs2go_app/pages/market/widgets/common_filter_mixin.dart';
+import 'package:cs2go_app/pages/market/widgets/entrance_common_filter.dart';
 import 'package:cs2go_app/pages/order/mixin/buy_mixin.dart';
 import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/provider/guide_function_tools.dart';
@@ -35,7 +35,6 @@ import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_context.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
-import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -530,26 +529,11 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
 
                 /// 筛选器入口Icon
                 if (widget.needFilter && model.emptyData == false)
-                  CustomGestureDetector(
+                  EntranceCommonFilter(
                     onTap: () {
                       showMarketFilterView(filterModel: _filterModel);
                     },
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        const SizedBox(
-                          width: Dimens.screenPadding,
-                        ),
-                        IconFont(
-                          IconNames.icon_screen,
-                          size: 11,
-                          color: '#8C9195',
-                        ),
-                        const SizedBox(
-                          width: Dimens.screenPadding,
-                        ),
-                      ],
-                    ),
+                    rightSize: Dimens.screenPadding,
                   ),
               ],
             ),

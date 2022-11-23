@@ -8259,6 +8259,106 @@ class S {
       args: [],
     );
   }
+
+  /// `No results`
+  String get checkNothing {
+    return Intl.message(
+      'No results',
+      name: 'checkNothing',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The selected items have been cleared`
+  String get selectionCleaned {
+    return Intl.message(
+      'The selected items have been cleared',
+      name: 'selectionCleaned',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reset`
+  String get reset {
+    return Intl.message(
+      'Reset',
+      name: 'reset',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `共 {count} 件，预收益 {amount}en`
+  String sellEarningsTips(Object count, Object amount) {
+    return Intl.message(
+      '共 $count 件，预收益 ${amount}en',
+      name: 'sellEarningsTips',
+      desc: '',
+      args: [count, amount],
+    );
+  }
+
+  /// `设置价格en`
+  String get setPrice {
+    return Intl.message(
+      '设置价格en',
+      name: 'setPrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `确认上架en`
+  String get confirmSell {
+    return Intl.message(
+      '确认上架en',
+      name: 'confirmSell',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `合并en`
+  String get merge {
+    return Intl.message(
+      '合并en',
+      name: 'merge',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `展开en`
+  String get split {
+    return Intl.message(
+      '展开en',
+      name: 'split',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `商家中心`
+  String get mineMenuItemTitleMerchantSet {
+    return Intl.message(
+      '商家中心',
+      name: 'mineMenuItemTitleMerchantSet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `筛选`
+  String get screenBtn {
+    return Intl.message(
+      '筛选',
+      name: 'screenBtn',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
