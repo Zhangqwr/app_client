@@ -1,4 +1,5 @@
 import 'dart:ui';
+
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/extensions/asset_gen_image.dart';
@@ -7,8 +8,8 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/routes/routes_wallet.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
@@ -155,7 +156,7 @@ class _MerchantPageState extends State<MerchantPage>
             color: Colors.transparent,
             child: InkWell(
               onTap: () {
-                NavigatorUtils.pushNamed(context, RouteName.myWallet);
+                NavigatorUtils.pushNamed(context, WalletRouteNames.myWallet);
               },
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -255,7 +256,7 @@ class _MerchantPageState extends State<MerchantPage>
                 color: Colors.transparent,
                 child: InkWell(
                   onTap: () {
-                    NavigatorUtils.pushNamed(context, RouteName.flowLog);
+                    NavigatorUtils.pushNamed(context, WalletRouteNames.flowLog);
                   },
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,

@@ -13,9 +13,11 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/myself/collection_page.dart';
 import 'package:cs2go_app/pages/want/want_tabs.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/routes/routers_login.dart';
 import 'package:cs2go_app/routes/routes_order.dart';
+import 'package:cs2go_app/routes/routes_setting.dart';
+import 'package:cs2go_app/routes/routes_wallet.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
@@ -236,7 +238,8 @@ class _MyselfState extends State<Myself> {
                             vertical: 5, horizontal: 10),
                         onPressed: () {
                           //去登录
-                          NavigatorUtils.pushNamed(context, RouteName.login);
+                          NavigatorUtils.pushNamed(
+                              context, LoginRouteNames.login);
                         },
                       )
                     ],
@@ -258,7 +261,8 @@ class _MyselfState extends State<Myself> {
                   Gaps.vGap5,
                   CustomGestureDetector(
                     onTap: () {
-                      NavigatorUtils.pushNamed(context, RouteName.myWallet)
+                      NavigatorUtils.pushNamed(
+                              context, WalletRouteNames.myWallet)
                           .then((value) {
                         defaultUserModel.refreshUserInfo();
                         setState(() {
@@ -303,7 +307,7 @@ class _MyselfState extends State<Myself> {
           ),
           GestureDetector(
             onTap: () {
-              NavigatorUtils.pushNamed(context, RouteName.mySetting);
+              NavigatorUtils.pushNamed(context, SettingRouteNames.mySetting);
             },
             child: Container(
               decoration: BoxDecoration(

@@ -21,8 +21,8 @@ import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/system_message_model.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/routes/routers_login.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/reconnective_mixin.dart';
@@ -368,7 +368,8 @@ class _HomePageState extends State<HomePage>
                     onPressed: () {
                       // 没有登录触发登录
                       if (!UserModel.isLogin()) {
-                        NavigatorUtils.pushNamed(context, RouteName.login);
+                        NavigatorUtils.pushNamed(
+                            context, LoginRouteNames.login);
                       }
                     },
                   )

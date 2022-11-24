@@ -3,9 +3,9 @@ import 'dart:async';
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/routes/routes_order.dart';
+import 'package:cs2go_app/routes/routes_setting.dart';
 import 'package:cs2go_app/utils/app_update.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
@@ -465,7 +465,7 @@ class TodoListManager {
           title: S.current.goToSet,
           onTap: () {
             AppDialog.dismiss(context, DialogPopValueOk());
-            final targetRouteName = RouteName.steamSetting;
+            final targetRouteName = SettingRouteNames.steamSetting;
             if (context.router.current.path != targetRouteName) {
               context.router.pushNamed(targetRouteName).then((value) {
                 Log.d("结束此次处理流程");

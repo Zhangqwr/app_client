@@ -15,8 +15,8 @@ import 'package:cs2go_app/pages/browser/invisible_paysolution_webview_page.dart'
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/wallet/withdraw_form.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/routes/routes_wallet.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/payment_channel.dart';
 import 'package:cs2go_app/utils/payment_utils.dart';
@@ -142,7 +142,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           widget.buildAppbarTextAction(
             title: S.of(context).walletOrderDetail,
             action: () {
-              NavigatorUtils.pushNamed(context, RouteName.flowLog);
+              NavigatorUtils.pushNamed(context, WalletRouteNames.flowLog);
             },
           )
         ],
@@ -549,7 +549,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             foregroundColor: MaterialStateProperty.all(Colors.black),
           ),
           onPressed: () {
-            NavigatorUtils.pushNamed(context, RouteName.chargeLog);
+            NavigatorUtils.pushNamed(context, WalletRouteNames.chargeLog);
           },
           child: Text(S.of(context).walletOrderLookRechargeList),
         ),
@@ -602,7 +602,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             foregroundColor: MaterialStateProperty.all(Colors.black),
           ),
           onPressed: () {
-            NavigatorUtils.pushNamed(context, RouteName.withdrawLog);
+            NavigatorUtils.pushNamed(context, WalletRouteNames.withdrawLog);
           },
           child: Text(
             S.current.showWithdrawLog,
