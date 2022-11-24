@@ -478,21 +478,15 @@ class _MyselfState extends State<Myself> {
           icon: model.stateOfTheStoreIcon,
           specialMeta: MenuSpecialMeta.shopSet,
         ),
-        // MenuMeta(
-        //   name: S.of(context).mineMenuItemTitleSteamSet,
-        //   icon: Assets.images.my.iconMenuSteamSet,
-        //   command: (BuildContext context) {
-        //     NavigatorUtils.pushNamed(context, RouteName.steamSetting);
-        //   },
-        // ),
-        // MenuMeta(
-        //   name: S.of(context).mineMenuItemTitleShopSet,
-        //   icon: Assets.images.my.iconMenuShopSet,
-        //   command: (BuildContext context) {
-        //     NavigatorUtils.push(
-        //         context, ShopSettingPageRoute(fromPage: PageNameEnum.mySelf));
-        //   },
-        // ),
+        // 商家中心
+        MenuMeta(
+          name: S.of(context).mineMenuItemTitleMerchantSet,
+          icon: Assets.images.my.iconMenuMerchan,
+          command: (BuildContext context) {
+            NavigatorUtils.push(
+                context, MerchantPageRoute());
+          },
+        ),
         // 帮助中心
         MenuMeta(
           name: S.of(context).mineMenuItemTitleHelpCenter,
@@ -501,6 +495,8 @@ class _MyselfState extends State<Myself> {
             NavigatorUtils.turnToHelpCenter(context);
           },
         ),
+      ]),
+      MenuGroup(name: "", columnNumber: 4, items: [
         // 在线客服
         MenuMeta(
           name: S.of(context).onlineCustomerService,

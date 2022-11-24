@@ -819,5 +819,14 @@
   "sellerCancelOrder":"ผู้ขายยกเลิกออเดอร์",
   "cancellingByBuyer":"ผู้ซื้อได้ร้องขอยกเลิกคำสั่งซื้อ",
   "cancellingBySeller":"ผู้ขายได้ร้องขอยกออเดอร์",
-  "cancelOrderDidSummitTips":"เราจะช่วยคุณยกเลิกรายการ หากยกเลิกได้สำเร็จเราจะปิดการสั่งซื้อและคืนเงินไปที่ยอดคงเหลือโปรดอดทนรอสักครู่"
+  "cancelOrderDidSummitTips":"เราจะช่วยคุณยกเลิกรายการ หากยกเลิกได้สำเร็จเราจะปิดการสั่งซื้อและคืนเงินไปที่ยอดคงเหลือโปรดอดทนรอสักครู่",
+  "checkNothing":"ไม่มีผลลัพธ์การสืบค้น",
+  "selectionCleaned":"ได้ลบรายการที่เลือกไปแล้ว",
+  "reset":"ตั้งค่าใหม่",
+  "sellEarningsTips":"共 {count} 件，预收益 {amount}th",
+  "setPrice":"设置价格th",
+  "confirmSell":"确认上架th",
+  "merge":"合并th",
+  "split":"展开th",
+  "mineMenuItemTitleMerchantSet":"商家中心"
 }

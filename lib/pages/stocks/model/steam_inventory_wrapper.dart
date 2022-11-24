@@ -1,6 +1,7 @@
 import 'package:cs2go_app/pages/stocks/widgets/modify_price_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
+import 'package:cs2go_app/utils/quality_acronym.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
 import 'package:flutter/material.dart';
@@ -15,8 +16,9 @@ class SteamInventoryForCover implements AccessoryCoverData {
   @override
   String? get rarityColorStr => base.rarityColor;
 
+  /// 磨损文字
   @override
-  String? get abrasionText => base.exterior;
+  String? get abrasionText => base.exteriorShort;
 
   /// 磨损颜色
   @override
@@ -26,9 +28,9 @@ class SteamInventoryForCover implements AccessoryCoverData {
   @override
   String get cover => SteamUtils.buildImage(withToken: base.imgUrl ?? '');
 
+  /// 类别文字
   @override
-  String? get qualityStr => base.quality;
-
+  String? get qualityStr => showQialityAcronym(base.quality);
   /// 类别颜色
   @override
   String? get qualityColor => base.qualityColor;

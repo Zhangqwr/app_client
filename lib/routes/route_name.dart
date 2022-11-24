@@ -99,6 +99,9 @@ class RouteName {
   /// 我的关注页面
   static const String collectionPage = '/my/follow';
 
+  /// 我的商家中心页面
+  static const String merchantPage = '/my/merchant';
+
   /// 等待付款
   static const String myBuyPay = '/my/buy/pay';
 
