@@ -92,4 +92,10 @@ class SellingInventory implements SteamStockData, ModifyPriceStockDate {
 
   @override
   String? get phaseColor => base.phaseColor;
+
+  @override
+  String? get marketHashName => base.marketHashName;
+
+  @override
+  List<ModifyPriceStockDate>? children;
 }

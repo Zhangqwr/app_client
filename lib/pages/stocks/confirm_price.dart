@@ -3,6 +3,7 @@ import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/business_type.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/dialogs/inventory_online_confirm_dialog.dart';
 import 'package:cs2go_app/dialogs/inventory_online_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/inventory_online_success_dialog.dart';
@@ -13,10 +14,14 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/stocks/model/key_value_pocket.dart';
 import 'package:cs2go_app/pages/stocks/widgets/count_value.dart';
+import 'package:cs2go_app/pages/stocks/widgets/merge_button.dart';
 import 'package:cs2go_app/pages/stocks/widgets/modify_price_stock.dart';
+import 'package:cs2go_app/pages/stocks/widgets/modify_price_strategy.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
+import 'package:cs2go_app/pages/stocks/widgets/sell_earning_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/routes/route_name.dart';
+import 'package:cs2go_app/utils/calculator.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/button/button.dart';
@@ -31,7 +36,7 @@ import 'package:rxdart/rxdart.dart';
 typedef ConfirmPricePageSuccessCallback = void Function();
 
 // 饰品上架页面
-class ConfirmPricePage extends StatelessWidget
+class ConfirmPricePage extends StatefulWidget
     with AppbarBuilder, StocksBuilder {
   final List<ModifyPriceStockDate> items;
   final ConfirmPricePageSuccessCallback? onSuccess;
@@ -39,14 +44,20 @@ class ConfirmPricePage extends StatelessWidget
   ConfirmPricePage({Key? key, required this.items, this.onSuccess})
       : super(key: key);
 
+  @override
+  State<ConfirmPricePage> createState() => _ConfirmPricePageState();
+}
+
+class _ConfirmPricePageState extends State<ConfirmPricePage> {
   final _confirmActionContent =
       BehaviorSubject<Widget>.seeded(AppDialogAction.buildConfirmWidget());
+
   final _dialogActionEnabled = BehaviorSubject<bool>.seeded(true);
 
   /// 盛放所有物品上输入框的TextEditingController
   late final _controllerPocket =
       KeyValuePocket<num, TextEditingController>(builder: (key) {
-    final data = items[key.toInt()];
+    final data = widget.items[key.toInt()];
     final ret = TextEditingController()
       ..text = (data.offer != null ? data.offer.toString() : '');
     ret.addListener(() {
@@ -57,7 +68,7 @@ class ConfirmPricePage extends StatelessWidget
 
   /// 盛放所有物品上输入框的FocusNode
   late final _focusNodesPocket = KeyValuePocket<num, FocusNode>(builder: (key) {
-    final data = items[key.toInt()];
+    final data = _items[key.toInt()];
     final focusNode = FocusNode();
     focusNode.addListener(() {
       // 打点：定价页点击价格输入框，获取焦点时
@@ -71,7 +82,16 @@ class ConfirmPricePage extends StatelessWidget
   /// 价值统计
   late final BehaviorSubject<CountValueData> _statistics =
       BehaviorSubject<CountValueData>.seeded(
-          CountValueData(count: items.length, value: 0));
+          CountValueData(count: _items.length, value: 0));
+
+  /// 是否处于合并状态
+  var _merged = false;
+  final List<ModifyPriceStockDate> _items = [];
+  List<ModifyPriceStockDate>? _grouped;
+
+  /// 记录定价策略的组件
+  GlobalKey _priceStrategyKey = GlobalKey();
+  var _priceStrategyShow = false;
 
   _onTextEditingControllerChanged(TextEditingController controller,
       {required ModifyPriceStockDate forItem}) {
@@ -85,13 +105,55 @@ class ConfirmPricePage extends StatelessWidget
   }
 
   _updateStatistics() {
-    double total = 0;
-    _controllerPocket.perform(task: (key, value) {
-      total += value.text.isEmpty
-          ? 0
-          : double.parse(value.text.trimCurrencySymbol());
-    });
-    _statistics.value = _statistics.value.copyWith(value: total);
+    final values = _controllerPocket
+        .getValues()
+        .map((e) =>
+            e.text.isEmpty ? 0.0 : double.parse(e.text.trimCurrencySymbol()))
+        .toList();
+    _statistics.value = _statistics.value
+        .copyWith(value: Calculator.calcSellEarnings(values).doubleValue);
+  }
+
+  _onMergeChanged() {
+    _items.clear();
+    if (!_merged) {
+      widget.items.forEach((element) {
+        element.children = null;
+      });
+      _items.addAll(widget.items);
+    } else {
+      _group();
+      _items.addAll(_grouped ?? []);
+    }
+  }
+
+  _group() {
+    _grouped = widget.items.fold<List<ModifyPriceStockDate>>(
+      [],
+      (previousValue, element) {
+        if (element.phaseName != null && element.phaseName!.isNotEmpty) {
+          previousValue.add(element);
+        } else {
+          try {
+            final parent = previousValue
+                .firstWhere((e) => e.marketHashName == element.marketHashName);
+            if (parent.children == null) {
+              parent.children = [];
+            }
+            parent.children?.add(element);
+          } catch (_) {
+            previousValue.add(element);
+          }
+        }
+        return previousValue;
+      },
+    );
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _onMergeChanged();
   }
 
   @override
@@ -101,23 +163,23 @@ class ConfirmPricePage extends StatelessWidget
           appBar: AppBar(
             centerTitle: true,
             leading: const CustomBackButton(),
-            title: buildAppbarTitle(S.current.goodsToTheShelves),
+            title: widget.buildAppbarTitle(S.current.goodsToTheShelves),
             actions: [
-              buildAppbarTextAction(
+              widget.buildAppbarTextAction(
                   title: S.current.oneKeyFixPrice,
                   action: () {
                     // 打点：一键定价
                     EventTrackerInventory.clickArriveOneKeySetPriceBtn(
-                        items.length);
+                        widget.items.length);
 
                     /// 获取一遍，避免没有展示的条目没有创建TextEditingController
                     _controllerPocket.getValues(
-                      byKeys:
-                          List<num>.generate(items.length, (index) => index),
+                      byKeys: List<num>.generate(
+                          widget.items.length, (index) => index),
                     );
                     _controllerPocket.perform(
                       task: (key, value) {
-                        final item = items[key.toInt()];
+                        final item = widget.items[key.toInt()];
                         value.text =
                             item.price.toStringAsFixed(2).insertSymbolAtStart();
                         item.offer = item.price;
@@ -126,64 +188,116 @@ class ConfirmPricePage extends StatelessWidget
                   }),
             ],
           ),
-          body: Column(
+          body: Stack(
             children: [
-              Flexible(
-                child: ListView.separated(
-                  itemBuilder: (BuildContext context, int index) {
-                    final data = items[index];
-                    return ModifyPriceStock(
-                      data: data,
-                      priceController: _controllerPocket.getValue(byKey: index),
-                      priceFocusNode: _focusNodesPocket.getValue(byKey: index),
-                    );
-                  },
-                  itemCount: items.length,
-                  separatorBuilder: (BuildContext context, int index) {
-                    return const Divider(
-                      height: 1,
-                    );
-                  },
-                ),
-              ),
-              // 底部工具栏
-              SafeAreaBar(
-                color: Colors.white,
+              Column(
                 children: [
-                  const Divider(
-                    height: 1,
+                  StreamBuilder<CountValueData>(
+                    stream: _statistics,
+                    builder: (BuildContext context,
+                        AsyncSnapshot<CountValueData> snapshot) {
+                      return SellEarningBar(
+                        number: snapshot.data?.count,
+                        amount: snapshot.data?.value,
+                      );
+                    },
                   ),
-                  Container(
-                    height: Dimens.toolbarHeight,
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: Dimens.gap15),
-                    child: Row(
-                      children: [
-                        CountValue(
-                          enableCount: false,
-                          data: _statistics,
-                        ),
-                        const Spacer(),
-                        // 上架按钮
-                        AppButton.positive(
-                          height: 37,
-                          padding: AppButton.defaultHorizontal,
-                          alignment: Alignment.center,
-                          text: S.current.toTheShelves + "(${items.length})",
-                          onPressed: () {
-                            _onInventoryOnlineClick(context);
-                          },
-                        ),
-                      ],
+                  Flexible(
+                    child: ListView.separated(
+                      itemBuilder: (BuildContext context, int index) {
+                        final data = _items[index];
+                        return ModifyPriceStock(
+                          data: data,
+                          priceController:
+                              _controllerPocket.getValue(byKey: index),
+                          priceFocusNode:
+                              _focusNodesPocket.getValue(byKey: index),
+                        );
+                      },
+                      itemCount: _items.length,
+                      separatorBuilder: (BuildContext context, int index) {
+                        return const Divider(
+                          height: 1,
+                        );
+                      },
                     ),
+                  ),
+                  // 底部工具栏
+                  SafeAreaBar(
+                    color: Colors.white,
+                    children: [
+                      const Divider(
+                        height: 1,
+                      ),
+                      Container(
+                        height: Dimens.toolbarHeight,
+                        child: Row(
+                          children: [
+                            SizedBox(
+                              height: double.infinity,
+                              width: 68,
+                              child: MergeButton(
+                                initMerged: _merged,
+                                onChange: (merged) {
+                                  _merged = merged;
+                                  setState(() {
+                                    _onMergeChanged();
+                                  });
+                                },
+                              ),
+                            ),
+                            Flexible(
+                              child: AppButton.negative(
+                                height: 37,
+                                padding: AppButton.defaultHorizontal,
+                                alignment: Alignment.center,
+                                text: S.current.setPrice,
+                                onPressed: () {
+                                  setState(() {
+                                    _priceStrategyShow = !_priceStrategyShow;
+                                  });
+                                },
+                              ),
+                            ),
+                            Gaps.hGap10,
+                            // 上架按钮
+                            Flexible(
+                              child: AppButton.positive(
+                                height: 37,
+                                padding: AppButton.defaultHorizontal,
+                                alignment: Alignment.center,
+                                text: S.current.confirmSell,
+                                onPressed: () {
+                                  _onInventoryOnlineClick(context);
+                                },
+                              ),
+                            ),
+                            Gaps.hGap15,
+                          ],
+                        ),
+                      )
+                    ],
                   )
                 ],
+              ),
+              Positioned(
+                bottom: _priceStrategyShow ? 0 : -1000,
+                left: 0,
+                right: 0,
+                child: ModifyPriceStrategy(
+                  key: _priceStrategyKey,
+                  onCancel: () {
+                    setState(() {
+                      _priceStrategyShow = !_priceStrategyShow;
+                    });
+                  },
+                ),
               )
             ],
           ),
         ),
         onWillPop: () async {
-          for (var element in items) {
+          for (var element in widget.items) {
             element
               ..offer = null
               ..comment = null;
@@ -201,7 +315,7 @@ class ConfirmPricePage extends StatelessWidget
     await context.hideKeyboard();
 
     /// 价格没有填写
-    if (items.any((element) => element.offer == null)) {
+    if (widget.items.any((element) => element.offer == null)) {
       toastInfo(S.current.pleaseConfirmAllPrice);
       return;
     }
@@ -226,7 +340,7 @@ class ConfirmPricePage extends StatelessWidget
   _presentConfirmDialog(BuildContext context) async {
     presentInventoryOnlineConfirmDialog(
       context,
-      items: items,
+      items: widget.items,
       cancelEnabled: _dialogActionEnabled,
       confirmContent: _confirmActionContent,
       onConfirm: () async {
@@ -238,7 +352,7 @@ class ConfirmPricePage extends StatelessWidget
           _confirmActionContent.add(AppDialogAction.buildLoadingWidget());
 
           /// 确认上架数据
-          final data = items.map(
+          final data = widget.items.map(
             (item) => AppAssetIn((m) {
               m
                 ..appAsset = item.appAsset
@@ -286,13 +400,13 @@ class ConfirmPricePage extends StatelessWidget
           // 打点：上报上架结果
           EventTrackerInventory.confirmPricePageArriveResult(successCount == 0
               ? '失败'
-              : (successCount == items.length ? '成功' : '部分成功'));
+              : (successCount == widget.items.length ? '成功' : '部分成功'));
           await presentInventoryOnlineSuccessDialog(
             context,
             successCount: successCount,
-            items: items,
+            items: widget.items,
           );
-          onSuccess?.call();
+          widget.onSuccess?.call();
           context.router.pop();
         } catch (e) {
           toastInfo(e.asErrorString());
