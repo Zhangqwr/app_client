@@ -828,5 +828,8 @@
   "confirmSell":"确认上架en",
   "merge":"合并en",
   "split":"展开en",
-  "mineMenuItemTitleMerchantSet":"商家中心"
+  "mineMenuItemTitleMerchantSet":"商家中心",
+  "screenBtn":"筛选",
+  "maximumDiscount":"优惠最大",
+  "cannotSellWhenShopOffline":"店铺已离线，无法上架新物品，请开启店铺状态后，再次上架。en"
 }

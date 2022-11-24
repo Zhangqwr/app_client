@@ -433,7 +433,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
       title: Text(S.current.goodsDetail),
       centerTitle: true,
       actions: [
-        if (widget.fromMarket != true)
+        if (initDataSuc == true && widget.fromMarket != true)
           GestureDetector(
             onTap: () {
               if (!initDataSuc) {

@@ -251,6 +251,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "ผู้ซื้อได้ร้องขอยกเลิกคำสั่งซื้อ"),
         "cancellingBySeller":
             MessageLookupByLibrary.simpleMessage("ผู้ขายได้ร้องขอยกออเดอร์"),
+        "cannotSellWhenShopOffline": MessageLookupByLibrary.simpleMessage(
+            "店铺已离线，无法上架新物品，请开启店铺状态后，再次上架。th"),
         "carefullyOrnaments": MessageLookupByLibrary.simpleMessage("ยอดนิยม"),
         "carefullyOrnamentsTitle":
             MessageLookupByLibrary.simpleMessage("เลือกไอเท็ม"),
@@ -604,6 +606,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "maxWantPrice":
             MessageLookupByLibrary.simpleMessage("ราคาสูงสุดที่คาดหวัง"),
         "maxWithdraw": MessageLookupByLibrary.simpleMessage("ถอนได้สูงสุด"),
+        "maximumDiscount": MessageLookupByLibrary.simpleMessage("优惠最大"),
         "merge": MessageLookupByLibrary.simpleMessage("合并th"),
         "message": MessageLookupByLibrary.simpleMessage("ข้อมูล"),
         "minPrice": MessageLookupByLibrary.simpleMessage("ราคาต่ำสุด"),
@@ -908,6 +911,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "saveSuccess": MessageLookupByLibrary.simpleMessage("บันทึกสำเร็จแล้ว"),
         "scanQRCodeToPay": MessageLookupByLibrary.simpleMessage(
             "สแกนการชำระเงินรหัส QR CODE ผ่านโทรศัพท์"),
+        "screenBtn": MessageLookupByLibrary.simpleMessage("筛选"),
         "searchHistory":
             MessageLookupByLibrary.simpleMessage("ประวัติการค้นหา"),
         "selectDownTheShelvesGoods": MessageLookupByLibrary.simpleMessage(

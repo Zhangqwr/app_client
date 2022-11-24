@@ -1,5 +1,6 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -10,6 +11,7 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/login/model/login_data.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_sort.dart';
 import 'package:cs2go_app/pages/market/widgets/common_filter_mixin.dart';
+import 'package:cs2go_app/pages/market/widgets/entrance_common_filter.dart';
 import 'package:cs2go_app/pages/section/widgets/trend_filter_list_view.dart';
 import 'package:cs2go_app/pages/section/widgets/section_header.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
@@ -226,33 +228,16 @@ class _TrendRankState extends State<TrendRank>
               height: _menuBarHeight,
               width: double.infinity,
               color: Colors.transparent,
-              child: Stack(
+              child: Row(
                 children: [
-                  _initTabItem(),
-                  Positioned(
-                    right: 0,
-                    top: 0,
-                    bottom: 0,
-                    width: 60,
-                    child: CustomGestureDetector(
-                      onTap: () {
-                        showMarketFilterView(filterModel: _filterModel);
-                      },
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          IconFont(
-                            IconNames.icon_screen,
-                            size: 12,
-                            color: '#666666',
-                          ),
-                          const SizedBox(
-                            width: 16,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
+                  Expanded(child: _initTabItem()),
+                  EntranceCommonFilter(
+                    onTap: () {
+                      showMarketFilterView(filterModel: _filterModel);
+                    },
+                    leftSize: 5,
+                    rightSize: Dimens.screenPadding,
+                  )
                 ],
               ),
             ),
@@ -268,22 +253,21 @@ class _TrendRankState extends State<TrendRank>
   /// 初始化每一个tabBar的每一个item ,主要用于[_initTabBar]
   Widget _initTabItem() {
     return Container(
-        margin: const EdgeInsets.only(right: 50),
         child: CustomTabBar(
-          controller: _tabController,
-          onTap: (tab) {
-            final item = _listSortData[tab];
-            setState(() {
-              _currentSelectedFilterMenu = item;
-              if (_currentSelectedFilterMenu != null) {
-                _listModel.setFilterParameterWithOrderBy(item.key);
-              }
-            });
-            EventTrackerSection.clickCommonTabChange(context, item.key);
-          },
-          isScrollable: true,
-          tabs: _listSortData.map((e) => Tab(text: e.title)).toList(),
-        ));
+      controller: _tabController,
+      onTap: (tab) {
+        final item = _listSortData[tab];
+        setState(() {
+          _currentSelectedFilterMenu = item;
+          if (_currentSelectedFilterMenu != null) {
+            _listModel.setFilterParameterWithOrderBy(item.key);
+          }
+        });
+        EventTrackerSection.clickCommonTabChange(context, item.key);
+      },
+      isScrollable: true,
+      tabs: _listSortData.map((e) => Tab(text: e.title)).toList(),
+    ));
   }
 
   /// 创建主体列表

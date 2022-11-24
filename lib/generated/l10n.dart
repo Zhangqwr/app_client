@@ -8349,6 +8349,36 @@ class S {
       args: [],
     );
   }
+
+  /// `筛选`
+  String get screenBtn {
+    return Intl.message(
+      '筛选',
+      name: 'screenBtn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `优惠最大`
+  String get maximumDiscount {
+    return Intl.message(
+      '优惠最大',
+      name: 'maximumDiscount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `店铺已离线，无法上架新物品，请开启店铺状态后，再次上架。en`
+  String get cannotSellWhenShopOffline {
+    return Intl.message(
+      '店铺已离线，无法上架新物品，请开启店铺状态后，再次上架。en',
+      name: 'cannotSellWhenShopOffline',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

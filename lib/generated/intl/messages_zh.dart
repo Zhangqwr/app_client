@@ -212,6 +212,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "cancelling": MessageLookupByLibrary.simpleMessage("已申请取消"),
         "cancellingByBuyer": MessageLookupByLibrary.simpleMessage("买家已申请取消"),
         "cancellingBySeller": MessageLookupByLibrary.simpleMessage("卖家已申请取消"),
+        "cannotSellWhenShopOffline": MessageLookupByLibrary.simpleMessage(
+            "店铺已离线，无法上架新物品，请开启店铺状态后，再次上架。"),
         "carefullyOrnaments": MessageLookupByLibrary.simpleMessage("精选饰品"),
         "carefullyOrnamentsTitle": MessageLookupByLibrary.simpleMessage("饰品筛选"),
         "cashBalanceOutRange":
@@ -486,6 +488,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "maxPrice": MessageLookupByLibrary.simpleMessage("最高价格"),
         "maxWantPrice": MessageLookupByLibrary.simpleMessage("求购最高"),
         "maxWithdraw": MessageLookupByLibrary.simpleMessage("最多可提现"),
+        "maximumDiscount": MessageLookupByLibrary.simpleMessage("优惠最大"),
         "merge": MessageLookupByLibrary.simpleMessage("合并"),
         "message": MessageLookupByLibrary.simpleMessage("消息"),
         "minPrice": MessageLookupByLibrary.simpleMessage("最低价格"),
@@ -733,6 +736,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "saveFailed": MessageLookupByLibrary.simpleMessage("保存失败"),
         "saveSuccess": MessageLookupByLibrary.simpleMessage("保存成功"),
         "scanQRCodeToPay": MessageLookupByLibrary.simpleMessage("手机扫描二维码支付"),
+        "screenBtn": MessageLookupByLibrary.simpleMessage("筛选"),
         "searchHistory": MessageLookupByLibrary.simpleMessage("搜索历史"),
         "selectDownTheShelvesGoods":
             MessageLookupByLibrary.simpleMessage("请选择需要下架的饰品"),

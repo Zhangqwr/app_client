@@ -255,6 +255,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "Buyer has applied for cancellation"),
         "cancellingBySeller": MessageLookupByLibrary.simpleMessage(
             "The seller has applied for cancellation"),
+        "cannotSellWhenShopOffline": MessageLookupByLibrary.simpleMessage(
+            "店铺已离线，无法上架新物品，请开启店铺状态后，再次上架。en"),
         "carefullyOrnaments":
             MessageLookupByLibrary.simpleMessage("Selection of items"),
         "carefullyOrnamentsTitle":
@@ -612,6 +614,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "maxWantPrice": MessageLookupByLibrary.simpleMessage(
             "The max purchase order price"),
         "maxWithdraw": MessageLookupByLibrary.simpleMessage("Maximum withdraw"),
+        "maximumDiscount": MessageLookupByLibrary.simpleMessage("优惠最大"),
         "merge": MessageLookupByLibrary.simpleMessage("合并en"),
         "message": MessageLookupByLibrary.simpleMessage("Message"),
         "minPrice": MessageLookupByLibrary.simpleMessage("The min price"),
@@ -910,6 +913,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "saveSuccess": MessageLookupByLibrary.simpleMessage("Saved"),
         "scanQRCodeToPay": MessageLookupByLibrary.simpleMessage(
             "Mobile phone scanning QR code payment"),
+        "screenBtn": MessageLookupByLibrary.simpleMessage("筛选"),
         "searchHistory": MessageLookupByLibrary.simpleMessage("Search history"),
         "selectDownTheShelvesGoods": MessageLookupByLibrary.simpleMessage(
             "Please select the items you want to off sale"),
