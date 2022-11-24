@@ -1,10 +1,13 @@
 import 'dart:ui';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/financial_flow_type.dart';
 import 'package:cs2go_app/extensions/asset_gen_image.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/utils/utils.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
@@ -42,6 +45,8 @@ class WalletFlowLogPage extends StatefulWidget {
 class _WalletFlowPageState extends State<WalletFlowLogPage> {
   WalletFlowLogModel model = WalletFlowLogModel();
 
+  UserModel? user;
+
   @override
   void initState() {
     super.initState();
@@ -52,167 +57,51 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
     super.dispose();
   }
 
-  Widget _buildBodyWidget(
-      {required BuildContext context, required List<Widget> children}) {
-    return Consumer<UserModel>(
-      builder: (context, value, child) {
-        return Stack(
-          alignment: Alignment.topLeft,
-          children: [
-            /// appBar 背景图
-            SizedBox(
-              width: 750.w,
-              child: Image(
-                fit: BoxFit.fitWidth,
-                image: Assets.images.my.merchantPic.toImageProvider,
-              ),
-            ),
-            Column(
-              children: [
-                /// appBar
-                AppBar(
-                  leading: const CustomBackButton(lightColor: true),
-                  systemOverlayStyle: SystemUiOverlayStyle.light,
-                  backgroundColor: Colors.transparent,
-                  elevation: 0,
-                  title: Text(S.current.flowDetails,
-                      style: TextStyle(color: AppColors.colorFFF)),
-                ),
-                ...children,
-              ],
-            )
-          ],
-        );
-      },
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: Colors.blue,
-      child: _buildBodyWidget(context: context, children: [
-        Container(
-          margin: EdgeInsets.only(left: 18, right: 18, top: 10),
-          child: incomePrice(),
-        ),
-        buildWalletFlowLog(context, model, null),
-        // Container(
-        //   width: double.infinity,
-        //   margin: EdgeInsets.only(left: 18, right: 18, top: 14, bottom: 10),
-        //   decoration: BoxDecoration(
-        //     borderRadius: BorderRadius.circular(8),
-        //     color: AppColors.colorFFF,
-        //   ),
-        //   child: Column(
-        //     children: [
-        //       Padding(
-        //           padding: const EdgeInsets.only(top: 11.0, bottom: 11.0),
-        //           child: Row(
-        //             mainAxisAlignment: MainAxisAlignment.center,
-        //             children: [
-        //               Padding(
-        //                 padding: const EdgeInsets.only(right: 8.0),
-        //                 child: Text(
-        //                   '-',
-        //                   style: TextStyle(
-        //                       color: AppColors.color000,
-        //                       fontSize: 18,
-        //                       fontWeight: FontWeight.w400,
-        //                       decoration: TextDecoration.none),
-        //                 ),
-        //               ),
-        //               Text(
-        //                 '今天',
-        //                 style: TextStyle(
-        //                     color: AppColors.color000,
-        //                     fontSize: 18,
-        //                     fontWeight: FontWeight.w400,
-        //                     decoration: TextDecoration.none),
-        //               ),
-        //               Padding(
-        //                 padding: const EdgeInsets.only(left: 8.0),
-        //                 child: Text(
-        //                   '-',
-        //                   style: TextStyle(
-        //                       color: AppColors.color000,
-        //                       fontSize: 18,
-        //                       fontWeight: FontWeight.w400,
-        //                       decoration: TextDecoration.none),
-        //                 ),
-        //               ),
-        //             ],
-        //           )),
-        //       const Divider(
-        //         height: 1,
-        //         thickness: 1,
-        //         color: AppColors.listingSplit,
-        //       ),
-        //       Padding(
-        //         padding:
-        //             const EdgeInsets.all(18.0),
-        //         child: Column(
-        //           crossAxisAlignment: CrossAxisAlignment.start,
-        //           children: [
-        //             Row(
-        //               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        //               children: [
-        //                 Text(
-        //                   '购买',
-        //                   style: TextStyle(
-        //                       color: AppColors.color000,
-        //                       fontSize: 15,
-        //                       fontWeight: FontWeight.w500,
-        //                       decoration: TextDecoration.none),
-        //                 ),
-        //                 Text(
-        //                   '+ ¥22.30',
-        //                   style: TextStyle(
-        //                       color: AppColors.color000,
-        //                       fontSize: 20,
-        //                       fontWeight: FontWeight.w500,
-        //                       decoration: TextDecoration.none),
-        //                 ),
-        //               ],
-        //             ),
-        //             Padding(
-        //               padding: const EdgeInsets.only(top: 6.0),
-        //               child: Text(
-        //                 '¥ 1526,23.92',
-        //                 style: TextStyle(
-        //                     color: AppColors.color666,
-        //                     fontSize: 14,
-        //                     fontWeight: FontWeight.w400,
-        //                     decoration: TextDecoration.none),
-        //               ),
-        //             ),
-        //             Padding(
-        //               padding: const EdgeInsets.only(top: 6.0),
-        //               child: Text(
-        //                 '2022-08-12 10:22:22',
-        //                 style: TextStyle(
-        //                     color: AppColors.color666,
-        //                     fontSize: 14,
-        //                     fontWeight: FontWeight.w400,
-        //                     decoration: TextDecoration.none),
-        //               ),
-        //             ),
-        //             Padding(
-        //               padding: const EdgeInsets.only(top: 18.0),
-        //               child: const Divider(
-        //                 height: 1,
-        //                 thickness: 1,
-        //                 color: AppColors.listingSplit,
-        //               ),
-        //             ),
-        //           ],
-        //         ),
-        //       ),
-        //
-        //     ],
-        //   ),
-        // )
-      ]),
+    setState(() {
+      user = context.read<UserModel>();
+    });
+    return new Scaffold(
+      body: new Stack(
+        children: <Widget>[
+          SizedBox(
+            width: 750.w,
+            child: Image(
+              fit: BoxFit.fitWidth,
+              image: Assets.images.my.merchantPic.toImageProvider,
+            ),
+          ),
+          Column(
+            children: [
+              /// appBar
+              AppBar(
+                leading: const CustomBackButton(lightColor: true),
+                systemOverlayStyle: SystemUiOverlayStyle.light,
+                backgroundColor: Colors.transparent,
+                elevation: 0,
+                title: Text(S.current.flowDetails,
+                    style: TextStyle(color: AppColors.colorFFF)),
+              ),
+              Container(
+                margin: EdgeInsets.only(left: 18, right: 18, top: 10),
+                child: incomePrice(),
+              ),
+              Expanded(
+                child: Scaffold(
+                  body: ProviderWidget<WalletFlowLogModel>(
+                    builder: buildWalletFlowLog,
+                    model: model,
+                    onModelReady: (model) => model.initData(),
+                    autoDispose: true,
+                    child: buildWalletFlowLog(context, model, null),
+                  ),
+                ),
+              )
+            ],
+          )
+        ],
+      ),
     );
   }
 
@@ -231,7 +120,7 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
           ),
           itemBuilder: (context, index) {
             AccountingFlow item = model.list[index];
-            return Text('data');
+            return buildItem(context, item);
           },
         );
       },
@@ -245,8 +134,126 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
     );
   }
 
+  Widget buildItem(BuildContext context, AccountingFlow item) {
+    return Container(
+      width: double.infinity,
+      margin: EdgeInsets.only(left: 18, right: 18, top: 14, bottom: 10),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(8),
+        color: AppColors.colorFFF,
+      ),
+      child: Column(
+        children: [
+          Padding(
+              padding: const EdgeInsets.only(top: 11.0, bottom: 11.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8.0),
+                    child: Text(
+                      '-',
+                      style: TextStyle(
+                          color: AppColors.color000,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w400,
+                          decoration: TextDecoration.none),
+                    ),
+                  ),
+                  Text(
+                    '今天',
+                    style: TextStyle(
+                        color: AppColors.color000,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w400,
+                        decoration: TextDecoration.none),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 8.0),
+                    child: Text(
+                      '-',
+                      style: TextStyle(
+                          color: AppColors.color000,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w400,
+                          decoration: TextDecoration.none),
+                    ),
+                  ),
+                ],
+              )),
+          const Divider(
+            height: 1,
+            thickness: 1,
+            color: AppColors.listingSplit,
+          ),
+          Padding(
+            padding: const EdgeInsets.all(18.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      getFinancialFlowType(item.type, item.amount),
+                      style: TextStyle(
+                          color: AppColors.color000,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w500,
+                          decoration: TextDecoration.none),
+                    ),
+                    Text(
+                      item.amount < 0
+                          ? "- " +
+                              (0 - item.amount)
+                                  .toStringAsFixed(2)
+                                  .insertSymbolAtStart()
+                          : "+ " +
+                              (item.amount)
+                                  .toStringAsFixed(2)
+                                  .insertSymbolAtStart(),
+                      style: TextStyle(
+                          color: AppColors.color000,
+                          fontSize: 20,
+                          fontWeight: FontWeight.w500,
+                          decoration: TextDecoration.none),
+                    ),
+                  ],
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(top: 6.0),
+                  child: Text(
+                    ((item.balance ?? 0) + (item.cashBalance ?? 0))
+                        .toStringAsFixed(2)
+                        .insertSymbolAtStart(),
+                    style: TextStyle(
+                        color: AppColors.color666,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w400,
+                        decoration: TextDecoration.none),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(top: 6.0),
+                  child: Text(
+                    item.createTime.formattedDotByYYYYMDDHHMMSS,
+                    style: TextStyle(
+                      color: AppColors.color666,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
+                      decoration: TextDecoration.none,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 
-/// 今日售出统计 (透明高斯模糊)
+  /// 今日售出统计 (透明高斯模糊)
   Widget incomePrice() {
     return ClipRect(
       child: BackdropFilter(
@@ -263,16 +270,18 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
+                  /// 账号余额
                   Text(
-                    "0.00",
+                    user!.allBalance.insertSymbolAtStart(),
                     style: TextStyle(
                         color: AppColors.color333,
                         fontSize: 31,
                         fontWeight: FontWeight.w500,
                         decoration: TextDecoration.none),
                   ),
+                  /// 冻结余额
                   Text(
-                    "0.00",
+                    user!.freezeBalance.insertSymbolAtStart(),
                     style: TextStyle(
                         color: AppColors.color333,
                         fontSize: 31,
@@ -287,7 +296,7 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      "账号余额(泰铢)",
+                      "账号余额",
                       style: TextStyle(
                           color: AppColors.color333,
                           fontSize: 14,
@@ -295,7 +304,7 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
                           decoration: TextDecoration.none),
                     ),
                     Text(
-                      "求购冻结余额(泰铢)",
+                      "冻结余额",
                       style: TextStyle(
                           color: AppColors.color333,
                           fontSize: 14,
