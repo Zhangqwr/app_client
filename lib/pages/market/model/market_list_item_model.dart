@@ -11,55 +11,14 @@ class MarketListItemModel implements AccessoryCoverData {
 
   // 价格百分比（当前价格相对与steam价格的比例）
   num? get pricePercentage {
-    num? currentPrice = base.publicPrice ?? 0;
-    num? steamPrice = base.localSteamPrice;
-    // 当前价格无效
-    if (currentPrice <= 0) {
-      return null;
-    }
-    // steam价格无效
-    if (steamPrice <= 0) {
-      return null;
-    }
-    // 两者相等不计算
-    if (currentPrice == steamPrice) {
+    num currentPrice = base.publicPrice ?? 0;
+    num steamPrice = base.localSteamPrice;
+    // 当前价格无效 & steam价格无效 & 两者相等不计算
+    if (currentPrice <= 0 || steamPrice <= 0 || currentPrice == steamPrice) {
       return null;
     }
 
-    num percent = currentPrice / steamPrice;
-    if (percent > 1) {
-      percent = percent - 1;
-    } else {
-      percent = 0 - (1 - percent);
-    }
-
-    return percent;
-  }
-
-  // 价格百分比（当前最小在售价格相对与steam价格的比例）
-  num? get minSellPricePercentage {
-    num? currentPrice = base.localMinSellPrice;
-    num? steamPrice = base.localSteamPrice;
-    // 当前价格无效
-    if (currentPrice <= 0) {
-      return null;
-    }
-    // steam价格无效
-    if (steamPrice <= 0) {
-      return null;
-    }
-    // 两者相等不计算
-    if (currentPrice == steamPrice) {
-      return null;
-    }
-
-    num percent = currentPrice / steamPrice;
-    if (percent > 1) {
-      percent = percent - 1;
-    } else {
-      percent = 0 - (1 - percent);
-    }
-
+    num percent = (currentPrice - steamPrice) / steamPrice;
     return percent;
   }
 
