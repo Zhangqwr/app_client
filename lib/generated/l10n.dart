@@ -3600,10 +3600,10 @@ class S {
     );
   }
 
-  /// `Steam CSGO stock has reached the upper limit, please clear the stock before making any purchase. (Please go to the items shelf page to refresh the inventory after cleaning)`
+  /// `Steam csgo stock has reached the upper limit, please clear the stock before making any purchase. (Please go to the items shelf page to refresh the inventory after cleaning)`
   String get csgoInventoryFullPleaseCleanFirst {
     return Intl.message(
-      'Steam CSGO stock has reached the upper limit, please clear the stock before making any purchase. (Please go to the items shelf page to refresh the inventory after cleaning)',
+      'Steam csgo stock has reached the upper limit, please clear the stock before making any purchase. (Please go to the items shelf page to refresh the inventory after cleaning)',
       name: 'csgoInventoryFullPleaseCleanFirst',
       desc: '',
       args: [],
@@ -3920,10 +3920,10 @@ class S {
     );
   }
 
-  /// `Make the steam inventory visible`
+  /// `Make the Steam inventory visible`
   String get makeSteamInventoryVisible {
     return Intl.message(
-      'Make the steam inventory visible',
+      'Make the Steam inventory visible',
       name: 'makeSteamInventoryVisible',
       desc: '',
       args: [],
@@ -5920,10 +5920,10 @@ class S {
     );
   }
 
-  /// `Your API KEY is invalid. Please update the API KEY in time to avoid transaction failure.`
+  /// `Your API key is invalid. Please update the API key in time to avoid transaction failure.`
   String get steamApiKeyErrorDescribe {
     return Intl.message(
-      'Your API KEY is invalid. Please update the API KEY in time to avoid transaction failure.',
+      'Your API key is invalid. Please update the API key in time to avoid transaction failure.',
       name: 'steamApiKeyErrorDescribe',
       desc: '',
       args: [],
@@ -6380,10 +6380,10 @@ class S {
     );
   }
 
-  /// `Purchase or account violation frozen balance, including withdrawals and non-withdrawals.`
+  /// `Contains the balance of the purchase request and purchase order in progress, Including withdrawable and non withdrawable balances`
   String get balanceFrozenDesc {
     return Intl.message(
-      'Purchase or account violation frozen balance, including withdrawals and non-withdrawals.',
+      'Contains the balance of the purchase request and purchase order in progress, Including withdrawable and non withdrawable balances',
       name: 'balanceFrozenDesc',
       desc: '',
       args: [],
@@ -6440,10 +6440,10 @@ class S {
     );
   }
 
-  /// `Your phone number will only be used to receive transaction information. CS2GO will not use your phone number to request your steam account or other information.`
+  /// `Your phone number will only be used to receive transaction information. CS2GO will not use your phone number to request your Steam account or other information.`
   String get bindPhoneDescribeDetailed {
     return Intl.message(
-      'Your phone number will only be used to receive transaction information. CS2GO will not use your phone number to request your steam account or other information.',
+      'Your phone number will only be used to receive transaction information. CS2GO will not use your phone number to request your Steam account or other information.',
       name: 'bindPhoneDescribeDetailed',
       desc: '',
       args: [],
@@ -7920,21 +7920,461 @@ class S {
     );
   }
 
-  /// `4.充值如遇到问题，请联系客服`
+  /// `4. Please contact customer service in case of any problem in recharging`
   String get rechargeNote4 {
     return Intl.message(
-      '4.充值如遇到问题，请联系客服',
+      '4. Please contact customer service in case of any problem in recharging',
       name: 'rechargeNote4',
       desc: '',
       args: [],
     );
   }
 
-  /// `4.提现如遇到问题，请联系客服`
+  /// `4. Please contact customer service in case of any problem with cash withdrawal`
   String get withdrawNote4 {
     return Intl.message(
-      '4.提现如遇到问题，请联系客服',
+      '4. Please contact customer service in case of any problem with cash withdrawal',
       name: 'withdrawNote4',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Seller confirmation`
+  String get sellerConfirm {
+    return Intl.message(
+      'Seller confirmation',
+      name: 'sellerConfirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `items in stock`
+  String get comeinStock {
+    return Intl.message(
+      'items in stock',
+      name: 'comeinStock',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sales statistics in the last 7 days`
+  String get salesStatisticsInTheLastSevenDays {
+    return Intl.message(
+      'Sales statistics in the last 7 days',
+      name: 'salesStatisticsInTheLastSevenDays',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please complete the following operations in the APP`
+  String get continueInApp {
+    return Intl.message(
+      'Please complete the following operations in the APP',
+      name: 'continueInApp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Download APP`
+  String get downloadApp {
+    return Intl.message(
+      'Download APP',
+      name: 'downloadApp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open Order`
+  String get revealOrders {
+    return Intl.message(
+      'Open Order',
+      name: 'revealOrders',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open Store`
+  String get turnonShop {
+    return Intl.message(
+      'Open Store',
+      name: 'turnonShop',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Seller's offer`
+  String get sellerTradeoffer {
+    return Intl.message(
+      'Seller\'s offer',
+      name: 'sellerTradeoffer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Buyer confirmation`
+  String get buyerConfirm {
+    return Intl.message(
+      'Buyer confirmation',
+      name: 'buyerConfirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `About us`
+  String get aboutUs {
+    return Intl.message(
+      'About us',
+      name: 'aboutUs',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cookie policy`
+  String get cookiePolicy {
+    return Intl.message(
+      'Cookie policy',
+      name: 'cookiePolicy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The balance is obtained by recharging and can only be used for item purchase, not withdrawal`
+  String get balanceDesc {
+    return Intl.message(
+      'The balance is obtained by recharging and can only be used for item purchase, not withdrawal',
+      name: 'balanceDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Include balance of purchase order in progress`
+  String get balanceFrozenUsDesc {
+    return Intl.message(
+      'Include balance of purchase order in progress',
+      name: 'balanceFrozenUsDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bind to the Steam`
+  String get bindSteam {
+    return Intl.message(
+      'Bind to the Steam',
+      name: 'bindSteam',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cancel order`
+  String get cancelOrder {
+    return Intl.message(
+      'Cancel order',
+      name: 'cancelOrder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `If the seller still fails to deliver the items after {minutes} of payment, you can choose to cancel the purchase and the order will be refunded`
+  String cancelOrderTips(Object minutes) {
+    return Intl.message(
+      'If the seller still fails to deliver the items after $minutes of payment, you can choose to cancel the purchase and the order will be refunded',
+      name: 'cancelOrderTips',
+      desc: '',
+      args: [minutes],
+    );
+  }
+
+  /// `若频繁取消订单，您的steam账号或将被steam限制交易，现在就要取消订单吗？en`
+  String get cancelOrderConfirmTips {
+    return Intl.message(
+      '若频繁取消订单，您的steam账号或将被steam限制交易，现在就要取消订单吗？en',
+      name: 'cancelOrderConfirmTips',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Wait`
+  String get waitingMore {
+    return Intl.message(
+      'Wait',
+      name: 'waitingMore',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Status will update in several minutes`
+  String get reminderDelay {
+    return Intl.message(
+      'Status will update in several minutes',
+      name: 'reminderDelay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `expired`
+  String get expired {
+    return Intl.message(
+      'expired',
+      name: 'expired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cancelled`
+  String get cancelled {
+    return Intl.message(
+      'Cancelled',
+      name: 'cancelled',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cancellation applied`
+  String get cancelling {
+    return Intl.message(
+      'Cancellation applied',
+      name: 'cancelling',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We need your Steam transaction link to send you the items you purchased`
+  String get tipsUserBindTradeUrl {
+    return Intl.message(
+      'We need your Steam transaction link to send you the items you purchased',
+      name: 'tipsUserBindTradeUrl',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Check`
+  String get check {
+    return Intl.message(
+      'Check',
+      name: 'check',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Inventory has been published`
+  String get inventoryOpen {
+    return Intl.message(
+      'Inventory has been published',
+      name: 'inventoryOpen',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Inventory not disclosed`
+  String get inventoryClose {
+    return Intl.message(
+      'Inventory not disclosed',
+      name: 'inventoryClose',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Buyer cancels order`
+  String get buyerCancelOrder {
+    return Intl.message(
+      'Buyer cancels order',
+      name: 'buyerCancelOrder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You have cancelled the order`
+  String get youCancelOrder {
+    return Intl.message(
+      'You have cancelled the order',
+      name: 'youCancelOrder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Seller cancels order`
+  String get sellerCancelOrder {
+    return Intl.message(
+      'Seller cancels order',
+      name: 'sellerCancelOrder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Buyer has applied for cancellation`
+  String get cancellingByBuyer {
+    return Intl.message(
+      'Buyer has applied for cancellation',
+      name: 'cancellingByBuyer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The seller has applied for cancellation`
+  String get cancellingBySeller {
+    return Intl.message(
+      'The seller has applied for cancellation',
+      name: 'cancellingBySeller',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We will help you apply for cancellation of the order. If the order is successfully cancelled, it will be closed and refunded to the balance. Please be patient`
+  String get cancelOrderDidSummitTips {
+    return Intl.message(
+      'We will help you apply for cancellation of the order. If the order is successfully cancelled, it will be closed and refunded to the balance. Please be patient',
+      name: 'cancelOrderDidSummitTips',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No results`
+  String get checkNothing {
+    return Intl.message(
+      'No results',
+      name: 'checkNothing',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The selected items have been cleared`
+  String get selectionCleaned {
+    return Intl.message(
+      'The selected items have been cleared',
+      name: 'selectionCleaned',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reset`
+  String get reset {
+    return Intl.message(
+      'Reset',
+      name: 'reset',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `共 {count} 件，预收益 {amount}en`
+  String sellEarningsTips(Object count, Object amount) {
+    return Intl.message(
+      '共 $count 件，预收益 ${amount}en',
+      name: 'sellEarningsTips',
+      desc: '',
+      args: [count, amount],
+    );
+  }
+
+  /// `设置价格en`
+  String get setPrice {
+    return Intl.message(
+      '设置价格en',
+      name: 'setPrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `确认上架en`
+  String get confirmSell {
+    return Intl.message(
+      '确认上架en',
+      name: 'confirmSell',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `合并en`
+  String get merge {
+    return Intl.message(
+      '合并en',
+      name: 'merge',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `展开en`
+  String get split {
+    return Intl.message(
+      '展开en',
+      name: 'split',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `商家中心`
+  String get mineMenuItemTitleMerchantSet {
+    return Intl.message(
+      '商家中心',
+      name: 'mineMenuItemTitleMerchantSet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `筛选`
+  String get screenBtn {
+    return Intl.message(
+      '筛选',
+      name: 'screenBtn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `优惠最大`
+  String get maximumDiscount {
+    return Intl.message(
+      '优惠最大',
+      name: 'maximumDiscount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `店铺已离线，无法上架新物品，请开启店铺状态后，再次上架。en`
+  String get cannotSellWhenShopOffline {
+    return Intl.message(
+      '店铺已离线，无法上架新物品，请开启店铺状态后，再次上架。en',
+      name: 'cannotSellWhenShopOffline',
       desc: '',
       args: [],
     );
