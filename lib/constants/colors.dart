@@ -92,6 +92,7 @@ class AppColors {
 
   /// 背景色（E7）
   static const Color colorE7 = Color(0xFFE7E7E7);
+  static Color tipsBackgroundColor = AppColors.fromHex('#14191E');
 
   static const Color appBackground = Color(0xFFF3F3F5);
   static const Color barBackground = Color(0xFFFFFFFF);

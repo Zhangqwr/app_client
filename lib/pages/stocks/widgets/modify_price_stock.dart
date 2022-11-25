@@ -1,6 +1,7 @@
 import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/level_details/accessory_detail_page.dart';
@@ -21,6 +22,12 @@ abstract class ModifyPriceStockDate {
   /// 封面数据
   AccessoryCoverData get coverData;
 
+  /// marketHashName
+  String? get marketHashName;
+
+  /// 通过marketHashName分组后的条目
+  List<ModifyPriceStockDate>? children;
+
   /// 标识物品来源. csgo or dota2
   int? get appId;
 
@@ -34,6 +41,8 @@ abstract class ModifyPriceStockDate {
 
   /// 售价
   double get price;
+
+  double get steamPrice;
 
   String get currency;
 
@@ -81,6 +90,8 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
 
   FocusNode? get _priceFocusNode => priceFocusNode;
 
+  int get groupCount => (data.children?.length ?? 0) + 1;
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -94,33 +105,28 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Flexible(
-                  flex: 1,
-                  child: CustomGestureDetector(
-                    onTap: () {
-                      turnToSecondaryDetails(
-                          context: context,
-                          appAsset: null,
-                          hashName: null,
-                          steamAppAsset: data.appAsset);
-                    },
-                    child: AccessoryImage(
-                      url: data.coverData.cover,
-                      aspectRatio: AccessoryImageDimens.ratio210_136,
-                      borderRadius: const BorderRadius.all(Radius.circular(4)),
-                    ),
+                CustomGestureDetector(
+                  onTap: () {
+                    turnToSecondaryDetails(
+                        context: context,
+                        appAsset: null,
+                        hashName: null,
+                        steamAppAsset: data.appAsset);
+                  },
+                  child: AccessoryImage(
+                    url: data.coverData.cover,
+                    aspectRatio: AccessoryImageDimens.ratio210_136,
+                    borderRadius: const BorderRadius.all(Radius.circular(4)),
                   ),
                 ),
-                const SizedBox(
-                  width: 10,
-                ),
-                Flexible(
-                  flex: 2,
+                Gaps.hGap10,
+                Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    // mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      buildNameText(text: data.name ?? "", opacity: 1.0),
+                      _buildNameAndNumber(),
+                      Spacer(),
                       RichTextBuilder.build(
                         '${S.current.referencePrice}{${data.price.toStringAsFixed(2).insertSymbolAtStart()}}',
                       ),
@@ -222,5 +228,32 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
       child: child,
       alignment: Alignment.center,
     );
+  }
+
+  Widget _buildNameAndNumber() {
+    if (groupCount > 1)
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            // child: buildNameText(text: data.name ?? "", opacity: 1.0),
+            child: Text(
+              data.name ?? "",
+              style: TextStyle(
+                color: Colors.black,
+                fontSize: 26.customFit,
+                height: 1.1,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          Gaps.hGap10,
+          Text(
+            "x ${groupCount}",
+            style: TextStyle(fontSize: 13),
+          )
+        ],
+      );
+    return buildNameText(text: data.name ?? "", opacity: 1.0);
   }
 }
