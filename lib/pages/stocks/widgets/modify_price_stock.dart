@@ -42,6 +42,8 @@ abstract class ModifyPriceStockDate {
   /// 售价
   double get price;
 
+  double get steamPrice;
+
   String get currency;
 
   /// 我提供的价格

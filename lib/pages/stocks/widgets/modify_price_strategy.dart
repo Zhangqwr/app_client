@@ -1,6 +1,10 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/pages/stocks/price_strategy/default_price_strategy.dart';
+import 'package:cs2go_app/pages/stocks/price_strategy/lowest_price_strategy.dart';
+import 'package:cs2go_app/pages/stocks/price_strategy/price_strategy.dart';
+import 'package:cs2go_app/pages/stocks/price_strategy/steam_price_strategy.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/screen.dart';
@@ -27,16 +31,24 @@ final tips = [
   "极慢出售价格",
 ];
 
+typedef PriceStrategyChanged = Function(PriceStrategy strategy);
+
 /// 改价选择价格策略
 class ModifyPriceStrategy extends StatefulWidget {
   const ModifyPriceStrategy({
     Key? key,
     required this.onCancel,
+    required this.onStrategyChange,
   }) : super(key: key);
   final VoidCallback onCancel;
-
+  final PriceStrategyChanged onStrategyChange;
   @override
   State<ModifyPriceStrategy> createState() => _ModifyPriceStrategyState();
+}
+
+String _tipOfValue(double value) {
+  final index = ranges.indexWhere((element) => element >= value);
+  return tips[index];
 }
 
 class _ModifyPriceStrategyState extends State<ModifyPriceStrategy>
@@ -80,10 +92,10 @@ class _ModifyPriceStrategyState extends State<ModifyPriceStrategy>
               right: 20,
             ),
             labelColor: AppColors.color333,
-            labelStyle: TextStyle(
-                fontSize: 30.customFit, fontWeight: FontWeight.normal),
+            labelStyle:
+                TextStyle(fontSize: 28.customFit, fontWeight: FontWeight.bold),
             unselectedLabelColor: AppColors.color666,
-            unselectedLabelStyle: TextStyle(fontSize: 30.customFit),
+            unselectedLabelStyle: TextStyle(fontSize: 26.customFit),
             isScrollable: true,
             controller: tabController,
             tabs: [
@@ -132,8 +144,8 @@ class _ModifyPriceStrategyState extends State<ModifyPriceStrategy>
                       flex: 3,
                       child: AppButton.positive(
                         alignment: Alignment.center,
-                        text: "确认",
-                        onPressed: () {},
+                        text: S.current.commonBtnTitleSure,
+                        onPressed: widget.onCancel,
                       ),
                     ),
                   ],
@@ -152,12 +164,15 @@ class _ModifyPriceStrategyState extends State<ModifyPriceStrategy>
         height: 38,
         child: Row(
           children: [
+            Gaps.hGap15,
             Flexible(
               flex: 1,
               child: AppButton.negative(
                 alignment: Alignment.center,
                 text: "超低价定价",
-                onPressed: () {},
+                onPressed: () {
+                  widget.onStrategyChange(LowestPriceStrategy());
+                },
               ),
             ),
             Gaps.hGap10,
@@ -166,7 +181,9 @@ class _ModifyPriceStrategyState extends State<ModifyPriceStrategy>
               child: AppButton.negative(
                 alignment: Alignment.center,
                 text: "一键定价",
-                onPressed: () {},
+                onPressed: () {
+                  widget.onStrategyChange(DefaultPriceStrategy());
+                },
               ),
             ),
             Gaps.hGap10,
@@ -175,9 +192,12 @@ class _ModifyPriceStrategyState extends State<ModifyPriceStrategy>
               child: AppButton.negative(
                 alignment: Alignment.center,
                 text: "Steam原价",
-                onPressed: () {},
+                onPressed: () {
+                  widget.onStrategyChange(SteamPriceStrategy(ration: 1));
+                },
               ),
             ),
+            Gaps.hGap15,
           ],
         ),
       ),
@@ -185,15 +205,16 @@ class _ModifyPriceStrategyState extends State<ModifyPriceStrategy>
   }
 
   Widget _buildSteamPriceWidget() {
-    final min = 0.0;
+    final min = 10.0;
     final max = 100.0;
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Text("正常出售价格"),
+        Text(_tipOfValue(_steamPercent / 100)),
         SfSliderTheme(
           data: SfSliderThemeData(
             overlayColor: Colors.transparent,
+            overlayRadius: 15,
           ),
           child: SfSlider(
             min: min,
@@ -202,13 +223,22 @@ class _ModifyPriceStrategyState extends State<ModifyPriceStrategy>
             showLabels: false,
             showTicks: false,
             enableTooltip: true,
+            stepSize: 1,
             // showDividers: true,
             // interval: 10,
             trackShape: _SfTrackShape(min, max),
             thumbShape: _SfThumbShape(min, max),
+            tooltipTextFormatterCallback:
+                (dynamic actualLabel, String formattedText) {
+              return "$formattedText%";
+            },
             onChanged: (dynamic value) {
               setState(() {
-                _steamPercent = value as double;
+                setState(() {
+                  _steamPercent = value as double;
+                });
+                widget.onStrategyChange(
+                    SteamPriceStrategy(ration: _steamPercent / 100));
               });
             },
           ),
@@ -278,19 +308,6 @@ class _SfTrackShape extends SfTrackShape {
     final Rect lowVolumeRect = Rect.fromLTRB(
         trackRect.left, trackRect.top, thumbCenter!.dx, trackRect.bottom);
     context.canvas.drawRect(lowVolumeRect, trackPaint);
-
-    // trackPaint.color = color.withOpacity(0.40);
-    // final trackIntermediatePos = _getTrackIntermediatePosition(trackRect, 80);
-    // final Rect lowVolumeRectWithLessOpacity = Rect.fromLTRB(
-    //     thumbCenter.dx, trackRect.top, trackIntermediatePos, trackRect.bottom);
-    // context.canvas.drawRect(lowVolumeRectWithLessOpacity, trackPaint);
-    //
-    // trackPaint.color = color.withOpacity(0.40);
-    // final double highTrackLeft =
-    //     actualValueInPercent >= 80.0 ? thumbCenter.dx : trackIntermediatePos;
-    // final Rect highVolumeRectWithLessOpacity = Rect.fromLTRB(highTrackLeft,
-    //     trackRect.top, trackRect.width + trackRect.left, trackRect.bottom);
-    // context.canvas.drawRect(highVolumeRectWithLessOpacity, trackPaint);
   }
 
   double _getTrackIntermediatePosition(Rect trackRect, double percent) {

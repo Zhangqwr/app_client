@@ -291,6 +291,22 @@ class _ConfirmPricePageState extends State<ConfirmPricePage> {
                       _priceStrategyShow = !_priceStrategyShow;
                     });
                   },
+                  onStrategyChange: (strategy) {
+                    /// 获取一遍，避免没有展示的条目没有创建TextEditingController
+                    _controllerPocket.getValues(
+                      byKeys: List<num>.generate(
+                          widget.items.length, (index) => index),
+                    );
+                    _controllerPocket.perform(
+                      task: (key, value) {
+                        final item = widget.items[key.toInt()];
+                        final price = strategy.resolvePrice(item);
+                        value.text =
+                            price.toStringAsFixed(2).insertSymbolAtStart();
+                        item.offer = price;
+                      },
+                    );
+                  },
                 ),
               )
             ],
