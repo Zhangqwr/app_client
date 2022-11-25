@@ -1,7 +1,7 @@
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/route_name.dart';
+import 'package:cs2go_app/routes/routes_setting.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:flutter/material.dart';
 
@@ -24,7 +24,7 @@ class UpdateSteam extends StatelessWidget {
         YellowButtonWidget(
           text: S.current.steamPerfectInformation,
           onPressed: () {
-            NavigatorUtils.pushNamed(context, RouteName.steamSetting);
+            NavigatorUtils.pushNamed(context, SettingRouteNames.steamSetting);
           },
         ),
       ],

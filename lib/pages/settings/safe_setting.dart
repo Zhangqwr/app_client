@@ -1,7 +1,7 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/route_name.dart';
+import 'package:cs2go_app/routes/routes_setting.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -37,7 +37,8 @@ class SafePage extends StatelessWidget {
                   child: MaterialButton(
                     color: Colors.transparent,
                     onPressed: () {
-                      NavigatorUtils.pushNamed(context, RouteName.mySetting);
+                      NavigatorUtils.pushNamed(
+                          context, SettingRouteNames.mySetting);
                     },
                   ),
                 ),
@@ -49,7 +50,7 @@ class SafePage extends StatelessWidget {
             titleTextStyle: const TextStyle(color: AppColors.color000),
             title: '个人头像',
             onPressed: (context) {
-              NavigatorUtils.pushNamed(context, RouteName.steamSetting);
+              NavigatorUtils.pushNamed(context, SettingRouteNames.steamSetting);
             },
           ),
           SettingsTile(
@@ -60,7 +61,7 @@ class SafePage extends StatelessWidget {
             titleTextStyle: const TextStyle(color: AppColors.color000),
             title: '个人昵称',
             onPressed: (context) {
-              NavigatorUtils.pushNamed(context, RouteName.steamSetting);
+              NavigatorUtils.pushNamed(context, SettingRouteNames.steamSetting);
             },
           ),
           SettingsTile(
@@ -71,7 +72,7 @@ class SafePage extends StatelessWidget {
             titleTextStyle: const TextStyle(color: AppColors.color000),
             title: '手机账号',
             onPressed: (context) {
-              NavigatorUtils.pushNamed(context, RouteName.steamSetting);
+              NavigatorUtils.pushNamed(context, SettingRouteNames.steamSetting);
             },
           ),
           // SettingsTile(

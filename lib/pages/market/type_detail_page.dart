@@ -1,10 +1,11 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/error_custom_init.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_sort.dart';
 import 'package:cs2go_app/pages/market/widgets/common_filter_mixin.dart';
+import 'package:cs2go_app/pages/market/widgets/entrance_common_filter.dart';
 import 'package:cs2go_app/pages/market/widgets/goods_filter_list_view.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
@@ -15,7 +16,6 @@ import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/custom_app_bar/blank_app_bar.dart';
-import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/custom_preferred_size.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
@@ -241,33 +241,16 @@ class _TypeDetailPageState extends State<TypeDetailPage>
             height: tabMenuHeight,
             width: double.infinity,
             color: Colors.transparent,
-            child: Stack(
+            child: Row(
               children: [
-                _initTabItem(),
-                Positioned(
-                  right: 0,
-                  top: 0,
-                  bottom: 0,
-                  width: 60,
-                  child: CustomGestureDetector(
-                    onTap: () {
-                      showMarketFilterView(filterModel: _filterModel);
-                    },
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        IconFont(
-                          IconNames.icon_screen,
-                          size: 12,
-                          color: '#666666',
-                        ),
-                        const SizedBox(
-                          width: 16,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+                Expanded(child: _initTabItem()),
+                EntranceCommonFilter(
+                  onTap: () {
+                    showMarketFilterView(filterModel: _filterModel);
+                  },
+                  leftSize: 5,
+                  rightSize: Dimens.screenPadding,
+                )
               ],
             ),
           ),
@@ -285,17 +268,16 @@ class _TypeDetailPageState extends State<TypeDetailPage>
   /// 初始化每一个tabBar的每一个item ,主要用于[_initTabBar]
   Widget _initTabItem() {
     return Container(
-        margin: const EdgeInsets.only(right: 50),
         child: CustomTabBar(
-          controller: _tabController,
-          onTap: (tab) {
-            final item = _listSortData[tab];
-            _listModel?.setFilterParameterWithOrderBy(item.key);
-            EventTrackerType.clickMallTypeTabChange(item.key);
-          },
-          isScrollable: true,
-          tabs: _listSortData.map((e) => Tab(text: e.title)).toList(),
-        ));
+      controller: _tabController,
+      onTap: (tab) {
+        final item = _listSortData[tab];
+        _listModel?.setFilterParameterWithOrderBy(item.key);
+        EventTrackerType.clickMallTypeTabChange(item.key);
+      },
+      isScrollable: true,
+      tabs: _listSortData.map((e) => Tab(text: e.title)).toList(),
+    ));
   }
 
   /// 创建主体列表

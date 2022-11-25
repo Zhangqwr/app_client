@@ -11,14 +11,13 @@ import 'package:cs2go_app/models/follow_class_ids_model.dart';
 import 'package:cs2go_app/models/follow_market_ids_model.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/myself/collection_page.dart';
-import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
-import 'package:cs2go_app/pages/order/list/buy_order_waiting_receive_page.dart';
-import 'package:cs2go_app/pages/order/list/sell_order_page.dart';
-import 'package:cs2go_app/pages/order/list/sell_order_waiting_deliver_page.dart';
 import 'package:cs2go_app/pages/want/want_tabs.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/routes/routers_login.dart';
+import 'package:cs2go_app/routes/routes_order.dart';
+import 'package:cs2go_app/routes/routes_setting.dart';
+import 'package:cs2go_app/routes/routes_wallet.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
@@ -239,7 +238,8 @@ class _MyselfState extends State<Myself> {
                             vertical: 5, horizontal: 10),
                         onPressed: () {
                           //去登录
-                          NavigatorUtils.pushNamed(context, RouteName.login);
+                          NavigatorUtils.pushNamed(
+                              context, LoginRouteNames.login);
                         },
                       )
                     ],
@@ -261,7 +261,8 @@ class _MyselfState extends State<Myself> {
                   Gaps.vGap5,
                   CustomGestureDetector(
                     onTap: () {
-                      NavigatorUtils.pushNamed(context, RouteName.myWallet)
+                      NavigatorUtils.pushNamed(
+                              context, WalletRouteNames.myWallet)
                           .then((value) {
                         defaultUserModel.refreshUserInfo();
                         setState(() {
@@ -306,7 +307,7 @@ class _MyselfState extends State<Myself> {
           ),
           GestureDetector(
             onTap: () {
-              NavigatorUtils.pushNamed(context, RouteName.mySetting);
+              NavigatorUtils.pushNamed(context, SettingRouteNames.mySetting);
             },
             child: Container(
               decoration: BoxDecoration(
@@ -388,13 +389,16 @@ class _MyselfState extends State<Myself> {
             // 购买订单
             MenuMeta(
               name: S.of(context).mineMenuItemTitleBuyOrder,
-              badgeText: (model.hasUser && model.accountStatic?.sendBuyOrder != null &&
-                  model.accountStatic!.sendBuyOrder! > 0)
+              badgeText: (model.hasUser &&
+                      model.accountStatic?.sendBuyOrder != null &&
+                      model.accountStatic!.sendBuyOrder! > 0)
                   ? model.accountStatic?.sendBuyOrder.toString()
                   : '0',
               icon: Assets.images.my.iconMenuBuyOrder,
               command: (BuildContext context) {
-                context.router.pushNamed(BuyOrderPage.routeName).then((value) {
+                context.router
+                    .pushNamed(OrderRoutesName.buyOrder)
+                    .then((value) {
                   defaultUserModel.updateAccountStatic();
                 });
               },
@@ -413,14 +417,15 @@ class _MyselfState extends State<Myself> {
             // 待收货
             MenuMeta(
               name: S.of(context).mineMenuItemTitleWaitReceive,
-              badgeText: (model.hasUser && model.accountStatic?.recvOrder != null &&
-                  model.accountStatic!.recvOrder! > 0)
+              badgeText: (model.hasUser &&
+                      model.accountStatic?.recvOrder != null &&
+                      model.accountStatic!.recvOrder! > 0)
                   ? model.accountStatic?.recvOrder.toString()
                   : '0',
               icon: Assets.images.my.iconMenuWaitReceive,
               command: (BuildContext context) {
                 context.router
-                    .pushNamed(BuyOrderWaitingReceivePage.routeName)
+                    .pushNamed(OrderRoutesName.buyOrderWaitingReceive)
                     .then((value) {
                   defaultUserModel.updateAccountStatic();
                 });
@@ -435,14 +440,21 @@ class _MyselfState extends State<Myself> {
             // 出售订单
             MenuMeta(
               name: S.of(context).mineMenuItemTitleSellingOrder,
-              badgeText: ((model.hasUser && model.accountStatic?.guard != null &&
-                  model.accountStatic!.guard! > 0) || (model.hasUser && model.accountStatic?.sendOrder != null &&
-                  model.accountStatic!.sendOrder! > 0))
-                  ? ((model.accountStatic?.guard ?? 0) + (model.accountStatic?.sendOrder ?? 0)).toString()
+              badgeText: ((model.hasUser &&
+                          model.accountStatic?.guard != null &&
+                          model.accountStatic!.guard! > 0) ||
+                      (model.hasUser &&
+                          model.accountStatic?.sendOrder != null &&
+                          model.accountStatic!.sendOrder! > 0))
+                  ? ((model.accountStatic?.guard ?? 0) +
+                          (model.accountStatic?.sendOrder ?? 0))
+                      .toString()
                   : '0',
               icon: Assets.images.my.iconMenuSellOrder,
               command: (BuildContext context) {
-                context.router.pushNamed(SellOrderPage.routeName).then((value) {
+                context.router
+                    .pushNamed(OrderRoutesName.sellOrder)
+                    .then((value) {
                   defaultUserModel.updateAccountStatic();
                 });
               },
@@ -450,14 +462,15 @@ class _MyselfState extends State<Myself> {
             // 待发货
             MenuMeta(
               name: S.of(context).mineMenuItemTitleWaitSend,
-              badgeText: (model.hasUser && model.accountStatic?.sendOrder != null &&
-                  model.accountStatic!.sendOrder! > 0)
+              badgeText: (model.hasUser &&
+                      model.accountStatic?.sendOrder != null &&
+                      model.accountStatic!.sendOrder! > 0)
                   ? model.accountStatic?.sendOrder.toString()
                   : '0',
               icon: Assets.images.my.iconMenuWaitSend,
               command: (BuildContext context) {
                 context.router
-                    .pushNamed(SellOrderWaitingDeliverPage.routeName)
+                    .pushNamed(OrderRoutesName.sellOrderWaitingDeliver)
                     .then((value) {
                   defaultUserModel.updateAccountStatic();
                 });
@@ -478,21 +491,15 @@ class _MyselfState extends State<Myself> {
           icon: model.stateOfTheStoreIcon,
           specialMeta: MenuSpecialMeta.shopSet,
         ),
-        // MenuMeta(
-        //   name: S.of(context).mineMenuItemTitleSteamSet,
-        //   icon: Assets.images.my.iconMenuSteamSet,
-        //   command: (BuildContext context) {
-        //     NavigatorUtils.pushNamed(context, RouteName.steamSetting);
-        //   },
-        // ),
-        // MenuMeta(
-        //   name: S.of(context).mineMenuItemTitleShopSet,
-        //   icon: Assets.images.my.iconMenuShopSet,
-        //   command: (BuildContext context) {
-        //     NavigatorUtils.push(
-        //         context, ShopSettingPageRoute(fromPage: PageNameEnum.mySelf));
-        //   },
-        // ),
+        // 商家中心
+        MenuMeta(
+          name: S.of(context).mineMenuItemTitleMerchantSet,
+          icon: Assets.images.my.iconMenuMerchan,
+          command: (BuildContext context) {
+            NavigatorUtils.push(
+                context, MerchantPageRoute());
+          },
+        ),
         // 帮助中心
         MenuMeta(
           name: S.of(context).mineMenuItemTitleHelpCenter,
@@ -501,13 +508,14 @@ class _MyselfState extends State<Myself> {
             NavigatorUtils.turnToHelpCenter(context);
           },
         ),
+      ]),
+      MenuGroup(name: "", columnNumber: 4, items: [
         // 在线客服
         MenuMeta(
           name: S.of(context).onlineCustomerService,
           icon: Assets.images.my.customerserviceIcon,
           command: (BuildContext context) {
-            NavigatorUtils.push(
-                context, CustomerServiceCenterRoute());
+            NavigatorUtils.push(context, CustomerServiceCenterRoute());
           },
         ),
       ])
@@ -676,7 +684,7 @@ class _MyselfState extends State<Myself> {
   //   } catch (_) {}
   //   return null;
   // }
-  
+
   // 店铺状态
   // Future<Seller> _getSellerInfo() async {
   //   try {

@@ -16,13 +16,13 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/packages/counter/src/counter.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/join_steam_time.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/order_props.dart';
-import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
 import 'package:cs2go_app/pages/order/mixin/buy_mixin.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/pages/order/order_status_action_enum.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/routes/routes_order.dart';
 import 'package:cs2go_app/utils/debounce_throttle.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
@@ -297,7 +297,7 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
                   final success =
                       await sendTradeOfferForOrder(payRet.toString());
                   if (success) {
-                    context.router.replaceNamed(BuyOrderPage.routeName);
+                    context.router.replaceNamed(OrderRoutesName.buyOrder);
                   }
                 }
               }

@@ -12,8 +12,8 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/login/tmp_login_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/routes/routers_login.dart';
 import 'package:cs2go_app/routes/routes_browser.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/screen.dart';
@@ -73,7 +73,7 @@ class _LoginState extends State<Login> {
     context.router.popUntil((route) {
       if (route.settings is MaterialPageX<dynamic>) {
         final pageX = route.settings as MaterialPageX<dynamic>;
-        return pageX.routeData.path == RouteName.login;
+        return pageX.routeData.path == LoginRouteNames.login;
       }
       return false;
     });

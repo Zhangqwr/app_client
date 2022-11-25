@@ -9,10 +9,10 @@ import 'package:cs2go_app/events/online_selling_event.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/mixins/user_observer_mixin.dart';
 import 'package:cs2go_app/pages/login/model/login_data.dart';
 import 'package:cs2go_app/pages/market/widgets/common_filter_mixin.dart';
+import 'package:cs2go_app/pages/market/widgets/entrance_common_filter.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/stocks/model/pocket.dart';
@@ -428,18 +428,11 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
             },
           ),
           // 筛选器入口
-          IconButton(
-            onPressed: () {
+          EntranceCommonFilter(
+            onTap: () {
               showMarketFilterView(filterModel: _filterModel);
             },
-            icon: IconFont(
-              IconNames.icon_screen,
-              size: 11,
-              color: '#666666',
-            ),
-            constraints: const BoxConstraints(maxWidth: 30, maxHeight: 20),
-            padding: const EdgeInsets.only(
-                left: Dimens.gap15, right: 0, top: 0, bottom: 0),
+            leftSize: 16,
           ),
         ],
       ),

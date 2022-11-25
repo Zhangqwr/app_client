@@ -1,54 +1,90 @@
 import 'package:auto_route/annotations.dart';
+import 'package:cs2go_app/pages/customer_service/customer_service_center.dart';
 import 'package:cs2go_app/pages/myself/setting_push.dart';
 import 'package:cs2go_app/pages/settings/about.dart';
 import 'package:cs2go_app/pages/settings/account_setting.dart';
 import 'package:cs2go_app/pages/settings/bind_phone_input_code.dart';
 import 'package:cs2go_app/pages/settings/bind_phone_input_number.dart';
+import 'package:cs2go_app/pages/settings/change_nickname.dart';
 import 'package:cs2go_app/pages/settings/language_setting.dart';
+import 'package:cs2go_app/pages/settings/msg_setting.dart';
 import 'package:cs2go_app/pages/settings/steam_setting.dart';
 import 'package:cs2go_app/pages/settings/system_setting.dart';
 import 'package:cs2go_app/routes/auth_route_guard.dart';
-import 'package:cs2go_app/routes/route_name.dart';
+
+abstract class SettingRouteNames {
+  /// 我的设置
+  static const String mySetting = '/setting';
+
+  /// 账号设置
+  static const String accountSetting = '/setting/account';
+  static const String settingPushPage = '/setting/push';
+  static const String about = '/setting/about';
+  static const String bindPhoneInputNumber = '/setting/bind_phone_input_number';
+  static const String bindPhoneInputCode = '/setting/bind_phone_input_code';
+
+  /// 语言设置
+  static const String languageSetting = '/setting/language';
+  static const String steamSetting = '/setting/steam';
+
+  /// 修改昵称
+  static const String changeNickNamePage = '/setting/changeNickNamePage';
+  static const String msgSetting = '/setting/msg';
+
+  /// 客服中心
+  static const String customerServiceCenter = '/customer_service';
+}
 
 /*
 设置有关页面的路由配置
  */
 const settingsRoutes = <AutoRoute>[
   AutoRoute(
-    path: RouteName.mySetting,
+    path: SettingRouteNames.mySetting,
     page: SystemSettingPage,
   ),
   AutoRoute(
-    path: RouteName.accountSetting,
+    path: SettingRouteNames.accountSetting,
     guards: [AuthGuard],
     page: AccountSettingPage,
   ),
   AutoRoute(
-    path: RouteName.settingPushPage,
+    path: SettingRouteNames.settingPushPage,
     guards: [AuthGuard],
     page: SettingPushPage,
   ),
   AutoRoute(
-    path: RouteName.about,
+    path: SettingRouteNames.about,
     page: AboutPage,
   ),
   AutoRoute(
-    path: RouteName.bindPhoneInputNumber,
+    path: SettingRouteNames.bindPhoneInputNumber,
     guards: [AuthGuard],
     page: BindPhoneInputNumberPage,
   ),
   AutoRoute(
-    path: RouteName.bindPhoneInputCode,
+    path: SettingRouteNames.bindPhoneInputCode,
     guards: [AuthGuard],
     page: BindPhoneInputCodePage,
   ),
   AutoRoute(
-    path: RouteName.languageSetting,
+    path: SettingRouteNames.languageSetting,
     page: LanguageSetting,
   ),
   AutoRoute(
-    path: RouteName.steamSetting,
+    path: SettingRouteNames.steamSetting,
     guards: [AuthGuard],
     page: SteamSettingPage,
   ),
+  AutoRoute(
+      path: SettingRouteNames.changeNickNamePage,
+      guards: [AuthGuard],
+      page: ChangeNickNamePage),
+  AutoRoute(
+      path: SettingRouteNames.msgSetting,
+      guards: [AuthGuard],
+      page: MsgSettingPage),
+  AutoRoute(
+      path: SettingRouteNames.customerServiceCenter,
+      page: CustomerServiceCenter),
 ];

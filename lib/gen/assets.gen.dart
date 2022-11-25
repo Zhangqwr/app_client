@@ -250,6 +250,10 @@ class $AssetImagesMyGen {
   AssetGenImage get iconMenuHelp =>
       const AssetGenImage('asset/images/my/icon_menu_help.png');
 
+  /// File path: asset/images/my/icon_menu_merchan.png
+  AssetGenImage get iconMenuMerchan =>
+      const AssetGenImage('asset/images/my/icon_menu_merchan.png');
+
   /// File path: asset/images/my/icon_menu_mineWant.png
   AssetGenImage get iconMenuMineWant =>
       const AssetGenImage('asset/images/my/icon_menu_mineWant.png');
@@ -293,6 +297,10 @@ class $AssetImagesMyGen {
   /// File path: asset/images/my/icon_menu_waitSend.png
   AssetGenImage get iconMenuWaitSend =>
       const AssetGenImage('asset/images/my/icon_menu_waitSend.png');
+
+  /// File path: asset/images/my/merchant-pic.png
+  AssetGenImage get merchantPic =>
+      const AssetGenImage('asset/images/my/merchant-pic.png');
 }
 
 class $AssetImagesOrderGen {
