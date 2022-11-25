@@ -547,13 +547,11 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     if (anyChecker != null) {
       final ret = await anyChecker.process(context, BusinessTypeEnum.sell);
 
-      /// 店铺离线，可以上架，特殊处理
+      /// 店铺离线，不再可以上架
       if (anyChecker is ShopOfflineChecker) {
         if (ret is DialogPopValueNavigate) {
           context.router
               .push(ShopSettingPageRoute(fromPage: PageNameEnum.myInventory));
-        } else if (ret is DialogPopValueOk) {
-          _navigateToConfirmPrice(context);
         }
       }
       return;
