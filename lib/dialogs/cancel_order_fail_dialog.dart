@@ -4,14 +4,13 @@ import 'package:flutter/cupertino.dart';
 
 /// 没到可以取消订单的时间
 Future<bool?> presentCancelOrderFailDialog(
-  BuildContext context, String message
-) {
+    BuildContext context, String message) {
   return AppDialog<bool>(
-    content: S.current.cancelOrderDidSummitTips,
+    content: message,
     // delayed: AppDialog.defaultDelay,
     actions: [
       AppDialogAction.confirm(
-        title: S.current.iSee,
+        title: S.current.commonBtnTitleSure,
         onTap: () {
           AppDialog.dismiss(context, true);
         },
