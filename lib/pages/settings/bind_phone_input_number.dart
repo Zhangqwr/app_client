@@ -4,6 +4,7 @@ import 'package:cs2go_app/constants/constant.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/constants/user-preferences-key.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
@@ -17,6 +18,7 @@ import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:sp_util/sp_util.dart';
 
 /// 绑定手机号（输入手机号页面）
 class BindPhoneInputNumberPage extends StatefulWidget {
@@ -146,6 +148,19 @@ class _BindPhoneInputNumberPageState extends State<BindPhoneInputNumberPage> {
               titleSize: 14,
               minHeight: 40,
               onPressed: legalInput ? getPhoneCode : null,
+            ),
+            Gaps.vGap20,
+            Center(
+              child: InkWell(
+                child: Text(
+                  S.current.skip,
+                  style: TextStyle(
+                    color: AppColors.color666,
+                    fontSize: 15,
+                  ),
+                ),
+                onTap: skipBinding,
+              ),
             )
           ],
         ),
@@ -184,8 +199,13 @@ class _BindPhoneInputNumberPageState extends State<BindPhoneInputNumberPage> {
         .then((value) {
       // 如果任务完成，全部返回
       if (value is DialogPopValueOk) {
-        context.router.pop();
+        context.router.pop(true);
       }
     });
+  }
+
+  void skipBinding() {
+    SpUtil.putBool(UserPreferencesKey.skipBindingPhone, true);
+    context.router.pop(true);
   }
 }

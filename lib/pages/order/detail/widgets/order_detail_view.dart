@@ -1,5 +1,11 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/dialogs/cancel_order_confirm_dialog.dart';
+import 'package:cs2go_app/dialogs/cancel_order_delayed_dialog.dart';
+import 'package:cs2go_app/dialogs/cancel_order_fail_dialog.dart';
+import 'package:cs2go_app/dialogs/cancel_order_success_dialog.dart';
 import 'package:cs2go_app/dialogs/dqf_buy_success_dialog.dart';
 import 'package:cs2go_app/dialogs/send_trade_offer_success_dialog.dart';
 import 'package:cs2go_app/events/buy_success_event.dart';
@@ -13,6 +19,7 @@ import 'package:cs2go_app/pages/order/detail/widgets/order_props.dart';
 import 'package:cs2go_app/pages/order/mixin/buy_mixin.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/pages/order/order_status_action_enum.dart';
+import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/routes/routes_order.dart';
@@ -22,8 +29,8 @@ import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
+import 'package:cs2go_app/widgets/button/button.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
-import 'package:cs2go_app/widgets/safe_area_bottom_single_button.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:ffcache/ffcache.dart';
@@ -106,7 +113,6 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
     return StateFutureBuilder<Order>(
       future: _future,
       builder: (BuildContext context, Order order) {
-        bool needsOption = order.getTips().hasAction;
         return Column(
           children: [
             Expanded(
@@ -128,7 +134,7 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
                 ],
               ),
             ),
-            if (needsOption && !order.isWaitingCheck)
+            if (order.getTips().hasAction || order.isDisplayCancel)
               _buildOperationBar(context, order),
           ],
         );
@@ -147,39 +153,107 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
 
   /// 底部的操作按钮
   Widget _buildOperationBar(BuildContext context, Order data) {
-    return SafeAreaBottomSingleButton(
-      title: data.getTips().actionLabel ?? '',
-      onPressed: debounce(() {
-        OrderStatusActionType? action = data.getTips().action;
-        if (action == null) {
-          toastInfo(S.current.pleaseCheckOrderStatus);
-          return;
-        }
-        switch (action) {
-          case OrderStatusActionType.none:
-            break;
-          case OrderStatusActionType.fillInfo:
-            // TODO: Handle this case.
-            break;
-          case OrderStatusActionType.continueToPay:
-            _payOrder(data);
-            EventTrackerOrder.clickOrderDetailOperationBtn('继续支付');
-            break;
-          case OrderStatusActionType.sendTradeOffer:
-            _deliverOrder(data);
-            EventTrackerOrder.clickOrderDetailOperationBtn('发报价');
-            break;
-          case OrderStatusActionType.confirmTradeOffer:
-            _receiveOrder(data);
-            EventTrackerOrder.clickOrderDetailOperationBtn('收报价');
-            break;
-          case OrderStatusActionType.confirmToken:
-            _confirmToken(data);
-            EventTrackerOrder.clickOrderDetailOperationBtn('Steam令牌确认');
-            break;
-        }
-      }),
-    );
+    final tips = data.getTips();
+    return SafeAreaBar(color: AppColors.colorFFF, children: [
+      Divider(
+        height: 1,
+      ),
+      Padding(
+        padding: EdgeInsets.only(left: 15, top: 10, right: 15),
+        child: SizedBox(
+          height: 37,
+          child: Row(
+            children: [
+              if (data.isDisplayCancel) ...[
+                Flexible(
+                  flex: 1,
+                  child: AppButton.negative(
+                    text: S.current.cancelOrder,
+                    alignment: Alignment.center,
+                    onPressed: debounce(() {
+                      _cancelOrder(data);
+                    }),
+                  ),
+                ),
+                Gaps.hGap10,
+              ],
+              if (tips.hasAction)
+                Flexible(
+                  flex: 3,
+                  child: AppButton.positive(
+                    text: tips.actionLabel ?? "",
+                    alignment: Alignment.center,
+                    onPressed: debounce(() {
+                      _dispatchOrderActions(data);
+                    }),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      )
+    ]);
+  }
+
+  _dispatchOrderActions(Order data) {
+    OrderStatusActionType? action = data.getTips().action;
+    if (action == null) {
+      toastInfo(S.current.pleaseCheckOrderStatus);
+      return;
+    }
+    switch (action) {
+      case OrderStatusActionType.none:
+        break;
+      case OrderStatusActionType.fillInfo:
+        // TODO: Handle this case.
+        break;
+      case OrderStatusActionType.continueToPay:
+        _payOrder(data);
+        EventTrackerOrder.clickOrderDetailOperationBtn('继续支付');
+        break;
+      case OrderStatusActionType.sendTradeOffer:
+        _deliverOrder(data);
+        EventTrackerOrder.clickOrderDetailOperationBtn('发报价');
+        break;
+      case OrderStatusActionType.confirmTradeOffer:
+        _receiveOrder(data);
+        EventTrackerOrder.clickOrderDetailOperationBtn('收报价');
+        break;
+      case OrderStatusActionType.confirmToken:
+        _confirmToken(data);
+        EventTrackerOrder.clickOrderDetailOperationBtn('Steam令牌确认');
+        break;
+    }
+  }
+
+  _cancelOrder(Order order) async {
+    if (!mounted || !order.isCancellable) {
+      presentCancelOrderDelayedDialog(context);
+      return;
+    }
+    final ret = await presentCancelOrderConfirmDialog(context);
+    if (ret != true) {
+      return;
+    }
+    if (order.tradeOfferId != null) {
+      _receiveOrder(order);
+      return;
+    }
+    try {
+      context.showLoading();
+      final resp = await BaseNetWork.instance.openapi.getOrderApi().cancelOrder(
+          orderCancel: OrderCancel((i) => i.orderId = order.orderId));
+      context.hideLoading();
+      if (resp.data?.code == 0) {
+        presentCancelOrderSuccessDialog(context);
+      } else {
+        presentCancelOrderFailDialog(
+            context, resp.data?.msg ?? S.current.unknownError);
+      }
+    } catch (e) {
+      context.hideLoading();
+      presentCancelOrderFailDialog(context, e.asErrorString());
+    }
   }
 
   /// 未支付的需要支付

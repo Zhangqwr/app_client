@@ -6,13 +6,14 @@ import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:flutter/cupertino.dart';
 
 /// 店铺关闭 弹窗
+/// 店铺离线不再允许上架
 Future<DialogPopValue?> presentShopOfflineDialog(BuildContext context,
     {String? title}) {
   // 打点：【离线弹窗】店铺离线
   EventTrackerInventory.shopOfflinePanelShow();
   return AppDialog<DialogPopValue?>(
     title: title ?? S.current.shopOffline,
-    content: S.current.shopOfflineAreYouSureSell,
+    content: S.current.cannotSellWhenShopOffline,
     barrierDismissible: false,
     // delayed: AppDialog.defaultDelay,
     actions: [
@@ -24,10 +25,10 @@ Future<DialogPopValue?> presentShopOfflineDialog(BuildContext context,
         },
       ),
       AppDialogAction.confirm(
-        title: S.current.continueOnSell,
+        title: S.current.iSee,
         onTap: () {
           // 打点：【离线弹窗】点击继续上架
-          EventTrackerInventory.clickShopOfflinePanelContinue();
+          // EventTrackerInventory.clickShopOfflinePanelContinue();
           Navigator.pop(context, DialogPopValueOk());
         },
       ),

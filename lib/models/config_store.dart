@@ -45,6 +45,9 @@ abstract class DefaultConfig {
 
   /// 更新Steam Cookie时是否上传Store的Cookie（0/1）
   static int uploadSteamStoreCookie = 0;
+
+  /// 购买后的多长时间后可以取消订单。单位秒，格式化为分钟显示
+  static int cancelOrderDelay = 1800;
 }
 
 /// 后台配置
@@ -193,6 +196,12 @@ class ConfigStore {
         'upload-steam-store-cookie', DefaultConfig.uploadSteamStoreCookie);
     return value == '1';
   }
+
+  String get cancelOrderDelay =>
+      getRealValue("cancel-order-delay", DefaultConfig.cancelOrderDelay);
+  int get cancelOrderDelayByNumber =>
+      cancelOrderDelay.toIntOr(DefaultConfig.cancelOrderDelay);
+  int get cancelOrderDelayByMinutes => cancelOrderDelayByNumber ~/ 60;
 
   String getRealValue(String key, dynamic defaultValue) {
     try {

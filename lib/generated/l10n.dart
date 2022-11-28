@@ -8379,6 +8379,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Steam参考价en`
+  String get steamReferencePrice {
+    return Intl.message(
+      'Steam参考价en',
+      name: 'steamReferencePrice',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

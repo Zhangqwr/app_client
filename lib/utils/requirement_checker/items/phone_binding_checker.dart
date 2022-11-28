@@ -14,7 +14,9 @@ class PhoneBindingChecker implements RequirementItemChecker<bool?> {
     if (response != null) {
       return false;
     }
-    return defaultUserModel.user?.phoneNumber == null;
+
+    return SpUtil.getBool(UserPreferencesKey.skipBindingPhone) == false &&
+        defaultUserModel.user?.phoneNumber == null;
   }
 
   @override
@@ -24,7 +26,8 @@ class PhoneBindingChecker implements RequirementItemChecker<bool?> {
       "business": forBusiness.toString(),
       "reason": this.eventTrackerReason,
     });
-    NavigatorUtils.push(context, BindPhoneInputNumberPageRoute());
-    return true;
+    final ret =
+        await NavigatorUtils.push(context, BindPhoneInputNumberPageRoute());
+    return ret == true;
   }
 }
