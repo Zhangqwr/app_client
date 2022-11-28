@@ -5,8 +5,10 @@ import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/app_update.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:flutter/material.dart';
@@ -23,11 +25,15 @@ class AboutPage extends StatefulWidget {
 class _AboutPageState extends State<AboutPage> {
   String versionText = "Version -";
 
+  /// 有无新版本提示
+  bool isNewVersion = false;
+
   Future<String> getVersion() async {
     PackageInfo packageInfo = await PackageInfo.fromPlatform();
     setState(() {
       versionText =
           "Version " + packageInfo.version + "（${packageInfo.buildNumber}）";
+      isNewVersion = packageInfo.version == ConfigStore.instance.latestVersion ? false : true;
     });
     return packageInfo.version;
   }
@@ -92,7 +98,7 @@ class _AboutPageState extends State<AboutPage> {
                                     style: TextStyle(
                                         color: Color(0xff333333),
                                         fontSize: 16)),
-                                Text(versionText,
+                                Text(ConfigStore.instance.latestVersion,
                                     style: TextStyle(
                                         color: Color(0xff666666), fontSize: 16))
                               ],
@@ -112,14 +118,14 @@ class _AboutPageState extends State<AboutPage> {
                                   child: Row(
                                     children: [
                                       Badge(
-                                        showBadge: true, // 隐藏红点提示
+                                        showBadge: isNewVersion, // 隐藏红点提示
                                         position: BadgePosition.topEnd(
                                             top: -12, end: -10),
                                         elevation: 0,
                                         padding: const EdgeInsets.all(4.0),
                                         badgeContent: Text(''),
                                         child: Text(
-                                          '有新版',
+                                          isNewVersion ? '有新版' : '无新版',
                                           style: TextStyle(
                                             color: Color(0xff666666),
                                             fontSize: 16,
@@ -127,6 +133,7 @@ class _AboutPageState extends State<AboutPage> {
                                         ),
                                       ),
                                       /// 无新版时可隐藏右箭头 icon
+                                      if (isNewVersion)
                                       Container(
                                         margin: const EdgeInsets.only(left: 10),
                                         child: Icon(Icons.arrow_forward_ios,
@@ -136,7 +143,9 @@ class _AboutPageState extends State<AboutPage> {
                                     ],
                                   ),
                                   onTap: () {
-                                    print('click');
+                                    if (isNewVersion) {
+                                      appUpdate();
+                                    }
                                   },
                                 )
                               ],

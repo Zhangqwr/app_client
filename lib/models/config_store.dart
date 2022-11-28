@@ -4,6 +4,10 @@ import 'package:intl/intl.dart';
 import 'package:openapi/openapi.dart';
 
 abstract class DefaultConfig {
+
+  /// 最新版本号
+  static String latestVersion = '0.0.0';
+
   /// 最小出售费率金额
   static double minEarnings = 0.01;
 
@@ -74,6 +78,10 @@ class ConfigStore {
     }
     return false;
   }
+
+  /// 最新版本号
+  String get latestVersion =>
+      getRealValue('latest-version', DefaultConfig.latestVersion);
 
   /// 出售费率
   double get sellRate => sellRateString.toDoubleOr(DefaultConfig.sellRate);
