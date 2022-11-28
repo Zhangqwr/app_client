@@ -5,8 +5,11 @@ import 'package:openapi/openapi.dart';
 
 abstract class DefaultConfig {
 
-  /// 最新版本号
-  static String latestVersion = '0.0.0';
+  ///  安卓最新版本号
+  static String androidLatestVersion = '0.0.0';
+
+  ///  ios最新版本号
+  static String iosLatestVersion = '0.0.0';
 
   /// 最小出售费率金额
   static double minEarnings = 0.01;
@@ -79,9 +82,13 @@ class ConfigStore {
     return false;
   }
 
-  /// 最新版本号
-  String get latestVersion =>
-      getRealValue('latest-version', DefaultConfig.latestVersion);
+  /// 安卓最新版本号
+  String get androidLatestVersion =>
+      getRealValue('android-latest-version', DefaultConfig.androidLatestVersion);
+
+  /// 安卓最新版本号
+  String get iosLatestVersion =>
+      getRealValue('ios-latest-version', DefaultConfig.iosLatestVersion);
 
   /// 出售费率
   double get sellRate => sellRateString.toDoubleOr(DefaultConfig.sellRate);

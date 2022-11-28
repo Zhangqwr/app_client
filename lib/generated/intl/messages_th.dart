@@ -368,6 +368,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "currentLanguage": m8,
         "currentSelling": MessageLookupByLibrary.simpleMessage("การขาย"),
         "currentSellingNum": MessageLookupByLibrary.simpleMessage("การขาย"),
+        "currentVersionNumber": MessageLookupByLibrary.simpleMessage("当前版本"),
         "currentWanting": MessageLookupByLibrary.simpleMessage("ประกาศซื้อ"),
         "currentWantingNum": m9,
         "custom": MessageLookupByLibrary.simpleMessage("กําหนดเอง"),
@@ -666,6 +667,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "การเข้าสู่ระบบ Steam ของคุณไม่ถูกต้อง โปรดเข้าสู่ระบบใหม่"),
         "networkError":
             MessageLookupByLibrary.simpleMessage("อินเตอร์เน็ตผิดพลาด"),
+        "newEditionUpdateText": MessageLookupByLibrary.simpleMessage("新版更新"),
+        "newVersion": MessageLookupByLibrary.simpleMessage("有新版"),
         "nextStep": MessageLookupByLibrary.simpleMessage("ถัดไป"),
         "nickName": MessageLookupByLibrary.simpleMessage("ชื่อเล่น"),
         "noCollectClass":
@@ -690,6 +693,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "offLine": MessageLookupByLibrary.simpleMessage("ออฟไลน์"),
         "officialCustomerService":
             MessageLookupByLibrary.simpleMessage("บริการลูกค้าเป็นทางการ"),
+        "oldVersion": MessageLookupByLibrary.simpleMessage("无新版"),
         "onLine": MessageLookupByLibrary.simpleMessage("ออนไลน์"),
         "onSellFail":
             MessageLookupByLibrary.simpleMessage("วางขายสินค้าไม่สำเร็จ"),

@@ -371,6 +371,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "currentSelling":
             MessageLookupByLibrary.simpleMessage("Current selling"),
         "currentSellingNum": MessageLookupByLibrary.simpleMessage("On sale"),
+        "currentVersionNumber": MessageLookupByLibrary.simpleMessage("当前版本"),
         "currentWanting":
             MessageLookupByLibrary.simpleMessage("Current purchase order"),
         "currentWantingNum": m9,
@@ -673,6 +674,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "needVerifyYourSteamAccount": MessageLookupByLibrary.simpleMessage(
             "Your Steam login is invalid, please log in again"),
         "networkError": MessageLookupByLibrary.simpleMessage("Network error"),
+        "newEditionUpdateText": MessageLookupByLibrary.simpleMessage("新版更新"),
+        "newVersion": MessageLookupByLibrary.simpleMessage("有新版"),
         "nextStep": MessageLookupByLibrary.simpleMessage("Next step"),
         "nickName": MessageLookupByLibrary.simpleMessage("Nick name"),
         "noCollectClass": MessageLookupByLibrary.simpleMessage("No collection"),
@@ -696,6 +699,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "offLine": MessageLookupByLibrary.simpleMessage("Offline"),
         "officialCustomerService":
             MessageLookupByLibrary.simpleMessage("Official customer service"),
+        "oldVersion": MessageLookupByLibrary.simpleMessage("无新版"),
         "onLine": MessageLookupByLibrary.simpleMessage("Online"),
         "onSellFail": MessageLookupByLibrary.simpleMessage("On sell failed"),
         "onSelling": MessageLookupByLibrary.simpleMessage("On sell"),

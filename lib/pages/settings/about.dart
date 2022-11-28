@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:badges/badges.dart';
 import 'package:cs2go_app/constants/agreement.dart';
 import 'package:cs2go_app/constants/colors.dart';
@@ -33,7 +35,14 @@ class _AboutPageState extends State<AboutPage> {
     setState(() {
       versionText =
           "Version " + packageInfo.version + "（${packageInfo.buildNumber}）";
-      isNewVersion = packageInfo.version == ConfigStore.instance.latestVersion ? false : true;
+
+      if ((packageInfo.version == ConfigStore.instance.androidLatestVersion) && Platform.isAndroid) {
+        isNewVersion = false;
+      } else if ((packageInfo.version == ConfigStore.instance.iosLatestVersion) && Platform.isIOS) {
+        isNewVersion = false;
+      } else {
+        isNewVersion = true;
+      }
     });
     return packageInfo.version;
   }
@@ -94,11 +103,15 @@ class _AboutPageState extends State<AboutPage> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text('当前版本',
+                                Text(S.current.currentVersionNumber,
                                     style: TextStyle(
                                         color: Color(0xff333333),
                                         fontSize: 16)),
-                                Text(ConfigStore.instance.latestVersion,
+                                Text(
+                                    Platform.isAndroid
+                                        ? ConfigStore
+                                            .instance.androidLatestVersion
+                                        : ConfigStore.instance.iosLatestVersion,
                                     style: TextStyle(
                                         color: Color(0xff666666), fontSize: 16))
                               ],
@@ -110,7 +123,7 @@ class _AboutPageState extends State<AboutPage> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text('新版更新',
+                                Text(S.current.newEditionUpdateText,
                                     style: TextStyle(
                                         color: Color(0xff333333),
                                         fontSize: 16)),
@@ -118,28 +131,31 @@ class _AboutPageState extends State<AboutPage> {
                                   child: Row(
                                     children: [
                                       Badge(
-                                        showBadge: isNewVersion, // 隐藏红点提示
+                                        showBadge: isNewVersion,
+                                        // 隐藏红点提示
                                         position: BadgePosition.topEnd(
                                             top: -12, end: -10),
                                         elevation: 0,
                                         padding: const EdgeInsets.all(4.0),
                                         badgeContent: Text(''),
                                         child: Text(
-                                          isNewVersion ? '有新版' : '无新版',
+                                          isNewVersion ? S.current.newVersion : S.current.oldVersion,
                                           style: TextStyle(
                                             color: Color(0xff666666),
                                             fontSize: 16,
                                           ),
                                         ),
                                       ),
+
                                       /// 无新版时可隐藏右箭头 icon
                                       if (isNewVersion)
-                                      Container(
-                                        margin: const EdgeInsets.only(left: 10),
-                                        child: Icon(Icons.arrow_forward_ios,
-                                            color: AppColors.color666,
-                                            size: 13),
-                                      ),
+                                        Container(
+                                          margin:
+                                              const EdgeInsets.only(left: 10),
+                                          child: Icon(Icons.arrow_forward_ios,
+                                              color: AppColors.color666,
+                                              size: 13),
+                                        ),
                                     ],
                                   ),
                                   onTap: () {

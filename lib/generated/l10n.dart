@@ -8389,6 +8389,46 @@ class S {
       args: [],
     );
   }
+
+  /// `当前版本`
+  String get currentVersionNumber {
+    return Intl.message(
+      '当前版本',
+      name: 'currentVersionNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `新版更新`
+  String get newEditionUpdateText {
+    return Intl.message(
+      '新版更新',
+      name: 'newEditionUpdateText',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `有新版`
+  String get newVersion {
+    return Intl.message(
+      '有新版',
+      name: 'newVersion',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `无新版`
+  String get oldVersion {
+    return Intl.message(
+      '无新版',
+      name: 'oldVersion',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
