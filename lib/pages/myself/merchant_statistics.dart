@@ -19,7 +19,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
-
 /*
 * 商家中心页面
 */
@@ -146,19 +145,20 @@ class _MerchantPageState extends State<MerchantPage>
         ),
 
         /// 充值余额
-        Container(
-          padding: EdgeInsets.only(left: 18, right: 18, top: 22, bottom: 22),
-          margin: EdgeInsets.only(left: 18, right: 18, top: 14),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
-            color: Color.fromRGBO(255, 255, 255, 1),
-          ),
-          child: Material(
-            color: Colors.transparent,
-            child: InkWell(
-              onTap: () {
-                NavigatorUtils.pushNamed(context, WalletRouteNames.myWallet);
-              },
+        Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: () {
+              NavigatorUtils.pushNamed(context, WalletRouteNames.myWallet);
+            },
+            child: Container(
+              padding:
+                  EdgeInsets.only(left: 18, right: 18, top: 22, bottom: 22),
+              margin: EdgeInsets.only(left: 18, right: 18, top: 14),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(8),
+                color: Color.fromRGBO(255, 255, 255, 1),
+              ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -183,41 +183,43 @@ class _MerchantPageState extends State<MerchantPage>
         ),
 
         /// 店铺设置
-        Container(
-            padding: EdgeInsets.only(left: 18, right: 18, top: 22, bottom: 22),
-            margin: EdgeInsets.only(left: 18, right: 18, top: 14),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8),
-              color: Color.fromRGBO(255, 255, 255, 1),
-            ),
-            child: Material(
-              color: Colors.transparent,
-              child: InkWell(
-                onTap: () {
-                  NavigatorUtils.push(context,
-                      ShopSettingPageRoute(fromPage: PageNameEnum.mySelf));
-                },
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      '店铺设置',
-                      style: TextStyle(
-                        color: AppColors.color333,
-                        fontSize: 18,
-                        fontWeight: FontWeight.w400,
-                        decoration: TextDecoration.none,
-                      ),
-                    ),
-                    IconFont(
-                      IconNames.icon_details,
-                      size: 12,
-                      color: '#666666',
-                    )
-                  ],
-                ),
+        Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: () {
+              NavigatorUtils.push(
+                  context, ShopSettingPageRoute(fromPage: PageNameEnum.mySelf));
+            },
+            child: Container(
+              padding:
+                  EdgeInsets.only(left: 18, right: 18, top: 22, bottom: 22),
+              margin: EdgeInsets.only(left: 18, right: 18, top: 14),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(8),
+                color: Color.fromRGBO(255, 255, 255, 1),
               ),
-            ))
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    '店铺设置',
+                    style: TextStyle(
+                      color: AppColors.color333,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w400,
+                      decoration: TextDecoration.none,
+                    ),
+                  ),
+                  IconFont(
+                    IconNames.icon_details,
+                    size: 12,
+                    color: '#666666',
+                  )
+                ],
+              ),
+            ),
+          ),
+        ),
       ]),
     );
   }

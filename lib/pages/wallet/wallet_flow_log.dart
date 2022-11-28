@@ -18,16 +18,36 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
+import 'models/wallet_flow_log_model.dart';
+
 /*
 * 流水明细
 */
 
-class WalletFlowLogModel extends ViewStateRefreshListModel<AccountingFlow> {
+class WalletFlowLogData extends ViewStateRefreshListModel<AccountingFlow> {
   @override
   Future<List<AccountingFlow>> loadData({int pageNum = 1}) async {
     final api = BaseNetWork.instance.openapi.getAccountApi();
-    final resp = await api.accountingFlow(page: pageNum, size: pageSize);
+    final resp = await api.accountingFlow(page: pageNum, size: 30);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
+      final result = resp.data!.items.asList();
+
+      List<WalletFlowLogModel> listArr = [];
+
+      result.forEach((el) {
+        for (var i = 0; i < listArr.length; i++) {
+          // 对比相同的字段key，相同放入对应的数组
+          if (listArr[i].createTime.toString().substring(0, 10) ==
+              el.createTime.toString().substring(0, 10)) {
+            listArr[i].childrenList.add(el);
+            return;
+          }
+        }
+        listArr.add(new WalletFlowLogModel(el));
+      });
+      
+      print(listArr[0].childrenList.length);
+
       return resp.data!.items.asList();
     }
     return [];
@@ -43,7 +63,7 @@ class WalletFlowLogPage extends StatefulWidget {
 }
 
 class _WalletFlowPageState extends State<WalletFlowLogPage> {
-  WalletFlowLogModel model = WalletFlowLogModel();
+  WalletFlowLogData model = WalletFlowLogData();
 
   UserModel? user;
 
@@ -89,7 +109,7 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
               ),
               Expanded(
                 child: Scaffold(
-                  body: ProviderWidget<WalletFlowLogModel>(
+                  body: ProviderWidget<WalletFlowLogData>(
                     builder: buildWalletFlowLog,
                     model: model,
                     onModelReady: (model) => model.initData(),
@@ -106,16 +126,16 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
   }
 
   Widget buildWalletFlowLog(
-      BuildContext context, WalletFlowLogModel model, Widget? child) {
+      BuildContext context, WalletFlowLogData model, Widget? child) {
     return CustomRefreshListWidget(
       productRealWidget: () {
         return ListView.separated(
           padding: EdgeInsets.only(
-              top: 6, bottom: MediaQuery.of(context).padding.bottom),
+              top: 0, bottom: MediaQuery.of(context).padding.bottom),
           itemCount: model.list.length,
           separatorBuilder: (context, index) => const Divider(
-            height: 6,
-            thickness: 6,
+            height: 0,
+            thickness: 0,
             color: Colors.transparent,
           ),
           itemBuilder: (context, index) {
@@ -137,7 +157,7 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
   Widget buildItem(BuildContext context, AccountingFlow item) {
     return Container(
       width: double.infinity,
-      margin: EdgeInsets.only(left: 18, right: 18, top: 14, bottom: 10),
+      margin: EdgeInsets.only(left: 18, right: 18, top: 14),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8),
         color: AppColors.colorFFF,
@@ -194,6 +214,7 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
+                    /// 退款、购买文案
                     Text(
                       getFinancialFlowType(item.type, item.amount),
                       style: TextStyle(
@@ -202,6 +223,8 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
                           fontWeight: FontWeight.w500,
                           decoration: TextDecoration.none),
                     ),
+
+                    /// 右侧金额
                     Text(
                       item.amount < 0
                           ? "- " +
@@ -222,6 +245,8 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
                 ),
                 Padding(
                   padding: const EdgeInsets.only(top: 6.0),
+
+                  /// 当前余额
                   child: Text(
                     ((item.balance ?? 0) + (item.cashBalance ?? 0))
                         .toStringAsFixed(2)
@@ -233,6 +258,8 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
                         decoration: TextDecoration.none),
                   ),
                 ),
+
+                /// 付款时间
                 Padding(
                   padding: const EdgeInsets.only(top: 6.0),
                   child: Text(
@@ -279,6 +306,7 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
                         fontWeight: FontWeight.w500,
                         decoration: TextDecoration.none),
                   ),
+
                   /// 冻结余额
                   Text(
                     user!.freezeBalance.insertSymbolAtStart(),
