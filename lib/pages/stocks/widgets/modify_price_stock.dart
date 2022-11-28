@@ -128,7 +128,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                       _buildNameAndNumber(),
                       Spacer(),
                       RichTextBuilder.build(
-                        '${S.current.referencePrice}{${data.price.toStringAsFixed(2).insertSymbolAtStart()}}',
+                        '${S.current.steamReferencePrice}{${data.steamPrice.toStringAsFixed(2).insertSymbolAtStart()}}',
                       ),
                     ],
                   ),

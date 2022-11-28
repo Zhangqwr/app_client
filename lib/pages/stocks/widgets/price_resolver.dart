@@ -1,5 +1,6 @@
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/stocks/model/key_value_pocket.dart';
@@ -12,6 +13,7 @@ import 'package:cs2go_app/pages/stocks/widgets/sell_earning_bar.dart';
 import 'package:cs2go_app/utils/calculator.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/button/button.dart';
+import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -209,14 +211,22 @@ class _PriceResolverState extends State<PriceResolver> {
                         ),
                       ),
                       Gaps.hGap10,
-                      // 上架按钮
                       Flexible(
                         child: AppButton.positive(
                           height: 37,
                           padding: AppButton.defaultHorizontal,
                           alignment: Alignment.center,
                           text: widget.confirmText,
-                          onPressed: () {
+                          onPressed: () async {
+                            /// 收起键盘，避免Dialog消失时键盘再次弹起
+                            await context.hideKeyboard();
+
+                            /// 价格没有填写
+                            if (widget.items
+                                .any((element) => element.offer == null)) {
+                              toastInfo(S.current.pleaseConfirmAllPrice);
+                              return;
+                            }
                             widget.onConfirm();
                           },
                         ),

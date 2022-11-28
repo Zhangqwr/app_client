@@ -67,14 +67,6 @@ class _ConfirmPricePageState extends State<ConfirmPricePage> {
     // 打点：点击上架
     EventTrackerInventory.clickConfirmPricePageArriveBtn();
 
-    /// 收起键盘，避免Dialog消失时键盘再次弹起
-    await context.hideKeyboard();
-
-    /// 价格没有填写
-    if (widget.items.any((element) => element.offer == null)) {
-      toastInfo(S.current.pleaseConfirmAllPrice);
-      return;
-    }
     final checker = RequirementChecker.only(items: [
       RequirementItem.account,
       RequirementItem.shop,

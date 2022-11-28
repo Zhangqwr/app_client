@@ -837,6 +837,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "steamMarket": MessageLookupByLibrary.simpleMessage("Steam 市场"),
         "steamPerfectInformation":
             MessageLookupByLibrary.simpleMessage("完善Steam信息"),
+        "steamReferencePrice": MessageLookupByLibrary.simpleMessage("Steam参考价"),
         "steamRegisterTimeUnavailable":
             MessageLookupByLibrary.simpleMessage("无法获取Steam注册时间"),
         "steamTradeUrlError":
