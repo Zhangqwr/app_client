@@ -34,17 +34,28 @@ class WalletFlowLogData extends ViewStateRefreshListModel<AccountingFlow> {
 
   onCompleted(List<AccountingFlow> data) {
     List<WalletFlowLogModel> listArr = [];
+    WalletFlowLogModel? lastedSectionModel;
 
-    this.list.forEach((el) {
-      for (var i = 0; i < listArr.length; i++) {
-        if (listArr[i].createTime.toString().substring(0, 10) ==
-            el.createTime.toString().substring(0, 10)) {
-          listArr[i].childrenList.add(el);
-          return;
+    for (int i = 0; i < this.list.length; i++) {
+      final item = this.list[i];
+      final itemDay = item.createTime.formattedByYYYYMMDD;
+
+      if (lastedSectionModel != null) {
+        final lastedSectionDay =
+            lastedSectionModel.createTime.formattedByYYYYMMDD;
+        if (itemDay == lastedSectionDay) {
+          lastedSectionModel.childrenList.add(item);
+          continue;
+        } else {
+          lastedSectionModel = null;
         }
       }
-      listArr.add(new WalletFlowLogModel(el));
-    });
+      if (lastedSectionModel == null) {
+        lastedSectionModel = WalletFlowLogModel(item);
+        listArr.add(lastedSectionModel);
+      }
+    }
+
     listProcessed = listArr;
   }
 
