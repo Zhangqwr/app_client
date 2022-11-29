@@ -93,6 +93,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
   FocusNode? get _priceFocusNode => priceFocusNode;
 
   int get groupCount => (data.children?.length ?? 0) + 1;
+  bool get groupMode => groupCount > 1;
 
   @override
   Widget build(BuildContext context) {
@@ -139,31 +140,31 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
             ),
           ),
 
-          /// 磨损、印花、款式
-          AccessoryAbrasionSticker(
-            exteriorValue: data.abrasion,
-            stickerJson: data.stickers,
-            phaseValue: data.phaseName,
-            phaseColor: data.phaseColor,
-          ),
-
-          SizedBox(height: enableComment ? Dimens.gap8 : 0),
+          /// 磨损、印花、款式，在合并模式不显示
+          if (!groupMode)
+            AccessoryAbrasionSticker(
+              exteriorValue: data.abrasion,
+              stickerJson: data.stickers,
+              phaseValue: data.phaseName,
+              phaseColor: data.phaseColor,
+            ),
 
           /// 描述
-          enableComment
-              ? _buildGreyContainer(
-                  TextField(
-                    decoration: const InputDecoration(
-                      hintText: '添加描述',
-                      hintStyle: TextStyle(fontSize: 13),
-                      border: InputBorder.none,
-                    ),
-                    style: const TextStyle(fontSize: 13),
-                    controller: _commentController,
-                    onChanged: (value) {},
-                  ),
-                )
-              : Container(),
+          if (!groupMode && enableComment) ...[
+            Gaps.vGap8,
+            _buildGreyContainer(
+              TextField(
+                decoration: const InputDecoration(
+                  hintText: '添加描述',
+                  hintStyle: TextStyle(fontSize: 13),
+                  border: InputBorder.none,
+                ),
+                style: const TextStyle(fontSize: 13),
+                controller: _commentController,
+                onChanged: (value) {},
+              ),
+            ),
+          ],
           const SizedBox(height: Dimens.gap8),
           if (data.failReason != null)
             Container(
