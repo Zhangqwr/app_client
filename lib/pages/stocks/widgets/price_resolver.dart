@@ -39,8 +39,8 @@ class PriceResolver extends StatefulWidget {
 class _PriceResolverState extends State<PriceResolver> {
   /// 盛放所有物品上输入框的TextEditingController
   late final _controllerPocket =
-      KeyValuePocket<num, TextEditingController>(builder: (key) {
-    final data = widget.items[key.toInt()];
+      KeyValuePocket<String, TextEditingController>(builder: (key) {
+    final data = widget.items.firstWhere((element) => element.appAsset == key);
     final ret = TextEditingController()
       ..text = (data.offer != null ? data.offer.toString() : '');
     ret.addListener(() {
@@ -48,6 +48,13 @@ class _PriceResolverState extends State<PriceResolver> {
     });
     return ret;
   });
+
+  /// 获取一遍，避免没有展示的条目没有创建TextEditingController
+  void _initControllerPocket() {
+    _controllerPocket.getValues(
+      byKeys: widget.items.map((e) => e.appAsset).toList(growable: false),
+    );
+  }
 
   /// 盛放所有物品上输入框的FocusNode
   late final _focusNodesPocket = KeyValuePocket<num, FocusNode>(builder: (key) {
@@ -84,9 +91,19 @@ class _PriceResolverState extends State<PriceResolver> {
       {required ModifyPriceStockDate forItem}) {
     try {
       // Log.d('value changed $value');
-      forItem.offer = double.parse(controller.text.trimCurrencySymbol());
+      final price = double.parse(controller.text.trimCurrencySymbol());
+      forItem.offer = price;
+      forItem.children?.forEach((element) {
+        element.offer = price;
+        _controllerPocket.getValue(byKey: element.appAsset).text =
+            controller.text;
+      });
     } catch (e) {
       forItem.offer = null;
+      forItem.children?.forEach((element) {
+        element.offer = null;
+        _controllerPocket.getValue(byKey: element.appAsset).text = "";
+      });
     }
     _updateStatistics();
   }
@@ -143,6 +160,7 @@ class _PriceResolverState extends State<PriceResolver> {
     // widget.items.forEach((element) {
     //   element.failReason = "定价太高了";
     // });
+    _initControllerPocket();
     _onMergeChanged();
   }
 
@@ -168,7 +186,8 @@ class _PriceResolverState extends State<PriceResolver> {
                   final data = _items[index];
                   return ModifyPriceStock(
                     data: data,
-                    priceController: _controllerPocket.getValue(byKey: index),
+                    priceController:
+                        _controllerPocket.getValue(byKey: data.appAsset),
                     priceFocusNode: _focusNodesPocket.getValue(byKey: index),
                   );
                 },
@@ -260,14 +279,10 @@ class _PriceResolverState extends State<PriceResolver> {
               });
             },
             onStrategyChange: (strategy) {
-              /// 获取一遍，避免没有展示的条目没有创建TextEditingController
-              _controllerPocket.getValues(
-                byKeys:
-                    List<num>.generate(widget.items.length, (index) => index),
-              );
               _controllerPocket.perform(
                 task: (key, value) {
-                  final item = widget.items[key.toInt()];
+                  final item = widget.items
+                      .firstWhere((element) => element.appAsset == key);
                   final price = strategy.resolvePrice(item);
                   value.text = price.toStringAsFixed(2).insertSymbolAtStart();
                   item.offer = price;
