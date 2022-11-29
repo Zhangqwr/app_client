@@ -12,15 +12,16 @@ class MarketListItemModel implements AccessoryCoverData {
 
   // 价格百分比（当前价格相对与steam价格的比例）
   num? get pricePercentage {
-    num currentPrice = base.publicPrice ?? 0;
-    num steamPrice = base.localSteamPrice;
-    // 当前价格无效 & steam价格无效 & 两者相等不计算
-    if (currentPrice <= 0 || steamPrice <= 0 || currentPrice == steamPrice) {
-      return null;
-    }
-
-    num percent = (currentPrice - steamPrice) / steamPrice;
-    return percent;
+    return base.discountRate;
+    // num currentPrice = base.publicPrice ?? 0;
+    // num steamPrice = base.localSteamPrice;
+    // // 当前价格无效 & steam价格无效 & 两者相等不计算
+    // if (currentPrice <= 0 || steamPrice <= 0 || currentPrice == steamPrice) {
+    //   return null;
+    // }
+    //
+    // num percent = (currentPrice - steamPrice) / steamPrice;
+    // return percent;
   }
 
   /// 价格百分比显示内容
@@ -30,7 +31,7 @@ class MarketListItemModel implements AccessoryCoverData {
       return null;
     }
 
-    String result = (percent * 100).toStringAsFixed(0) + '%';
+    String result = (percent).toStringAsFixed(0) + '%';
     return result.isNotEmpty ? result : null;
   }
 
