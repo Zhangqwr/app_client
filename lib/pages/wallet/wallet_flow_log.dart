@@ -119,6 +119,7 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
                 title: Text(S.current.flowDetails,
                     style: TextStyle(color: AppColors.colorFFF)),
               ),
+              // 账号余额、冻结余额
               Container(
                 margin: EdgeInsets.only(left: 18, right: 18, top: 10),
                 child: incomePrice(),
@@ -338,24 +339,27 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   /// 账号余额
-                  Text(
-                    user!.allBalance.insertSymbolAtStart(),
-                    style: TextStyle(
-                        color: AppColors.color333,
-                        fontSize: 31,
-                        fontWeight: FontWeight.w500,
-                        decoration: TextDecoration.none),
+                  Flexible(
+                    child: Text(
+                      user!.allBalance.insertSymbolAtStart(),
+                      style: TextStyle(
+                          color: AppColors.color333,
+                          fontSize: 31,
+                          fontWeight: FontWeight.w500,
+                          decoration: TextDecoration.none),
+                    ),
                   ),
-
                   /// 冻结余额
-                  Text(
-                    user!.freezeBalance.insertSymbolAtStart(),
-                    style: TextStyle(
-                        color: AppColors.color333,
-                        fontSize: 31,
-                        fontWeight: FontWeight.w500,
-                        decoration: TextDecoration.none),
-                  ),
+                  Flexible(
+                    child: Text(
+                      user!.freezeBalance.insertSymbolAtStart(),
+                      style: TextStyle(
+                          color: AppColors.color333,
+                          fontSize: 31,
+                          fontWeight: FontWeight.w500,
+                          decoration: TextDecoration.none),
+                    ),
+                  )
                 ],
               ),
               Padding(
