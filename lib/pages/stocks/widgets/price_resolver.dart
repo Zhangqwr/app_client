@@ -76,6 +76,10 @@ class _PriceResolverState extends State<PriceResolver> {
   GlobalKey _priceStrategyKey = GlobalKey();
   var _priceStrategyShow = false;
 
+  /// 是否为显示失败原因的模式。
+  bool get failMode =>
+      widget.items.where((element) => element.failReason != null).isNotEmpty;
+
   _onTextEditingControllerChanged(TextEditingController controller,
       {required ModifyPriceStockDate forItem}) {
     try {
@@ -136,6 +140,9 @@ class _PriceResolverState extends State<PriceResolver> {
   @override
   void initState() {
     super.initState();
+    widget.items.forEach((element) {
+      element.failReason = "定价太高了";
+    });
     _onMergeChanged();
   }
 
@@ -174,69 +181,70 @@ class _PriceResolverState extends State<PriceResolver> {
               ),
             ),
             // 底部工具栏
-            SafeAreaBar(
-              color: Colors.white,
-              children: [
-                const Divider(
-                  height: 1,
-                ),
-                Container(
-                  height: Dimens.toolbarHeight,
-                  child: Row(
-                    children: [
-                      SizedBox(
-                        height: double.infinity,
-                        width: 68,
-                        child: MergeButton(
-                          initMerged: _merged,
-                          onChange: (merged) {
-                            _merged = merged;
-                            setState(() {
-                              _onMergeChanged();
-                            });
-                          },
-                        ),
-                      ),
-                      Flexible(
-                        child: AppButton.negative(
-                          height: 37,
-                          padding: AppButton.defaultHorizontal,
-                          alignment: Alignment.center,
-                          text: S.current.setPrice,
-                          onPressed: () {
-                            setState(() {
-                              _priceStrategyShow = !_priceStrategyShow;
-                            });
-                          },
-                        ),
-                      ),
-                      Gaps.hGap10,
-                      Flexible(
-                        child: AppButton.positive(
-                          height: 37,
-                          padding: AppButton.defaultHorizontal,
-                          alignment: Alignment.center,
-                          text: widget.confirmText,
-                          onPressed: () async {
-                            /// 收起键盘，避免Dialog消失时键盘再次弹起
-                            await context.hideKeyboard();
-
-                            /// 价格没有填写
-                            if (widget.items
-                                .any((element) => element.offer == null)) {
-                              toastInfo(S.current.pleaseConfirmAllPrice);
-                              return;
-                            }
-                            widget.onConfirm();
-                          },
-                        ),
-                      ),
-                      Gaps.hGap15,
-                    ],
+            if (!failMode)
+              SafeAreaBar(
+                color: Colors.white,
+                children: [
+                  const Divider(
+                    height: 1,
                   ),
-                )
-              ],
-            )
+                  Container(
+                    height: Dimens.toolbarHeight,
+                    child: Row(
+                      children: [
+                        SizedBox(
+                          height: double.infinity,
+                          width: 68,
+                          child: MergeButton(
+                            initMerged: _merged,
+                            onChange: (merged) {
+                              _merged = merged;
+                              setState(() {
+                                _onMergeChanged();
+                              });
+                            },
+                          ),
+                        ),
+                        Flexible(
+                          child: AppButton.negative(
+                            height: 37,
+                            padding: AppButton.defaultHorizontal,
+                            alignment: Alignment.center,
+                            text: S.current.setPrice,
+                            onPressed: () {
+                              setState(() {
+                                _priceStrategyShow = !_priceStrategyShow;
+                              });
+                            },
+                          ),
+                        ),
+                        Gaps.hGap10,
+                        Flexible(
+                          child: AppButton.positive(
+                            height: 37,
+                            padding: AppButton.defaultHorizontal,
+                            alignment: Alignment.center,
+                            text: widget.confirmText,
+                            onPressed: () async {
+                              /// 收起键盘，避免Dialog消失时键盘再次弹起
+                              await context.hideKeyboard();
+
+                              /// 价格没有填写
+                              if (widget.items
+                                  .any((element) => element.offer == null)) {
+                                toastInfo(S.current.pleaseConfirmAllPrice);
+                                return;
+                              }
+                              widget.onConfirm();
+                            },
+                          ),
+                        ),
+                        Gaps.hGap15,
+                      ],
+                    ),
+                  )
+                ],
+              )
           ],
         ),
         Positioned(

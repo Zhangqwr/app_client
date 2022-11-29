@@ -104,4 +104,7 @@ class SellingInventory implements SteamStockData, ModifyPriceStockDate {
 
   @override
   double get steamPrice => base.sellPrice.toDouble();
+
+  @override
+  String? failReason;
 }

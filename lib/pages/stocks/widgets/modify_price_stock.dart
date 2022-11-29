@@ -63,6 +63,8 @@ abstract class ModifyPriceStockDate {
 
   /// 款式颜色
   String? get phaseColor;
+
+  String? failReason;
 }
 
 /// 用于显示修改价格的饰品
@@ -128,7 +130,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                       _buildNameAndNumber(),
                       Spacer(),
                       RichTextBuilder.build(
-                        '${S.current.steamReferencePrice}{${data.steamPrice.toStringAsFixed(2).insertSymbolAtStart()}}',
+                        '${S.current.steamReferencePrice} {${data.steamPrice.toStringAsFixed(2).insertSymbolAtStart()}}',
                       ),
                     ],
                   ),
@@ -163,47 +165,61 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                 )
               : Container(),
           const SizedBox(height: Dimens.gap8),
-          PriceTextField(
-            editingController: _priceController,
-            focusNode: _priceFocusNode,
-            currency: data.currency,
-            builder: (
-              BuildContext context,
-              TextEditingController? editingController,
-              TextInputType keyboardType,
-              List<TextInputFormatter> inputFormatters,
-              FocusNode focusNode,
-            ) {
-              return TextField(
-                keyboardType: keyboardType,
-                inputFormatters: inputFormatters,
-                controller: editingController,
-                focusNode: focusNode,
-                decoration: InputDecoration(
-                  isDense: true,
-                  filled: true,
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: Dimens.screenPadding,
-                    vertical: 12,
+          if (data.failReason != null)
+            Container(
+              color: AppColors.fromHex("#F43040").withOpacity(0.12),
+              height: 30,
+              alignment: Alignment.center,
+              child: Text(
+                data.failReason!,
+                style: TextStyle(
+                  fontSize: 13,
+                  color: AppColors.fromHex("#F43040"),
+                ),
+              ),
+            )
+          else
+            PriceTextField(
+              editingController: _priceController,
+              focusNode: _priceFocusNode,
+              currency: data.currency,
+              builder: (
+                BuildContext context,
+                TextEditingController? editingController,
+                TextInputType keyboardType,
+                List<TextInputFormatter> inputFormatters,
+                FocusNode focusNode,
+              ) {
+                return TextField(
+                  keyboardType: keyboardType,
+                  inputFormatters: inputFormatters,
+                  controller: editingController,
+                  focusNode: focusNode,
+                  decoration: InputDecoration(
+                    isDense: true,
+                    filled: true,
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: Dimens.screenPadding,
+                      vertical: 12,
+                    ),
+                    fillColor: AppColors.textFieldBackground,
+                    enabledBorder: _outlineInputBorder,
+                    focusedBorder: _outlineInputBorder,
+                    disabledBorder: _outlineInputBorder,
+                    errorBorder: _outlineInputBorder,
+                    focusedErrorBorder: _outlineInputBorder,
+                    hintText: S.of(context).hintTextInputPrice,
+                    hintStyle: const TextStyle(fontSize: 15),
+                    border: InputBorder.none,
                   ),
-                  fillColor: AppColors.textFieldBackground,
-                  enabledBorder: _outlineInputBorder,
-                  focusedBorder: _outlineInputBorder,
-                  disabledBorder: _outlineInputBorder,
-                  errorBorder: _outlineInputBorder,
-                  focusedErrorBorder: _outlineInputBorder,
-                  hintText: S.of(context).hintTextInputPrice,
-                  hintStyle: const TextStyle(fontSize: 15),
-                  border: InputBorder.none,
-                ),
-                style: const TextStyle(
-                  fontSize: 14,
-                  color: AppColors.primaryYellow,
-                ),
-                textAlign: TextAlign.center,
-              );
-            },
-          )
+                  style: const TextStyle(
+                    fontSize: 14,
+                    color: AppColors.primaryYellow,
+                  ),
+                  textAlign: TextAlign.center,
+                );
+              },
+            )
         ],
       ),
     );

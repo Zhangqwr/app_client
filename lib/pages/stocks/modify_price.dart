@@ -31,6 +31,7 @@ class ModifyPricePage extends StatelessWidget
   final _dialogActionEnabled = BehaviorSubject<bool>.seeded(true);
 
   ModifyPricePage({Key? key, required this.items}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

@@ -31,6 +31,7 @@ class SteamInventoryForCover implements AccessoryCoverData {
   /// 类别文字
   @override
   String? get qualityStr => showQialityAcronym(base.quality);
+
   /// 类别颜色
   @override
   String? get qualityColor => base.qualityColor;
@@ -121,4 +122,7 @@ class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
 
   @override
   double get steamPrice => (base.estimatePrice ?? 0).toDouble();
+
+  @override
+  String? failReason;
 }
