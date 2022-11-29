@@ -492,14 +492,14 @@ class _MyselfState extends State<Myself> {
           specialMeta: MenuSpecialMeta.shopSet,
         ),
         // 商家中心
-        // MenuMeta(
-        //   name: S.of(context).mineMenuItemTitleMerchantSet,
-        //   icon: Assets.images.my.iconMenuMerchan,
-        //   command: (BuildContext context) {
-        //     NavigatorUtils.push(
-        //         context, MerchantPageRoute());
-        //   },
-        // ),
+        MenuMeta(
+          name: S.of(context).mineMenuItemTitleMerchantSet,
+          icon: Assets.images.my.iconMenuMerchan,
+          command: (BuildContext context) {
+            NavigatorUtils.push(
+                context, MerchantPageRoute());
+          },
+        ),
         // 帮助中心
         MenuMeta(
           name: S.of(context).mineMenuItemTitleHelpCenter,
@@ -509,6 +509,16 @@ class _MyselfState extends State<Myself> {
           },
         ),
         // 在线客服
+        // MenuMeta(
+        //   name: S.of(context).onlineCustomerService,
+        //   icon: Assets.images.my.customerserviceIcon,
+        //   command: (BuildContext context) {
+        //     NavigatorUtils.push(context, CustomerServiceCenterRoute());
+        //   },
+        // ),
+      ]),
+      MenuGroup(name: "", columnNumber: 4, items: [
+        // 在线客服
         MenuMeta(
           name: S.of(context).onlineCustomerService,
           icon: Assets.images.my.customerserviceIcon,
@@ -516,17 +526,7 @@ class _MyselfState extends State<Myself> {
             NavigatorUtils.push(context, CustomerServiceCenterRoute());
           },
         ),
-      ]),
-      // MenuGroup(name: "", columnNumber: 4, items: [
-      //   // 在线客服
-      //   MenuMeta(
-      //     name: S.of(context).onlineCustomerService,
-      //     icon: Assets.images.my.customerserviceIcon,
-      //     command: (BuildContext context) {
-      //       NavigatorUtils.push(context, CustomerServiceCenterRoute());
-      //     },
-      //   ),
-      // ])
+      ])
     ];
   }
 

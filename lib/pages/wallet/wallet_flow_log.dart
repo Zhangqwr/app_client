@@ -24,11 +24,12 @@ import 'models/wallet_flow_log_model.dart';
 * 流水明细
 */
 
-class WalletFlowLogData extends ViewStateRefreshListModel<AccountingFlow> {
+class WalletFlowLogData extends ViewStateRefreshListModel<WalletFlowLogModel> {
   @override
-  Future<List<AccountingFlow>> loadData({int pageNum = 1}) async {
+  int get pageSize => 30;
+  Future<List<WalletFlowLogModel>> loadData({int pageNum = 1}) async {
     final api = BaseNetWork.instance.openapi.getAccountApi();
-    final resp = await api.accountingFlow(page: pageNum, size: 30);
+    final resp = await api.accountingFlow(page: pageNum, size: pageSize);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       final result = resp.data!.items.asList();
 
@@ -36,7 +37,6 @@ class WalletFlowLogData extends ViewStateRefreshListModel<AccountingFlow> {
 
       result.forEach((el) {
         for (var i = 0; i < listArr.length; i++) {
-          // 对比相同的字段key，相同放入对应的数组
           if (listArr[i].createTime.toString().substring(0, 10) ==
               el.createTime.toString().substring(0, 10)) {
             listArr[i].childrenList.add(el);
@@ -45,10 +45,7 @@ class WalletFlowLogData extends ViewStateRefreshListModel<AccountingFlow> {
         }
         listArr.add(new WalletFlowLogModel(el));
       });
-      
-      print(listArr[0].childrenList.length);
-
-      return resp.data!.items.asList();
+      return listArr;
     }
     return [];
   }
@@ -125,21 +122,26 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
     );
   }
 
-  Widget buildWalletFlowLog(
-      BuildContext context, WalletFlowLogData model, Widget? child) {
+  /// 流水列表
+  Widget buildWalletFlowLog(BuildContext context, WalletFlowLogData model,
+      Widget? child) {
     return CustomRefreshListWidget(
       productRealWidget: () {
         return ListView.separated(
           padding: EdgeInsets.only(
-              top: 0, bottom: MediaQuery.of(context).padding.bottom),
+              top: 0, bottom: MediaQuery
+              .of(context)
+              .padding
+              .bottom),
           itemCount: model.list.length,
-          separatorBuilder: (context, index) => const Divider(
+          separatorBuilder: (context, index) =>
+          const Divider(
             height: 0,
             thickness: 0,
             color: Colors.transparent,
           ),
           itemBuilder: (context, index) {
-            AccountingFlow item = model.list[index];
+            WalletFlowLogModel item = model.list[index];
             return buildItem(context, item);
           },
         );
@@ -154,7 +156,7 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
     );
   }
 
-  Widget buildItem(BuildContext context, AccountingFlow item) {
+  Widget buildItem(BuildContext context, WalletFlowLogModel item) {
     return Container(
       width: double.infinity,
       margin: EdgeInsets.only(left: 18, right: 18, top: 14),
@@ -164,8 +166,10 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
       ),
       child: Column(
         children: [
+
+          /// 流水头部日期
           Padding(
-              padding: const EdgeInsets.only(top: 11.0, bottom: 11.0),
+              padding: const EdgeInsets.only(top: 15.0, bottom: 15.0),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -181,7 +185,7 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
                     ),
                   ),
                   Text(
-                    '今天',
+                    simpleDate(item.createTime),
                     style: TextStyle(
                         color: AppColors.color000,
                         fontSize: 18,
@@ -203,76 +207,101 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
               )),
           const Divider(
             height: 1,
-            thickness: 1,
-            color: AppColors.listingSplit,
+            thickness: 0,
+            color: AppColors.loginInputBorderColor,
+          ),
+
+          /// 流水子列表
+          Container(
+            // color: Colors.blue,
+            margin: const EdgeInsets.only(left: 18.0, right: 18.0),
+            child: ListView.separated(
+              shrinkWrap: true,
+              physics: new NeverScrollableScrollPhysics(),
+              itemCount: item.childrenList.length,
+              padding: EdgeInsets.only(
+                  top: 0, bottom: 5),
+              separatorBuilder: (context, index) =>
+              const Divider(
+                height: 1,
+                thickness: 0,
+                color: AppColors.loginInputBorderColor,
+              ),
+              itemBuilder: (context, int index) {
+                return flowSubMenu(context, item.childrenList[index]);
+              },
+            ),
+          )
+        ],
+      ),
+    );
+  }
+
+  /// 流水子列表
+  Widget flowSubMenu(BuildContext context, AccountingFlow item) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 18.0, bottom: 18.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+
+              /// 退款、购买文案
+              Text(
+                getFinancialFlowType(item.type, item.amount),
+                style: TextStyle(
+                    color: AppColors.color000,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w500,
+                    decoration: TextDecoration.none),
+              ),
+
+              /// 右侧金额
+              Text(
+                item.amount < 0
+                    ? "- " +
+                    (0 - item.amount)
+                        .toStringAsFixed(2)
+                        .insertSymbolAtStart()
+                    : "+ " +
+                    (item.amount).toStringAsFixed(2).insertSymbolAtStart(),
+                style: TextStyle(
+                    color: AppColors.color000,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w500,
+                    decoration: TextDecoration.none),
+              ),
+            ],
           ),
           Padding(
-            padding: const EdgeInsets.all(18.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    /// 退款、购买文案
-                    Text(
-                      getFinancialFlowType(item.type, item.amount),
-                      style: TextStyle(
-                          color: AppColors.color000,
-                          fontSize: 15,
-                          fontWeight: FontWeight.w500,
-                          decoration: TextDecoration.none),
-                    ),
+            padding: const EdgeInsets.only(top: 6.0),
 
-                    /// 右侧金额
-                    Text(
-                      item.amount < 0
-                          ? "- " +
-                              (0 - item.amount)
-                                  .toStringAsFixed(2)
-                                  .insertSymbolAtStart()
-                          : "+ " +
-                              (item.amount)
-                                  .toStringAsFixed(2)
-                                  .insertSymbolAtStart(),
-                      style: TextStyle(
-                          color: AppColors.color000,
-                          fontSize: 20,
-                          fontWeight: FontWeight.w500,
-                          decoration: TextDecoration.none),
-                    ),
-                  ],
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(top: 6.0),
+            /// 当前余额
+            child: Text(
+              ((item.balance ?? 0) + (item.cashBalance ?? 0))
+                  .toStringAsFixed(2)
+                  .insertSymbolAtStart(),
+              style: TextStyle(
+                  color: AppColors.color666,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400,
+                  decoration: TextDecoration.none),
+            ),
+          ),
 
-                  /// 当前余额
-                  child: Text(
-                    ((item.balance ?? 0) + (item.cashBalance ?? 0))
-                        .toStringAsFixed(2)
-                        .insertSymbolAtStart(),
-                    style: TextStyle(
-                        color: AppColors.color666,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w400,
-                        decoration: TextDecoration.none),
-                  ),
-                ),
-
-                /// 付款时间
-                Padding(
-                  padding: const EdgeInsets.only(top: 6.0),
-                  child: Text(
-                    item.createTime.formattedDotByYYYYMDDHHMMSS,
-                    style: TextStyle(
-                      color: AppColors.color666,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w400,
-                      decoration: TextDecoration.none,
-                    ),
-                  ),
-                ),
-              ],
+          /// 付款时间
+          Padding(
+            padding: const EdgeInsets.only(top: 6.0),
+            child: Text(
+              item.createTime.formattedDotByYYYYMDDHHMMSS,
+              style: TextStyle(
+                color: AppColors.color666,
+                fontSize: 14,
+                fontWeight: FontWeight.w400,
+                decoration: TextDecoration.none,
+              ),
             ),
           ),
         ],
@@ -297,6 +326,7 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
+
                   /// 账号余额
                   Text(
                     user!.allBalance.insertSymbolAtStart(),
@@ -347,5 +377,9 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
         ),
       ),
     );
+  }
+
+  String simpleDate(DateTime time) {
+    return time.pastTimeRangeShow ?? '';
   }
 }

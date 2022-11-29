@@ -1118,6 +1118,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "toTheShelvesConfirm":
             MessageLookupByLibrary.simpleMessage("ยืนยันวางขายสินค้า"),
         "toTheShelvesResultNumberNotice": m21,
+        "today": MessageLookupByLibrary.simpleMessage("今日"),
         "tooManyWithdraw": MessageLookupByLibrary.simpleMessage(
             "ถึงจำนวนการถอนสูงสุดในวันนั้นแล้ว"),
         "tooMuchBuyOrderPleaseTryAgainLater":
@@ -1428,6 +1429,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "4. หากพบปัญหาการถอนเงิน โปรดติดต่อฝ่ายบริการลูกค้า"),
         "wrongSteamAccountError": MessageLookupByLibrary.simpleMessage(
             "บัญชี Steam ไม่ตรงกัน กรุณาเข้าสู่ระบบอีกครั้ง"),
+        "yesterday": MessageLookupByLibrary.simpleMessage("昨日"),
         "youCancelOrder": MessageLookupByLibrary.simpleMessage(
             "คุณได้ยกเลิกออเดอร์เรียบร้อย"),
         "youShouldResponseInTimeAfterBuy": m30,

@@ -836,5 +836,7 @@
   "currentVersionNumber":"当前版本",
   "newEditionUpdateText":"新版更新",
   "newVersion":"有新版",
-  "oldVersion":"无新版"
+  "oldVersion":"无新版",
+  "today":"今日",
+  "yesterday":"昨日"
 }

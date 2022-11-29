@@ -8429,6 +8429,26 @@ class S {
       args: [],
     );
   }
+
+  /// `今日`
+  String get today {
+    return Intl.message(
+      '今日',
+      name: 'today',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `昨日`
+  String get yesterday {
+    return Intl.message(
+      '昨日',
+      name: 'yesterday',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

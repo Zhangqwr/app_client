@@ -1121,6 +1121,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "toTheShelvesConfirm":
             MessageLookupByLibrary.simpleMessage("On sale confirm"),
         "toTheShelvesResultNumberNotice": m21,
+        "today": MessageLookupByLibrary.simpleMessage("今日"),
         "tooManyWithdraw": MessageLookupByLibrary.simpleMessage(
             "The number of withdrawals that day has reached the maximum."),
         "tooMuchBuyOrderPleaseTryAgainLater":
@@ -1431,6 +1432,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "4. Please contact customer service in case of any problem with cash withdrawal"),
         "wrongSteamAccountError": MessageLookupByLibrary.simpleMessage(
             "Wrong Steam account, please login again."),
+        "yesterday": MessageLookupByLibrary.simpleMessage("昨日"),
         "youCancelOrder": MessageLookupByLibrary.simpleMessage(
             "You have cancelled the order"),
         "youShouldResponseInTimeAfterBuy": m30,
