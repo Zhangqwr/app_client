@@ -17,11 +17,12 @@ abstract class ViewStateListModel<T> extends ViewStateModel {
       List<T> data = await loadData();
       if (data.isEmpty) {
         list.clear();
+        onCompleted(data);
         setEmpty();
       } else {
-        onCompleted(data);
         list.clear();
         list.addAll(data);
+        onCompleted(data);
         setIdle();
       }
     } catch (e) {
@@ -32,5 +33,6 @@ abstract class ViewStateListModel<T> extends ViewStateModel {
   // 加载数据
   Future<List<T>> loadData();
 
+  // 加载完数据，返回本次新增的数据（在list更新完再回调，没有数据返回空列表）
   onCompleted(List<T> data) {}
 }

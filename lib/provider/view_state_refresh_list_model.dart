@@ -134,11 +134,12 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
         refreshController.refreshCompleted();
         loadMoreFinished(noMore: true);
         list.clear();
+        onCompleted(data);
         setEmpty();
       } else {
-        onCompleted(data);
         list.clear();
         list.addAll(data);
+        onCompleted(data);
         refreshController.refreshCompleted();
         // 小于分页的数量,禁止上拉加载更多
         if (data.length < pageSize) {
@@ -170,11 +171,12 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
       final tempCurrentPageNum = _currentPageNum + 1;
       var data = await loadData(pageNum: tempCurrentPageNum);
       if (data.isEmpty) {
+        onCompleted(data);
         loadMoreFinished(noMore: true);
       } else {
         _currentPageNum = tempCurrentPageNum;
-        onCompleted(data);
         list.addAll(data);
+        onCompleted(data);
         if (data.length < pageSize) {
           loadMoreFinished(noMore: true);
         } else {
@@ -191,7 +193,7 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
     }
   }
 
-  // 加载数据
+  // 加载数据(子类需要覆写)
   @override
   Future<List<T>> loadData({int pageNum = 1});
 
@@ -200,6 +202,7 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
    */
   void clearListData() {
     list.clear();
+    loadMoreFinished();
     notifyListeners();
   }
 
