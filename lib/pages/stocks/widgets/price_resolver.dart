@@ -154,12 +154,19 @@ class _PriceResolverState extends State<PriceResolver> {
     );
   }
 
+  _reset() {
+    widget.items.forEach((element) {
+      element.offer = null;
+    });
+  }
+
   @override
   void initState() {
     super.initState();
     // widget.items.forEach((element) {
     //   element.failReason = "定价太高了";
     // });
+    _reset();
     _initControllerPocket();
     _onMergeChanged();
   }
