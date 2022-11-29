@@ -509,13 +509,15 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     );
   }
 
-  _onSellClick(BuildContext context) async {
+  _onSellClick(BuildContext context, {bool loopCheck = false}) async {
     if (_pocket.isEmpty == true) {
       toastInfo(S.current.selectGoodsToSell);
       return;
     }
-    // 上报点击上架
-    EventTrackerInventory.clickInventoryPageArriveBtn(_model.total);
+    if (!loopCheck) {
+      // 上报点击上架
+      EventTrackerInventory.clickInventoryPageArriveBtn(_model.total);
+    }
     final checker = RequirementChecker.only(items: [
       /// 账号封禁
       RequirementItem.account,
@@ -551,7 +553,8 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
 
       /// 绑定手机号流程完毕，可以继续上架
       else if (anyChecker is PhoneBindingChecker && ret == true) {
-        _navigateToConfirmPrice(context);
+        // 继续检查，可能存在PhoneBindingChecker后面的校验不通过的情况
+        _onSellClick(context, loopCheck: true);
       }
       return;
     }

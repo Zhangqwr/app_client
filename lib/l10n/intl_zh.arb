@@ -838,5 +838,8 @@
   "newVersion":"有新版",
   "oldVersion":"无新版",
   "today":"今日",
-  "yesterday":"昨日"
+  "yesterday":"昨日",
+  "stickerConfirmTips":"卖家需要确保上架后饰品印花信息与库存一致，发货前刮印花行为会导致账号被封禁",
+  "noNext":"不再提示",
+  "reconfirm":"重新确认"
 }

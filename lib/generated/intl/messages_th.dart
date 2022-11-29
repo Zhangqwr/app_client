@@ -680,6 +680,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "(ระยะเวลาของกิจกรรม ไม่เก็บค่าธรรมเนียม)"),
         "noMoreText":
             MessageLookupByLibrary.simpleMessage("ไม่มีข้อมูลอีกต่อไป"),
+        "noNext": MessageLookupByLibrary.simpleMessage("不再提示th"),
         "noneTransaction":
             MessageLookupByLibrary.simpleMessage("ซื้อขายไม่ได้"),
         "normalTransaction":
@@ -883,6 +884,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("แนะนำชุดเซตสกิน"),
         "recommendSectionTitle": MessageLookupByLibrary.simpleMessage(
             "การจับคู่ชุดสกินCSGO ที่เป็นมืออาชีพมากที่สุด"),
+        "reconfirm": MessageLookupByLibrary.simpleMessage("重新确认th"),
         "referencePrice": MessageLookupByLibrary.simpleMessage("ราคาอ้างอิง："),
         "referencePrices": MessageLookupByLibrary.simpleMessage("ราคาอ้างอิง"),
         "refresh": MessageLookupByLibrary.simpleMessage("รีเฟรช"),
@@ -1068,6 +1070,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "step4Info": MessageLookupByLibrary.simpleMessage(
             "ผู้ขายจะกดส่งสกินไปถึงคลังSTEAMของคุณภายใน12 ชั่วโมง"),
         "step4Title": MessageLookupByLibrary.simpleMessage("ผู้ขายจัดส่ง"),
+        "stickerConfirmTips": MessageLookupByLibrary.simpleMessage(
+            "卖家需要确保上架后饰品印花信息与库存一致，发货前刮印花行为会导致账号被封禁th"),
         "stickers": MessageLookupByLibrary.simpleMessage("สติกเกอร์"),
         "stickersAbrasion":
             MessageLookupByLibrary.simpleMessage("ค่าFloatสติกเกอร์"),

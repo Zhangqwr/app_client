@@ -552,6 +552,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "noFeeInPromotionPeriod":
             MessageLookupByLibrary.simpleMessage("（活动期间，暂免手续费）"),
         "noMoreText": MessageLookupByLibrary.simpleMessage("没有更多数据了"),
+        "noNext": MessageLookupByLibrary.simpleMessage("不再提示"),
         "noneTransaction": MessageLookupByLibrary.simpleMessage("不可交易"),
         "normalTransaction": MessageLookupByLibrary.simpleMessage("正常交易"),
         "noticeSystem": MessageLookupByLibrary.simpleMessage("系统通知"),
@@ -716,6 +717,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "recommendSection": MessageLookupByLibrary.simpleMessage("套装推荐"),
         "recommendSectionTitle":
             MessageLookupByLibrary.simpleMessage("最专业的CSGO饰品套装搭配"),
+        "reconfirm": MessageLookupByLibrary.simpleMessage("重新确认"),
         "referencePrice": MessageLookupByLibrary.simpleMessage("参考价："),
         "referencePrices": MessageLookupByLibrary.simpleMessage("参考价格"),
         "refresh": MessageLookupByLibrary.simpleMessage("刷新"),
@@ -861,6 +863,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "step4Info":
             MessageLookupByLibrary.simpleMessage("卖家将在12h内发货至您的STEAM库存"),
         "step4Title": MessageLookupByLibrary.simpleMessage("卖家发货"),
+        "stickerConfirmTips": MessageLookupByLibrary.simpleMessage(
+            "卖家需要确保上架后饰品印花信息与库存一致，发货前刮印花行为会导致账号被封禁"),
         "stickers": MessageLookupByLibrary.simpleMessage("印花"),
         "stickersAbrasion": MessageLookupByLibrary.simpleMessage("印花磨损"),
         "storeStatus": MessageLookupByLibrary.simpleMessage("店铺状态"),

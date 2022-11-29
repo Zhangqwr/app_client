@@ -70,7 +70,10 @@ class _ConfirmPricePageState extends State<ConfirmPricePage> {
     final checker = RequirementChecker.only(items: [
       RequirementItem.account,
       RequirementItem.shop,
-    ]);
+    ])
+      ..concat([
+        SellStickerChecker(),
+      ]);
     if (checker.isHeavy()) {
       context.showLoading();
     }
@@ -79,7 +82,10 @@ class _ConfirmPricePageState extends State<ConfirmPricePage> {
       context.hideLoading();
     }
     if (anyChecker != null) {
-      anyChecker.process(context, BusinessTypeEnum.sell);
+      final ret = await anyChecker.process(context, BusinessTypeEnum.sell);
+      if (anyChecker is SellStickerChecker && ret == true) {
+        _presentConfirmDialog(context);
+      }
       return;
     }
     _presentConfirmDialog(context);

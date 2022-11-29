@@ -685,6 +685,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "noFeeInPromotionPeriod": MessageLookupByLibrary.simpleMessage(
             "(During the event, the handling fee will be waived)"),
         "noMoreText": MessageLookupByLibrary.simpleMessage("No more data"),
+        "noNext": MessageLookupByLibrary.simpleMessage("不再提示en"),
         "noneTransaction":
             MessageLookupByLibrary.simpleMessage("Can\'t be traded"),
         "normalTransaction":
@@ -884,6 +885,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Recommend section"),
         "recommendSectionTitle": MessageLookupByLibrary.simpleMessage(
             "The most professional CSGO item set"),
+        "reconfirm": MessageLookupByLibrary.simpleMessage("重新确认en"),
         "referencePrice":
             MessageLookupByLibrary.simpleMessage("Reference price"),
         "referencePrices":
@@ -1071,6 +1073,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "Supplier will deliver item in 12 hours"),
         "step4Title":
             MessageLookupByLibrary.simpleMessage("Delivery by seller"),
+        "stickerConfirmTips": MessageLookupByLibrary.simpleMessage(
+            "卖家需要确保上架后饰品印花信息与库存一致，发货前刮印花行为会导致账号被封禁en"),
         "stickers": MessageLookupByLibrary.simpleMessage("Stickers"),
         "stickersAbrasion":
             MessageLookupByLibrary.simpleMessage("Stickers Wear value"),

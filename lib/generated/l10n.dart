@@ -8449,6 +8449,36 @@ class S {
       args: [],
     );
   }
+
+  /// `卖家需要确保上架后饰品印花信息与库存一致，发货前刮印花行为会导致账号被封禁en`
+  String get stickerConfirmTips {
+    return Intl.message(
+      '卖家需要确保上架后饰品印花信息与库存一致，发货前刮印花行为会导致账号被封禁en',
+      name: 'stickerConfirmTips',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `不再提示en`
+  String get noNext {
+    return Intl.message(
+      '不再提示en',
+      name: 'noNext',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `重新确认en`
+  String get reconfirm {
+    return Intl.message(
+      '重新确认en',
+      name: 'reconfirm',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
