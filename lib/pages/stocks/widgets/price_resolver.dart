@@ -140,9 +140,9 @@ class _PriceResolverState extends State<PriceResolver> {
   @override
   void initState() {
     super.initState();
-    widget.items.forEach((element) {
-      element.failReason = "定价太高了";
-    });
+    // widget.items.forEach((element) {
+    //   element.failReason = "定价太高了";
+    // });
     _onMergeChanged();
   }
 
