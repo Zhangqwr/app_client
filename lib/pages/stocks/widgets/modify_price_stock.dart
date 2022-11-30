@@ -110,6 +110,10 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
               children: [
                 CustomGestureDetector(
                   onTap: () {
+                    /// 折叠不提供调整功能
+                    if (data.children != null && data.children!.isNotEmpty) {
+                      return;
+                    }
                     turnToSecondaryDetails(
                         context: context,
                         appAsset: null,
