@@ -3,21 +3,27 @@ part of 'event_tracker.dart';
 /// 商城类型页相关的打点
 extension EventTrackerShare on EventTracker {
   /// 点击分享按钮
-  static clickShareBtn({required String? current}) async {
+  static clickShareBtn({required String? current, String? customMark}) async {
     if (current != null) {
-      EventTracker.unifiedReporting(
-          'share_content', {'share_state': 'start', 'path_from': current});
+      EventTracker.unifiedReporting('share_content', {
+        'share_state': 'start',
+        'path_from': current,
+        'custom_mark': customMark
+      });
     }
   }
 
   /// 点击分享按钮
   static clickShareChannelBtn(
-      {required String? current, required String channel}) async {
+      {required String? current,
+      required String channel,
+      String? customMark}) async {
     if (current != null) {
       EventTracker.unifiedReporting('share_content', {
         'share_state': 'end',
         'path_from': current,
-        'share_channel': channel
+        'share_channel': channel,
+        'custom_mark': customMark
       });
     }
   }

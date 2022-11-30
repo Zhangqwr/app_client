@@ -6,8 +6,8 @@ import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/routes/routes_setting.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
@@ -38,17 +38,18 @@ class SystemSettingPage extends StatelessWidget {
                     settingItemWidget(S.of(context).accountMsg, '', true, false,
                         () {
                       NavigatorUtils.pushNamed(
-                          context, RouteName.accountSetting);
+                          context, SettingRouteNames.accountSetting);
                     }),
                     // Steam设置入口
                     settingItemWidget(S.of(context).mineMenuItemTitleSteamSet,
                         '', true, false, () {
-                      NavigatorUtils.pushNamed(context, RouteName.steamSetting);
+                      NavigatorUtils.pushNamed(
+                          context, SettingRouteNames.steamSetting);
                     }),
                     settingItemWidget(S.of(context).settingLanguage,
                         S.of(context).languageCurrent, true, true, () {
                       NavigatorUtils.pushNamed(
-                          context, RouteName.languageSetting);
+                          context, SettingRouteNames.languageSetting);
                     }),
                     // 消息推送
                     // settingItemWidget(S.of(context).settingPush, '', true, () {
@@ -77,14 +78,15 @@ class SystemSettingPage extends StatelessWidget {
                         user.showPhone(context), true, true, () {
                       EventTrackerSetting.clickBindPhoneBtn(
                           user.user?.phoneNumber != null);
-                      NavigatorUtils.push(
-                          context, BindPhoneInputNumberPageRoute());
+                      NavigatorUtils.push(context,
+                          BindPhoneInputNumberPageRoute(enableSkip: false));
                     }),
                     Gaps.vGap8,
                     // 关于
                     settingItemWidget(
                         S.of(context).settingAbout, '', true, true, () {
-                      NavigatorUtils.pushNamed(context, RouteName.about);
+                      NavigatorUtils.pushNamed(
+                          context, SettingRouteNames.about);
                     })
                   ],
                 ),

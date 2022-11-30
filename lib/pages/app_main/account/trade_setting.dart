@@ -1,7 +1,7 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/routes/routes_setting.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:flutter/material.dart';
@@ -25,7 +25,7 @@ class TradeSetting extends StatelessWidget {
             titleTextStyle: const TextStyle(color: AppColors.color000),
             title: 'STEAM交易链接',
             onPressed: (context) {
-              NavigatorUtils.pushNamed(context, RouteName.steamSetting);
+              NavigatorUtils.pushNamed(context, SettingRouteNames.steamSetting);
             },
           ),
           SettingsTile(

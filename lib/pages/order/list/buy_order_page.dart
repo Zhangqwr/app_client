@@ -11,8 +11,6 @@ import 'package:flutter/material.dart';
 
 /// 所有购买订单列表
 class BuyOrderPage extends StatefulWidget with AppbarBuilder {
-  static const String routeName = "/orders/buy";
-
   /// 默认发送全部交易报价
   final bool? sendAllTradeOffer;
 

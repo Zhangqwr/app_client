@@ -4,8 +4,6 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/level_details/accessory_detail_page.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_status.dart';
-import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
@@ -181,12 +179,13 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
                         AccessoryAbrasion(
                           value: data.abrasion,
                           enableText: true,
+                          enableTextTitle: false,
                           textPadding:
                               const EdgeInsets.only(left: 4, right: 4, top: 4),
                           backgroundColor: Colors.black.withOpacity(0.5),
                           textColor: Colors.white,
                           arrowColor: '#FFFFFF',
-                          textFontSize: 6,
+                          textFontSize: 8,
                         )
                     ],
                   ),
@@ -239,7 +238,6 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
               onTap: () {
                 turnToSecondaryDetails(
                     context: context,
-                    fromMarket: true,
                     appAsset: null,
                     hashName: null,
                     steamAppAsset: data.assetsId);

@@ -1,9 +1,10 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
-import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/getPriceShow.dart';
 import 'package:flutter/material.dart';
 
@@ -17,7 +18,11 @@ class OrnamentsCard extends StatelessWidget {
   // 求购卡片视图
   final bool? want;
 
-  const OrnamentsCard({Key? key, required this.item, this.onTap, this.want})
+  // 清理附加信息标记
+  final bool? clean;
+
+  const OrnamentsCard(
+      {Key? key, required this.item, this.onTap, this.want, this.clean})
       : super(key: key);
 
   @override
@@ -27,7 +32,7 @@ class OrnamentsCard extends StatelessWidget {
 
   Widget _buildItem(BuildContext context) {
     const double borderRadius = 4;
-    return GestureDetector(
+    return CustomGestureDetector(
       onTap: onTap,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(borderRadius),
@@ -88,62 +93,93 @@ class OrnamentsCard extends StatelessWidget {
   价格组件
   */
   Widget _buildPrice(BuildContext context) {
-    List<Widget> widgets = [];
-    widgets.add(GetPriceShowWidget(
-        price: want == true
+    List<Widget> widgetsLeft = [];
+    List<Widget> widgetsRight = [];
+    var price = (want == true
             ? item.base.localMaxWantedPrice
-            : item.base.localMinSellPrice,
-        currency: item.base.currencyLocal));
-    widgets.add(Gaps.hGap8);
-    if (want == true) {
-      widgets.add(Flexible(
-          child: Text(
-        '${S.of(context).currentWantingNum('${formatNumberShow(item.base.wantedVolume)} ')}',
-        softWrap: false,
-        overflow: TextOverflow.ellipsis,
-        style: TextStyle(
-          color: AppColors.color999,
-          fontSize: 18.customFit,
-        ),
-      )));
-    } else {
-      // 在售数量
-      if (item.pricePercentageStr != null)
-        widgets.add(Flexible(
-          child: Container(
-            decoration: BoxDecoration(
-              color: AppColors.fromHex(item.pricePercentageColor, alpha: 0.2),
-              borderRadius: const BorderRadius.all(Radius.circular(2)),
+            : item.base.publicPrice) ??
+        0;
+    final currency =
+        want == true ? item.base.currencyLocal : item.base.publicCurrency;
+
+    /// 价格高于1000，取整
+    if (price > 1000) {
+      price = int.parse(price.toStringAsFixed(0));
+    }
+
+    widgetsLeft.add(GetPriceShowWidget(price: price, currency: currency));
+    widgetsLeft.add(Gaps.hGap8);
+    if (clean != true) {
+      if (want == true) {
+        // 求购卡片
+        widgetsRight.addAll([
+          IconFont(
+            IconNames.icon_a_asktobuy_app,
+            size: 9,
+            color: '#999999',
+          ),
+          Text(
+            ' ${formatNumberShow(item.base.wantedVolume)}',
+            softWrap: false,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: AppColors.color999,
+              fontSize: 18.customFit,
             ),
-            padding: const EdgeInsets.all(3),
-            child: Text(
-              '${item.pricePercentageStr}',
-              softWrap: false,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                // decoration: TextDecoration.lineThrough,
-                color: AppColors.fromHex(item.pricePercentageColor),
-                fontSize: 14.customFit,
+          )
+        ]);
+      } else {
+        // 售卖卡片
+        // 折扣价格
+        if (item.pricePercentageStr != null)
+          widgetsLeft.add(Flexible(
+            child: Container(
+              decoration: BoxDecoration(
+                color: AppColors.fromHex(item.pricePercentageColor, alpha: 0.2),
+                borderRadius: const BorderRadius.all(Radius.circular(20)),
+              ),
+              padding: const EdgeInsets.all(3),
+              child: Text(
+                '${item.pricePercentageStr}',
+                softWrap: false,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  // decoration: TextDecoration.lineThrough,
+                  color: AppColors.fromHex(item.pricePercentageColor),
+                  fontSize: 14.customFit,
+                ),
               ),
             ),
+          ));
+        widgetsRight.addAll([
+          IconFont(
+            IconNames.icon_amount_app,
+            size: 9,
+            color: '#999999',
           ),
-        ));
-      widgets.add(Flexible(
-          child: Text(
-        '${formatNumberShow(item.base.sellVolume)} ${S.of(context).currentSellingNum}',
-        softWrap: false,
-        overflow: TextOverflow.ellipsis,
-        style: TextStyle(
-          color: AppColors.color999,
-          fontSize: 18.customFit,
-        ),
-      )));
+          Text(
+            ' ${formatNumberShow(item.base.sellVolume)}',
+            softWrap: false,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: AppColors.color999,
+              fontSize: 18.customFit,
+            ),
+          )
+        ]);
+      }
     }
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: widgets,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Expanded(
+            child: Row(
+          children: widgetsLeft,
+        )),
+        ...widgetsRight
+      ],
     );
   }
 

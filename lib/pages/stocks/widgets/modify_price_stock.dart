@@ -1,6 +1,7 @@
 import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/level_details/accessory_detail_page.dart';
@@ -21,6 +22,12 @@ abstract class ModifyPriceStockDate {
   /// 封面数据
   AccessoryCoverData get coverData;
 
+  /// marketHashName
+  String? get marketHashName;
+
+  /// 通过marketHashName分组后的条目
+  List<ModifyPriceStockDate>? children;
+
   /// 标识物品来源. csgo or dota2
   int? get appId;
 
@@ -34,6 +41,8 @@ abstract class ModifyPriceStockDate {
 
   /// 售价
   double get price;
+
+  double get steamPrice;
 
   String get currency;
 
@@ -54,6 +63,8 @@ abstract class ModifyPriceStockDate {
 
   /// 款式颜色
   String? get phaseColor;
+
+  String? failReason;
 }
 
 /// 用于显示修改价格的饰品
@@ -81,6 +92,9 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
 
   FocusNode? get _priceFocusNode => priceFocusNode;
 
+  int get groupCount => (data.children?.length ?? 0) + 1;
+  bool get groupMode => groupCount > 1;
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -94,35 +108,30 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Flexible(
-                  flex: 1,
-                  child: CustomGestureDetector(
-                    onTap: () {
-                      turnToSecondaryDetails(
-                          context: context,
-                          appAsset: null,
-                          hashName: null,
-                          steamAppAsset: data.appAsset);
-                    },
-                    child: AccessoryImage(
-                      url: data.coverData.cover,
-                      aspectRatio: AccessoryImageDimens.ratio210_136,
-                      borderRadius: const BorderRadius.all(Radius.circular(4)),
-                    ),
+                CustomGestureDetector(
+                  onTap: () {
+                    turnToSecondaryDetails(
+                        context: context,
+                        appAsset: null,
+                        hashName: null,
+                        steamAppAsset: data.appAsset);
+                  },
+                  child: AccessoryImage(
+                    url: data.coverData.cover,
+                    aspectRatio: AccessoryImageDimens.ratio210_136,
+                    borderRadius: const BorderRadius.all(Radius.circular(4)),
                   ),
                 ),
-                const SizedBox(
-                  width: 10,
-                ),
-                Flexible(
-                  flex: 2,
+                Gaps.hGap10,
+                Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    // mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      buildNameText(text: data.name ?? "", opacity: 1.0),
+                      _buildNameAndNumber(),
+                      Spacer(),
                       RichTextBuilder.build(
-                        '${S.current.referencePrice}{${data.price.toStringAsFixed(2).insertSymbolAtStart()}}',
+                        '${S.current.steamReferencePrice} {${data.steamPrice.toStringAsFixed(2).insertSymbolAtStart()}}',
                       ),
                     ],
                   ),
@@ -131,73 +140,87 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
             ),
           ),
 
-          /// 磨损、印花、款式
-          AccessoryAbrasionSticker(
-            exteriorValue: data.abrasion,
-            stickerJson: data.stickers,
-            phaseValue: data.phaseName,
-            phaseColor: data.phaseColor,
-          ),
-
-          SizedBox(height: enableComment ? Dimens.gap8 : 0),
+          /// 磨损、印花、款式，在合并模式不显示
+          if (!groupMode)
+            AccessoryAbrasionSticker(
+              exteriorValue: data.abrasion,
+              stickerJson: data.stickers,
+              phaseValue: data.phaseName,
+              phaseColor: data.phaseColor,
+            ),
 
           /// 描述
-          enableComment
-              ? _buildGreyContainer(
-                  TextField(
-                    decoration: const InputDecoration(
-                      hintText: '添加描述',
-                      hintStyle: TextStyle(fontSize: 13),
-                      border: InputBorder.none,
-                    ),
-                    style: const TextStyle(fontSize: 13),
-                    controller: _commentController,
-                    onChanged: (value) {},
-                  ),
-                )
-              : Container(),
-          const SizedBox(height: Dimens.gap8),
-          PriceTextField(
-            editingController: _priceController,
-            focusNode: _priceFocusNode,
-            currency: data.currency,
-            builder: (
-              BuildContext context,
-              TextEditingController? editingController,
-              TextInputType keyboardType,
-              List<TextInputFormatter> inputFormatters,
-              FocusNode focusNode,
-            ) {
-              return TextField(
-                keyboardType: keyboardType,
-                inputFormatters: inputFormatters,
-                controller: editingController,
-                focusNode: focusNode,
-                decoration: InputDecoration(
-                  isDense: true,
-                  filled: true,
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: Dimens.screenPadding,
-                    vertical: 12,
-                  ),
-                  fillColor: AppColors.textFieldBackground,
-                  enabledBorder: _outlineInputBorder,
-                  focusedBorder: _outlineInputBorder,
-                  disabledBorder: _outlineInputBorder,
-                  errorBorder: _outlineInputBorder,
-                  focusedErrorBorder: _outlineInputBorder,
-                  hintText: S.of(context).hintTextInputPrice,
-                  hintStyle: const TextStyle(fontSize: 15),
+          if (!groupMode && enableComment) ...[
+            Gaps.vGap8,
+            _buildGreyContainer(
+              TextField(
+                decoration: const InputDecoration(
+                  hintText: '添加描述',
+                  hintStyle: TextStyle(fontSize: 13),
                   border: InputBorder.none,
                 ),
-                style: const TextStyle(
-                  fontSize: 14,
-                  color: AppColors.primaryYellow,
+                style: const TextStyle(fontSize: 13),
+                controller: _commentController,
+                onChanged: (value) {},
+              ),
+            ),
+          ],
+          const SizedBox(height: Dimens.gap8),
+          if (data.failReason != null)
+            Container(
+              color: AppColors.fromHex("#F43040").withOpacity(0.12),
+              height: 30,
+              alignment: Alignment.center,
+              child: Text(
+                data.failReason!,
+                style: TextStyle(
+                  fontSize: 13,
+                  color: AppColors.fromHex("#F43040"),
                 ),
-                textAlign: TextAlign.center,
-              );
-            },
-          )
+              ),
+            )
+          else
+            PriceTextField(
+              editingController: _priceController,
+              focusNode: _priceFocusNode,
+              currency: data.currency,
+              builder: (
+                BuildContext context,
+                TextEditingController? editingController,
+                TextInputType keyboardType,
+                List<TextInputFormatter> inputFormatters,
+                FocusNode focusNode,
+              ) {
+                return TextField(
+                  keyboardType: keyboardType,
+                  inputFormatters: inputFormatters,
+                  controller: editingController,
+                  focusNode: focusNode,
+                  decoration: InputDecoration(
+                    isDense: true,
+                    filled: true,
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: Dimens.screenPadding,
+                      vertical: 8,
+                    ),
+                    fillColor: AppColors.textFieldBackground,
+                    enabledBorder: _outlineInputBorder,
+                    focusedBorder: _outlineInputBorder,
+                    disabledBorder: _outlineInputBorder,
+                    errorBorder: _outlineInputBorder,
+                    focusedErrorBorder: _outlineInputBorder,
+                    hintText: S.of(context).hintTextInputPrice,
+                    hintStyle: const TextStyle(fontSize: 15),
+                    border: InputBorder.none,
+                  ),
+                  style: const TextStyle(
+                    fontSize: 14,
+                    color: AppColors.primaryYellow,
+                  ),
+                  textAlign: TextAlign.center,
+                );
+              },
+            )
         ],
       ),
     );
@@ -222,5 +245,32 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
       child: child,
       alignment: Alignment.center,
     );
+  }
+
+  Widget _buildNameAndNumber() {
+    if (groupCount > 1)
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            // child: buildNameText(text: data.name ?? "", opacity: 1.0),
+            child: Text(
+              data.name ?? "",
+              style: TextStyle(
+                color: Colors.black,
+                fontSize: 26.customFit,
+                height: 1.1,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          Gaps.hGap10,
+          Text(
+            "x ${groupCount}",
+            style: TextStyle(fontSize: 13),
+          )
+        ],
+      );
+    return buildNameText(text: data.name ?? "", opacity: 1.0);
   }
 }

@@ -1,6 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
+import 'package:cs2go_app/routes/routes_order.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:flutter/cupertino.dart';
@@ -28,8 +28,8 @@ Future<DialogPopValue?> presentTooMuchWaitingPayDialog(BuildContext context) {
         title: S.current.lookOrder,
         onTap: () {
           Navigator.of(context)
-              .pop(DialogPopValueNavigate(routeName: BuyOrderPage.routeName));
-          context.router.pushNamed(BuyOrderPage.routeName);
+              .pop(DialogPopValueNavigate(routeName: OrderRoutesName.buyOrder));
+          context.router.pushNamed(OrderRoutesName.buyOrder);
         },
       ),
     ],

@@ -50,20 +50,20 @@ class S {
     return Localizations.of<S>(context, S);
   }
 
-  /// `appName`
+  /// `APPName`
   String get appName {
     return Intl.message(
-      'appName',
+      'APPName',
       name: 'appName',
       desc: '',
       args: [],
     );
   }
 
-  /// `language {name}`
+  /// `Language {name}`
   String currentLanguage(Object name) {
     return Intl.message(
-      'language $name',
+      'Language $name',
       name: 'currentLanguage',
       desc: '',
       args: [name],
@@ -90,60 +90,60 @@ class S {
     );
   }
 
-  /// `operation`
+  /// `Operation`
   String get operation {
     return Intl.message(
-      'operation',
+      'Operation',
       name: 'operation',
       desc: '',
       args: [],
     );
   }
 
-  /// `send the trade offer`
+  /// `Send the trade offer`
   String get sendTradeOffer {
     return Intl.message(
-      'send the trade offer',
+      'Send the trade offer',
       name: 'sendTradeOffer',
       desc: '',
       args: [],
     );
   }
 
-  /// `please retry`
+  /// `Please retry`
   String get pleaseRetry {
     return Intl.message(
-      'please retry',
+      'Please retry',
       name: 'pleaseRetry',
       desc: '',
       args: [],
     );
   }
 
-  /// `please login`
+  /// `Please login`
   String get pleaseLogin {
     return Intl.message(
-      'please login',
+      'Please login',
       name: 'pleaseLogin',
       desc: '',
       args: [],
     );
   }
 
-  /// `Wrong Steam account, Please login again.`
+  /// `Wrong Steam account, please login again.`
   String get wrongSteamAccountError {
     return Intl.message(
-      'Wrong Steam account, Please login again.',
+      'Wrong Steam account, please login again.',
       name: 'wrongSteamAccountError',
       desc: '',
       args: [],
     );
   }
 
-  /// `Please login your steam account.`
+  /// `Please login your Steam account.`
   String get steamCookieExpiredError {
     return Intl.message(
-      'Please login your steam account.',
+      'Please login your Steam account.',
       name: 'steamCookieExpiredError',
       desc: '',
       args: [],
@@ -190,10 +190,10 @@ class S {
     );
   }
 
-  /// `component`
+  /// `Component`
   String get tabBarItemDemo {
     return Intl.message(
-      'component',
+      'Component',
       name: 'tabBarItemDemo',
       desc: '',
       args: [],
@@ -550,10 +550,10 @@ class S {
     );
   }
 
-  /// `buy`
+  /// `Buy`
   String get commonBtnTitleBuy {
     return Intl.message(
-      'buy',
+      'Buy',
       name: 'commonBtnTitleBuy',
       desc: '',
       args: [],
@@ -630,10 +630,10 @@ class S {
     );
   }
 
-  /// `(-) on sale`
+  /// `On sale`
   String get currentSellingNum {
     return Intl.message(
-      '(-) on sale',
+      'On sale',
       name: 'currentSellingNum',
       desc: '',
       args: [],
@@ -760,10 +760,10 @@ class S {
     );
   }
 
-  /// `The phone number is successfully bound.`
+  /// `The phone number is bound successfully.`
   String get bindPhoneNumberSuc {
     return Intl.message(
-      'The phone number is successfully bound.',
+      'The phone number is bound successfully.',
       name: 'bindPhoneNumberSuc',
       desc: '',
       args: [],
@@ -780,10 +780,10 @@ class S {
     );
   }
 
-  /// `transaction notification`
+  /// `Transaction notification`
   String get noticeTransaction {
     return Intl.message(
-      'transaction notification',
+      'Transaction notification',
       name: 'noticeTransaction',
       desc: '',
       args: [],
@@ -840,10 +840,10 @@ class S {
     );
   }
 
-  /// `Appearane`
+  /// `Exterior`
   String get appearance {
     return Intl.message(
-      'Appearane',
+      'Exterior',
       name: 'appearance',
       desc: '',
       args: [],
@@ -880,20 +880,20 @@ class S {
     );
   }
 
-  /// `Stickers demage value`
+  /// `Stickers Wear value`
   String get stickersAbrasion {
     return Intl.message(
-      'Stickers demage value',
+      'Stickers Wear value',
       name: 'stickersAbrasion',
       desc: '',
       args: [],
     );
   }
 
-  /// `piece`
+  /// `Piece`
   String get piece {
     return Intl.message(
-      'piece',
+      'Piece',
       name: 'piece',
       desc: '',
       args: [],
@@ -1060,20 +1060,20 @@ class S {
     );
   }
 
-  /// `purchase successfully`
+  /// `Purchase successfully`
   String get wantSuc {
     return Intl.message(
-      'purchase successfully',
+      'Purchase successfully',
       name: 'wantSuc',
       desc: '',
       args: [],
     );
   }
 
-  /// `purchase failure`
+  /// `Purchase failure`
   String get wantError {
     return Intl.message(
-      'purchase failure',
+      'Purchase failure',
       name: 'wantError',
       desc: '',
       args: [],
@@ -1250,80 +1250,80 @@ class S {
     );
   }
 
-  /// `continue to pay`
+  /// `Continue to pay`
   String get continuePay {
     return Intl.message(
-      'continue to pay',
+      'Continue to pay',
       name: 'continuePay',
       desc: '',
       args: [],
     );
   }
 
-  /// `wait buyer to pay`
+  /// `Wait buyer to pay`
   String get waitBuyerPay {
     return Intl.message(
-      'wait buyer to pay',
+      'Wait buyer to pay',
       name: 'waitBuyerPay',
       desc: '',
       args: [],
     );
   }
 
-  /// `waiting for your offer`
+  /// `Waiting for your offer`
   String get waitYourOffer {
     return Intl.message(
-      'waiting for your offer',
+      'Waiting for your offer',
       name: 'waitYourOffer',
       desc: '',
       args: [],
     );
   }
 
-  /// `send the offer immediately`
+  /// `Send the offer immediately`
   String get immediatelySendOffer {
     return Intl.message(
-      'send the offer immediately',
+      'Send the offer immediately',
       name: 'immediatelySendOffer',
       desc: '',
       args: [],
     );
   }
 
-  /// `wait the buyer's offer`
+  /// `Wait the buyer's offer`
   String get waitBuyerOffer {
     return Intl.message(
-      'wait the buyer\'s offer',
+      'Wait the buyer\'s offer',
       name: 'waitBuyerOffer',
       desc: '',
       args: [],
     );
   }
 
-  /// `waiting for you to confirm the offer`
+  /// `Waiting for you to confirm the offer`
   String get waitYouConfirmOffer {
     return Intl.message(
-      'waiting for you to confirm the offer',
+      'Waiting for you to confirm the offer',
       name: 'waitYouConfirmOffer',
       desc: '',
       args: [],
     );
   }
 
-  /// `waiting for you to send it`
+  /// `Waiting for you to send it`
   String get waitYourSend {
     return Intl.message(
-      'waiting for you to send it',
+      'Waiting for you to send it',
       name: 'waitYourSend',
       desc: '',
       args: [],
     );
   }
 
-  /// `waiting for you to receive it`
+  /// `Waiting for you to receive it`
   String get waitYourReceive {
     return Intl.message(
-      'waiting for you to receive it',
+      'Waiting for you to receive it',
       name: 'waitYourReceive',
       desc: '',
       args: [],
@@ -1380,10 +1380,10 @@ class S {
     );
   }
 
-  /// `buyer`
+  /// `Buyer`
   String get buyer {
     return Intl.message(
-      'buyer',
+      'Buyer',
       name: 'buyer',
       desc: '',
       args: [],
@@ -1450,30 +1450,30 @@ class S {
     );
   }
 
-  /// `succeed`
+  /// `Succeed`
   String get success {
     return Intl.message(
-      'succeed',
+      'Succeed',
       name: 'success',
       desc: '',
       args: [],
     );
   }
 
-  /// `failed`
+  /// `Failed`
   String get fail {
     return Intl.message(
-      'failed',
+      'Failed',
       name: 'fail',
       desc: '',
       args: [],
     );
   }
 
-  /// `confirm`
+  /// `Confirm`
   String get commonBtnTitleConfirm {
     return Intl.message(
-      'confirm',
+      'Confirm',
       name: 'commonBtnTitleConfirm',
       desc: '',
       args: [],
@@ -1610,10 +1610,10 @@ class S {
     );
   }
 
-  /// `buy price`
+  /// `Buy price`
   String get buyPrice {
     return Intl.message(
-      'buy price',
+      'Buy price',
       name: 'buyPrice',
       desc: '',
       args: [],
@@ -1660,20 +1660,20 @@ class S {
     );
   }
 
-  /// `purchase price`
+  /// `Purchase price`
   String get wantPrice {
     return Intl.message(
-      'purchase price',
+      'Purchase price',
       name: 'wantPrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `on sale in Steam`
+  /// `On sale in Steam`
   String get fromSteamRelease {
     return Intl.message(
-      'on sale in Steam',
+      'On sale in Steam',
       name: 'fromSteamRelease',
       desc: '',
       args: [],
@@ -1690,110 +1690,110 @@ class S {
     );
   }
 
-  /// `total count`
+  /// `Total count`
   String get pieceNumber {
     return Intl.message(
-      'total count',
+      'Total count',
       name: 'pieceNumber',
       desc: '',
       args: [],
     );
   }
 
-  /// `values`
+  /// `Values`
   String get estimatePrice {
     return Intl.message(
-      'values',
+      'Values',
       name: 'estimatePrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `default sort`
+  /// `Default sort`
   String get filterSortDefault {
     return Intl.message(
-      'default sort',
+      'Default sort',
       name: 'filterSortDefault',
       desc: '',
       args: [],
     );
   }
 
-  /// `latest`
+  /// `Latest`
   String get filterSortLastedRelease {
     return Intl.message(
-      'latest',
+      'Latest',
       name: 'filterSortLastedRelease',
       desc: '',
       args: [],
     );
   }
 
-  /// `lowest price`
+  /// `Lowest price`
   String get filterSortPriceAscending {
     return Intl.message(
-      'lowest price',
+      'Lowest price',
       name: 'filterSortPriceAscending',
       desc: '',
       args: [],
     );
   }
 
-  /// `highest price`
+  /// `Highest price`
   String get filterSortPriceDescending {
     return Intl.message(
-      'highest price',
+      'Highest price',
       name: 'filterSortPriceDescending',
       desc: '',
       args: [],
     );
   }
 
-  /// `highest float`
+  /// `Highest float`
   String get filterSortAbrasionAscending {
     return Intl.message(
-      'highest float',
+      'Highest float',
       name: 'filterSortAbrasionAscending',
       desc: '',
       args: [],
     );
   }
 
-  /// `lowest float`
+  /// `Lowest float`
   String get filterSortAbrasionDescending {
     return Intl.message(
-      'lowest float',
+      'Lowest float',
       name: 'filterSortAbrasionDescending',
       desc: '',
       args: [],
     );
   }
 
-  /// `store status`
+  /// `Store status`
   String get storeStatus {
     return Intl.message(
-      'store status',
+      'Store status',
       name: 'storeStatus',
       desc: '',
       args: [],
     );
   }
 
-  /// `online`
+  /// `Online`
   String get onLine {
     return Intl.message(
-      'online',
+      'Online',
       name: 'onLine',
       desc: '',
       args: [],
     );
   }
 
-  /// `offline`
+  /// `Offline`
   String get offLine {
     return Intl.message(
-      'offline',
+      'Offline',
       name: 'offLine',
       desc: '',
       args: [],
@@ -1870,20 +1870,20 @@ class S {
     );
   }
 
-  /// `current selling`
+  /// `Current selling`
   String get currentSelling {
     return Intl.message(
-      'current selling',
+      'Current selling',
       name: 'currentSelling',
       desc: '',
       args: [],
     );
   }
 
-  /// `current purchase order`
+  /// `Current purchase order`
   String get currentWanting {
     return Intl.message(
-      'current purchase order',
+      'Current purchase order',
       name: 'currentWanting',
       desc: '',
       args: [],
@@ -1970,10 +1970,10 @@ class S {
     );
   }
 
-  /// `Confirm temination`
+  /// `Confirm Termination`
   String get confirmTermination {
     return Intl.message(
-      'Confirm temination',
+      'Confirm Termination',
       name: 'confirmTermination',
       desc: '',
       args: [],
@@ -2000,20 +2000,20 @@ class S {
     );
   }
 
-  /// `check purchase order`
+  /// `Check purchase order`
   String get lookWant {
     return Intl.message(
-      'check purchase order',
+      'Check purchase order',
       name: 'lookWant',
       desc: '',
       args: [],
     );
   }
 
-  /// `return`
+  /// `Return`
   String get commonBtnTitleBack {
     return Intl.message(
-      'return',
+      'Return',
       name: 'commonBtnTitleBack',
       desc: '',
       args: [],
@@ -2200,20 +2200,20 @@ class S {
     );
   }
 
-  /// `purchase unit price`
+  /// `Purchase unit price`
   String get wantUnitPrice {
     return Intl.message(
-      'purchase unit price',
+      'Purchase unit price',
       name: 'wantUnitPrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `purchase number`
+  /// `Purchase number`
   String get wantNum {
     return Intl.message(
-      'purchase number',
+      'Purchase number',
       name: 'wantNum',
       desc: '',
       args: [],
@@ -2280,20 +2280,20 @@ class S {
     );
   }
 
-  /// `purchasing order`
+  /// `Purchasing order`
   String get wanting {
     return Intl.message(
-      'purchasing order',
+      'Purchasing order',
       name: 'wanting',
       desc: '',
       args: [],
     );
   }
 
-  /// `purchase order list`
+  /// `Purchase order list`
   String get wantRecords {
     return Intl.message(
-      'purchase order list',
+      'Purchase order list',
       name: 'wantRecords',
       desc: '',
       args: [],
@@ -2310,10 +2310,10 @@ class S {
     );
   }
 
-  /// `items, frozen amount`
+  /// `Items, frozen amount`
   String get wantFrozenAmount {
     return Intl.message(
-      'items, frozen amount',
+      'Items, frozen amount',
       name: 'wantFrozenAmount',
       desc: '',
       args: [],
@@ -2350,10 +2350,10 @@ class S {
     );
   }
 
-  /// `make a payment`
+  /// `Make a payment`
   String get payment {
     return Intl.message(
-      'make a payment',
+      'Make a payment',
       name: 'payment',
       desc: '',
       args: [],
@@ -2420,10 +2420,10 @@ class S {
     );
   }
 
-  /// `offer sent`
+  /// `Offer sent`
   String get sendOfferSuc {
     return Intl.message(
-      'offer sent',
+      'Offer sent',
       name: 'sendOfferSuc',
       desc: '',
       args: [],
@@ -2490,40 +2490,40 @@ class S {
     );
   }
 
-  /// `the min sell price`
+  /// `The min sell price`
   String get minSellPrice {
     return Intl.message(
-      'the min sell price',
+      'The min sell price',
       name: 'minSellPrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `the max purchase order price`
+  /// `The max purchase order price`
   String get maxWantPrice {
     return Intl.message(
-      'the max purchase order price',
+      'The max purchase order price',
       name: 'maxWantPrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `items on sale`
+  /// `Items on sale`
   String get goodsToTheShelves {
     return Intl.message(
-      'items on sale',
+      'Items on sale',
       name: 'goodsToTheShelves',
       desc: '',
       args: [],
     );
   }
 
-  /// `on sale`
+  /// `On sale`
   String get toTheShelves {
     return Intl.message(
-      'on sale',
+      'On sale',
       name: 'toTheShelves',
       desc: '',
       args: [],
@@ -2540,20 +2540,20 @@ class S {
     );
   }
 
-  /// `off sale`
+  /// `Off sale`
   String get downTheShelves {
     return Intl.message(
-      'off sale',
+      'Off sale',
       name: 'downTheShelves',
       desc: '',
       args: [],
     );
   }
 
-  /// `off sale confirm`
+  /// `Off sale confirm`
   String get downTheShelvesConfirm {
     return Intl.message(
-      'off sale confirm',
+      'Off sale confirm',
       name: 'downTheShelvesConfirm',
       desc: '',
       args: [],
@@ -2630,10 +2630,10 @@ class S {
     );
   }
 
-  /// `confirm to off sale the selected item ? (total {param1})`
+  /// `Confirm to off sale the selected item ? (total {param1})`
   String confirmDownTheShelvesSelectedGoods(Object param1) {
     return Intl.message(
-      'confirm to off sale the selected item ? (total $param1)',
+      'Confirm to off sale the selected item ? (total $param1)',
       name: 'confirmDownTheShelvesSelectedGoods',
       desc: '',
       args: [param1],
@@ -2660,10 +2660,10 @@ class S {
     );
   }
 
-  /// `select all`
+  /// `Select all`
   String get allSelect {
     return Intl.message(
-      'select all',
+      'Select all',
       name: 'allSelect',
       desc: '',
       args: [],
@@ -2720,20 +2720,20 @@ class S {
     );
   }
 
-  /// `demage value:{code}`
+  /// `Wear value: {code}`
   String webAbrasion(Object code) {
     return Intl.message(
-      'demage value:$code',
+      'Wear value: $code',
       name: 'webAbrasion',
       desc: '',
       args: [code],
     );
   }
 
-  /// `baht`
+  /// `Baht`
   String get monetaryUnit {
     return Intl.message(
-      'baht',
+      'Baht',
       name: 'monetaryUnit',
       desc: '',
       args: [],
@@ -2760,10 +2760,10 @@ class S {
     );
   }
 
-  /// `Login/ Register`
+  /// `Login / Register`
   String get loginOrRegister {
     return Intl.message(
-      'Login/ Register',
+      'Login / Register',
       name: 'loginOrRegister',
       desc: '',
       args: [],
@@ -2780,10 +2780,10 @@ class S {
     );
   }
 
-  /// `Login by steam`
+  /// `Login by Steam`
   String get loginBySteam {
     return Intl.message(
-      'Login by steam',
+      'Login by Steam',
       name: 'loginBySteam',
       desc: '',
       args: [],
@@ -2940,10 +2940,10 @@ class S {
     );
   }
 
-  /// `This item is not tradable`
+  /// `This item cannot be traded`
   String get goodsUnavailable {
     return Intl.message(
-      'This item is not tradable',
+      'This item cannot be traded',
       name: 'goodsUnavailable',
       desc: '',
       args: [],
@@ -3010,10 +3010,10 @@ class S {
     );
   }
 
-  /// `Steam Trade Links.`
+  /// `Steam trade links.`
   String get tradeUrlSteam {
     return Intl.message(
-      'Steam Trade Links.',
+      'Steam trade links.',
       name: 'tradeUrlSteam',
       desc: '',
       args: [],
@@ -3230,20 +3230,20 @@ class S {
     );
   }
 
-  /// `Need to verify`
+  /// `Steam login invalid`
   String get needVerify {
     return Intl.message(
-      'Need to verify',
+      'Steam login invalid',
       name: 'needVerify',
       desc: '',
       args: [],
     );
   }
 
-  /// `Need to verify your bound Steam account, please login to complete the verification`
+  /// `Your Steam login is invalid, please log in again`
   String get needVerifyYourSteamAccount {
     return Intl.message(
-      'Need to verify your bound Steam account, please login to complete the verification',
+      'Your Steam login is invalid, please log in again',
       name: 'needVerifyYourSteamAccount',
       desc: '',
       args: [],
@@ -3270,10 +3270,10 @@ class S {
     );
   }
 
-  /// `selling`
+  /// `Selling`
   String get sellingGoods {
     return Intl.message(
-      'selling',
+      'Selling',
       name: 'sellingGoods',
       desc: '',
       args: [],
@@ -3290,10 +3290,10 @@ class S {
     );
   }
 
-  /// `Steam cannot trade/ untokenized, cannot open shop`
+  /// `Steam cannot trade/no token is bound, unable to open the shop`
   String get steamUnableToTradeShowMsg {
     return Intl.message(
-      'Steam cannot trade/ untokenized, cannot open shop',
+      'Steam cannot trade/no token is bound, unable to open the shop',
       name: 'steamUnableToTradeShowMsg',
       desc: '',
       args: [],
@@ -3450,30 +3450,30 @@ class S {
     );
   }
 
-  /// `verification code`
+  /// `Verification code`
   String get codeVerification {
     return Intl.message(
-      'verification code',
+      'Verification code',
       name: 'codeVerification',
       desc: '',
       args: [],
     );
   }
 
-  /// `resend`
+  /// `Resend`
   String get Resend {
     return Intl.message(
-      'resend',
+      'Resend',
       name: 'Resend',
       desc: '',
       args: [],
     );
   }
 
-  /// `send verification code`
+  /// `Send verification code`
   String get getCodeVerification {
     return Intl.message(
-      'send verification code',
+      'Send verification code',
       name: 'getCodeVerification',
       desc: '',
       args: [],
@@ -3540,10 +3540,10 @@ class S {
     );
   }
 
-  /// `This item is no longer tradable`
+  /// `This item can no longer be traded`
   String get goodsUnableToTrade {
     return Intl.message(
-      'This item is no longer tradable',
+      'This item can no longer be traded',
       name: 'goodsUnableToTrade',
       desc: '',
       args: [],
@@ -3600,10 +3600,10 @@ class S {
     );
   }
 
-  /// `Steam CSGO stock has reached the upper limit, please clear the stock before making any purchase. (Please go to the items shelf page to refresh the inventory after cleaning)`
+  /// `Steam csgo stock has reached the upper limit, please clear the stock before making any purchase. (Please go to the items shelf page to refresh the inventory after cleaning)`
   String get csgoInventoryFullPleaseCleanFirst {
     return Intl.message(
-      'Steam CSGO stock has reached the upper limit, please clear the stock before making any purchase. (Please go to the items shelf page to refresh the inventory after cleaning)',
+      'Steam csgo stock has reached the upper limit, please clear the stock before making any purchase. (Please go to the items shelf page to refresh the inventory after cleaning)',
       name: 'csgoInventoryFullPleaseCleanFirst',
       desc: '',
       args: [],
@@ -3720,10 +3720,10 @@ class S {
     );
   }
 
-  /// `purchase order is exsting`
+  /// `item is being purchased`
   String get accessoryWanting {
     return Intl.message(
-      'purchase order is exsting',
+      'item is being purchased',
       name: 'accessoryWanting',
       desc: '',
       args: [],
@@ -3820,10 +3820,10 @@ class S {
     );
   }
 
-  /// `The store is offline, and the items will not be displayed. Do you want to continueon sale?`
+  /// `The store is offline, and the items will not be displayed. Do you want to continue?`
   String get shopOfflineAreYouSureSell {
     return Intl.message(
-      'The store is offline, and the items will not be displayed. Do you want to continueon sale?',
+      'The store is offline, and the items will not be displayed. Do you want to continue?',
       name: 'shopOfflineAreYouSureSell',
       desc: '',
       args: [],
@@ -3840,10 +3840,10 @@ class S {
     );
   }
 
-  /// `off sale`
+  /// `Off sale`
   String get deSelling {
     return Intl.message(
-      'off sale',
+      'Off sale',
       name: 'deSelling',
       desc: '',
       args: [],
@@ -3870,10 +3870,10 @@ class S {
     );
   }
 
-  /// `off sale failed`
+  /// `Off sale failed`
   String get deSellingFail {
     return Intl.message(
-      'off sale failed',
+      'Off sale failed',
       name: 'deSellingFail',
       desc: '',
       args: [],
@@ -3920,10 +3920,10 @@ class S {
     );
   }
 
-  /// `Make the steam ventory visible`
+  /// `Make the Steam inventory visible`
   String get makeSteamInventoryVisible {
     return Intl.message(
-      'Make the steam ventory visible',
+      'Make the Steam inventory visible',
       name: 'makeSteamInventoryVisible',
       desc: '',
       args: [],
@@ -4050,10 +4050,10 @@ class S {
     );
   }
 
-  /// `store offline`
+  /// `Store offline`
   String get shopOffline {
     return Intl.message(
-      'store offline',
+      'Store offline',
       name: 'shopOffline',
       desc: '',
       args: [],
@@ -4150,10 +4150,10 @@ class S {
     );
   }
 
-  /// `Steam api key fails`
+  /// `Steam API key fails`
   String get steamApiKeyError {
     return Intl.message(
-      'Steam api key fails',
+      'Steam API key fails',
       name: 'steamApiKeyError',
       desc: '',
       args: [],
@@ -4300,13 +4300,13 @@ class S {
     );
   }
 
-  /// `2. The recharge limit is {min} to {Max}en`
-  String rechargeNote2(Object min, Object Max) {
+  /// `2.The recharge limit is {min}~{max}.`
+  String rechargeNote2(Object min, Object max) {
     return Intl.message(
-      '2. The recharge limit is $min to ${Max}en',
+      '2.The recharge limit is $min~$max.',
       name: 'rechargeNote2',
       desc: '',
-      args: [min, Max],
+      args: [min, max],
     );
   }
 
@@ -4320,10 +4320,10 @@ class S {
     );
   }
 
-  /// `money to withdraw`
+  /// `Money to withdraw`
   String get withdrawAmount {
     return Intl.message(
-      'money to withdraw',
+      'Money to withdraw',
       name: 'withdrawAmount',
       desc: '',
       args: [],
@@ -4340,10 +4340,10 @@ class S {
     );
   }
 
-  /// `account to receive`
+  /// `Account to receive`
   String get withdrawIncomeAccount {
     return Intl.message(
-      'account to receive',
+      'Account to receive',
       name: 'withdrawIncomeAccount',
       desc: '',
       args: [],
@@ -4420,40 +4420,30 @@ class S {
     );
   }
 
-  /// `processing`
+  /// `Processing`
   String get processing {
     return Intl.message(
-      'processing',
+      'Processing',
       name: 'processing',
       desc: '',
       args: [],
     );
   }
 
-  /// `resolving`
-  String get decoding2D3D {
-    return Intl.message(
-      'resolving',
-      name: 'decoding2D3D',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `ordinary`
+  /// `Ordinary`
   String get ordinary {
     return Intl.message(
-      'ordinary',
+      'Ordinary',
       name: 'ordinary',
       desc: '',
       args: [],
     );
   }
 
-  /// `anniversary`
+  /// `Anniversary`
   String get anniversary {
     return Intl.message(
-      'anniversary',
+      'Anniversary',
       name: 'anniversary',
       desc: '',
       args: [],
@@ -4490,10 +4480,10 @@ class S {
     );
   }
 
-  /// `Fill Now`
+  /// `Fill now`
   String get fillInfo {
     return Intl.message(
-      'Fill Now',
+      'Fill now',
       name: 'fillInfo',
       desc: '',
       args: [],
@@ -4620,10 +4610,10 @@ class S {
     );
   }
 
-  /// `hour`
+  /// `Hour`
   String get hour {
     return Intl.message(
-      'hour',
+      'Hour',
       name: 'hour',
       desc: '',
       args: [],
@@ -4660,10 +4650,10 @@ class S {
     );
   }
 
-  /// `what is`
+  /// `What is`
   String get whatIs {
     return Intl.message(
-      'what is',
+      'What is',
       name: 'whatIs',
       desc: '',
       args: [],
@@ -4950,30 +4940,30 @@ class S {
     );
   }
 
-  /// `Get it now.`
+  /// `Get it now`
   String get webGetItNow {
     return Intl.message(
-      'Get it now.',
+      'Get it now',
       name: 'webGetItNow',
       desc: '',
       args: [],
     );
   }
 
-  /// `Failure to get it.`
+  /// `Failure to get it`
   String get webReceiveFailed {
     return Intl.message(
-      'Failure to get it.',
+      'Failure to get it',
       name: 'webReceiveFailed',
       desc: '',
       args: [],
     );
   }
 
-  /// `got it`
+  /// `Got it`
   String get webReceiveSuccess {
     return Intl.message(
-      'got it',
+      'Got it',
       name: 'webReceiveSuccess',
       desc: '',
       args: [],
@@ -5140,10 +5130,10 @@ class S {
     );
   }
 
-  /// `congratulations! get a weapon name`
+  /// `Congratulations! get a weapon name`
   String get webCongratulationsOnGetting {
     return Intl.message(
-      'congratulations! get a weapon name',
+      'Congratulations! get a weapon name',
       name: 'webCongratulationsOnGetting',
       desc: '',
       args: [],
@@ -5210,10 +5200,10 @@ class S {
     );
   }
 
-  /// `pulling to refresh`
+  /// `Pulling to refresh`
   String get webPullingText {
     return Intl.message(
-      'pulling to refresh',
+      'Pulling to refresh',
       name: 'webPullingText',
       desc: '',
       args: [],
@@ -5230,10 +5220,10 @@ class S {
     );
   }
 
-  /// `loading`
+  /// `Loading`
   String get webLoadingText {
     return Intl.message(
-      'loading',
+      'Loading',
       name: 'webLoadingText',
       desc: '',
       args: [],
@@ -5260,10 +5250,10 @@ class S {
     );
   }
 
-  /// `waiting for providing`
+  /// `Waiting for providing`
   String get webPrizeWaitProvide {
     return Intl.message(
-      'waiting for providing',
+      'Waiting for providing',
       name: 'webPrizeWaitProvide',
       desc: '',
       args: [],
@@ -5300,21 +5290,11 @@ class S {
     );
   }
 
-  /// `share to get it`
+  /// `Share to get it`
   String get webGetItByShare {
     return Intl.message(
-      'share to get it',
+      'Share to get it',
       name: 'webGetItByShare',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Go to top up`
-  String get webGoRecharge {
-    return Intl.message(
-      'Go to top up',
-      name: 'webGoRecharge',
       desc: '',
       args: [],
     );
@@ -5360,10 +5340,10 @@ class S {
     );
   }
 
-  /// `login and put the invite code,  you and your friend will get one more change of the lottery.`
+  /// `Login and put the invite code,  you and your friend will get one more change of the lottery.`
   String get webLoginAndInputInviteCodeAddOnce {
     return Intl.message(
-      'login and put the invite code,  you and your friend will get one more change of the lottery.',
+      'Login and put the invite code,  you and your friend will get one more change of the lottery.',
       name: 'webLoginAndInputInviteCodeAddOnce',
       desc: '',
       args: [],
@@ -5380,10 +5360,10 @@ class S {
     );
   }
 
-  /// `Copyed`
+  /// `Copied`
   String get webCopySuccess {
     return Intl.message(
-      'Copyed',
+      'Copied',
       name: 'webCopySuccess',
       desc: '',
       args: [],
@@ -5490,10 +5470,10 @@ class S {
     );
   }
 
-  /// `CSGO skin loterry`
+  /// `CSGO skin free lottery`
   String get webActivityFreeLottery {
     return Intl.message(
-      'CSGO skin loterry',
+      'CSGO skin free lottery',
       name: 'webActivityFreeLottery',
       desc: '',
       args: [],
@@ -5540,20 +5520,20 @@ class S {
     );
   }
 
-  /// `items sold`
+  /// `Items sold`
   String get marketItemNotExist {
     return Intl.message(
-      'items sold',
+      'Items sold',
       name: 'marketItemNotExist',
       desc: '',
       args: [],
     );
   }
 
-  /// `parsing`
+  /// `Parsing`
   String get parsingToPrepare {
     return Intl.message(
-      'parsing',
+      'Parsing',
       name: 'parsingToPrepare',
       desc: '',
       args: [],
@@ -5570,10 +5550,10 @@ class S {
     );
   }
 
-  /// `View diagram request has beensned, please wait patiently`
+  /// `View request has been initiated, please wait patiently`
   String get waitAMoment {
     return Intl.message(
-      'View diagram request has beensned, please wait patiently',
+      'View request has been initiated, please wait patiently',
       name: 'waitAMoment',
       desc: '',
       args: [],
@@ -5650,10 +5630,10 @@ class S {
     );
   }
 
-  /// `not saved`
+  /// `Not saved`
   String get saveFailed {
     return Intl.message(
-      'not saved',
+      'Not saved',
       name: 'saveFailed',
       desc: '',
       args: [],
@@ -5770,40 +5750,40 @@ class S {
     );
   }
 
-  /// `download it now`
+  /// `Download it now`
   String get webDownloadNow {
     return Intl.message(
-      'download it now',
+      'Download it now',
       name: 'webDownloadNow',
       desc: '',
       args: [],
     );
   }
 
-  /// `scan code to download`
+  /// `Scan code to download`
   String get webDownloadApp {
     return Intl.message(
-      'scan code to download',
+      'Scan code to download',
       name: 'webDownloadApp',
       desc: '',
       args: [],
     );
   }
 
-  /// `damega value`
+  /// `Wear value`
   String get abrasion {
     return Intl.message(
-      'damega value',
+      'Wear value',
       name: 'abrasion',
       desc: '',
       args: [],
     );
   }
 
-  /// `skin plant`
+  /// `Skin plant`
   String get paintSeed {
     return Intl.message(
-      'skin plant',
+      'Skin plant',
       name: 'paintSeed',
       desc: '',
       args: [],
@@ -5870,40 +5850,40 @@ class S {
     );
   }
 
-  /// `marked`
+  /// `Marked`
   String get webCollectionSuccess {
     return Intl.message(
-      'marked',
+      'Marked',
       name: 'webCollectionSuccess',
       desc: '',
       args: [],
     );
   }
 
-  /// `Unbookmark`
+  /// `Cancel collection successfully`
   String get webCancelCollection {
     return Intl.message(
-      'Unbookmark',
+      'Cancel collection successfully',
       name: 'webCancelCollection',
       desc: '',
       args: [],
     );
   }
 
-  /// `followed`
+  /// `Followed`
   String get webFocusSuccess {
     return Intl.message(
-      'followed',
+      'Followed',
       name: 'webFocusSuccess',
       desc: '',
       args: [],
     );
   }
 
-  /// `unfollowed`
+  /// `Unfollowed`
   String get webCancelFocus {
     return Intl.message(
-      'unfollowed',
+      'Unfollowed',
       name: 'webCancelFocus',
       desc: '',
       args: [],
@@ -5940,10 +5920,10 @@ class S {
     );
   }
 
-  /// `Your API KEY is invalid. Please update the API KEY in time to avoid transaction failure.`
+  /// `Your API key is invalid. Please update the API key in time to avoid transaction failure.`
   String get steamApiKeyErrorDescribe {
     return Intl.message(
-      'Your API KEY is invalid. Please update the API KEY in time to avoid transaction failure.',
+      'Your API key is invalid. Please update the API key in time to avoid transaction failure.',
       name: 'steamApiKeyErrorDescribe',
       desc: '',
       args: [],
@@ -6140,10 +6120,10 @@ class S {
     );
   }
 
-  /// `Data not exsit`
+  /// `Data does not exist`
   String get dataNotFound {
     return Intl.message(
-      'Data not exsit',
+      'Data does not exist',
       name: 'dataNotFound',
       desc: '',
       args: [],
@@ -6330,10 +6310,10 @@ class S {
     );
   }
 
-  /// `open`
+  /// `Open`
   String get open {
     return Intl.message(
-      'open',
+      'Open',
       name: 'open',
       desc: '',
       args: [],
@@ -6380,10 +6360,10 @@ class S {
     );
   }
 
-  /// `The balance is obtained by toping up, which can only be used for items purchase and cannot be withdrawn (the balance is preferred when purchase items)`
+  /// `The balance is obtained by recharging and can only be used for item purchase, not withdrawal (this balance is preferred for balance expenditure)`
   String get balanceNoWithdrawalDesc {
     return Intl.message(
-      'The balance is obtained by toping up, which can only be used for items purchase and cannot be withdrawn (the balance is preferred when purchase items)',
+      'The balance is obtained by recharging and can only be used for item purchase, not withdrawal (this balance is preferred for balance expenditure)',
       name: 'balanceNoWithdrawalDesc',
       desc: '',
       args: [],
@@ -6400,10 +6380,10 @@ class S {
     );
   }
 
-  /// `Purchase or account violation frozen balance, including withdrawals and non-withdrawals.`
+  /// `Contains the balance of the purchase request and purchase order in progress, Including withdrawable and non withdrawable balances`
   String get balanceFrozenDesc {
     return Intl.message(
-      'Purchase or account violation frozen balance, including withdrawals and non-withdrawals.',
+      'Contains the balance of the purchase request and purchase order in progress, Including withdrawable and non withdrawable balances',
       name: 'balanceFrozenDesc',
       desc: '',
       args: [],
@@ -6460,10 +6440,10 @@ class S {
     );
   }
 
-  /// `Your phone number will only be used to receive transaction information. CS2GO will not use your phone number to request your steam account or other information.`
+  /// `Your phone number will only be used to receive transaction information. CS2GO will not use your phone number to request your Steam account or other information.`
   String get bindPhoneDescribeDetailed {
     return Intl.message(
-      'Your phone number will only be used to receive transaction information. CS2GO will not use your phone number to request your steam account or other information.',
+      'Your phone number will only be used to receive transaction information. CS2GO will not use your phone number to request your Steam account or other information.',
       name: 'bindPhoneDescribeDetailed',
       desc: '',
       args: [],
@@ -6560,10 +6540,10 @@ class S {
     );
   }
 
-  /// `*After the seller responds to the offer, you do not need to confirm it. Please do not accept the seller's modified steam offer.`
+  /// `*After the seller responds to the offer, you do not need to confirm it. Please do not accept the seller's modified Steam offer.`
   String get buyTips4 {
     return Intl.message(
-      '*After the seller responds to the offer, you do not need to confirm it. Please do not accept the seller\'s modified steam offer.',
+      '*After the seller responds to the offer, you do not need to confirm it. Please do not accept the seller\'s modified Steam offer.',
       name: 'buyTips4',
       desc: '',
       args: [],
@@ -6641,10 +6621,10 @@ class S {
   }
 
   /// `Confirm verification code`
-  String get confirmVertificationCode {
+  String get confirmVerificationCode {
     return Intl.message(
       'Confirm verification code',
-      name: 'confirmVertificationCode',
+      name: 'confirmVerificationCode',
       desc: '',
       args: [],
     );
@@ -6680,10 +6660,10 @@ class S {
     );
   }
 
-  /// `请前往app回应报价！\ten`
+  /// `Please go to the app to respond to the offer`
   String get pleaseResponseTradeOfferInApp {
     return Intl.message(
-      '请前往app回应报价！\ten',
+      'Please go to the app to respond to the offer',
       name: 'pleaseResponseTradeOfferInApp',
       desc: '',
       args: [],
@@ -6700,110 +6680,110 @@ class S {
     );
   }
 
-  /// `APP下载en`
+  /// `APP download`
   String get appDownload {
     return Intl.message(
-      'APP下载en',
+      'APP download',
       name: 'appDownload',
       desc: '',
       args: [],
     );
   }
 
-  /// `您需要在有限的时间内接收饰品，请下载APP，即时查看订单状态en`
+  /// `You need to receive items within a limited time. Please download the APP to check the order status immediately`
   String get pleaseDownloadAppToRevealOrders {
     return Intl.message(
-      '您需要在有限的时间内接收饰品，请下载APP，即时查看订单状态en',
+      'You need to receive items within a limited time. Please download the APP to check the order status immediately',
       name: 'pleaseDownloadAppToRevealOrders',
       desc: '',
       args: [],
     );
   }
 
-  /// `我已下载en`
+  /// `Downloaded`
   String get havingDownload {
     return Intl.message(
-      '我已下载en',
+      'Downloaded',
       name: 'havingDownload',
       desc: '',
       args: [],
     );
   }
 
-  /// `立即下载en`
+  /// `Download now`
   String get downloadNow {
     return Intl.message(
-      '立即下载en',
+      'Download now',
       name: 'downloadNow',
       desc: '',
       args: [],
     );
   }
 
-  /// `请输入交易链接en`
+  /// `Please enter the transaction URL`
   String get pleaseInputURTradeUrl {
     return Intl.message(
-      '请输入交易链接en',
+      'Please enter the transaction URL',
       name: 'pleaseInputURTradeUrl',
       desc: '',
       args: [],
     );
   }
 
-  /// `请输入API key en`
+  /// `Please enter the API key`
   String get pleaseInputApiKey {
     return Intl.message(
-      '请输入API key en',
+      'Please enter the API key',
       name: 'pleaseInputApiKey',
       desc: '',
       args: [],
     );
   }
 
-  /// `Steam无法交易 en`
-  String get steamUntradable {
+  /// `Steam unable to trade`
+  String get steamUnableToTrade {
     return Intl.message(
-      'Steam无法交易 en',
-      name: 'steamUntradable',
+      'Steam unable to trade',
+      name: 'steamUnableToTrade',
       desc: '',
       args: [],
     );
   }
 
-  /// `您的Steam无法交易，请稍后再试en`
-  String get yourSteamUntradablePleaseTryAgainLater {
+  /// `Your Steam unable to trade, please try again later`
+  String get yourSteamUnableToTradePleaseTryAgainLater {
     return Intl.message(
-      '您的Steam无法交易，请稍后再试en',
-      name: 'yourSteamUntradablePleaseTryAgainLater',
+      'Your Steam unable to trade, please try again later',
+      name: 'yourSteamUnableToTradePleaseTryAgainLater',
       desc: '',
       args: [],
     );
   }
 
-  /// `需要验证您绑定的Steam账号，请前往App登录以完成验证p en`
+  /// `You need to verify your bound Steam account. Please log in to the App to complete the verification`
   String get goAppVerifySteamCookie {
     return Intl.message(
-      '需要验证您绑定的Steam账号，请前往App登录以完成验证p en',
+      'You need to verify your bound Steam account. Please log in to the App to complete the verification',
       name: 'goAppVerifySteamCookie',
       desc: '',
       args: [],
     );
   }
 
-  /// `前往App en`
+  /// `Go to APP`
   String get goApp {
     return Intl.message(
-      '前往App en',
+      'Go to APP',
       name: 'goApp',
       desc: '',
       args: [],
     );
   }
 
-  /// `通知en`
+  /// `Notice`
   String get notification {
     return Intl.message(
-      '通知en',
+      'Notice',
       name: 'notification',
       desc: '',
       args: [],
@@ -6820,10 +6800,10 @@ class S {
     );
   }
 
-  /// `CS2GO 饰品交易平台，更便捷，更便宜，更安全的饰品交易平台，买饰品来2GO en`
+  /// `CS2GO is a more convenient, cheaper and safer item trading platform. Buy items from CS2GO`
   String get webDesc {
     return Intl.message(
-      'CS2GO 饰品交易平台，更便捷，更便宜，更安全的饰品交易平台，买饰品来2GO en',
+      'CS2GO is a more convenient, cheaper and safer item trading platform. Buy items from CS2GO',
       name: 'webDesc',
       desc: '',
       args: [],
@@ -6860,30 +6840,30 @@ class S {
     );
   }
 
-  /// `Pull up Load more`
+  /// `Pull up load more`
   String get idleLoadingText {
     return Intl.message(
-      'Pull up Load more',
+      'Pull up load more',
       name: 'idleLoadingText',
       desc: '',
       args: [],
     );
   }
 
-  /// `Pull down Refresh`
+  /// `Pull down refresh`
   String get idleRefreshText {
     return Intl.message(
-      'Pull down Refresh',
+      'Pull down refresh',
       name: 'idleRefreshText',
       desc: '',
       args: [],
     );
   }
 
-  /// `Load Failed`
+  /// `Load failed`
   String get loadFailedText {
     return Intl.message(
-      'Load Failed',
+      'Load failed',
       name: 'loadFailedText',
       desc: '',
       args: [],
@@ -6940,61 +6920,1561 @@ class S {
     );
   }
 
-  /// `饰品信息`
+  /// `Item info`
   String get goodsMsg {
     return Intl.message(
-      '饰品信息',
+      'Item info',
       name: 'goodsMsg',
       desc: '',
       args: [],
     );
   }
 
-  /// `价格`
+  /// `Price`
   String get price {
     return Intl.message(
-      '价格',
+      'Price',
       name: 'price',
       desc: '',
       args: [],
     );
   }
 
-  /// `类型`
+  /// `Type`
   String get type {
     return Intl.message(
-      '类型',
+      'Type',
       name: 'type',
       desc: '',
       args: [],
     );
   }
 
-  /// `时间`
+  /// `Time`
   String get time {
     return Intl.message(
-      '时间',
+      'Time',
       name: 'time',
       desc: '',
       args: [],
     );
   }
 
-  /// `筛选器`
+  /// `Filter`
   String get sizer {
     return Intl.message(
-      '筛选器',
+      'Filter',
       name: 'sizer',
       desc: '',
       args: [],
     );
   }
 
-  /// `当前商品已被其他人买走啦，下次记得动作要快啊~`
+  /// `The current product has been bought by others. Next time, remember to act quickly~`
   String get goodsHadSellDetailTips {
     return Intl.message(
-      '当前商品已被其他人买走啦，下次记得动作要快啊~',
+      'The current product has been bought by others. Next time, remember to act quickly~',
       name: 'goodsHadSellDetailTips',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Message`
+  String get message {
+    return Intl.message(
+      'Message',
+      name: 'message',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Collection`
+  String get mineMenuItemTitleMyCollect {
+    return Intl.message(
+      'Collection',
+      name: 'mineMenuItemTitleMyCollect',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `3D view`
+  String get viewing {
+    return Intl.message(
+      '3D view',
+      name: 'viewing',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Trend rank`
+  String get trendRank {
+    return Intl.message(
+      'Trend rank',
+      name: 'trendRank',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Discount rank`
+  String get discountRank {
+    return Intl.message(
+      'Discount rank',
+      name: 'discountRank',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Recommend section`
+  String get recommendSection {
+    return Intl.message(
+      'Recommend section',
+      name: 'recommendSection',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hot sales`
+  String get hotSales {
+    return Intl.message(
+      'Hot sales',
+      name: 'hotSales',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Increase range`
+  String get increaseRange {
+    return Intl.message(
+      'Increase range',
+      name: 'increaseRange',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Decrease range`
+  String get decreaseRange {
+    return Intl.message(
+      'Decrease range',
+      name: 'decreaseRange',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Comparison`
+  String get comparison {
+    return Intl.message(
+      'Comparison',
+      name: 'comparison',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The most professional CSGO item set`
+  String get recommendSectionTitle {
+    return Intl.message(
+      'The most professional CSGO item set',
+      name: 'recommendSectionTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Online service`
+  String get onlineCustomerService {
+    return Intl.message(
+      'Online service',
+      name: 'onlineCustomerService',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Glad to serve you`
+  String get gladToServe {
+    return Intl.message(
+      'Glad to serve you',
+      name: 'gladToServe',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Official customer service`
+  String get officialCustomerService {
+    return Intl.message(
+      'Official customer service',
+      name: 'officialCustomerService',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Send mail`
+  String get sendEmail {
+    return Intl.message(
+      'Send mail',
+      name: 'sendEmail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Click to go to line to contact customer service`
+  String get goToLineFeedBack {
+    return Intl.message(
+      'Click to go to line to contact customer service',
+      name: 'goToLineFeedBack',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Customer Service`
+  String get customerServiceCenter {
+    return Intl.message(
+      'Customer Service',
+      name: 'customerServiceCenter',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Steam trade status`
+  String get webSteamDescrip {
+    return Intl.message(
+      'Steam trade status',
+      name: 'webSteamDescrip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Other settings`
+  String get webRestsSet {
+    return Intl.message(
+      'Other settings',
+      name: 'webRestsSet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reacquire`
+  String get webRegain {
+    return Intl.message(
+      'Reacquire',
+      name: 'webRegain',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open`
+  String get webStoreOpen {
+    return Intl.message(
+      'Open',
+      name: 'webStoreOpen',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Close`
+  String get webStoreClose {
+    return Intl.message(
+      'Close',
+      name: 'webStoreClose',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unbound`
+  String get webPhoneNotBind {
+    return Intl.message(
+      'Unbound',
+      name: 'webPhoneNotBind',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Change phone number`
+  String get webChangePhoneNumber {
+    return Intl.message(
+      'Change phone number',
+      name: 'webChangePhoneNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Steam registration time`
+  String get webRegistrationTimeSteam {
+    return Intl.message(
+      'Steam registration time',
+      name: 'webRegistrationTimeSteam',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `2D view`
+  String get web2dView {
+    return Intl.message(
+      '2D view',
+      name: 'web2dView',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Purchase amount`
+  String get webRechargeAmount {
+    return Intl.message(
+      'Purchase amount',
+      name: 'webRechargeAmount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter the purchase amount`
+  String get webInputRechargeAmount {
+    return Intl.message(
+      'Please enter the purchase amount',
+      name: 'webInputRechargeAmount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bank Slip number`
+  String get webBankSlip {
+    return Intl.message(
+      'Bank Slip number',
+      name: 'webBankSlip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Recharge amount`
+  String get webRechargePrice {
+    return Intl.message(
+      'Recharge amount',
+      name: 'webRechargePrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Payment methods`
+  String get webPayMethods {
+    return Intl.message(
+      'Payment methods',
+      name: 'webPayMethods',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Status`
+  String get webRechargeState {
+    return Intl.message(
+      'Status',
+      name: 'webRechargeState',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Seller`
+  String get webSeller {
+    return Intl.message(
+      'Seller',
+      name: 'webSeller',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select payment method`
+  String get webPaymentMethod {
+    return Intl.message(
+      'Select payment method',
+      name: 'webPaymentMethod',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please go to CS2GO APP to send a offer within 5 minutes after payment, and the seller will deliver the items within 12 hours after the offer is sent successfully。`
+  String get webPaymentIntroduced {
+    return Intl.message(
+      'Please go to CS2GO APP to send a offer within 5 minutes after payment, and the seller will deliver the items within 12 hours after the offer is sent successfully。',
+      name: 'webPaymentIntroduced',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `I have paid`
+  String get webPaidMyDues {
+    return Intl.message(
+      'I have paid',
+      name: 'webPaidMyDues',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bid`
+  String get webWantBid {
+    return Intl.message(
+      'Bid',
+      name: 'webWantBid',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Amount payable`
+  String get webDealMoney {
+    return Intl.message(
+      'Amount payable',
+      name: 'webDealMoney',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `[Scan the code to quickly complete verification]`
+  String get webScanCode {
+    return Intl.message(
+      '[Scan the code to quickly complete verification]',
+      name: 'webScanCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Change amount`
+  String get changesAmount {
+    return Intl.message(
+      'Change amount',
+      name: 'changesAmount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Balance`
+  String get balance {
+    return Intl.message(
+      'Balance',
+      name: 'balance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Click for details`
+  String get clickToViewDetails {
+    return Intl.message(
+      'Click for details',
+      name: 'clickToViewDetails',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Click here to start parsing 3D`
+  String get guideAnalyzing3DTips {
+    return Intl.message(
+      'Click here to start parsing 3D',
+      name: 'guideAnalyzing3DTips',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Click the image to view 2D analysis`
+  String get guideViewDetailsAnalyzing2DTips {
+    return Intl.message(
+      'Click the image to view 2D analysis',
+      name: 'guideViewDetailsAnalyzing2DTips',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Click here for 3D parsing`
+  String get guideViewDetailsAnalyzing3DTips {
+    return Intl.message(
+      'Click here for 3D parsing',
+      name: 'guideViewDetailsAnalyzing3DTips',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Custom Wear`
+  String get customExterior {
+    return Intl.message(
+      'Custom Wear',
+      name: 'customExterior',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Custom Fade section`
+  String get customFadePhase {
+    return Intl.message(
+      'Custom Fade section',
+      name: 'customFadePhase',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Lowest price`
+  String get lowPrice {
+    return Intl.message(
+      'Lowest price',
+      name: 'lowPrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `CS2GO provide the lowest price`
+  String get lowPriceInfo {
+    return Intl.message(
+      'CS2GO provide the lowest price',
+      name: 'lowPriceInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `0% service charge`
+  String get zeroFormalities {
+    return Intl.message(
+      '0% service charge',
+      name: 'zeroFormalities',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No service charge at CS2GO`
+  String get zeroFormalitiesInfo {
+    return Intl.message(
+      'No service charge at CS2GO',
+      name: 'zeroFormalitiesInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `3D view`
+  String get look3d {
+    return Intl.message(
+      '3D view',
+      name: 'look3d',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `View item's 3D model directly in the browser`
+  String get look3dInfo {
+    return Intl.message(
+      'View item\'s 3D model directly in the browser',
+      name: 'look3dInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Step`
+  String get step {
+    return Intl.message(
+      'Step',
+      name: 'step',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Login by Steam`
+  String get step1Title {
+    return Intl.message(
+      'Login by Steam',
+      name: 'step1Title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add your Steam trade URL for sellers to ship to your inventory`
+  String get step1Info {
+    return Intl.message(
+      'Add your Steam trade URL for sellers to ship to your inventory',
+      name: 'step1Info',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Evaluate and select items`
+  String get step2Title {
+    return Intl.message(
+      'Evaluate and select items',
+      name: 'step2Title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select your interested items at CS2GO`
+  String get step2Info {
+    return Intl.message(
+      'Select your interested items at CS2GO',
+      name: 'step2Info',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pay for items through multiple ways`
+  String get step3Info {
+    return Intl.message(
+      'Pay for items through multiple ways',
+      name: 'step3Info',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delivery by seller`
+  String get step4Title {
+    return Intl.message(
+      'Delivery by seller',
+      name: 'step4Title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Supplier will deliver item in 12 hours`
+  String get step4Info {
+    return Intl.message(
+      'Supplier will deliver item in 12 hours',
+      name: 'step4Info',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Use CS2GO update your skin`
+  String get loginIntroduce {
+    return Intl.message(
+      'Use CS2GO update your skin',
+      name: 'loginIntroduce',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Why choose CS2GO？`
+  String get whycs2go {
+    return Intl.message(
+      'Why choose CS2GO？',
+      name: 'whycs2go',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `How to buy csgo skin`
+  String get buyFlow {
+    return Intl.message(
+      'How to buy csgo skin',
+      name: 'buyFlow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `CS2GO is a convenient and safe trading platform`
+  String get slogan {
+    return Intl.message(
+      'CS2GO is a convenient and safe trading platform',
+      name: 'slogan',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Welcome to CS2GO`
+  String get welcomeToCS2GO {
+    return Intl.message(
+      'Welcome to CS2GO',
+      name: 'welcomeToCS2GO',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Order detail`
+  String get orderInformation {
+    return Intl.message(
+      'Order detail',
+      name: 'orderInformation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Order ID`
+  String get orderListNumber {
+    return Intl.message(
+      'Order ID',
+      name: 'orderListNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Refresh`
+  String get refresh {
+    return Intl.message(
+      'Refresh',
+      name: 'refresh',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `On sale items`
+  String get shelvesTasted {
+    return Intl.message(
+      'On sale items',
+      name: 'shelvesTasted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reference price`
+  String get referencePrices {
+    return Intl.message(
+      'Reference price',
+      name: 'referencePrices',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fix a price`
+  String get fixAPrice {
+    return Intl.message(
+      'Fix a price',
+      name: 'fixAPrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Off sale items`
+  String get shelvesActTasted {
+    return Intl.message(
+      'Off sale items',
+      name: 'shelvesActTasted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Change price`
+  String get changeThePrice {
+    return Intl.message(
+      'Change price',
+      name: 'changeThePrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cancel the payment`
+  String get cancelPay {
+    return Intl.message(
+      'Cancel the payment',
+      name: 'cancelPay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tips for Payment`
+  String get payTips {
+    return Intl.message(
+      'Tips for Payment',
+      name: 'payTips',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Is your payment completed?`
+  String get doYouPaied {
+    return Intl.message(
+      'Is your payment completed?',
+      name: 'doYouPaied',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `In the personal center「Buyer center」-「Buy order」can continue to pay`
+  String get continuePaymentTip {
+    return Intl.message(
+      'In the personal center「Buyer center」-「Buy order」can continue to pay',
+      name: 'continuePaymentTip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirm to cancel`
+  String get confirmCancel {
+    return Intl.message(
+      'Confirm to cancel',
+      name: 'confirmCancel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirm to pay`
+  String get confirmPay {
+    return Intl.message(
+      'Confirm to pay',
+      name: 'confirmPay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Matters need attention`
+  String get mattersNeedAttention {
+    return Intl.message(
+      'Matters need attention',
+      name: 'mattersNeedAttention',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please inter your new phone number`
+  String get changNewPhone {
+    return Intl.message(
+      'Please inter your new phone number',
+      name: 'changNewPhone',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The verification code has been sent to phone`
+  String get codeMessage {
+    return Intl.message(
+      'The verification code has been sent to phone',
+      name: 'codeMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `For your account safety, please verify your ID before change binding`
+  String get changeVerify {
+    return Intl.message(
+      'For your account safety, please verify your ID before change binding',
+      name: 'changeVerify',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Change phone number`
+  String get changePhone {
+    return Intl.message(
+      'Change phone number',
+      name: 'changePhone',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Next step`
+  String get nextStep {
+    return Intl.message(
+      'Next step',
+      name: 'nextStep',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `My favorite`
+  String get myFavorite {
+    return Intl.message(
+      'My favorite',
+      name: 'myFavorite',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Personal center`
+  String get personalCenter {
+    return Intl.message(
+      'Personal center',
+      name: 'personalCenter',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Powered by Steam. Not affiliated with Valve Corp`
+  String get copyright {
+    return Intl.message(
+      'Powered by Steam. Not affiliated with Valve Corp',
+      name: 'copyright',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Introduce`
+  String get introduce {
+    return Intl.message(
+      'Introduce',
+      name: 'introduce',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Mobile phone scanning QR code payment`
+  String get scanQRCodeToPay {
+    return Intl.message(
+      'Mobile phone scanning QR code payment',
+      name: 'scanQRCodeToPay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Wear degree`
+  String get degreeWear {
+    return Intl.message(
+      'Wear degree',
+      name: 'degreeWear',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Querying`
+  String get querying {
+    return Intl.message(
+      'Querying',
+      name: 'querying',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please go to the App to continue to pay`
+  String get goAppContinuePay {
+    return Intl.message(
+      'Please go to the App to continue to pay',
+      name: 'goAppContinuePay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `4. Please contact customer service in case of any problem in recharging`
+  String get rechargeNote4 {
+    return Intl.message(
+      '4. Please contact customer service in case of any problem in recharging',
+      name: 'rechargeNote4',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `4. Please contact customer service in case of any problem with cash withdrawal`
+  String get withdrawNote4 {
+    return Intl.message(
+      '4. Please contact customer service in case of any problem with cash withdrawal',
+      name: 'withdrawNote4',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Seller confirmation`
+  String get sellerConfirm {
+    return Intl.message(
+      'Seller confirmation',
+      name: 'sellerConfirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `items in stock`
+  String get comeinStock {
+    return Intl.message(
+      'items in stock',
+      name: 'comeinStock',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sales statistics in the last 7 days`
+  String get salesStatisticsInTheLastSevenDays {
+    return Intl.message(
+      'Sales statistics in the last 7 days',
+      name: 'salesStatisticsInTheLastSevenDays',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please complete the following operations in the APP`
+  String get continueInApp {
+    return Intl.message(
+      'Please complete the following operations in the APP',
+      name: 'continueInApp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Download APP`
+  String get downloadApp {
+    return Intl.message(
+      'Download APP',
+      name: 'downloadApp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open Order`
+  String get revealOrders {
+    return Intl.message(
+      'Open Order',
+      name: 'revealOrders',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open Store`
+  String get turnonShop {
+    return Intl.message(
+      'Open Store',
+      name: 'turnonShop',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Seller's offer`
+  String get sellerTradeoffer {
+    return Intl.message(
+      'Seller\'s offer',
+      name: 'sellerTradeoffer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Buyer confirmation`
+  String get buyerConfirm {
+    return Intl.message(
+      'Buyer confirmation',
+      name: 'buyerConfirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `About us`
+  String get aboutUs {
+    return Intl.message(
+      'About us',
+      name: 'aboutUs',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cookie policy`
+  String get cookiePolicy {
+    return Intl.message(
+      'Cookie policy',
+      name: 'cookiePolicy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The balance is obtained by recharging and can only be used for item purchase, not withdrawal`
+  String get balanceDesc {
+    return Intl.message(
+      'The balance is obtained by recharging and can only be used for item purchase, not withdrawal',
+      name: 'balanceDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Include balance of purchase order in progress`
+  String get balanceFrozenUsDesc {
+    return Intl.message(
+      'Include balance of purchase order in progress',
+      name: 'balanceFrozenUsDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bind to the Steam`
+  String get bindSteam {
+    return Intl.message(
+      'Bind to the Steam',
+      name: 'bindSteam',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cancel order`
+  String get cancelOrder {
+    return Intl.message(
+      'Cancel order',
+      name: 'cancelOrder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `If the seller still fails to deliver the items after {minutes} of payment, you can choose to cancel the purchase and the order will be refunded`
+  String cancelOrderTips(Object minutes) {
+    return Intl.message(
+      'If the seller still fails to deliver the items after $minutes of payment, you can choose to cancel the purchase and the order will be refunded',
+      name: 'cancelOrderTips',
+      desc: '',
+      args: [minutes],
+    );
+  }
+
+  /// `若频繁取消订单，您的steam账号或将被steam限制交易，现在就要取消订单吗？en`
+  String get cancelOrderConfirmTips {
+    return Intl.message(
+      '若频繁取消订单，您的steam账号或将被steam限制交易，现在就要取消订单吗？en',
+      name: 'cancelOrderConfirmTips',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Wait`
+  String get waitingMore {
+    return Intl.message(
+      'Wait',
+      name: 'waitingMore',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Status will update in several minutes`
+  String get reminderDelay {
+    return Intl.message(
+      'Status will update in several minutes',
+      name: 'reminderDelay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `expired`
+  String get expired {
+    return Intl.message(
+      'expired',
+      name: 'expired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cancelled`
+  String get cancelled {
+    return Intl.message(
+      'Cancelled',
+      name: 'cancelled',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cancellation applied`
+  String get cancelling {
+    return Intl.message(
+      'Cancellation applied',
+      name: 'cancelling',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We need your Steam transaction link to send you the items you purchased`
+  String get tipsUserBindTradeUrl {
+    return Intl.message(
+      'We need your Steam transaction link to send you the items you purchased',
+      name: 'tipsUserBindTradeUrl',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Check`
+  String get check {
+    return Intl.message(
+      'Check',
+      name: 'check',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Inventory has been published`
+  String get inventoryOpen {
+    return Intl.message(
+      'Inventory has been published',
+      name: 'inventoryOpen',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Inventory not disclosed`
+  String get inventoryClose {
+    return Intl.message(
+      'Inventory not disclosed',
+      name: 'inventoryClose',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Buyer cancels order`
+  String get buyerCancelOrder {
+    return Intl.message(
+      'Buyer cancels order',
+      name: 'buyerCancelOrder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You have cancelled the order`
+  String get youCancelOrder {
+    return Intl.message(
+      'You have cancelled the order',
+      name: 'youCancelOrder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Seller cancels order`
+  String get sellerCancelOrder {
+    return Intl.message(
+      'Seller cancels order',
+      name: 'sellerCancelOrder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Buyer has applied for cancellation`
+  String get cancellingByBuyer {
+    return Intl.message(
+      'Buyer has applied for cancellation',
+      name: 'cancellingByBuyer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The seller has applied for cancellation`
+  String get cancellingBySeller {
+    return Intl.message(
+      'The seller has applied for cancellation',
+      name: 'cancellingBySeller',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We will help you apply for cancellation of the order. If the order is successfully cancelled, it will be closed and refunded to the balance. Please be patient`
+  String get cancelOrderDidSummitTips {
+    return Intl.message(
+      'We will help you apply for cancellation of the order. If the order is successfully cancelled, it will be closed and refunded to the balance. Please be patient',
+      name: 'cancelOrderDidSummitTips',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No results`
+  String get checkNothing {
+    return Intl.message(
+      'No results',
+      name: 'checkNothing',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The selected items have been cleared`
+  String get selectionCleaned {
+    return Intl.message(
+      'The selected items have been cleared',
+      name: 'selectionCleaned',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reset`
+  String get reset {
+    return Intl.message(
+      'Reset',
+      name: 'reset',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `共 {count} 件，预收益 {amount}en`
+  String sellEarningsTips(Object count, Object amount) {
+    return Intl.message(
+      '共 $count 件，预收益 ${amount}en',
+      name: 'sellEarningsTips',
+      desc: '',
+      args: [count, amount],
+    );
+  }
+
+  /// `设置价格en`
+  String get setPrice {
+    return Intl.message(
+      '设置价格en',
+      name: 'setPrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `确认上架en`
+  String get confirmSell {
+    return Intl.message(
+      '确认上架en',
+      name: 'confirmSell',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `合并en`
+  String get merge {
+    return Intl.message(
+      '合并en',
+      name: 'merge',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `展开en`
+  String get split {
+    return Intl.message(
+      '展开en',
+      name: 'split',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `商家中心`
+  String get mineMenuItemTitleMerchantSet {
+    return Intl.message(
+      '商家中心',
+      name: 'mineMenuItemTitleMerchantSet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `筛选`
+  String get screenBtn {
+    return Intl.message(
+      '筛选',
+      name: 'screenBtn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `优惠最大`
+  String get maximumDiscount {
+    return Intl.message(
+      '优惠最大',
+      name: 'maximumDiscount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `店铺已离线，无法上架新物品，请开启店铺状态后，再次上架。en`
+  String get cannotSellWhenShopOffline {
+    return Intl.message(
+      '店铺已离线，无法上架新物品，请开启店铺状态后，再次上架。en',
+      name: 'cannotSellWhenShopOffline',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Steam参考价en`
+  String get steamReferencePrice {
+    return Intl.message(
+      'Steam参考价en',
+      name: 'steamReferencePrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `当前版本`
+  String get currentVersionNumber {
+    return Intl.message(
+      '当前版本',
+      name: 'currentVersionNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `新版更新`
+  String get newEditionUpdateText {
+    return Intl.message(
+      '新版更新',
+      name: 'newEditionUpdateText',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `有新版`
+  String get newVersion {
+    return Intl.message(
+      '有新版',
+      name: 'newVersion',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `无新版`
+  String get oldVersion {
+    return Intl.message(
+      '无新版',
+      name: 'oldVersion',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `今日`
+  String get today {
+    return Intl.message(
+      '今日',
+      name: 'today',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `昨日`
+  String get yesterday {
+    return Intl.message(
+      '昨日',
+      name: 'yesterday',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `卖家需要确保上架后饰品印花信息与库存一致，发货前刮印花行为会导致账号被封禁en`
+  String get stickerConfirmTips {
+    return Intl.message(
+      '卖家需要确保上架后饰品印花信息与库存一致，发货前刮印花行为会导致账号被封禁en',
+      name: 'stickerConfirmTips',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `不再提示en`
+  String get noNext {
+    return Intl.message(
+      '不再提示en',
+      name: 'noNext',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `重新确认en`
+  String get reconfirm {
+    return Intl.message(
+      '重新确认en',
+      name: 'reconfirm',
       desc: '',
       args: [],
     );

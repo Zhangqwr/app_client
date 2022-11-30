@@ -26,7 +26,7 @@ import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 
-// import 'package:flutter/rendering.dart';
+import 'package:decimal/decimal.dart';
 import 'package:openapi/openapi.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
@@ -53,6 +53,7 @@ class PromptPayPage extends StatefulWidget {
 
 class _PromptPayPageState extends State<PromptPayPage> {
   String amount = "-";
+  Decimal fee = Decimal.parse("999999.99");
   Timer? checkStatusTimer;
   int countDownSeconds = 900;
   DateTime? initialDate = DateTime.now();
@@ -151,6 +152,9 @@ class _PromptPayPageState extends State<PromptPayPage> {
                 onTap: () {
                   setState(() {
                     recharge = getRechargeInfo(encodedOrderId);
+                    recharge.then((value) => setState(() {
+                          fee = Decimal.parse(value!.fee.toString());
+                        }));
                   });
                 },
               );
@@ -292,6 +296,9 @@ class _PromptPayPageState extends State<PromptPayPage> {
       order = getOrderInfo(encodedOrderId);
     } else if (_businessType == BusinessTypeEnum.recharge) {
       recharge = getRechargeInfo(encodedOrderId);
+      recharge.then((value) => setState(() {
+            fee = Decimal.parse(value!.fee.toString());
+          }));
     }
     checkStatusTimer ??= Timer.periodic(const Duration(seconds: 5), (timer) {
       doCheck();
@@ -347,10 +354,15 @@ class _PromptPayPageState extends State<PromptPayPage> {
                   margin: const EdgeInsets.only(top: 0),
                   child: Text(
                       S.current.totalToPay +
+                          ":" +
                           amount.insertSymbolAtStart(
                               currency: widget.currency) +
                           "\n" +
-                          S.current.noFeeInPromotionPeriod,
+                          ((fee.compareTo(Decimal.zero) > 0)
+                              ? S.current.serviceFee +
+                                  ":" +
+                                  fee.toString().insertSymbolAtStart()
+                              : S.current.noFeeInPromotionPeriod),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                           color: AppColors.color666, fontSize: 22.customFit)),

@@ -25,7 +25,7 @@ class SteamApiKeyUploader extends BrowserListener {
     }
   }
 
-  _fetchApiKey(WebViewController controller, BuildContext context) async {
+  _fetchApiKey(WebViewController controller, State<BrowserWidget> state) async {
     try {
       String key = await controller.runJavascriptReturningResult("""
       window.document.getElementById("bodyContents_ex").querySelectorAll("p")[0].innerText
@@ -43,10 +43,10 @@ class SteamApiKeyUploader extends BrowserListener {
     } catch (e) {
       ///请求出错，可见情况下重试
       if (widgetVisible) {
-        final retry =
-            await presentFailedRequireTryDialog(context, e.asErrorString());
+        final retry = await presentFailedRequireTryDialog(
+            state.context, e.asErrorString());
         if (retry == true) {
-          return _fetchApiKey(controller, context);
+          return _fetchApiKey(controller, state);
         }
       }
       _callback(SteamInfoPageFailResult(reason: e));
@@ -62,20 +62,20 @@ class SteamApiKeyUploader extends BrowserListener {
 
   /// 页面加载完成
   @override
-  void onWebViewFinishLoad(
-      WebViewController controller, String url, BuildContext context) async {
+  void onWebViewFinishLoad(WebViewController controller, String url,
+      State<BrowserWidget> state) async {
     if (_isSteamApiKeyUrl(url)) {
-      await _fetchApiKey(controller, context);
+      await _fetchApiKey(controller, state);
     }
 
-    super.onWebViewFinishLoad(controller, url, context);
+    super.onWebViewFinishLoad(controller, url, state);
   }
 
   /// 加载出错
   @override
   void onWebViewError(WebViewController controller, WebResourceError error,
-      BuildContext context) {
+      State<BrowserWidget> state) {
     _callback(SteamInfoPageFailResult(reason: error));
-    super.onWebViewError(controller, error, context);
+    super.onWebViewError(controller, error, state);
   }
 }

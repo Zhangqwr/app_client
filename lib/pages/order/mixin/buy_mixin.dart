@@ -16,11 +16,12 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/browser/invisible_paysolution_webview_page.dart';
 import 'package:cs2go_app/pages/browser/steam_info_page_result.dart';
-import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
 import 'package:cs2go_app/pages/order/order_service.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/routes/routes_order.dart';
+import 'package:cs2go_app/routes/routes_wallet.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/payment_channel.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
@@ -185,7 +186,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     if (success) {
       final revealOrder = await _promptSendTradeOfferSuccess();
       if (revealOrder == true) {
-        context.router.replaceNamed(BuyOrderPage.routeName);
+        context.router.replaceNamed(OrderRoutesName.buyOrder);
       }
     }
     return success;
@@ -559,7 +560,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             if (page != null) {
               EventTrackerBuy.payPanelRecharge(page);
             }
-            context.router.pushNamed(RouteName.myWallet);
+            context.router.pushNamed(WalletRouteNames.myWallet);
           } else if (anyChecker is MarketNotExistChecker) {
             eventBusUtil.emit(MarketNotExistEvent(appAsset: asset));
           } else if (anyChecker is SteamCookieChecker &&
@@ -686,7 +687,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
         if (page != null) {
           EventTrackerBuy.payPanelRecharge(page);
         }
-        context.router.pushNamed(RouteName.myWallet);
+        context.router.pushNamed(WalletRouteNames.myWallet);
       }
       return false;
     }

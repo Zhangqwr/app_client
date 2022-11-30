@@ -49,6 +49,24 @@ extension Format on DateTime {
     }
     return showStr;
   }
+
+  /// 区分今天、昨日、将来的 年-月-日
+  String? get pastTimeRangeShow {
+    final endDate = DateTime.now();
+    String showTime = '';
+
+    // 相差小时
+    int hours = endDate.difference(this).inHours;
+
+    if (hours <= 12) {
+      showTime = S.current.today;
+    } else if (hours <= 24) {
+      showTime = S.current.yesterday;
+    } else {
+      showTime = this.formattedByYYYYMMDD;
+    }
+    return showTime;
+  }
 }
 
 extension L on Locale {}

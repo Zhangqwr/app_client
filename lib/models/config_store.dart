@@ -4,6 +4,12 @@ import 'package:intl/intl.dart';
 import 'package:openapi/openapi.dart';
 
 abstract class DefaultConfig {
+  ///  安卓最新版本号
+  static String androidLatestVersion = '0.0.0';
+
+  ///  ios最新版本号
+  static String iosLatestVersion = '0.0.0';
+
   /// 最小出售费率金额
   static double minEarnings = 0.01;
 
@@ -45,6 +51,9 @@ abstract class DefaultConfig {
 
   /// 更新Steam Cookie时是否上传Store的Cookie（0/1）
   static int uploadSteamStoreCookie = 0;
+
+  /// 购买后的多长时间后可以取消订单。单位秒，格式化为分钟显示
+  static int cancelOrderDelay = 1800;
 }
 
 /// 后台配置
@@ -71,6 +80,14 @@ class ConfigStore {
     }
     return false;
   }
+
+  /// 安卓最新版本号
+  String get androidLatestVersion => getRealValue(
+      'android-latest-version', DefaultConfig.androidLatestVersion);
+
+  /// 安卓最新版本号
+  String get iosLatestVersion =>
+      getRealValue('ios-latest-version', DefaultConfig.iosLatestVersion);
 
   /// 出售费率
   double get sellRate => sellRateString.toDoubleOr(DefaultConfig.sellRate);
@@ -193,6 +210,12 @@ class ConfigStore {
         'upload-steam-store-cookie', DefaultConfig.uploadSteamStoreCookie);
     return value == '1';
   }
+
+  String get cancelOrderDelay =>
+      getRealValue("cancel-order-delay", DefaultConfig.cancelOrderDelay);
+  int get cancelOrderDelayByNumber =>
+      cancelOrderDelay.toIntOr(DefaultConfig.cancelOrderDelay);
+  int get cancelOrderDelayByMinutes => cancelOrderDelayByNumber ~/ 60;
 
   String getRealValue(String key, dynamic defaultValue) {
     try {

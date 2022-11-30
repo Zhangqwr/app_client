@@ -93,6 +93,12 @@ class MarketFilterModel with ChangeNotifier {
   double? get maxFadePhase =>
       double.tryParse(maxFadePhaseValueEditingController.text);
 
+  // 用于统计最终结果的所包含的武器类型
+  Set<String> hadSelectedWeaponType = new Set();
+
+  /// 款式筛选项，用于在售列表等固定筛选项数据同步使用
+  GoodsFilterSectionClassItem? itemFilterPhase;
+
   /*
    初始化之后，必须手动调用初始化数据方法（异步方法）
    */
@@ -374,6 +380,35 @@ class MarketFilterModel with ChangeNotifier {
     notifyListeners();
   }
 
+  /// 通过固定筛选项同步款式信息
+  void updatePhaseValueByFixedFilter(String value) {
+    final list = itemFilterPhase?.list ?? [];
+    GoodsFilterSectionItem? modelSelected;
+    GoodsFilterSectionItem? modelSelectTarget;
+    list.forEach((element) {
+      if (element.selected == true) {
+        modelSelected = element;
+      }
+      if (element.value == value) {
+        modelSelectTarget = element;
+      }
+    });
+
+    // 目标值有效
+    if (modelSelectTarget != null) {
+      // 选中的这个当前状态为未选中
+      if (modelSelectTarget?.selected != true) {
+        // 模拟点击，触发选中
+        changeItemSelected(modelSelectTarget!);
+      }
+    }
+    // 目标值无效（表示全部，需要清理当前已选中的）
+    else if (modelSelected != null) {
+      // 模拟点击，触发取消选中
+      changeItemSelected(modelSelected!);
+    }
+  }
+
   /// 清理磨损区间信息
   void clearExteriorValue() {
     minExteriorValueEditingController.text = '';
@@ -594,25 +629,25 @@ class MarketFilterModel with ChangeNotifier {
             if (key == keyFilterPrice) {
               // 价格
               GoodsFilterSectionClassItem item =
-                  GoodsFilterSectionClassItem(itemExplicitName);
+                  GoodsFilterSectionClassItem(itemExplicitName, "");
               item.priceConfig = true;
               sectionClassList.add(item);
             } else if (key == keyFilterExterior) {
               // 磨损区间
               GoodsFilterSectionClassItem item =
-                  GoodsFilterSectionClassItem(itemExplicitName);
+                  GoodsFilterSectionClassItem(itemExplicitName, "");
               item.exteriorValueConfig = true;
               sectionClassList.add(item);
             } else if (key == keyFilterFadePhase) {
               // 渐变区间
               GoodsFilterSectionClassItem item =
-                  GoodsFilterSectionClassItem(itemExplicitName);
+                  GoodsFilterSectionClassItem(itemExplicitName, "");
               item.fadePhaseValueConfig = true;
               sectionClassList.add(item);
             } else if (key == keyFilterPaintSeed) {
               // 图案模板
               GoodsFilterSectionClassItem item =
-                  GoodsFilterSectionClassItem(itemExplicitName);
+                  GoodsFilterSectionClassItem(itemExplicitName, "");
               item.paintSpeedConfig = true;
               sectionClassList.add(item);
             } else {
@@ -628,7 +663,11 @@ class MarketFilterModel with ChangeNotifier {
                 for (var itemSectionClassItem in list) {
                   GoodsFilterSectionClassItem itemVertical =
                       GoodsFilterSectionClassItem(
-                          itemSectionClassItem.name ?? '');
+                          itemSectionClassItem.name ?? '',
+                          itemSectionClassItem.value ?? '');
+                  if (key == keyFilterPhase) {
+                    itemFilterPhase = itemVertical;
+                  }
                   itemVertical.selected = defaultUnfold;
                   List<GoodsFilterSectionItem> itemVerticalList = [];
 
@@ -992,6 +1031,7 @@ class MarketFilterModel with ChangeNotifier {
   // 获取最新的筛选请求参数
   Future<Map<String, dynamic>> getLastedRequestParameters() async {
     await endEditing();
+    this.hadSelectedWeaponType.clear();
     Map<String, dynamic> resultObject = {};
 
     // 1、处理特殊选项
@@ -1024,6 +1064,10 @@ class MarketFilterModel with ChangeNotifier {
             for (var item in sectionItem.list!) {
               if (item.selected == true && item.title.isNotEmpty) {
                 filterItems.add(item.value);
+                // 如果是武器，需要统计武器分类
+                if (classItem.key == keyFilterType) {
+                  hadSelectedWeaponType.add(sectionItem.value);
+                }
               }
             }
           }
@@ -1054,7 +1098,6 @@ class MarketFilterModel with ChangeNotifier {
         // Log.d(filterItemStr);
       }
     }
-    // Log.d(resultObject);
     return resultObject;
   }
 }

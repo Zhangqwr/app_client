@@ -30,8 +30,8 @@ class AppOverlay {
                   child: CustomGestureDetector(
                     onTap: onBackgroundTap,
                     child: Material(
+                      color: Colors.black.withOpacity(0.5),
                       child: Container(
-                        color: Colors.black.withOpacity(0.5),
                         child: SingleChildScrollView(
                           physics:
                               ClampingScrollPhysics(), // 去除默认的弹性效果（到边界时不能继续滑动）

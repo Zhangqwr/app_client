@@ -2,6 +2,97 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_svg/svg.dart';
 
 enum IconNames {
+  icon_particulars_app,
+  icon_a_asktobuy_app,
+  icon_filtrate_app,
+  icon_amount_app,
+  icon_fold_app,
+  icon_unfold_app,
+  icon_merchan_app,
+  icon_service_app,
+  icon_qianwangkucun,
+  icon_dakaidingdan,
+  icon_tanhao,
+  icon_shipinruku,
+  icon_xiazai_app,
+  icon_dakaidianpu,
+  icon_maijiaqueren,
+  icon_fasongbaojia,
+  icon_a_true_money,
+  icon_a_promptpay_1,
+  icon_wodekucun,
+  icon_tuichudenglu,
+  icon_wodeshoucang,
+  icon_gerenzhongxin,
+  icon_yishoucang,
+  icon_weishoucang,
+  icon_taiguo,
+  icon_logo_1,
+  icon_lengquezhong,
+  icon_bukejiaoyi,
+  icon_shangjiazhong,
+  icon_more_3,
+  icon_kucun_xuanzhong,
+  icon_yanzhengyouxiaoicon,
+  icon_shanchushuruneirong,
+  icon_lianjietiaozhuanjiantou,
+  icon_caozuobuzhouwanchengtishi,
+  icon_steam_3,
+  icon_how_step_4,
+  icon_how_step_3,
+  icon_how_step_2,
+  icon_how_step_1,
+  icon_lunboyoujiantou,
+  icon_lunbozuojiantou,
+  icon_jiantou,
+  icon_download_2,
+  icon_close_1,
+  icon_share_1,
+  icon_telephone_icon,
+  icon_a_customerservice_icon,
+  icon_mail_icon,
+  icon_line_icon,
+  icon_a_3_d_021,
+  icon_open_3_d,
+  icon_stow_3_d,
+  icon_rise_icon,
+  icon_decline,
+  icon_a_3_d_02,
+  icon_a_3_d_01,
+  icon_see_icon,
+  icon_complete_icon,
+  icon_store_pc,
+  icon_a_google_pc_2_x,
+  icon_a_1_pc,
+  icon_a_2_pc,
+  icon_a_3_pc,
+  icon_recharge_pc,
+  icon_buy_pc,
+  icon_news_pc,
+  icon_sell_pc,
+  icon_a_fill_11,
+  icon_jiexi,
+  icon_bianzu,
+  icon_tuijian,
+  icon_a_2_d_pc_2,
+  icon_a_3_d_pc_2,
+  icon_follow_1_pc,
+  icon_collection_1_pc,
+  icon_follow_2_pc,
+  icon_drop_down_pc,
+  icon_switch_pc,
+  icon_collection_2_pc,
+  icon_a_fill_1,
+  icon_a_fill_2,
+  icon_plus_1,
+  icon_reduce_1,
+  icon_refresh,
+  icon_shop_off,
+  icon_a_turemoney,
+  icon_steam_complete_1,
+  icon_facebook_2,
+  icon_line_1,
+  icon_mail,
   icon_guanbi,
   icon_tongzhi,
   icon_steam_1,
@@ -30,12 +121,7 @@ enum IconNames {
   icon_act_qingchu_full,
   icon_shezhi,
   icon_xiaoxi,
-  icon_pengyouquan,
-  icon_qqkongjian,
-  icon_qqhaoyou,
   icon_gengduo,
-  icon_weixin,
-  icon_weibo,
   icon_tianjia,
   icon_a_promptpay,
   icon_yinhangqia,
@@ -69,8 +155,6 @@ enum IconNames {
   icon_a_setup,
   icon_prohibit,
   icon_time,
-  icon_we_chat,
-  icon_alipay,
   icon_download,
   icon_details,
   icon_help_2,
@@ -126,6 +210,279 @@ class IconFont extends StatelessWidget {
 
   static IconNames getIconNames(dynamic iconName) {
     switch (iconName) {
+      case 'icon_particulars_app':
+        iconName = IconNames.icon_particulars_app;
+        break;
+      case 'icon_a_asktobuy_app':
+        iconName = IconNames.icon_a_asktobuy_app;
+        break;
+      case 'icon_filtrate_app':
+        iconName = IconNames.icon_filtrate_app;
+        break;
+      case 'icon_amount_app':
+        iconName = IconNames.icon_amount_app;
+        break;
+      case 'icon_fold_app':
+        iconName = IconNames.icon_fold_app;
+        break;
+      case 'icon_unfold_app':
+        iconName = IconNames.icon_unfold_app;
+        break;
+      case 'icon_merchan_app':
+        iconName = IconNames.icon_merchan_app;
+        break;
+      case 'icon_service_app':
+        iconName = IconNames.icon_service_app;
+        break;
+      case 'icon_qianwangkucun':
+        iconName = IconNames.icon_qianwangkucun;
+        break;
+      case 'icon_dakaidingdan':
+        iconName = IconNames.icon_dakaidingdan;
+        break;
+      case 'icon_tanhao':
+        iconName = IconNames.icon_tanhao;
+        break;
+      case 'icon_shipinruku':
+        iconName = IconNames.icon_shipinruku;
+        break;
+      case 'icon_xiazai_app':
+        iconName = IconNames.icon_xiazai_app;
+        break;
+      case 'icon_dakaidianpu':
+        iconName = IconNames.icon_dakaidianpu;
+        break;
+      case 'icon_maijiaqueren':
+        iconName = IconNames.icon_maijiaqueren;
+        break;
+      case 'icon_fasongbaojia':
+        iconName = IconNames.icon_fasongbaojia;
+        break;
+      case 'icon_a_true_money':
+        iconName = IconNames.icon_a_true_money;
+        break;
+      case 'icon_a_promptpay_1':
+        iconName = IconNames.icon_a_promptpay_1;
+        break;
+      case 'icon_wodekucun':
+        iconName = IconNames.icon_wodekucun;
+        break;
+      case 'icon_tuichudenglu':
+        iconName = IconNames.icon_tuichudenglu;
+        break;
+      case 'icon_wodeshoucang':
+        iconName = IconNames.icon_wodeshoucang;
+        break;
+      case 'icon_gerenzhongxin':
+        iconName = IconNames.icon_gerenzhongxin;
+        break;
+      case 'icon_yishoucang':
+        iconName = IconNames.icon_yishoucang;
+        break;
+      case 'icon_weishoucang':
+        iconName = IconNames.icon_weishoucang;
+        break;
+      case 'icon_taiguo':
+        iconName = IconNames.icon_taiguo;
+        break;
+      case 'icon_logo_1':
+        iconName = IconNames.icon_logo_1;
+        break;
+      case 'icon_lengquezhong':
+        iconName = IconNames.icon_lengquezhong;
+        break;
+      case 'icon_bukejiaoyi':
+        iconName = IconNames.icon_bukejiaoyi;
+        break;
+      case 'icon_shangjiazhong':
+        iconName = IconNames.icon_shangjiazhong;
+        break;
+      case 'icon_more_3':
+        iconName = IconNames.icon_more_3;
+        break;
+      case 'icon_kucun_xuanzhong':
+        iconName = IconNames.icon_kucun_xuanzhong;
+        break;
+      case 'icon_yanzhengyouxiaoicon':
+        iconName = IconNames.icon_yanzhengyouxiaoicon;
+        break;
+      case 'icon_shanchushuruneirong':
+        iconName = IconNames.icon_shanchushuruneirong;
+        break;
+      case 'icon_lianjietiaozhuanjiantou':
+        iconName = IconNames.icon_lianjietiaozhuanjiantou;
+        break;
+      case 'icon_caozuobuzhouwanchengtishi':
+        iconName = IconNames.icon_caozuobuzhouwanchengtishi;
+        break;
+      case 'icon_steam_3':
+        iconName = IconNames.icon_steam_3;
+        break;
+      case 'icon_how_step_4':
+        iconName = IconNames.icon_how_step_4;
+        break;
+      case 'icon_how_step_3':
+        iconName = IconNames.icon_how_step_3;
+        break;
+      case 'icon_how_step_2':
+        iconName = IconNames.icon_how_step_2;
+        break;
+      case 'icon_how_step_1':
+        iconName = IconNames.icon_how_step_1;
+        break;
+      case 'icon_lunboyoujiantou':
+        iconName = IconNames.icon_lunboyoujiantou;
+        break;
+      case 'icon_lunbozuojiantou':
+        iconName = IconNames.icon_lunbozuojiantou;
+        break;
+      case 'icon_jiantou':
+        iconName = IconNames.icon_jiantou;
+        break;
+      case 'icon_download_2':
+        iconName = IconNames.icon_download_2;
+        break;
+      case 'icon_close_1':
+        iconName = IconNames.icon_close_1;
+        break;
+      case 'icon_share_1':
+        iconName = IconNames.icon_share_1;
+        break;
+      case 'icon_telephone_icon':
+        iconName = IconNames.icon_telephone_icon;
+        break;
+      case 'icon_a_customerservice_icon':
+        iconName = IconNames.icon_a_customerservice_icon;
+        break;
+      case 'icon_mail_icon':
+        iconName = IconNames.icon_mail_icon;
+        break;
+      case 'icon_line_icon':
+        iconName = IconNames.icon_line_icon;
+        break;
+      case 'icon_a_3_d_021':
+        iconName = IconNames.icon_a_3_d_021;
+        break;
+      case 'icon_open_3_d':
+        iconName = IconNames.icon_open_3_d;
+        break;
+      case 'icon_stow_3_d':
+        iconName = IconNames.icon_stow_3_d;
+        break;
+      case 'icon_rise_icon':
+        iconName = IconNames.icon_rise_icon;
+        break;
+      case 'icon_decline':
+        iconName = IconNames.icon_decline;
+        break;
+      case 'icon_a_3_d_02':
+        iconName = IconNames.icon_a_3_d_02;
+        break;
+      case 'icon_a_3_d_01':
+        iconName = IconNames.icon_a_3_d_01;
+        break;
+      case 'icon_see_icon':
+        iconName = IconNames.icon_see_icon;
+        break;
+      case 'icon_complete_icon':
+        iconName = IconNames.icon_complete_icon;
+        break;
+      case 'icon_store_pc':
+        iconName = IconNames.icon_store_pc;
+        break;
+      case 'icon_a_google_pc_2_x':
+        iconName = IconNames.icon_a_google_pc_2_x;
+        break;
+      case 'icon_a_1_pc':
+        iconName = IconNames.icon_a_1_pc;
+        break;
+      case 'icon_a_2_pc':
+        iconName = IconNames.icon_a_2_pc;
+        break;
+      case 'icon_a_3_pc':
+        iconName = IconNames.icon_a_3_pc;
+        break;
+      case 'icon_recharge_pc':
+        iconName = IconNames.icon_recharge_pc;
+        break;
+      case 'icon_buy_pc':
+        iconName = IconNames.icon_buy_pc;
+        break;
+      case 'icon_news_pc':
+        iconName = IconNames.icon_news_pc;
+        break;
+      case 'icon_sell_pc':
+        iconName = IconNames.icon_sell_pc;
+        break;
+      case 'icon_a_fill_11':
+        iconName = IconNames.icon_a_fill_11;
+        break;
+      case 'icon_jiexi':
+        iconName = IconNames.icon_jiexi;
+        break;
+      case 'icon_bianzu':
+        iconName = IconNames.icon_bianzu;
+        break;
+      case 'icon_tuijian':
+        iconName = IconNames.icon_tuijian;
+        break;
+      case 'icon_a_2_d_pc_2':
+        iconName = IconNames.icon_a_2_d_pc_2;
+        break;
+      case 'icon_a_3_d_pc_2':
+        iconName = IconNames.icon_a_3_d_pc_2;
+        break;
+      case 'icon_follow_1_pc':
+        iconName = IconNames.icon_follow_1_pc;
+        break;
+      case 'icon_collection_1_pc':
+        iconName = IconNames.icon_collection_1_pc;
+        break;
+      case 'icon_follow_2_pc':
+        iconName = IconNames.icon_follow_2_pc;
+        break;
+      case 'icon_drop_down_pc':
+        iconName = IconNames.icon_drop_down_pc;
+        break;
+      case 'icon_switch_pc':
+        iconName = IconNames.icon_switch_pc;
+        break;
+      case 'icon_collection_2_pc':
+        iconName = IconNames.icon_collection_2_pc;
+        break;
+      case 'icon_a_fill_1':
+        iconName = IconNames.icon_a_fill_1;
+        break;
+      case 'icon_a_fill_2':
+        iconName = IconNames.icon_a_fill_2;
+        break;
+      case 'icon_plus_1':
+        iconName = IconNames.icon_plus_1;
+        break;
+      case 'icon_reduce_1':
+        iconName = IconNames.icon_reduce_1;
+        break;
+      case 'icon_refresh':
+        iconName = IconNames.icon_refresh;
+        break;
+      case 'icon_shop_off':
+        iconName = IconNames.icon_shop_off;
+        break;
+      case 'icon_a_turemoney':
+        iconName = IconNames.icon_a_turemoney;
+        break;
+      case 'icon_steam_complete_1':
+        iconName = IconNames.icon_steam_complete_1;
+        break;
+      case 'icon_facebook_2':
+        iconName = IconNames.icon_facebook_2;
+        break;
+      case 'icon_line_1':
+        iconName = IconNames.icon_line_1;
+        break;
+      case 'icon_mail':
+        iconName = IconNames.icon_mail;
+        break;
       case 'icon_guanbi':
         iconName = IconNames.icon_guanbi;
         break;
@@ -210,23 +567,8 @@ class IconFont extends StatelessWidget {
       case 'icon_xiaoxi':
         iconName = IconNames.icon_xiaoxi;
         break;
-      case 'icon_pengyouquan':
-        iconName = IconNames.icon_pengyouquan;
-        break;
-      case 'icon_qqkongjian':
-        iconName = IconNames.icon_qqkongjian;
-        break;
-      case 'icon_qqhaoyou':
-        iconName = IconNames.icon_qqhaoyou;
-        break;
       case 'icon_gengduo':
         iconName = IconNames.icon_gengduo;
-        break;
-      case 'icon_weixin':
-        iconName = IconNames.icon_weixin;
-        break;
-      case 'icon_weibo':
-        iconName = IconNames.icon_weibo;
         break;
       case 'icon_tianjia':
         iconName = IconNames.icon_tianjia;
@@ -327,12 +669,6 @@ class IconFont extends StatelessWidget {
       case 'icon_time':
         iconName = IconNames.icon_time;
         break;
-      case 'icon_we_chat':
-        iconName = IconNames.icon_we_chat;
-        break;
-      case 'icon_alipay':
-        iconName = IconNames.icon_alipay;
-        break;
       case 'icon_download':
         iconName = IconNames.icon_download;
         break;
@@ -421,6 +757,1593 @@ class IconFont extends StatelessWidget {
     String svgXml;
 
     switch (this.name!) {
+      case IconNames.icon_particulars_app:
+        svgXml = '''
+          <svg viewBox="0 0 1078 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M579.492467 25.308668a49.077255 49.077255 0 0 0 0.667369 69.560335l367.976738 367.56605-368.233419 367.104026a49.282599 49.282599 0 0 0-0.616032 69.560334l1.026721 0a48.512558 48.512558 0 0 0 69.149646 0L1051.578695 497.600241l3.234171-3.696195 0.205344-0.205344c0.872713-1.078057 1.745425-2.412794 2.566802-3.696195 0.25668-0.205344 0.25668-0.462024 0.513361-0.462025 0.821377-1.026721 1.488745-2.361458 2.156113-3.644859 0-0.25668 0.205344-0.462024 0.205344-0.667368 0.616032-1.283401 1.283401-2.566802 1.69409-3.901539 0-0.205344 0.25668-0.205344 0.25668-0.410689 0.410688-1.334737 1.026721-2.618138 1.540081-4.106883l0-0.462024a25.051988 25.051988 0 0 0 1.026721-4.363564l0-0.205344 0.667369-4.312227 0-0.25668c0.205344-1.488745 0.205344-2.97749 0.205344-4.517572 0-1.540081 0-3.080162-0.205344-4.568908l0-0.205344c-0.205344-1.540081-0.410688-3.028826-0.667369-4.312227l0-0.25668c-0.205344-1.540081-0.616032-2.823482-1.026721-4.312228l0-0.410688c-0.51336-1.334737-0.924049-2.823482-1.540081-4.106883 0-0.25668-0.25668-0.25668-0.25668-0.513361a30.031584 30.031584 0 0 0-1.69409-3.850203c0-0.205344-0.205344-0.462024-0.205344-0.667368a33.881787 33.881787 0 0 0-2.207449-3.644859c-0.205344-0.25668-0.205344-0.462024-0.410689-0.462024-0.872713-1.283401-1.745425-2.361458-2.566802-3.696195l-0.25668-0.205345c-1.078057-1.283401-2.156114-2.361458-3.234171-3.696194l-402.063869-402.679902a49.795959 49.795959 0 0 0-69.971023 0.25668z m-50.05264 473.112949l3.234171-3.696195 0.205344-0.205344c0.872713-1.129393 1.745425-2.412794 2.566802-3.696195 0.25668-0.25668 0.25668-0.462024 0.513361-0.462024 0.821377-1.026721 1.488745-2.361458 2.156113-3.644859 0-0.25668 0.205344-0.462024 0.205344-0.667368 0.616032-1.334737 1.283401-2.566802 1.745426-3.90154 0-0.205344 0.205344-0.205344 0.205344-0.410688 0.410688-1.334737 1.026721-2.618138 1.540081-4.106883l0-0.513361a24.641299 24.641299 0 0 0 1.026721-4.312227l0-0.205344 0.667369-4.312227 0-0.256681c0.205344-1.540081 0.205344-3.028826 0.205344-4.517571 0-1.540081 0-3.080162-0.205344-4.568908l0-0.205344c-0.205344-1.540081-0.410688-3.080162-0.667369-4.312227l0-0.256681c-0.205344-1.540081-0.616032-2.823482-1.026721-4.312227l0-0.462024c-0.51336-1.283401-0.924049-2.772146-1.540081-4.106884 0-0.205344-0.205344-0.205344-0.205344-0.410688-0.462024-1.334737-1.129393-2.566802-1.745426-3.901539 0-0.205344-0.205344-0.462024-0.205344-0.667369a33.727779 33.727779 0 0 0-2.207449-3.696194c-0.205344-0.205344-0.205344-0.410688-0.410689-0.410689-0.872713-1.283401-1.745425-2.412794-2.566802-3.696195l-0.25668-0.205344c-1.078057-1.283401-2.156114-2.361458-3.234171-3.696195l-402.012533-402.679902a49.795959 49.795959 0 0 0-70.227703 0 49.077255 49.077255 0 0 0 0.616032 69.560335L425.843698 463.307766 57.610279 830.411791A49.282599 49.282599 0 0 0 56.994247 899.972126l1.026721 0a48.512558 48.512558 0 0 0 69.149646 0L529.491164 498.421617z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_a_asktobuy_app:
+        svgXml = '''
+          <svg viewBox="0 0 1177 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M168.992256 43.8272c129.4336-75.4688 297.2672-47.2064 406.0672 62.8736l2.048 2.048 2.1504-2.048c108.8-110.08 276.6336-138.3424 406.016-62.8736 169.5232 98.9696 214.9888 312.4736 120.576 468.224L993.977856 512c108.8512-110.08 91.1872-293.5808-37.888-381.6448l-9.6256-6.2464-5.9392-3.584c-93.184-54.4256-216.9856-33.536-298.1888 48.5888l-33.6384 33.9968a44.3904 44.3904 0 0 1-63.1296 0l-33.6384-33.9968c-81.2032-82.1248-204.9536-103.0144-298.1376-48.64C70.688256 204.032 47.238656 397.6192 160.185856 511.8976l402.9952 407.552 0.0512 2.4576-40.704 81.7152a89.4464 89.4464 0 0 1-8.4992-7.5776l-416.9728-421.6832C-56.287744 419.1232-24.543744 156.7744 169.043456 43.8784z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+            <path
+              d="M1039.392256 783.36h-133.12v-133.12a35.84 35.84 0 0 0-71.68 0v133.12h-133.12a35.84 35.84 0 1 0 0 71.68h133.12v133.12a35.84 35.84 0 0 0 71.68 0v-133.12h133.12a35.84 35.84 0 1 0 0-71.68"
+              fill="''' +
+            getColor(1, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_filtrate_app:
+        svgXml = '''
+          <svg viewBox="0 0 1152 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M0 0h1152v128H0zM0 448h1152v128H0zM0 896h1152v128H0z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_amount_app:
+        svgXml = '''
+          <svg viewBox="0 0 1075 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M511.5904 0a204.8 204.8 0 0 1 204.8 204.8l-0.0512 32.7168h184.9856a40.96 40.96 0 0 1 39.68 30.9248l1.024 5.5296 18.7904 169.3184a40.96 40.96 0 0 1-80.5376 14.08l-0.8704-5.0688-14.848-132.864-148.224-0.0512V358.4h-0.0512v73.7792a40.96 40.96 0 0 1-81.5616 5.12l-0.3072-5.12-0.0512-112.7936H388.6592v6.9632l0.2048 3.4304v102.4a40.96 40.96 0 0 1-81.5616 5.12l-0.3584-5.12V358.4h-0.1536l-0.0512-39.0144-151.808 0.0512-68.3008 621.7728h338.2784a40.96 40.96 0 0 1 40.6528 35.84l0.3072 5.12a40.96 40.96 0 0 1-35.84 40.6528l-5.12 0.3584H40.96a40.96 40.96 0 0 1-40.96-40.2944l0.256-5.12L77.5168 273.9712a40.96 40.96 0 0 1 35.1232-36.096l5.632-0.4096H306.688V204.8a204.8 204.8 0 0 1 204.8-204.8z m434.7904 941.2608a40.96 40.96 0 0 1 5.12 81.5616l-5.12 0.3584h-312.7808a40.96 40.96 0 0 1-5.12-81.6128l5.12-0.3072h312.7808z m69.2736-157.5424a40.96 40.96 0 0 1 5.12 81.6128l-5.12 0.3072h-381.6448a40.96 40.96 0 0 1-5.12-81.6128l5.12-0.3072h381.6448zM858.112 626.176a40.96 40.96 0 0 1 5.12 81.6128l-5.12 0.3072h-224.512a40.96 40.96 0 0 1-5.12-81.5616l5.12-0.3584h224.512zM511.488 81.92a122.88 122.88 0 0 0-122.5728 114.4832L388.7104 204.8l-0.0512 32.7168h245.76V204.8a122.88 122.88 0 0 0-122.88-122.88z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_fold_app:
+        svgXml = '''
+          <svg viewBox="0 0 1055 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M868.848485 527.515152a186.181818 186.181818 0 0 1 186.181818 186.181818v124.121212a186.181818 186.181818 0 0 1-186.181818 186.181818h-124.121212a186.181818 186.181818 0 0 1-186.181818-186.181818v-124.121212a186.181818 186.181818 0 0 1 186.181818-186.181818h124.121212zM744.727273 0a248.242424 248.242424 0 0 1 248.242424 248.242424v155.151515a31.030303 31.030303 0 0 1-62.060606 0V248.242424a186.181818 186.181818 0 0 0-179.2-186.057697L744.727273 62.060606H248.242424a186.181818 186.181818 0 0 0-186.057697 179.2L62.060606 248.242424v496.484849a186.181818 186.181818 0 0 0 179.2 186.057697L248.242424 930.909091h186.181818a31.030303 31.030303 0 0 1 0 62.060606H248.242424a248.242424 248.242424 0 0 1-248.242424-248.242424V248.242424a248.242424 248.242424 0 0 1 248.242424-248.242424h496.484849z m124.121212 589.575758h-124.121212a124.121212 124.121212 0 0 0-123.966061 117.915151L620.606061 713.69697v124.121212a124.121212 124.121212 0 0 0 117.915151 123.96606L744.727273 961.939394h124.121212a124.121212 124.121212 0 0 0 123.96606-117.915152L992.969697 837.818182v-124.121212a124.121212 124.121212 0 0 0-117.915152-123.966061L868.848485 589.575758zM205.917091 165.174303L372.363636 331.620848V217.212121a31.030303 31.030303 0 0 1 62.060606 0v186.181818a31.030303 31.030303 0 0 1-27.399757 30.813091L403.393939 434.424242H217.212121a31.030303 31.030303 0 0 1 0-62.060606h108.140606L162.040242 209.051152a31.030303 31.030303 0 1 1 43.876849-43.876849z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_unfold_app:
+        svgXml = '''
+          <svg viewBox="0 0 1055 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M868.848485 527.515152a186.181818 186.181818 0 0 1 186.181818 186.181818v124.121212a186.181818 186.181818 0 0 1-186.181818 186.181818h-124.121212a186.181818 186.181818 0 0 1-186.181818-186.181818v-124.121212a186.181818 186.181818 0 0 1 186.181818-186.181818h124.121212zM744.727273 0a248.242424 248.242424 0 0 1 248.242424 248.242424v155.151515a31.030303 31.030303 0 0 1-62.060606 0V248.242424a186.181818 186.181818 0 0 0-179.2-186.057697L744.727273 62.060606H248.242424a186.181818 186.181818 0 0 0-186.057697 179.2L62.060606 248.242424v496.484849a186.181818 186.181818 0 0 0 179.2 186.057697L248.242424 930.909091h186.181818a31.030303 31.030303 0 0 1 0 62.060606H248.242424a248.242424 248.242424 0 0 1-248.242424-248.242424V248.242424a248.242424 248.242424 0 0 1 248.242424-248.242424h496.484849z m124.121212 589.575758h-124.121212a124.121212 124.121212 0 0 0-123.966061 117.915151L620.606061 713.69697v124.121212a124.121212 124.121212 0 0 0 117.915151 123.96606L744.727273 961.939394h124.121212a124.121212 124.121212 0 0 0 123.96606-117.915152L992.969697 837.818182v-124.121212a124.121212 124.121212 0 0 0-117.915152-123.966061L868.848485 589.575758zM401.190788 187.112727a31.030303 31.030303 0 1 1 0 62.060606H293.050182l163.312485 163.312485a31.030303 31.030303 0 0 1-43.876849 43.876849L246.039273 289.916121v114.408727a31.030303 31.030303 0 0 1-62.060606 0v-186.181818a31.030303 31.030303 0 0 1 27.399757-30.844121l3.630546-0.186182h186.181818z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_merchan_app:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M866.629818 69.818182A110.824727 110.824727 0 0 1 977.454545 180.642909v487.610182a110.824727 110.824727 0 0 1-110.824727 110.824727H157.370182A110.824727 110.824727 0 0 1 46.545455 668.253091V180.642909A110.824727 110.824727 0 0 1 157.370182 69.818182h709.259636z m0 79.802182H157.370182c-16.128 0-29.393455 12.288-30.882909 28.020363l-0.139637 3.002182v487.610182c0 16.128 12.288 29.393455 28.020364 30.906182l3.002182 0.139636h709.259636c16.128 0 29.393455-12.334545 30.882909-28.043636l0.139637-3.002182V180.642909c0-16.128-12.288-29.393455-28.020364-30.882909l-3.002182-0.139636z"
+              fill="''' +
+            getColor(0, color, colors, '#121735') +
+            '''"
+            />
+            <path
+              d="M179.525818 867.746909m39.889455 0l585.146182 0q39.889455 0 39.889454 39.889455l0 0.023272q0 39.889455-39.889454 39.889455l-585.146182 0q-39.889455 0-39.889455-39.889455l0-0.023272q0-39.889455 39.889455-39.889455Z"
+              fill="''' +
+            getColor(1, color, colors, '#121735') +
+            '''"
+            />
+            <path
+              d="M676.305455 301.265455a33.256727 33.256727 0 0 1 55.272727 36.840727l-1.768727 2.653091-122.647273 166.050909a33.256727 33.256727 0 0 1-39.517091 10.961454l-2.955636-1.396363-116.014546-62.208-111.290182 125.346909a33.256727 33.256727 0 0 1-44.288 4.910545l-2.653091-2.141091a33.256727 33.256727 0 0 1-4.910545-44.264727l2.117818-2.653091 128.744727-144.942545a33.256727 33.256727 0 0 1 37.608728-8.634182l2.955636 1.396364 113.780364 60.974545 105.565091-142.894545z"
+              fill="''' +
+            getColor(2, color, colors, '#85889C') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_service_app:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M937.262545 623.080727c0 206.685091-166.050909 374.597818-372.037818 377.6a13.125818 13.125818 0 0 1-1.163636 0.046546h-48.896v-0.023273l-4.421818 0.023273a39.982545 39.982545 0 0 1 0-79.965091h48.872727c117.248 0 218.693818-67.816727 267.217455-166.353455a132.887273 132.887273 0 0 1-22.877091 1.954909h-44.427637a133.282909 133.282909 0 0 1-133.282909-133.282909V512a133.282909 133.282909 0 0 1 133.282909-133.282909h91.275637C819.781818 221.649455 681.309091 103.214545 515.165091 103.214545c-166.120727 0-304.593455 118.434909-335.592727 275.479273h91.229091A133.282909 133.282909 0 0 1 404.107636 512v111.080727a133.282909 133.282909 0 0 1-133.306181 133.282909H226.373818A133.282909 133.282909 0 0 1 93.090909 623.080727v-199.936c0-3.630545 0.442182-7.144727 1.256727-10.519272C111.010909 194.792727 293.073455 23.272727 515.165091 23.272727 737.28 23.272727 919.296 194.816 936.029091 412.625455c0.814545 3.374545 1.256727 6.888727 1.256727 10.519272v199.912728z m-666.46109-164.398545h-97.745455v164.398545c0 28.206545 21.922909 51.316364 49.664 53.178182l3.653818 0.139636h44.450909a53.317818 53.317818 0 0 0 53.178182-49.664l0.116364-3.653818V512a53.317818 53.317818 0 0 0-49.664-53.201455l-3.653818-0.116363z m586.472727 0h-97.745455a53.317818 53.317818 0 0 0-53.178182 49.664l-0.139636 3.653818v111.080727c0 28.206545 21.922909 51.316364 49.687273 53.178182l3.630545 0.139636h44.450909a53.317818 53.317818 0 0 0 53.178182-49.664l0.116364-3.653818v-164.398545z"
+              fill="''' +
+            getColor(0, color, colors, '#121735') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_qianwangkucun:
+        svgXml = '''
+          <svg viewBox="0 0 1077 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M860.213895 2.263579c16.707368 0 32.282947 8.461474 41.391158 22.474105l167.82821 256.754527c6.682947 10.293895 9.323789 22.689684 7.437474 34.816a48.289684 48.289684 0 0 1 0.646737 7.760842v547.247158c0 70.063158-56.858947 126.814316-126.868211 126.814315H128.215579a126.814316 126.814316 0 0 1-126.922105-126.814315V308.601263a49.583158 49.583158 0 0 1 10.886737-30.989474L208.249263 21.611789a49.529263 49.529263 0 0 1 39.289263-19.34821H860.16z m118.298947 355.705263H100.298105v513.347369c0 15.36 12.395789 27.809684 27.863579 27.809684h822.433684a27.809684 27.809684 0 0 0 27.917474-27.809684V357.968842zM690.553263 483.435789a57.667368 57.667368 0 1 1 0 115.496422H385.886316a57.721263 57.721263 0 1 1 0-115.496422h304.613052z m-202.105263-382.113684H272.168421L151.120842 259.072h337.381053V101.322105z m345.034105 0h-245.813894v157.80379h348.914526L833.482105 101.322105z"
+              fill="''' +
+            getColor(0, color, colors, '#FF6800') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_dakaidingdan:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M239.7184 31.744c23.7056 0 37.8368 15.7696 37.8368 42.1376 0 29.184-15.2064 48.7424-37.8368 48.7424H162.6624c-28.6208 0-47.104 18.688-47.104 47.616v713.8304c0 27.2384 33.1776 47.5648 62.7712 47.5648h660.992c28.5696 0 47.104-18.688 47.104-47.616V170.24c0-28.8768-18.5344-47.5648-47.104-47.5648h-61.44c-25.6512 0-50.8416-24.1152-50.8416-48.7424 0-26.0096 26.368-42.1376 50.8416-42.1376h61.44c41.984 0 77.1584 14.0288 101.6832 40.5504 23.1424 24.9856 35.328 59.3408 35.328 99.2256v705.9456c0 93.5424-50.9952 145.0496-143.5648 145.0496H169.216C81.92 1022.5152 25.6 965.632 25.6 877.4656V171.52C25.6 83.968 76.8 31.744 162.6624 31.744z m491.1616 605.6448c24.9344 0 45.056 19.4048 46.8992 45.056v1.024c0 25.0368-20.8384 46.1312-45.568 46.1312H271.0528a46.4896 46.4896 0 0 1-45.6704-46.08c0-25.0368 20.9408-46.1312 45.6704-46.1312z m0-186.0608c24.9344 0 45.056 19.4048 46.8992 45.056v1.024c0 25.0368-20.8384 46.1312-45.568 46.1312H271.0528a46.4896 46.4896 0 0 1-45.6704-46.08c0-24.9856 20.9408-46.08 45.6704-46.08z m1.28-171.52c24.7808 0 45.6704 21.0944 45.6704 46.08 0 25.0368-20.8896 46.1312-45.6704 46.1312H271.104a46.4896 46.4896 0 0 1-45.6704-46.08c0-25.0368 20.9408-46.1312 45.6704-46.1312zM608.1024 1.3824c33.792 0 61.2864 30.72 61.2864 68.5568 0 37.12-27.4432 68.5056-60.0064 68.5056H395.1616c-33.792 0-61.2864-30.72-61.2864-68.5056 0-37.7856 27.4944-68.5568 61.2864-68.5568z"
+              fill="''' +
+            getColor(0, color, colors, '#FF6800') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_tanhao:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M512 0c282.774588 0 512 229.225412 512 512s-229.225412 512-512 512S0 794.774588 0 512 229.225412 0 512 0z m0 652.8a51.2 51.2 0 1 0 0 102.4 51.2 51.2 0 0 0 0-102.4z m0-435.2a51.2 51.2 0 0 0-51.2 51.2v281.6a51.2 51.2 0 0 0 102.4 0v-281.6a51.2 51.2 0 0 0-51.2-51.2z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_shipinruku:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M521.216 757.4016l-158.8224-158.7712a57.4464 57.4464 0 0 0-53.6064-17.408c-16.3328 4.3008-23.9104 17.408-28.2624 32.1024-4.352 14.7968 4.352 41.216 19.7632 54.4768L385.536 748.032H54.016c-19.2512 0-37.1712 6.7072-46.7456 23.3984-9.6768 16.6912-9.6768 37.3248 0 54.0672 9.5744 16.64 27.4944 22.016 46.7456 22.016H385.536l-85.248 82.688c-13.6704 13.6192-24.8832 37.9904-19.7632 54.4768 5.1712 16.5376 15.3088 23.9616 29.6448 27.904 14.336 3.8912 38.5536-0.1536 52.224-13.824l162.048-161.9968c12.032-12.0832 17.664-29.1328 15.1552-45.9776a53.8112 53.8112 0 0 0-18.432-33.3824z"
+              fill="''' +
+            getColor(0, color, colors, '#FF6800') +
+            '''"
+            />
+            <path
+              d="M753.9712 1014.016c-19.3024 0-37.12-10.2912-46.7456-27.0336-9.728-16.64-9.728-28.5696 0-45.312 9.6256-16.64 27.4432-26.9312 46.7456-26.9312h171.008l-3.4816-564.3264-402.944-239.1552-420.3008 239.2576v132.1984c0 29.8496-19.456 51.5584-49.2544 51.5584C19.0464 534.1696 0 512.512 0 482.7136V320.6656c0-18.5856 9.5232-35.9424 25.344-45.8752L489.8304 9.0624a53.9648 53.9648 0 0 1 57.2928 0l448 265.728c15.872 9.9328 25.4976 27.2384 25.4464 45.9776L1024 960c0 29.7984-24.2176 53.9648-54.0672 53.9648h-216.064 0.1024z"
+              fill="''' +
+            getColor(1, color, colors, '#FF6800') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_xiazai_app:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M768 0A128 128 0 0 1 896 128v768a128 128 0 0 1-128 128h-512A128 128 0 0 1 128 896v-768A128 128 0 0 1 256 0z m42.6496 768H213.3504v128c0 23.552 19.0976 42.6496 42.6496 42.6496h512c23.552 0 42.6496-19.0976 42.6496-42.6496V768z m-298.6496 42.6496a42.6496 42.6496 0 1 1 0 85.3504 42.6496 42.6496 0 0 1 0-85.3504z m256-725.2992h-512a42.6496 42.6496 0 0 0-42.6496 42.6496v554.6496h597.2992V128a42.6496 42.6496 0 0 0-42.6496-42.6496z m-128 128a42.6496 42.6496 0 1 1 0 85.2992H384a42.6496 42.6496 0 1 1 0-85.2992h256z"
+              fill="''' +
+            getColor(0, color, colors, '#FF6800') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_dakaidianpu:
+        svgXml = '''
+          <svg viewBox="0 0 1078 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M1065.070484 320.242526c-6.629053-21.719579-55.727158-140.826947-66.128842-164.432842-0.970105-0.970105-0.970105-1.886316-1.886316-3.772631l-6.629052-12.288c-31.205053-63.326316-72.757895-149.288421-176.720842-137.970527H245.762695C137.110905-10.509474 90.761432 90.543158 63.382905 151.066947l-0.970105 2.856421a45.541053 45.541053 0 0 0-2.802526 6.629053C54.867537 175.642947 14.230905 305.044211 7.601853 326.871579a205.716211 205.716211 0 0 0 36.864 182.379789c0 2.802526-0.916211 5.658947-0.916211 8.515369v303.319579a191.973053 191.973053 0 0 0 191.865263 191.865263H842.054063a191.973053 191.973053 0 0 0 191.865263-191.865263V529.084632l0.916211-0.970106c41.606737-57.667368 53.894737-136.084211 30.234947-207.872z m-947.846737 36.864c3.772632-14.174316 31.205053-102.076632 49.152-158.773894 31.205053-68.015158 45.379368-86.016 68.069053-83.159579 2.802526 0 4.688842 0.916211 7.545263 0.91621h577.374316c2.856421 0 4.742737 0 7.545263-0.91621 19.887158-2.856421 30.288842 6.629053 63.326316 74.64421l5.712842 11.317895c27.378526 67.098947 57.667368 142.713263 61.44 154.085053 12.234105 37.780211 6.575158 77.500632-15.144421 106.765473-20.803368 28.348632-52.924632 43.493053-90.758737 43.493053-21.719579 0-52.870737-22.689684-77.446737-40.636632-6.629053-4.742737-12.288-9.485474-18.863158-13.258105-20.857263-15.090526-49.205895-13.204211-69.039158 2.856421-29.318737 24.576-77.500632 51.954526-122.88 51.038316-47.211789-0.970105-95.393684-26.462316-124.712421-51.038316a58.098526 58.098526 0 0 0-35.893894-13.258105c-11.317895 0-22.689684 3.772632-32.121263 10.401684-5.712842 3.772632-12.288 8.515368-18.917053 13.258105-24.576 17.946947-55.781053 40.636632-77.500632 40.636632-54.810947 0-108.651789-25.546105-138.886737-64.296421-19.887158-26.408421-26.462316-54.810947-18.000842-84.07579z m724.884211 541.480421H235.307116a78.255158 78.255158 0 0 1-78.416842-78.416842v-224.956631c35.893895 15.144421 76.530526 23.659789 116.250947 23.659789 50.984421 0 93.507368-25.546105 128.485053-51.038316 36.864 23.605895 93.561263 50.122105 159.744 51.038316h2.802526c65.212632 0 121.909895-27.432421 157.803789-51.038316 35.031579 24.576 77.500632 51.038316 128.538948 51.038316 23.605895 0 47.265684-3.772632 68.985263-10.401684v212.614737c0 42.576842-34.977684 77.500632-77.500632 77.500631z"
+              fill="''' +
+            getColor(0, color, colors, '#FF6800') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_maijiaqueren:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M925.184 661.504a33.792 33.792 0 0 1 0 47.7696l-203.9296 204.1344a33.5872 33.5872 0 0 1-24.7296 10.8032H696.32a33.6896 33.6896 0 0 1-23.9104-9.8816l-0.8704-1.024-98.4576-98.4576a33.792 33.792 0 1 1 47.7696-47.7696l75.52 75.4688 181.0944-180.992a33.792 33.792 0 0 1 47.7696 0z m-455.0656-9.8816a46.592 46.592 0 0 1 0 93.0816H283.904a46.592 46.592 0 0 1 0-93.0816h186.2144z m232.704-232.704a46.592 46.592 0 0 1 0 93.0816H283.904a46.592 46.592 0 0 1 0-93.0816h418.9184z m0-325.8368h93.0816a139.6224 139.6224 0 0 1 139.4176 131.1232l0.256 8.4992V512a46.592 46.592 0 0 1-93.0816 0V232.704a46.592 46.592 0 0 0-41.1648-46.2336l-5.4272-0.3072h-93.0816v-9.2672a102.4 102.4 0 0 1-102.4 102.4H386.304a102.4 102.4 0 0 1-102.4-102.4v9.2672H190.8224a46.592 46.592 0 0 0-46.2336 41.1136l-0.3072 5.4272v651.6736c0 23.8592 17.9712 43.52 41.1136 46.2336l5.4272 0.3072h325.8368a46.592 46.592 0 0 1 0 93.0816H190.8224a139.6224 139.6224 0 0 1-139.3664-131.1232L51.2 884.3776V232.704a139.6224 139.6224 0 0 1 131.1232-139.3664l8.4992-0.256h93.0816V102.4a102.4 102.4 0 0 1 102.4-102.4h214.1184a102.4 102.4 0 0 1 102.4 102.4v-9.3184z m-118.6816 0H402.6368a25.6 25.6 0 0 0-25.1904 20.992l-0.4096 4.608v41.8816a25.6 25.6 0 0 0 20.992 25.1904l4.608 0.4096h181.504a25.6 25.6 0 0 0 25.1904-20.992l0.4096-4.608v-41.8816a25.6 25.6 0 0 0-25.6-25.6z"
+              fill="''' +
+            getColor(0, color, colors, '#FF6800') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_fasongbaojia:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M1022.8736 804.8128a219.1872 219.1872 0 0 1-212.1216 219.0848l-7.0656 0.1024H219.136a219.136 219.136 0 0 1-219.0848-212.0704L0 804.8128V335.36l0.256-2.6624a46.3872 46.3872 0 0 1 1.536-7.8336l1.024-3.072 87.8592-219.648A160.768 160.768 0 0 1 232.9088 1.3312l7.0144-0.1536h543.0784a160.768 160.768 0 0 1 146.4832 94.5664l2.7648 6.5024 87.3472 218.368 1.0752 2.9696 1.1264 3.9936 0.4608 2.3552a39.936 39.936 0 0 1 0.6144 5.4784v469.4528z m-87.7056-423.7312H87.6544v423.7312a131.5328 131.5328 0 0 0 119.04 130.9184l6.2976 0.4608 6.144 0.1536h584.4992a131.4816 131.4816 0 0 0 131.3792-125.3376l0.1536-6.1952V381.0816zM612.352 506.88l3.072 2.816 103.424 103.3216c15.9232 15.9744 17.152 41.472 2.816 58.88l-2.8672 3.1232-103.3216 103.3216a43.8272 43.8272 0 0 1-64.8192-58.88l2.816-3.072 28.4672-28.5184H306.8416a43.8272 43.8272 0 0 1-4.1984-87.5008l4.1984-0.1536h275.0976l-28.4672-28.5184a43.8272 43.8272 0 0 1-2.816-58.88l2.816-3.072a43.8272 43.8272 0 0 1 58.88-2.8672z m170.6496-418.0992H239.9232c-28.0064 0-53.5552 15.9232-65.792 41.1136l-2.048 4.8128L108.544 293.376h805.6832l-63.4368-158.6176a73.0624 73.0624 0 0 0-57.4464-45.2096l-5.12-0.5632-5.2736-0.1536z"
+              fill="''' +
+            getColor(0, color, colors, '#FF6800') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_a_true_money:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M0 0m204.8 0l614.4 0q204.8 0 204.8 204.8l0 614.4q0 204.8-204.8 204.8l-614.4 0q-204.8 0-204.8-204.8l0-614.4q0-204.8 204.8-204.8Z"
+              fill="''' +
+            getColor(0, color, colors, '#1B3663') +
+            '''"
+            />
+            <path
+              d="M305.3056 209.408h334.0288a142.336 142.336 0 0 1 142.336 142.4384v275.8656l195.4304 186.88H305.3056a142.336 142.336 0 0 1-142.3872-142.4384V351.8464a142.336 142.336 0 0 1 142.336-142.3872z"
+              fill="''' +
+            getColor(1, color, colors, '#FFFFFF') +
+            '''"
+            />
+            <path
+              d="M340.8896 547.584v57.856c0 19.3024 15.36 34.9696 34.4576 35.584h54.528v102.3488h-129.024a71.168 71.168 0 0 1-71.168-71.168v-124.6208h111.2064z m253.7984 0l-0.1024 0.1024 186.4704 195.6864H501.0432V641.024h57.856c19.2512 0 34.9696-15.36 35.584-34.4576v-58.9824h0.2048z m35.3792-266.9568c39.3216 0 71.168 31.8976 71.168 71.168v124.5184l-0.1024 0.1024H594.432v-57.856a35.584 35.584 0 0 0-35.584-35.584h-57.856V280.576h129.024zM429.8752 382.976H376.4736c-19.3024 0-34.9696 15.36-35.584 34.4576v58.9824H229.632V351.8464c0-39.3216 31.8976-71.168 71.168-71.168h129.024V382.976z"
+              fill="''' +
+            getColor(2, color, colors, '#1B3663') +
+            '''"
+            />
+            <path
+              d="M594.688 547.584l-0.1536 0.1024 186.5216 195.6352H500.992V641.0752h57.856c19.3024 0 35.0208-15.36 35.584-34.5088V547.584h0.256z"
+              fill="''' +
+            getColor(3, color, colors, '#54A699') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_a_promptpay_1:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M0.034304 0m204.8 0l614.4 0q204.8 0 204.8 204.8l0 614.4q0 204.8-204.8 204.8l-614.4 0q-204.8 0-204.8-204.8l0-614.4q0-204.8 204.8-204.8Z"
+              fill="''' +
+            getColor(0, color, colors, '#F0F0F0') +
+            '''"
+            />
+            <path
+              d="M132.386304 281.6h197.3248c12.2368 0 22.9888 8.0896 26.3168 19.8144l111.9232 392.9088H256.546304a29.6448 29.6448 0 0 1-28.3648-21.0944L117.077504 302.08a15.9744 15.9744 0 0 1 15.36-20.48"
+              fill="''' +
+            getColor(1, color, colors, '#9D0B0F') +
+            '''"
+            />
+            <path
+              d="M132.386304 281.6h197.3248c12.2368 0 22.9888 8.0384 26.3168 19.8144l26.368 92.5184L283.733504 673.28a29.6448 29.6448 0 0 1-56.32-1.4336L117.026304 302.08a15.9744 15.9744 0 0 1 15.3088-20.48"
+              fill="''' +
+            getColor(2, color, colors, '#EC1D24') +
+            '''"
+            />
+            <path
+              d="M392.431104 393.2672h198.1952c12.4416 0 23.3472 8.3968 26.4704 20.48l7.936 30.1056-97.28 280.9344a29.6448 29.6448 0 0 1-56.32-1.0752L377.173504 413.9008a15.9744 15.9744 0 0 1 15.2576-20.6336"
+              fill="''' +
+            getColor(3, color, colors, '#FFCD02') +
+            '''"
+            />
+            <path
+              d="M891.426304 327.168h-207.872a27.3408 27.3408 0 0 0-25.8048 18.2784C573.986304 584.5504 529.800704 709.888 525.090304 721.3568a36.4032 36.4032 0 0 1-24.2688 22.7328H746.274304a29.6448 29.6448 0 0 0 27.9552-19.8144L906.479104 348.3648A15.9744 15.9744 0 0 0 891.426304 327.168"
+              fill="''' +
+            getColor(4, color, colors, '#F58320') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_wodekucun:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M938.642286 341.357714c18.870857 0 34.157714 15.286857 34.157714 34.084572v580.315428a68.242286 68.242286 0 0 1-68.242286 68.242286H119.442286a68.242286 68.242286 0 0 1-68.242286-68.242286V375.442286c0-18.797714 15.286857-34.084571 34.157714-34.084572h853.284572zM682.642286 460.8H341.357714a51.2 51.2 0 0 0-2.998857 102.326857l2.925714 0.073143h341.357715a51.2 51.2 0 0 0 0-102.4zM955.757714 0c37.668571 0 68.242286 30.573714 68.242286 68.242286v153.6a68.242286 68.242286 0 0 1-68.242286 68.315428H68.242286A68.242286 68.242286 0 0 1 0 221.842286v-153.6C0 30.573714 30.573714 0 68.242286 0h887.515428z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_tuichudenglu:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M669.632 62.72l80.896 0.064c103.296 0 186.944 80.448 186.944 179.712v149.76l-99.712-64V242.56c0-43.584-34.56-79.424-78.784-83.456l-8.448-0.384-62.336-0.064v706.752h62.336c45.376 0 82.624-33.216 86.848-75.712l0.448-8.064-0.064-85.888 99.712-63.936v149.76c0 99.264-83.648 179.712-186.88 179.712l-80.96 0.064a127.936 127.936 0 0 1-155.264 52.992L146.112 872.96A128 128 0 0 1 64 753.472V270.592A128 128 0 0 1 146.112 151.04L514.368 9.728a128 128 0 0 1 155.264 53.056z m105.28 321.152a25.6 25.6 0 0 1 13.952 4.16l157.696 102.528a25.6 25.6 0 0 1 0 42.88l-157.696 102.592a25.6 25.6 0 0 1-39.552-21.44V409.472c0-14.144 11.456-25.6 25.6-25.6z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_wodeshoucang:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M258.505438 1023.99936c-20.799987 0-41.599974-6.591996-59.263963-20.351987a107.327933 107.327933 0 0 1-40.383974-103.039936l38.463976-235.007853c0.64-2.623998-0.64-5.887996-2.559999-7.231995L30.921581 492.287692A108.287932 108.287932 0 0 1 5.001597 383.99976a102.271936 102.271936 0 0 1 81.919949-72.191955l226.431858-34.175979c2.559998-0.64 5.055997-1.919999 6.335996-4.543997L421.129337 59.071963A101.119937 101.119937 0 0 1 512.00928 0c39.103976 0 73.791954 22.335986 90.815943 59.071963l101.503937 214.015866c1.279999 2.559998 3.839998 3.903998 6.335996 4.543997l226.367858 34.175979A102.271936 102.271936 0 0 1 1019.016963 383.99976c12.031992 38.719976 1.919999 80.06395-25.855984 108.287932l-163.967897 166.079897a10.111994 10.111994 0 0 0-2.559999 7.231995l38.527976 235.007853c6.335996 39.999975-8.831994 79.35995-40.319975 103.039936-31.55198 23.679985-72.575955 26.879983-106.623933 7.871995L515.849278 900.607437a7.743995 7.743995 0 0 0-7.551996 0l-202.431873 110.911931a94.719941 94.719941 0 0 1-47.359971 12.479992z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_gerenzhongxin:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M502.27936 512.192A255.872 255.872 0 1 1 496.00736 0.448a255.872 255.872 0 0 1 6.272 511.744z m-281.408-51.136c79.168 85.312 172.992 127.936 281.472 127.936 108.416 0 202.24-42.624 281.408-127.936l140.8 309.76A179.136 179.136 0 0 1 761.47936 1024h-518.4a179.136 179.136 0 0 1-163.008-253.248l140.8-309.696z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_yishoucang:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M0 0m170.666667 0l682.666666 0q170.666667 0 170.666667 170.666667l0 682.666666q0 170.666667-170.666667 170.666667l-682.666666 0q-170.666667 0-170.666667-170.666667l0-682.666666q0-170.666667 170.666667-170.666667Z"
+              fill="''' +
+            getColor(0, color, colors, '#FF6800') +
+            '''"
+            />
+            <path
+              d="M399.331556 745.984c-9.244444 0-18.488889-2.958222-26.339556-9.187556-14.023111-10.638222-20.764444-28.700444-17.948444-46.449777l17.095111-105.898667c0.284444-1.194667-0.284444-2.673778-1.137778-3.271111l-72.846222-74.837333a49.294222 49.294222 0 0 1-11.491556-48.810667c5.319111-17.464889 19.342222-29.866667 36.408889-32.540445l100.636444-15.388444c1.137778-0.284444 2.247111-0.910222 2.816-2.076444l45.112889-96.455112c7.566222-16.270222 23.267556-26.624 40.362667-26.624 17.379556 0 32.796444 10.069333 40.362667 26.624l45.112889 96.426667c0.568889 1.194667 1.706667 1.792 2.816 2.104889l100.608 15.36c17.095111 2.673778 31.118222 15.104 36.437333 32.568889 5.347556 17.436444 0.853333 36.096-11.491556 48.810667l-72.874666 74.837333a4.579556 4.579556 0 0 0-1.137778 3.271111l17.123555 105.898667c2.816 18.062222-3.925333 35.811556-17.92 46.449777a42.666667 42.666667 0 0 1-47.388444 3.555556L513.706667 690.346667a3.413333 3.413333 0 0 0-3.356445 0l-89.969778 50.005333a41.642667 41.642667 0 0 1-21.048888 5.632z"
+              fill="''' +
+            getColor(1, color, colors, '#FFFFFF') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_weishoucang:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M0 0m170.666667 0l682.666666 0q170.666667 0 170.666667 170.666667l0 682.666666q0 170.666667-170.666667 170.666667l-682.666666 0q-170.666667 0-170.666667-170.666667l0-682.666666q0-170.666667 170.666667-170.666667Z"
+              fill="''' +
+            getColor(0, color, colors, '#F0F1F4') +
+            '''"
+            />
+            <path
+              d="M399.331556 745.984c-9.244444 0-18.488889-2.958222-26.339556-9.187556-14.023111-10.638222-20.764444-28.700444-17.948444-46.449777l17.095111-105.898667c0.284444-1.194667-0.284444-2.673778-1.137778-3.271111l-72.846222-74.837333a49.294222 49.294222 0 0 1-11.491556-48.810667c5.319111-17.464889 19.342222-29.866667 36.408889-32.540445l100.636444-15.388444c1.137778-0.284444 2.247111-0.910222 2.816-2.076444l45.112889-96.455112c7.566222-16.270222 23.267556-26.624 40.362667-26.624 17.379556 0 32.796444 10.069333 40.362667 26.624l45.112889 96.426667c0.568889 1.194667 1.706667 1.792 2.816 2.104889l100.608 15.36c17.095111 2.673778 31.118222 15.104 36.437333 32.568889 5.347556 17.436444 0.853333 36.096-11.491556 48.810667l-72.874666 74.837333a4.579556 4.579556 0 0 0-1.137778 3.271111l17.123555 105.898667c2.816 18.062222-3.925333 35.811556-17.92 46.449777a42.666667 42.666667 0 0 1-47.388444 3.555556L513.706667 690.346667a3.413333 3.413333 0 0 0-3.356445 0l-89.969778 50.005333a41.642667 41.642667 0 0 1-21.048888 5.632z"
+              fill="''' +
+            getColor(1, color, colors, '#9E9E9E') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_taiguo:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M0 512a512 512 0 1 0 1024 0A512 512 0 1 0 0 512z"
+              fill="''' +
+            getColor(0, color, colors, '#D42D1F') +
+            '''"
+            />
+            <path
+              d="M108.8 192C44.8 281.6 0 390.4 0 512s44.8 236.8 115.2 320h793.6c70.4-89.6 115.2-198.4 115.2-320s-44.8-230.4-108.8-320H108.8z"
+              fill="''' +
+            getColor(1, color, colors, '#FFFFFF') +
+            '''"
+            />
+            <path
+              d="M32 339.2C12.8 390.4 0 448 0 512c0 64 12.8 121.6 32 179.2h960c19.2-57.6 32-115.2 32-179.2 0-64-12.8-121.6-32-172.8H32z"
+              fill="''' +
+            getColor(2, color, colors, '#012094') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_logo_1:
+        svgXml = '''
+          <svg viewBox="0 0 3925 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M678.144 677.248v157.866667l-169.130667 158.72H384.682667l0.298666-191.573334 22.357334-0.213333 68.010666-56.832-0.256-67.541333 203.093334-0.426667zM305.365333 0v192l-22.357333-0.128-56.618667 56.661333V756.053333l56.618667 56.192 22.357333 0.341334v180.138666h-124.16L0 834.730667V157.866667L181.034667 0h124.330666z m206.72 1.365333l169.130667 158.72v157.866667l-203.050667-0.469333 0.256-67.541334-68.010666-56.832-22.357334-0.213333L387.754667 1.365333h124.330666zM1300.053333 407.253333l169.130667 158.72v280.576l-170.325333 147.157334h-122.922667l0.938667-180.693334 20.906666-0.469333 68.352-56.362667 0.256-100.352-68.010666-56.832-22.357334-0.213333-0.298666-191.530667h124.330666z m-496.298666 269.610667l203.093333 0.426667-0.256 67.541333 68.010667 56.832 22.314666 0.213333 0.341334 191.573334h-124.373334l-169.130666-158.72v-157.866667zM1097.258667 0l-0.341334 191.530667-22.314666 0.213333-68.010667 56.832 0.213333 100.352 68.352 56.32 20.949334 0.512 0.938666 180.693333H974.08l-170.325333-147.2V158.72L972.885333 0h124.373334z m203.434666 0l169.130667 158.677333v157.866667l-203.093333-0.426667 0.256-67.541333-67.968-56.832-22.357334-0.213333L1176.32 0h124.330667zM3520.426667 0v192l-22.314667-0.128-56.661333 56.661333V756.053333l56.661333 56.234667 22.357333 0.298667v180.138666H3396.266667l-181.205334-157.952V157.866667L3396.096 0h124.373333z m202.752 0l181.034666 157.866667v676.864l-181.205333 157.952h-124.16v-180.138667l22.357333-0.298667 56.661334-56.234666V248.533333l-56.661334-56.661333-22.357333 0.170667V0h124.330667zM2716.714667 1.28v192.085333l-22.357334-0.170666-56.661333 56.661333V757.333333l56.661333 56.192 22.357334 0.298667v180.138667h-124.202667l-181.205333-157.909334V159.189333l181.034666-157.866666h124.373334z m76.245333 483.925333l293.461333 0.64v360.277334l-170.325333 147.2h-122.965333l0.938666-180.736 20.949334-0.426667 68.352-56.362667 0.213333-90.453333H2793.813333l-0.853333-180.138667zM2917.632 0l169.088 158.677333v157.866667l-203.050667-0.426667 0.256-67.541333-68.010666-56.832-22.357334-0.213333L2793.258667 0h124.373333z"
+              fill="''' +
+            getColor(0, color, colors, '#3C3C3C') +
+            '''"
+            />
+            <path
+              d="M2273.024 801.834667l0.725333 192-169.173333-0.213334H1980.16l0.298667-191.573333 292.522666-0.213333z m-371.456-308.437334l0.426667 287.872-36.437334 30.208 34.901334 0.426667 0.896 180.778667h-122.965334l-170.368-1.152v-224.938667l293.546667-273.194667zM2102.826667 5.418667l170.368 147.2v280.618666l-293.546667 273.194667-0.426667-287.872 91.093334-75.221333-0.213334-100.352-68.352-56.362667-20.992-0.469333-0.896-180.736h122.965334zM1901.056 0l-0.298667 191.573333-22.357333 0.213334-68.010667 56.832 0.256 67.541333-203.093333 0.469333v-157.866666L1776.64 0h124.373333z"
+              fill="''' +
+            getColor(1, color, colors, '#FF6800') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_lengquezhong:
+        svgXml = '''
+          <svg viewBox="0 0 1109 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M916.05504 150.314667A509.354667 509.354667 0 0 0 554.241707 0.725333c-136.533333 0-265.002667 53.205333-361.642667 149.589334A507.306667 507.306667 0 0 0 42.668373 511.658667c0 136.448 53.162667 264.832 149.802667 361.344a508.714667 508.714667 0 0 0 361.685333 149.589333 509.013333 509.013333 0 0 0 361.898667-149.717333c199.424-199.082667 199.424-523.221333 0-722.56z m-118.997333 545.493333a46.506667 46.506667 0 0 1-26.794667 22.144 39.552 39.552 0 0 1-11.52 1.578667 46.506667 46.506667 0 0 1-22.826667-6.272l-176.853333-106.88c-5.930667-3.328-13.226667-7.338667-17.109333-12.458667-22.485333-13.013333-33.792-26.453333-33.792-40.064V258.986667a47.573333 47.573333 0 0 1 95.146666 0v272.469333l172.288 99.456c24.448 14.165333 34.005333 43.264 21.461334 64.938667z"
+              fill="''' +
+            getColor(0, color, colors, '#999999') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_bukejiaoyi:
+        svgXml = '''
+          <svg viewBox="0 0 1109 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M553.557333 0C835.669333 0 1064.533333 228.821333 1064.533333 510.890667c0 282.112-228.821333 510.933333-510.933333 510.933333C271.530667 1021.824 42.666667 793.002667 42.666667 510.890667 42.666667 228.864 271.488 0 553.557333 0zM768 469.333333H341.333333a42.666667 42.666667 0 0 0 0 85.333334h426.666667a42.666667 42.666667 0 0 0 0-85.333334z"
+              fill="''' +
+            getColor(0, color, colors, '#F43040') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_shangjiazhong:
+        svgXml = '''
+          <svg viewBox="0 0 1066 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M527.957333 0C810.069333 0 1038.933333 228.821333 1038.933333 510.890667c0 282.112-228.821333 510.933333-510.933333 510.933333C245.930667 1021.824 17.066667 793.002667 17.066667 510.890667 17.066667 228.864 245.888 0 527.957333 0zM413.866667 341.333333H298.666667a34.517333 34.517333 0 0 0-27.434667 18.218667L213.333333 469.333333v264.533334a34.133333 34.133333 0 0 0 34.133334 34.133333h571.733333a34.133333 34.133333 0 0 0 34.133333-34.133333V469.333333l-57.898666-109.781333-2.645334-4.266667A34.56 34.56 0 0 0 768 341.333333h-115.2a12.8 12.8 0 0 0-12.8 12.8v17.066667a12.8 12.8 0 0 0 12.8 12.8h112.853333l45.013334 85.333333h-136.490667a17.066667 17.066667 0 0 0-14.72 8.448l-39.082667 66.816a21.333333 21.333333 0 0 1-18.432 10.538667h-134.528a21.333333 21.333333 0 0 1-18.389333-10.538667l-39.168-66.816A17.066667 17.066667 0 0 0 395.093333 469.333333H256l44.970667-85.333333H413.866667a12.8 12.8 0 0 0 12.8-12.8v-17.066667a12.8 12.8 0 0 0-12.8-12.8z m-44.416 170.666667a12.8 12.8 0 0 1 11.306666 6.826667l35.754667 67.328 2.133333 3.285333a21.333333 21.333333 0 0 0 16.725334 8.064h196.906666l3.925334-0.384a21.333333 21.333333 0 0 0 15.018666-11.093333l34.858667-67.114667 1.578667-2.346667a12.8 12.8 0 0 1 9.813333-4.565333H810.666667v192l-0.341334 3.84a21.333333 21.333333 0 0 1-20.992 17.493333h-512l-3.84-0.341333a21.333333 21.333333 0 0 1-17.493333-20.992V512z m170.453333-341.333333h-2.816a12.757333 12.757333 0 0 0-7.637333 3.669333l-12.074667 12.074667-84.48 84.48a21.333333 21.333333 0 1 0 30.208 30.165333l54.613333-54.698667V408.32a12.8 12.8 0 0 0 12.8 12.8h17.066667a12.8 12.8 0 0 0 12.8-12.8V247.466667l53.546667 53.589333 2.986666 2.474667a21.333333 21.333333 0 0 0 27.178667-2.474667l2.474667-2.986667a21.333333 21.333333 0 0 0-2.474667-27.178666l-84.48-84.48-12.074667-12.074667A12.757333 12.757333 0 0 0 539.904 170.666667z"
+              fill="''' +
+            getColor(0, color, colors, '#FF6800') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_more_3:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M1024 0v1024H0z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_kucun_xuanzhong:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M1024 1024V56.888889a56.888889 56.888889 0 0 0-56.888889-56.888889H0l1024 1024z"
+              fill="''' +
+            getColor(0, color, colors, '#FD5800') +
+            '''"
+            />
+            <path
+              d="M901.859556 207.416889a28.444444 28.444444 0 0 0-40.248889 0.056889l-169.329778 169.585778L617.244444 302.364444a28.444444 28.444444 0 0 0-40.163555 40.334223l95.146667 94.748444a28.444444 28.444444 0 0 0 40.220444-0.056889l189.44-189.724444a28.444444 28.444444 0 0 0-0.056889-40.248889z"
+              fill="''' +
+            getColor(1, color, colors, '#FFFFFF') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_yanzhengyouxiaoicon:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M512 512m-512 0a512 512 0 1 0 1024 0 512 512 0 1 0-1024 0Z"
+              fill="''' +
+            getColor(0, color, colors, '#22C768') +
+            '''"
+            />
+            <path
+              d="M737.834667 353.834667a42.666667 42.666667 0 0 1 63.872 56.32l-3.541334 4.010666-298.666666 298.666667a42.666667 42.666667 0 0 1-56.32 3.541333l-4.010667-3.541333-170.666667-170.666667a42.666667 42.666667 0 0 1 56.32-63.872l4.010667 3.541334L469.333333 622.293333l268.501334-268.458666z"
+              fill="''' +
+            getColor(1, color, colors, '#FFFFFF') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_shanchushuruneirong:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M512 512m-512 0a512 512 0 1 0 1024 0 512 512 0 1 0-1024 0Z"
+              fill="''' +
+            getColor(0, color, colors, '#FF564F') +
+            '''"
+            />
+            <path
+              d="M391.338667 330.965333l301.653333 301.696a42.666667 42.666667 0 0 1-60.330667 60.373334l-301.653333-301.696a42.666667 42.666667 0 0 1 60.330667-60.373334z"
+              fill="''' +
+            getColor(1, color, colors, '#FFFFFF') +
+            '''"
+            />
+            <path
+              d="M330.965333 632.661333l301.696-301.653333a42.666667 42.666667 0 0 1 60.373334 60.330667l-301.696 301.653333a42.666667 42.666667 0 1 1-60.373334-60.330667z"
+              fill="''' +
+            getColor(2, color, colors, '#FFFFFF') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_lianjietiaozhuanjiantou:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M55.125333 115.541333l60.416-60.416L572.330667 512l-456.789334 456.874667-60.416-60.416L451.669333 512z"
+              fill="''' +
+            getColor(0, color, colors, '#0F7AFB') +
+            '''"
+            />
+            <path
+              d="M481.792 115.541333l60.416-60.416L998.997333 512l-456.789333 456.874667-60.416-60.416L878.336 512z"
+              fill="''' +
+            getColor(1, color, colors, '#0F7AFB') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_caozuobuzhouwanchengtishi:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M512 512m-512 0a512 512 0 1 0 1024 0 512 512 0 1 0-1024 0Z"
+              fill="''' +
+            getColor(0, color, colors, '#50CAA4') +
+            '''"
+            />
+            <path
+              d="M461.994667 646.058667l-146.218667-147.946667L219.434667 590.186667c70.08 37.696 168.32 106.624 252.416 213.290666 59.413333-111.722667 242.56-340.266667 331.626666-360.597333-14.378667-57.6-22.506667-165.696 0-223.445333C620.778667 339.904 461.994667 646.058667 461.994667 646.058667"
+              fill="''' +
+            getColor(1, color, colors, '#FFFFFF') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_steam_3:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M511.04 0C241.728 0 20.8 207.36-0.032 470.912L274.88 584.32a144.96 144.96 0 0 1 81.728-25.184c2.688 0 5.344 0.192 8.032 0.256l122.304-176.704v-2.528c0.096-106.56 86.624-192.928 193.408-193.024 106.624 0 193.376 86.656 193.376 193.152 0 106.496-86.752 193.056-193.376 193.056h-4.48L501.632 697.6c0 2.208 0.16 4.48 0.16 6.784a144.608 144.608 0 0 1-42.368 102.4 145.152 145.152 0 0 1-102.56 42.496 145.792 145.792 0 0 1-142.4-116.352L17.632 651.52C78.592 866.432 276.256 1024 511.04 1024 794.368 1024 1024 794.752 1024 512S794.304 0 511.04 0z m-189.76 776.96l-62.944-26.016c11.2 23.168 30.528 42.624 56.16 53.312a109.184 109.184 0 0 0 118.72-23.424 108.704 108.704 0 0 0 23.936-118.4 108.96 108.96 0 0 0-139.136-60.288l65.12 26.88a80.064 80.064 0 0 1 43.2 104.8 80.32 80.32 0 0 1-104.96 43.136h-0.064z m488-396.928a128.96 128.96 0 0 0-128.896-128.64 128.768 128.768 0 0 0-128.896 128.64c0 71.04 57.728 128.64 128.896 128.64 71.2 0 128.896-57.6 128.896-128.64z m-225.408-0.224a96.64 96.64 0 0 1 48.416-83.712c29.952-17.28 66.88-17.28 96.832 0A96.64 96.64 0 0 1 777.6 379.84a96.8 96.8 0 0 1-96.864 96.64 96.864 96.864 0 0 1-68.48-28.288 96.512 96.512 0 0 1-28.352-68.352z"
+              fill="''' +
+            getColor(0, color, colors, '#FFFFFF') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_how_step_4:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M512 64v192H64l163.872-163.872A96 96 0 0 1 295.776 64H512z m280.224 0a96 96 0 0 1 67.904 28.128L1024 256H576V64h216.224zM1024 320v512a128 128 0 0 1-128 128H192a128 128 0 0 1-128-128v-129.6c5.184 1.056 10.528 1.6 16 1.6h232.864l-0.32 0.32a80 80 0 0 0-3.872 108.96l3.904 4.16a80 80 0 0 0 113.12 0l135.776-135.744c14.944-14.944 22.72-34.304 23.36-53.888v-7.168a79.712 79.712 0 0 0-23.36-53.92l-135.776-135.744a80 80 0 1 0-113.12 113.12L312.448 544H80c-5.472 0-10.816 0.544-16 1.6V320h960z m-144 352h-128a80 80 0 1 0 0 160h128a80 80 0 1 0 0-160z m0 64a16 16 0 1 1 0 32h-128a16 16 0 1 1 0-32h128z m-384-128a16 16 0 1 1 0 32H16a16 16 0 1 1 0-32h480z"
+              fill="''' +
+            getColor(0, color, colors, '#FFFFFF') +
+            '''"
+            />
+            <path
+              d="M403.072 748.544a16 16 0 1 1-22.624-22.624l101.792-101.824-101.76-101.824a16 16 0 1 1 22.592-22.624l113.152 113.12a16 16 0 0 1 0 22.624l-113.152 113.152z"
+              fill="''' +
+            getColor(1, color, colors, '#FFFFFF') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_how_step_3:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M800 224a128 128 0 0 1 128 128v64H608a192 192 0 0 0-191.872 184.8L416 608a192 192 0 0 0 192 192h320v64a128 128 0 0 1-128 128H128a128 128 0 0 1-128-128V352a128 128 0 0 1 128-128h672z m96 256a128 128 0 1 1 0 256h-288a128 128 0 1 1 0-256h288z m-288 224a96 96 0 1 0 0-192 96 96 0 0 0 0 192zM805.664 113.728L818.016 160H261.984l426.08-114.176a96 96 0 0 1 117.6 67.904z"
+              fill="''' +
+            getColor(0, color, colors, '#FFFFFF') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_how_step_2:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M736 544a192 192 0 0 1 156.416 303.36 18.336 18.336 0 0 1 1.984 1.792l113.12 113.12a32 32 0 0 1-45.248 45.248l-113.12-113.12-1.76-1.984A192 192 0 1 1 736 544z m32-480a128 128 0 0 1 128 128l0.032 304.512A288 288 0 0 0 554.976 960H128a128 128 0 0 1-128-128V192a128 128 0 0 1 128-128h640zM288 128a48 48 0 0 0-48 48V320H160a32 32 0 0 0-31.776 28.256L128 352a32 32 0 0 0 32 32h48v320c10.656 21.344 16 53.344 16 96s-5.344 74.656-16 96l8.448-3.552a254.528 254.528 0 0 0 151.552-232.768V384H416a32 32 0 0 0 0-64h-80V176a48 48 0 0 0-43.392-47.776z m448 448a160 160 0 1 0 0 320 160 160 0 0 0 0-320zM288 480a16 16 0 0 1 16 16v160a16 16 0 1 1-32 0v-160A16 16 0 0 1 288 480z"
+              fill="''' +
+            getColor(0, color, colors, '#FFFFFF') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_how_step_1:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M511.136 0C241.792 0 20.896 207.36 0 470.912l274.944 113.408a144.96 144.96 0 0 1 81.76-25.184c2.688 0 5.344 0.192 8 0.256l122.336-176.704v-2.528c0.096-106.56 86.624-192.928 193.376-193.024 106.624 0 193.408 86.656 193.408 193.152 0 106.496-86.784 193.056-193.408 193.056h-4.48L501.696 697.6c0 2.208 0.16 4.48 0.16 6.784a144.608 144.608 0 0 1-42.368 102.4 145.152 145.152 0 0 1-102.528 42.496 145.792 145.792 0 0 1-142.4-116.352L17.696 651.52C78.656 866.432 276.32 1024 511.136 1024c283.296 0 512.96-229.248 512.96-512S794.368 0 511.104 0z m-189.76 776.96l-62.976-26.016c11.2 23.168 30.528 42.624 56.192 53.312a109.184 109.184 0 0 0 118.72-23.424 108.704 108.704 0 0 0 23.936-118.4 108.96 108.96 0 0 0-139.168-60.288l65.12 26.88a80.064 80.064 0 0 1 43.2 104.8 80.32 80.32 0 0 1-104.96 43.136h-0.064z m488-396.928a128.96 128.96 0 0 0-128.896-128.64 128.768 128.768 0 0 0-128.896 128.64c0 71.04 57.696 128.64 128.896 128.64 71.168 0 128.864-57.6 128.864-128.64z m-225.44-0.224a96.64 96.64 0 0 1 48.416-83.712c29.984-17.28 66.88-17.28 96.864 0A96.64 96.64 0 0 1 777.6 379.84a96.8 96.8 0 0 1-96.864 96.64 96.864 96.864 0 0 1-68.48-28.288 96.512 96.512 0 0 1-28.352-68.352z"
+              fill="''' +
+            getColor(0, color, colors, '#FFFFFF') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_lunboyoujiantou:
+        svgXml = '''
+          <svg viewBox="0 0 1251 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M56.888889 512a56.888889 56.888889 0 0 0 56.888889 56.888889h890.652444l-305.095111 305.152a56.888889 56.888889 0 0 0 80.440889 80.440889l402.261333-402.204445a56.888889 56.888889 0 0 0 0-80.497777l-402.204444-402.261334a56.888889 56.888889 0 0 0-80.497778 80.440889L1004.544 455.111111H113.777778a56.888889 56.888889 0 0 0-56.888889 56.888889z"
+              fill="''' +
+            getColor(0, color, colors, '#FFFFFF') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_lunbozuojiantou:
+        svgXml = '''
+          <svg viewBox="0 0 1251 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M56.888889 455.111111m56.888889 0l1024 0q56.888889 0 56.888889 56.888889l0 0q0 56.888889-56.888889 56.888889l-1024 0q-56.888889 0-56.888889-56.888889l0 0q0-56.888889 56.888889-56.888889Z"
+              fill="''' +
+            getColor(0, color, colors, '#FFFFFF') +
+            '''"
+            />
+            <path
+              d="M69.518222 552.220444a56.888889 56.888889 0 0 1 0-80.440888l402.204445-402.261334a56.888889 56.888889 0 0 1 80.497777 80.440889L190.122667 511.943111l362.097777 362.097778a56.888889 56.888889 0 0 1-80.440888 80.440889l-402.261334-402.204445z"
+              fill="''' +
+            getColor(1, color, colors, '#FFFFFF') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_jiantou:
+        svgXml = '''
+          <svg viewBox="0 0 1163 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M1147.392 453.957818L711.354182 17.966545a54.318545 54.318545 0 1 0-76.8 76.8l345.181091 345.274182H81.501091a52.363636 52.363636 0 1 0 0 104.727273H979.781818l-345.227636 345.227636a54.318545 54.318545 0 0 0 76.846545 76.846546l436.037818-436.037818a54.365091 54.365091 0 0 0 0-76.8z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_download_2:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M937.1648 955.733333a34.133333 34.133333 0 0 1 0 68.266667H68.266667a34.133333 34.133333 0 0 1 0-68.266667h868.898133zM503.125333 0a34.133333 34.133333 0 0 1 34.133334 34.133333l-0.034134 692.974934 375.808-375.808a34.133333 34.133333 0 0 1 48.264534 48.298666L526.848 834.048a33.962667 33.962667 0 0 1-18.090667 9.454933l-4.027733 0.477867h-4.027733a33.9968 33.9968 0 0 1-22.1184-9.9328L44.1344 399.598933a34.133333 34.133333 0 0 1 48.264533-48.264533L468.992 727.8592V34.133333a34.133333 34.133333 0 0 1 34.133333-34.133333z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_close_1:
+        svgXml = '''
+          <svg viewBox="0 0 1025 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M67.127185 11.520772L511.954795 456.348382 956.861045 11.520772a39.32004 39.32004 0 0 1 55.598536 55.598536L567.592651 511.946918l444.86693 444.90625a39.32004 39.32004 0 0 1-55.598536 55.598536L511.954795 567.584774 67.127185 1012.451704a39.32004 39.32004 0 0 1-55.598536-55.598536L456.356259 511.946918 11.528649 67.119308A39.32004 39.32004 0 0 1 67.127185 11.520772z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_share_1:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M479.991742 0v63.983484h-95.991742c-173.749677 0-315.127742 138.471226-319.884387 311.064774l-0.132129 8.951742v256c0 173.749677 138.471226 315.127742 311.064774 319.884387l8.951742 0.099097h256c173.749677 0 315.127742-138.438194 319.884387-311.031742l0.099097-8.951742v-96.024774H1024v96.024774C1024 852.067097 852.067097 1024 640 1024h-256C171.932903 1024 0 852.067097 0 640v-256C0 171.932903 171.932903 0 384 0h95.991742zM1024 0v396.387097h-66.064516V94.769548L525.212903 527.525161l-45.254193-45.254193L896.132129 66.064516H627.612903V0h396.387097z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_telephone_icon:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M814.545455 46.545455a69.818182 69.818182 0 0 1 69.818181 69.818181v814.545455a69.818182 69.818182 0 0 1-69.818181 69.818182H209.454545a69.818182 69.818182 0 0 1-69.818181-69.818182V116.363636a69.818182 69.818182 0 0 1 69.818181-69.818181h605.09091z m-13.963637 83.781818H223.418182v786.618182h577.163636V130.327273z"
+              fill="''' +
+            getColor(0, color, colors, '#121735') +
+            '''"
+            />
+            <path
+              d="M418.909091 814.545455m34.909091 0l116.363636 0q34.909091 0 34.909091 34.90909l0 0q0 34.909091-34.909091 34.909091l-116.363636 0q-34.909091 0-34.909091-34.909091l0 0q0-34.909091 34.909091-34.90909Z"
+              fill="''' +
+            getColor(1, color, colors, '#878A9D') +
+            '''"
+            />
+            <path
+              d="M162.909091 698.181818h698.181818v83.781818H162.909091z"
+              fill="''' +
+            getColor(2, color, colors, '#121734') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_a_customerservice_icon:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M510.999505 46.545455c217.134545 0 399.848727 150.225455 449.69891 352.209454a69.399273 69.399273 0 0 1 59.042909 68.608v142.312727a69.422545 69.422545 0 0 1-69.422546 69.445819h-4.026182a69.422545 69.422545 0 0 1-69.422545-69.445819l-0.023273-95.022545a49.338182 49.338182 0 0 1-0.256-4.980364c0-201.588364-163.979636-365.614545-365.614545-365.614545-201.588364 0-365.568 164.026182-365.568 365.614545s163.979636 365.614545 365.591272 365.614546c18.850909 0 37.771636-1.466182 56.250182-4.328728a48.942545 48.942545 0 0 1 55.621818 40.750546 48.756364 48.756364 0 0 1-40.727272 55.621818 464.686545 464.686545 0 0 1-71.144728 5.469091c-195.374545 0-362.845091-121.576727-430.778181-293.073455l2.653091 0.046546A82.874182 82.874182 0 0 1 0.000233 596.945455v-116.13091a82.920727 82.920727 0 0 1 60.811636-79.872C109.80096 197.864727 293.050415 46.545455 510.999505 46.545455z"
+              fill="''' +
+            getColor(0, color, colors, '#121735') +
+            '''"
+            />
+            <path
+              d="M455.214778 537.367273a85.317818 85.317818 0 1 1-170.658909 0 85.341091 85.341091 0 1 1 170.682182 0M737.559505 537.856a85.317818 85.317818 0 1 1-85.34109-85.341091 85.317818 85.317818 0 0 1 85.34109 85.341091"
+              fill="''' +
+            getColor(1, color, colors, '#878A9D') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_mail_icon:
+        svgXml = '''
+          <svg viewBox="0 0 1069 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M331.294419 331.294118m-331.294118 0a331.294118 331.294118 0 1 0 662.588235 0 331.294118 331.294118 0 1 0-662.588235 0Z"
+              fill="''' +
+            getColor(0, color, colors, '#FF7013') +
+            '''"
+              fill-opacity=".3"
+            />
+            <path
+              d="M527.059125 512m-512 0a512 512 0 1 0 1024 0 512 512 0 1 0-1024 0Z"
+              fill="''' +
+            getColor(1, color, colors, '#FF7013') +
+            '''"
+              opacity=".95"
+            />
+            <path
+              d="M336.956536 735.352471a80.594824 80.594824 0 0 1-63.593411-30.870589l173.206588-185.46447 13.869176 13.552941 4.141177 3.764706a97.852235 97.852235 0 0 0 56.32 23.009882l6.023529 0.286118a98.093176 98.093176 0 0 0 57.359059-19.350588l4.984471-3.960471 4.141176-3.764706 13.869177-13.552941L780.499125 704.496941a80.564706 80.564706 0 0 1-58.081883 30.674824l-5.481411 0.195764H336.956536zM266.978184 343.582118l150.543058 147.06447-0.421647 0.406588L256.482184 663.024941A83.877647 83.877647 0 0 1 256.000301 653.839059L256.572536 383.382588a82.040471 82.040471 0 0 1 7.740236-34.68047l2.665412-5.135059v0.015059z m519.905882 0l2.650353 5.150117c4.126118 8.749176 6.776471 18.371765 7.529412 28.536471l0.225882 6.113882 0.572235 270.411294-0.12047 4.668236-0.376471 4.608-160.572235-172.016942-0.451765-0.406588 150.543059-147.079529v0.015059zM492.243125 506.443294l-3.568941-3.147294L295.002654 314.142118A80.880941 80.880941 0 0 1 337.980536 301.869176h377.825883c13.824 0 26.834824 3.433412 38.204235 9.502118l4.803765 2.770824-193.626353 189.184-3.614118 3.147294a57.133176 57.133176 0 0 1-30.07247 12.242823l-4.592942 0.271059a57.313882 57.313882 0 0 1-34.68047-12.513882l0.015059-0.030118z"
+              fill="''' +
+            getColor(2, color, colors, '#FFFFFF') +
+            '''"
+            />
+            <path
+              d="M858.353242 813.176471m-210.823529 0a210.823529 210.823529 0 1 0 421.647059 0 210.823529 210.823529 0 1 0-421.647059 0Z"
+              fill="''' +
+            getColor(3, color, colors, '#FFD4B8') +
+            '''"
+            />
+            <path
+              d="M892.792772 727.762824l66.469647 71.303529c3.614118 3.885176 5.089882 9.200941 4.427294 14.260706 0.587294 4.969412-0.903529 10.164706-4.457412 13.989647l-66.439529 71.318588a14.923294 14.923294 0 0 1-22.136471 0 17.709176 17.709176 0 0 1 0-23.792941l41.773177-44.845177h-148.525177c-6.008471 0-10.887529-7.529412-10.887529-16.805647 0-9.276235 4.879059-16.805647 10.887529-16.805647h148.525177l-41.788236-44.860235a17.709176 17.709176 0 0 1 0-23.762823 14.923294 14.923294 0 0 1 22.136471 0z"
+              fill="''' +
+            getColor(4, color, colors, '#FFFFFF') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_line_icon:
+        svgXml = '''
+          <svg viewBox="0 0 1069 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M331.294118 331.294118m-331.294118 0a331.294118 331.294118 0 1 0 662.588235 0 331.294118 331.294118 0 1 0-662.588235 0Z"
+              fill="''' +
+            getColor(0, color, colors, '#9BE9BB') +
+            '''"
+            />
+            <path
+              d="M527.058824 512m-512 0a512 512 0 1 0 1024 0 512 512 0 1 0-1024 0Z"
+              fill="''' +
+            getColor(1, color, colors, '#06C755') +
+            '''"
+              opacity=".95"
+            />
+            <path
+              d="M693.007059 466.221176a14.245647 14.245647 0 0 1 0 28.461177h-39.604706v25.374118h39.604706a14.215529 14.215529 0 1 1 0 28.400941h-53.850353a14.230588 14.230588 0 0 1-14.155294-14.185412v-107.670588c0-7.770353 6.369882-14.215529 14.215529-14.21553h53.850353a14.215529 14.215529 0 1 1-0.075294 28.446118h-39.604706v25.374118h39.604706z m-87.009883 68.050824a14.215529 14.215529 0 0 1-14.230588 14.155294 13.944471 13.944471 0 0 1-11.52-5.647059l-55.115294-74.842353v66.334118a14.215529 14.215529 0 0 1-28.370823 0v-107.670588a14.155294 14.155294 0 0 1 14.08-14.155294c4.397176 0 8.463059 2.334118 11.173647 5.722353l55.567058 75.143529v-66.710588c0-7.770353 6.354824-14.215529 14.200471-14.21553a14.305882 14.305882 0 0 1 14.215529 14.230589v107.655529z m-129.551058 0a14.260706 14.260706 0 0 1-14.230589 14.185412 14.245647 14.245647 0 0 1-14.155294-14.185412v-107.670588c0-7.770353 6.369882-14.215529 14.21553-14.21553 7.815529 0 14.170353 6.445176 14.170353 14.230589v107.655529z m-55.642353 14.185412H366.953412a14.305882 14.305882 0 0 1-14.21553-14.185412v-107.670588a14.305882 14.305882 0 0 1 14.21553-14.21553c7.860706 0 14.215529 6.445176 14.215529 14.230589v93.44h39.634824a14.215529 14.215529 0 0 1 0 28.400941z m376.771764-72.07153c0-121.193412-121.509647-219.828706-270.772705-219.828706C377.524706 256.557176 256 355.192471 256 476.385882c0 108.574118 96.361412 199.529412 226.454588 216.816942 8.824471 1.852235 20.826353 5.827765 23.868236 13.312 2.710588 6.791529 1.792 17.287529 0.858352 24.380235l-3.70447 23.009882c-1.008941 6.791529-5.421176 26.774588 23.67247 14.561883 29.138824-12.167529 156.069647-92.024471 212.931765-157.394824 38.912-42.631529 57.509647-86.287059 57.509647-134.686118z"
+              fill="''' +
+            getColor(2, color, colors, '#FFFFFF') +
+            '''"
+            />
+            <path
+              d="M858.352941 813.176471m-210.823529 0a210.823529 210.823529 0 1 0 421.647059 0 210.823529 210.823529 0 1 0-421.647059 0Z"
+              fill="''' +
+            getColor(3, color, colors, '#9BE9BB') +
+            '''"
+            />
+            <path
+              d="M892.792471 727.762824l66.469647 71.303529c3.614118 3.885176 5.089882 9.200941 4.427294 14.260706 0.587294 4.969412-0.903529 10.164706-4.457412 13.989647l-66.439529 71.318588a14.923294 14.923294 0 0 1-22.136471 0 17.709176 17.709176 0 0 1 0-23.792941l41.773176-44.845177h-148.525176c-6.008471 0-10.887529-7.529412-10.887529-16.805647 0-9.276235 4.879059-16.805647 10.887529-16.805647h148.525176l-41.788235-44.860235a17.709176 17.709176 0 0 1 0-23.762823 14.923294 14.923294 0 0 1 22.136471 0z"
+              fill="''' +
+            getColor(4, color, colors, '#FFFFFF') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_a_3_d_021:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M389.399273 517.771636L129.117091 376.413091C86.667636 356.538182 51.665455 374.923636 51.293091 417.373091l-2.56 307.153454c-0.372364 42.402909 34.024727 93.463273 76.474182 113.384728l260.282182 141.358545c42.402909 19.921455 77.405091 1.489455 77.777454-40.96l2.606546-307.153454c0.325818-42.402909-34.071273-93.416727-76.474182-113.384728zM917.876364 290.443636c47.941818-32.256 50.688-80.942545 6.050909-108.171636L589.125818 19.642182c-47.150545-24.389818-88.343273-26.344727-145.221818 3.258182L107.566545 184.226909c-47.941818 32.256-50.688 80.989091-6.050909 108.218182l323.258182 174.173091c44.637091 27.275636 110.452364 26.530909 168.354909-3.258182L917.876364 290.443636z m56.645818 121.157819c-0.325818-42.449455-35.374545-60.881455-77.777455-40.96l-280.529454 150.016c-42.356364 19.921455-76.8 70.981818-76.474182 113.384727l2.606545 312.971636c0.325818 42.402909 35.374545 60.834909 77.777455 40.913455l280.482909-150.016c42.449455-19.921455 76.846545-70.981818 76.520727-113.384728l-2.606545-312.92509z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_open_3_d:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M955.733333 0a68.266667 68.266667 0 0 1 68.266667 68.266667v887.466666a68.266667 68.266667 0 0 1-68.266667 68.266667H68.266667a68.266667 68.266667 0 0 1-68.266667-68.266667V68.266667a68.266667 68.266667 0 0 1 68.266667-68.266667h887.466666z m0 68.266667H68.266667v887.466666h887.466666V68.266667z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+            <path
+              d="M819.2 477.866667h-68.266667V273.066667h-204.8V204.8h273.066667v273.066667zM204.8 819.2v-273.066667h68.266667v204.8h204.8v68.266667H204.8z"
+              fill="''' +
+            getColor(1, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_stow_3_d:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M955.733333 0a68.266667 68.266667 0 0 1 68.266667 68.266667v887.466666a68.266667 68.266667 0 0 1-68.266667 68.266667H68.266667a68.266667 68.266667 0 0 1-68.266667-68.266667V68.266667a68.266667 68.266667 0 0 1 68.266667-68.266667h887.466666z m0 68.266667H68.266667v887.466666h887.466666V68.266667z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+            <path
+              d="M546.133333 204.8h68.266667v204.8h204.8v68.266667h-273.066667V204.8zM477.866667 546.133333v273.066667h-68.266667v-204.8H204.8v-68.266667h273.066667z"
+              fill="''' +
+            getColor(1, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_rise_icon:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M555.823218 1023.032889c31.800889 0 53.361778-7.566222 64.739555-22.698667 11.377778-15.132444 17.009778-39.367111 17.009778-72.647111 0-15.132444 0.170667-38.968889 0.568889-71.509333 0.341333-32.540444 0.568889-67.128889 0.568889-103.879111 0-36.693333 0.170667-72.419556 0.568889-107.235556 0.341333-34.816 0.568889-62.464 0.568889-82.887111 0-28.728889 2.844444-51.655111 8.533333-68.664889 5.688889-17.066667 18.716444-25.144889 39.139556-24.462222 14.392889 0 32.142222-0.341333 53.361777-1.137778 21.162667-0.682667 39.310222-1.080889 54.442667-1.080889 26.510222 0 43.349333-6.997333 50.517333-21.048889 7.224889-13.937778 2.104889-32.312889-15.303111-55.011555-18.204444-22.698667-39.367111-49.550222-63.544889-80.611556-24.234667-31.004444-49.379556-62.805333-75.491555-95.345778-26.168889-32.540444-51.655111-64.512-76.629334-95.914666A12577.564444 12577.564444 0 0 1 548.996551 35.498667C531.64544 13.539556 514.806329 2.161778 498.536107 1.422222c-16.270222-0.739556-33.109333 9.443556-50.517334 30.663111A14696.448 14696.448 0 0 0 310.063218 200.647111a40173.226667 40173.226667 0 0 0-74.979556 93.070222C210.564551 324.380444 188.434773 351.800889 168.751218 376.035556c-21.959111 26.453333-30.264889 48.241778-24.974222 65.251555 5.290667 17.066667 21.617778 25.543111 48.810666 25.543111h27.249778a1004.088889 1004.088889 0 0 1 66.389333 2.275556c10.979556 0.739556 20.650667 1.137778 29.013334 1.137778 19.626667 0 31.744 5.688889 36.295111 17.066666 4.551111 11.320889 6.826667 26.794667 6.826666 46.478222 0 21.959111-0.227556 50.688-0.568888 86.300445-0.398222 35.555556-0.568889 72.647111-0.568889 111.217778 0 38.627556-0.227556 76.060444-0.568889 112.412444-0.398222 36.295111-0.568889 65.820444-0.568889 88.519111 0 9.841778 0.739556 20.024889 2.275555 30.663111a67.299556 67.299556 0 0 0 34.076445 50.517334c9.784889 5.688889 23.381333 8.533333 40.789333 8.533333 20.48 0 40.106667 0.170667 59.050667 0.568889 18.887111 0.341333 40.106667 0.568889 63.544889 0.568889z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_decline:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M555.804444 0.967111c31.800889 0 53.361778 7.566222 64.739556 22.698667 11.377778 15.132444 17.009778 39.367111 17.009778 72.647111 0 15.132444 0.170667 38.968889 0.568889 71.509333 0.341333 32.540444 0.568889 67.128889 0.568889 103.879111 0 36.693333 0.170667 72.419556 0.568888 107.235556 0.341333 34.816 0.568889 62.464 0.568889 82.887111 0 28.728889 2.844444 51.655111 8.533334 68.664889 5.688889 17.066667 18.716444 25.144889 39.139555 24.462222 14.392889 0 32.142222 0.341333 53.361778 1.137778 21.162667 0.682667 39.310222 1.080889 54.442667 1.080889 26.510222 0 43.349333 6.997333 50.517333 21.048889 7.224889 13.937778 2.104889 32.312889-15.303111 55.011555-18.204444 22.698667-39.367111 49.550222-63.544889 80.611556-24.234667 31.004444-49.379556 62.805333-75.491556 95.345778-26.168889 32.540444-51.655111 64.512-76.629333 95.914666-25.031111 31.402667-46.933333 59.164444-65.820444 83.399111-17.408 21.959111-34.247111 33.336889-50.517334 34.076445-16.270222 0.739556-33.109333-9.443556-50.517333-30.663111a14696.448 14696.448 0 0 1-137.898667-168.561778 40173.226667 40173.226667 0 0 1-74.979555-93.070222c-24.576-30.663111-46.705778-58.083556-66.389334-82.318223-21.959111-26.453333-30.264889-48.241778-24.974222-65.251555 5.290667-17.066667 21.617778-25.543111 48.810667-25.543111h27.249778a1004.088889 1004.088889 0 0 0 66.389333-2.275556 426.097778 426.097778 0 0 1 29.013333-1.137778c19.626667 0 31.744-5.688889 36.295111-17.066666 4.551111-11.320889 6.826667-26.794667 6.826667-46.478222 0-21.959111-0.227556-50.688-0.568889-86.300445-0.398222-35.555556-0.568889-72.647111-0.568889-111.217778 0-38.627556-0.227556-76.060444-0.568889-112.412444-0.398222-36.295111-0.568889-65.820444-0.568888-88.519111 0-9.841778 0.739556-20.024889 2.275555-30.663111a67.299556 67.299556 0 0 1 34.076445-50.517334c9.784889-5.688889 23.381333-8.533333 40.789333-8.533333 20.48 0 40.106667-0.170667 59.050667-0.568889 18.887111-0.341333 40.106667-0.568889 63.544888-0.568889z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_a_3_d_02:
+        svgXml = '''
+          <svg viewBox="0 0 2048 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M389.399273 517.771636L129.117091 376.413091C86.667636 356.538182 51.665455 374.923636 51.293091 417.373091l-2.56 307.153454c-0.372364 42.402909 34.024727 93.463273 76.474182 113.384728l260.282182 141.358545c42.402909 19.921455 77.405091 1.489455 77.777454-40.96l2.606546-307.153454c0.325818-42.402909-34.071273-93.416727-76.474182-113.384728zM917.876364 290.443636c47.941818-32.256 50.688-80.942545 6.050909-108.171636L589.125818 19.642182c-47.150545-24.389818-88.343273-26.344727-145.221818 3.258182L107.566545 184.226909c-47.941818 32.256-50.688 80.989091-6.050909 108.218182l323.258182 174.173091c44.637091 27.275636 110.452364 26.530909 168.354909-3.258182L917.876364 290.443636z m56.645818 121.157819c-0.325818-42.449455-35.374545-60.881455-77.777455-40.96l-280.529454 150.016c-42.356364 19.921455-76.8 70.981818-76.474182 113.384727l2.606545 312.971636c0.325818 42.402909 35.374545 60.834909 77.777455 40.913455l280.482909-150.016c42.449455-19.921455 76.846545-70.981818 76.520727-113.384728l-2.606545-312.92509z"
+              fill="''' +
+            getColor(0, color, colors, '#FFFFFF') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_a_3_d_01:
+        svgXml = '''
+          <svg viewBox="0 0 2011 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M1704.037303 0H297.939017a150.491429 150.491429 0 0 0-147.382857 120.429714L3.063589 842.496a150.528 150.528 0 0 0 147.382857 180.736h1310.171428c284.233143 0 518.729143-222.756571 533.540572-506.88l10.386285-199.497143c0.256-5.229714 0.365714-10.459429 0.365715-15.689143C2004.947017 134.838857 1870.254446 0 1704.073874 0z"
+              fill="''' +
+            getColor(0, color, colors, '#FFE1CF') +
+            '''"
+            />
+            <path
+              d="M1704.037303 0H297.939017a150.491429 150.491429 0 0 0-147.382857 120.429714L3.063589 842.496a150.528 150.528 0 0 0 147.382857 180.736h1310.171428c284.233143 0 518.729143-222.756571 533.540572-506.88l10.386285-199.497143c0.256-5.229714 0.365714-10.459429 0.365715-15.689143C2004.947017 134.838857 1870.254446 0 1704.073874 0z m0 90.331429a210.724571 210.724571 0 0 1 210.358857 221.842285l-10.386286 199.460572c-12.324571 236.105143-207.177143 421.266286-443.392 421.266285H150.483017a60.196571 60.196571 0 0 1-58.953143-72.301714L238.985874 138.532571A60.196571 60.196571 0 0 1 297.939017 90.331429h1406.098286z"
+              fill="''' +
+            getColor(1, color, colors, '#FFE1CF') +
+            '''"
+            />
+            <path
+              d="M1635.648731 179.931429a182.857143 182.857143 0 0 1 181.723429 203.300571l-14.409143 128a372.955429 372.955429 0 0 1-370.614857 331.300571H1009.509303l88.795428-391.570285h210.578286l-58.624 241.005714h152.246857a205.604571 205.604571 0 0 0 202.861715-172.178286l1.243428-8.521143 7.021714-57.673142a109.714286 109.714286 0 0 0-108.909714-123.026286h-104.082286l0.036572-0.036572h-275.090286l34.194286-150.601142h475.867428zM966.099017 179.931429a73.142857 73.142857 0 0 1 71.277714 89.563428l-118.747428 516.278857a73.142857 73.142857 0 0 1-71.314286 56.758857H273.582446a73.142857 73.142857 0 0 1-71.241143-89.6l27.940571-121.270857H438.885303l-13.897143 60.269715h272.274286a73.142857 73.142857 0 0 0 69.668571-50.870858l1.572572-5.741714 14.774857-63.890286-241.371429 0.036572 13.165714-118.052572a36.571429 36.571429 0 0 1 36.352-32.548571h226.706286l17.554286-75.629714a36.571429 36.571429 0 0 0-35.657143-44.8H515.319589l-20.845715 90.331428H285.797303l35.474286-154.112a73.142857 73.142857 0 0 1 71.314285-56.685714h573.549715z"
+              fill="''' +
+            getColor(2, color, colors, '#FF6B10') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_see_icon:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M426.690666 0.031999a426.674666 426.674666 0 1 1 0 853.285335A426.674666 426.674666 0 0 1 426.690666 0.031999z m0 56.894222a369.780444 369.780444 0 1 0 0 739.496891 369.780444 369.780444 0 0 0 0-739.496891z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+            <path
+              d="M227.592888 398.227555m31.999 0l334.197556 0q31.999 0 31.999 31.999l0 0q0 31.999-31.999 31.999l-334.197556 0q-31.999 0-31.999-31.999l0 0q0-31.999 31.999-31.999Z"
+              fill="''' +
+            getColor(1, color, colors, '#333333') +
+            '''"
+            />
+            <path
+              d="M727.929252 688.778476l237.688572 236.728602a28.415112 28.415112 0 1 1-40.190744 40.190744l-237.75257-236.728602a28.415112 28.415112 0 1 1 40.254742-40.190744z"
+              fill="''' +
+            getColor(2, color, colors, '#333333') +
+            '''"
+            />
+            <path
+              d="M398.211556 227.608887m31.999 0l0 0q31.999 0 31.999 31.999l0 334.197557q0 31.999-31.999 31.999l0 0q-31.999 0-31.999-31.999l0-334.197557q0-31.999 31.999-31.999Z"
+              fill="''' +
+            getColor(3, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_complete_icon:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M512 0c282.781538 0 512 229.218462 512 512S794.781538 1024 512 1024 0 794.781538 0 512 229.218462 0 512 0z m217.580308 359.620923a38.360615 38.360615 0 0 0-26.978462-11.027692c-10.141538 0-19.830154 3.997538-26.978461 11.067077L448.610462 584.388923l-100.529231-98.953846a38.459077 38.459077 0 0 0-53.720616 0.315077 37.415385 37.415385 0 0 0-0.118153 53.110154l127.527384 125.558154a38.459077 38.459077 0 0 0 53.917539-0.07877L729.6 412.947692c7.168-7.089231 11.165538-16.659692 11.165538-26.663384 0-10.003692-4.036923-19.593846-11.18523-26.663385z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_store_pc:
+        svgXml = '''
+          <svg viewBox="0 0 3044 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M1020.443676 318.27027c7.195676 0 13.561081-0.678054 19.096216-2.020324 5.535135-1.356108 10.267676-3.348757 14.183784-5.964108 3.929946-2.629189 7.527784-6.227027 10.835027-10.793514 3.293405-4.566486 5.991784-10.336865 8.108973-17.297297 2.103351-6.97427 3.155027-14.972541 3.155027-24.008649 0-10.585946-1.549838-20.009514-4.663352-28.256864a48.363243 48.363243 0 0 0-14.059243-20.313946 40.268108 40.268108 0 0 0-17.435676-8.510271c-4.870919-1.134703-11.914378-1.702054-21.171891-1.702054h-40.932325V318.27027h42.897298z m-1.785081-14.031567H993.28v-90.803892h24.977297c9.354378 0 16.134919 0.802595 20.341622 2.435459 5.853405 2.269405 10.793514 6.739027 14.889513 13.422703 4.082162 6.669838 6.116324 16.217946 6.116325 28.644324 0 8.994595-1.037838 16.605405-3.113514 22.91546-2.075676 6.296216-4.981622 11.305514-8.717838 15.041729-2.656865 2.643027-6.199351 4.704865-10.655135 6.157838-4.469622 1.466811-10.613622 2.186378-18.459675 2.186379z m107.741405 15.982702c7.513946 0 14.446703-1.757405 20.79827-5.272216a35.286486 35.286486 0 0 0 14.515892-14.806486c3.321081-6.351568 4.981622-15.055568 4.981622-26.153514 0-13.671784-3.750054-24.38227-11.264-32.131459-7.513946-7.763027-17.186595-11.637622-29.031784-11.637622-10.655135 0-19.677405 3.182703-27.080649 9.561946-8.856216 7.68-13.284324 19.483676-13.284324 35.424865 0 14.543568 3.708541 25.683027 11.139459 33.418378 7.430919 7.721514 17.172757 11.596108 29.225514 11.596108z m0-12.011243c-7.292541 0-13.353514-2.739892-18.155243-8.219676-4.815568-5.493622-7.223351-13.740973-7.223352-24.769729s2.407784-19.276108 7.223352-24.728216a23.178378 23.178378 0 0 1 18.155243-8.192c7.195676 0 13.201297 2.739892 18.044541 8.219675 4.843243 5.493622 7.251027 13.561081 7.251027 24.216216 0 11.291676-2.407784 19.691243-7.209514 25.212541a22.998486 22.998486 0 0 1-18.086054 8.261189zM1210.810811 318.27027l17.435675-66.241729 3.321082 14.668108 13.699459 51.573621h15.16627l26.914595-86.112865h-14.197622l-14.751135 49.788541-4.940108 16.619243-4.28973-16.467027-12.910702-49.940757h-15.000217l-13.699459 50.438919-4.455784 17.753946-5.12-18.487351-13.699459-49.705514h-15.083244L1195.561514 318.27027H1210.810811z m99.217297 0v-47.020973c0-11.028757 2.255568-18.515027 6.780541-22.458811a23.648865 23.648865 0 0 1 16.093405-5.922594c3.874595 0 7.278703 0.871784 10.170811 2.629189 2.892108 1.757405 4.912432 4.109838 6.047135 7.057297 1.134703 2.947459 1.702054 7.389405 1.702054 13.339676V318.27027h14.585081v-52.943567c0-6.752865-0.276757-11.485405-0.802594-14.197622-0.871784-4.151351-2.380108-7.749189-4.538811-10.779676-2.172541-3.030486-5.424432-5.465946-9.769514-7.334054a35.950703 35.950703 0 0 0-14.322162-2.795243c-11.942054 0-21.075027 4.732541-27.398919 14.183784v-12.246487h-13.145946V318.27027h14.598919z m87.87027 0v-118.867027h-14.585081V318.27027h14.598919z m53.414054 1.937298c7.527784 0 14.460541-1.743568 20.812109-5.258379a35.286486 35.286486 0 0 0 14.515891-14.806486c3.321081-6.351568 4.981622-15.055568 4.981622-26.153514 0-13.671784-3.750054-24.38227-11.264-32.131459-7.513946-7.763027-17.200432-11.637622-29.031784-11.637622-10.655135 0-19.677405 3.182703-27.080648 9.561946-8.856216 7.68-13.298162 19.483676-13.298163 35.424865 0 14.543568 3.708541 25.683027 11.153298 33.418378 7.430919 7.721514 17.158919 11.596108 29.225513 11.596108z m0-11.997406c-7.278703 0-13.339676-2.739892-18.155243-8.219676-4.80173-5.493622-7.209514-13.740973-7.209513-24.769729s2.407784-19.276108 7.209513-24.728216a23.178378 23.178378 0 0 1 18.169081-8.192c7.195676 0 13.201297 2.739892 18.044541 8.219675 4.843243 5.493622 7.251027 13.561081 7.251027 24.216216 0 11.291676-2.407784 19.691243-7.209514 25.212541a22.998486 22.998486 0 0 1-18.086054 8.261189z m77.754811 12.011243a45.111351 45.111351 0 0 0 16.093406-2.836756c4.995459-1.895784 10.198486-5.147676 15.609081-9.741838 0.428973 4.054486 1.397622 7.610811 2.905946 10.627459h15.249297a32.477405 32.477405 0 0 1-3.680865-10.336865c-0.622703-3.597838-0.940973-12.177297-0.940973-25.738378v-19.469838c0-6.476108-0.235243-10.973405-0.719567-13.450378a22.956973 22.956973 0 0 0-4.538811-9.935568c-2.172541-2.629189-5.535135-4.80173-10.143135-6.531459-4.594162-1.72973-10.572108-2.587676-17.92-2.587676-7.403243 0-13.920865 1.010162-19.539027 3.044324-5.618162 2.020324-9.92173 4.912432-12.896865 8.662487-2.961297 3.763892-5.106162 8.690162-6.393081 14.806486l14.252973 1.937298c1.577514-6.102486 3.999135-10.364541 7.264864-12.758487 3.279568-2.407784 8.344216-3.611676 15.207784-3.611675 7.347892 0 12.883027 1.646703 16.619244 4.940108 2.767568 2.435459 4.137514 6.628324 4.137513 12.564756l-0.083027 3.819244c-5.562811 1.937297-14.252973 3.625514-26.015135 5.023135-5.798054 0.691892-10.115459 1.439135-12.979892 2.186378a35.452541 35.452541 0 0 0-10.516757 4.787892 23.828757 23.828757 0 0 0-7.527784 8.38573c-1.923459 3.487135-2.87827 7.334054-2.87827 11.554594 0 7.195676 2.532324 13.104432 7.610811 17.712433 5.092324 4.635676 12.357189 6.946595 21.82227 6.946594z m3.487135-11.443891c-5.673514 0-9.990919-1.286919-12.938378-3.874595a12.426378 12.426378 0 0 1-4.428108-9.741838 12.454054 12.454054 0 0 1 7.790703-11.679135c2.490811-1.079351 6.739027-2.048 12.73081-2.905946 10.599784-1.522162 18.542703-3.362595 23.842595-5.521297v5.355243c0 6.434595-0.788757 11.291676-2.352432 14.585081-2.048 4.275892-5.258378 7.638486-9.644973 10.101622a30.097297 30.097297 0 0 1-15.000217 3.680865z m92.007784 11.443891c10.599784 0 18.62573-4.275892 24.077838-12.813837V318.27027h13.547243v-118.867027h-14.529729v42.648216a28.713514 28.713514 0 0 0-23.759568-11.831351 34.456216 34.456216 0 0 0-19.206919 5.590487c-5.728865 3.736216-10.018595 9.091459-12.883027 16.093405a61.218595 61.218595 0 0 0-4.28973 23.385946c0 8.814703 1.577514 16.605405 4.732541 23.399784 3.168865 6.780541 7.610811 12.066595 13.381189 15.844324 5.756541 3.791568 12.066595 5.673514 18.930162 5.673514z m1.383784-12.011243c-6.323892 0-11.817514-2.726054-16.467027-8.178162-4.649514-5.465946-6.97427-13.699459-6.97427-24.728216 0-11.416216 2.172541-19.760432 6.531459-25.060325 4.345081-5.299892 9.769514-7.942919 16.25946-7.942918 6.642162 0 12.246486 2.75373 16.785297 8.261189 4.538811 5.521297 6.808216 14.169946 6.808216 25.945946 0 10.710486-2.227892 18.681081-6.697513 23.884108-4.455784 5.216865-9.866378 7.818378-16.245622 7.818378z m131.957622 12.011243c7.513946 0 14.446703-1.757405 20.79827-5.272216a35.286486 35.286486 0 0 0 14.52973-14.806486c3.321081-6.351568 4.981622-15.055568 4.981621-26.153514 0-13.671784-3.763892-24.38227-11.277838-32.131459-7.513946-7.763027-17.186595-11.637622-29.031783-11.637622-10.655135 0-19.677405 3.182703-27.080649 9.561946-8.856216 7.68-13.284324 19.483676-13.284324 35.424865 0 14.543568 3.708541 25.683027 11.139459 33.418378 7.430919 7.721514 17.172757 11.596108 29.225514 11.596108z m0-12.011243c-7.292541 0-13.339676-2.739892-18.155244-8.219676-4.815568-5.493622-7.223351-13.740973-7.223351-24.769729s2.407784-19.276108 7.223351-24.728216a23.178378 23.178378 0 0 1 18.155244-8.192c7.195676 0 13.201297 2.739892 18.04454 8.219675 4.843243 5.493622 7.251027 13.561081 7.251027 24.216216 0 11.291676-2.393946 19.691243-7.209513 25.212541a22.998486 22.998486 0 0 1-18.086054 8.261189z m67.846918 10.060108v-47.020973c0-11.028757 2.269405-18.515027 6.780541-22.458811a23.648865 23.648865 0 0 1 16.093405-5.922594c3.888432 0 7.278703 0.871784 10.170811 2.629189 2.905946 1.757405 4.912432 4.109838 6.047135 7.057297 1.134703 2.947459 1.702054 7.389405 1.702054 13.339676V318.27027h14.585082v-52.943567c0-6.752865-0.276757-11.485405-0.802595-14.197622-0.871784-4.151351-2.380108-7.749189-4.538811-10.779676-2.172541-3.030486-5.424432-5.465946-9.769513-7.334054a35.950703 35.950703 0 0 0-14.322163-2.795243c-11.942054 0-21.075027 4.732541-27.398918 14.183784v-12.246487h-13.145946V318.27027h14.598918z m138.544433 1.134703c3.238054 0 6.918919-0.428973 11.028757-1.300757l-2.11719-12.883027a47.463784 47.463784 0 0 1-6.406918 0.553514 9.714162 9.714162 0 0 1-4.981622-1.051676 6.088649 6.088649 0 0 1-2.518487-2.836757c-0.512-1.190054-0.761081-3.860757-0.761081-8.025946v-50.342054h14.668108v-11.347027h-14.668108v-30.083459l-14.515892 8.745513v21.324108h-10.696648v11.347027h10.696648v49.53946c0 8.773189 0.595027 14.515892 1.785082 17.241946 1.190054 2.726054 3.238054 4.92627 6.157837 6.600648s7.029622 2.518486 12.315676 2.518487z m33.625946-1.134703v-47.104c0-6.766703 0.816432-12.052757 2.435459-15.899675 1.619027-3.833081 4.345081-6.877405 8.150487-9.119136a23.662703 23.662703 0 0 1 12.204973-3.362594c5.784216 0 10.253838 1.660541 13.422702 4.981621 3.155027 3.321081 4.732541 8.634811 4.732541 15.94119V318.27027h14.598919v-54.562594c0-8.441081-1.010162-14.875676-3.044324-19.303784a22.140541 22.140541 0 0 0-10.101622-10.419892c-4.704865-2.504649-10.24-3.763892-16.605405-3.763892-10.378378 0-18.985514 3.943784-25.79373 11.831351V199.403243h-14.585081V318.27027h14.585081z m109.775567 1.937298c9.990919 0 18.210595-2.421622 24.631352-7.292541 6.448432-4.857081 10.848865-11.692973 13.228973-20.507676l-15.083243-1.868108c-2.214054 6.157838-5.216865 10.655135-8.994595 13.464216-3.791568 2.809081-8.358054 4.206703-13.69946 4.206703-7.195676 0-13.201297-2.504649-18.003027-7.527784-4.815568-5.036973-7.48627-12.274162-8.025946-21.725405h64.207568c0.055351-1.743568 0.083027-3.044324 0.083027-3.90227 0-14.211459-3.639351-25.240216-10.931892-33.072433-7.306378-7.846054-16.716108-11.762162-28.229189-11.762162-11.900541 0-21.559351 3.999135-29.031784 11.997406-7.458595 7.99827-11.180973 19.234595-11.180973 33.72281 0 14.003892 3.680865 24.880432 11.070271 32.64346 7.375568 7.749189 17.366486 11.623784 29.958918 11.623784z m22.943136-53.261838h-48.086487c0.484324-7.513946 3.016649-13.519568 7.583135-17.989189 4.566486-4.497297 10.198486-6.739027 16.909838-6.739027 7.403243 0 13.422703 2.809081 18.072216 8.441081 3.044324 3.611676 4.870919 9.049946 5.521298 16.287135zM993.072432 774.918919l32.629622-90.001297h124.263784L1184.615784 774.918919h44.806919l-121.634595-297.167568h-42.343784L951.296 774.918919h41.762595z m144.729946-122.022054h-100.739459l32.629622-87.178379a378.810811 378.810811 0 0 0 16.010378-56.735135c4.594162 16.06573 11.623784 36.614919 21.075027 61.606054l31.024432 82.30746z m154.859244 204.523243v-104.793946a74.544432 74.544432 0 0 0 23.814919 19.456c9.658811 5.133838 20.576865 7.707676 32.740324 7.707676 16.619243 0 32.463568-4.704865 47.532973-14.100757 15.069405-9.382054 26.554811-22.901622 34.456216-40.544865 7.915243-17.629405 11.859027-37.459027 11.859027-59.488865 0-20.535351-3.584-39.424-10.738162-56.652108-7.168-17.228108-17.767784-30.581622-31.827027-40.032865-14.059243-9.451243-30.263351-14.183784-48.653838-14.183783-14.045405 0-26.015135 2.739892-35.867676 8.205837-9.866378 5.479784-18.722595 13.685622-26.568648 24.631352v-27.980108h-33.238487v297.776432h36.490379z m54.119783-107.630703c-15.941189 0-29.529946-6.628324-40.738594-19.871135s-16.826811-33.708973-16.826811-61.412324 5.977946-48.819892 17.933838-63.349622c11.96973-14.52973 25.710703-21.794595 41.250594-21.794594 15.67827 0 29.156324 6.822054 40.448 20.48 11.277838 13.644108 16.923676 34.179459 16.923676 61.619892 0 28.782703-5.784216 50.037622-17.338811 63.750919-11.554595 13.713297-25.433946 20.576865-41.651892 20.576864z m176.764541 107.630703v-104.793946a74.544432 74.544432 0 0 0 23.801081 19.456c9.672649 5.133838 20.590703 7.707676 32.754162 7.707676 16.605405 0 32.463568-4.704865 47.532973-14.100757 15.055568-9.382054 26.554811-22.901622 34.456216-40.544865 7.901405-17.629405 11.859027-37.459027 11.859027-59.488865 0-20.535351-3.584-39.424-10.752-56.652108-7.154162-17.228108-17.767784-30.581622-31.827027-40.032865-14.045405-9.451243-30.263351-14.183784-48.64-14.183783-14.059243 0-26.015135 2.739892-35.881513 8.205837-9.866378 5.479784-18.708757 13.685622-26.554811 24.631352v-27.980108h-33.238486v297.776432h36.490378z m54.105946-107.630703c-15.941189 0-29.516108-6.628324-40.738595-19.871135-11.208649-13.242811-16.812973-33.708973-16.812973-61.412324s5.977946-48.819892 17.933838-63.349622c11.955892-14.52973 25.710703-21.794595 41.236757-21.794594 15.692108 0 29.170162 6.822054 40.448 20.48 11.291676 13.644108 16.923676 34.179459 16.923676 61.619892 0 28.782703-5.770378 50.037622-17.324973 63.750919-11.554595 13.713297-25.433946 20.576865-41.651892 20.576864z m373.593946 30.194163c21.213405 0 40.295784-3.874595 57.260973-11.65146 16.965189-7.776865 29.972757-18.653405 39.022703-32.629622 9.049946-13.990054 13.574919-28.893405 13.574918-44.696216 0-15.955027-4.123676-30.028108-12.357189-42.274594-8.247351-12.218811-21.019676-22.320432-38.316973-30.304865-11.900541-5.396757-33.819676-11.720649-65.771243-18.957838-31.965405-7.223351-51.725838-14.280649-59.295135-21.171892-7.707676-6.891243-11.554595-15.67827-11.554595-26.347243 0-12.301838 5.43827-22.804757 16.328649-31.522595 10.862703-8.717838 28.201514-13.076757 51.988757-13.076757 22.832432 0 40.102054 4.80173 51.781189 14.391352 11.692973 9.589622 18.542703 23.787243 20.576865 42.565189l37.708108-2.836757c-0.691892-17.435676-5.535135-33.044757-14.598919-46.827243-9.049946-13.782486-22.002162-24.216216-38.815135-31.315027-16.826811-7.084973-36.255135-10.641297-58.284973-10.641297-19.995676 0-38.164757 3.376432-54.521081 10.143135-16.356324 6.752865-28.782703 16.646919-37.292973 29.696-8.524108 13.035243-12.772324 27.052973-12.772325 42.067027 0 13.63027 3.473297 25.973622 10.43373 36.974703 6.960432 11.014919 17.532541 20.244757 31.730162 27.675675 10.931892 5.811892 30.069622 11.997405 57.357838 18.542703 27.302054 6.559135 44.931459 11.388541 52.902054 14.502054 12.440216 4.718703 21.351784 10.572108 26.762379 17.532541 5.396757 6.960432 8.108973 15.097081 8.108973 24.423783 0 9.188324-2.809081 17.670919-8.413406 25.433946-5.604324 7.776865-14.156108 13.893189-25.641513 18.348973-11.485405 4.455784-24.728216 6.683676-39.728433 6.683676-16.882162 0-32.103784-2.933622-45.609513-8.814703-13.50573-5.881081-23.482811-13.574919-29.88973-23.109189-6.420757-9.520432-10.516757-21.725405-12.274162-36.587243l-37.085406 3.251892c0.539676 19.857297 5.977946 37.666595 16.314811 53.414054 10.336865 15.733622 24.589838 27.537297 42.758919 35.369513 18.182919 7.832216 40.710919 11.762162 67.611676 11.762162z m216.285405-2.214054c8.108973 0 17.297297-1.093189 27.564973-3.251892l-5.272216-32.242163a118.687135 118.687135 0 0 1-16.010378 1.425298c-5.396757 0-9.561946-0.871784-12.467892-2.629189a15.193946 15.193946 0 0 1-6.282379-7.098811c-1.286919-2.975135-1.937297-9.658811-1.937297-20.064865v-125.882811h36.697946v-28.367567h-36.684108v-75.208649l-36.282811 21.891459v53.303352h-26.762378v28.381405h26.762378v123.848649c0 21.891459 1.480649 36.255135 4.455784 43.077189 2.975135 6.822054 8.108973 12.329514 15.401513 16.522378 7.292541 4.192865 17.574054 6.282378 30.816865 6.282379z m145.338811 2.020324c18.777946 0 36.116757-4.400432 51.988757-13.18746a88.243892 88.243892 0 0 0 36.282811-36.98854c8.302703-15.872 12.454054-37.666595 12.454054-65.369946 0-34.179459-9.382054-60.983351-28.16-80.370162-18.791784-19.400649-42.980324-29.087135-72.565622-29.087135-26.624 0-49.193514 7.970595-67.70854 23.911783-22.168216 19.193081-33.238486 48.709189-33.238487 88.589838 0 36.352 9.285189 64.179892 27.869405 83.511352 18.584216 19.317622 42.938811 28.99027 73.063784 28.99027z m0-30.000433c-18.252108 0-33.376865-6.863568-45.415784-20.576864-12.025081-13.713297-18.030703-34.359351-18.030702-61.924325 0-27.578811 6.005622-48.183351 18.030702-61.827459 12.038919-13.644108 27.163676-20.48 45.415784-20.48 17.961514 0 33.003243 6.863568 45.097514 20.576865 12.09427 13.713297 18.127568 33.888865 18.127567 60.512864 0 28.229189-6.005622 49.262703-18.030703 63.031352-12.025081 13.796324-27.094486 20.687568-45.194378 20.687567zM2492.457514 774.918919v-112.709189c0-15.401514 2.034162-29.585297 6.088648-42.565189 2.698378-8.51027 7.223351-15.16627 13.574919-19.968 6.351568-4.787892 13.519568-7.195676 21.490162-7.195676 8.911568 0 17.836973 2.629189 26.748541 7.915243l12.578594-33.861189c-12.703135-7.832216-25.212541-11.762162-37.50054-11.762162-8.524108 0-16.328649 2.449297-23.413622 7.306378-7.098811 4.870919-14.834162 14.944865-23.219892 30.208v-32.643459h-32.837189V774.918919h36.490379z m192.567351 4.870919c25.004973 0 45.540324-6.088649 61.619892-18.252108 16.079568-12.163459 27.094486-29.253189 33.044757-51.283027l-37.708109-4.663352c-5.535135 15.415351-13.035243 26.624-22.500324 33.653622-9.451243 7.029622-20.867459 10.544432-34.248649 10.544432-17.975351 0-32.975568-6.296216-45.000648-18.860973-12.038919-12.564757-18.722595-30.678486-20.064865-54.313513h160.532757c0.138378-4.331243 0.207568-7.569297 0.207567-9.741838 0-35.535568-9.132973-63.100541-27.371243-82.694919-18.23827-19.594378-41.748757-29.391568-70.531459-29.391567-29.737514 0-53.926054 9.990919-72.565622 30.000432-18.653405 19.995676-27.980108 48.100324-27.980108 84.327784 0 34.995892 9.229838 62.187243 27.675675 81.587892 18.445838 19.372973 43.409297 29.087135 74.890379 29.087135z m57.371676-133.175352h-120.209298c1.21773-18.791784 7.541622-33.792 18.957838-45.000648 11.416216-11.222486 25.503135-16.826811 42.260757-16.826811 18.515027 0 33.584432 7.029622 45.208216 21.075027 7.555459 9.049946 12.149622 22.638703 13.782487 40.752432z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+            <path
+              d="M2878.27027 0c91.703351 0 166.054054 74.350703 166.054054 166.054054v691.891892c0 91.703351-74.350703 166.054054-166.054054 166.054054H166.054054C74.350703 1024 0 949.649297 0 857.945946V166.054054C0 74.350703 74.350703 0 166.054054 0h2712.216216z m0 13.837838H166.054054C83.317622 13.837838 16.010378 79.844324 13.893189 162.068757L13.837838 166.054054v691.891892c0 82.736432 66.006486 150.043676 148.230919 152.160865L166.054054 1010.162162h2712.216216c82.736432 0 150.043676-66.006486 152.160865-148.230919L3030.486486 857.945946V166.054054c0-82.736432-66.006486-150.043676-148.230918-152.160865L2878.27027 13.837838z"
+              fill="''' +
+            getColor(1, color, colors, '#333333') +
+            '''"
+            />
+            <path
+              d="M675.00973 575.833946c15.955027 22.555676 34.234811 37.140757 54.853189 43.755243-8.953081 27.620324-23.150703 56.403027-42.592865 86.348108-29.958919 45.111351-59.516541 67.680865-88.70054 67.680865-10.876541 0-27.025297-3.694703-48.418595-11.07027-19.843459-7.403243-37.154595-11.097946-51.933405-11.097946s-31.107459 3.888432-49.013622 11.665297c-18.667243 7.403243-34.041081 11.097946-46.08 11.097946-35.00973 0-69.43827-29.765189-103.285622-89.28173C266.004757 626.203676 249.081081 568.430703 249.081081 511.640216c0-52.500757 12.841514-95.481081 38.510703-128.940973 26.444108-33.459892 59.115243-50.176 98.013405-50.176 8.565622 0 18.099892 1.065514 28.602811 3.210379 10.502919 2.131027 21.393297 6.116324 32.657297 11.955892 12.066595 6.614486 22.002162 11.180973 29.765189 13.699459 7.776865 2.546162 13.810162 3.805405 18.086055 3.805405 5.064649 0 12.841514-1.162378 23.344432-3.500973 10.502919-2.338595 21.005838-6.614486 31.508757-12.827675 11.277838-6.227027 21.005838-10.904216 29.170162-14.01773a69.964108 69.964108 0 0 1 25.088-4.663351c27.232865 0 51.739676 7.389405 73.520432 22.168216 11.665297 7.790703 23.524324 19.26227 35.590919 34.42854-17.892324 15.55373-30.927568 29.170162-39.091892 40.849298-15.16627 21.780757-22.749405 45.512649-22.749405 71.181838 0 28.395243 7.970595 54.064432 23.911784 77.021405zM557.734054 303.353081c-13.616432 12.827676-26.056649 21.199568-37.334486 25.088-3.90227 1.162378-8.856216 2.227892-14.889514 3.210378-6.019459 0.968649-12.924541 1.840432-20.701405 2.62919 0.387459-34.234811 9.326703-63.792432 26.845405-88.700541 17.491027-24.89427 46.27373-42.011676 86.348108-51.338378 0.774919 3.874595 1.356108 6.614486 1.743568 8.164324v6.420757c0 14.003892-3.321081 29.751351-9.92173 47.256216-7.001946 17.117405-17.698595 32.878703-32.089946 47.270054z"
+              fill="''' +
+            getColor(2, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_a_google_pc_2_x:
+        svgXml = '''
+          <svg viewBox="0 0 3044 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M1020.443676 318.27027c7.195676 0 13.561081-0.678054 19.096216-2.020324 5.535135-1.356108 10.267676-3.348757 14.183784-5.964108 3.929946-2.629189 7.527784-6.227027 10.835027-10.793514 3.293405-4.566486 5.991784-10.336865 8.108973-17.297297 2.103351-6.97427 3.155027-14.972541 3.155027-24.008649 0-10.585946-1.549838-20.009514-4.663352-28.256864a48.363243 48.363243 0 0 0-14.059243-20.313946 40.268108 40.268108 0 0 0-17.435676-8.510271c-4.870919-1.134703-11.914378-1.702054-21.171891-1.702054h-40.932325V318.27027h42.897298z m-1.785081-14.031567H993.28v-90.803892h24.977297c9.354378 0 16.134919 0.802595 20.341622 2.435459 5.853405 2.269405 10.793514 6.739027 14.889513 13.422703 4.082162 6.669838 6.116324 16.217946 6.116325 28.644324 0 8.994595-1.037838 16.605405-3.113514 22.91546-2.075676 6.296216-4.981622 11.305514-8.717838 15.041729-2.656865 2.643027-6.199351 4.704865-10.655135 6.157838-4.469622 1.466811-10.613622 2.186378-18.459675 2.186379z m107.741405 15.982702c7.513946 0 14.446703-1.757405 20.79827-5.272216a35.286486 35.286486 0 0 0 14.515892-14.806486c3.321081-6.351568 4.981622-15.055568 4.981622-26.153514 0-13.671784-3.750054-24.38227-11.264-32.131459-7.513946-7.763027-17.186595-11.637622-29.031784-11.637622-10.655135 0-19.677405 3.182703-27.080649 9.561946-8.856216 7.68-13.284324 19.483676-13.284324 35.424865 0 14.543568 3.708541 25.683027 11.139459 33.418378 7.430919 7.721514 17.172757 11.596108 29.225514 11.596108z m0-12.011243c-7.292541 0-13.353514-2.739892-18.155243-8.219676-4.815568-5.493622-7.223351-13.740973-7.223352-24.769729s2.407784-19.276108 7.223352-24.728216a23.178378 23.178378 0 0 1 18.155243-8.192c7.195676 0 13.201297 2.739892 18.044541 8.219675 4.843243 5.493622 7.251027 13.561081 7.251027 24.216216 0 11.291676-2.407784 19.691243-7.209514 25.212541a22.998486 22.998486 0 0 1-18.086054 8.261189zM1210.810811 318.27027l17.435675-66.241729 3.321082 14.668108 13.699459 51.573621h15.16627l26.914595-86.112865h-14.197622l-14.751135 49.788541-4.940108 16.619243-4.28973-16.467027-12.910702-49.940757h-15.000217l-13.699459 50.438919-4.455784 17.753946-5.12-18.487351-13.699459-49.705514h-15.083244L1195.561514 318.27027H1210.810811z m99.217297 0v-47.020973c0-11.028757 2.255568-18.515027 6.780541-22.458811a23.648865 23.648865 0 0 1 16.093405-5.922594c3.874595 0 7.278703 0.871784 10.170811 2.629189 2.892108 1.757405 4.912432 4.109838 6.047135 7.057297 1.134703 2.947459 1.702054 7.389405 1.702054 13.339676V318.27027h14.585081v-52.943567c0-6.752865-0.276757-11.485405-0.802594-14.197622-0.871784-4.151351-2.380108-7.749189-4.538811-10.779676-2.172541-3.030486-5.424432-5.465946-9.769514-7.334054a35.950703 35.950703 0 0 0-14.322162-2.795243c-11.942054 0-21.075027 4.732541-27.398919 14.183784v-12.246487h-13.145946V318.27027h14.598919z m87.87027 0v-118.867027h-14.585081V318.27027h14.598919z m53.414054 1.937298c7.527784 0 14.460541-1.743568 20.812109-5.258379a35.286486 35.286486 0 0 0 14.515891-14.806486c3.321081-6.351568 4.981622-15.055568 4.981622-26.153514 0-13.671784-3.750054-24.38227-11.264-32.131459-7.513946-7.763027-17.200432-11.637622-29.031784-11.637622-10.655135 0-19.677405 3.182703-27.080648 9.561946-8.856216 7.68-13.298162 19.483676-13.298163 35.424865 0 14.543568 3.708541 25.683027 11.153298 33.418378 7.430919 7.721514 17.158919 11.596108 29.225513 11.596108z m0-11.997406c-7.278703 0-13.339676-2.739892-18.155243-8.219676-4.80173-5.493622-7.209514-13.740973-7.209513-24.769729s2.407784-19.276108 7.209513-24.728216a23.178378 23.178378 0 0 1 18.169081-8.192c7.195676 0 13.201297 2.739892 18.044541 8.219675 4.843243 5.493622 7.251027 13.561081 7.251027 24.216216 0 11.291676-2.407784 19.691243-7.209514 25.212541a22.998486 22.998486 0 0 1-18.086054 8.261189z m77.754811 12.011243a45.111351 45.111351 0 0 0 16.093406-2.836756c4.995459-1.895784 10.198486-5.147676 15.609081-9.741838 0.428973 4.054486 1.397622 7.610811 2.905946 10.627459h15.249297a32.477405 32.477405 0 0 1-3.680865-10.336865c-0.622703-3.597838-0.940973-12.177297-0.940973-25.738378v-19.469838c0-6.476108-0.235243-10.973405-0.719567-13.450378a22.956973 22.956973 0 0 0-4.538811-9.935568c-2.172541-2.629189-5.535135-4.80173-10.143135-6.531459-4.594162-1.72973-10.572108-2.587676-17.92-2.587676-7.403243 0-13.920865 1.010162-19.539027 3.044324-5.618162 2.020324-9.92173 4.912432-12.896865 8.662487-2.961297 3.763892-5.106162 8.690162-6.393081 14.806486l14.252973 1.937298c1.577514-6.102486 3.999135-10.364541 7.264864-12.758487 3.279568-2.407784 8.344216-3.611676 15.207784-3.611675 7.347892 0 12.883027 1.646703 16.619244 4.940108 2.767568 2.435459 4.137514 6.628324 4.137513 12.564756l-0.083027 3.819244c-5.562811 1.937297-14.252973 3.625514-26.015135 5.023135-5.798054 0.691892-10.115459 1.439135-12.979892 2.186378a35.452541 35.452541 0 0 0-10.516757 4.787892 23.828757 23.828757 0 0 0-7.527784 8.38573c-1.923459 3.487135-2.87827 7.334054-2.87827 11.554594 0 7.195676 2.532324 13.104432 7.610811 17.712433 5.092324 4.635676 12.357189 6.946595 21.82227 6.946594z m3.487135-11.443891c-5.673514 0-9.990919-1.286919-12.938378-3.874595a12.426378 12.426378 0 0 1-4.428108-9.741838 12.454054 12.454054 0 0 1 7.790703-11.679135c2.490811-1.079351 6.739027-2.048 12.73081-2.905946 10.599784-1.522162 18.542703-3.362595 23.842595-5.521297v5.355243c0 6.434595-0.788757 11.291676-2.352432 14.585081-2.048 4.275892-5.258378 7.638486-9.644973 10.101622a30.097297 30.097297 0 0 1-15.000217 3.680865z m92.007784 11.443891c10.599784 0 18.62573-4.275892 24.077838-12.813837V318.27027h13.547243v-118.867027h-14.529729v42.648216a28.713514 28.713514 0 0 0-23.759568-11.831351 34.456216 34.456216 0 0 0-19.206919 5.590487c-5.728865 3.736216-10.018595 9.091459-12.883027 16.093405a61.218595 61.218595 0 0 0-4.28973 23.385946c0 8.814703 1.577514 16.605405 4.732541 23.399784 3.168865 6.780541 7.610811 12.066595 13.381189 15.844324 5.756541 3.791568 12.066595 5.673514 18.930162 5.673514z m1.383784-12.011243c-6.323892 0-11.817514-2.726054-16.467027-8.178162-4.649514-5.465946-6.97427-13.699459-6.97427-24.728216 0-11.416216 2.172541-19.760432 6.531459-25.060325 4.345081-5.299892 9.769514-7.942919 16.25946-7.942918 6.642162 0 12.246486 2.75373 16.785297 8.261189 4.538811 5.521297 6.808216 14.169946 6.808216 25.945946 0 10.710486-2.227892 18.681081-6.697513 23.884108-4.455784 5.216865-9.866378 7.818378-16.245622 7.818378z m131.957622 12.011243c7.513946 0 14.446703-1.757405 20.79827-5.272216a35.286486 35.286486 0 0 0 14.52973-14.806486c3.321081-6.351568 4.981622-15.055568 4.981621-26.153514 0-13.671784-3.763892-24.38227-11.277838-32.131459-7.513946-7.763027-17.186595-11.637622-29.031783-11.637622-10.655135 0-19.677405 3.182703-27.080649 9.561946-8.856216 7.68-13.284324 19.483676-13.284324 35.424865 0 14.543568 3.708541 25.683027 11.139459 33.418378 7.430919 7.721514 17.172757 11.596108 29.225514 11.596108z m0-12.011243c-7.292541 0-13.339676-2.739892-18.155244-8.219676-4.815568-5.493622-7.223351-13.740973-7.223351-24.769729s2.407784-19.276108 7.223351-24.728216a23.178378 23.178378 0 0 1 18.155244-8.192c7.195676 0 13.201297 2.739892 18.04454 8.219675 4.843243 5.493622 7.251027 13.561081 7.251027 24.216216 0 11.291676-2.393946 19.691243-7.209513 25.212541a22.998486 22.998486 0 0 1-18.086054 8.261189z m67.846918 10.060108v-47.020973c0-11.028757 2.269405-18.515027 6.780541-22.458811a23.648865 23.648865 0 0 1 16.093405-5.922594c3.888432 0 7.278703 0.871784 10.170811 2.629189 2.905946 1.757405 4.912432 4.109838 6.047135 7.057297 1.134703 2.947459 1.702054 7.389405 1.702054 13.339676V318.27027h14.585082v-52.943567c0-6.752865-0.276757-11.485405-0.802595-14.197622-0.871784-4.151351-2.380108-7.749189-4.538811-10.779676-2.172541-3.030486-5.424432-5.465946-9.769513-7.334054a35.950703 35.950703 0 0 0-14.322163-2.795243c-11.942054 0-21.075027 4.732541-27.398918 14.183784v-12.246487h-13.145946V318.27027h14.598918z m138.544433 1.134703c3.238054 0 6.918919-0.428973 11.028757-1.300757l-2.11719-12.883027a47.463784 47.463784 0 0 1-6.406918 0.553514 9.714162 9.714162 0 0 1-4.981622-1.051676 6.088649 6.088649 0 0 1-2.518487-2.836757c-0.512-1.190054-0.761081-3.860757-0.761081-8.025946v-50.342054h14.668108v-11.347027h-14.668108v-30.083459l-14.515892 8.745513v21.324108h-10.696648v11.347027h10.696648v49.53946c0 8.773189 0.595027 14.515892 1.785082 17.241946 1.190054 2.726054 3.238054 4.92627 6.157837 6.600648s7.029622 2.518486 12.315676 2.518487z m33.625946-1.134703v-47.104c0-6.766703 0.816432-12.052757 2.435459-15.899675 1.619027-3.833081 4.345081-6.877405 8.150487-9.119136a23.662703 23.662703 0 0 1 12.204973-3.362594c5.784216 0 10.253838 1.660541 13.422702 4.981621 3.155027 3.321081 4.732541 8.634811 4.732541 15.94119V318.27027h14.598919v-54.562594c0-8.441081-1.010162-14.875676-3.044324-19.303784a22.140541 22.140541 0 0 0-10.101622-10.419892c-4.704865-2.504649-10.24-3.763892-16.605405-3.763892-10.378378 0-18.985514 3.943784-25.79373 11.831351V199.403243h-14.585081V318.27027h14.585081z m109.775567 1.937298c9.990919 0 18.210595-2.421622 24.631352-7.292541 6.448432-4.857081 10.848865-11.692973 13.228973-20.507676l-15.083243-1.868108c-2.214054 6.157838-5.216865 10.655135-8.994595 13.464216-3.791568 2.809081-8.358054 4.206703-13.69946 4.206703-7.195676 0-13.201297-2.504649-18.003027-7.527784-4.815568-5.036973-7.48627-12.274162-8.025946-21.725405h64.207568c0.055351-1.743568 0.083027-3.044324 0.083027-3.90227 0-14.211459-3.639351-25.240216-10.931892-33.072433-7.306378-7.846054-16.716108-11.762162-28.229189-11.762162-11.900541 0-21.559351 3.999135-29.031784 11.997406-7.458595 7.99827-11.180973 19.234595-11.180973 33.72281 0 14.003892 3.680865 24.880432 11.070271 32.64346 7.375568 7.749189 17.366486 11.623784 29.958918 11.623784z m22.943136-53.261838h-48.086487c0.484324-7.513946 3.016649-13.519568 7.583135-17.989189 4.566486-4.497297 10.198486-6.739027 16.909838-6.739027 7.403243 0 13.422703 2.809081 18.072216 8.441081 3.044324 3.611676 4.870919 9.049946 5.521298 16.287135zM1061.777297 779.651459c20.189405 0 39.852973-3.625514 59.032217-10.87654 19.179243-7.251027 37.777297-18.072216 55.808-32.44973v-102.925838l-117.483244 0.19373v32.546595h81.546379v51.64281c-7.818378 6.932757-19.303784 13.464216-34.442379 19.580541a123.156757 123.156757 0 0 1-46.536648 9.174487 115.103135 115.103135 0 0 1-51.836541-12.108109c-16.273297-8.067459-28.658162-20.424649-37.18227-37.085405-8.51027-16.646919-12.758486-37.320649-12.758487-62.048865 0-20.064865 3.528649-38.649081 10.585946-55.808 4.165189-9.963243 10.004757-19.096216 17.504865-27.426594 7.500108-8.330378 17.366486-15.04173 29.612973-20.16173 12.232649-5.106162 26.734703-7.652324 43.506162-7.652325 14.003892 0 26.734703 2.421622 38.220108 7.278703 11.485405 4.857081 20.300108 11.319351 26.485622 19.386811 6.171676 8.081297 11.347027 19.179243 15.498378 33.307676l33.127784-9.09146c-4.80173-18.653405-11.803676-33.792-21.005838-45.388108-9.202162-11.623784-21.919135-20.659892-38.123243-27.163676-16.204108-6.503784-34.331676-9.741838-54.382703-9.741837-27.634162 0-52.03027 5.673514-73.229837 17.02054-21.171892 11.360865-37.417514 28.741189-48.70919 52.127135-11.291676 23.399784-16.937514 48.598486-16.937513 75.582271 0 27.246703 5.673514 51.891892 17.02054 73.977081 11.360865 22.071351 28.173838 38.939676 50.425081 50.604973 22.265081 11.665297 47.020973 17.504865 74.253838 17.504864z m221.239352-0.193729a98.594595 98.594595 0 0 0 48.515459-12.301838 82.362811 82.362811 0 0 0 33.875027-34.525406c7.749189-14.806486 11.623784-35.148108 11.623784-61.011027 0-31.910054-8.759351-56.915027-26.291892-75.001081-17.532541-18.11373-40.102054-27.163676-67.722378-27.163675-24.852757 0-45.913946 7.444757-63.197406 22.33427-20.687568 17.906162-31.024432 45.457297-31.024432 82.667243 0 33.930378 8.676324 59.917838 26.015135 77.948541s40.074378 27.052973 68.206703 27.052973z m0-27.993946c-17.020541 0-31.162811-6.406919-42.385298-19.206919-11.222486-12.8-16.840649-32.06227-16.840648-57.800649 0-25.738378 5.618162-44.972973 16.840648-57.703784 11.222486-12.730811 25.350919-19.096216 42.385298-19.096216 16.771459 0 30.803027 6.393081 42.094702 19.193081 11.277838 12.8 16.923676 31.633297 16.923676 56.472217 0 26.361081-5.604324 45.969297-16.840649 58.838486-11.208649 12.869189-25.28173 19.303784-42.177729 19.303784z m190.574702 27.993946a98.594595 98.594595 0 0 0 48.529298-12.301838 82.362811 82.362811 0 0 0 33.861189-34.525406c7.749189-14.806486 11.623784-35.148108 11.623784-61.011027 0-31.910054-8.759351-56.915027-26.291892-75.001081-17.532541-18.11373-40.102054-27.163676-67.722379-27.163675-24.852757 0-45.913946 7.444757-63.197405 22.33427-20.67373 17.906162-31.024432 45.457297-31.024432 82.667243 0 33.930378 8.676324 59.917838 26.015135 77.948541s40.074378 27.052973 68.206702 27.052973z m0-27.993946c-17.020541 0-31.148973-6.406919-42.385297-19.206919-11.208649-12.8-16.826811-32.06227-16.826811-57.800649 0-25.738378 5.604324-44.972973 16.826811-57.703784 11.236324-12.730811 25.350919-19.096216 42.385297-19.096216 16.771459 0 30.803027 6.393081 42.094703 19.193081 11.291676 12.8 16.923676 31.633297 16.923676 56.472217 0 26.361081-5.604324 45.969297-16.826811 58.838486-11.236324 12.869189-25.295568 19.303784-42.205405 19.303784z m182.244325 105.001513c20.189405 0 37.18227-3.791568 50.992432-11.347027 13.810162-7.583135 23.897946-17.892324 30.277189-30.941405 6.365405-13.049081 9.548108-35.217297 9.548108-66.504649v-173.664865h-31.411891v24.216217c-15.373838-19.179243-34.926703-28.768865-58.644757-28.768865-17.781622 0-33.266162 4.428108-46.439784 13.242811-13.187459 8.828541-23.247568 21.351784-30.166487 37.555891-6.946595 16.204108-10.419892 33.902703-10.419891 53.068109 0 27.883243 7.569297 51.781189 22.694054 71.707675 15.152432 19.926486 36.531892 29.88973 64.152216 29.88973 22.195892 0 40.738595-8.759351 55.628108-26.291892 0.110703 22.195892-0.70573 36.767135-2.476973 43.699892-3.016649 11.347027-8.828541 20.175568-17.394162 26.485622-8.579459 6.310054-20.756757 9.451243-36.531892 9.451243-14.612757 0-26.153514-3.141189-34.608432-9.451243-6.310054-4.663351-10.156973-12.108108-11.540757-22.320433l-33.113946-4.92627c-0.498162 21.69773 6.628324 37.929514 21.379459 48.709189 14.764973 10.793514 34.124108 16.19027 58.091244 16.19027z m3.791567-109.734054c-15.775135 0-28.879568-6.060973-39.354811-18.169081-10.461405-12.108108-15.705946-31.342703-15.705946-57.703784 0-24.216216 5.299892-42.468324 15.899676-54.770162 10.599784-12.288 23.455135-18.445838 38.59373-18.445838 15.387676 0 28.533622 6.254703 39.437838 18.736433 10.918054 12.48173 16.370162 31.024432 16.370162 55.628108 0 25.724541-5.299892 44.613189-15.885838 56.652108-10.599784 12.038919-23.718054 18.072216-39.354811 18.072216zM1806.502054 774.918919V497.567135h-34.041081V774.918919h34.041081z m112.252541 4.538811c23.330595 0 42.509838-5.673514 57.510054-17.020541 15.014054-11.347027 25.295568-27.315892 30.84454-47.878919l-35.189621-4.345081c-5.175351 14.391351-12.177297 24.852757-21.005838 31.411892s-19.483676 9.824865-31.965406 9.824865c-16.771459 0-30.775351-5.853405-41.997838-17.574054-11.236324-11.734486-17.477189-28.644324-18.736432-50.715676h149.836108c0.138378-4.040649 0.19373-7.057297 0.19373-9.077621 0-33.169297-8.51027-58.907676-25.544649-77.18746-17.020541-18.293622-38.967351-27.440432-65.840432-27.440432-27.744865 0-50.314378 9.340541-67.722379 28.007783s-26.112 44.903784-26.112 78.695784c0 32.671135 8.607135 58.04973 25.821406 76.149622 17.228108 18.099892 40.517189 27.149838 69.908757 27.149838z m53.552432-124.29146h-112.197189c1.134703-17.532541 7.029622-31.536432 17.684757-41.997838 10.655135-10.475243 23.801081-15.705946 39.437837-15.705946 17.297297 0 31.356541 6.559135 42.205406 19.677406 7.057297 8.441081 11.347027 21.116541 12.869189 38.026378zM2148.739459 774.918919v-112.750703h71.140325c39.23027 0 66.352432-8.164324 81.366486-24.492973 15.000216-16.342486 22.500324-36.310486 22.500325-59.890162 0-13.754811-2.795243-26.361081-8.413406-37.832649-5.618162-11.485405-13.021405-20.410811-22.223567-26.776216-9.216-6.365405-20.618378-10.696649-34.248649-12.966054-9.714162-1.757405-23.773405-2.643027-42.191568-2.643027h-104.614054V774.918919h36.697946z m71.721514-145.491027h-71.707676v-99.13427h70.946595c16.646919 0 28.063135 0.83027 34.234811 2.463135a41.126054 41.126054 0 0 1 23.178378 16.370162c5.867243 8.261189 8.800865 18.182919 8.800865 29.792865 0 16.010378-4.981622 28.436757-14.944865 37.265297-9.963243 8.828541-26.803892 13.242811-50.508108 13.242811zM2374.517622 774.918919V497.567135h-34.041081V774.918919h34.041081z m85.005837 4.538811c13.381189 0 25.890595-2.214054 37.555892-6.614487 11.665297-4.428108 23.801081-11.983568 36.42119-22.707892 1.010162 9.465081 3.279568 17.712432 6.808216 24.783568h35.563243a75.776 75.776 0 0 1-8.593297-24.119351c-1.452973-8.38573-2.186378-28.409081-2.186379-60.070054v-45.401946c0-15.138595-0.553514-25.6-1.702054-31.411892-2.020324-9.326703-5.535135-17.062054-10.585946-23.178379-5.050811-6.116324-12.938378-11.180973-23.662702-15.221621-10.710486-4.040649-24.645189-6.060973-41.790271-6.060973-17.297297 0-32.491243 2.36627-45.609513 7.098811-13.11827 4.732541-23.136865 11.485405-30.08346 20.244756-6.918919 8.759351-11.900541 20.272432-14.944864 34.525406l33.307675 4.53881c3.653189-14.252973 9.299027-24.188541 16.923676-29.792864 7.638486-5.618162 19.456-8.427243 35.480216-8.427244 17.158919 0 30.083459 3.846919 38.773622 11.540757 6.434595 5.673514 9.658811 15.456865 9.658811 29.336216 0 1.245405-0.069189 4.220541-0.19373 8.883892-12.99373 4.538811-33.238486 8.441081-60.73427 11.734487-13.491892 1.632865-23.579676 3.334919-30.263352 5.106162a82.736432 82.736432 0 0 0-24.492973 11.167135 55.600432 55.600432 0 0 0-17.60173 19.580541 54.97773 54.97773 0 0 0-6.711351 26.956108c0 16.771459 5.922595 30.553946 17.781622 41.333621 11.845189 10.793514 28.810378 16.19027 50.881729 16.190271z m8.136649-26.679352c-13.242811 0-23.302919-3.016649-30.166486-9.077621a29.004108 29.004108 0 0 1-10.30919-22.694054c0-5.936432 1.563676-11.333189 4.718703-16.190271a29.612973 29.612973 0 0 1 13.436541-11.07027c5.811892-2.518486 15.705946-4.787892 29.709838-6.794378 24.714378-3.542486 43.257081-7.832216 55.628108-12.869189v12.481729c0 15.014054-1.840432 26.361081-5.493622 34.054919-4.80173 9.963243-12.315676 17.823135-22.514162 23.552-10.226162 5.742703-21.891459 8.607135-35.00973 8.607135z m145.740108 103.686919c10.848865 0 20.189405-2.629189 28.007784-7.859892 7.818378-5.230703 14.751135-13.464216 20.812108-24.686702 4.538811-8.330378 10.904216-23.524324 19.096216-45.595676l76.440217-204.329513h-34.041082l-42.952648 117.109621a458.184649 458.184649 0 0 0-14.003892 45.789406 516.441946 516.441946 0 0 0-14.571243-46.536649l-41.804108-116.362378h-36.711784l76.246486 201.299027c-1.383784 3.667027-2.393946 6.434595-3.030486 8.330378-4.787892 13.491892-8.261189 21.946811-10.406054 25.350919-2.905946 4.538811-6.614486 8.067459-11.153298 10.599784-4.538811 2.518486-10.599784 3.77773-18.169081 3.777729-5.535135 0-12.038919-1.010162-19.483675-3.030486l3.777729 31.965405c8.081297 2.781405 15.387676 4.179027 21.946811 4.179027z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+            <path
+              d="M2878.27027 0c91.703351 0 166.054054 74.350703 166.054054 166.054054v691.891892c0 91.703351-74.350703 166.054054-166.054054 166.054054H166.054054C74.350703 1024 0 949.649297 0 857.945946V166.054054C0 74.350703 74.350703 0 166.054054 0h2712.216216z m0 13.837838H166.054054C83.317622 13.837838 16.010378 79.844324 13.893189 162.068757L13.837838 166.054054v691.891892c0 82.736432 66.006486 150.043676 148.230919 152.160865L166.054054 1010.162162h2712.216216c82.736432 0 150.043676-66.006486 152.160865-148.230919L3030.486486 857.945946V166.054054c0-82.736432-66.006486-150.043676-148.230918-152.160865L2878.27027 13.837838z"
+              fill="''' +
+            getColor(1, color, colors, '#333333') +
+            '''"
+            />
+            <path
+              d="M605.903568 486.261622l-262.503784-263.23719 333.990054 191.737082-71.48627 71.48627zM274.902486 207.567568C259.417946 215.648865 249.081081 230.4 249.081081 249.551568v524.896864c0 19.151568 10.350703 33.902703 25.807568 41.984l305.207351-304.487783L274.888649 207.567568z m505.73146 268.329513l-70.060973-40.544865-78.14227 76.703135 78.14227 76.716973 71.48627-40.544865c21.407135-17.020541 21.407135-55.323676-1.425297-72.330378z m-437.234162 325.189189l333.990054-191.737081-71.48627-71.472432-262.503784 263.209513z"
+              fill="''' +
+            getColor(2, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_a_1_pc:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M230.4 0h563.2v691.4432a25.6 25.6 0 0 1-9.9328 20.2496l-256 198.0672a25.6 25.6 0 0 1-31.3344 0l-256-198.0672A25.6 25.6 0 0 1 230.4 691.4432V0z"
+              fill="''' +
+            getColor(0, color, colors, '#F35555') +
+            '''"
+            />
+            <path
+              d="M565.504 537.6V234.0352h-44.6208c-18.9952 24.4992-46.8096 40.6912-83.4304 48.5632v35.4432h7.5008c17.4976 0 28.7744 1.216 33.8432 3.648 5.056 2.432 8.1536 6.0416 9.28 10.7904 1.1264 4.736 1.6896 18.8672 1.6896 42.368V537.6h75.7504z"
+              fill="''' +
+            getColor(1, color, colors, '#FFFFFF') +
+            '''"
+            />
+            <path
+              d="M793.6 0l25.6 38.4h-25.6zM230.4 0v38.4H204.8z"
+              fill="''' +
+            getColor(2, color, colors, '#EA7F81') +
+            '''"
+            />
+            <path
+              d="M255.9232 812.9024a16 16 0 0 1 20.9152-4.3392l1.4592 0.96 233.152 172.0064 207.9744-171.4688a16 16 0 0 1 21.3376 0.8704l1.1776 1.28a16 16 0 0 1-0.8704 21.3504l-1.28 1.1776-217.6 179.4432a16 16 0 0 1-18.176 1.5232l-1.5104-0.9984-243.2-179.4304a16 16 0 0 1-3.3792-22.3744z"
+              fill="''' +
+            getColor(3, color, colors, '#F35555') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_a_2_pc:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M230.4 0h563.2v691.4432a25.6 25.6 0 0 1-9.9328 20.2496l-256 198.0672a25.6 25.6 0 0 1-31.3344 0l-256-198.0672A25.6 25.6 0 0 1 230.4 691.4432V0z"
+              fill="''' +
+            getColor(0, color, colors, '#FE8A54') +
+            '''"
+            />
+            <path
+              d="M586.4064 537.6v-51.7504h-83.0592c42.496-62.8736 68.096-104 76.7872-123.3792 8.6784-19.3664 13.0304-37.7472 13.0304-55.1168 0-22.8736-7.7184-41.7792-23.168-56.7168-15.424-14.9376-38.208-22.4-68.3392-22.4-15.36 0-28.5568 2.432-39.552 7.296-11.008 4.8768-19.9424 12.0704-26.816 21.568-6.8736 9.4976-11.1872 19.1616-12.928 28.9664-1.7664 9.8176-2.6368 23.2192-2.6368 40.2176v11.0592h67.8784V308.48c0-13.376 1.408-22.3232 4.224-26.816 2.816-4.5056 7.0912-6.7456 12.8384-6.7456 5.7472 0 10.0224 2.0224 12.8384 6.0928 2.816 4.0576 4.224 10.2144 4.224 18.4576 0 10.752-4.6592 25.728-13.9776 44.9152-9.3056 19.1872-38.656 69.1584-88.0256 149.9008V537.6h166.6816z"
+              fill="''' +
+            getColor(1, color, colors, '#FFFFFF') +
+            '''"
+            />
+            <path
+              d="M793.6 0l25.6 38.4h-25.6zM230.4 0v38.4H204.8z"
+              fill="''' +
+            getColor(2, color, colors, '#EA7F81') +
+            '''"
+            />
+            <path
+              d="M255.9232 812.9024a16 16 0 0 1 20.9152-4.3392l1.4592 0.96 233.152 172.0064 207.9744-171.4688a16 16 0 0 1 21.3376 0.8704l1.1776 1.28a16 16 0 0 1-0.8704 21.3504l-1.28 1.1776-217.6 179.4432a16 16 0 0 1-18.176 1.5232l-1.5104-0.9984-243.2-179.4304a16 16 0 0 1-3.3792-22.3744z"
+              fill="''' +
+            getColor(3, color, colors, '#FE8A54') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_a_3_pc:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M230.4 0h563.2v691.4432a25.6 25.6 0 0 1-9.9328 20.2496l-256 198.0672a25.6 25.6 0 0 1-31.3344 0l-256-198.0672A25.6 25.6 0 0 1 230.4 691.4432V0z"
+              fill="''' +
+            getColor(0, color, colors, '#FFA226') +
+            '''"
+            />
+            <path
+              d="M510.848 543.6032c21.12 0 38.4384-3.4688 51.9424-10.4064 13.4912-6.9376 23.0016-17.0624 28.4928-30.3744 5.504-13.312 8.256-32.0384 8.256-56.1536 0-32.512-2.816-53.1584-8.448-61.9776-5.6192-8.8064-14.1824-15.1552-25.6768-19.0336 11.6224-6.2464 19.7504-13.1456 24.3712-20.7104 4.6208-7.5648 6.9376-19.84 6.9376-36.8512 0-25.1264-6.4384-44.7488-19.3152-58.88-12.8768-14.1184-37.376-21.184-73.4976-21.184-28.8768 0-49.9328 5.0944-63.1808 15.2832-13.2608 10.1888-19.8784 29.7856-19.8784 58.7904v25.8688h75.7504v-24.9344c0-11.6224 0.9728-19.2256 2.9056-22.784 1.9328-3.5584 5.5296-5.3376 10.7776-5.3376 4.6336 0 8.0384 1.6768 10.2272 5.056 2.176 3.3792 3.2768 10.368 3.2768 20.992v16.8832c0 9.8816-0.9344 17.1264-2.816 21.76-1.8688 4.608-4.9408 7.616-9.1904 8.9856-4.2496 1.3824-15.36 2.0736-33.3696 2.0736v44.0576c14.7456 0.256 24.6912 1.216 29.824 2.9056 5.12 1.6896 8.9856 5.2224 11.6096 10.5984 2.624 5.376 3.9424 13.8752 3.9424 25.4976l-0.0128 24.4736c-0.1152 16.96-1.0368 27.5584-2.8032 31.7696-1.8688 4.5056-5.7472 6.7584-11.6224 6.7584-5.376 0-8.832-1.792-10.4064-5.3504-1.5616-3.5584-2.3424-11.904-2.3424-25.024V417.024h-75.7504v24c0 28.8768 2.1504 49.152 6.464 60.8384 4.3136 11.6992 13.312 21.568 27.008 29.632 13.6832 8.064 32.5248 12.096 56.5248 12.096z"
+              fill="''' +
+            getColor(1, color, colors, '#FFFFFF') +
+            '''"
+            />
+            <path
+              d="M793.6 0l25.6 38.4h-25.6zM230.4 0v38.4H204.8z"
+              fill="''' +
+            getColor(2, color, colors, '#EA7F81') +
+            '''"
+            />
+            <path
+              d="M255.9232 812.9024a16 16 0 0 1 20.9152-4.3392l1.4592 0.96 233.152 172.0064 207.9744-171.4688a16 16 0 0 1 21.3376 0.8704l1.1776 1.28a16 16 0 0 1-0.8704 21.3504l-1.28 1.1776-217.6 179.4432a16 16 0 0 1-18.176 1.5232l-1.5104-0.9984-243.2-179.4304a16 16 0 0 1-3.3792-22.3744z"
+              fill="''' +
+            getColor(3, color, colors, '#FFA226') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_recharge_pc:
+        svgXml = '''
+          <svg viewBox="0 0 1097 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M545.792 16.822857c34.157714 0 61.878857 27.794286 61.878857 61.952v371.346286h371.346286a61.878857 61.878857 0 1 1 0 123.757714H607.597714v371.346286a61.878857 61.878857 0 0 1-123.757714 0V573.878857H112.493714a61.878857 61.878857 0 1 1 0-123.757714h371.346286V78.774857c0-34.157714 27.794286-61.878857 61.952-61.878857z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_buy_pc:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M871.343361 299.350408a127.843761 127.843761 0 0 1 129.087093 127.84376 121.40769 121.40769 0 0 1 0 17.040959l-62.605412 468.809215A127.843761 127.843761 0 0 1 809.908144 1023.92028h-618.009026a127.843761 127.843761 0 0 1-127.843761-110.802801l-62.678548-468.809214a127.843761 127.843761 0 0 1 24.720361-95.955958 125.28396 125.28396 0 0 1 85.277932-49.001899c5.558424-0.438823 11.116849-0.438823 16.602136 0h119.359849a255.760659 255.760659 0 1 1 504.646424 0h119.35985zM499.587162 86.228715a170.482727 170.482727 0 0 0-164.924302 213.121693h329.848605a170.482727 170.482727 0 0 0-164.924303-213.121693zM269.058825 537.631284a63.92188 63.92188 0 1 0 127.916898 0 63.92188 63.92188 0 0 0-127.916898 0z m355.080926 0a63.92188 63.92188 0 1 0 127.84376 0 63.92188 63.92188 0 0 0-127.84376 0z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_news_pc:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M609.499429 91.209143C609.499429 41.106286 565.833143 0.292571 512 0.292571c-53.76 0-97.499429 40.740571-97.499429 90.916572 0 5.12 0.438857 10.166857 1.316572 15.067428-134.582857 43.666286-245.174857 178.102857-245.174857 337.042286v125.074286s0 180.150857-47.469715 181.76c-28.306286 0-50.029714 20.260571-50.029714 45.348571 0 25.234286 21.796571 45.421714 48.713143 45.421715h780.288c27.062857 0 48.713143-20.333714 48.713143-45.348572 0-25.380571-21.796571-45.421714-48.713143-45.421714-48.786286 0-48.786286-180.516571-48.786286-180.516572V443.172571c0-159.012571-103.277714-293.449143-245.174857-337.188571a87.04 87.04 0 0 0 1.316572-14.774857z m48.713142 795.062857C658.139429 961.536 593.261714 1022.537143 512 1022.537143c-80.676571 0-146.139429-60.854857-146.285714-136.411429h292.571428z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_sell_pc:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M479.085714 225.28v127.780571a95.817143 95.817143 0 0 0 191.707429 0V225.28h269.604571a63.853714 63.853714 0 0 1 61.952 79.36l-63.853714 255.634286a63.926857 63.926857 0 0 1-61.952 48.420571H305.371429a63.341714 63.341714 0 0 1-23.990858-4.681143l9.581715 68.534857h587.556571a47.908571 47.908571 0 0 1 0 95.817143h-607.085714a48.274286 48.274286 0 0 1-15.945143-2.706285 47.908571 47.908571 0 0 1-53.906286-40.813715l-52.589714-374.052571c-6.729143-47.177143-13.824-94.354286-21.284571-141.531429a39.497143 39.497143 0 0 0-4.827429-13.970285 95.963429 95.963429 0 0 0-81.188571-65.389715l0.146285-0.804571A47.908571 47.908571 0 1 1 63.341714 36.205714a191.780571 191.780571 0 0 1 160.182857 189.074286H479.085714zM255.488 1024a95.817143 95.817143 0 1 1 0-191.634286 95.817143 95.817143 0 0 1 0 191.634286z m607.085714 0a95.817143 95.817143 0 1 1 0-191.634286 95.817143 95.817143 0 0 1 0 191.634286z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+            <path
+              d="M606.939429 112.274286l34.230857 34.230857a31.963429 31.963429 0 0 0 45.202285-45.202286L595.968 10.971429a31.890286 31.890286 0 0 0-29.696-8.557715 31.817143 31.817143 0 0 0-18.139429 9.069715L457.728 101.814857a31.963429 31.963429 0 1 0 45.202286 45.202286l40.082285-40.082286v251.538286a31.963429 31.963429 0 1 0 63.926858 0V112.274286z"
+              fill="''' +
+            getColor(1, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_a_fill_11:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M998.074182 154.996364A90.205091 90.205091 0 0 0 870.4 27.508364l-357.562182 357.003636L155.275636 27.461818A90.205091 90.205091 0 1 0 27.554909 154.996364L385.070545 512l-357.46909 357.003636a90.205091 90.205091 0 1 0 127.674181 127.534546l357.515637-357.003637 357.562182 357.003637a90.251636 90.251636 0 0 0 127.674181-127.534546L640.558545 512l357.515637-357.003636z"
+              fill="''' +
+            getColor(0, color, colors, '#FFFFFF') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_jiexi:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M426.690666 0.031999a426.674666 426.674666 0 1 1 0 853.285335A426.674666 426.674666 0 0 1 426.690666 0.031999z m0 56.894222a369.780444 369.780444 0 1 0 0 739.496891 369.780444 369.780444 0 0 0 0-739.496891z"
+              fill="''' +
+            getColor(0, color, colors, '#FFFFFF') +
+            '''"
+            />
+            <path
+              d="M227.592888 398.227555m31.999 0l334.197556 0q31.999 0 31.999 31.999l0 0q0 31.999-31.999 31.999l-334.197556 0q-31.999 0-31.999-31.999l0 0q0-31.999 31.999-31.999Z"
+              fill="''' +
+            getColor(1, color, colors, '#FFFFFF') +
+            '''"
+            />
+            <path
+              d="M727.929252 688.778476l237.688572 236.728602a28.415112 28.415112 0 1 1-40.190744 40.190744l-237.75257-236.728602a28.415112 28.415112 0 1 1 40.254742-40.190744z"
+              fill="''' +
+            getColor(2, color, colors, '#FFFFFF') +
+            '''"
+            />
+            <path
+              d="M398.211556 227.608887m31.999 0l0 0q31.999 0 31.999 31.999l0 334.197557q0 31.999-31.999 31.999l0 0q-31.999 0-31.999-31.999l0-334.197557q0-31.999 31.999-31.999Z"
+              fill="''' +
+            getColor(3, color, colors, '#FFFFFF') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_bianzu:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M521.194077 177.826573l422.137091 301.173582 0 120.452396-421.96672 421.625978L99.73847 599.452551 99.73847 479.000155z"
+              fill="''' +
+            getColor(0, color, colors, '#E4A97A') +
+            '''"
+            />
+            <path
+              d="M521.216 57.344l422.128941 421.647059-421.948235 421.647059-421.647059-421.647059z"
+              fill="''' +
+            getColor(1, color, colors, '#EB7315') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_tuijian:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M841.1648 390.2464h-174.6944s83.6096-293.2224-87.1936-297.472c-42.7008-1.0752-74.7008 35.2256-81.152 92.8768-2.816 25.1392-6.656 65.4336-22.272 106.1888-30.0032 78.2848-106.3424 129.024-190.1568 129.024H188.16c-44.1856 0-80.0256 35.84-80.0256 80.0256v346.624c0 44.1856 35.84 80.0256 80.0256 80.0256h583.2192c69.7344 0 91.0848-34.1504 105.3184-108.1856 14.2336-74.0352 52.6848-267.5712 59.8016-310.272 7.168-42.7008 1.4848-118.8352-95.3344-118.8352z"
+              fill="''' +
+            getColor(0, color, colors, '#F9E230') +
+            '''"
+            />
+            <path
+              d="M825.9584 487.3728H651.264s12.3392-43.4688 17.8688-97.1264h-2.6112s1.6384-5.8368 3.9936-15.616c6.0416-83.1488-7.5776-182.272-106.3936-184.7296-42.7008-1.0752-74.7008 35.2256-81.152 92.8768-2.816 25.1392-6.656 65.4336-22.3232 106.1888-30.0032 78.2336-106.3424 129.024-190.1568 129.024H134.1952c-9.8816 0-18.944 3.4816-26.0608 9.2672v320.3072c0 44.1856 35.84 80.0256 80.0256 80.0256h583.2192c69.7344 0 91.0848-34.1504 105.3184-108.1856 10.0352-52.1216 32.0512-163.4816 46.6944-239.7696-0.256-41.7792-18.688-92.2624-97.4336-92.2624z"
+              fill="''' +
+            getColor(1, color, colors, '#F6DB2D') +
+            '''"
+            />
+            <path
+              d="M503.7056 927.5904h267.7248c69.7344 0 91.0848-34.1504 105.3184-108.1856 6.7584-35.0208 18.8928-96.8704 30.6176-156.8256-4.3008-38.1952-26.624-78.08-96.6656-78.08h-174.6944s83.6096-293.2224-87.1936-297.472c-42.7008-1.0752-74.7008 35.2256-81.152 92.8768-2.816 25.1392-6.656 65.4336-22.3232 106.24-30.0032 78.2336-106.3424 128.9728-190.1056 128.9728H118.9376c-3.7376 0-7.3728 0.5632-10.8032 1.4848v230.9632c0 44.1856 35.84 80.0256 80.0256 80.0256h315.5456z"
+              fill="''' +
+            getColor(2, color, colors, '#F5D228') +
+            '''"
+            />
+            <path
+              d="M795.4432 681.6256h-174.6944s83.6096-293.2224-87.1936-297.472c-42.7008-1.0752-74.7008 35.2256-81.152 92.8768-2.816 25.1392-6.656 65.4336-22.3232 106.1888-30.0032 78.2336-106.3424 129.024-190.1056 129.024H108.1344v135.2704c0 44.1856 35.84 80.0256 80.0256 80.0256h583.2192c69.7344 0 91.0848-34.1504 105.3184-108.1856 3.4304-17.7664 8.2432-42.496 13.6704-70.2976-7.1168-34.6112-31.3856-67.4304-94.9248-67.4304z"
+              fill="''' +
+            getColor(3, color, colors, '#F2C824') +
+            '''"
+            />
+            <path
+              d="M503.7056 927.5904h267.7248c63.7952 0 87.0912-28.7232 101.4784-90.2656-9.4208-31.1296-34.6624-58.5216-92.7232-58.5216h-174.6944s83.6096-293.2224-87.1936-297.472c-42.7008-1.0752-74.7008 35.2256-81.152 92.8768-2.816 25.1392-6.656 65.3824-22.272 106.1888-30.0032 78.2848-106.3424 129.024-190.1568 129.024H108.1344v38.144c0 44.1856 35.84 80.0256 80.0256 80.0256h315.5456z"
+              fill="''' +
+            getColor(4, color, colors, '#F0BF21') +
+            '''"
+            />
+            <path
+              d="M245.6576 870.656c-22.6304 0-40.96-18.3296-40.96-40.96v-307.0464c0-22.6304 18.3296-40.96 40.96-40.96s40.96 18.3296 40.96 40.96v307.0464c0 22.6304-18.3296 40.96-40.96 40.96z"
+              fill="''' +
+            getColor(5, color, colors, '#FFFFFF') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_a_2_d_pc_2:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M938.666667 0a85.333333 85.333333 0 0 1 85.333333 85.333333v853.333334a85.333333 85.333333 0 0 1-85.333333 85.333333H85.333333a85.333333 85.333333 0 0 1-85.333333-85.333333V85.333333a85.333333 85.333333 0 0 1 85.333333-85.333333z m-17.066667 102.4H102.4v819.2h819.2V102.4zM281.514667 550.144a38.4 38.4 0 0 1 38.4 38.4v115.2h115.2a38.4 38.4 0 0 1 37.802666 31.402667l0.597334 6.912a38.4 38.4 0 0 1-38.4 38.485333h-192v-192c0-21.248 17.152-38.4 38.4-38.4z m498.688 230.4h-192a38.4 38.4 0 1 1 0-76.8h115.2v-115.2c0-18.858667 13.568-34.474667 31.573333-37.717333l6.826667-0.682667a38.4 38.4 0 0 1 38.4 38.4v192zM435.882667 243.456a38.4 38.4 0 1 1 0 76.8H320.597333v115.2a38.4 38.4 0 0 1-31.402666 37.802667l-6.826667 0.597333a38.4 38.4 0 0 1-38.570667-38.4v-192z m345.088 0v192a38.4 38.4 0 1 1-76.8 0v-115.2H588.8a38.314667 38.314667 0 0 1-37.717333-31.488l-0.597334-6.826667a38.4 38.4 0 0 1 38.314667-38.4h192.085333z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_a_3_d_pc_2:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M475.889239 11.915358a59.942291 59.942291 0 0 1 78.802182 6.28663L551.621206 15.424175l0.146201 0.0731L549.939898 13.889067l357.241433 213.087534 0.950304 0.731003 6.579032 3.874319c19.298494 11.622956 32.091056 31.433152 34.94197 53.58256l0.657903 9.576146v437.286321c0 26.023726-13.523566 50.000642-35.672973 63.304907l-366.013475 217.912157a72.07695 72.07695 0 0 1-73.831358 0L108.633058 795.331857A73.685157 73.685157 0 0 1 73.106286 732.02695V294.740629c0-8.041039 1.315806-15.935877 3.801218-23.392113a60.965696 60.965696 0 0 1 16.813082-30.117346l6.871433-5.336326L474.06173 13.377365zM145.548737 357.460734v374.566216l329.8288 196.493753v-395.472918l-1.462008-1.023405-0.731003-0.584803L145.621837 357.460734z m732.246251-16.44758L548.33169 531.731979v396.569423l329.390198-195.982051 0.0731-391.306197zM511.562212 76.755372l-347.957687 207.166405 347.592185 184.505295 333.630018-193.131137-156.434758-93.276052-176.756658-105.264511z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_follow_1_pc:
+        svgXml = '''
+          <svg viewBox="0 0 1102 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M634.328615 86.016c107.126154-114.688 280.891077-114.688 388.017231 0 107.204923 114.688 107.204923 300.740923 0 415.428923L661.740308 887.729231a52.224 52.224 0 0 1-1.890462 2.126769l-43.559384 46.710154a87.512615 87.512615 0 0 1-129.732924 0L80.344615 501.76c-107.126154-114.688-107.126154-300.740923 0-415.428923 107.204923-114.688 280.891077-114.688 388.096 0l82.707693 88.536615z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_collection_1_pc:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M771.925333 1024c-16.298667 0-30.293333-4.650667-44.288-11.648l-214.485333-118.698667-214.442667 118.698667c-30.293333 16.298667-67.626667 13.994667-97.92-4.650667-30.293333-20.906667-44.288-58.154667-39.637333-95.402666l41.941333-251.349334v-2.346666L28.288 481.749333A94.762667 94.762667 0 0 1 4.949333 384c11.648-34.901333 39.68-58.197333 74.624-62.848L322.005333 281.6l107.221334-228.053333C445.568 20.906667 478.208 0 513.152 0c37.290667 0 67.626667 20.906667 83.925333 53.546667L704.341333 281.6l240.085334 37.248c34.986667 4.650667 62.976 30.250667 74.624 62.848 11.648 34.901333 2.304 72.106667-23.338667 97.706667l-174.848 176.896v2.304l41.984 251.349333c6.997333 37.248-9.344 72.149333-39.637333 95.445333a81.578667 81.578667 0 0 1-51.285334 18.602667zM513.152 93.098667L405.930667 321.152c-13.994667 27.946667-39.637333 48.896-69.973334 53.546667L93.568 409.6v4.693333l174.848 176.853334c20.992 20.906667 30.293333 53.504 25.642667 83.754666l-41.941334 251.349334v2.346666l214.485334-118.698666a86.4 86.4 0 0 1 88.576 0l214.442666 118.698666v-2.346666l-41.941333-251.306667c-4.693333-30.293333 4.693333-60.544 25.642667-83.797333l174.848-176.896V409.6l-240.128-37.248c-30.293333-4.650667-55.936-23.253333-69.930667-53.504l-104.917333-225.749333z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_follow_2_pc:
+        svgXml = '''
+          <svg viewBox="0 0 1102 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M645.12 654.178462c0-26.230154 21.267692-47.497846 47.497846-47.497847h282.387692a47.497846 47.497846 0 0 1 0 94.995693H692.617846a47.497846 47.497846 0 0 1-47.497846-47.497846z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+            <path
+              d="M786.274462 795.411692V512.945231a47.497846 47.497846 0 0 1 95.074461 0v282.466461a47.497846 47.497846 0 0 1-95.074461 0zM80.344615 501.76c-107.126154-114.609231-107.126154-300.662154 0-415.350154 107.204923-114.688 280.891077-114.688 388.096 0L581.238154 207.163077a51.593846 51.593846 0 0 1 0 69.474461 43.795692 43.795692 0 0 1-64.905846 0L403.534769 155.963077a174.237538 174.237538 0 0 0-258.284307 0c-71.286154 76.406154-71.286154 200.073846 0 276.48L551.384615 867.170462l43.638154-46.710154a43.795692 43.795692 0 0 1 64.827077 0 51.593846 51.593846 0 0 1 0 69.474461l-43.559384 46.710154a87.512615 87.512615 0 0 1-129.732924 0L80.344615 501.76z"
+              fill="''' +
+            getColor(1, color, colors, '#333333') +
+            '''"
+            />
+            <path
+              d="M634.328615 86.409846c107.126154-114.688 280.891077-114.688 388.096 0 107.126154 114.688 107.126154 300.740923 0 415.428923l-12.760615 13.627077a43.795692 43.795692 0 0 1-64.905846 0 51.593846 51.593846 0 0 1 0-69.474461l12.760615-13.627077c71.286154-76.406154 71.286154-200.073846 0-276.48a174.237538 174.237538 0 0 0-258.363077 0L583.916308 279.394462a43.795692 43.795692 0 0 1-64.905846 0 51.593846 51.593846 0 0 1 0-69.474462l115.396923-123.510154z"
+              fill="''' +
+            getColor(2, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_drop_down_pc:
+        svgXml = '''
+          <svg viewBox="0 0 1792 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M1619.5072 1.792c39.168 0 70.912 7.424 95.232 22.272a108.032 108.032 0 0 1 48.64 58.88 141.056 141.056 0 0 1 0 81.92 220.16 220.16 0 0 1-52.736 90.112c-109.312 121.6-214.784 240.64-315.904 356.608-101.376 116.224-199.424 225.024-293.888 326.144A279.04 279.04 0 0 1 904.2432 1024c-36.352 0.768-71.68-4.864-105.216-16.896a205.568 205.568 0 0 1-85.248-56.832c-52.736-58.112-107.52-117.76-163.84-178.432l-174.592-182.272a22671.36 22671.36 0 0 0-168.96-179.2c-56.32-58.88-108.544-115.968-157.184-171.52A187.136 187.136 0 0 1 4.6592 158.72 131.072 131.072 0 0 1 6.7072 82.688 111.104 111.104 0 0 1 53.2992 26.112 161.28 161.28 0 0 1 142.3872 3.84L337.9712 2.56C421.1712 2.048 512.0512 1.792 610.6112 1.792h1008.896z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_switch_pc:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M136.630857 361.325714c11.849143 29.988571 40.96 49.737143 73.142857 49.590857h722.505143a79.506286 79.506286 0 0 0 0-159.085714H392.338286l113.225143-113.152A79.506286 79.506286 0 1 0 392.996571 26.697143L151.259429 268.434286a78.262857 78.262857 0 0 0-14.628572 92.891428z m864.987429 228.937143a79.506286 79.506286 0 0 0-73.728-49.590857H206.628571a79.506286 79.506286 0 0 0 0 159.012571h539.940572l-113.225143 113.225143a79.506286 79.506286 0 0 0 112.64 111.908572l242.322286-241.664c23.990857-24.868571 29.330286-62.317714 13.312-92.891429z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_collection_2_pc:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M771.925333 1024c-16.298667 0-30.293333-4.650667-44.288-11.648l-214.485333-118.698667-214.442667 118.698667c-30.293333 16.298667-67.626667 13.994667-97.92-4.650667-30.293333-20.906667-44.288-58.154667-39.637333-95.402666l41.941333-251.349334v-2.346666L28.288 481.749333A94.762667 94.762667 0 0 1 4.949333 384c11.648-34.901333 39.68-58.197333 74.624-62.848L322.005333 281.6l107.221334-228.053333C445.568 20.906667 478.208 0 513.152 0c37.290667 0 67.626667 20.906667 83.925333 53.546667L704.341333 281.6l240.085334 37.248c34.986667 4.650667 62.976 30.250667 74.624 62.848 11.648 34.901333 2.304 72.106667-23.338667 97.706667l-174.848 176.896v2.304l41.984 251.349333c6.997333 37.248-9.344 72.149333-39.637333 95.445333a81.578667 81.578667 0 0 1-51.285334 18.602667z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_a_fill_1:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M379.830857 0C354.011429 0 332.507429 20.699429 329.508571 48.128L329.142857 54.491429v914.944c0 48.274286 53.613714 71.826286 85.065143 40.009142l3.949714-4.461714L682.422857 675.547429a57.490286 57.490286 0 0 0-2.852571-74.605715 48.128 48.128 0 0 0-69.412572-1.462857l-4.388571 4.827429-175.396572 218.624V54.491429c0-27.648-19.236571-50.907429-44.690285-54.125715L379.830857 0z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_a_fill_2:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M379.830857 1024c-25.746286 0-47.323429-20.699429-50.322286-48.128L329.142857 969.508571V54.564571C329.142857 6.290286 382.756571-17.261714 414.208 14.628571l3.949714 4.461715L682.422857 348.452571a57.490286 57.490286 0 0 1-2.852571 74.605715 48.128 48.128 0 0 1-69.412572 1.462857l-4.388571-4.827429-175.396572-218.624v768.438857c0 27.648-19.236571 50.907429-44.690285 54.125715L379.830857 1024z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_plus_1:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M0 438.857143h1024v146.285714H0z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+            <path
+              d="M585.142857 0v1024H438.857143V0z"
+              fill="''' +
+            getColor(1, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_reduce_1:
+        svgXml = '''
+          <svg viewBox="0 0 7168 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M0 0h7168v1024H0z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_refresh:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M697.051429 984.795429l-130.925715-134.290286c170.788571-22.381714 307.419429-162.230857 307.419429-330.093714 0-162.304-125.220571-302.153143-290.377143-330.166858L463.579429 72.777143h51.2C776.777143 72.777143 987.428571 274.212571 987.428571 520.411429c0 167.862857-102.473143 318.902857-244.809142 391.68V1024l-45.568-39.204571z m-125.293715-22.381715c-17.042286 0-39.862857 5.632-62.610285 5.632-261.851429 0-472.576-201.435429-472.576-447.634285C36.571429 352.548571 139.044571 201.508571 281.380571 128.731429V0l187.977143 184.685714c-176.566857 16.822857-313.197714 162.230857-313.197714 335.725715 0 167.862857 130.925714 307.712 301.714286 330.093714l113.883428 111.908571z"
+              fill="''' +
+            getColor(0, color, colors, '#333333') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_shop_off:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M817.268364 69.818182H250.018909a104.261818 104.261818 0 0 0-97.675636 66.699636L58.949818 375.412364a182.248727 182.248727 0 0 0 17.035637 165.399272c31.557818 48.500364 82.385455 77.777455 139.636363 80.360728a185.483636 185.483636 0 0 0 156.090182-72.331637 185.669818 185.669818 0 0 0 147.665455 72.564364 186.577455 186.577455 0 0 0 149.504-75.333818 186.600727 186.600727 0 0 0 149.504 75.333818 184.459636 184.459636 0 0 0 113.873454-38.842182c57.344-44.381091 81.361455-121.995636 59.810909-193.163636L917.643636 144.267636A104.261818 104.261818 0 0 0 817.268364 69.818182m0 83.781818a20.48 20.48 0 0 1 20.200727 14.987636l74.379636 245.108364c11.589818 38.120727-0.861091 79.36-30.813091 102.562909a100.165818 100.165818 0 0 1-62.650181 21.341091 103.005091 103.005091 0 0 1-82.269091-41.541818l-67.234909-90.368-67.23491 90.368a103.051636 103.051636 0 0 1-82.26909 41.541818 101.352727 101.352727 0 0 1-81.175273-39.749818l-66.490182-86.737455-66.490182 86.737455A101.376 101.376 0 0 1 224.023273 537.6c-1.210182 0-2.443636 0-4.608-0.116364-30.347636-1.373091-56.32-16.430545-73.216-42.379636a98.257455 98.257455 0 0 1-9.216-89.181091L230.353455 167.051636a20.503273 20.503273 0 0 1 19.665454-13.451636h567.249455"
+              fill="''' +
+            getColor(0, color, colors, '#303135') +
+            '''"
+            />
+            <path
+              d="M256 256m41.890909 0l451.490909 0q41.890909 0 41.890909 41.890909l0 0q0 41.890909-41.890909 41.890909l-451.490909 0q-41.890909 0-41.890909-41.890909l0 0q0-41.890909 41.890909-41.890909Z"
+              fill="''' +
+            getColor(1, color, colors, '#85889C') +
+            '''"
+            />
+            <path
+              d="M816.570182 960.698182H229.864727a128.861091 128.861091 0 0 1-128.721454-128.698182v-161.396364c0-17.221818 13.986909-31.208727 31.208727-31.208727 17.175273 0 31.162182 13.963636 31.162182 31.185455v161.419636a66.397091 66.397091 0 0 0 66.350545 66.327273h586.705455a66.397091 66.397091 0 0 0 66.327273-66.327273v-161.396364a31.185455 31.185455 0 1 1 62.347636 0v161.396364c0 70.958545-57.716364 128.698182-128.674909 128.698182"
+              fill="''' +
+            getColor(2, color, colors, '#303135') +
+            '''"
+            />
+            <path
+              d="M132.352 649.867636a20.712727 20.712727 0 0 0-20.712727 20.736V832a118.341818 118.341818 0 0 0 118.225454 118.225455h586.705455a118.318545 118.318545 0 0 0 118.202182-118.225455V670.603636a20.712727 20.712727 0 1 0-41.425455 0V832a76.869818 76.869818 0 0 1-76.8 76.823273H229.864727c-42.356364 0-76.8-34.443636-76.8-76.8V670.580364a20.712727 20.712727 0 0 0-20.712727-20.712728M816.570182 971.170909H229.864727a139.357091 139.357091 0 0 1-139.170909-139.170909V670.580364c0-22.993455 18.711273-41.658182 41.658182-41.658182 22.993455 0 41.658182 18.664727 41.658182 41.658182V832a55.947636 55.947636 0 0 0 55.854545 55.877818h586.705455c30.836364 0 55.854545-25.088 55.854545-55.854545V670.580364c0-22.993455 18.711273-41.658182 41.658182-41.658182 22.993455 0 41.658182 18.664727 41.658182 41.658182V832A139.333818 139.333818 0 0 1 816.570182 971.170909"
+              fill="''' +
+            getColor(3, color, colors, '#303135') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_a_turemoney:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M0.037236 0m93.090909 0l837.818182 0q93.090909 0 93.090909 93.090909l0 837.818182q0 93.090909-93.090909 93.090909l-837.818182 0q-93.090909 0-93.090909-93.090909l0-837.818182q0-93.090909 93.090909-93.090909Z"
+              fill="''' +
+            getColor(0, color, colors, '#F0F0F0') +
+            '''"
+            />
+            <path
+              d="M132.389236 281.553455h197.306182c12.241455 0 22.970182 8.122182 26.321455 19.874909l111.941818 392.913454H256.549236c-13.079273 0-24.622545-8.610909-28.392727-21.131636L117.099055 302.103273A15.965091 15.965091 0 0 1 132.389236 281.553455"
+              fill="''' +
+            getColor(1, color, colors, '#9D0B0F') +
+            '''"
+            />
+            <path
+              d="M132.365964 281.553455h197.352727c12.218182 0 22.946909 8.098909 26.298182 19.851636l26.368 92.509091L283.731782 673.326545a29.649455 29.649455 0 0 1-56.343273-1.396363L117.052509 302.08A15.965091 15.965091 0 0 1 132.389236 281.553455"
+              fill="''' +
+            getColor(2, color, colors, '#EC1D24') +
+            '''"
+            />
+            <path
+              d="M392.438691 393.309091h198.213818c12.427636 0 23.296 8.378182 26.461091 20.386909l7.912727 30.184727-97.233454 280.901818a29.649455 29.649455 0 0 1-56.366546-1.070545l-94.254545-309.806545a15.965091 15.965091 0 0 1 15.266909-20.619637"
+              fill="''' +
+            getColor(3, color, colors, '#FFCD02') +
+            '''"
+            />
+            <path
+              d="M891.429236 327.168H683.580509c-11.636364 0-21.992727 7.354182-25.832727 18.315636-83.735273 239.150545-127.930182 364.450909-132.561455 375.947637-4.747636 11.776-12.846545 19.362909-24.273454 22.714182h245.364363c12.567273 0 23.808-7.936 27.973819-19.781819L906.486691 348.439273a15.965091 15.965091 0 0 0-15.057455-21.271273"
+              fill="''' +
+            getColor(4, color, colors, '#F58320') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_steam_complete_1:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M611.290531 391.586909a48.081455 48.081455 0 1 1 96.162909 0 48.081455 48.081455 0 0 1-96.162909 0z m127.394909-79.336727a112.174545 112.174545 0 0 0-190.347636 63.301818L445.867985 530.874182a101.352727 101.352727 0 0 0-40.02909 10.519273L326.78144 479.604364a42.077091 42.077091 0 0 0-51.781818 66.280727l78.056727 61.044364a101.166545 101.166545 0 1 0 197.655273 7.307636l124.695273-111.639273a112.174545 112.174545 0 0 0 63.301818-190.347636h-0.023273zM451.034531 699.392a67.467636 67.467636 0 0 1-67.444364-67.467636l0.046546-1.047273 33.512727 26.181818a42.053818 42.053818 0 0 0 51.781818-66.280727l-31.790545-24.878546a67.467636 67.467636 0 1 1 13.917091 133.492364z m208.314182-227.700364a80.128 80.128 0 1 1 0-160.232727 80.128 80.128 0 0 1 0 160.232727z"
+              fill="''' +
+            getColor(0, color, colors, '#85889C') +
+            '''"
+            />
+            <path
+              d="M527.555258 23.272727c263.493818 0 477.090909 213.597091 477.090909 477.090909S791.049076 977.454545 527.555258 977.454545s-477.090909-213.597091-477.090909-477.090909S264.06144 23.272727 527.555258 23.272727z m0 83.781818c-217.227636 0-393.309091 176.081455-393.309091 393.309091s176.081455 393.309091 393.309091 393.309091c217.204364 0 393.309091-176.081455 393.309091-393.309091S744.759622 107.054545 527.555258 107.054545z"
+              fill="''' +
+            getColor(1, color, colors, '#121735') +
+            '''"
+            />
+            <path
+              d="M768.032349 744.727273m-232.727273 0a232.727273 232.727273 0 1 0 465.454546 0 232.727273 232.727273 0 1 0-465.454546 0Z"
+              fill="''' +
+            getColor(2, color, colors, '#FFFFFF') +
+            '''"
+            />
+            <path
+              d="M768.032349 744.727273m-186.181818 0a186.181818 186.181818 0 1 0 372.363636 0 186.181818 186.181818 0 1 0-372.363636 0Z"
+              fill="''' +
+            getColor(3, color, colors, '#F43040') +
+            '''"
+            />
+            <path
+              d="M855.514531 657.221818a19.037091 19.037091 0 0 0-26.926546 0l-60.532363 60.555637-60.555637-60.532364-1.047272-0.977455a19.037091 19.037091 0 0 0-25.856 27.880728L741.152349 744.727273 680.596713 805.236364l-0.977455 1.024A19.037091 19.037091 0 0 0 707.523258 832.162909l60.555637-60.555636 60.532363 60.555636 1.047273 0.977455A19.013818 19.013818 0 0 0 855.537804 805.236364l-60.555637-60.555637 60.555637-60.555636 0.954181-1.047273a19.037091 19.037091 0 0 0-0.954181-25.856z"
+              fill="''' +
+            getColor(4, color, colors, '#FFFFFF') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_facebook_2:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M512 0c282.774588 0 512 229.225412 512 512s-229.225412 512-512 512S0 794.774588 0 512 229.225412 0 512 0z m0 30.117647C245.850353 30.117647 30.117647 245.850353 30.117647 512s215.732706 481.882353 481.882353 481.882353 481.882353-215.732706 481.882353-481.882353S778.149647 30.117647 512 30.117647z"
+              fill="''' +
+            getColor(0, color, colors, '#B7B7B7') +
+            '''"
+            />
+            <path
+              d="M642.861176 244.856471v85.985882h-51.139764c-18.672941 0-31.292235 3.915294-37.797647 11.715765-6.505412 7.830588-9.758118 19.546353-9.758118 35.207529v61.560471h95.472941l-12.739764 96.466823h-82.733177V783.058824h-99.689412v-247.265883H361.411765v-96.466823h83.06447V368.338824c0-40.387765 11.294118-71.740235 33.912471-93.997177C500.976941 252.054588 531.064471 240.941176 568.621176 240.941176c31.924706 0 56.651294 1.295059 74.24 3.915295z"
+              fill="''' +
+            getColor(1, color, colors, '#B7B7B7') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_line_1:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M512 0c282.774588 0 512 229.225412 512 512s-229.225412 512-512 512S0 794.774588 0 512 229.225412 0 512 0z m0 30.117647C245.850353 30.117647 30.117647 245.850353 30.117647 512s215.732706 481.882353 481.882353 481.882353 481.882353-215.732706 481.882353-481.882353S778.149647 30.117647 512 30.117647z"
+              fill="''' +
+            getColor(0, color, colors, '#B7B7B7') +
+            '''"
+            />
+            <path
+              d="M696.380235 474.503529a15.811765 15.811765 0 0 1 0 31.62353H652.348235v28.220235h43.971765a15.811765 15.811765 0 1 1 0 31.563294h-59.813647a15.811765 15.811765 0 0 1-15.721412-15.781647V430.501647c0-8.643765 7.077647-15.781647 15.811765-15.781647h59.813647a15.781647 15.781647 0 1 1-0.060235 31.593412H652.348235v28.190117h43.971765z m-96.677647 75.625412a15.781647 15.781647 0 0 1-15.811764 15.721412 15.480471 15.480471 0 0 1-12.8-6.264471L509.891765 476.400941v73.728a15.811765 15.811765 0 0 1-31.533177 0V430.501647c0-8.643765 6.987294-15.691294 15.661177-15.751529 4.879059 0 9.396706 2.620235 12.40847 6.384941l61.741177 83.486117v-74.089411c0-8.673882 7.047529-15.811765 15.781647-15.811765 8.643765 0 15.781647 7.137882 15.781647 15.781647v119.627294z m-143.962353 0a15.841882 15.841882 0 0 1-15.781647 15.781647 15.811765 15.811765 0 0 1-15.721412-15.781647V430.501647c0-8.643765 7.047529-15.781647 15.781648-15.781647 8.673882 0 15.751529 7.137882 15.751529 15.781647v119.627294z m-61.801411 15.781647H334.095059a15.902118 15.902118 0 0 1-15.781647-15.781647V430.501647c0-8.643765 7.137882-15.781647 15.781647-15.781647 8.734118 0 15.811765 7.137882 15.811765 15.781647v103.845647H393.938824a15.811765 15.811765 0 0 1 0 31.563294z m418.635294-80.112941c0-134.625882-135.017412-244.254118-300.875294-244.254118C345.840941 241.543529 210.823529 351.171765 210.823529 485.797647c0 120.651294 107.068235 221.726118 251.602824 240.941177 9.818353 2.048 23.160471 6.445176 26.533647 14.757647 3.011765 7.559529 1.987765 19.215059 0.963765 27.105882l-4.126118 25.569882c-1.114353 7.529412-6.023529 29.726118 26.322824 16.173177 32.346353-13.522824 173.387294-102.249412 236.574117-174.893177 43.218824-47.344941 63.879529-95.864471 63.87953-149.62447z"
+              fill="''' +
+            getColor(1, color, colors, '#B7B7B7') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_mail:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M512 0c282.774588 0 512 229.225412 512 512s-229.225412 512-512 512S0 794.774588 0 512 229.225412 0 512 0z m0 30.117647C245.850353 30.117647 30.117647 245.850353 30.117647 512s215.732706 481.882353 481.882353 481.882353 481.882353-215.732706 481.882353-481.882353S778.149647 30.117647 512 30.117647z"
+              fill="''' +
+            getColor(0, color, colors, '#B7B7B7') +
+            '''"
+            />
+            <path
+              d="M782.576941 670.358588c0 11.866353-3.343059 22.889412-8.734117 32.587294l-170.977883-191.337411 169.140706-147.998118c6.595765 10.450824 10.541176 22.708706 10.541177 35.960471v270.787764zM511.759059 546.334118L747.128471 340.389647A66.800941 66.800941 0 0 0 714.872471 331.896471H308.645647c-11.745882 0-22.618353 3.252706-32.225882 8.523294L511.728941 546.334118z m65.596235-12.438589L522.902588 581.571765a16.896 16.896 0 0 1-22.287059 0l-54.512941-47.676236-173.17647 193.746824a66.861176 66.861176 0 0 0 35.719529 10.420706h406.226824c13.131294 0 25.298824-3.915294 35.689411-10.420706l-173.17647-193.746824zM251.482353 363.610353C244.916706 374.061176 240.941176 386.319059 240.941176 399.570824v270.787764c0 11.866353 3.312941 22.889412 8.704 32.587294l170.977883-191.367529L251.482353 363.610353z"
+              fill="''' +
+            getColor(1, color, colors, '#B7B7B7') +
+            '''"
+            />
+          </svg>
+        ''';
+        break;
       case IconNames.icon_guanbi:
         svgXml = '''
           <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
@@ -696,7 +2619,7 @@ class IconFont extends StatelessWidget {
               fill-opacity=".5"
             />
             <path
-              d="M555.1616 590.848c-2.9184 32.1536-23.3472 47.1552-43.52 47.1552-14.9504 0 0 0 0 0-19.0976-3.584-33.9968-11.776-40.4992-44.2368l-26.368-303.616c0-30.5152 37.12-57.5488 68.608-57.5488 31.488 0 65.3824 28.2624 65.3824 58.7264l-23.552 299.52z m-43.3664 86.8864a57.0368 57.0368 0 1 0 0 114.0736 57.0368 57.0368 0 0 0 0-114.0736z"
+              d="M572.928 744.8064a56.064 56.064 0 1 1-112.128 0V488.448a56.0128 56.0128 0 1 1 112.128 0v256.3584zM572.928 328.0896a56.0128 56.0128 0 1 1-112.128 0v-16.0256a56.0128 56.0128 0 1 1 112.128 0v16.0256z"
               fill="''' +
             getColor(1, color, colors, '#FF6B10') +
             '''"
@@ -708,13 +2631,13 @@ class IconFont extends StatelessWidget {
         svgXml = '''
           <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
             <path
-              d="M526.29504 523.30496m-491.52 0a491.52 491.52 0 1 0 983.04 0 491.52 491.52 0 1 0-983.04 0Z"
+              d="M512 512m-472.615385 0a472.615385 472.615385 0 1 0 945.23077 0 472.615385 472.615385 0 1 0-945.23077 0Z"
               fill="''' +
             getColor(0, color, colors, '#FF6B10') +
             '''"
             />
             <path
-              d="M567.74656 599.04c-2.82624 30.80192-22.40512 45.21984-41.7792 45.21984-14.336 0 0 0 0 0-18.35008-3.44064-32.64512-11.30496-38.912-42.47552L461.78304 310.31296c0-29.2864 35.6352-55.21408 65.82272-55.21408 30.22848 0 62.79168 27.11552 62.79168 56.36096l-22.65088 287.5392z m-41.65632 83.3536a54.76352 54.76352 0 1 0 0 109.48608 54.76352 54.76352 0 0 0 0-109.48608z"
+              d="M568.280615 726.921846a51.712 51.712 0 1 1-103.542153 0v-236.701538a51.712 51.712 0 1 1 103.542153 0v236.701538zM568.280615 342.252308a51.712 51.712 0 1 1-103.542153 0v-14.808616a51.712 51.712 0 1 1 103.542153 0v14.808616z"
               fill="''' +
             getColor(1, color, colors, '#FFFFFF') +
             '''"
@@ -1028,60 +2951,6 @@ class IconFont extends StatelessWidget {
           </svg>
         ''';
         break;
-      case IconNames.icon_pengyouquan:
-        svgXml = '''
-          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
-            <path
-              d="M512 512m-512 0a512 512 0 1 0 1024 0 512 512 0 1 0-1024 0Z"
-              fill="''' +
-            getColor(0, color, colors, '#83CC60') +
-            '''"
-            />
-            <path
-              d="M620.27581 443.184762V267.776s-85.869714-46.006857-186.09981-10.532571l186.09981 185.941333z m16.249904 103.192381V275.017143s101.510095 45.982476 130.121143 157.696L636.525714 546.377143z m-54.613333 78.872381l187.392-176.152381s33.158095 53.881905-16.286476 176.152381H581.924571z m-95.670857 22.332952h253.074286s-30.549333 82.773333-139.897905 116.955429l-113.176381-116.955429z m-82.614857-55.881143v164.912762s65.731048 42.069333 178.297904 13.81181L403.626667 591.701333z m-146.407619 8.533334l128.182857-114.992762v261.485714S307.95581 719.85981 257.219048 600.234667z m-3.254858-18.407619s-29.330286-94.573714 11.702858-176.725334h176.310857L253.96419 581.839238z m22.77181-195.169524s37.095619-84.053333 137.935238-123.501714l120.356572 123.513904H276.72381z"
-              fill="''' +
-            getColor(1, color, colors, '#FFFFFF') +
-            '''"
-            />
-          </svg>
-        ''';
-        break;
-      case IconNames.icon_qqkongjian:
-        svgXml = '''
-          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
-            <path
-              d="M512.034133 512m-512 0a512 512 0 1 0 1024 0 512 512 0 1 0-1024 0Z"
-              fill="''' +
-            getColor(0, color, colors, '#F6D06D') +
-            '''"
-            />
-            <path
-              d="M792.28099 458.276571c-5.193143-13.872762-193.657905-26.270476-193.657904-26.270476S528.917943 268.190476 512.034133 268.190476c-16.847238 0-86.613333 163.815619-86.613333 163.815619S237.7728 444.342857 231.799467 458.276571c-6.009905 13.945905 140.129524 127.536762 140.129523 127.536762S328.750324 758.28419 338.844038 765.842286C348.937752 773.400381 512.034133 680.838095 512.034133 680.838095s161.840762 95.780571 173.226667 85.016381c8.289524-7.92381-14.09219-104.838095-26.209524-153.86819-0.390095-1.584762-63.305143 6.546286-133.046857 6.985143-61.927619 0.390095-131.023238-3.535238-131.023238-3.535239l161.267809-112.067047s-50.115048-8.557714-88.198095-11.76381c-54.393905-4.571429-102.058667-4.486095-96.121905-5.875809 9.435429-2.243048 75.52-8.045714 140.117334-5.900191 58.965333 1.950476 117.296762 11.751619 117.296762 11.751619l-161.28 107.349334s35.230476 5.083429 64.463238 6.119619c55.686095 1.999238 123.648 0.560762 123.526095 0-2.072381-8.20419-3.900952-19.224381-3.900952-19.224381s145.310476-113.664 140.129523-127.536762z"
-              fill="''' +
-            getColor(1, color, colors, '#FFFFFF') +
-            '''"
-            />
-          </svg>
-        ''';
-        break;
-      case IconNames.icon_qqhaoyou:
-        svgXml = '''
-          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
-            <path
-              d="M512.013166 512m-512 0a512 512 0 1 0 1024 0 512 512 0 1 0-1024 0Z"
-              fill="''' +
-            getColor(0, color, colors, '#73C1E5') +
-            '''"
-            />
-            <path
-              d="M743.827261 597.955048c-10.752-62.366476-55.79581-103.228952-55.79581-103.228953 6.424381-56.612571-17.16419-66.669714-17.16419-66.669714C665.905737 252.879238 515.365547 255.926857 512.183832 256.01219c-3.169524-0.085333-153.746286-3.132952-158.683428 172.044191 0 0-23.588571 10.057143-17.176381 66.681905 0 0-45.04381 40.850286-55.771429 103.216762 0 0-5.729524 105.386667 51.504762 12.909714 0 0 12.873143 35.132952 36.461714 66.669714 0 0-42.203429 14.34819-38.595047 51.614476 0 0-1.462857 41.569524 90.087619 38.704762 0 0 64.365714-4.998095 83.687619-32.256h17.017905c19.309714 27.245714 83.663238 32.256 83.663238 32.256 91.538286 2.864762 90.09981-38.704762 90.099809-38.704762 3.57181-37.266286-38.595048-51.614476-38.595047-51.614476 23.588571-31.536762 36.461714-66.681905 36.461714-66.681905 57.173333 92.489143 51.480381-12.897524 51.480381-12.897523z"
-              fill="''' +
-            getColor(1, color, colors, '#FFFFFF') +
-            '''"
-            />
-          </svg>
-        ''';
-        break;
       case IconNames.icon_gengduo:
         svgXml = '''
           <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
@@ -1107,42 +2976,6 @@ class IconFont extends StatelessWidget {
               d="M707.047619 512m-48.761905 0a48.761905 48.761905 0 1 0 97.52381 0 48.761905 48.761905 0 1 0-97.52381 0Z"
               fill="''' +
             getColor(3, color, colors, '#FFFFFF') +
-            '''"
-            />
-          </svg>
-        ''';
-        break;
-      case IconNames.icon_weixin:
-        svgXml = '''
-          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
-            <path
-              d="M512 512m-512 0a512 512 0 1 0 1024 0 512 512 0 1 0-1024 0Z"
-              fill="''' +
-            getColor(0, color, colors, '#68C66D') +
-            '''"
-            />
-            <path
-              d="M611.230476 417.133714c6.448762 0 12.8 0.475429 19.114667 1.158096C613.168762 339.175619 527.676952 280.380952 430.08 280.380952 320.987429 280.380952 231.619048 353.974857 231.619048 447.414857c0 53.930667 29.744762 98.218667 79.420952 132.571429l-19.846095 59.087238 69.363809-34.425905c24.856381 4.85181 44.763429 9.862095 69.534476 9.862095 6.229333 0 12.397714-0.304762 18.529524-0.792381a144.64 144.64 0 0 1-6.131809-41.142857c0-85.796571 74.459429-155.428571 168.728381-155.428571z m-106.703238-53.248c14.945524 0 24.832 9.74019 24.832 24.515048 0 14.726095-9.886476 24.576-24.832 24.576-14.884571 0-29.805714-9.849905-29.805714-24.576 0-14.774857 14.921143-24.515048 29.805714-24.515048z m-138.898286 49.091048c-14.896762 0-29.903238-9.849905-29.903238-24.576 0-14.774857 15.006476-24.515048 29.903238-24.515048 14.872381 0 24.771048 9.74019 24.771048 24.515048 0 14.726095-9.910857 24.576-24.771048 24.576zM792.380952 570.209524c0-78.518857-79.408762-142.518857-168.594285-142.518857-94.427429 0-168.789333 64-168.789334 142.518857 0 78.640762 74.361905 142.506667 168.801524 142.506666 19.748571 0 39.69219-4.900571 59.538286-9.825523l54.442667 29.500952-14.921143-49.078857C762.697143 653.726476 792.380952 614.509714 792.380952 570.209524zM569.051429 545.645714c-9.874286 0-19.833905-9.728-19.833905-19.651047 0-9.788952 9.97181-19.626667 19.846095-19.626667 15.006476 0 24.832 9.837714 24.832 19.626667 0 9.923048-9.825524 19.651048-24.832 19.651047z m109.177904 0c-9.801143 0-19.712-9.728-19.712-19.651047 0-9.788952 9.910857-19.626667 19.712-19.626667 14.872381 0 24.832 9.837714 24.832 19.626667 0 9.923048-9.947429 19.651048-24.832 19.651047z"
-              fill="''' +
-            getColor(1, color, colors, '#FFFFFF') +
-            '''"
-            />
-          </svg>
-        ''';
-        break;
-      case IconNames.icon_weibo:
-        svgXml = '''
-          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
-            <path
-              d="M512 512m-512 0a512 512 0 1 0 1024 0 512 512 0 1 0-1024 0Z"
-              fill="''' +
-            getColor(0, color, colors, '#FB8270') +
-            '''"
-            />
-            <path
-              d="M675.900952 533.967238c8.69181 6.753524 14.811429 14.884571 18.346667 24.380952 3.535238 9.496381 4.998095 19.382857 4.352 29.696a106.666667 106.666667 0 0 1-6.765714 30.890667 116.553143 116.553143 0 0 1-14.957715 28.001524 184.734476 184.734476 0 0 1-37.180952 38.631619 242.212571 242.212571 0 0 1-42.971428 26.550857 259.986286 259.986286 0 0 1-44.653715 16.652191 369.529905 369.529905 0 0 1-77.726476 12.55619c-10.459429 0.487619-18.590476 0.731429-24.380952 0.731429-5.790476 0-13.531429-0.414476-23.174096-1.219048a273.92 273.92 0 0 1-32.109714-4.827429 311.966476 311.966476 0 0 1-36.937143-10.142476 207.494095 207.494095 0 0 1-37.656381-17.127619A195.620571 195.620571 0 0 1 285.098667 682.666667c-11.117714-10.300952-20.528762-22.698667-28.257524-37.180953a93.257143 93.257143 0 0 1-10.374095-29.927619c-1.767619-10.617905-2.657524-24.137143-2.657524-40.557714 0-7.070476 1.206857-15.11619 3.620571-24.137143 2.413714-9.020952 6.680381-18.992762 12.8-29.927619 6.107429-10.947048 14.482286-22.857143 25.100191-35.730286 10.617905-12.873143 24.137143-27.038476 40.557714-42.483809a412.062476 412.062476 0 0 1 49.968762-40.313905 218.404571 218.404571 0 0 1 55.271619-27.282286c9.020952-3.218286 18.992762-4.985905 29.939809-5.302857 10.934857-0.329143 19.95581 1.450667 27.038477 5.302857 3.218286 3.535238 6.265905 7.168 9.167238 10.861715 2.901333 3.705905 4.827429 8.289524 5.790476 13.775238 0.975238 4.498286 1.048381 8.838095 0.243809 13.019428-0.804571 4.193524-1.694476 8.374857-2.657523 12.556191-0.963048 4.181333-1.767619 8.20419-2.413715 12.068571-0.646095 3.864381-0.316952 7.399619 0.975238 10.617905 5.461333 0.646095 10.776381 0.402286 15.920762-0.719238a114.846476 114.846476 0 0 0 14.969905-4.33981c4.827429-1.77981 9.74019-3.632762 14.726095-5.558857 4.998095-1.926095 10.215619-3.376762 15.689143-4.339809a128.24381 128.24381 0 0 1 25.831619-2.182096c8.533333 0.170667 16.249905 1.377524 23.161905 3.632762 6.936381 2.243048 12.641524 5.705143 17.152 10.374096 4.510476 4.668952 7.241143 10.703238 8.204191 18.102857 0.646095 4.510476 0.329143 8.69181-0.963048 12.55619-1.29219 3.864381-2.657524 7.484952-4.108191 10.861714a60.233143 60.233143 0 0 0-3.376761 10.386286 20.358095 20.358095 0 0 0 0.731428 11.093334c0.963048 2.255238 3.291429 4.352 6.997333 6.278095 3.693714 1.938286 7.960381 3.864381 12.8 5.790476 4.815238 1.938286 9.886476 4.022857 15.201524 6.278095 5.302857 2.255238 9.898667 4.827429 13.750857 7.728762z m-121.660952 150.150095c8.374857-5.156571 16.822857-12.239238 25.35619-21.248a117.23581 117.23581 0 0 0 20.760381-30.171428c5.302857-11.093333 8.289524-23.015619 8.923429-35.718095 0.646095-12.726857-2.57219-25.514667-9.654857-38.4a99.657143 99.657143 0 0 0-22.454857-27.026286 108.153905 108.153905 0 0 0-29.68381-17.627429 162.328381 162.328381 0 0 0-34.998857-9.411047 245.711238 245.711238 0 0 0-37.912381-2.889143c-24.771048 0-46.738286 2.56-65.889524 7.716571-19.151238 5.156571-35.718095 11.910095-49.737143 20.272762-13.994667 8.374857-25.344 17.871238-34.035809 28.489143-8.679619 10.617905-14.799238 21.406476-18.334476 32.353524a68.937143 68.937143 0 0 0-3.145143 31.622095c1.450667 10.459429 4.754286 20.358095 9.898667 29.68381a96.304762 96.304762 0 0 0 20.028952 25.11238 105.094095 105.094095 0 0 0 27.282286 17.859048 191.049143 191.049143 0 0 0 56.246857 15.213714 249.782857 249.782857 0 0 0 54.79619 0.24381c17.383619-1.938286 33.231238-5.315048 47.555048-10.142476 14.32381-4.827429 25.990095-10.142476 34.998857-15.932953z m-63.24419-152.563809c6.436571 2.57219 12.55619 5.473524 18.346666 8.691809 5.790476 3.218286 10.947048 7.558095 15.445334 13.031619 3.218286 3.864381 6.046476 8.69181 8.448 14.482286 2.425905 5.790476 4.10819 11.995429 5.071238 18.590476 0.975238 6.595048 1.219048 13.287619 0.731428 20.041143a51.321905 51.321905 0 0 1-4.583619 18.334476c-2.584381 5.802667-5.729524 11.678476-9.423238 17.627429a87.686095 87.686095 0 0 1-13.519238 16.65219 86.552381 86.552381 0 0 1-19.065905 13.775238c-7.399619 4.010667-16.420571 6.985143-27.038476 8.923429-19.309714 3.535238-37.814857 1.767619-55.515429-5.315048a83.870476 83.870476 0 0 1-41.520761-35.242666c-3.864381-12.55619-5.961143-23.649524-6.278096-33.316572-0.329143-9.654857 2.255238-20.114286 7.728762-31.378285 4.181333-8.69181 10.532571-16.822857 19.065905-24.380953a105.728 105.728 0 0 1 29.45219-18.346666 108.81219 108.81219 0 0 1 35.474286-8.204191 85.284571 85.284571 0 0 1 37.180953 6.034286z m-76.763429 118.759619c11.910095 0.975238 21.00419-1.926095 27.282286-8.679619 6.278095-6.765714 9.654857-14.32381 10.130285-22.698667 0.487619-8.362667-1.926095-15.847619-7.241142-22.442667-5.302857-6.607238-13.592381-9.264762-24.868572-7.972571-8.679619 0.975238-15.445333 4.668952-20.272762 11.105524-4.827429 6.436571-7.558095 13.287619-8.20419 20.516571a32.24381 32.24381 0 0 0 4.583619 20.041143c3.705905 6.107429 9.898667 9.496381 18.590476 10.130286zM611.693714 292.571429c23.503238 0 45.470476 3.132952 65.901715 9.411047 20.443429 6.278095 38.302476 15.36 53.589333 27.282286a128.341333 128.341333 0 0 1 35.961905 43.446857c8.69181 17.066667 13.04381 36.376381 13.043809 57.941333 0 10.605714-2.57219 18.590476-7.728762 23.893334-5.144381 5.315048-10.703238 8.045714-16.65219 8.20419-5.961143 0.170667-11.50781-2.084571-16.652191-6.753524-5.156571-4.668952-7.728762-11.824762-7.728762-21.479619 0-12.885333-3.535238-25.112381-10.617904-36.693333a108.946286 108.946286 0 0 0-28.001524-30.415238c-11.580952-8.69181-24.868571-15.530667-39.838476-20.528762a143.420952 143.420952 0 0 0-45.616762-7.472762c-9.984 0-17.383619-2.413714-22.211048-7.241143-4.827429-4.839619-7.070476-10.22781-6.753524-16.176762 0.316952-5.961143 3.291429-11.337143 8.923429-16.176762 5.632-4.827429 13.763048-7.241143 24.380952-7.241142z m0 77.251047c29.93981 0 52.626286 7.643429 68.071619 22.918095 15.457524 15.299048 23.174095 38.4 23.174096 69.290667 0 9.654857-1.609143 16.493714-4.827429 20.516572-3.218286 4.022857-6.753524 5.790476-10.617905 5.315047-3.864381-0.487619-7.399619-2.816-10.617905-6.997333-3.218286-4.193524-4.827429-9.825524-4.827428-16.908191 0-18.980571-5.485714-34.108952-16.420572-45.372952-10.934857-11.27619-25.58781-16.896-43.934476-16.896-6.107429 0-10.617905-1.706667-13.519238-5.071238-2.889143-3.388952-4.33981-7.009524-4.339809-10.861714 0-3.864381 1.52381-7.484952 4.583619-10.873905 3.047619-3.376762 7.484952-5.059048 13.287619-5.059048z"
-              fill="''' +
-            getColor(1, color, colors, '#FFFFFF') +
             '''"
             />
           </svg>
@@ -1695,42 +3528,6 @@ class IconFont extends StatelessWidget {
               d="M511.488 1024C229.0176 1024 0 794.9824 0 512.512 0 229.9904 229.0176 1.024 511.488 1.024c282.5216 0 511.488 228.9664 511.488 511.488 0 282.4704-228.9664 511.488-511.488 511.488z m176.4864-394.24l-132.5056-101.376V225.792a43.9808 43.9808 0 0 0-87.9104 0v346.112l167.0144 127.6928a43.9808 43.9808 0 0 0 53.4016-69.8368z"
               fill="''' +
             getColor(0, color, colors, '#999999') +
-            '''"
-            />
-          </svg>
-        ''';
-        break;
-      case IconNames.icon_we_chat:
-        svgXml = '''
-          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
-            <path
-              d="M0 0m93.090909 0l837.818182 0q93.090909 0 93.090909 93.090909l0 837.818182q0 93.090909-93.090909 93.090909l-837.818182 0q-93.090909 0-93.090909-93.090909l0-837.818182q0-93.090909 93.090909-93.090909Z"
-              fill="''' +
-            getColor(0, color, colors, '#0BDA66') +
-            '''"
-            />
-            <path
-              d="M635.810909 402.455273c8.005818 0 15.941818 0.581818 23.784727 1.419636C638.208 305.687273 531.712 232.727273 410.158545 232.727273 274.245818 232.727273 162.909091 324.049455 162.909091 440.017455c0 66.932364 37.050182 121.879273 98.932364 164.538181l-24.715637 73.309091 86.411637-42.728727c30.952727 6.050909 55.761455 12.241455 86.62109 12.241455 7.749818 0 15.429818-0.372364 23.063273-0.977455a178.874182 178.874182 0 0 1-7.633454-51.060364c0-106.472727 92.765091-192.884364 210.199272-192.884363z m-134.679273-66.629818c19.223273 0 31.953455 12.078545 31.953455 30.417454 0 18.245818-12.730182 30.487273-31.953455 30.487273-19.153455 0-38.330182-12.241455-38.330181-30.487273 0-18.338909 19.176727-30.417455 38.330181-30.417454z m-173.265454 60.904727c-19.153455 0-38.446545-12.241455-38.446546-30.487273 0-18.338909 19.316364-30.417455 38.446546-30.417454 19.106909 0 31.837091 12.078545 31.837091 30.417454 0 18.245818-12.730182 30.487273-31.837091 30.487273zM861.090909 593.012364c0-97.815273-99.258182-177.547636-210.734545-177.547637-118.039273 0-210.990545 79.732364-210.990546 177.570909 0 97.931636 92.951273 177.501091 210.990546 177.501091 24.692364 0 49.617455-6.120727 74.426181-12.264727l68.072728 36.770909-18.664728-61.160727C823.994182 697.041455 861.090909 648.192 861.090909 593.012364z m-279.598545-27.601455c-12.427636 0-24.971636-12.753455-24.971637-25.786182 0-12.823273 12.544-25.739636 24.971637-25.739636 18.874182 0 31.255273 12.916364 31.255272 25.739636 0 13.032727-12.381091 25.786182-31.255272 25.786182z m135.796363 0c-12.381091 0-24.901818-12.753455-24.901818-25.786182 0-12.823273 12.520727-25.739636 24.901818-25.739636 18.781091 0 31.348364 12.916364 31.348364 25.739636 0 13.032727-12.567273 25.786182-31.348364 25.786182z"
-              fill="''' +
-            getColor(1, color, colors, '#FFFFFF') +
-            '''"
-            />
-          </svg>
-        ''';
-        break;
-      case IconNames.icon_alipay:
-        svgXml = '''
-          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
-            <path
-              d="M0 0m93.090909 0l837.818182 0q93.090909 0 93.090909 93.090909l0 837.818182q0 93.090909-93.090909 93.090909l-837.818182 0q-93.090909 0-93.090909-93.090909l0-837.818182q0-93.090909 93.090909-93.090909Z"
-              fill="''' +
-            getColor(0, color, colors, '#0F8EED') +
-            '''"
-            />
-            <path
-              d="M608.256 575.208727c47.802182-85.410909 65.163636-166.609455 65.163636-166.609454h-160.814545v-59.810909h191.278545v-25.6h-191.278545V233.472h-86.900364v89.716364H251.787636v25.6h173.917091v59.810909H277.876364v25.6h299.985454c0 4.305455 0 4.305455-4.352 8.517818 0 29.905455-21.736727 72.610909-39.098182 106.821818-221.719273-85.410909-286.906182-34.210909-304.337454-25.6-147.805091 102.493091-8.727273 230.632727 13.009454 226.397091 156.532364 34.210909 256.465455-29.905455 326.050909-111.104 4.375273 4.305455 8.727273 4.305455 13.032728 4.305455 47.802182 25.6 278.248727 132.421818 278.248727 132.421818v-128.139637c-34.816 0-160.814545-42.705455-252.16-72.610909z m-113.012364 38.4c-108.706909 136.727273-239.080727 94.021818-260.817454 85.434182-52.177455-12.8-69.538909-106.728727-4.352-136.634182 108.706909-34.210909 204.334545 4.282182 273.896727 38.4-4.375273 8.517818-8.727273 12.8-8.727273 12.8z"
-              fill="''' +
-            getColor(1, color, colors, '#FFFFFF') +
             '''"
             />
           </svg>

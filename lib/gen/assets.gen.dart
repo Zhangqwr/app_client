@@ -66,6 +66,7 @@ class $AssetImagesGen {
   $AssetImagesOrderGen get order => const $AssetImagesOrderGen();
   $AssetImagesPlaceholderGen get placeholder =>
       const $AssetImagesPlaceholderGen();
+  $AssetImagesSectionGen get section => const $AssetImagesSectionGen();
 
   /// File path: asset/images/steam_setting_header.png
   AssetGenImage get steamSettingHeader =>
@@ -225,6 +226,14 @@ class $AssetImagesMyGen {
   AssetGenImage get backgroundPic =>
       const AssetGenImage('asset/images/my/background_pic.png');
 
+  /// File path: asset/images/my/customer_service_bg.png
+  AssetGenImage get customerServiceBg =>
+      const AssetGenImage('asset/images/my/customer_service_bg.png');
+
+  /// File path: asset/images/my/customerservice_icon.png
+  AssetGenImage get customerserviceIcon =>
+      const AssetGenImage('asset/images/my/customerservice_icon.png');
+
   /// File path: asset/images/my/default_avatar.png
   AssetGenImage get defaultAvatar =>
       const AssetGenImage('asset/images/my/default_avatar.png');
@@ -240,6 +249,10 @@ class $AssetImagesMyGen {
   /// File path: asset/images/my/icon_menu_help.png
   AssetGenImage get iconMenuHelp =>
       const AssetGenImage('asset/images/my/icon_menu_help.png');
+
+  /// File path: asset/images/my/icon_menu_merchan.png
+  AssetGenImage get iconMenuMerchan =>
+      const AssetGenImage('asset/images/my/icon_menu_merchan.png');
 
   /// File path: asset/images/my/icon_menu_mineWant.png
   AssetGenImage get iconMenuMineWant =>
@@ -284,6 +297,10 @@ class $AssetImagesMyGen {
   /// File path: asset/images/my/icon_menu_waitSend.png
   AssetGenImage get iconMenuWaitSend =>
       const AssetGenImage('asset/images/my/icon_menu_waitSend.png');
+
+  /// File path: asset/images/my/merchant-pic.png
+  AssetGenImage get merchantPic =>
+      const AssetGenImage('asset/images/my/merchant-pic.png');
 }
 
 class $AssetImagesOrderGen {
@@ -320,6 +337,22 @@ class $AssetImagesPlaceholderGen {
   /// File path: asset/images/placeholder/placeholder_ornaments.png
   AssetGenImage get placeholderOrnaments =>
       const AssetGenImage('asset/images/placeholder/placeholder_ornaments.png');
+}
+
+class $AssetImagesSectionGen {
+  const $AssetImagesSectionGen();
+
+  /// File path: asset/images/section/discount_pic.png
+  AssetGenImage get discountPic =>
+      const AssetGenImage('asset/images/section/discount_pic.png');
+
+  /// File path: asset/images/section/ranking_pic.png
+  AssetGenImage get rankingPic =>
+      const AssetGenImage('asset/images/section/ranking_pic.png');
+
+  /// File path: asset/images/section/recommend_pic.png
+  AssetGenImage get recommendPic =>
+      const AssetGenImage('asset/images/section/recommend_pic.png');
 }
 
 class $AssetImagesTabBarGen {

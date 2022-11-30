@@ -1,4 +1,5 @@
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/order/order_state_tips.dart';
 import 'package:cs2go_app/pages/order/order_status_action_enum.dart';
@@ -65,6 +66,15 @@ extension OrderExtension on Order {
 
   /// 是否处于计时状态，超时后导致订单失败
   bool get isTimeLimited => expireSeconds > 0;
+
+  /// 是否显示取消按钮
+  bool get isDisplayCancel => isBuyer && (orderStatus ?? 999) < 4;
+
+  /// 是否可以取消
+  bool get isCancellable =>
+      isDisplayCancel &&
+      DateTime.now().difference(createTime).inSeconds >
+          ConfigStore.instance.cancelOrderDelayByNumber;
 
   /// 订单类型的文字描述
   String getTypeDescription() {

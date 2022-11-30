@@ -10,8 +10,6 @@ import 'model/sell_order_list_filter.dart';
 
 /// 出售订单-等待发货
 class SellOrderWaitingDeliverPage extends StatefulWidget with AppbarBuilder {
-  static const String routeName = "/orders/sell/waiting_deliver";
-
   const SellOrderWaitingDeliverPage({Key? key}) : super(key: key);
 
   @override

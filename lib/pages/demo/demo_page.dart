@@ -1,5 +1,5 @@
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/route_name.dart';
+import 'package:cs2go_app/routes/routers_demo.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/async/demo.dart';
 import 'package:cs2go_app/widgets/counter.dart';
@@ -25,37 +25,39 @@ class _DemoPageState extends State<DemoPage> {
           //   Log.d('点击');
           // })
           _buildItem('国际化使用', () {
-            NavigatorUtils.pushNamed(context, RouteName.demoIntlPage);
+            NavigatorUtils.pushNamed(context, DemoRoutesName.demoIntlPage);
           }),
           _buildItem('Widget：输入框（只能跳转到搜索页面）', () {
-            NavigatorUtils.pushNamed(context, RouteName.demoSearchEnter);
+            NavigatorUtils.pushNamed(context, DemoRoutesName.demoSearchEnter);
           }),
           _buildItem('Widget：输入框（可以获取输入的内容）', () {
-            NavigatorUtils.pushNamed(context, RouteName.demoSearchKeyword);
+            NavigatorUtils.pushNamed(context, DemoRoutesName.demoSearchKeyword);
           }),
           _buildItem('全屏Dialog', () {
-            NavigatorUtils.pushNamed(context, RouteName.demoAppDialog);
+            NavigatorUtils.pushNamed(context, DemoRoutesName.demoAppDialog);
           }),
           _buildItem('自定义TabBar', () {
-            NavigatorUtils.pushNamed(context, RouteName.demoCustomTabBar);
+            NavigatorUtils.pushNamed(context, DemoRoutesName.demoCustomTabBar);
           }),
           _buildItem('带TabBar的AppBar', () {
-            NavigatorUtils.pushNamed(context, RouteName.demoTabAppBarPage);
+            NavigatorUtils.pushNamed(context, DemoRoutesName.demoTabAppBarPage);
           }),
           _buildItem('加载网络图片', () {
-            NavigatorUtils.pushNamed(context, RouteName.demoNetImagePage);
+            NavigatorUtils.pushNamed(context, DemoRoutesName.demoNetImagePage);
           }),
           _buildItem('测试页面旋转', () {
-            NavigatorUtils.pushNamed(context, RouteName.demoScreenRotate);
+            NavigatorUtils.pushNamed(context, DemoRoutesName.demoScreenRotate);
           }),
           _buildItem('自定义处理Gif图片播放过程', () {
-            NavigatorUtils.pushNamed(context, RouteName.demoShowGifPage);
+            NavigatorUtils.pushNamed(context, DemoRoutesName.demoShowGifPage);
           }),
           _buildItem('SliverAppBar样式', () {
-            NavigatorUtils.pushNamed(context, RouteName.demoSliverAppBarPage);
+            NavigatorUtils.pushNamed(
+                context, DemoRoutesName.demoSliverAppBarPage);
           }),
           _buildItem('无数据、加载、错误占位视图', () {
-            NavigatorUtils.pushNamed(context, RouteName.demoPlaceholderPage);
+            NavigatorUtils.pushNamed(
+                context, DemoRoutesName.demoPlaceholderPage);
           }),
           SliverToBoxAdapter(
             child: Counter(

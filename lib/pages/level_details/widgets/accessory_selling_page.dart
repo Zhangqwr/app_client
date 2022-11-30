@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
@@ -9,7 +10,6 @@ import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/mixins/buy_transaction_observer_mixin.dart';
 import 'package:cs2go_app/mixins/selling_price_observer_mixin.dart';
 import 'package:cs2go_app/mixins/user_observer_mixin.dart';
@@ -23,7 +23,10 @@ import 'package:cs2go_app/pages/login/model/login_data.dart';
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/pages/market/model/filter_selected_item_data.dart';
 import 'package:cs2go_app/pages/market/widgets/common_filter_mixin.dart';
+import 'package:cs2go_app/pages/market/widgets/entrance_common_filter.dart';
 import 'package:cs2go_app/pages/order/mixin/buy_mixin.dart';
+import 'package:cs2go_app/provider/global.p.dart';
+import 'package:cs2go_app/provider/guide_function_tools.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
@@ -32,7 +35,6 @@ import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_context.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
-import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -90,6 +92,16 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
   /// 固定筛选器（渐变区间等）
   SellingFixedFilterModel? filterFadePhaseModel;
 
+  /// 固定筛选器（款式）
+  SellingFixedFilterModel? filterPhaseModel;
+
+  // 展示点击第一个物品的引导
+  bool get guideClickFirstItem =>
+      guideOpenGoodsDetail || zeroBuyActivityEffective;
+
+  // 引导打开详情
+  bool guideOpenGoodsDetail = false;
+
   // 零元购活动有效
   bool get zeroBuyActivityEffective =>
       widget.zeroBuyActivity == true &&
@@ -131,6 +143,11 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
     super.initState();
     _model.marketHashName = widget.marketHashName;
     _model.activityCode = widget.activityCode;
+
+    // 获取是否需要展示引导
+    guideOpenGoodsDetail = defaultGlobalStore.guideFunctionTools
+            ?.guideShouldShow(GuideFunctionTools.keySpuListClickOpenDetail) ??
+        false;
 
     // 初始化固定筛选项信息
     _calculation = getFixedFilterData();
@@ -266,7 +283,7 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
               return Container();
             }
             SellingItemModel item = _model.list[index];
-            if (zeroBuyActivityEffective == true && index == 0) {
+            if (guideClickFirstItem == true && index == 0) {
               // 布局完成，更新到选中位置
               if (shouldShowCaseView == true) {
                 shouldShowCaseView = false;
@@ -275,7 +292,17 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                   ShowCaseWidget.of(context).startShowCase([_keyZeroBuyGuide]);
                 });
               }
-              return buildShowCaseNode(_keyZeroBuyGuide, context, item);
+              if (guideOpenGoodsDetail) {
+                defaultGlobalStore.guideFunctionTools
+                    ?.saveKey(GuideFunctionTools.keySpuListClickOpenDetail);
+                return buildShowCaseOpenDetailNode(
+                    _keyZeroBuyGuide, context, item);
+              } else if (zeroBuyActivityEffective) {
+                return buildShowCaseZeroBuyNode(
+                    _keyZeroBuyGuide, context, item);
+              } else {
+                return buildNode(context, item);
+              }
             } else {
               return buildNode(context, item);
             }
@@ -291,8 +318,49 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
     );
   }
 
+  // 单个在售物品（打开详情）
+  Widget buildShowCaseOpenDetailNode(
+      GlobalKey key, BuildContext context, SellingItemModel item) {
+    // 屏幕宽度，减去组件内置的左侧间距16
+    double guideWidgetWidth = MediaQuery.of(context).size.width;
+    return Container(
+      child: Showcase.withWidget(
+        key: key,
+        child: buildNode(context, item),
+        container: Container(
+          width: guideWidgetWidth,
+          padding: EdgeInsets.only(right: 16 + 15),
+          // height: 100,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: <Widget>[
+              Container(
+                // margin: EdgeInsets.only(left: 16),
+                width: 45,
+                height: 45,
+                child: Image(
+                  image: Assets.images.market.guideArrowZeroBuy.toImageProvider,
+                ),
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              Text(
+                S.current.clickToViewDetails,
+                // "Your sender's profile Your sender's profile Your sender's profile Your sender's profile",
+                style: TextStyle(color: Colors.white, fontSize: 20),
+              )
+            ],
+          ),
+        ),
+        height: 500,
+        width: guideWidgetWidth,
+      ),
+    );
+  }
+
   // 单个在售物品（0元购引导）
-  Widget buildShowCaseNode(
+  Widget buildShowCaseZeroBuyNode(
       GlobalKey key, BuildContext context, SellingItemModel item) {
     // 屏幕宽度，减去组件内置的左侧间距16
     double guideWidgetWidth = MediaQuery.of(context).size.width - 16;
@@ -375,7 +443,7 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
       color: AppColors.colorFFF,
       child: Column(
         children: [
-          // 排序筛选项
+          // 固定筛选项
           Container(
             height: 30,
             width: double.infinity,
@@ -387,6 +455,7 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                   scrollDirection: Axis.horizontal,
                   child: Row(
                     children: [
+                      // 排序
                       if (filterOrderByModel != null)
                         SellFixedFilterBtn(
                           keyLocation: _filterWidgetKey,
@@ -399,6 +468,7 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                             _model.setFilterParameterWithOrderBy(orderByValue);
                           },
                         ),
+                      // 磨损区间
                       if (filterExteriorModel != null)
                         SellFixedFilterBtn(
                           keyLocation: _filterWidgetKey,
@@ -419,6 +489,7 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                             }
                           },
                         ),
+                      // 渐变区间
                       if (filterFadePhaseModel != null)
                         SellFixedFilterBtn(
                           keyLocation: _filterWidgetKey,
@@ -439,32 +510,30 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                             }
                           },
                         ),
+                      // 款式
+                      if (filterPhaseModel != null)
+                        SellFixedFilterBtn(
+                          keyLocation: _filterWidgetKey,
+                          model: filterPhaseModel!,
+                          onChanged: (value) {
+                            EventTrackerSelling.clickMallSellingFixedFilter(
+                                'phase', value.value);
+                            _filterModel
+                                .updatePhaseValueByFixedFilter(value.value);
+                            reloadByFilterChanged();
+                          },
+                        ),
                     ],
                   ),
                 )),
 
                 /// 筛选器入口Icon
                 if (widget.needFilter && model.emptyData == false)
-                  CustomGestureDetector(
+                  EntranceCommonFilter(
                     onTap: () {
                       showMarketFilterView(filterModel: _filterModel);
                     },
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        const SizedBox(
-                          width: Dimens.screenPadding,
-                        ),
-                        IconFont(
-                          IconNames.icon_screen,
-                          size: 11,
-                          color: '#8C9195',
-                        ),
-                        const SizedBox(
-                          width: Dimens.screenPadding,
-                        ),
-                      ],
-                    ),
+                    rightSize: Dimens.screenPadding,
                   ),
               ],
             ),
@@ -500,6 +569,17 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
         // 处理渐变区间数据
         else if (key == keyFilterFadePhase) {
           dealWithFixedFilterData(filterFadePhaseModel, filterParameters, key);
+        }
+        // 处理款式数据
+        else if (key == keyFilterPhase) {
+          final list = filterPhaseModel?.list ?? [];
+          var value = filterParameters[key] ?? '';
+
+          list.forEach((element) {
+            if (element.value == value) {
+              filterPhaseModel?.selectedValue = element;
+            }
+          });
         }
       }
       _model.setFilterParameterWithMap(filterParameterMap: filterParameters);
@@ -624,6 +704,26 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
     return true;
   }
 
+  /// 配置特殊的固定筛选项（在开头添加一个全部）
+  bool dealWithAddAllValueAtFirst(SellingFixedFilterModel tmpFilterModel,
+      List<SellingFixedFilterItemModel> list) {
+    if (list.isEmpty) {
+      return false;
+    }
+
+    // 添加一个全部磨损在第一个
+    list.insert(
+        0,
+        SellingFixedFilterItemModel(
+            name: S.current.all,
+            value: '',
+            selectBtnShowName: tmpFilterModel.name,
+            defaultData: true));
+
+    tmpFilterModel.selectedValue = tmpFilterModel.list.first;
+    return true;
+  }
+
   /// 更新固定筛选项配置
   void updateFixedFilter() {
     SellingFixedFilterModel? tmpFilterModel;
@@ -674,6 +774,16 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
             filterFadePhaseModel = tmpFilterModel;
           } else {
             filterFadePhaseModel = null;
+          }
+        }
+        // 款式(不需要同步老的选中状态)
+        else if (element.key == keyFilterPhase) {
+          analysisSpecialFixedData(subList?.toList(), list);
+          final result = dealWithAddAllValueAtFirst(tmpFilterModel, list);
+          if (result == true) {
+            filterPhaseModel = tmpFilterModel;
+          } else {
+            filterPhaseModel = null;
           }
         } else {
           continue;

@@ -64,6 +64,7 @@ class _YellowButtonWidgetWidgetState extends State<YellowButtonWidget> {
         onPressed: widget.onPressed,
         child: Text(
           widget.text,
+          textAlign: TextAlign.center,
           style: const TextStyle(
             fontSize: 12,
           ),

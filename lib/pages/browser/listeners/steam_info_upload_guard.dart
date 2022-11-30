@@ -17,10 +17,10 @@ class SteamInfoUploadGuard extends BrowserListener {
   /// 页面加载完成
   @override
   void onWebViewFinishLoad(
-      WebViewController controller, String url, BuildContext context) {
+      WebViewController controller, String url, State<BrowserWidget> state) {
     if (shouldReject(url)) {
       onReject?.call();
     }
-    super.onWebViewFinishLoad(controller, url, context);
+    super.onWebViewFinishLoad(controller, url, state);
   }
 }

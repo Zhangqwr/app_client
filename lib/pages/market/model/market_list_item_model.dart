@@ -1,5 +1,6 @@
 import 'package:cs2go_app/models/model_extension/extension_steam_item.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
+import 'package:cs2go_app/utils/quality_acronym.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -11,41 +12,27 @@ class MarketListItemModel implements AccessoryCoverData {
 
   // 价格百分比（当前价格相对与steam价格的比例）
   num? get pricePercentage {
-    num? currentPrice = base.localReferencePrice;
-    num? steamPrice = base.localSteamPrice;
-    // 当前价格无效
-    if (currentPrice <= 0) {
-      return null;
-    }
-    // steam价格无效
-    if (steamPrice <= 0) {
-      return null;
-    }
-    // 两者相等不计算
-    if (currentPrice == steamPrice) {
-      return null;
-    }
-
-    num percent = currentPrice / steamPrice;
-    if (percent > 1) {
-      percent = percent - 1;
-    } else {
-      percent = 0 - (1 - percent);
-    }
-
-    return percent;
+    return base.discountRate;
+    // num currentPrice = base.publicPrice ?? 0;
+    // num steamPrice = base.localSteamPrice;
+    // // 当前价格无效 & steam价格无效 & 两者相等不计算
+    // if (currentPrice <= 0 || steamPrice <= 0 || currentPrice == steamPrice) {
+    //   return null;
+    // }
+    //
+    // num percent = (currentPrice - steamPrice) / steamPrice;
+    // return percent;
   }
 
   /// 价格百分比显示内容
   String? get pricePercentageStr {
-    // 暂时屏蔽价格百分比功能
     var percent = pricePercentage;
     if (percent == null) {
       return null;
     }
 
-    String result = (percent * 100).toStringAsFixed(2) + '%';
-    return result.isNotEmpty ? null : result;
+    String result = (percent).toStringAsFixed(0) + '%';
+    return result.isNotEmpty ? result : null;
   }
 
   /// 价格百分比颜色
@@ -56,9 +43,9 @@ class MarketListItemModel implements AccessoryCoverData {
       return "#FFFFFF";
     }
     if (percent > 0) {
-      return "#FF6800";
-    } else {
       return "#30AF50";
+    } else {
+      return "#FF6800";
     }
   }
 
@@ -72,7 +59,7 @@ class MarketListItemModel implements AccessoryCoverData {
 
   /// 磨损文字
   @override
-  String? get abrasionText => base.exterior;
+  String? get abrasionText => base.exteriorShort;
 
   /// 磨损颜色
   @override
@@ -91,9 +78,7 @@ class MarketListItemModel implements AccessoryCoverData {
 
   /// 类别文字
   @override
-  String? get qualityStr {
-    return base.quality;
-  }
+  String? get qualityStr => showQialityAcronym(base.quality);
 
   /// 类别颜色
   @override

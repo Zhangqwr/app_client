@@ -53,6 +53,8 @@ class _AccessoryAbrasionStickerState extends State<AccessoryAbrasionSticker> {
       additionalWidgets.add(AccessorySticker(
         urls: stickerJson,
         enableWear: widget.enableWear,
+        spacing: 6,
+        stickerSize: Size(22, 22),
       ));
     }
 

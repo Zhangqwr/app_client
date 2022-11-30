@@ -7,18 +7,20 @@ import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/level_details/accessory_detail_page.dart';
 import 'package:cs2go_app/pages/level_details/model/selling_item_model.dart';
-import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/pages/stocks/model/selling_inventory.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
-import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_selling_list_cover.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/getPriceShow.dart';
+import 'package:cs2go_app/widgets/goods_2d_preview/goods_2d_preview.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -36,12 +38,7 @@ class SpuPageSellingListItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        turnToSecondaryDetails(
-            context: context,
-            appAsset: model.base.appAsset,
-            hashName: model.base.marketHashName,
-            steamAppAsset: null,
-            fromMarket: true);
+        openDetailPage();
       },
       child: Container(
         color: AppColors.colorFFF,
@@ -52,14 +49,29 @@ class SpuPageSellingListItem extends StatelessWidget {
             Row(
               children: <Widget>[
                 // 物品图
-                SizedBox(
-                  width: AccessoryImageDimens.w152.customFit,
-                  child: AccessoryCover(
-                      data: model,
+                CustomGestureDetector(
+                  onTap: () {
+                    final image2D = model.base.view2d;
+                    if (image2D != null) {
+                      preview2DImage(
+                          context: context,
+                          hashName: model.base.marketHashName,
+                          categoryType: model.base.categoryType,
+                          url: image2D);
+                    } else {
+                      openDetailPage();
+                    }
+                  },
+                  child: SizedBox(
+                    width: AccessoryImageDimens.w152.customFit,
+                    child: AccessorySellingListCover(
+                      url: model.cover,
                       view2dPositive: model.view2dPositive,
-                      enabledMarkers: [AccessoryCoverMarker.nameFlag],
+                      nameFlag: model.nameFlag,
                       borderRadius:
-                          BorderRadius.all(Radius.circular(4.customFit))),
+                          BorderRadius.all(Radius.circular(4.customFit)),
+                    ),
+                  ),
                 ),
                 Gaps.hGap8,
                 Expanded(
@@ -126,6 +138,27 @@ class SpuPageSellingListItem extends StatelessWidget {
                     ],
                   ),
                 ),
+                if (model.base.viewStatus == 2 ||
+                    model.base.viewStatus == 3 ||
+                    model.base.viewStatus == 4)
+                  CustomGestureDetector(
+                    onTap: () {
+                      open3DAnalysisPage(
+                          context: context,
+                          appAsset: model.base.appAsset,
+                          hashName: model.base.marketHashName,
+                          name: model.base.localMarket,
+                          categoryType: model.base.categoryType);
+                    },
+                    child: Padding(
+                      padding: EdgeInsets.fromLTRB(5, 12, 10, 12),
+                      child: IconFont(
+                        IconNames.icon_a_3_d_01,
+                        size: 12,
+                      ),
+                    ),
+                  ),
+
                 itemOperationButton(
                   context,
                   model.base.accountId,
@@ -144,6 +177,16 @@ class SpuPageSellingListItem extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  /// 打开详情页
+  openDetailPage() {
+    turnToSecondaryDetails(
+        context: context,
+        appAsset: model.base.appAsset,
+        hashName: model.base.marketHashName,
+        steamAppAsset: null,
+        fromMarket: true);
   }
 
   /// 物品状态

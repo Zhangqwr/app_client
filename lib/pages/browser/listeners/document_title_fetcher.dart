@@ -29,30 +29,30 @@ class DocumentTitleFetcher extends BrowserListener {
   /// 开始加载页面
   @override
   void onWebViewStartLoad(
-      WebViewController controller, String url, BuildContext context) {
+      WebViewController controller, String url, State<BrowserWidget> state) {
     _fetchTitle(controller);
     Log.d('DocumentTitleFetcher onWebViewStartLoad');
-    super.onWebViewStartLoad(controller, url, context);
+    super.onWebViewStartLoad(controller, url, state);
   }
 
   /// 更新加载进度
   @override
   void onWebViewProgressChanged(
-      WebViewController controller, int progress, BuildContext context) {
+      WebViewController controller, int progress, State<BrowserWidget> state) {
     if (_fetchTitleWhenProgress == false && progress > 50) {
       _fetchTitleWhenProgress = true;
       Log.d('DocumentTitleFetcher onWebViewProgressChanged');
       _fetchTitle(controller);
     }
-    super.onWebViewProgressChanged(controller, progress, context);
+    super.onWebViewProgressChanged(controller, progress, state);
   }
 
   /// 页面加载完成
   @override
   void onWebViewFinishLoad(
-      WebViewController controller, String url, BuildContext context) {
+      WebViewController controller, String url, State<BrowserWidget> state) {
     Log.d('DocumentTitleFetcher onWebViewFinishLoad');
     _fetchTitle(controller);
-    super.onWebViewFinishLoad(controller, url, context);
+    super.onWebViewFinishLoad(controller, url, state);
   }
 }
