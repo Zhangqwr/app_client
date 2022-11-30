@@ -201,7 +201,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                     filled: true,
                     contentPadding: const EdgeInsets.symmetric(
                       horizontal: Dimens.screenPadding,
-                      vertical: 12,
+                      vertical: 8,
                     ),
                     fillColor: AppColors.textFieldBackground,
                     enabledBorder: _outlineInputBorder,

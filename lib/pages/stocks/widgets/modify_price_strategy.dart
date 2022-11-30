@@ -15,7 +15,7 @@ import 'package:flutter/material.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 import 'package:syncfusion_flutter_sliders/sliders.dart';
 
-final ranges = [0.3, 0.6, 0.7, 0.9, 1.0];
+final ranges = [0.49, 0.69, 0.78, 0.9, 1.0];
 final colors = [
   AppColors.fromHex("#FF6B10"),
   AppColors.fromHex("#EAA04C"),
@@ -31,6 +31,17 @@ final tips = [
   "极慢出售价格",
 ];
 
+Color _colorOfValue(double value) {
+  final index = ranges.indexWhere((element) => element >= value);
+  Log.d("value: $value => index: $index");
+  return colors[index];
+}
+
+String _tipOfValue(double value) {
+  final index = ranges.indexWhere((element) => element >= value);
+  return tips[index];
+}
+
 typedef PriceStrategyChanged = Function(PriceStrategy strategy);
 
 /// 改价选择价格策略
@@ -44,11 +55,6 @@ class ModifyPriceStrategy extends StatefulWidget {
   final PriceStrategyChanged onStrategyChange;
   @override
   State<ModifyPriceStrategy> createState() => _ModifyPriceStrategyState();
-}
-
-String _tipOfValue(double value) {
-  final index = ranges.indexWhere((element) => element >= value);
-  return tips[index];
 }
 
 class _ModifyPriceStrategyState extends State<ModifyPriceStrategy>
@@ -248,11 +254,6 @@ class _ModifyPriceStrategyState extends State<ModifyPriceStrategy>
   }
 }
 
-Color _colorOfValue(double value) {
-  final index = ranges.indexWhere((element) => element >= value);
-  return colors[index];
-}
-
 class _SfTrackShape extends SfTrackShape {
   _SfTrackShape(dynamic min, dynamic max) {
     this.min = (min.runtimeType == DateTime
@@ -281,8 +282,6 @@ class _SfTrackShape extends SfTrackShape {
     final double actualValue = (currentValue.runtimeType == DateTime
         ? currentValue.millisecondsSinceEpoch.toDouble()
         : currentValue) as double;
-    final double actualValueInPercent =
-        ((actualValue - min) * 100) / (max - min);
     final Paint trackPaint = Paint();
 
     // bg
@@ -302,7 +301,8 @@ class _SfTrackShape extends SfTrackShape {
     //   left = trackIntermediatePos;
     // }
 
-    final color = _colorOfValue(actualValueInPercent / 100);
+    Log.d("current: $currentValue");
+    final color = _colorOfValue(actualValue / 100);
     // low volume track.
     trackPaint.color = color;
     final Rect lowVolumeRect = Rect.fromLTRB(
@@ -345,11 +345,8 @@ class _SfThumbShape extends SfThumbShape {
         ? currentValue.millisecondsSinceEpoch.toDouble()
         : currentValue) as double;
 
-    final double actualValueInPercent =
-        ((actualValue - min) * 100) / (max - min);
-
     paint = Paint();
-    paint.color = _colorOfValue(actualValueInPercent / 100);
+    paint.color = _colorOfValue(actualValue / 100);
 
     super.paint(context, center,
         parentBox: parentBox,
