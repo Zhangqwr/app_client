@@ -103,7 +103,7 @@ class SellingInventory implements SteamStockData, ModifyPriceStockDate {
   List<ModifyPriceStockDate>? children;
 
   @override
-  double get steamPrice => base.sellPrice.toDouble();
+  double get steamPrice => base.localSteamPrice.toDouble();
 
   @override
   String? failReason;
