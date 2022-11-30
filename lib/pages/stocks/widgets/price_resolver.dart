@@ -75,9 +75,8 @@ class _PriceResolverState extends State<PriceResolver> {
           CountValueData(count: _items.length, value: 0));
 
   /// 是否处于合并状态
-  var _merged = false;
+  var _folded = false;
   final List<ModifyPriceStockDate> _items = [];
-  List<ModifyPriceStockDate>? _grouped;
 
   /// 记录定价策略的组件
   GlobalKey _priceStrategyKey = GlobalKey();
@@ -119,20 +118,41 @@ class _PriceResolverState extends State<PriceResolver> {
   }
 
   _onMergeChanged() {
-    _items.clear();
-    if (!_merged) {
-      widget.items.forEach((element) {
-        element.children = null;
-      });
-      _items.addAll(widget.items);
+    if (!_folded) {
+      final items = _unfold();
+      _items.clear();
+      _items.addAll(items);
     } else {
-      _group();
-      _items.addAll(_grouped ?? []);
+      final items = _fold();
+      _items.clear();
+      _items.addAll(items);
     }
   }
 
-  _group() {
-    _grouped = widget.items.fold<List<ModifyPriceStockDate>>(
+  _initFold() {
+    _items.addAll(widget.items);
+  }
+
+  List<ModifyPriceStockDate> _unfold() {
+    List<ModifyPriceStockDate> ret = [];
+    _items.forEach((parent) {
+      ret.add(parent);
+      final controller = _controllerPocket.getValue(byKey: parent.appAsset);
+      if (parent.children != null) {
+        parent.children!.forEach((child) {
+          ret.add(child);
+          child.offer = parent.offer;
+          _controllerPocket.getValue(byKey: child.appAsset).text =
+              controller.text;
+        });
+        parent.children = null;
+      }
+    });
+    return ret;
+  }
+
+  List<ModifyPriceStockDate> _fold() {
+    final ret = widget.items.fold<List<ModifyPriceStockDate>>(
       [],
       (previousValue, element) {
         if (element.phaseName != null && element.phaseName!.isNotEmpty) {
@@ -151,7 +171,35 @@ class _PriceResolverState extends State<PriceResolver> {
         }
         return previousValue;
       },
-    );
+    ).toList(growable: false);
+
+    /// 分组价格调整 有多个价格的情况下清空价格，只有一个价格就复制
+    ret.forEach((parent) {
+      final items = [parent]..addAll(parent.children ?? []);
+
+      /// 按价格分组
+      final groups = items
+          .where((element) => element.offer != null)
+          .fold<List<List<ModifyPriceStockDate>>>([], (group, item) {
+        try {
+          group.firstWhere((e) => e.first.offer == item.offer).add(item);
+        } catch (_) {
+          group.add([item]);
+        }
+        return group;
+      });
+
+      /// 若只分成了一组，就使用改组价格。多组则清空价格
+      final price = groups.length == 1 ? groups.first.first.offer : null;
+      final text = groups.length == 1
+          ? _controllerPocket.getValue(byKey: groups.first.first.appAsset).text
+          : "";
+      items.forEach((element) {
+        element.offer = price;
+        _controllerPocket.getValue(byKey: element.appAsset).text = text;
+      });
+    });
+    return ret;
   }
 
   _reset() {
@@ -168,7 +216,7 @@ class _PriceResolverState extends State<PriceResolver> {
     // });
     _reset();
     _initControllerPocket();
-    _onMergeChanged();
+    _initFold();
   }
 
   @override
@@ -222,9 +270,9 @@ class _PriceResolverState extends State<PriceResolver> {
                           height: double.infinity,
                           width: 68,
                           child: MergeButton(
-                            initMerged: _merged,
+                            initMerged: _folded,
                             onChange: (merged) {
-                              _merged = merged;
+                              _folded = merged;
                               setState(() {
                                 _onMergeChanged();
                               });
