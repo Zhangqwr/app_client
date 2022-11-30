@@ -4,7 +4,6 @@ import 'package:intl/intl.dart';
 import 'package:openapi/openapi.dart';
 
 abstract class DefaultConfig {
-
   ///  安卓最新版本号
   static String androidLatestVersion = '0.0.0';
 
@@ -83,8 +82,8 @@ class ConfigStore {
   }
 
   /// 安卓最新版本号
-  String get androidLatestVersion =>
-      getRealValue('android-latest-version', DefaultConfig.androidLatestVersion);
+  String get androidLatestVersion => getRealValue(
+      'android-latest-version', DefaultConfig.androidLatestVersion);
 
   /// 安卓最新版本号
   String get iosLatestVersion =>

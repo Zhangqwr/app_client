@@ -73,9 +73,7 @@ import 'package:cs2go_app/routes/routes_wallet.dart';
         guards: [AuthGuard],
         page: CollectionPage),
     AutoRoute(
-        path: RouteName.merchantPage,
-        guards: [AuthGuard],
-        page: MerchantPage),
+        path: RouteName.merchantPage, guards: [AuthGuard], page: MerchantPage),
     AutoRoute(
         path: RouteName.myMessages, guards: [AuthGuard], page: MessagesPage),
     AutoRoute(path: RouteName.myBuyPay, guards: [AuthGuard], page: BuyPayPage),

@@ -54,8 +54,6 @@ class _SectionPageState extends State<SectionPage> {
 /// 单个Item
 class SectionItem extends StatelessWidget {
   final openapi.Swiper data;
-  final String bgImgUrl =
-      "https://cs2go-thai.oss-cn-hongkong.aliyuncs.com/images/banners/background_pic%402x.png";
 
   const SectionItem({Key? key, required this.data}) : super(key: key);
 
@@ -77,15 +75,6 @@ class SectionItem extends StatelessWidget {
               child: Stack(
                 children: [
                   Positioned(
-                      top: 0,
-                      left: 0,
-                      width: 220.customFit,
-                      height: 150.customFit,
-                      child: NetImage(
-                        url: bgImgUrl,
-                        fit: BoxFit.fill,
-                      )),
-                  Positioned(
                       width: 200.customFit,
                       child: Container(
                         padding:
@@ -96,8 +85,8 @@ class SectionItem extends StatelessWidget {
                           children: [
                             // 图标
                             Container(
-                              width: 70.customFit,
-                              height: 70.customFit,
+                              width: 90.customFit,
+                              height: 90.customFit,
                               child: NetImage(
                                 url: data.imageUrl,
                                 fit: BoxFit.contain,

@@ -24,11 +24,11 @@ import 'package:openapi/openapi.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 /// 预览2D检视图
-preview2DImage({
-  required BuildContext context,
-  required String? hashName,
-  required String? categoryType,
-  required String url}) {
+preview2DImage(
+    {required BuildContext context,
+    required String? hashName,
+    required String? categoryType,
+    required String url}) {
   EventTrackerSku.look2DAnalysis(context, hashName, categoryType);
   showDialog(
       context: context,
@@ -214,7 +214,8 @@ class _Goods2dPreviewState extends State<Goods2dPreview> {
 
   /// 分享图片
   shareMethod() async {
-    EventTrackerShare.clickShareBtn(current: getCurrentRoutePath(context.router), customMark: customMark);
+    EventTrackerShare.clickShareBtn(
+        current: getCurrentRoutePath(context.router), customMark: customMark);
     final content = ShareContent();
     SharePlatformPicker(
             content: content,
@@ -250,8 +251,10 @@ class _Goods2dPreviewState extends State<Goods2dPreview> {
   /// 上报完成2D分享
   reportShareFinished(String channel) async {
     try {
-
-      EventTrackerShare.clickShareChannelBtn(current: getCurrentRoutePath(context.router), channel: channel, customMark: customMark);
+      EventTrackerShare.clickShareChannelBtn(
+          current: getCurrentRoutePath(context.router),
+          channel: channel,
+          customMark: customMark);
       final respSellerInfo = await BaseNetWork.instance.openapi
           .getPromotionApi()
           .inspectResultReported(

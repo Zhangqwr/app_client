@@ -1,8 +1,10 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:flutter/material.dart';
+import 'package:decimal/decimal.dart';
 
 enum RechargeWithdrawLogItemStatus {
   processing,
@@ -16,12 +18,14 @@ class RechargeWithdrawLogItem extends StatelessWidget {
     required this.title,
     required this.time,
     required this.amount,
+    required this.fee,
     required this.status,
   }) : super(key: key);
 
   final String title;
   final String time;
   final String amount;
+  final Decimal fee;
   final RechargeWithdrawLogItemStatus status;
 
   @override
@@ -61,7 +65,14 @@ class RechargeWithdrawLogItem extends StatelessWidget {
           ),
 
           /// 金额
-          Text(amount),
+          Text(amount +
+              ((fee.compareTo(Decimal.zero) > 0)
+                  ? "(" +
+                      S.current.serviceFee +
+                      ":" +
+                      (fee.toString().insertSymbolAtStart()) +
+                      ")"
+                  : "")),
 
           /// 状态
           Expanded(

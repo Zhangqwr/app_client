@@ -10,6 +10,7 @@ import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/widgets/refresher.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
+import 'package:decimal/decimal.dart';
 
 /// 提现记录页面
 class WithdrawLogPage extends StatefulWidget with AppbarBuilder {
@@ -39,6 +40,7 @@ class _WithdrawLogPageState extends State<WithdrawLogPage> {
                 title: getPayTypeText(item.payType!),
                 time: item.createTime.formattedByYYYYMMDDHHMM,
                 amount: item.amount.toString().insertSymbolAtStart(),
+                fee: Decimal.parse(item.fee.toString()),
                 status: (item.orderStatus == 1 || item.orderStatus == 2)
                     ? RechargeWithdrawLogItemStatus.processing
                     : item.orderStatus == 4

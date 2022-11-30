@@ -29,6 +29,7 @@ part 'event_tracker_share.dart';
 part 'event_tracker_type.dart';
 part 'event_tracker_want.dart';
 part 'event_tracker_sku.dart';
+
 /// 事件打点工具类
 class EventTracker {
   static final facebookAppEvents = FacebookAppEvents();

@@ -98,8 +98,7 @@ class _ItemAppearanceState extends State<ItemAppearance> {
         if (ordinaryTypeName.isNotEmpty) {
           break;
         }
-        if (value.marketHashName?.contains('★') == true
-        ) {
+        if (value.marketHashName?.contains('★') == true) {
           ordinaryTypeName = '★';
         } else {
           ordinaryTypeName = 'Normal';
