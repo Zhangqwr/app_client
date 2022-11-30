@@ -33,8 +33,9 @@ class _AboutPageState extends State<AboutPage> {
   Future<String> getVersion() async {
     PackageInfo packageInfo = await PackageInfo.fromPlatform();
     setState(() {
-      versionText =
-          "Version " + packageInfo.version + "（${packageInfo.buildNumber}）";
+      // versionText =
+      //     "Version " + packageInfo.version + "（${packageInfo.buildNumber}）";
+      versionText = packageInfo.version;
 
       if ((packageInfo.version == ConfigStore.instance.androidLatestVersion) && Platform.isAndroid) {
         isNewVersion = false;
@@ -81,13 +82,13 @@ class _AboutPageState extends State<AboutPage> {
                           textAlign: TextAlign.center,
                           style: TextStyle(color: Colors.black, fontSize: 20)),
                     ),
-                    Container(
-                      width: double.infinity,
-                      margin: const EdgeInsets.only(top: 20),
-                      child: SelectableText(versionText,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(color: Colors.black)),
-                    ),
+                    // Container(
+                    //   width: double.infinity,
+                    //   margin: const EdgeInsets.only(top: 20),
+                    //   child: SelectableText(versionText,
+                    //       textAlign: TextAlign.center,
+                    //       style: const TextStyle(color: Colors.black)),
+                    // ),
                     Gaps.vGap8,
                     Container(
                         width: double.infinity,
@@ -108,10 +109,7 @@ class _AboutPageState extends State<AboutPage> {
                                         color: Color(0xff333333),
                                         fontSize: 16)),
                                 Text(
-                                    Platform.isAndroid
-                                        ? ConfigStore
-                                            .instance.androidLatestVersion
-                                        : ConfigStore.instance.iosLatestVersion,
+                                    versionText,
                                     style: TextStyle(
                                         color: Color(0xff666666), fontSize: 16))
                               ],
