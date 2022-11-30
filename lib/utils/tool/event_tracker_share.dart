@@ -5,20 +5,25 @@ extension EventTrackerShare on EventTracker {
   /// 点击分享按钮
   static clickShareBtn({required String? current, String? customMark}) async {
     if (current != null) {
-      EventTracker.unifiedReporting(
-          'share_content', {'share_state': 'start', 'path_from': current, 'custom_mark': customMark});
+      EventTracker.unifiedReporting('share_content', {
+        'share_state': 'start',
+        'path_from': current,
+        'custom_mark': customMark
+      });
     }
   }
 
   /// 点击分享按钮
   static clickShareChannelBtn(
-      {required String? current, required String channel, String? customMark}) async {
+      {required String? current,
+      required String channel,
+      String? customMark}) async {
     if (current != null) {
       EventTracker.unifiedReporting('share_content', {
         'share_state': 'end',
         'path_from': current,
         'share_channel': channel,
-       'custom_mark': customMark
+        'custom_mark': customMark
       });
     }
   }

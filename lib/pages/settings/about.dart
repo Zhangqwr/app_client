@@ -37,9 +37,12 @@ class _AboutPageState extends State<AboutPage> {
       //     "Version " + packageInfo.version + "（${packageInfo.buildNumber}）";
       versionText = packageInfo.version;
 
-      if ((packageInfo.version == ConfigStore.instance.androidLatestVersion) && Platform.isAndroid) {
+      if ((packageInfo.version == ConfigStore.instance.androidLatestVersion) &&
+          Platform.isAndroid) {
         isNewVersion = false;
-      } else if ((packageInfo.version == ConfigStore.instance.iosLatestVersion) && Platform.isIOS) {
+      } else if ((packageInfo.version ==
+              ConfigStore.instance.iosLatestVersion) &&
+          Platform.isIOS) {
         isNewVersion = false;
       } else {
         isNewVersion = true;
@@ -137,7 +140,9 @@ class _AboutPageState extends State<AboutPage> {
                                         padding: const EdgeInsets.all(4.0),
                                         badgeContent: Text(''),
                                         child: Text(
-                                          isNewVersion ? S.current.newVersion : S.current.oldVersion,
+                                          isNewVersion
+                                              ? S.current.newVersion
+                                              : S.current.oldVersion,
                                           style: TextStyle(
                                             color: Color(0xff666666),
                                             fontSize: 16,

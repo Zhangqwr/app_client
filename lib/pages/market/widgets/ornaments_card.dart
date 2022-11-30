@@ -115,7 +115,7 @@ class OrnamentsCard extends StatelessWidget {
         widgetsRight.addAll([
           IconFont(
             IconNames.icon_a_asktobuy_app,
-            size: 9,
+            size: 11,
             color: '#999999',
           ),
           Text(
@@ -124,7 +124,7 @@ class OrnamentsCard extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               color: AppColors.color999,
-              fontSize: 18.customFit,
+              fontSize: 22.customFit,
             ),
           )
         ]);
@@ -138,7 +138,10 @@ class OrnamentsCard extends StatelessWidget {
                 color: AppColors.fromHex(item.pricePercentageColor, alpha: 0.2),
                 borderRadius: const BorderRadius.all(Radius.circular(20)),
               ),
-              padding: const EdgeInsets.all(3),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 5,
+                vertical: 2,
+              ),
               child: Text(
                 '${item.pricePercentageStr}',
                 softWrap: false,
@@ -146,7 +149,7 @@ class OrnamentsCard extends StatelessWidget {
                 style: TextStyle(
                   // decoration: TextDecoration.lineThrough,
                   color: AppColors.fromHex(item.pricePercentageColor),
-                  fontSize: 14.customFit,
+                  fontSize: 18.customFit,
                 ),
               ),
             ),
@@ -154,7 +157,7 @@ class OrnamentsCard extends StatelessWidget {
         widgetsRight.addAll([
           IconFont(
             IconNames.icon_amount_app,
-            size: 9,
+            size: 11,
             color: '#999999',
           ),
           Text(
@@ -163,7 +166,7 @@ class OrnamentsCard extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               color: AppColors.color999,
-              fontSize: 18.customFit,
+              fontSize: 22.customFit,
             ),
           )
         ]);

@@ -349,6 +349,7 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
                           decoration: TextDecoration.none),
                     ),
                   ),
+
                   /// 冻结余额
                   Flexible(
                     child: Text(

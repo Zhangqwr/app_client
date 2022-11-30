@@ -184,18 +184,20 @@ class _HomePageState extends State<HomePage>
                 data: Theme.of(context).copyWith(
                   scaffoldBackgroundColor: Colors.transparent,
                 ),
-                child: Stack(
-                  children: [
-                    getHomePageBackground(),
-                    ProviderWidget<HomeRecommendListModel>(
-                      builder: buildContentList,
-                      model: listModel,
-                      // onModelReady: (model) => model.initData(),
-                      autoDispose: true,
-                      child: buildContentList(context, listModel, null),
-                    ),
-                  ],
-                ));
+                child: Container(
+                    color: Colors.white,
+                    child: Stack(
+                      children: [
+                        getHomePageBackground(),
+                        ProviderWidget<HomeRecommendListModel>(
+                          builder: buildContentList,
+                          model: listModel,
+                          // onModelReady: (model) => model.initData(),
+                          autoDispose: true,
+                          child: buildContentList(context, listModel, null),
+                        ),
+                      ],
+                    )));
           });
         });
   }
@@ -290,6 +292,10 @@ class _HomePageState extends State<HomePage>
                               SectionPage(
                                 data: homeData!.operationPositionList,
                               ),
+                              const Divider(
+                                  color: AppColors.mainBackground,
+                                  thickness: 10,
+                                  height: 20),
 
                               // 最近交易
                               if (homeData!.recentOrdersList.isNotEmpty)

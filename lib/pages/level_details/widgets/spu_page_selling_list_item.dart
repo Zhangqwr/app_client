@@ -53,7 +53,11 @@ class SpuPageSellingListItem extends StatelessWidget {
                   onTap: () {
                     final image2D = model.base.view2d;
                     if (image2D != null) {
-                      preview2DImage(context: context, hashName: model.base.marketHashName, categoryType: model.base.categoryType, url: image2D);
+                      preview2DImage(
+                          context: context,
+                          hashName: model.base.marketHashName,
+                          categoryType: model.base.categoryType,
+                          url: image2D);
                     } else {
                       openDetailPage();
                     }
