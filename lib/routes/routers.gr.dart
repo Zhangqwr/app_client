@@ -438,9 +438,13 @@ class AppRouter extends _i90.RootStackRouter {
       );
     },
     BindPhoneInputNumberPageRoute.name: (routeData) {
+      final args = routeData.argsAs<BindPhoneInputNumberPageRouteArgs>();
       return _i90.MaterialPageX<dynamic>(
         routeData: routeData,
-        child: const _i40.BindPhoneInputNumberPage(),
+        child: _i40.BindPhoneInputNumberPage(
+          key: args.key,
+          enableSkip: args.enableSkip,
+        ),
       );
     },
     BindPhoneInputCodePageRoute.name: (routeData) {
@@ -2159,14 +2163,37 @@ class AboutPageRoute extends _i90.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i40.BindPhoneInputNumberPage]
-class BindPhoneInputNumberPageRoute extends _i90.PageRouteInfo<void> {
-  const BindPhoneInputNumberPageRoute()
-      : super(
+class BindPhoneInputNumberPageRoute
+    extends _i90.PageRouteInfo<BindPhoneInputNumberPageRouteArgs> {
+  BindPhoneInputNumberPageRoute({
+    _i91.Key? key,
+    required bool enableSkip,
+  }) : super(
           BindPhoneInputNumberPageRoute.name,
           path: '/setting/bind_phone_input_number',
+          args: BindPhoneInputNumberPageRouteArgs(
+            key: key,
+            enableSkip: enableSkip,
+          ),
         );
 
   static const String name = 'BindPhoneInputNumberPageRoute';
+}
+
+class BindPhoneInputNumberPageRouteArgs {
+  const BindPhoneInputNumberPageRouteArgs({
+    this.key,
+    required this.enableSkip,
+  });
+
+  final _i91.Key? key;
+
+  final bool enableSkip;
+
+  @override
+  String toString() {
+    return 'BindPhoneInputNumberPageRouteArgs{key: $key, enableSkip: $enableSkip}';
+  }
 }
 
 /// generated route for

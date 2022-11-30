@@ -26,8 +26,8 @@ class PhoneBindingChecker implements RequirementItemChecker<bool?> {
       "business": forBusiness.toString(),
       "reason": this.eventTrackerReason,
     });
-    final ret =
-        await NavigatorUtils.push(context, BindPhoneInputNumberPageRoute());
+    final ret = await NavigatorUtils.push(
+        context, BindPhoneInputNumberPageRoute(enableSkip: true));
     return ret == true;
   }
 }

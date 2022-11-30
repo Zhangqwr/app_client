@@ -78,8 +78,8 @@ class SystemSettingPage extends StatelessWidget {
                         user.showPhone(context), true, true, () {
                       EventTrackerSetting.clickBindPhoneBtn(
                           user.user?.phoneNumber != null);
-                      NavigatorUtils.push(
-                          context, BindPhoneInputNumberPageRoute());
+                      NavigatorUtils.push(context,
+                          BindPhoneInputNumberPageRoute(enableSkip: false));
                     }),
                     Gaps.vGap8,
                     // 关于

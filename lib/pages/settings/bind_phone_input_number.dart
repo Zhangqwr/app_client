@@ -22,7 +22,10 @@ import 'package:sp_util/sp_util.dart';
 
 /// 绑定手机号（输入手机号页面）
 class BindPhoneInputNumberPage extends StatefulWidget {
-  const BindPhoneInputNumberPage({Key? key}) : super(key: key);
+  const BindPhoneInputNumberPage({Key? key, required this.enableSkip})
+      : super(key: key);
+
+  final bool enableSkip;
 
   @override
   _BindPhoneInputNumberPageState createState() =>
@@ -149,19 +152,21 @@ class _BindPhoneInputNumberPageState extends State<BindPhoneInputNumberPage> {
               minHeight: 40,
               onPressed: legalInput ? getPhoneCode : null,
             ),
-            Gaps.vGap20,
-            Center(
-              child: InkWell(
-                child: Text(
-                  S.current.skip,
-                  style: TextStyle(
-                    color: AppColors.color666,
-                    fontSize: 15,
+            if (widget.enableSkip) ...[
+              Gaps.vGap20,
+              Center(
+                child: InkWell(
+                  child: Text(
+                    S.current.skip,
+                    style: TextStyle(
+                      color: AppColors.color666,
+                      fontSize: 15,
+                    ),
                   ),
+                  onTap: skipBinding,
                 ),
-                onTap: skipBinding,
               ),
-            )
+            ]
           ],
         ),
       ),
