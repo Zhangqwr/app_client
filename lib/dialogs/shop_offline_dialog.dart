@@ -18,18 +18,18 @@ Future<DialogPopValue?> presentShopOfflineDialog(BuildContext context,
     // delayed: AppDialog.defaultDelay,
     actions: [
       AppDialogAction.border(
-        title: S.current.mineMenuItemTitleShopSet,
-        onTap: () {
-          Navigator.pop(context,
-              DialogPopValueNavigate(routeName: ShopRoutesName.shopSetting));
-        },
-      ),
-      AppDialogAction.confirm(
         title: S.current.iSee,
         onTap: () {
           // 打点：【离线弹窗】点击继续上架
           // EventTrackerInventory.clickShopOfflinePanelContinue();
           Navigator.pop(context, DialogPopValueOk());
+        },
+      ),
+      AppDialogAction.confirm(
+        title: S.current.mineMenuItemTitleShopSet,
+        onTap: () {
+          Navigator.pop(context,
+              DialogPopValueNavigate(routeName: ShopRoutesName.shopSetting));
         },
       ),
     ],
