@@ -852,5 +852,7 @@
   "fasterSellPrice":"Faster selling price",
   "normalSellPrice":"Normal selling price",
   "slowerSellPrice":"Slow selling price",
-  "slowestSellPrice":"Very slow selling price"
+  "slowestSellPrice":"Very slow selling price",
+  "accountBalanceSymbol":"Account balance (THB)",
+  "accountFrozenSymbol":"Frozen balance (THB)"
 }

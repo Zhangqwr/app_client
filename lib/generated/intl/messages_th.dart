@@ -105,11 +105,15 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("กำลังขอสั่งซื้อไอเท็มอยู่"),
         "accessoryWantingPleaseTerminalIt": MessageLookupByLibrary.simpleMessage(
             "สามารถมีใบสั่งซื้อไอเท็มไม่เกินหนึ่งใบ โปรดยกเลิกก่อนแล้วจึงเริ่มใบสั่งซื้อใหม่"),
+        "accountBalanceSymbol":
+            MessageLookupByLibrary.simpleMessage("ยอดคงเหลือในชัญชี(บาท)"),
         "accountExceptionContactCustomerService":
             MessageLookupByLibrary.simpleMessage(
                 "หมายเลขบัญชีผิดปกติกรุณาติดต่อฝ่ายบริการลูกค้า"),
         "accountForbidden":
             MessageLookupByLibrary.simpleMessage("บัญชีถูกระงับ"),
+        "accountFrozenSymbol":
+            MessageLookupByLibrary.simpleMessage("ตึงยอดคงเหลือ(บาท）"),
         "accountMsg": MessageLookupByLibrary.simpleMessage("ข้อมูลบัญชี"),
         "accountViolationRemindMsg": MessageLookupByLibrary.simpleMessage(
             "ตรวจพบว่าไอดีของคุณละเมิดกฎและฟังก์ชั่นการจัดหาไอเท็มถูกบล็อก โปรดลองอีกครั้งในภายหลัง"),

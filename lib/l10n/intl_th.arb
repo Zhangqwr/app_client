@@ -852,5 +852,7 @@
   "fasterSellPrice":"ราคาที่ขายออกเร็ว",
   "normalSellPrice":"ราคาขายออกปกติ",
   "slowerSellPrice":"ราคาที่ขายออกช้า",
-  "slowestSellPrice":"ราคาที่ขายออกช้าๆ"
+  "slowestSellPrice":"ราคาที่ขายออกช้าๆ",
+  "accountBalanceSymbol":"ยอดคงเหลือในชัญชี(บาท)",
+  "accountFrozenSymbol":"ตึงยอดคงเหลือ(บาท）"
 }

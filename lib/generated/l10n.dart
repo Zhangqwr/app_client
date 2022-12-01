@@ -8589,6 +8589,26 @@ class S {
       args: [],
     );
   }
+
+  /// `Account balance (THB)`
+  String get accountBalanceSymbol {
+    return Intl.message(
+      'Account balance (THB)',
+      name: 'accountBalanceSymbol',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Frozen balance (THB)`
+  String get accountFrozenSymbol {
+    return Intl.message(
+      'Frozen balance (THB)',
+      name: 'accountFrozenSymbol',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -108,11 +108,15 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("item is being purchased"),
         "accessoryWantingPleaseTerminalIt": MessageLookupByLibrary.simpleMessage(
             "There is a maximum of one purchase order for the item. Please terminate before launching a new purchase order."),
+        "accountBalanceSymbol":
+            MessageLookupByLibrary.simpleMessage("Account balance (THB)"),
         "accountExceptionContactCustomerService":
             MessageLookupByLibrary.simpleMessage(
                 "The account is abnormal. Please contact customer service"),
         "accountForbidden":
             MessageLookupByLibrary.simpleMessage("Account banned"),
+        "accountFrozenSymbol":
+            MessageLookupByLibrary.simpleMessage("Frozen balance (THB)"),
         "accountMsg":
             MessageLookupByLibrary.simpleMessage("Account information"),
         "accountViolationRemindMsg": MessageLookupByLibrary.simpleMessage(

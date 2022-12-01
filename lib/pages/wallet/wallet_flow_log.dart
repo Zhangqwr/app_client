@@ -374,7 +374,7 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      "账号余额",
+                      S.current.accountBalanceSymbol,
                       style: TextStyle(
                           color: AppColors.color666,
                           fontSize: 12,
@@ -382,7 +382,7 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
                           decoration: TextDecoration.none),
                     ),
                     Text(
-                      "冻结余额",
+                      S.current.accountFrozenSymbol,
                       style: TextStyle(
                           color: AppColors.color666,
                           fontSize: 12,
