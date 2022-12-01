@@ -209,6 +209,7 @@ class _ModifyPriceStrategyState extends State<ModifyPriceStrategy>
   Widget _buildSteamPriceWidget() {
     final min = 10.0;
     final max = 100.0;
+    final interval = (max - min) / 9;
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -217,6 +218,8 @@ class _ModifyPriceStrategyState extends State<ModifyPriceStrategy>
           data: SfSliderThemeData(
             overlayColor: Colors.transparent,
             overlayRadius: 15,
+            activeTrackHeight: 2,
+            inactiveTrackHeight: 2,
           ),
           child: SfSlider(
             min: min,
@@ -226,8 +229,9 @@ class _ModifyPriceStrategyState extends State<ModifyPriceStrategy>
             showTicks: false,
             enableTooltip: true,
             stepSize: 1,
-            // showDividers: true,
-            // interval: 10,
+            interval: interval,
+            showDividers: true,
+            dividerShape: _DividerShape(),
             trackShape: _SfTrackShape(min, max),
             thumbShape: _SfThumbShape(min, max),
             tooltipTextFormatterCallback:
@@ -281,7 +285,7 @@ class _SfTrackShape extends SfTrackShape {
     final Paint trackPaint = Paint();
 
     // bg
-    trackPaint.color = AppColors.fromHex("#E6E6E6");
+    trackPaint.color = AppColors.colorE7;
     context.canvas.drawRect(trackRect, trackPaint);
 
     // double left = thumbCenter!.dx;
@@ -353,5 +357,41 @@ class _SfThumbShape extends SfThumbShape {
         textDirection: textDirection,
         thumb: thumb,
         child: child);
+  }
+}
+
+class _DividerShape extends SfDividerShape {
+  @override
+  void paint(PaintingContext context, Offset center, Offset? thumbCenter,
+      Offset? startThumbCenter, Offset? endThumbCenter,
+      {required RenderBox parentBox,
+      required SfSliderThemeData themeData,
+      SfRangeValues? currentValues,
+      dynamic currentValue,
+      required Paint? paint,
+      required Animation<double> enableAnimation,
+      required TextDirection textDirection}) {
+    bool isActive;
+    switch (textDirection) {
+      case TextDirection.ltr:
+        isActive = center.dx <= thumbCenter!.dx;
+        break;
+      case TextDirection.rtl:
+        isActive = center.dx >= thumbCenter!.dx;
+        break;
+    }
+
+    final double actualValue = (currentValue.runtimeType == DateTime
+        ? currentValue.millisecondsSinceEpoch.toDouble()
+        : currentValue) as double;
+
+    context.canvas.drawCircle(
+        center,
+        5,
+        Paint()
+          ..isAntiAlias = true
+          ..style = PaintingStyle.fill
+          ..color =
+              isActive ? _colorOfValue(actualValue / 100) : AppColors.colorE7);
   }
 }
