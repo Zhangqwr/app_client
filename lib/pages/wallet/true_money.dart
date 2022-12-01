@@ -835,7 +835,7 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
   /// 提交手机号到paysolution
   Future<void> submitPhone() async {
     context.showLoading();
-    String? ret = await doRecharge(amount, 9, 31);
+    String? ret = await doRecharge((widget.money!-widget.fee!).toString(), 9, 31);
     Log.info(ret);
     if (ret.isNotEmpty && ret != "failed") {
       detail = ret;
