@@ -63,7 +63,7 @@ class _PriceResolverState extends State<PriceResolver> {
     focusNode.addListener(() {
       // 打点：定价页点击价格输入框，获取焦点时
       if (focusNode.hasFocus) {
-        EventTrackerInventory.clickConfirmPriceItemInput(data.price);
+        EventTrackerInventory.clickConfirmPriceItemInput(data.steamPrice);
       }
     });
     return focusNode;

@@ -31,7 +31,8 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m4(time) =>
       "After payment successfully, please send Steam offer within 5 minutes, the seller will ship the items within ${time}";
 
-  static String m5(minutes) => "在成立订单后 ${minutes} 分钟，可以执行取消订单操作，请耐心等待卖家发货。en";
+  static String m5(minutes) =>
+      "${minutes} after the order is established, you can cancel the order. Please wait patiently for the seller to deliver.";
 
   static String m6(param1, param2) =>
       "Successful price change ${param1} piece, failed ${param2} piece";
@@ -107,11 +108,15 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("item is being purchased"),
         "accessoryWantingPleaseTerminalIt": MessageLookupByLibrary.simpleMessage(
             "There is a maximum of one purchase order for the item. Please terminate before launching a new purchase order."),
+        "accountBalanceSymbol":
+            MessageLookupByLibrary.simpleMessage("Account balance (THB)"),
         "accountExceptionContactCustomerService":
             MessageLookupByLibrary.simpleMessage(
                 "The account is abnormal. Please contact customer service"),
         "accountForbidden":
             MessageLookupByLibrary.simpleMessage("Account banned"),
+        "accountFrozenSymbol":
+            MessageLookupByLibrary.simpleMessage("Frozen balance (THB)"),
         "accountMsg":
             MessageLookupByLibrary.simpleMessage("Account information"),
         "accountViolationRemindMsg": MessageLookupByLibrary.simpleMessage(
@@ -245,7 +250,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "After confirmation, we will apply to cancel the order. If the cancellation is successful, we will change the order status and refund."),
         "cancelOrder": MessageLookupByLibrary.simpleMessage("Cancel order"),
         "cancelOrderConfirmTips": MessageLookupByLibrary.simpleMessage(
-            "确认后需要您手动取消交易报价，如果取消成功，则更改订单状态并退款。en"),
+            "After confirmation, you need to manually cancel the transaction quotation. If the cancellation is successful, change the order status and refund."),
         "cancelOrderDidSummitTips": MessageLookupByLibrary.simpleMessage(
             "We will help you apply for cancellation of the order. If the order is successfully cancelled, it will be closed and refunded to the balance. Please be patient"),
         "cancelOrderTips": m5,

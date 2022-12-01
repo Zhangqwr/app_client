@@ -39,9 +39,10 @@ abstract class ModifyPriceStockDate {
   /// 名称
   String? get name;
 
-  /// 售价
-  double get price;
+  /// dqf售价，用于定价
+  double get dqfPrice;
 
+  /// steam售价，用于定价
   double get steamPrice;
 
   String get currency;

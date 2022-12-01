@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/financial_flow_type.dart';
 import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/extensions/string.dart';
@@ -98,8 +99,8 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
     setState(() {
       user = context.read<UserModel>();
     });
-    return new Scaffold(
-      body: new Stack(
+    return Scaffold(
+      body: Stack(
         children: <Widget>[
           SizedBox(
             width: 750.w,
@@ -121,18 +122,22 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
               ),
               // 账号余额、冻结余额
               Container(
-                margin: EdgeInsets.only(left: 18, right: 18, top: 10),
+                margin: EdgeInsets.only(
+                    left: Dimens.screenPadding,
+                    right: Dimens.screenPadding,
+                    top: 10),
                 child: incomePrice(),
               ),
+              SizedBox(
+                height: 14,
+              ),
               Expanded(
-                child: Scaffold(
-                  body: ProviderWidget<WalletFlowLogData>(
-                    builder: buildWalletFlowLog,
-                    model: model,
-                    onModelReady: (model) => model.initData(),
-                    autoDispose: true,
-                    child: buildWalletFlowLog(context, model, null),
-                  ),
+                child: ProviderWidget<WalletFlowLogData>(
+                  builder: buildWalletFlowLog,
+                  model: model,
+                  onModelReady: (model) => model.initData(),
+                  autoDispose: true,
+                  child: buildWalletFlowLog(context, model, null),
                 ),
               )
             ],
@@ -152,7 +157,7 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
               top: 0, bottom: MediaQuery.of(context).padding.bottom),
           itemCount: model.listProcessed.length,
           separatorBuilder: (context, index) => const Divider(
-            height: 0,
+            height: 14,
             thickness: 0,
             color: Colors.transparent,
           ),
@@ -175,7 +180,7 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
   Widget buildItem(BuildContext context, WalletFlowLogModel item) {
     return Container(
       width: double.infinity,
-      margin: EdgeInsets.only(left: 18, right: 18, top: 14),
+      margin: EdgeInsets.symmetric(horizontal: Dimens.screenPadding),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8),
         color: AppColors.colorFFF,
@@ -332,7 +337,7 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
             borderRadius: BorderRadius.circular(8),
             color: Color.fromRGBO(255, 255, 255, 0.86),
           ),
-          padding: EdgeInsets.only(left: 18, right: 18, top: 23, bottom: 29),
+          padding: EdgeInsets.only(left: 15, right: 15, top: 20, bottom: 25),
           child: Column(
             children: [
               Row(
@@ -344,7 +349,7 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
                       user!.allBalance.insertSymbolAtStart(),
                       style: TextStyle(
                           color: AppColors.color333,
-                          fontSize: 31,
+                          fontSize: 26,
                           fontWeight: FontWeight.w500,
                           decoration: TextDecoration.none),
                     ),
@@ -356,7 +361,7 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
                       user!.freezeBalance.insertSymbolAtStart(),
                       style: TextStyle(
                           color: AppColors.color333,
-                          fontSize: 31,
+                          fontSize: 26,
                           fontWeight: FontWeight.w500,
                           decoration: TextDecoration.none),
                     ),
@@ -369,18 +374,18 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      "账号余额",
+                      S.current.accountBalanceSymbol,
                       style: TextStyle(
-                          color: AppColors.color333,
-                          fontSize: 14,
+                          color: AppColors.color666,
+                          fontSize: 12,
                           fontWeight: FontWeight.w500,
                           decoration: TextDecoration.none),
                     ),
                     Text(
-                      "冻结余额",
+                      S.current.accountFrozenSymbol,
                       style: TextStyle(
-                          color: AppColors.color333,
-                          fontSize: 14,
+                          color: AppColors.color666,
+                          fontSize: 12,
                           fontWeight: FontWeight.w500,
                           decoration: TextDecoration.none),
                     ),

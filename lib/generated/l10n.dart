@@ -8090,20 +8090,20 @@ class S {
     );
   }
 
-  /// `在成立订单后 {minutes} 分钟，可以执行取消订单操作，请耐心等待卖家发货。en`
+  /// `{minutes} after the order is established, you can cancel the order. Please wait patiently for the seller to deliver.`
   String cancelOrderTips(Object minutes) {
     return Intl.message(
-      '在成立订单后 $minutes 分钟，可以执行取消订单操作，请耐心等待卖家发货。en',
+      '$minutes after the order is established, you can cancel the order. Please wait patiently for the seller to deliver.',
       name: 'cancelOrderTips',
       desc: '',
       args: [minutes],
     );
   }
 
-  /// `确认后需要您手动取消交易报价，如果取消成功，则更改订单状态并退款。en`
+  /// `After confirmation, you need to manually cancel the transaction quotation. If the cancellation is successful, change the order status and refund.`
   String get cancelOrderConfirmTips {
     return Intl.message(
-      '确认后需要您手动取消交易报价，如果取消成功，则更改订单状态并退款。en',
+      'After confirmation, you need to manually cancel the transaction quotation. If the cancellation is successful, change the order status and refund.',
       name: 'cancelOrderConfirmTips',
       desc: '',
       args: [],
@@ -8585,6 +8585,26 @@ class S {
     return Intl.message(
       'Very slow selling price',
       name: 'slowestSellPrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Account balance (THB)`
+  String get accountBalanceSymbol {
+    return Intl.message(
+      'Account balance (THB)',
+      name: 'accountBalanceSymbol',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Frozen balance (THB)`
+  String get accountFrozenSymbol {
+    return Intl.message(
+      'Frozen balance (THB)',
+      name: 'accountFrozenSymbol',
       desc: '',
       args: [],
     );

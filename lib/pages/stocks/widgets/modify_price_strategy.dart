@@ -60,8 +60,10 @@ class ModifyPriceStrategy extends StatefulWidget {
 
 class _ModifyPriceStrategyState extends State<ModifyPriceStrategy>
     with TickerProviderStateMixin {
-  late final TabController tabController =
-      TabController(length: 2, vsync: this);
+  late final TabController tabController = TabController(length: 2, vsync: this)
+    ..addListener(() {
+      setState(() {});
+    });
 
   var _steamPercent = 70.0;
   @override

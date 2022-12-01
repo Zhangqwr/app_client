@@ -95,9 +95,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "accessoryWantingPleaseTerminalIt":
             MessageLookupByLibrary.simpleMessage(
                 "饰品最多存在一个求购订单，请先终止后再发起新的求购订单。"),
+        "accountBalanceSymbol":
+            MessageLookupByLibrary.simpleMessage("账号余额(泰铢)"),
         "accountExceptionContactCustomerService":
             MessageLookupByLibrary.simpleMessage("账号异常，请联系客服"),
         "accountForbidden": MessageLookupByLibrary.simpleMessage("账号封禁"),
+        "accountFrozenSymbol": MessageLookupByLibrary.simpleMessage("冻结余额(泰铢)"),
         "accountMsg": MessageLookupByLibrary.simpleMessage("账号信息"),
         "accountViolationRemindMsg":
             MessageLookupByLibrary.simpleMessage("检测到您的账号已违规，已封禁供应功能，请稍后再试"),

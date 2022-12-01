@@ -852,5 +852,7 @@
   "fasterSellPrice":"较快出售价格",
   "normalSellPrice":"正常出售价格",
   "slowerSellPrice":"较慢出售价格",
-  "slowestSellPrice":"极慢出售价格"
+  "slowestSellPrice":"极慢出售价格",
+  "accountBalanceSymbol":"账号余额(泰铢)",
+  "accountFrozenSymbol":"冻结余额(泰铢)"
 }

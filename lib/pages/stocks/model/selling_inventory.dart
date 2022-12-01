@@ -72,6 +72,12 @@ class SellingInventory implements SteamStockData, ModifyPriceStockDate {
   double get price => base.sellPrice.toDouble();
 
   @override
+  double get dqfPrice => base.localReferencePrice.toDouble();
+
+  @override
+  double get steamPrice => base.localSteamPrice.toDouble();
+
+  @override
   String get currency => base.currencyLocal;
 
   /// 我的库存就是在售卖中的
@@ -101,9 +107,6 @@ class SellingInventory implements SteamStockData, ModifyPriceStockDate {
 
   @override
   List<ModifyPriceStockDate>? children;
-
-  @override
-  double get steamPrice => base.localSteamPrice.toDouble();
 
   @override
   String? failReason;
