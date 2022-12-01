@@ -537,7 +537,8 @@ class AppRouter extends _i91.RootStackRouter {
       final queryParams = routeData.queryParams;
       final args = routeData.argsAs<TrueMoneyPageRouteArgs>(
           orElse: () => TrueMoneyPageRouteArgs(
-                money: queryParams.optString('money'),
+                money: queryParams.get('money'),
+                fee: queryParams.get('fee'),
                 businessType: queryParams.optInt('businessType'),
                 currency: queryParams.optString('currency'),
               ));
@@ -545,6 +546,7 @@ class AppRouter extends _i91.RootStackRouter {
         routeData: routeData,
         child: _i52.TrueMoneyPage(
           args.money,
+          args.fee,
           args.businessType,
           args.currency,
           key: args.key,
@@ -2420,7 +2422,8 @@ class PromptPayPageRouteArgs {
 /// [_i52.TrueMoneyPage]
 class TrueMoneyPageRoute extends _i91.PageRouteInfo<TrueMoneyPageRouteArgs> {
   TrueMoneyPageRoute({
-    required String? money,
+    required _i96.Decimal? money,
+    required _i96.Decimal? fee,
     required int? businessType,
     required String? currency,
     _i92.Key? key,
@@ -2429,12 +2432,14 @@ class TrueMoneyPageRoute extends _i91.PageRouteInfo<TrueMoneyPageRouteArgs> {
           path: '/my/wallet/trueMoney',
           args: TrueMoneyPageRouteArgs(
             money: money,
+            fee: fee,
             businessType: businessType,
             currency: currency,
             key: key,
           ),
           rawQueryParams: {
             'money': money,
+            'fee': fee,
             'businessType': businessType,
             'currency': currency,
           },
@@ -2446,12 +2451,15 @@ class TrueMoneyPageRoute extends _i91.PageRouteInfo<TrueMoneyPageRouteArgs> {
 class TrueMoneyPageRouteArgs {
   const TrueMoneyPageRouteArgs({
     required this.money,
+    required this.fee,
     required this.businessType,
     required this.currency,
     this.key,
   });
 
-  final String? money;
+  final _i96.Decimal? money;
+
+  final _i96.Decimal? fee;
 
   final int? businessType;
 
@@ -2461,7 +2469,7 @@ class TrueMoneyPageRouteArgs {
 
   @override
   String toString() {
-    return 'TrueMoneyPageRouteArgs{money: $money, businessType: $businessType, currency: $currency, key: $key}';
+    return 'TrueMoneyPageRouteArgs{money: $money, fee: $fee, businessType: $businessType, currency: $currency, key: $key}';
   }
 }
 

@@ -396,6 +396,8 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                   PayChannel.paySolutionTrueMoney,
                 ],
                 onPay: (int payType, String payFunction, int paymentChannelId,
+                    Decimal money,
+                    Decimal fee,
                     String currency) async {
                   EventTrackerWallet.confirmRecharge();
                   switch (payFunction) {
@@ -517,7 +519,8 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                       NavigatorUtils.push(
                               context,
                               TrueMoneyPageRoute(
-                                  money: _rechargeController.text,
+                                  money: money,
+                                  fee: fee,
                                   currency: currency,
                                   businessType:
                                       BusinessTypeEnum.recharge.typeCode))

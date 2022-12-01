@@ -39,13 +39,7 @@ class SuitRecommendListSection extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 8),
               child: Text(
                 // 多语言
-                (currentLocale.value?.languageCode == "zh"
-                    ? this.item.base.nameZh
-                    : (currentLocale.value?.languageCode == "en"
-                        ? this.item.base.nameEn
-                        : (currentLocale.value?.languageCode == "thai"
-                            ? this.item.base.nameThai
-                            : this.item.base.nameThai))),
+                this.item.base.name,
                 style: TextStyle(
                     color: AppColors.color333,
                     fontSize: 15,
