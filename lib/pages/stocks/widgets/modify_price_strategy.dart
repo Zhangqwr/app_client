@@ -1,4 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/stocks/price_strategy/default_price_strategy.dart';
@@ -85,14 +86,9 @@ class _ModifyPriceStrategyState extends State<ModifyPriceStrategy>
             padding: EdgeInsets.zero,
             indicator: const CustomHeaderUnderlineTabIndicator(
               insets: EdgeInsets.only(bottom: 1),
-              labelPadding: EdgeInsets.only(
-                right: 20,
-              ),
               indicatorWidth: 30,
             ),
-            labelPadding: const EdgeInsets.only(
-              right: 20,
-            ),
+            labelPadding: const EdgeInsets.symmetric(horizontal: 15),
             labelColor: AppColors.color333,
             labelStyle:
                 TextStyle(fontSize: 28.customFit, fontWeight: FontWeight.bold),
@@ -128,14 +124,15 @@ class _ModifyPriceStrategyState extends State<ModifyPriceStrategy>
               height: 1,
             ),
             Padding(
-              padding: EdgeInsets.only(left: 15, right: 15, top: 10),
+              padding: EdgeInsets.symmetric(horizontal: Dimens.screenPadding),
               child: SizedBox(
-                height: 40,
+                height: Dimens.toolbarHeight,
                 child: Row(
                   children: [
                     Flexible(
                       flex: 1,
                       child: AppButton.negative(
+                        height: 37,
                         alignment: Alignment.center,
                         text: S.current.close,
                         onPressed: widget.onCancel,
@@ -145,6 +142,7 @@ class _ModifyPriceStrategyState extends State<ModifyPriceStrategy>
                     Flexible(
                       flex: 3,
                       child: AppButton.positive(
+                        height: 37,
                         alignment: Alignment.center,
                         text: S.current.commonBtnTitleSure,
                         onPressed: widget.onCancel,
