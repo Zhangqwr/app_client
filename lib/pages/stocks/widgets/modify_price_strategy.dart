@@ -216,11 +216,10 @@ class _ModifyPriceStrategyState extends State<ModifyPriceStrategy>
         Text(_tipOfValue(_steamPercent / 100)),
         SfSliderTheme(
           data: SfSliderThemeData(
-            overlayColor: Colors.transparent,
-            overlayRadius: 15,
-            activeTrackHeight: 2,
-            inactiveTrackHeight: 2,
-          ),
+              overlayColor: Colors.transparent,
+              overlayRadius: 15,
+              activeTrackHeight: 2,
+              inactiveTrackHeight: 2),
           child: SfSlider(
             min: min,
             max: max,
@@ -346,17 +345,22 @@ class _SfThumbShape extends SfThumbShape {
         : currentValue) as double;
 
     paint = Paint();
-    paint.color = _colorOfValue(actualValue / 100);
+    paint.color = Colors.white;
 
-    super.paint(context, center,
-        parentBox: parentBox,
-        themeData: themeData,
-        currentValue: currentValue,
-        paint: paint,
-        enableAnimation: enableAnimation,
-        textDirection: textDirection,
-        thumb: thumb,
-        child: child);
+    final double radius = getPreferredSize(themeData).width / 2;
+    context.canvas.drawCircle(center, radius, paint);
+    if (child != null) {
+      context.paintChild(
+          child,
+          Offset(center.dx - (child.size.width) / 2,
+              center.dy - (child.size.height) / 2));
+    }
+
+    final Paint strokePaint = Paint()
+      ..color = _colorOfValue(actualValue / 100)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2;
+    context.canvas.drawCircle(center, radius, strokePaint);
   }
 }
 
