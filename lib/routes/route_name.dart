@@ -27,6 +27,9 @@ class RouteName {
   /// 更新steam cookie
   static const String steamUpdateCookie = "/steam/update_cookie";
 
+  /// 更新steam cookie
+  static const String revealSteamURL = "/steam/reveal_url";
+
   /// 注册后引导页1
   static const String guideOne = '/guide/transaction/first';
 

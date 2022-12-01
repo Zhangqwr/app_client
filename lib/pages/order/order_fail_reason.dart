@@ -1,7 +1,7 @@
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 
-/// 订单失败原因。参考https://git.code.tencent.com/durian/openapi/blob/master/doc/FailedCode.md
+/// 订单失败原因。参考 https://git.code.tencent.com/durian/openapi/blob/master/doc/FailedCode.md
 enum OrderFailReason {
   none, // 没有找到对应值
   payTimeout, // 付款超时	[optional]
@@ -21,6 +21,8 @@ enum OrderFailReason {
   buyerReceiveTimeout, // 买家收获超时	[optional]
   buyerAccountError, // 买家账号异常	[optional]
   sellerAccountError,
+  buyerCancelOrder,
+  sellerCancelOrder
 }
 
 extension CommonFailCodeStatusExtension on OrderFailReason {
@@ -44,6 +46,8 @@ extension CommonFailCodeStatusExtension on OrderFailReason {
     OrderFailReason.buyerReceiveTimeout: 15, // 买家收获超时	[optional]
     OrderFailReason.buyerAccountError: 16, // 买家账号异常	[optional]
     OrderFailReason.sellerAccountError: 17, // 17.卖家账号异常
+    OrderFailReason.buyerCancelOrder: 22,
+    OrderFailReason.sellerCancelOrder: 23,
   };
 
   // 获取错误状态对应的code
@@ -122,6 +126,10 @@ extension CommonFailCodeStatusExtension on OrderFailReason {
         return S.current.buyerAccountError;
       case OrderFailReason.sellerAccountError:
         return S.current.sellerAccountError;
+      case OrderFailReason.buyerCancelOrder:
+        return S.current.buyerCancelOrder;
+      case OrderFailReason.sellerCancelOrder:
+        return S.current.sellerCancelOrder;
     }
   }
 }

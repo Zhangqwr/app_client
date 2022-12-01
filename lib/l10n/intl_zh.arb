@@ -803,8 +803,8 @@
   "balanceFrozenUsDesc":"包含购买进行中订单的余额",
   "bindSteam":"绑定Steam",
   "cancelOrder":"取消订单",
-  "cancelOrderTips":"如果付款 {minutes}分钟 后卖家仍未发货，你可以选择取消购买，订单将退款",
-  "cancelOrderConfirmTips":"若频繁取消订单，您的steam账号或将被steam限制交易，现在就要取消订单吗？",
+  "cancelOrderTips":"在成立订单后 {minutes} 分钟，可以执行取消订单操作，请耐心等待卖家发货。",
+  "cancelOrderConfirmTips":"确认后需要您手动取消交易报价，如果取消成功，则更改订单状态并退款。",
   "waitingMore":"再等等",
   "reminderDelay":"资料的公开存在延迟",
   "expired":"已超时",
@@ -841,5 +841,7 @@
   "yesterday":"昨日",
   "stickerConfirmTips":"卖家需要确保上架后饰品印花信息与库存一致，发货前刮印花行为会导致账号被封禁",
   "noNext":"不再提示",
-  "reconfirm":"重新确认"
+  "reconfirm":"重新确认",
+  "commonBtnTitleToMarketShort":"前往市场",
+  "cancelDQFOrderConfirmTips":"确认后我们将申请取消该订单，如果取消成功，则更改订单状态并退款。"
 }

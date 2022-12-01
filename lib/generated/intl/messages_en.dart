@@ -31,8 +31,7 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m4(time) =>
       "After payment successfully, please send Steam offer within 5 minutes, the seller will ship the items within ${time}";
 
-  static String m5(minutes) =>
-      "If the seller still fails to deliver the items after ${minutes} of payment, you can choose to cancel the purchase and the order will be refunded";
+  static String m5(minutes) => "在成立订单后 ${minutes} 分钟，可以执行取消订单操作，请耐心等待卖家发货。en";
 
   static String m6(param1, param2) =>
       "Successful price change ${param1} piece, failed ${param2} piece";
@@ -241,9 +240,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "canTwoLevelText": MessageLookupByLibrary.simpleMessage(
             "Release to enter secondfloor"),
         "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
+        "cancelDQFOrderConfirmTips": MessageLookupByLibrary.simpleMessage(
+            "确认后我们将申请取消该订单，如果取消成功，则更改订单状态并退款。en"),
         "cancelOrder": MessageLookupByLibrary.simpleMessage("Cancel order"),
         "cancelOrderConfirmTips": MessageLookupByLibrary.simpleMessage(
-            "若频繁取消订单，您的steam账号或将被steam限制交易，现在就要取消订单吗？en"),
+            "确认后需要您手动取消交易报价，如果取消成功，则更改订单状态并退款。en"),
         "cancelOrderDidSummitTips": MessageLookupByLibrary.simpleMessage(
             "We will help you apply for cancellation of the order. If the order is successfully cancelled, it will be closed and refunded to the balance. Please be patient"),
         "cancelOrderTips": m5,
@@ -309,6 +310,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Termination"),
         "commonBtnTitleToMarket":
             MessageLookupByLibrary.simpleMessage("Go to the market"),
+        "commonBtnTitleToMarketShort":
+            MessageLookupByLibrary.simpleMessage("Market"),
         "commonBtnTitleWant": MessageLookupByLibrary.simpleMessage("Purchase"),
         "comparison": MessageLookupByLibrary.simpleMessage("Comparison"),
         "complete": MessageLookupByLibrary.simpleMessage("Complete"),

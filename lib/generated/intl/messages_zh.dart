@@ -30,7 +30,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m4(time) => "您支付成功后，请5分钟内发送Steam报价，卖家将在${time}内发货";
 
-  static String m5(minutes) => "如果付款 ${minutes}分钟 后卖家仍未发货，你可以选择取消购买，订单将退款";
+  static String m5(minutes) => "在成立订单后 ${minutes} 分钟，可以执行取消订单操作，请耐心等待卖家发货。";
 
   static String m6(param1, param2) => "成功改价 ${param1} 件，失败 ${param2} 件";
 
@@ -201,9 +201,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "canSeeInSellList": MessageLookupByLibrary.simpleMessage("可前往出售订单查看。"),
         "canTwoLevelText": MessageLookupByLibrary.simpleMessage("释放手势,进入二楼"),
         "cancel": MessageLookupByLibrary.simpleMessage("取消"),
+        "cancelDQFOrderConfirmTips": MessageLookupByLibrary.simpleMessage(
+            "确认后我们将申请取消该订单，如果取消成功，则更改订单状态并退款。"),
         "cancelOrder": MessageLookupByLibrary.simpleMessage("取消订单"),
         "cancelOrderConfirmTips": MessageLookupByLibrary.simpleMessage(
-            "若频繁取消订单，您的steam账号或将被steam限制交易，现在就要取消订单吗？"),
+            "确认后需要您手动取消交易报价，如果取消成功，则更改订单状态并退款。"),
         "cancelOrderDidSummitTips": MessageLookupByLibrary.simpleMessage(
             "我们将帮您申请取消订单，若成功取消则会 关闭该订单并退款至余额，请您耐心待待"),
         "cancelOrderTips": m5,
@@ -255,6 +257,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "commonBtnTitleSure": MessageLookupByLibrary.simpleMessage("确认"),
         "commonBtnTitleTermination": MessageLookupByLibrary.simpleMessage("终止"),
         "commonBtnTitleToMarket": MessageLookupByLibrary.simpleMessage("前往市场"),
+        "commonBtnTitleToMarketShort":
+            MessageLookupByLibrary.simpleMessage("前往市场"),
         "commonBtnTitleWant": MessageLookupByLibrary.simpleMessage("求购"),
         "comparison": MessageLookupByLibrary.simpleMessage("对比"),
         "complete": MessageLookupByLibrary.simpleMessage("完成"),
