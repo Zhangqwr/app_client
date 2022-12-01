@@ -12,9 +12,10 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:auto_route/auto_route.dart' as _i91;
+import 'package:decimal/decimal.dart' as _i97;
 import 'package:flutter/material.dart' as _i92;
 import 'package:openapi/openapi.dart' as _i94;
-import 'package:webview_flutter/webview_flutter.dart' as _i97;
+import 'package:webview_flutter/webview_flutter.dart' as _i98;
 
 import '../pages/app_main/root_tabs_page.dart' as _i1;
 import '../pages/browser/browser_page.dart' as _i56;
@@ -2422,8 +2423,8 @@ class PromptPayPageRouteArgs {
 /// [_i52.TrueMoneyPage]
 class TrueMoneyPageRoute extends _i91.PageRouteInfo<TrueMoneyPageRouteArgs> {
   TrueMoneyPageRoute({
-    required _i96.Decimal? money,
-    required _i96.Decimal? fee,
+    required _i97.Decimal? money,
+    required _i97.Decimal? fee,
     required int? businessType,
     required String? currency,
     _i92.Key? key,
@@ -2457,9 +2458,9 @@ class TrueMoneyPageRouteArgs {
     this.key,
   });
 
-  final _i96.Decimal? money;
+  final _i97.Decimal? money;
 
-  final _i96.Decimal? fee;
+  final _i97.Decimal? fee;
 
   final int? businessType;
 
@@ -2639,7 +2640,7 @@ class SteamWebViewPageRoute
     required String? token,
     required String? title,
     required String? url,
-    required List<_i97.WebViewCookie>? initialCookies,
+    required List<_i98.WebViewCookie>? initialCookies,
     _i92.Key? key,
   }) : super(
           SteamWebViewPageRoute.name,
@@ -2677,7 +2678,7 @@ class SteamWebViewPageRouteArgs {
 
   final String? url;
 
-  final List<_i97.WebViewCookie>? initialCookies;
+  final List<_i98.WebViewCookie>? initialCookies;
 
   final _i92.Key? key;
 
@@ -2695,7 +2696,7 @@ class InvisibleSteamWebViewPageRoute
     required String? token,
     required String? title,
     required String? url,
-    required List<_i97.WebViewCookie>? initialCookies,
+    required List<_i98.WebViewCookie>? initialCookies,
     _i92.Key? key,
   }) : super(
           InvisibleSteamWebViewPageRoute.name,
@@ -2733,7 +2734,7 @@ class InvisibleSteamWebViewPageRouteArgs {
 
   final String? url;
 
-  final List<_i97.WebViewCookie>? initialCookies;
+  final List<_i98.WebViewCookie>? initialCookies;
 
   final _i92.Key? key;
 

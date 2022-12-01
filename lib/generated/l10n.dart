@@ -8290,300 +8290,300 @@ class S {
     );
   }
 
-  /// `共 {count} 件，预收益 {amount}en`
+  /// `A total of {count} pieces, pre revenue {amount}`
   String sellEarningsTips(Object count, Object amount) {
     return Intl.message(
-      '共 $count 件，预收益 ${amount}en',
+      'A total of $count pieces, pre revenue $amount',
       name: 'sellEarningsTips',
       desc: '',
       args: [count, amount],
     );
   }
 
-  /// `设置价格en`
+  /// `Set Price`
   String get setPrice {
     return Intl.message(
-      '设置价格en',
+      'Set Price',
       name: 'setPrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `确认上架en`
+  /// `Confirm on sale`
   String get confirmSell {
     return Intl.message(
-      '确认上架en',
+      'Confirm on sale',
       name: 'confirmSell',
       desc: '',
       args: [],
     );
   }
 
-  /// `合并en`
+  /// `Merge`
   String get merge {
     return Intl.message(
-      '合并en',
+      'Merge',
       name: 'merge',
       desc: '',
       args: [],
     );
   }
 
-  /// `展开en`
+  /// `Split`
   String get split {
     return Intl.message(
-      '展开en',
+      'Split',
       name: 'split',
       desc: '',
       args: [],
     );
   }
 
-  /// `商家中心`
+  /// `Merchant Center`
   String get mineMenuItemTitleMerchantSet {
     return Intl.message(
-      '商家中心',
+      'Merchant Center',
       name: 'mineMenuItemTitleMerchantSet',
       desc: '',
       args: [],
     );
   }
 
-  /// `筛选`
+  /// `Screen`
   String get screenBtn {
     return Intl.message(
-      '筛选',
+      'Screen',
       name: 'screenBtn',
       desc: '',
       args: [],
     );
   }
 
-  /// `优惠最大`
+  /// `Maximum discount`
   String get maximumDiscount {
     return Intl.message(
-      '优惠最大',
+      'Maximum discount',
       name: 'maximumDiscount',
       desc: '',
       args: [],
     );
   }
 
-  /// `店铺已离线，无法上架新物品，请开启店铺状态后，再次上架。en`
+  /// `The store is offline, and new items cannot be put on sale. Please open the store status and put on sale again.`
   String get cannotSellWhenShopOffline {
     return Intl.message(
-      '店铺已离线，无法上架新物品，请开启店铺状态后，再次上架。en',
+      'The store is offline, and new items cannot be put on sale. Please open the store status and put on sale again.',
       name: 'cannotSellWhenShopOffline',
       desc: '',
       args: [],
     );
   }
 
-  /// `Steam参考价en`
+  /// `Steam reference price`
   String get steamReferencePrice {
     return Intl.message(
-      'Steam参考价en',
+      'Steam reference price',
       name: 'steamReferencePrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `当前版本`
+  /// `Current version`
   String get currentVersionNumber {
     return Intl.message(
-      '当前版本',
+      'Current version',
       name: 'currentVersionNumber',
       desc: '',
       args: [],
     );
   }
 
-  /// `新版更新`
+  /// `New version and update`
   String get newEditionUpdateText {
     return Intl.message(
-      '新版更新',
+      'New version and update',
       name: 'newEditionUpdateText',
       desc: '',
       args: [],
     );
   }
 
-  /// `有新版`
+  /// `New version available`
   String get newVersion {
     return Intl.message(
-      '有新版',
+      'New version available',
       name: 'newVersion',
       desc: '',
       args: [],
     );
   }
 
-  /// `无新版`
+  /// `No new version`
   String get oldVersion {
     return Intl.message(
-      '无新版',
+      'No new version',
       name: 'oldVersion',
       desc: '',
       args: [],
     );
   }
 
-  /// `今日`
+  /// `Today`
   String get today {
     return Intl.message(
-      '今日',
+      'Today',
       name: 'today',
       desc: '',
       args: [],
     );
   }
 
-  /// `昨日`
+  /// `Yesterday`
   String get yesterday {
     return Intl.message(
-      '昨日',
+      'Yesterday',
       name: 'yesterday',
       desc: '',
       args: [],
     );
   }
 
-  /// `卖家需要确保上架后饰品印花信息与库存一致，发货前刮印花行为会导致账号被封禁en`
+  /// `The seller needs to ensure that the printing information of the items on sale is consistent with the inventory, and scraping the printing before shipment will lead to the account being banned`
   String get stickerConfirmTips {
     return Intl.message(
-      '卖家需要确保上架后饰品印花信息与库存一致，发货前刮印花行为会导致账号被封禁en',
+      'The seller needs to ensure that the printing information of the items on sale is consistent with the inventory, and scraping the printing before shipment will lead to the account being banned',
       name: 'stickerConfirmTips',
       desc: '',
       args: [],
     );
   }
 
-  /// `不再提示en`
+  /// `Don't prompt again`
   String get noNext {
     return Intl.message(
-      '不再提示en',
+      'Don\'t prompt again',
       name: 'noNext',
       desc: '',
       args: [],
     );
   }
 
-  /// `重新确认en`
+  /// `Reconfirm`
   String get reconfirm {
     return Intl.message(
-      '重新确认en',
+      'Reconfirm',
       name: 'reconfirm',
       desc: '',
       args: [],
     );
   }
 
-  /// `Market`
+  /// `Go to Market`
   String get commonBtnTitleToMarketShort {
     return Intl.message(
-      'Market',
+      'Go to Market',
       name: 'commonBtnTitleToMarketShort',
       desc: '',
       args: [],
     );
   }
 
-  /// `确认后我们将申请取消该订单，如果取消成功，则更改订单状态并退款。en`
+  /// `After confirmation, we will apply to cancel the order. If the cancellation is successful, we will change the order status and refund.`
   String get cancelDQFOrderConfirmTips {
     return Intl.message(
-      '确认后我们将申请取消该订单，如果取消成功，则更改订单状态并退款。en',
+      'After confirmation, we will apply to cancel the order. If the cancellation is successful, we will change the order status and refund.',
       name: 'cancelDQFOrderConfirmTips',
       desc: '',
       args: [],
     );
   }
 
-  /// `推荐定价en`
+  /// `Recommended pricing`
   String get recommendPrice {
     return Intl.message(
-      '推荐定价en',
+      'Recommended pricing',
       name: 'recommendPrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `Steam定价en`
+  /// `Steam pricing`
   String get steamPrice {
     return Intl.message(
-      'Steam定价en',
+      'Steam pricing',
       name: 'steamPrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `超低价定价en`
+  /// `Ultra low price pricing`
   String get lowestPrice {
     return Intl.message(
-      '超低价定价en',
+      'Ultra low price pricing',
       name: 'lowestPrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `Steam原价en`
+  /// `Steam original price`
   String get steamOriginPrice {
     return Intl.message(
-      'Steam原价en',
+      'Steam original price',
       name: 'steamOriginPrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `极速出售价格en`
+  /// `Fast selling price`
   String get fastestSellPrice {
     return Intl.message(
-      '极速出售价格en',
+      'Fast selling price',
       name: 'fastestSellPrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `较快出售价格en`
+  /// `Faster selling price`
   String get fasterSellPrice {
     return Intl.message(
-      '较快出售价格en',
+      'Faster selling price',
       name: 'fasterSellPrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `正常出售价格en`
+  /// `Normal selling price`
   String get normalSellPrice {
     return Intl.message(
-      '正常出售价格en',
+      'Normal selling price',
       name: 'normalSellPrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `较慢出售价格en`
+  /// `Slow selling price`
   String get slowerSellPrice {
     return Intl.message(
-      '较慢出售价格en',
+      'Slow selling price',
       name: 'slowerSellPrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `极慢出售价格en`
+  /// `Very slow selling price`
   String get slowestSellPrice {
     return Intl.message(
-      '极慢出售价格en',
+      'Very slow selling price',
       name: 'slowestSellPrice',
       desc: '',
       args: [],

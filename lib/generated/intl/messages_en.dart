@@ -58,7 +58,8 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m16(min, max) => "2.The recharge limit is ${min}~${max}.";
 
-  static String m17(count, amount) => "共 ${count} 件，预收益 ${amount}en";
+  static String m17(count, amount) =>
+      "A total of ${count} pieces, pre revenue ${amount}";
 
   static String m18(days) =>
       "It has been submitted and is expected to arrive within ${days}";
@@ -241,7 +242,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "Release to enter secondfloor"),
         "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
         "cancelDQFOrderConfirmTips": MessageLookupByLibrary.simpleMessage(
-            "确认后我们将申请取消该订单，如果取消成功，则更改订单状态并退款。en"),
+            "After confirmation, we will apply to cancel the order. If the cancellation is successful, we will change the order status and refund."),
         "cancelOrder": MessageLookupByLibrary.simpleMessage("Cancel order"),
         "cancelOrderConfirmTips": MessageLookupByLibrary.simpleMessage(
             "确认后需要您手动取消交易报价，如果取消成功，则更改订单状态并退款。en"),
@@ -257,7 +258,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "cancellingBySeller": MessageLookupByLibrary.simpleMessage(
             "The seller has applied for cancellation"),
         "cannotSellWhenShopOffline": MessageLookupByLibrary.simpleMessage(
-            "店铺已离线，无法上架新物品，请开启店铺状态后，再次上架。en"),
+            "The store is offline, and new items cannot be put on sale. Please open the store status and put on sale again."),
         "carefullyOrnaments":
             MessageLookupByLibrary.simpleMessage("Selection of items"),
         "carefullyOrnamentsTitle":
@@ -311,7 +312,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "commonBtnTitleToMarket":
             MessageLookupByLibrary.simpleMessage("Go to the market"),
         "commonBtnTitleToMarketShort":
-            MessageLookupByLibrary.simpleMessage("Market"),
+            MessageLookupByLibrary.simpleMessage("Go to Market"),
         "commonBtnTitleWant": MessageLookupByLibrary.simpleMessage("Purchase"),
         "comparison": MessageLookupByLibrary.simpleMessage("Comparison"),
         "complete": MessageLookupByLibrary.simpleMessage("Complete"),
@@ -329,7 +330,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Confirm phone number"),
         "confirmProvide":
             MessageLookupByLibrary.simpleMessage("Confirm supply"),
-        "confirmSell": MessageLookupByLibrary.simpleMessage("确认上架en"),
+        "confirmSell": MessageLookupByLibrary.simpleMessage("Confirm on sale"),
         "confirmTermination":
             MessageLookupByLibrary.simpleMessage("Confirm Termination"),
         "confirmToWithdraw":
@@ -374,7 +375,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "currentSelling":
             MessageLookupByLibrary.simpleMessage("Current selling"),
         "currentSellingNum": MessageLookupByLibrary.simpleMessage("On sale"),
-        "currentVersionNumber": MessageLookupByLibrary.simpleMessage("当前版本"),
+        "currentVersionNumber":
+            MessageLookupByLibrary.simpleMessage("Current version"),
         "currentWanting":
             MessageLookupByLibrary.simpleMessage("Current purchase order"),
         "currentWantingNum": m9,
@@ -419,8 +421,10 @@ class MessageLookup extends MessageLookupByLibrary {
             "The operation failure, try it again?"),
         "failedToGetPleaseTryAgain": MessageLookupByLibrary.simpleMessage(
             "Failed to get, please try again."),
-        "fasterSellPrice": MessageLookupByLibrary.simpleMessage("较快出售价格en"),
-        "fastestSellPrice": MessageLookupByLibrary.simpleMessage("极速出售价格en"),
+        "fasterSellPrice":
+            MessageLookupByLibrary.simpleMessage("Faster selling price"),
+        "fastestSellPrice":
+            MessageLookupByLibrary.simpleMessage("Fast selling price"),
         "fillInfo": MessageLookupByLibrary.simpleMessage("Fill now"),
         "filterSortAbrasionAscending":
             MessageLookupByLibrary.simpleMessage("Highest float"),
@@ -609,7 +613,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "lowPrice": MessageLookupByLibrary.simpleMessage("Lowest price"),
         "lowPriceInfo": MessageLookupByLibrary.simpleMessage(
             "CS2GO provide the lowest price"),
-        "lowestPrice": MessageLookupByLibrary.simpleMessage("超低价定价en"),
+        "lowestPrice":
+            MessageLookupByLibrary.simpleMessage("Ultra low price pricing"),
         "makeSteamInventoryVisible": MessageLookupByLibrary.simpleMessage(
             "Make the Steam inventory visible"),
         "marketItemNotExist":
@@ -620,8 +625,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "maxWantPrice": MessageLookupByLibrary.simpleMessage(
             "The max purchase order price"),
         "maxWithdraw": MessageLookupByLibrary.simpleMessage("Maximum withdraw"),
-        "maximumDiscount": MessageLookupByLibrary.simpleMessage("优惠最大"),
-        "merge": MessageLookupByLibrary.simpleMessage("合并en"),
+        "maximumDiscount":
+            MessageLookupByLibrary.simpleMessage("Maximum discount"),
+        "merge": MessageLookupByLibrary.simpleMessage("Merge"),
         "message": MessageLookupByLibrary.simpleMessage("Message"),
         "minPrice": MessageLookupByLibrary.simpleMessage("The min price"),
         "minSellPrice":
@@ -635,7 +641,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "mineMenuItemTitleHelpCenter":
             MessageLookupByLibrary.simpleMessage("Help center"),
         "mineMenuItemTitleMerchantSet":
-            MessageLookupByLibrary.simpleMessage("商家中心"),
+            MessageLookupByLibrary.simpleMessage("Merchant Center"),
         "mineMenuItemTitleMyCollect":
             MessageLookupByLibrary.simpleMessage("Collection"),
         "mineMenuItemTitleMyWant":
@@ -679,8 +685,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "needVerifyYourSteamAccount": MessageLookupByLibrary.simpleMessage(
             "Your Steam login is invalid, please log in again"),
         "networkError": MessageLookupByLibrary.simpleMessage("Network error"),
-        "newEditionUpdateText": MessageLookupByLibrary.simpleMessage("新版更新"),
-        "newVersion": MessageLookupByLibrary.simpleMessage("有新版"),
+        "newEditionUpdateText":
+            MessageLookupByLibrary.simpleMessage("New version and update"),
+        "newVersion":
+            MessageLookupByLibrary.simpleMessage("New version available"),
         "nextStep": MessageLookupByLibrary.simpleMessage("Next step"),
         "nickName": MessageLookupByLibrary.simpleMessage("Nick name"),
         "noCollectClass": MessageLookupByLibrary.simpleMessage("No collection"),
@@ -690,10 +698,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "noFeeInPromotionPeriod": MessageLookupByLibrary.simpleMessage(
             "(During the event, the handling fee will be waived)"),
         "noMoreText": MessageLookupByLibrary.simpleMessage("No more data"),
-        "noNext": MessageLookupByLibrary.simpleMessage("不再提示en"),
+        "noNext": MessageLookupByLibrary.simpleMessage("Don\'t prompt again"),
         "noneTransaction":
             MessageLookupByLibrary.simpleMessage("Can\'t be traded"),
-        "normalSellPrice": MessageLookupByLibrary.simpleMessage("正常出售价格en"),
+        "normalSellPrice":
+            MessageLookupByLibrary.simpleMessage("Normal selling price"),
         "normalTransaction":
             MessageLookupByLibrary.simpleMessage("Normal trading"),
         "noticeSystem":
@@ -706,7 +715,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "offLine": MessageLookupByLibrary.simpleMessage("Offline"),
         "officialCustomerService":
             MessageLookupByLibrary.simpleMessage("Official customer service"),
-        "oldVersion": MessageLookupByLibrary.simpleMessage("无新版"),
+        "oldVersion": MessageLookupByLibrary.simpleMessage("No new version"),
         "onLine": MessageLookupByLibrary.simpleMessage("Online"),
         "onSellFail": MessageLookupByLibrary.simpleMessage("On sell failed"),
         "onSelling": MessageLookupByLibrary.simpleMessage("On sell"),
@@ -887,12 +896,13 @@ class MessageLookup extends MessageLookupByLibrary {
             "3.A refund service charge of 1% of the recharge amount will be charged for the refund."),
         "rechargeNote4": MessageLookupByLibrary.simpleMessage(
             "4. Please contact customer service in case of any problem in recharging"),
-        "recommendPrice": MessageLookupByLibrary.simpleMessage("推荐定价en"),
+        "recommendPrice":
+            MessageLookupByLibrary.simpleMessage("Recommended pricing"),
         "recommendSection":
             MessageLookupByLibrary.simpleMessage("Recommend section"),
         "recommendSectionTitle": MessageLookupByLibrary.simpleMessage(
             "The most professional CSGO item set"),
-        "reconfirm": MessageLookupByLibrary.simpleMessage("重新确认en"),
+        "reconfirm": MessageLookupByLibrary.simpleMessage("Reconfirm"),
         "referencePrice":
             MessageLookupByLibrary.simpleMessage("Reference price"),
         "referencePrices":
@@ -926,7 +936,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "saveSuccess": MessageLookupByLibrary.simpleMessage("Saved"),
         "scanQRCodeToPay": MessageLookupByLibrary.simpleMessage(
             "Mobile phone scanning QR code payment"),
-        "screenBtn": MessageLookupByLibrary.simpleMessage("筛选"),
+        "screenBtn": MessageLookupByLibrary.simpleMessage("Screen"),
         "searchHistory": MessageLookupByLibrary.simpleMessage("Search history"),
         "selectDownTheShelvesGoods": MessageLookupByLibrary.simpleMessage(
             "Please select the items you want to off sale"),
@@ -989,7 +999,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Server no response"),
         "serviceCharge": MessageLookupByLibrary.simpleMessage("Service charge"),
         "serviceFee": MessageLookupByLibrary.simpleMessage("Service fee"),
-        "setPrice": MessageLookupByLibrary.simpleMessage("设置价格en"),
+        "setPrice": MessageLookupByLibrary.simpleMessage("Set Price"),
         "setting": MessageLookupByLibrary.simpleMessage("Setting"),
         "settingAbout": MessageLookupByLibrary.simpleMessage("About"),
         "settingAccount":
@@ -1025,9 +1035,11 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Skip Steam Settings"),
         "slogan": MessageLookupByLibrary.simpleMessage(
             "CS2GO is a convenient and safe trading platform"),
-        "slowerSellPrice": MessageLookupByLibrary.simpleMessage("较慢出售价格en"),
-        "slowestSellPrice": MessageLookupByLibrary.simpleMessage("极慢出售价格en"),
-        "split": MessageLookupByLibrary.simpleMessage("展开en"),
+        "slowerSellPrice":
+            MessageLookupByLibrary.simpleMessage("Slow selling price"),
+        "slowestSellPrice":
+            MessageLookupByLibrary.simpleMessage("Very slow selling price"),
+        "split": MessageLookupByLibrary.simpleMessage("Split"),
         "steamAccountError": MessageLookupByLibrary.simpleMessage(
             "Steam accounts cannot be traded"),
         "steamAccountNotMatch": MessageLookupByLibrary.simpleMessage(
@@ -1054,12 +1066,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "steamInventoryPrivate": MessageLookupByLibrary.simpleMessage(
             "Steam stock is not publicly available"),
         "steamMarket": MessageLookupByLibrary.simpleMessage("Steam market"),
-        "steamOriginPrice": MessageLookupByLibrary.simpleMessage("Steam原价en"),
+        "steamOriginPrice":
+            MessageLookupByLibrary.simpleMessage("Steam original price"),
         "steamPerfectInformation":
             MessageLookupByLibrary.simpleMessage("Complete Steam information"),
-        "steamPrice": MessageLookupByLibrary.simpleMessage("Steam定价en"),
+        "steamPrice": MessageLookupByLibrary.simpleMessage("Steam pricing"),
         "steamReferencePrice":
-            MessageLookupByLibrary.simpleMessage("Steam参考价en"),
+            MessageLookupByLibrary.simpleMessage("Steam reference price"),
         "steamRegisterTimeUnavailable": MessageLookupByLibrary.simpleMessage(
             "Unable to get Steam registration time."),
         "steamTradeUrlError": MessageLookupByLibrary.simpleMessage(
@@ -1085,7 +1098,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "step4Title":
             MessageLookupByLibrary.simpleMessage("Delivery by seller"),
         "stickerConfirmTips": MessageLookupByLibrary.simpleMessage(
-            "卖家需要确保上架后饰品印花信息与库存一致，发货前刮印花行为会导致账号被封禁en"),
+            "The seller needs to ensure that the printing information of the items on sale is consistent with the inventory, and scraping the printing before shipment will lead to the account being banned"),
         "stickers": MessageLookupByLibrary.simpleMessage("Stickers"),
         "stickersAbrasion":
             MessageLookupByLibrary.simpleMessage("Stickers Wear value"),
@@ -1136,7 +1149,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "toTheShelvesConfirm":
             MessageLookupByLibrary.simpleMessage("On sale confirm"),
         "toTheShelvesResultNumberNotice": m21,
-        "today": MessageLookupByLibrary.simpleMessage("今日"),
+        "today": MessageLookupByLibrary.simpleMessage("Today"),
         "tooManyWithdraw": MessageLookupByLibrary.simpleMessage(
             "The number of withdrawals that day has reached the maximum."),
         "tooMuchBuyOrderPleaseTryAgainLater":
@@ -1447,7 +1460,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "4. Please contact customer service in case of any problem with cash withdrawal"),
         "wrongSteamAccountError": MessageLookupByLibrary.simpleMessage(
             "Wrong Steam account, please login again."),
-        "yesterday": MessageLookupByLibrary.simpleMessage("昨日"),
+        "yesterday": MessageLookupByLibrary.simpleMessage("Yesterday"),
         "youCancelOrder": MessageLookupByLibrary.simpleMessage(
             "You have cancelled the order"),
         "youShouldResponseInTimeAfterBuy": m30,

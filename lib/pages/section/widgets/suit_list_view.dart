@@ -20,6 +20,9 @@ class SuitDataListModel extends ViewStateRefreshListModel<SuitListItemModel> {
 
   final PageNameEnum pageName;
 
+  @override
+  int get pageSize => 10;
+
   /// 过滤参数Model
   final FilterRequestParameter _filterParameter = FilterRequestParameter();
 
@@ -94,7 +97,7 @@ class SuitDataListModel extends ViewStateRefreshListModel<SuitListItemModel> {
     final api = BaseNetWork.instance.openapi.getMarketApi();
     // 筛选器参数更新，打点需要同步更新
     Response<PackListAppModelsSchemasSuitSuitWithItems> suits =
-        await api.sectionSuit(page: pageNum);
+        await api.sectionSuit(page: pageNum, limit: pageSize);
 
     if (suits.data!.code == 0) {
       final result = suits.data!.data?.asList() ?? [];
