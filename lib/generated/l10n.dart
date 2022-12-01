@@ -8499,6 +8499,96 @@ class S {
       args: [],
     );
   }
+
+  /// `推荐定价en`
+  String get recommendPrice {
+    return Intl.message(
+      '推荐定价en',
+      name: 'recommendPrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Steam定价en`
+  String get steamPrice {
+    return Intl.message(
+      'Steam定价en',
+      name: 'steamPrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `超低价定价en`
+  String get lowestPrice {
+    return Intl.message(
+      '超低价定价en',
+      name: 'lowestPrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Steam原价en`
+  String get steamOriginPrice {
+    return Intl.message(
+      'Steam原价en',
+      name: 'steamOriginPrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `极速出售价格en`
+  String get fastestSellPrice {
+    return Intl.message(
+      '极速出售价格en',
+      name: 'fastestSellPrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `较快出售价格en`
+  String get fasterSellPrice {
+    return Intl.message(
+      '较快出售价格en',
+      name: 'fasterSellPrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `正常出售价格en`
+  String get normalSellPrice {
+    return Intl.message(
+      '正常出售价格en',
+      name: 'normalSellPrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `较慢出售价格en`
+  String get slowerSellPrice {
+    return Intl.message(
+      '较慢出售价格en',
+      name: 'slowerSellPrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `极慢出售价格en`
+  String get slowestSellPrice {
+    return Intl.message(
+      '极慢出售价格en',
+      name: 'slowestSellPrice',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -103,5 +103,6 @@ _resolveInitialDeepLink() async {
 _setupCheckerPresets() {
   RequirementChecker.resetPresets([
     RequirementItem.serverMessage,
+    RequirementItem.justPrompt,
   ]);
 }

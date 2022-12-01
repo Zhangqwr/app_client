@@ -843,5 +843,14 @@
   "noNext":"不再提示en",
   "reconfirm":"重新确认en",
   "commonBtnTitleToMarketShort":"Market",
-  "cancelDQFOrderConfirmTips":"确认后我们将申请取消该订单，如果取消成功，则更改订单状态并退款。en"
+  "cancelDQFOrderConfirmTips":"确认后我们将申请取消该订单，如果取消成功，则更改订单状态并退款。en",
+  "recommendPrice":"推荐定价en",
+  "steamPrice":"Steam定价en",
+  "lowestPrice":"超低价定价en",
+  "steamOriginPrice":"Steam原价en",
+  "fastestSellPrice":"极速出售价格en",
+  "fasterSellPrice":"较快出售价格en",
+  "normalSellPrice":"正常出售价格en",
+  "slowerSellPrice":"较慢出售价格en",
+  "slowestSellPrice":"极慢出售价格en"
 }

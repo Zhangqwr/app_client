@@ -1,7 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/dialogs/cancel_order_confirm_dialog.dart';
 import 'package:cs2go_app/dialogs/cancel_order_delayed_dialog.dart';
 import 'package:cs2go_app/dialogs/cancel_order_fail_dialog.dart';
@@ -134,8 +133,7 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
                 ],
               ),
             ),
-            if (order.getTips().hasAction || order.isDisplayCancel)
-              _buildOperationBar(context, order),
+            if (order.getTips().hasAction) _buildOperationBar(context, order),
           ],
         );
       },
@@ -159,36 +157,15 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
         height: 1,
       ),
       Padding(
-        padding: EdgeInsets.only(left: 15, top: 10, right: 15),
+        padding: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
         child: SizedBox(
           height: 37,
-          child: Row(
-            children: [
-              if (data.isDisplayCancel) ...[
-                Flexible(
-                  flex: 1,
-                  child: AppButton.negative(
-                    text: S.current.cancelOrder,
-                    alignment: Alignment.center,
-                    onPressed: debounce(() {
-                      _cancelOrder(data);
-                    }),
-                  ),
-                ),
-                Gaps.hGap10,
-              ],
-              if (tips.hasAction)
-                Flexible(
-                  flex: 3,
-                  child: AppButton.positive(
-                    text: tips.actionLabel ?? "",
-                    alignment: Alignment.center,
-                    onPressed: debounce(() {
-                      _dispatchOrderActions(data);
-                    }),
-                  ),
-                ),
-            ],
+          child: AppButton.positive(
+            text: tips.actionLabel ?? "",
+            alignment: Alignment.center,
+            onPressed: debounce(() {
+              _dispatchOrderActions(data);
+            }),
           ),
         ),
       )
@@ -223,6 +200,9 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
         _confirmToken(data);
         EventTrackerOrder.clickOrderDetailOperationBtn('Steam令牌确认');
         break;
+      case OrderStatusActionType.cancelOrder:
+        _cancelOrder(data);
+        break;
     }
   }
 
@@ -231,29 +211,54 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
       presentCancelOrderDelayedDialog(context);
       return;
     }
-    final ret = await presentCancelOrderConfirmDialog(context);
-    if (ret != true) {
-      return;
-    }
-    if (order.tradeOfferId != null) {
-      _receiveOrder(order);
-      return;
-    }
-    try {
-      context.showLoading();
-      final resp = await BaseNetWork.instance.openapi.getOrderApi().cancelOrder(
-          orderCancel: OrderCancel((i) => i.orderId = order.orderId));
-      context.hideLoading();
-      if (resp.data?.code == 0) {
-        presentCancelOrderSuccessDialog(context);
-      } else {
-        presentCancelOrderFailDialog(
-            context, resp.data?.msg ?? S.current.unknownError);
+
+    /// dqf订单，通过接口取消。用户直接的订单，自己取消
+    if (order.isDQFOrder) {
+      final ret = await presentCancelDQFOrderConfirmDialog(context);
+      if (ret != true) {
+        return;
       }
-    } catch (e) {
-      context.hideLoading();
-      presentCancelOrderFailDialog(context, e.asErrorString());
+      if ((order.cancelStatus ?? 0) > 0) {
+        context.showLoading();
+        await Future.delayed(Duration(seconds: 1));
+        context.hideLoading();
+        await presentCancelOrderSuccessDialog(context);
+        _reloadOrder();
+        return;
+      }
+      try {
+        context.showLoading();
+        final resp = await BaseNetWork.instance.openapi
+            .getOrderApi()
+            .cancelOrder(
+                orderCancel: OrderCancel((i) => i.orderId = order.orderId));
+        context.hideLoading();
+        if (resp.data?.code == 0) {
+          await presentCancelOrderSuccessDialog(context);
+        } else {
+          await presentCancelOrderFailDialog(
+              context, resp.data?.msg ?? S.current.unknownError);
+        }
+        _reloadOrder();
+      } catch (e) {
+        context.hideLoading();
+        presentCancelOrderFailDialog(context, e.asErrorString());
+      }
+    } else {
+      final ret = await presentCancelOrderConfirmDialog(context);
+      if (ret != true) {
+        return;
+      }
+      _revealSteamTradeOffers();
     }
+  }
+
+  _revealSteamTradeOffers() async {
+    var _userModel = Provider.of<UserModel>(context, listen: false);
+    final url =
+        "https://steamcommunity.com/profiles/${_userModel.user?.steamId}/tradeoffers/sent/";
+    await context.router.push(RevealSteamURLPageRoute(url: url));
+    _reloadOrder();
   }
 
   /// 未支付的需要支付
@@ -357,20 +362,24 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
 
   /// 待接收报价的需要接收报价
   _receiveOrder(Order data) async {
+    String url =
+        "https://steamcommunity.com/tradeoffer/" + data.tradeOfferId.toString();
+    _revealSteamURL(url);
+  }
+
+  _revealSteamURL(String url) async {
     var _userModel = Provider.of<UserModel>(context, listen: false);
     String title = "STEAM";
     String? token = await _userModel.getToken();
-    String url =
-        "https://steamcommunity.com/tradeoffer/" + data.tradeOfferId.toString();
-    url = Uri.encodeComponent(url);
     NavigatorUtils.push(
-            context,
-            SteamWebViewPageRoute(
-                token: token,
-                title: title,
-                url: url,
-                initialCookies: SteamUtils.getSteamCookies()))
-        .then((data) async {
+      context,
+      SteamWebViewPageRoute(
+        token: token,
+        title: title,
+        url: url,
+        initialCookies: SteamUtils.getSteamCookies(),
+      ),
+    ).then((data) async {
       _reloadOrder();
     });
   }

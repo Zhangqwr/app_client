@@ -339,6 +339,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("操作失败，是否再次尝试"),
         "failedToGetPleaseTryAgain":
             MessageLookupByLibrary.simpleMessage("获取失败，请重试"),
+        "fasterSellPrice": MessageLookupByLibrary.simpleMessage("较快出售价格"),
+        "fastestSellPrice": MessageLookupByLibrary.simpleMessage("极速出售价格"),
         "fillInfo": MessageLookupByLibrary.simpleMessage("立即完善"),
         "filterSortAbrasionAscending":
             MessageLookupByLibrary.simpleMessage("磨损升序"),
@@ -486,6 +488,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "lowPrice": MessageLookupByLibrary.simpleMessage("最低的价格"),
         "lowPriceInfo":
             MessageLookupByLibrary.simpleMessage("CS2GO提供全网最低的饰品价格"),
+        "lowestPrice": MessageLookupByLibrary.simpleMessage("超低价定价"),
         "makeSteamInventoryVisible":
             MessageLookupByLibrary.simpleMessage("公开 Steam 库存"),
         "marketItemNotExist": MessageLookupByLibrary.simpleMessage("饰品已售出"),
@@ -558,6 +561,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "noMoreText": MessageLookupByLibrary.simpleMessage("没有更多数据了"),
         "noNext": MessageLookupByLibrary.simpleMessage("不再提示"),
         "noneTransaction": MessageLookupByLibrary.simpleMessage("不可交易"),
+        "normalSellPrice": MessageLookupByLibrary.simpleMessage("正常出售价格"),
         "normalTransaction": MessageLookupByLibrary.simpleMessage("正常交易"),
         "noticeSystem": MessageLookupByLibrary.simpleMessage("系统通知"),
         "noticeTransaction": MessageLookupByLibrary.simpleMessage("交易通知"),
@@ -718,6 +722,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("3.充值退款将收取充值金额的1%作为退款服务费。"),
         "rechargeNote4":
             MessageLookupByLibrary.simpleMessage("4.充值如遇到问题，请联系客服"),
+        "recommendPrice": MessageLookupByLibrary.simpleMessage("推荐定价"),
         "recommendSection": MessageLookupByLibrary.simpleMessage("套装推荐"),
         "recommendSectionTitle":
             MessageLookupByLibrary.simpleMessage("最专业的CSGO饰品套装搭配"),
@@ -818,6 +823,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "skip": MessageLookupByLibrary.simpleMessage("跳过"),
         "skipSteamSetting": MessageLookupByLibrary.simpleMessage("跳过Steam设置"),
         "slogan": MessageLookupByLibrary.simpleMessage("CS2GO是一个方便、安全的物品交易平台。"),
+        "slowerSellPrice": MessageLookupByLibrary.simpleMessage("较慢出售价格"),
+        "slowestSellPrice": MessageLookupByLibrary.simpleMessage("极慢出售价格"),
         "split": MessageLookupByLibrary.simpleMessage("展开"),
         "steamAccountError":
             MessageLookupByLibrary.simpleMessage("Steam账号无法交易"),
@@ -845,8 +852,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "steamInventoryPrivate":
             MessageLookupByLibrary.simpleMessage("Steam库存未公开"),
         "steamMarket": MessageLookupByLibrary.simpleMessage("Steam 市场"),
+        "steamOriginPrice": MessageLookupByLibrary.simpleMessage("Steam原价"),
         "steamPerfectInformation":
             MessageLookupByLibrary.simpleMessage("完善Steam信息"),
+        "steamPrice": MessageLookupByLibrary.simpleMessage("Steam定价"),
         "steamReferencePrice": MessageLookupByLibrary.simpleMessage("Steam参考价"),
         "steamRegisterTimeUnavailable":
             MessageLookupByLibrary.simpleMessage("无法获取Steam注册时间"),

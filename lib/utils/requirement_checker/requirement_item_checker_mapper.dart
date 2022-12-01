@@ -61,6 +61,8 @@ extension Mapper on RequirementItem {
         return SteamGuardChecker();
       case RequirementItem.serverMessage:
         return ServerMessageChecker();
+      case RequirementItem.justPrompt:
+        return JustPromptChecker();
     }
   }
 }

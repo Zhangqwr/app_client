@@ -87,4 +87,7 @@ enum RequirementItem {
 
   /// 是否绑定手机号
   phoneBinding,
+
+  /// 提示服务器消息，用于兜底处理
+  justPrompt,
 }
