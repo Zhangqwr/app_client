@@ -250,10 +250,10 @@ class S {
     );
   }
 
-  /// `Chinese, Simplified`
+  /// `English`
   String get languageCurrent {
     return Intl.message(
-      'Chinese, Simplified',
+      'English',
       name: 'languageCurrent',
       desc: '',
       args: [],
@@ -8090,20 +8090,20 @@ class S {
     );
   }
 
-  /// `If the seller still fails to deliver the items after {minutes} of payment, you can choose to cancel the purchase and the order will be refunded`
+  /// `在成立订单后 {minutes} 分钟，可以执行取消订单操作，请耐心等待卖家发货。en`
   String cancelOrderTips(Object minutes) {
     return Intl.message(
-      'If the seller still fails to deliver the items after $minutes of payment, you can choose to cancel the purchase and the order will be refunded',
+      '在成立订单后 $minutes 分钟，可以执行取消订单操作，请耐心等待卖家发货。en',
       name: 'cancelOrderTips',
       desc: '',
       args: [minutes],
     );
   }
 
-  /// `若频繁取消订单，您的steam账号或将被steam限制交易，现在就要取消订单吗？en`
+  /// `确认后需要您手动取消交易报价，如果取消成功，则更改订单状态并退款。en`
   String get cancelOrderConfirmTips {
     return Intl.message(
-      '若频繁取消订单，您的steam账号或将被steam限制交易，现在就要取消订单吗？en',
+      '确认后需要您手动取消交易报价，如果取消成功，则更改订单状态并退款。en',
       name: 'cancelOrderConfirmTips',
       desc: '',
       args: [],
@@ -8475,6 +8475,26 @@ class S {
     return Intl.message(
       '重新确认en',
       name: 'reconfirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Market`
+  String get commonBtnTitleToMarketShort {
+    return Intl.message(
+      'Market',
+      name: 'commonBtnTitleToMarketShort',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `确认后我们将申请取消该订单，如果取消成功，则更改订单状态并退款。en`
+  String get cancelDQFOrderConfirmTips {
+    return Intl.message(
+      '确认后我们将申请取消该订单，如果取消成功，则更改订单状态并退款。en',
+      name: 'cancelDQFOrderConfirmTips',
       desc: '',
       args: [],
     );

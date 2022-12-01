@@ -19,7 +19,7 @@
   "placeholderNoDataMsg":"No data",
   "placeholderNoNoticeMsg":"No notices",
   "placeholderInvalidDataMsg":"Invalid data",
-  "languageCurrent":"Chinese, Simplified",
+  "languageCurrent":"English",
   "languageChineseSimplified":"简体中文",
   "languageChineseSimplifiedDesc":"Chinese, Simplified",
   "languageEnglish":"English",
@@ -803,8 +803,8 @@
   "balanceFrozenUsDesc":"Include balance of purchase order in progress",
   "bindSteam":"Bind to the Steam",
   "cancelOrder":"Cancel order",
-  "cancelOrderTips":"If the seller still fails to deliver the items after {minutes} of payment, you can choose to cancel the purchase and the order will be refunded",
-  "cancelOrderConfirmTips":"若频繁取消订单，您的steam账号或将被steam限制交易，现在就要取消订单吗？en",
+  "cancelOrderTips":"在成立订单后 {minutes} 分钟，可以执行取消订单操作，请耐心等待卖家发货。en",
+  "cancelOrderConfirmTips":"确认后需要您手动取消交易报价，如果取消成功，则更改订单状态并退款。en",
   "waitingMore":"Wait",
   "reminderDelay":"Status will update in several minutes",
   "expired":"expired",
@@ -841,5 +841,7 @@
   "yesterday":"昨日",
   "stickerConfirmTips":"卖家需要确保上架后饰品印花信息与库存一致，发货前刮印花行为会导致账号被封禁en",
   "noNext":"不再提示en",
-  "reconfirm":"重新确认en"
+  "reconfirm":"重新确认en",
+  "commonBtnTitleToMarketShort":"Market",
+  "cancelDQFOrderConfirmTips":"确认后我们将申请取消该订单，如果取消成功，则更改订单状态并退款。en"
 }

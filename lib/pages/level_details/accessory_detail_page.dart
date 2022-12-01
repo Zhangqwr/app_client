@@ -450,7 +450,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
               padding: const EdgeInsets.only(right: 16),
               child: Center(
                   child: Text(
-                S.current.commonBtnTitleToMarket,
+                S.current.commonBtnTitleToMarketShort,
                 style: const TextStyle(
                     fontSize: 14,
                     color: AppColors.color000,

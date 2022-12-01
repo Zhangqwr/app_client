@@ -76,7 +76,7 @@ class OrnamentsCard extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 color: Colors.black,
-                fontSize: 26.customFit,
+                fontSize: 24.customFit,
                 height: 1.1,
                 fontWeight: FontWeight.w600,
               ),
@@ -107,15 +107,20 @@ class OrnamentsCard extends StatelessWidget {
       price = int.parse(price.toStringAsFixed(0));
     }
 
-    widgetsLeft.add(GetPriceShowWidget(price: price, currency: currency));
-    widgetsLeft.add(Gaps.hGap8);
+    widgetsLeft.add(GetPriceShowWidget(
+      price: price,
+      currency: currency,
+      currencySize: 22,
+      priceSize: 30,
+    ));
+    widgetsLeft.add(Gaps.hGap4);
     if (clean != true) {
       if (want == true) {
         // 求购卡片
         widgetsRight.addAll([
           IconFont(
             IconNames.icon_a_asktobuy_app,
-            size: 11,
+            size: 9,
             color: '#999999',
           ),
           Text(
@@ -124,7 +129,7 @@ class OrnamentsCard extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               color: AppColors.color999,
-              fontSize: 22.customFit,
+              fontSize: 18.customFit,
             ),
           )
         ]);
@@ -135,8 +140,8 @@ class OrnamentsCard extends StatelessWidget {
           widgetsLeft.add(Flexible(
             child: Container(
               decoration: BoxDecoration(
-                color: AppColors.fromHex(item.pricePercentageColor, alpha: 0.2),
-                borderRadius: const BorderRadius.all(Radius.circular(20)),
+                color: AppColors.fromHex(item.pricePercentageColor),
+                borderRadius: const BorderRadius.all(Radius.circular(3)),
               ),
               padding: const EdgeInsets.symmetric(
                 horizontal: 5,
@@ -148,8 +153,8 @@ class OrnamentsCard extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   // decoration: TextDecoration.lineThrough,
-                  color: AppColors.fromHex(item.pricePercentageColor),
-                  fontSize: 18.customFit,
+                  color: AppColors.colorFFF,
+                  fontSize: 16.customFit,
                 ),
               ),
             ),
@@ -157,7 +162,7 @@ class OrnamentsCard extends StatelessWidget {
         widgetsRight.addAll([
           IconFont(
             IconNames.icon_amount_app,
-            size: 11,
+            size: 9,
             color: '#999999',
           ),
           Text(
@@ -166,7 +171,7 @@ class OrnamentsCard extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               color: AppColors.color999,
-              fontSize: 22.customFit,
+              fontSize: 18.customFit,
             ),
           )
         ]);
