@@ -90,7 +90,7 @@ abstract class OrderService {
       tradeOfferType: tradeOfferType,
       orderIds: orderIds,
     );
-    if (reportResponse.data == true) {
+    if (reportResponse.code == 0) {
       return true;
     }
     throw reportResponse;
