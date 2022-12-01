@@ -120,11 +120,50 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                         hashName: null,
                         steamAppAsset: data.appAsset);
                   },
-                  child: AccessoryImage(
-                    url: data.coverData.cover,
-                    aspectRatio: AccessoryImageDimens.ratio210_136,
-                    borderRadius: const BorderRadius.all(Radius.circular(4)),
-                  ),
+                  child: (data.children != null && data.children!.isNotEmpty)
+                      ? AspectRatio(
+                          aspectRatio: AccessoryImageDimens.ratio210_136,
+                          child: Stack(
+                            children: [
+                              SizedBox(
+                                height: AccessoryImageDimens.hW210.customFit,
+                              ),
+                              Positioned(
+                                left: 0,
+                                top: 0,
+                                right: 4,
+                                bottom: 4,
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                    borderRadius: const BorderRadius.all(
+                                      Radius.circular(4),
+                                    ),
+                                    color: AppColors.fromHex("#F0F2F3"),
+                                  ),
+                                ),
+                              ),
+                              Positioned(
+                                left: 4,
+                                top: 4,
+                                right: 0,
+                                bottom: 0,
+                                child: AccessoryImage(
+                                  url: data.coverData.cover,
+                                  borderRadius: const BorderRadius.all(
+                                    Radius.circular(4),
+                                  ),
+                                ),
+                              )
+                            ],
+                          ),
+                        )
+                      : AccessoryImage(
+                          url: data.coverData.cover,
+                          aspectRatio: AccessoryImageDimens.ratio210_136,
+                          borderRadius: const BorderRadius.all(
+                            Radius.circular(4),
+                          ),
+                        ),
                 ),
                 Gaps.hGap10,
                 Expanded(
