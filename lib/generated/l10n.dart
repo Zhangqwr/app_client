@@ -250,10 +250,10 @@ class S {
     );
   }
 
-  /// `Chinese, Simplified`
+  /// `English`
   String get languageCurrent {
     return Intl.message(
-      'Chinese, Simplified',
+      'English',
       name: 'languageCurrent',
       desc: '',
       args: [],

@@ -178,16 +178,28 @@ class _MyselfState extends State<Myself> {
       // 添加菜单
       final itemWidth =
           MediaQuery.of(context).size.width / element.columnNumber;
-      List<Widget> sectionItemList = [];
-      for (var element in element.items) {
+      List<List<Widget>> sectionGroupList = [];
+
+      for (int i = 0; i < element.items.length; i++) {
+        final item = element.items[i];
+        // 取整，划分行
+        final y = i ~/ element.columnNumber; // 010101
+
+        if (sectionGroupList.length <= y) {
+          sectionGroupList.add([]);
+        }
+        final sectionItemList = sectionGroupList[y];
         sectionItemList.add(SizedBox(
           width: itemWidth,
-          child: buildMenuItemWidget(element, context: context),
+          child: buildMenuItemWidget(item, context: context),
         ));
       }
-      sectionList.add(Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: sectionItemList));
+
+      for (var sectionItemList in sectionGroupList) {
+        sectionList.add(Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: sectionItemList));
+      }
 
       sectionList.add(const SizedBox(
         height: 18,

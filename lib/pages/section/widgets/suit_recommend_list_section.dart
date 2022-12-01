@@ -22,15 +22,9 @@ class SuitRecommendListSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final subItems = this.item.items;
-    List<MarketListItemModel> leftDataList = [];
-    List<MarketListItemModel> rightDataList = [];
 
     List<Widget> rowsList = [
-      if (!this.isFirst)
-        Container(
-          height: 6,
-          color: AppColors.mainBackground,
-        ),
+      // 标题
       SizedBox(
         height: 44,
         child: Row(
@@ -68,51 +62,62 @@ class SuitRecommendListSection extends StatelessWidget {
       )
     ];
 
+    List<List<MarketListItemModel>> sectionGroupList = [];
+    int columnNumber = 2;
+    final itemWidth = (MediaQuery.of(context).size.width -
+            Dimens.screenPadding * 2 -
+            (columnNumber - 1) * 10) /
+        columnNumber;
     for (int i = 0; i < subItems.length; i++) {
       final item = subItems[i];
-      final y = i % 2; // 010101
+      // 取整，划分行
+      final y = i ~/ columnNumber; // 010101
 
-      if (y == 0) {
-        leftDataList.add(item);
-      } else if (y == 1) {
-        rightDataList.add(item);
+      if (sectionGroupList.length <= y) {
+        sectionGroupList.add([]);
       }
+      final sectionItemList = sectionGroupList[y];
+      sectionItemList.add(item);
     }
-    for (int i = 0; i < leftDataList.length; i++) {
-      final itemLeft = leftDataList[i];
-      MarketListItemModel? itemRight;
-      if (rightDataList.length > i) {
-        itemRight = rightDataList[i];
+    for (var sectionItemList in sectionGroupList) {
+      List<Widget> rowsWidget = [];
+      for (int i = 0; i < columnNumber; i++) {
+        if (i < sectionItemList.length) {
+          final item = sectionItemList[i];
+          rowsWidget.add(buildMarket(context, itemWidth, item));
+        } else {
+          rowsWidget.add(buildMarket(context, itemWidth, null));
+        }
       }
       rowsList.add(Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          buildMarket(context, itemLeft),
-          SizedBox(
-            width: 10,
-          ),
-          buildMarket(context, itemRight != null ? itemRight : null),
-        ],
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: rowsWidget,
       ));
     }
 
-    return Container(
-      color: Colors.white,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: rowsList,
-      ),
+    return Column(
+      children: [
+        // 底部留白
+        if (!this.isFirst)
+          Container(
+            height: 6,
+            color: AppColors.mainBackground,
+          ),
+        Container(
+            padding: EdgeInsets.symmetric(horizontal: Dimens.screenPadding),
+            child: Column(
+              children: rowsList,
+            ))
+      ],
     );
   }
 
   /// 创建单个物品卡片
-  Widget buildMarket(BuildContext context, MarketListItemModel? item) {
-    final width =
-        (MediaQuery.of(context).size.width - Dimens.screenPadding * 2 - 10) *
-            0.5;
+  Widget buildMarket(
+      BuildContext context, double itemWidth, MarketListItemModel? item) {
     if (item != null) {
       return Container(
-        width: width,
+        width: itemWidth,
         child: OrnamentsCard(
           item: item,
           clean: true,
@@ -130,7 +135,7 @@ class SuitRecommendListSection extends StatelessWidget {
       );
     } else {
       return Container(
-        width: width,
+        width: itemWidth,
       );
     }
   }

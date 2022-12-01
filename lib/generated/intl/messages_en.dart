@@ -570,8 +570,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("简体中文"),
         "languageChineseSimplifiedDesc":
             MessageLookupByLibrary.simpleMessage("Chinese, Simplified"),
-        "languageCurrent":
-            MessageLookupByLibrary.simpleMessage("Chinese, Simplified"),
+        "languageCurrent": MessageLookupByLibrary.simpleMessage("English"),
         "languageEnglish": MessageLookupByLibrary.simpleMessage("English"),
         "languageEnglishDesc": MessageLookupByLibrary.simpleMessage("English"),
         "languageThai": MessageLookupByLibrary.simpleMessage("ภาษาไทย"),

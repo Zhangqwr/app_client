@@ -26,11 +26,11 @@ class EntranceCommonFilter extends StatelessWidget {
           IconFont(
             IconNames.icon_filtrate_app,
             size: 11,
-            color: '#333333',
+            color: '#666666',
           ),
           Text(
             ' ${S.of(context).screenBtn}',
-            style: TextStyle(color: AppColors.color333, fontSize: 14),
+            style: TextStyle(color: AppColors.color666, fontSize: 13),
           ),
           SizedBox(
             width: rightSize ?? 0,
