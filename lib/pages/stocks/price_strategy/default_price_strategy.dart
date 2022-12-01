@@ -4,6 +4,6 @@ import 'package:cs2go_app/pages/stocks/widgets/modify_price_stock.dart';
 class DefaultPriceStrategy implements PriceStrategy {
   @override
   double resolvePrice(ModifyPriceStockDate data) {
-    return data.price;
+    return data.dqfPrice;
   }
 }
