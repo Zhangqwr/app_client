@@ -38,7 +38,10 @@ abstract class DefaultConfig {
   static double withdrawMaxAmount = 100;
 
   /// 每日提现频率
-  static int withdrawFrequency = 1;
+  static int withdrawFrequency = 3;
+
+  /// 提现最晚到账天数
+  static int withdrawReceiptMaxDays = 5;
 
   /// 提现手续费
   static double withdrawRate = 0.01;
@@ -174,12 +177,19 @@ class ConfigStore {
   double get withdrawMaxAmount =>
       withdrawMaxAmountString.toDoubleOr(DefaultConfig.withdrawMaxAmount);
 
-  /// 提现频率
+  /// 单日提现频率
   String get withdrawFrequencyString =>
       getRealValue('withdraw-frequency', DefaultConfig.withdrawFrequency);
 
   int get withdrawFrequency =>
       withdrawFrequencyString.toIntOr(DefaultConfig.withdrawFrequency);
+
+  /// 提现到账最大天数
+  String get withdrawReceiptMaxDaysString => getRealValue(
+      'withdraw-receipt-max-days', DefaultConfig.withdrawReceiptMaxDays);
+
+  int get withdrawReceiptMaxDays => withdrawReceiptMaxDaysString
+      .toIntOr(DefaultConfig.withdrawReceiptMaxDays);
 
   /// 提现费率
   String get withdrawRateString =>

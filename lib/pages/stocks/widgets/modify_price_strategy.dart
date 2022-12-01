@@ -1,4 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/stocks/price_strategy/default_price_strategy.dart';
@@ -85,14 +86,9 @@ class _ModifyPriceStrategyState extends State<ModifyPriceStrategy>
             padding: EdgeInsets.zero,
             indicator: const CustomHeaderUnderlineTabIndicator(
               insets: EdgeInsets.only(bottom: 1),
-              labelPadding: EdgeInsets.only(
-                right: 20,
-              ),
               indicatorWidth: 30,
             ),
-            labelPadding: const EdgeInsets.only(
-              right: 20,
-            ),
+            labelPadding: const EdgeInsets.symmetric(horizontal: 15),
             labelColor: AppColors.color333,
             labelStyle:
                 TextStyle(fontSize: 28.customFit, fontWeight: FontWeight.bold),
@@ -128,14 +124,15 @@ class _ModifyPriceStrategyState extends State<ModifyPriceStrategy>
               height: 1,
             ),
             Padding(
-              padding: EdgeInsets.only(left: 15, right: 15, top: 10),
+              padding: EdgeInsets.symmetric(horizontal: Dimens.screenPadding),
               child: SizedBox(
-                height: 40,
+                height: Dimens.toolbarHeight,
                 child: Row(
                   children: [
                     Flexible(
                       flex: 1,
                       child: AppButton.negative(
+                        height: 37,
                         alignment: Alignment.center,
                         text: S.current.close,
                         onPressed: widget.onCancel,
@@ -145,6 +142,7 @@ class _ModifyPriceStrategyState extends State<ModifyPriceStrategy>
                     Flexible(
                       flex: 3,
                       child: AppButton.positive(
+                        height: 37,
                         alignment: Alignment.center,
                         text: S.current.commonBtnTitleSure,
                         onPressed: widget.onCancel,
@@ -216,11 +214,10 @@ class _ModifyPriceStrategyState extends State<ModifyPriceStrategy>
         Text(_tipOfValue(_steamPercent / 100)),
         SfSliderTheme(
           data: SfSliderThemeData(
-            overlayColor: Colors.transparent,
-            overlayRadius: 15,
-            activeTrackHeight: 2,
-            inactiveTrackHeight: 2,
-          ),
+              overlayColor: Colors.transparent,
+              overlayRadius: 15,
+              activeTrackHeight: 2,
+              inactiveTrackHeight: 2),
           child: SfSlider(
             min: min,
             max: max,
@@ -346,17 +343,22 @@ class _SfThumbShape extends SfThumbShape {
         : currentValue) as double;
 
     paint = Paint();
-    paint.color = _colorOfValue(actualValue / 100);
+    paint.color = Colors.white;
 
-    super.paint(context, center,
-        parentBox: parentBox,
-        themeData: themeData,
-        currentValue: currentValue,
-        paint: paint,
-        enableAnimation: enableAnimation,
-        textDirection: textDirection,
-        thumb: thumb,
-        child: child);
+    final double radius = getPreferredSize(themeData).width / 2;
+    context.canvas.drawCircle(center, radius, paint);
+    if (child != null) {
+      context.paintChild(
+          child,
+          Offset(center.dx - (child.size.width) / 2,
+              center.dy - (child.size.height) / 2));
+    }
+
+    final Paint strokePaint = Paint()
+      ..color = _colorOfValue(actualValue / 100)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2;
+    context.canvas.drawCircle(center, radius, strokePaint);
   }
 }
 

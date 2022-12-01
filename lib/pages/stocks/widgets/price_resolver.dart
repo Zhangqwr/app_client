@@ -130,7 +130,9 @@ class _PriceResolverState extends State<PriceResolver> {
   }
 
   _initFold() {
-    widget.items.forEach((element) {element.children = null;});
+    widget.items.forEach((element) {
+      element.children = null;
+    });
     _items.addAll(widget.items);
   }
 

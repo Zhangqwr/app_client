@@ -396,9 +396,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                   PayChannel.paySolutionTrueMoney,
                 ],
                 onPay: (int payType, String payFunction, int paymentChannelId,
-                    Decimal money,
-                    Decimal fee,
-                    String currency) async {
+                    Decimal money, Decimal fee, String currency) async {
                   EventTrackerWallet.confirmRecharge();
                   switch (payFunction) {
                     case "callAlipay":
@@ -625,7 +623,9 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                 "฿" + ConfigStore.instance.withdrawMaxAmount.toString(),
                 ConfigStore.instance.withdrawRate * 100,
                 "฿" + ConfigStore.instance.withdrawRateMinFee.toString()),
-            S.current.withdrawNote2(3, 5),
+            S.current.withdrawNote2(
+                ConfigStore.instance.withdrawFrequencyString,
+                ConfigStore.instance.withdrawReceiptMaxDays),
             S.current.withdrawNote3 + S.current.contactCustomerService
           ],
           itemStyle: const TextStyle(
