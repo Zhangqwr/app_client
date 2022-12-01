@@ -419,6 +419,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "The operation failure, try it again?"),
         "failedToGetPleaseTryAgain": MessageLookupByLibrary.simpleMessage(
             "Failed to get, please try again."),
+        "fasterSellPrice": MessageLookupByLibrary.simpleMessage("较快出售价格en"),
+        "fastestSellPrice": MessageLookupByLibrary.simpleMessage("极速出售价格en"),
         "fillInfo": MessageLookupByLibrary.simpleMessage("Fill now"),
         "filterSortAbrasionAscending":
             MessageLookupByLibrary.simpleMessage("Highest float"),
@@ -607,6 +609,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "lowPrice": MessageLookupByLibrary.simpleMessage("Lowest price"),
         "lowPriceInfo": MessageLookupByLibrary.simpleMessage(
             "CS2GO provide the lowest price"),
+        "lowestPrice": MessageLookupByLibrary.simpleMessage("超低价定价en"),
         "makeSteamInventoryVisible": MessageLookupByLibrary.simpleMessage(
             "Make the Steam inventory visible"),
         "marketItemNotExist":
@@ -690,6 +693,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "noNext": MessageLookupByLibrary.simpleMessage("不再提示en"),
         "noneTransaction":
             MessageLookupByLibrary.simpleMessage("Can\'t be traded"),
+        "normalSellPrice": MessageLookupByLibrary.simpleMessage("正常出售价格en"),
         "normalTransaction":
             MessageLookupByLibrary.simpleMessage("Normal trading"),
         "noticeSystem":
@@ -883,6 +887,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "3.A refund service charge of 1% of the recharge amount will be charged for the refund."),
         "rechargeNote4": MessageLookupByLibrary.simpleMessage(
             "4. Please contact customer service in case of any problem in recharging"),
+        "recommendPrice": MessageLookupByLibrary.simpleMessage("推荐定价en"),
         "recommendSection":
             MessageLookupByLibrary.simpleMessage("Recommend section"),
         "recommendSectionTitle": MessageLookupByLibrary.simpleMessage(
@@ -1020,6 +1025,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Skip Steam Settings"),
         "slogan": MessageLookupByLibrary.simpleMessage(
             "CS2GO is a convenient and safe trading platform"),
+        "slowerSellPrice": MessageLookupByLibrary.simpleMessage("较慢出售价格en"),
+        "slowestSellPrice": MessageLookupByLibrary.simpleMessage("极慢出售价格en"),
         "split": MessageLookupByLibrary.simpleMessage("展开en"),
         "steamAccountError": MessageLookupByLibrary.simpleMessage(
             "Steam accounts cannot be traded"),
@@ -1047,8 +1054,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "steamInventoryPrivate": MessageLookupByLibrary.simpleMessage(
             "Steam stock is not publicly available"),
         "steamMarket": MessageLookupByLibrary.simpleMessage("Steam market"),
+        "steamOriginPrice": MessageLookupByLibrary.simpleMessage("Steam原价en"),
         "steamPerfectInformation":
             MessageLookupByLibrary.simpleMessage("Complete Steam information"),
+        "steamPrice": MessageLookupByLibrary.simpleMessage("Steam定价en"),
         "steamReferencePrice":
             MessageLookupByLibrary.simpleMessage("Steam参考价en"),
         "steamRegisterTimeUnavailable": MessageLookupByLibrary.simpleMessage(

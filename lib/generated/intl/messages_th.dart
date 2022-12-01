@@ -237,7 +237,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ปล่อยและเข้าหน้าใหม่"),
         "cancel": MessageLookupByLibrary.simpleMessage("ยกเลิก"),
         "cancelDQFOrderConfirmTips": MessageLookupByLibrary.simpleMessage(
-            "确认后我们将申请取消该订单，如果取消成功，则更改订单状态并退款。th"),
+            "ถ้ากดยืนยันแล้วทางเราจะช่วยยกเลิกออเดอร์นี้  หากยกเลิกสำเร็จ สถานะออเดอร์จะเปลี่ยนและยอดเงินจะคืนกลับ"),
         "cancelOrder": MessageLookupByLibrary.simpleMessage("ยกเลิกออเดอร์"),
         "cancelOrderConfirmTips": MessageLookupByLibrary.simpleMessage(
             "确认后需要您手动取消交易报价，如果取消成功，则更改订单状态并退款。th"),
@@ -308,7 +308,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "commonBtnTitleToMarket":
             MessageLookupByLibrary.simpleMessage("ไปตลาดซื้อขาย"),
         "commonBtnTitleToMarketShort":
-            MessageLookupByLibrary.simpleMessage("Market"),
+            MessageLookupByLibrary.simpleMessage("ไปยังMarket"),
         "commonBtnTitleWant":
             MessageLookupByLibrary.simpleMessage("คำสั่งซื้อ"),
         "comparison": MessageLookupByLibrary.simpleMessage("เปรียบเทียบกับ"),
@@ -416,6 +416,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "ดำเนินการไม่สำเร็จ ลองอีกครั้งหรือไม่"),
         "failedToGetPleaseTryAgain": MessageLookupByLibrary.simpleMessage(
             "….ล้มเหลวโปรดลองใหม่อีกครั้ง"),
+        "fasterSellPrice": MessageLookupByLibrary.simpleMessage("较快出售价格th"),
+        "fastestSellPrice": MessageLookupByLibrary.simpleMessage("极速出售价格th"),
         "fillInfo":
             MessageLookupByLibrary.simpleMessage("กรอกข้อมูลให้ครบถ้วนทันที"),
         "filterSortAbrasionAscending":
@@ -601,6 +603,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "lowPrice": MessageLookupByLibrary.simpleMessage("ราคาถูกที่สุด"),
         "lowPriceInfo":
             MessageLookupByLibrary.simpleMessage("CS2GO提供全网最低的饰品价格"),
+        "lowestPrice": MessageLookupByLibrary.simpleMessage("超低价定价th"),
         "makeSteamInventoryVisible":
             MessageLookupByLibrary.simpleMessage("สินค้าคงคลัง Steam สาธารณะ"),
         "marketItemNotExist":
@@ -689,6 +692,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "noNext": MessageLookupByLibrary.simpleMessage("ไม่ต้องแจ้งแตือนอีก"),
         "noneTransaction":
             MessageLookupByLibrary.simpleMessage("ซื้อขายไม่ได้"),
+        "normalSellPrice": MessageLookupByLibrary.simpleMessage("正常出售价格th"),
         "normalTransaction":
             MessageLookupByLibrary.simpleMessage("ซื้อขายอย่างปกติ"),
         "noticeSystem": MessageLookupByLibrary.simpleMessage("ระบบแจ้งเตือน"),
@@ -887,6 +891,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "3.การขอคืนเงินจะถูกหัก 1% ของจำนวนเงินที่เติมเงินเป็นค่าบริการคืน。"),
         "rechargeNote4": MessageLookupByLibrary.simpleMessage(
             "4.หากพบปัญหาการเติมเงิน โปรดติดต่อฝ่ายบริการลูกค้า"),
+        "recommendPrice": MessageLookupByLibrary.simpleMessage("推荐定价th"),
         "recommendSection":
             MessageLookupByLibrary.simpleMessage("แนะนำชุดเซตสกิน"),
         "recommendSectionTitle": MessageLookupByLibrary.simpleMessage(
@@ -1024,6 +1029,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ข้ามการตั้งค่า Steam"),
         "slogan": MessageLookupByLibrary.simpleMessage(
             "แพลต์ฟอร์มซื้อขายสกินCS:GOที่ยอดเยี่ยมที่สุด สะดวก ปลอดภัย ซื้อง่ายขายคล่องต้อง CS2GO"),
+        "slowerSellPrice": MessageLookupByLibrary.simpleMessage("较慢出售价格th"),
+        "slowestSellPrice": MessageLookupByLibrary.simpleMessage("极慢出售价格th"),
         "split": MessageLookupByLibrary.simpleMessage("ขยาย"),
         "steamAccountError": MessageLookupByLibrary.simpleMessage(
             "บัญชี Steam ไม่สามารถแลกเปลี่ยน"),
@@ -1051,8 +1058,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "steamInventoryPrivate": MessageLookupByLibrary.simpleMessage(
             "ช่องเก็บของ Steam ไม่เป็นสาธารณะ"),
         "steamMarket": MessageLookupByLibrary.simpleMessage("ตลาด Steam"),
+        "steamOriginPrice": MessageLookupByLibrary.simpleMessage("Steam原价th"),
         "steamPerfectInformation":
             MessageLookupByLibrary.simpleMessage("ปรับปรุงข้อมูล Steam"),
+        "steamPrice": MessageLookupByLibrary.simpleMessage("Steam定价th"),
         "steamReferencePrice":
             MessageLookupByLibrary.simpleMessage("ราคาอ้างอิง Steam"),
         "steamRegisterTimeUnavailable": MessageLookupByLibrary.simpleMessage(

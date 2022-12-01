@@ -24,11 +24,11 @@ final colors = [
   AppColors.fromHex("#D40011"),
 ];
 final tips = [
-  "极速出售价格",
-  "较快出售价格",
-  "正常出售价格",
-  "较慢出售价格",
-  "极慢出售价格",
+  S.current.fastestSellPrice,
+  S.current.fasterSellPrice,
+  S.current.normalSellPrice,
+  S.current.slowerSellPrice,
+  S.current.slowestSellPrice,
 ];
 
 Color _colorOfValue(double value) {
@@ -59,12 +59,8 @@ class ModifyPriceStrategy extends StatefulWidget {
 
 class _ModifyPriceStrategyState extends State<ModifyPriceStrategy>
     with TickerProviderStateMixin {
-  late final TabController tabController = TabController(length: 2, vsync: this)
-    ..addListener(() {
-      setState(() {
-        Log.d("msg");
-      });
-    });
+  late final TabController tabController =
+      TabController(length: 2, vsync: this);
 
   var _steamPercent = 70.0;
   @override
@@ -106,10 +102,10 @@ class _ModifyPriceStrategyState extends State<ModifyPriceStrategy>
             controller: tabController,
             tabs: [
               Tab(
-                text: "推荐定价",
+                text: S.current.recommendPrice,
               ),
               Tab(
-                text: "Steam定价",
+                text: S.current.steamPrice,
               ),
             ],
           ),
@@ -175,7 +171,7 @@ class _ModifyPriceStrategyState extends State<ModifyPriceStrategy>
               flex: 1,
               child: AppButton.negative(
                 alignment: Alignment.center,
-                text: "超低价定价",
+                text: S.current.lowestPrice,
                 onPressed: () {
                   widget.onStrategyChange(LowestPriceStrategy());
                 },
@@ -186,7 +182,7 @@ class _ModifyPriceStrategyState extends State<ModifyPriceStrategy>
               flex: 1,
               child: AppButton.negative(
                 alignment: Alignment.center,
-                text: "一键定价",
+                text: S.current.oneKeyFixPrice,
                 onPressed: () {
                   widget.onStrategyChange(DefaultPriceStrategy());
                 },
@@ -197,7 +193,7 @@ class _ModifyPriceStrategyState extends State<ModifyPriceStrategy>
               flex: 1,
               child: AppButton.negative(
                 alignment: Alignment.center,
-                text: "Steam原价",
+                text: S.current.steamOriginPrice,
                 onPressed: () {
                   widget.onStrategyChange(SteamPriceStrategy(ration: 1));
                 },
@@ -310,11 +306,11 @@ class _SfTrackShape extends SfTrackShape {
     context.canvas.drawRect(lowVolumeRect, trackPaint);
   }
 
-  double _getTrackIntermediatePosition(Rect trackRect, double percent) {
-    final double actualValue = ((percent * (max - min)) + min) / 100;
-    return (((actualValue - min) / (max - min)) * trackRect.width) +
-        trackRect.left;
-  }
+  // double _getTrackIntermediatePosition(Rect trackRect, double percent) {
+  //   final double actualValue = ((percent * (max - min)) + min) / 100;
+  //   return (((actualValue - min) / (max - min)) * trackRect.width) +
+  //       trackRect.left;
+  // }
 }
 
 class _SfThumbShape extends SfThumbShape {
