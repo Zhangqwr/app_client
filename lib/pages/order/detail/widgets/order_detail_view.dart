@@ -24,7 +24,6 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/routes/routes_order.dart';
 import 'package:cs2go_app/utils/debounce_throttle.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
-import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
@@ -208,8 +207,6 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
   }
 
   _cancelOrder(Order order) async {
-    Log.d(
-        "trade sender: ${order.tradeSender}, buy id: ${order.buyerId}, seller id:${order.sellerId}");
     if (!mounted || !order.isCancellable) {
       presentCancelOrderDelayedDialog(context);
       return;
@@ -219,6 +216,14 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
     if (order.isDQFOrder) {
       final ret = await presentCancelDQFOrderConfirmDialog(context);
       if (ret != true) {
+        return;
+      }
+      if ((order.cancelStatus ?? 0) > 0) {
+        context.showLoading();
+        await Future.delayed(Duration(seconds: 1));
+        context.hideLoading();
+        await presentCancelOrderSuccessDialog(context);
+        _reloadOrder();
         return;
       }
       try {
