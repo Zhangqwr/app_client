@@ -28,6 +28,7 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:openapi/openapi.dart';
+import 'package:decimal/decimal.dart';
 
 /// 发起求购页面功能视图
 class WantCreationProps extends StatefulWidget {
@@ -99,6 +100,8 @@ class _WantCreationPropsState extends State<WantCreationProps> {
             PayChannel.paySolutionTrueMoney,
           ],
           onPay: (int payType, String payFunction, int paymentChannelId,
+              Decimal money,
+              Decimal fee,
               String currency) async {
             EventTrackerBuy.payPanelConfirm(
                 PageNameEnum.wantPage, payFunction, totalPrice.toDoubleOr(0));

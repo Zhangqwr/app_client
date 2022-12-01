@@ -39,17 +39,20 @@ import '../../gen/assets.gen.dart';
 import '../../widgets/btn_custom_widget.dart';
 import '../../widgets/toast.dart';
 import '../settings/verification_code_timer_widget.dart';
+import 'package:decimal/decimal.dart';
 
 /// true money页面
 class TrueMoneyPage extends StatefulWidget {
   const TrueMoneyPage(
       @QueryParam("money") this.money,
+      @QueryParam("fee") this.fee,
       @QueryParam("businessType") this.businessType,
       @QueryParam("currency") this.currency,
       {Key? key})
       : super(key: key);
 
-  final String? money;
+  final Decimal? money;
+  final Decimal? fee;
   final int? businessType;
   final String? currency;
 
@@ -97,6 +100,7 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
   final _otpEditingController = TextEditingController(text: '');
   var legalOTPInput = false;
   String amount = "-";
+  Decimal fee = Decimal.parse("999999.99");
   Timer? checkStatusTimer;
   int countDownSeconds = 900;
   DateTime? initialDate = DateTime.now();
@@ -209,6 +213,9 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
                 onTap: () {
                   setState(() {
                     recharge = getRechargeInfo(encodedOrderId);
+                    recharge.then((value) => setState(() {
+                      fee = Decimal.parse(value!.fee.toString());
+                    }));
                   });
                 },
               );
@@ -315,7 +322,8 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
     _businessType =
         BusinessTypeEnumExtension.getEnumByCode(widget.businessType);
 
-    amount = widget.money!;
+    amount = widget.money!.toString();
+    fee = widget.fee!;
     if (Platform.isAndroid) {
       WebView.platform = SurfaceAndroidWebView();
     }
@@ -689,7 +697,11 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
                           amount.insertSymbolAtStart(
                               currency: widget.currency) +
                           "\n" +
-                          S.current.noFeeInPromotionPeriod,
+                          ((fee.compareTo(Decimal.zero) > 0)
+                              ? S.current.serviceFee +
+                              ":" +
+                              fee.toString().insertSymbolAtStart()
+                              : S.current.noFeeInPromotionPeriod),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                           color: AppColors.color666, fontSize: 22.customFit)),
@@ -773,6 +785,9 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
                           WebViewConstants.paySolutionTrueMoneyOTP)) {
                         execJavascript(stepFiveJS, context);
                         recharge = getRechargeInfo(encodedOrderId);
+                        recharge.then((value) => setState(() {
+                          fee = Decimal.parse(value!.fee.toString());
+                        }));
                         setState(() {
                           EventTrackerWallet.showTureMoneyOtpInput();
                           stage = 2;

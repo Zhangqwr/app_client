@@ -11,6 +11,7 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
+import 'package:decimal/decimal.dart';
 
 class PayArgs {
   final int type;
@@ -29,7 +30,10 @@ const double defaultPaySelectionHeight = 450;
 
 // 点击支付回调
 typedef PaySelectionOnPay = void Function(
-    int payType, String payFunction, int paymentChannelId, String currency);
+    int payType, String payFunction, int paymentChannelId,
+    Decimal money,
+    Decimal fee,
+    String currency);
 
 /// 支付弹出框组件
 class PaySelection extends StatefulWidget {
@@ -204,10 +208,14 @@ class _PaySelection extends State<PaySelection> {
                         final payFunction =
                             selectedItem.businessInfo?.operation?.goto ?? '';
                         final paymentChannelId = selectedItem.channelId;
+                        final Decimal amount = Decimal.parse(selectedItem.businessInfo!.money.toString());
+                        final Decimal fee = Decimal.parse(selectedItem.businessInfo!.fee.toString());
                         final currency =
                             selectedItem.businessInfo?.currency ?? '';
                         widget.onPay(
-                            payType, payFunction, paymentChannelId, currency);
+                            payType, payFunction, paymentChannelId,
+                            amount, fee,
+                            currency);
                       }
                     })
                   : null,

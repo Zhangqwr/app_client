@@ -12,9 +12,10 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:auto_route/auto_route.dart' as _i90;
+import 'package:decimal/decimal.dart' as _i96;
 import 'package:flutter/material.dart' as _i91;
 import 'package:openapi/openapi.dart' as _i93;
-import 'package:webview_flutter/webview_flutter.dart' as _i96;
+import 'package:webview_flutter/webview_flutter.dart' as _i97;
 
 import '../pages/app_main/root_tabs_page.dart' as _i1;
 import '../pages/browser/browser_page.dart' as _i56;
@@ -536,7 +537,8 @@ class AppRouter extends _i90.RootStackRouter {
       final queryParams = routeData.queryParams;
       final args = routeData.argsAs<TrueMoneyPageRouteArgs>(
           orElse: () => TrueMoneyPageRouteArgs(
-                money: queryParams.optString('money'),
+                money: queryParams.get('money'),
+                fee: queryParams.get('fee'),
                 businessType: queryParams.optInt('businessType'),
                 currency: queryParams.optString('currency'),
               ));
@@ -544,6 +546,7 @@ class AppRouter extends _i90.RootStackRouter {
         routeData: routeData,
         child: _i52.TrueMoneyPage(
           args.money,
+          args.fee,
           args.businessType,
           args.currency,
           key: args.key,
@@ -2403,7 +2406,8 @@ class PromptPayPageRouteArgs {
 /// [_i52.TrueMoneyPage]
 class TrueMoneyPageRoute extends _i90.PageRouteInfo<TrueMoneyPageRouteArgs> {
   TrueMoneyPageRoute({
-    required String? money,
+    required _i96.Decimal? money,
+    required _i96.Decimal? fee,
     required int? businessType,
     required String? currency,
     _i91.Key? key,
@@ -2412,12 +2416,14 @@ class TrueMoneyPageRoute extends _i90.PageRouteInfo<TrueMoneyPageRouteArgs> {
           path: '/my/wallet/trueMoney',
           args: TrueMoneyPageRouteArgs(
             money: money,
+            fee: fee,
             businessType: businessType,
             currency: currency,
             key: key,
           ),
           rawQueryParams: {
             'money': money,
+            'fee': fee,
             'businessType': businessType,
             'currency': currency,
           },
@@ -2429,12 +2435,15 @@ class TrueMoneyPageRoute extends _i90.PageRouteInfo<TrueMoneyPageRouteArgs> {
 class TrueMoneyPageRouteArgs {
   const TrueMoneyPageRouteArgs({
     required this.money,
+    required this.fee,
     required this.businessType,
     required this.currency,
     this.key,
   });
 
-  final String? money;
+  final _i96.Decimal? money;
+
+  final _i96.Decimal? fee;
 
   final int? businessType;
 
@@ -2444,7 +2453,7 @@ class TrueMoneyPageRouteArgs {
 
   @override
   String toString() {
-    return 'TrueMoneyPageRouteArgs{money: $money, businessType: $businessType, currency: $currency, key: $key}';
+    return 'TrueMoneyPageRouteArgs{money: $money, fee: $fee, businessType: $businessType, currency: $currency, key: $key}';
   }
 }
 
@@ -2614,7 +2623,7 @@ class SteamWebViewPageRoute
     required String? token,
     required String? title,
     required String? url,
-    required List<_i96.WebViewCookie>? initialCookies,
+    required List<_i97.WebViewCookie>? initialCookies,
     _i91.Key? key,
   }) : super(
           SteamWebViewPageRoute.name,
@@ -2652,7 +2661,7 @@ class SteamWebViewPageRouteArgs {
 
   final String? url;
 
-  final List<_i96.WebViewCookie>? initialCookies;
+  final List<_i97.WebViewCookie>? initialCookies;
 
   final _i91.Key? key;
 
@@ -2670,7 +2679,7 @@ class InvisibleSteamWebViewPageRoute
     required String? token,
     required String? title,
     required String? url,
-    required List<_i96.WebViewCookie>? initialCookies,
+    required List<_i97.WebViewCookie>? initialCookies,
     _i91.Key? key,
   }) : super(
           InvisibleSteamWebViewPageRoute.name,
@@ -2708,7 +2717,7 @@ class InvisibleSteamWebViewPageRouteArgs {
 
   final String? url;
 
-  final List<_i96.WebViewCookie>? initialCookies;
+  final List<_i97.WebViewCookie>? initialCookies;
 
   final _i91.Key? key;
 
