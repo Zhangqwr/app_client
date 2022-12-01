@@ -55,6 +55,7 @@ part './items/balance_checker.dart';
 part './items/buy_checker.dart';
 part './items/cash_balance_checker.dart';
 part './items/inventory_buffer_checker.dart';
+part './items/just_prompt_checker.dart';
 part './items/login_checker.dart';
 part './items/market_not_exist_checker.dart';
 part './items/offer_checker.dart';
