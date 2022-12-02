@@ -819,7 +819,7 @@
   "sellerCancelOrder":"卖家取消订单",
   "cancellingByBuyer":"买家已申请取消",
   "cancellingBySeller":"卖家已申请取消",
-  "cancelOrderDidSummitTips":"我们将帮您申请取消订单，若成功取消则会 关闭该订单并退款至余额，请您耐心待待",
+  "cancelOrderDidSummitTips":"我们将帮您申请取消订单，若成功取消则会 关闭该订单并退款至余额，请您耐心等待",
   "checkNothing":"未查询到结果",
   "selectionCleaned":"已清空选中物品",
   "reset":"重置",

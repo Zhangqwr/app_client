@@ -210,7 +210,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "cancelOrderConfirmTips": MessageLookupByLibrary.simpleMessage(
             "确认后需要您手动取消交易报价，如果取消成功，则更改订单状态并退款。"),
         "cancelOrderDidSummitTips": MessageLookupByLibrary.simpleMessage(
-            "我们将帮您申请取消订单，若成功取消则会 关闭该订单并退款至余额，请您耐心待待"),
+            "我们将帮您申请取消订单，若成功取消则会 关闭该订单并退款至余额，请您耐心等待"),
         "cancelOrderTips": m5,
         "cancelPay": MessageLookupByLibrary.simpleMessage("取消支付"),
         "cancelled": MessageLookupByLibrary.simpleMessage("已取消"),
