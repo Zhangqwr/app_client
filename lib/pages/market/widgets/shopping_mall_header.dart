@@ -239,7 +239,7 @@ class ShoppingMallHeader extends SliverPersistentHeaderDelegate {
         ),
       ),
       actions: <Widget>[
-        // buildAppBarActionBtnOffer(context),
+        buildAppBarActionBtnOffer(context),
         buildAppBarActionBtnMessage(context),
       ],
       bottom: bottom,

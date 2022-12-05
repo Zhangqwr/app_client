@@ -1,8 +1,13 @@
+import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
-import 'package:cs2go_app/pages/order/order_type.dart';
-import 'package:cs2go_app/widgets/btn_custom_widget.dart';
+import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/pages/order/order_extension.dart';
+import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/utils/utils.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
+import 'package:cs2go_app/widgets/button/button.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
@@ -20,166 +25,65 @@ class _QuotationAssistantItemState extends State<QuotationAssistantItem> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Container(
-            color: AppColors.colorFFF,
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              children: [
-                Row(
-                  children: [
-                    Text(
-                      getTypeDescription(),
-                      style: const TextStyle(
-                          color: AppColors.color333,
-                          fontSize: 13,
-                          fontWeight: fontWeightMedium),
-                    ),
-                    Expanded(
-                      child: Text(
-                        item.createTime.toString(),
-                        textAlign: TextAlign.end,
-                        style: const TextStyle(
-                            color: AppColors.color666, fontSize: 10),
-                      ),
-                    )
-                  ],
-                ),
-                Gaps.vGap5,
-                Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            // 对方加入Steam时间
-                            const Text(
-                              '',
-                              style: TextStyle(
-                                  color: AppColors.color666, fontSize: 11),
-                              softWrap: false,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            Gaps.vGap5,
-                            RichText(
-                                text: TextSpan(
-                                    style: TextStyle(
-                                        color: AppColors.fromHex('#7F7F8E'),
-                                        fontSize: 11),
-                                    children: const [
-                                  TextSpan(text: '发货'),
-                                  TextSpan(
-                                      text: ' 1 ',
-                                      style: TextStyle(
-                                          color: AppColors.primaryYellow,
-                                          fontSize: 11)),
-                                  TextSpan(text: '件'),
-                                  TextSpan(text: ' 卖家已发送报价')
-                                ]))
-                          ]),
-                    ),
-                    BtnCustomWidget(
-                      title: '点击处理',
-                      padding: const EdgeInsets.symmetric(
-                          vertical: 5, horizontal: 12),
-                      onPressed: () {},
-                    ),
-                  ],
-                )
-              ],
-            )
-            /*
-          child: Row(
-            children: [
-              Expanded(
-                  child: Column(
+    return Container(
+      color: Colors.white,
+      padding: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+      child: SizedBox(
+        height: AccessoryImageDimens.w152.customFit /
+            AccessoryImageDimens.ratio152_98,
+        child: Row(
+          children: [
+            AccessoryImage(
+              aspectRatio: AccessoryImageDimens.ratio152_98,
+              url: SteamUtils.buildImage(
+                withToken: item.itemSnap?.imgUrl ?? '',
+              ),
+              borderRadius: AccessoryImage.defaultBorderRadius,
+            ),
+            Gaps.hGap15,
+            Expanded(
+              child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    getTypeDescription(),
-                    style: TextStyle(
-                        color: AppColors.fromHex('#14151A'),
-                        fontSize: 12.5,
-                        fontWeight: fontWeightMedium),
-                  ),
-                  Text(
-                    '对方加入Steam时间：写死',
-                    style: TextStyle(
-                        color: AppColors.fromHex('#7F7F8E'), fontSize: 11),
-                    softWrap: false,
+                    item.localMarket ?? '',
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.color333,
+                    ),
                     overflow: TextOverflow.ellipsis,
                   ),
-                  RichText(
-                      text: TextSpan(
-                          style: TextStyle(
-                              color: AppColors.fromHex('#7F7F8E'),
-                              fontSize: 11),
-                          children: const [
-                        TextSpan(text: '发货'),
-                        TextSpan(
-                            text: ' 1 ',
-                            style: TextStyle(
-                                color: AppColors.primaryYellow, fontSize: 11)),
-                        TextSpan(text: '件'),
-                        TextSpan(text: ' 卖家已发送报价')
-                      ]))
-                ],
-              )),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  SizedBox(
-                    child: Text(
-                      item.createTime.toString(),
-                      style: TextStyle(
-                          color: AppColors.fromHex('#C7C7D7'), fontSize: 10),
-                    ),
-                    height: 30,
-                  ),
-                  GestureDetector(
-                      onTap: () {
-                        Log.d(999);
-                      },
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                            vertical: 5, horizontal: 10),
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          // border: Border.all(color: Colors.grey),
-                          borderRadius: BorderRadius.circular(2),
-                          color: AppColors.primaryYellow,
-                          // color: Colors.red
+                  const Spacer(),
+                  if (item.isSeller)
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        IconFont(
+                          IconNames.icon_steam_1,
+                          size: 10,
                         ),
-                        child: Text(
-                          "点击处理",
+                        Gaps.hGap4,
+                        Text(
+                          "加入Steam ${item.buyerSteamTime != null ? item.buyerSteamTime!.formattedByYYYYMMDD : ""}",
                           style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w500,
-                              color: AppColors.fromHex("#181723")),
-                        ),
-                      ))
+                            fontSize: 10,
+                            color: AppColors.color666,
+                          ),
+                        )
+                      ],
+                    )
                 ],
-              )
-            ],
-          ),
-          */
+              ),
             ),
-      ],
+            Gaps.hGap15,
+            AppButton.positive(
+              onPressed: () {},
+              text: item.getTips().actionLabel,
+            ),
+          ],
+        ),
+      ),
     );
-  }
-
-  /// 订单类型的文字描述
-  String getTypeDescription() {
-    OrderType? typeEnum = OrderTypeExtension.getByNum(item.type);
-    if (typeEnum == null) {
-      return "未知类型";
-    }
-    switch (typeEnum) {
-      case OrderType.market:
-        return '出售报价';
-      case OrderType.want:
-        return '求购报价';
-    }
   }
 }
