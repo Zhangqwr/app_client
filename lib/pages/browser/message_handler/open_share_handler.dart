@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:cs2go_app/packages/webview_javascript_bridge/webview_javascript_bridge.dart';
-import 'package:cs2go_app/routes/route_name.dart';
+import 'package:cs2go_app/routes/routes_browser.dart';
 import 'package:cs2go_app/widgets/share/share_content.dart';
 import 'package:cs2go_app/widgets/share/share_platform_picker.dart';
 import 'package:flutter/material.dart';
@@ -32,8 +32,8 @@ class OpenShareHandler implements BridgeJavascriptMessageHandler {
       // toastInfo("TODO:网页分享" + url);
       // toastInfo("TODO:网页分享1" + title);
 
-      final content =
-          ShareContent(title: title, url: url, current: RouteName.browser);
+      final content = ShareContent(
+          title: title, url: url, current: BrowserRouteNames.browser);
       SharePlatformPicker(content: content).present(context);
     }
     return BridgeJavascriptMessageHandler.defaultFailResult;

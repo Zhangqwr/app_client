@@ -81,9 +81,11 @@ class _ItemAppearanceState extends State<ItemAppearance> {
           break;
         }
         if (value.marketHashName?.contains('Souvenir') == true) {
-          specialTypeName = S.current.anniversary;
+          specialTypeName = 'Svn';
         } else if (value.marketHashName?.contains('★ StatTrak™') == true) {
-          specialTypeName = '★ St';
+          specialTypeName = '★ St™';
+        } else if (value.marketHashName?.contains('StatTrak™') == true) {
+          specialTypeName = 'St™';
         } else {
           specialTypeName = 'St';
         }
@@ -96,11 +98,10 @@ class _ItemAppearanceState extends State<ItemAppearance> {
         if (ordinaryTypeName.isNotEmpty) {
           break;
         }
-        if (value.marketHashName?.contains('★') == true
-        ) {
+        if (value.marketHashName?.contains('★') == true) {
           ordinaryTypeName = '★';
         } else {
-          ordinaryTypeName = S.current.ordinary;
+          ordinaryTypeName = 'Normal';
         }
       }
     }
@@ -241,7 +242,7 @@ class _ItemAppearanceState extends State<ItemAppearance> {
                   children: [
                     // 磨损度
                     Text(
-                      item.exterior != null ? item.exterior! : '-',
+                      item.exteriorShort != null ? item.exteriorShort! : '-',
                       style: TextStyle(
                         fontSize: 24.customFit,
                         color: switchStatusColor(item.marketHashName.toString())

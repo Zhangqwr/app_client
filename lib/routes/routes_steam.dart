@@ -2,6 +2,7 @@
 工具有关页面的路由配置（没有具体归属，处理特定功能）
  */
 import 'package:auto_route/annotations.dart';
+import 'package:cs2go_app/pages/browser/reveal_steam_url_page.dart';
 import 'package:cs2go_app/pages/browser/steam_apikey_update_page.dart';
 import 'package:cs2go_app/pages/browser/steam_cookie_update_page.dart';
 import 'package:cs2go_app/pages/browser/steam_inventory_update_page.dart';
@@ -29,5 +30,10 @@ const steamRoutes = <AutoRoute>[
     path: RouteName.steamUpdateCookie,
     guards: [AuthGuard],
     page: SteamCookieUpdatePage,
+  ),
+  AutoRoute(
+    path: RouteName.revealSteamURL,
+    guards: [AuthGuard],
+    page: RevealSteamURLPage,
   ),
 ];

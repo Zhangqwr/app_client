@@ -1,12 +1,11 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
-import 'package:cs2go_app/pages/order/list/buy_order_waiting_receive_page.dart';
-import 'package:cs2go_app/pages/order/list/sell_order_waiting_deliver_page.dart';
-import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/routes/routes_order.dart';
+import 'package:cs2go_app/routes/routes_setting.dart';
 import 'package:cs2go_app/utils/app_update.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
@@ -14,7 +13,6 @@ import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
-import 'dart:async';
 
 /// 待完成列表类型
 enum TodoListType {
@@ -278,7 +276,7 @@ class TodoListManager {
           title: S.current.goToLook,
           onTap: () {
             AppDialog.dismiss(context, DialogPopValueOk());
-            final targetRouteName = BuyOrderWaitingReceivePage.routeName;
+            final targetRouteName = OrderRoutesName.buyOrderWaitingReceive;
             if (context.router.current.path != targetRouteName) {
               context.router.pushNamed(targetRouteName).then((value) {
                 Log.d("结束此次处理流程");
@@ -321,7 +319,7 @@ class TodoListManager {
           title: S.current.goToLook,
           onTap: () {
             AppDialog.dismiss(context, DialogPopValueOk());
-            final targetRouteName = SellOrderWaitingDeliverPage.routeName;
+            final targetRouteName = OrderRoutesName.sellOrderWaitingDeliver;
             if (context.router.current.path != targetRouteName) {
               context.router.pushNamed(targetRouteName).then((value) {
                 Log.d("结束此次处理流程");
@@ -364,7 +362,7 @@ class TodoListManager {
           title: S.current.goToLook,
           onTap: () {
             AppDialog.dismiss(context, DialogPopValueOk());
-            final targetRouteName = BuyOrderPage.routeName;
+            final targetRouteName = OrderRoutesName.buyOrder;
             if (context.router.current.path != targetRouteName) {
               context.router
                   .push(BuyOrderPageRoute(sendAllTradeOffer: false))
@@ -409,7 +407,7 @@ class TodoListManager {
           title: S.current.sendTradeOffer,
           onTap: () {
             AppDialog.dismiss(context, DialogPopValueOk());
-            final targetRouteName = BuyOrderPage.routeName;
+            final targetRouteName = OrderRoutesName.buyOrder;
             if (context.router.current.path != targetRouteName) {
               context.router
                   .push(BuyOrderPageRoute(sendAllTradeOffer: true))
@@ -467,7 +465,7 @@ class TodoListManager {
           title: S.current.goToSet,
           onTap: () {
             AppDialog.dismiss(context, DialogPopValueOk());
-            final targetRouteName = RouteName.steamSetting;
+            final targetRouteName = SettingRouteNames.steamSetting;
             if (context.router.current.path != targetRouteName) {
               context.router.pushNamed(targetRouteName).then((value) {
                 Log.d("结束此次处理流程");

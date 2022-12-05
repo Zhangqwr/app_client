@@ -28,7 +28,6 @@ abstract class AccessoryCoverData {
 
   /// 改名信息
   String? get nameFlag;
-
 }
 
 /// 标记种类

@@ -748,9 +748,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
         setState(() {
           currentStage++;
         });
-      } else if (currentStage >= 0 &&
-          !loadings[0] &&
-          !loadings[1]) {
+      } else if (currentStage >= 0 && !loadings[0] && !loadings[1]) {
         triggerGetSetting(_userModel, currentStage);
       }
     }

@@ -10,8 +10,6 @@ import 'model/buy_order_list_filter.dart';
 
 /// 购买订单-等待报价
 class BuyOrderWaitingSendTradePage extends StatefulWidget with AppbarBuilder {
-  static const String routeName = "/orders/buy/waiting_send_trade";
-
   const BuyOrderWaitingSendTradePage({Key? key}) : super(key: key);
 
   @override

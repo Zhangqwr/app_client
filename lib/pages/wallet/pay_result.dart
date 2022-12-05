@@ -57,7 +57,8 @@ class _PayResultPageState extends State<PayResultPage> {
     double headerBottomHeight = 32; // 底部特殊样式组件高度
     return SliverAppBar(
       centerTitle: true,
-      title: Text(getPayTypeText(widget.rechargeInfo!.payType!), style: TextStyle(color: Colors.white)),
+      title: Text(getPayTypeText(widget.rechargeInfo!.payType!),
+          style: TextStyle(color: Colors.white)),
       leading: const CustomBackButton(lightColor: true),
       toolbarHeight: toolBarHeight,
       expandedHeight: toolBarHeight + headerHeight,
@@ -194,7 +195,7 @@ class _PayResultPageState extends State<PayResultPage> {
                 alignment: Alignment.center,
                 margin: const EdgeInsets.only(top: 0),
                 child: Text(
-                    (widget.rechargeInfo!.amount + widget.rechargeInfo!.fee)
+                    (widget.rechargeInfo!.amount)
                         .toString()
                         .insertSymbolAtStart(
                             currency: widget.rechargeInfo!.currency),
@@ -206,12 +207,18 @@ class _PayResultPageState extends State<PayResultPage> {
                 margin: const EdgeInsets.only(top: 0),
                 child: Text(
                     S.current.totalToPay +
-                        (widget.rechargeInfo!.amount + widget.rechargeInfo!.fee)
+                        (widget.rechargeInfo!.amount)
                             .toString()
                             .insertSymbolAtStart(
                                 currency: widget.rechargeInfo!.currency) +
                         "\n" +
-                        S.current.noFeeInPromotionPeriod,
+                        ((widget.rechargeInfo!.fee > 0)
+                            ? S.current.serviceFee +
+                                ":" +
+                                widget.rechargeInfo!.fee
+                                    .toString()
+                                    .insertSymbolAtStart()
+                            : S.current.noFeeInPromotionPeriod),
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                         color: AppColors.color666, fontSize: 11)),

@@ -4,7 +4,7 @@ import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/routes/route_name.dart';
+import 'package:cs2go_app/routes/routes_setting.dart';
 import 'package:cs2go_app/utils/utils.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
@@ -79,9 +79,11 @@ Future<DialogPopValue?> presentSellSteamAllInfoNotMatchDialog(
         AppDialogAction.confirm(
             title: S.current.goToSet,
             onTap: () {
-              AppDialog.dismiss(context,
-                  DialogPopValueNavigate(routeName: RouteName.steamSetting));
-              context.router.pushNamed(RouteName.steamSetting);
+              AppDialog.dismiss(
+                  context,
+                  DialogPopValueNavigate(
+                      routeName: SettingRouteNames.steamSetting));
+              context.router.pushNamed(SettingRouteNames.steamSetting);
             })
       ]).present(context);
 }

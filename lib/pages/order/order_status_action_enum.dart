@@ -6,4 +6,5 @@ enum OrderStatusActionType {
   sendTradeOffer, // 发送报价（可以代表购买订单的买家发送索要报价，或者供应订单卖家发送供应报价）
   confirmTradeOffer, // 确认报价（可以代表购买订单卖家确认报价，或者求购订单买家确认报价）
   confirmToken, // 确认报价后，饰品出售方需要确认令牌
+  cancelOrder,
 }

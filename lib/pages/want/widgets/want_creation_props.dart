@@ -11,7 +11,7 @@ import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/routes/route_name.dart';
+import 'package:cs2go_app/routes/routes_wallet.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/payment_channel.dart';
 import 'package:cs2go_app/utils/payment_utils.dart';
@@ -28,6 +28,7 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:openapi/openapi.dart';
+import 'package:decimal/decimal.dart';
 
 /// 发起求购页面功能视图
 class WantCreationProps extends StatefulWidget {
@@ -99,6 +100,8 @@ class _WantCreationPropsState extends State<WantCreationProps> {
             PayChannel.paySolutionTrueMoney,
           ],
           onPay: (int payType, String payFunction, int paymentChannelId,
+              Decimal money,
+              Decimal fee,
               String currency) async {
             EventTrackerBuy.payPanelConfirm(
                 PageNameEnum.wantPage, payFunction, totalPrice.toDoubleOr(0));
@@ -116,7 +119,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                       reason: balanceChecker.eventTrackerReason);
                   if (ret is DialogPopValueNavigate) {
                     EventTrackerBuy.payPanelRecharge(PageNameEnum.wantPage);
-                    context.router.pushNamed(RouteName.myWallet);
+                    context.router.pushNamed(WalletRouteNames.myWallet);
                   }
                   return;
                 }
@@ -156,7 +159,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                     reason: processor.eventTrackerReason);
                 if (processor is BalanceChecker &&
                     ret is DialogPopValueNavigate) {
-                  context.router.pushNamed(RouteName.myWallet);
+                  context.router.pushNamed(WalletRouteNames.myWallet);
                 }
                 return;
               }

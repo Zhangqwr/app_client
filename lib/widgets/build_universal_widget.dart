@@ -4,8 +4,8 @@ import 'package:cs2go_app/events/hidden_overlay_event.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/routes/routes_setting.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -86,7 +86,7 @@ Widget buildAppBarActionSet(BuildContext context) {
     width: 40,
     child: IconButton(
       onPressed: () {
-        NavigatorUtils.pushNamed(context, RouteName.mySetting);
+        NavigatorUtils.pushNamed(context, SettingRouteNames.mySetting);
       },
       icon: IconFont(
         IconNames.icon_shezhi,

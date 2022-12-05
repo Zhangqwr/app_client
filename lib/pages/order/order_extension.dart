@@ -1,4 +1,5 @@
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/order/order_state_tips.dart';
 import 'package:cs2go_app/pages/order/order_status_action_enum.dart';
@@ -63,8 +64,16 @@ extension OrderExtension on Order {
   /// 订单类型枚举
   OrderType? get typeEnum => OrderTypeExtension.getByNum(type);
 
+  /// 是否为DQF订单
+  bool get isDQFOrder => type == 6;
+
   /// 是否处于计时状态，超时后导致订单失败
   bool get isTimeLimited => expireSeconds > 0;
+
+  /// 是否可以取消
+  bool get isCancellable =>
+      DateTime.now().difference(createTime).inSeconds >
+      ConfigStore.instance.cancelOrderDelayByNumber;
 
   /// 订单类型的文字描述
   String getTypeDescription() {
@@ -138,9 +147,16 @@ extension OrderExtension on Order {
                   action: OrderStatusActionType.sendTradeOffer);
             case OrderBuyerStatus.waitSellerResponse:
               return OrderStatusTips(
-                  hintLabel: S.current.waitingSellerResponseOffer);
+                hintLabel: S.current.waitingSellerResponseOffer,
+                actionLabel: S.current.cancelOrder,
+                action: OrderStatusActionType.cancelOrder,
+              );
             case OrderBuyerStatus.waitSellerSend:
-              return OrderStatusTips(hintLabel: S.current.waitingSellerOffer);
+              return OrderStatusTips(
+                hintLabel: S.current.waitingSellerOffer,
+                actionLabel: S.current.cancelOrder,
+                action: OrderStatusActionType.cancelOrder,
+              );
             case OrderBuyerStatus.needsResponse:
               return OrderStatusTips(
                   hintLabel: S.current.waitingYouResponseOffer,

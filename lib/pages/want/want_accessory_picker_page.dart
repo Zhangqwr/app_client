@@ -1,8 +1,8 @@
 import 'package:cs2go_app/constants/business_type.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
-import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/market/widgets/common_filter_mixin.dart';
+import 'package:cs2go_app/pages/market/widgets/entrance_common_filter.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
 import 'package:cs2go_app/pages/want/model/want_accessory_picker_item_model.dart';
@@ -96,15 +96,12 @@ class _WantAccessoryPickerPageState extends State<WantAccessoryPickerPage>
                   },
                 ),
               ),
-              IconButton(
-                onPressed: () {
+              EntranceCommonFilter(
+                onTap: () {
                   showMarketFilterView(filterModel: _filterModel);
                 },
-                icon: IconFont(
-                  IconNames.icon_screen,
-                  size: 12,
-                  color: '#666666',
-                ),
+                leftSize: 16,
+                rightSize: Dimens.screenPadding,
               )
             ],
           ),

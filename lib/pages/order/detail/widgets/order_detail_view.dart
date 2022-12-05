@@ -1,5 +1,10 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/dialogs/cancel_order_confirm_dialog.dart';
+import 'package:cs2go_app/dialogs/cancel_order_delayed_dialog.dart';
+import 'package:cs2go_app/dialogs/cancel_order_fail_dialog.dart';
+import 'package:cs2go_app/dialogs/cancel_order_success_dialog.dart';
 import 'package:cs2go_app/dialogs/dqf_buy_success_dialog.dart';
 import 'package:cs2go_app/dialogs/send_trade_offer_success_dialog.dart';
 import 'package:cs2go_app/events/buy_success_event.dart';
@@ -10,20 +15,21 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/packages/counter/src/counter.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/join_steam_time.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/order_props.dart';
-import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
 import 'package:cs2go_app/pages/order/mixin/buy_mixin.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/pages/order/order_status_action_enum.dart';
+import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/routes/routes_order.dart';
 import 'package:cs2go_app/utils/debounce_throttle.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
+import 'package:cs2go_app/widgets/button/button.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
-import 'package:cs2go_app/widgets/safe_area_bottom_single_button.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:ffcache/ffcache.dart';
@@ -106,7 +112,6 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
     return StateFutureBuilder<Order>(
       future: _future,
       builder: (BuildContext context, Order order) {
-        bool needsOption = order.getTips().hasAction;
         return Column(
           children: [
             Expanded(
@@ -128,8 +133,7 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
                 ],
               ),
             ),
-            if (needsOption && !order.isWaitingCheck)
-              _buildOperationBar(context, order),
+            if (order.getTips().hasAction) _buildOperationBar(context, order),
           ],
         );
       },
@@ -147,39 +151,114 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
 
   /// 底部的操作按钮
   Widget _buildOperationBar(BuildContext context, Order data) {
-    return SafeAreaBottomSingleButton(
-      title: data.getTips().actionLabel ?? '',
-      onPressed: debounce(() {
-        OrderStatusActionType? action = data.getTips().action;
-        if (action == null) {
-          toastInfo(S.current.pleaseCheckOrderStatus);
-          return;
+    final tips = data.getTips();
+    return SafeAreaBar(color: AppColors.colorFFF, children: [
+      Divider(
+        height: 1,
+      ),
+      Padding(
+        padding: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+        child: SizedBox(
+          height: 37,
+          child: AppButton.positive(
+            text: tips.actionLabel ?? "",
+            alignment: Alignment.center,
+            onPressed: debounce(() {
+              _dispatchOrderActions(data);
+            }),
+          ),
+        ),
+      )
+    ]);
+  }
+
+  _dispatchOrderActions(Order data) {
+    OrderStatusActionType? action = data.getTips().action;
+    if (action == null) {
+      toastInfo(S.current.pleaseCheckOrderStatus);
+      return;
+    }
+    switch (action) {
+      case OrderStatusActionType.none:
+        break;
+      case OrderStatusActionType.fillInfo:
+        // TODO: Handle this case.
+        break;
+      case OrderStatusActionType.continueToPay:
+        _payOrder(data);
+        EventTrackerOrder.clickOrderDetailOperationBtn('继续支付');
+        break;
+      case OrderStatusActionType.sendTradeOffer:
+        _deliverOrder(data);
+        EventTrackerOrder.clickOrderDetailOperationBtn('发报价');
+        break;
+      case OrderStatusActionType.confirmTradeOffer:
+        _receiveOrder(data);
+        EventTrackerOrder.clickOrderDetailOperationBtn('收报价');
+        break;
+      case OrderStatusActionType.confirmToken:
+        _confirmToken(data);
+        EventTrackerOrder.clickOrderDetailOperationBtn('Steam令牌确认');
+        break;
+      case OrderStatusActionType.cancelOrder:
+        _cancelOrder(data);
+        break;
+    }
+  }
+
+  _cancelOrder(Order order) async {
+    if (!mounted || !order.isCancellable) {
+      presentCancelOrderDelayedDialog(context);
+      return;
+    }
+
+    /// dqf订单，通过接口取消。用户直接的订单，自己取消
+    if (order.isDQFOrder) {
+      final ret = await presentCancelDQFOrderConfirmDialog(context);
+      if (ret != true) {
+        return;
+      }
+      if ((order.cancelStatus ?? 0) > 0) {
+        context.showLoading();
+        await Future.delayed(Duration(seconds: 1));
+        context.hideLoading();
+        await presentCancelOrderSuccessDialog(context);
+        _reloadOrder();
+        return;
+      }
+      try {
+        context.showLoading();
+        final resp = await BaseNetWork.instance.openapi
+            .getOrderApi()
+            .cancelOrder(
+                orderCancel: OrderCancel((i) => i.orderId = order.orderId));
+        context.hideLoading();
+        if (resp.data?.code == 0) {
+          await presentCancelOrderSuccessDialog(context);
+        } else {
+          await presentCancelOrderFailDialog(
+              context, resp.data?.msg ?? S.current.unknownError);
         }
-        switch (action) {
-          case OrderStatusActionType.none:
-            break;
-          case OrderStatusActionType.fillInfo:
-            // TODO: Handle this case.
-            break;
-          case OrderStatusActionType.continueToPay:
-            _payOrder(data);
-            EventTrackerOrder.clickOrderDetailOperationBtn('继续支付');
-            break;
-          case OrderStatusActionType.sendTradeOffer:
-            _deliverOrder(data);
-            EventTrackerOrder.clickOrderDetailOperationBtn('发报价');
-            break;
-          case OrderStatusActionType.confirmTradeOffer:
-            _receiveOrder(data);
-            EventTrackerOrder.clickOrderDetailOperationBtn('收报价');
-            break;
-          case OrderStatusActionType.confirmToken:
-            _confirmToken(data);
-            EventTrackerOrder.clickOrderDetailOperationBtn('Steam令牌确认');
-            break;
-        }
-      }),
-    );
+        _reloadOrder();
+      } catch (e) {
+        context.hideLoading();
+        presentCancelOrderFailDialog(context, e.asErrorString());
+      }
+    } else {
+      final ret = await presentCancelOrderConfirmDialog(context);
+      if (ret != true) {
+        return;
+      }
+      _revealSteamTradeOffers();
+    }
+  }
+
+  _revealSteamTradeOffers() async {
+    var _userModel = Provider.of<UserModel>(context, listen: false);
+    final url =
+        "https://steamcommunity.com/profiles/${_userModel.user?.steamId}/tradeoffers/sent/";
+    await context.router.push(RevealSteamURLPageRoute(url: url));
+    _reloadOrder();
   }
 
   /// 未支付的需要支付
@@ -223,7 +302,7 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
                   final success =
                       await sendTradeOfferForOrder(payRet.toString());
                   if (success) {
-                    context.router.replaceNamed(BuyOrderPage.routeName);
+                    context.router.replaceNamed(OrderRoutesName.buyOrder);
                   }
                 }
               }
@@ -283,20 +362,24 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
 
   /// 待接收报价的需要接收报价
   _receiveOrder(Order data) async {
+    String url =
+        "https://steamcommunity.com/tradeoffer/" + data.tradeOfferId.toString();
+    _revealSteamURL(url);
+  }
+
+  _revealSteamURL(String url) async {
     var _userModel = Provider.of<UserModel>(context, listen: false);
     String title = "STEAM";
     String? token = await _userModel.getToken();
-    String url =
-        "https://steamcommunity.com/tradeoffer/" + data.tradeOfferId.toString();
-    url = Uri.encodeComponent(url);
     NavigatorUtils.push(
-            context,
-            SteamWebViewPageRoute(
-                token: token,
-                title: title,
-                url: url,
-                initialCookies: SteamUtils.getSteamCookies()))
-        .then((data) async {
+      context,
+      SteamWebViewPageRoute(
+        token: token,
+        title: title,
+        url: url,
+        initialCookies: SteamUtils.getSteamCookies(),
+      ),
+    ).then((data) async {
       _reloadOrder();
     });
   }

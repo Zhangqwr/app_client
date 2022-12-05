@@ -54,5 +54,3 @@ class SystemMessageProvider with ChangeNotifier {
 
 late final SystemMessageProvider globalSystemMessageProvider =
     SystemMessageProvider();
-
-

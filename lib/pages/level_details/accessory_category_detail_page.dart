@@ -708,7 +708,7 @@ class _AccessoryCategoryDetailPageState
           ),
           Expanded(
             child: Column(
-              crossAxisAlignment:  CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
                   padding: const EdgeInsets.only(left: 10, right: 10),

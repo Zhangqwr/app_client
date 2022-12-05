@@ -4,7 +4,6 @@ import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/level_details/model/selling_fixed_filter_model.dart';
 import 'package:cs2go_app/pages/level_details/widgets/sell_fixed_filter_widget.dart';
-import 'package:cs2go_app/utils/utils.dart';
 import 'package:cs2go_app/widgets/overlay/overlay.dart';
 import 'package:flutter/material.dart';
 
@@ -60,8 +59,7 @@ class _SellFixedFilterBtnState extends State<SellFixedFilterBtn> {
           ),
           Text(
             showTitle(),
-            style: TextStyle(
-                fontSize: 22.customFit, color: AppColors.fromHex(color)),
+            style: TextStyle(fontSize: 13, color: AppColors.fromHex(color)),
           ),
           Gaps.hGap5,
           IconFont(
@@ -69,9 +67,9 @@ class _SellFixedFilterBtnState extends State<SellFixedFilterBtn> {
             size: 5,
             color: color,
           ),
-          SizedBox(
-            width: Dimens.screenPadding,
-          ),
+          // SizedBox(
+          //   width: Dimens.screenPadding,
+          // ),
         ],
       ),
       onTap: () {

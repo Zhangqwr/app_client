@@ -4,7 +4,7 @@ import 'package:cs2go_app/pages/market/widgets/filter_result.dart';
 import 'package:cs2go_app/pages/market/widgets/market_filter.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/route_name.dart';
+import 'package:cs2go_app/routes/routers_login.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:flutter/material.dart';
@@ -14,7 +14,7 @@ mixin CommonFilterMixin<T extends StatefulWidget> on State<T> {
   /// 展示筛选器视图
   void showMarketFilterView({required MarketFilterModel filterModel}) {
     if (!UserModel.isLogin()) {
-      NavigatorUtils.pushNamed(context, RouteName.login);
+      NavigatorUtils.pushNamed(context, LoginRouteNames.login);
       return;
     }
     EventTrackerCommonFilter.openFilterPanel(currentPageName());
