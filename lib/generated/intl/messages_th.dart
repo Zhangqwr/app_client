@@ -135,6 +135,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "appName": MessageLookupByLibrary.simpleMessage("ภาษาไทย"),
         "appearance": MessageLookupByLibrary.simpleMessage("ภายนอก"),
         "applePay": MessageLookupByLibrary.simpleMessage("Apple Pay"),
+        "autoReceiveGoods": MessageLookupByLibrary.simpleMessage("自动收货th"),
+        "autoReceiveGoodsDescription":
+            MessageLookupByLibrary.simpleMessage("自动收货说明th"),
+        "autoReceiveGoodsTips": MessageLookupByLibrary.simpleMessage(
+            "开启后由卖家发起报价的订单无需手动接收报 价，系统自动收货, steam登录失效后将自动关闭。th"),
         "avatar": MessageLookupByLibrary.simpleMessage("รูปโปรไฟล์"),
         "award": MessageLookupByLibrary.simpleMessage("รางวัล"),
         "backToPreviousStep":

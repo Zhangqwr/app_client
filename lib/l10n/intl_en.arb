@@ -854,5 +854,8 @@
   "slowerSellPrice":"Slow selling price",
   "slowestSellPrice":"Very slow selling price",
   "accountBalanceSymbol":"Account balance (THB)",
-  "accountFrozenSymbol":"Frozen balance (THB)"
+  "accountFrozenSymbol":"Frozen balance (THB)",
+  "autoReceiveGoodsDescription":"自动收货说明en",
+  "autoReceiveGoodsTips":"开启后由卖家发起报价的订单无需手动接收报 价，系统自动收货, steam登录失效后将自动关闭。en",
+  "autoReceiveGoods":"自动收货en"
 }

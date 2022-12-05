@@ -854,5 +854,8 @@
   "slowerSellPrice":"ราคาที่ขายออกช้า",
   "slowestSellPrice":"ราคาที่ขายออกช้าๆ",
   "accountBalanceSymbol":"ยอดคงเหลือในชัญชี(บาท)",
-  "accountFrozenSymbol":"ตึงยอดคงเหลือ(บาท）"
+  "accountFrozenSymbol":"ตึงยอดคงเหลือ(บาท）",
+  "autoReceiveGoodsDescription":"自动收货说明th",
+  "autoReceiveGoodsTips":"开启后由卖家发起报价的订单无需手动接收报 价，系统自动收货, steam登录失效后将自动关闭。th",
+  "autoReceiveGoods":"自动收货th"
 }

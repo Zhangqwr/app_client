@@ -7,8 +7,11 @@ import 'package:cs2go_app/pages/order/list/model/sell_order_list_filter.dart';
 import 'package:cs2go_app/pages/order/list/model/sell_order_list_model.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routes_setting.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/widgets/button/button.dart';
+import 'package:cs2go_app/widgets/button/setting_button.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:flutter/material.dart';
@@ -79,6 +82,12 @@ class _TransactionQuotationAssistantPageState
       appBar: AppBar(
         leading: const CustomBackButton(),
         title: Text(S.current.quotationAssistant),
+        actions: [
+          SettingButton(
+            onPressed: () => NavigatorUtils.pushNamed(
+                context, SettingRouteNames.autoReceiveSetting),
+          ),
+        ],
       ),
       body: Column(
         children: [

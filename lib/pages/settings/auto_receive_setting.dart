@@ -1,0 +1,86 @@
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/pages/shop/widgets/custom_cupertino_switch.dart';
+import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
+import 'package:flutter/material.dart';
+
+class AutoReceiveSetting extends StatefulWidget with AppbarBuilder {
+  const AutoReceiveSetting({Key? key}) : super(key: key);
+
+  @override
+  State<AutoReceiveSetting> createState() => _AutoReceiveSettingState();
+}
+
+class _AutoReceiveSettingState extends State<AutoReceiveSetting> {
+  bool _value = false;
+  _onSwitchClick(bool value) {}
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: widget.buildAppbar(context, S.current.autoReceiveGoods),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Container(
+            color: Colors.white,
+            padding: const EdgeInsets.only(
+              left: Dimens.screenPadding,
+            ),
+            height: 44,
+            child: Row(
+              children: [
+                Text(S.current.autoReceiveGoods),
+                const Spacer(),
+                CustomGestureDetector(
+                  onTap: () {
+                    _onSwitchClick(!_value);
+                  },
+                  child: Container(
+                    padding: EdgeInsets.symmetric(
+                        vertical: 10, horizontal: Dimens.screenPadding),
+                    child: CustomCupertinoSwitch(
+                      height: 18,
+                      value: _value,
+                      activeColor: AppColors.okGreen,
+                      trackColor: AppColors.alarmRed,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Gaps.vGap10,
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+            color: Colors.white,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  S.current.autoReceiveGoodsDescription,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.color333,
+                  ),
+                ),
+                Gaps.vGap6,
+                Text(
+                  S.current.autoReceiveGoodsTips,
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: AppColors.color666,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

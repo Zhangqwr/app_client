@@ -8609,6 +8609,36 @@ class S {
       args: [],
     );
   }
+
+  /// `自动收货说明en`
+  String get autoReceiveGoodsDescription {
+    return Intl.message(
+      '自动收货说明en',
+      name: 'autoReceiveGoodsDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `开启后由卖家发起报价的订单无需手动接收报 价，系统自动收货, steam登录失效后将自动关闭。en`
+  String get autoReceiveGoodsTips {
+    return Intl.message(
+      '开启后由卖家发起报价的订单无需手动接收报 价，系统自动收货, steam登录失效后将自动关闭。en',
+      name: 'autoReceiveGoodsTips',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `自动收货en`
+  String get autoReceiveGoods {
+    return Intl.message(
+      '自动收货en',
+      name: 'autoReceiveGoods',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
