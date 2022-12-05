@@ -8,6 +8,7 @@ import 'package:cs2go_app/firebase/setup.dart';
 import 'package:cs2go_app/pages/app_main/my_app.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
 import 'package:cs2go_app/provider/global.p.dart';
+import 'package:cs2go_app/utils/apps_flyer_event.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/http_proxy.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
@@ -33,6 +34,7 @@ Future<void> _beforeRunApp() async {
   await _setupOrientation();
   await _setupNetworkProxy();
   await initFirebase();
+  await setupAppsFlyer();
   listenFlutterError();
   await _setupRangersAppLog();
   await MyCookie.initialize();
@@ -101,5 +103,6 @@ _resolveInitialDeepLink() async {
 _setupCheckerPresets() {
   RequirementChecker.resetPresets([
     RequirementItem.serverMessage,
+    RequirementItem.justPrompt,
   ]);
 }

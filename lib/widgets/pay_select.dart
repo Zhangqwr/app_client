@@ -11,6 +11,7 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
+import 'package:decimal/decimal.dart';
 
 class PayArgs {
   final int type;
@@ -29,7 +30,10 @@ const double defaultPaySelectionHeight = 450;
 
 // 点击支付回调
 typedef PaySelectionOnPay = void Function(
-    int payType, String payFunction, int paymentChannelId, String currency);
+    int payType, String payFunction, int paymentChannelId,
+    Decimal money,
+    Decimal fee,
+    String currency);
 
 /// 支付弹出框组件
 class PaySelection extends StatefulWidget {
@@ -43,7 +47,7 @@ class PaySelection extends StatefulWidget {
 
   final PaySelectionOnPay onPay;
 
-  // 金额
+  // 默认金额
   final String amount;
 
   // 业务场景 1-充值 2-提现 3-购买 4-售卖 5-求购 6-dqf订单
@@ -60,6 +64,9 @@ class _PaySelection extends State<PaySelection> {
   // 选中的对象
   String? _groupValue;
 
+  // 待支付金额
+  String? amountToPay = "99999";
+
   // String _currency = "";
 
   bool get isSelected => _groupValue != null && _groupValue!.isNotEmpty;
@@ -68,11 +75,12 @@ class _PaySelection extends State<PaySelection> {
   void initState() {
     super.initState();
 
-    // 充值时，默认选中第一个
-    if (widget.businessType == BusinessTypeEnum.recharge &&
-        widget.channels.isNotEmpty) {
+    // 默认选中第一个
+    amountToPay = widget.amount;
+    if (widget.channels.isNotEmpty) {
       final item = widget.channels.first;
       _groupValue = item.channelId.toString();
+      amountToPay = item.businessInfo?.money.toString();
     }
   }
 
@@ -86,10 +94,19 @@ class _PaySelection extends State<PaySelection> {
       Navigator.pop(context, null);
     } else {
       for (PaymentChannelInfo channel in widget.channels) {
+        String title = channel.displayInfo!.title!.text;
+        if (channel.businessInfo!.fee > 0) {
+          title = title +
+              "(" +
+              S.current.serviceFee +
+              ": " +
+              channel.businessInfo!.fee.toString().insertSymbolAtStart() +
+              ")";
+        }
         channelWidgets.add(
           RadioListTile(
             value: channel.channelId.toString(),
-            title: Text(channel.displayInfo!.title!.text,
+            title: Text(title,
                 style: TextStyle(
                   fontSize: 14,
                   color: AppColors.fromHex(channel.displayInfo!.title!.color),
@@ -104,6 +121,7 @@ class _PaySelection extends State<PaySelection> {
             onChanged: (String? value) {
               setState(() {
                 _groupValue = value;
+                amountToPay = channel.businessInfo?.money.toString();
               });
             },
           ),
@@ -152,7 +170,7 @@ class _PaySelection extends State<PaySelection> {
             margin: const EdgeInsets.only(bottom: 20, top: 13),
             child: Center(
               child: Text(
-                widget.amount.insertSymbolAtStart(),
+                amountToPay!.insertSymbolAtStart(),
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 30,
@@ -190,10 +208,14 @@ class _PaySelection extends State<PaySelection> {
                         final payFunction =
                             selectedItem.businessInfo?.operation?.goto ?? '';
                         final paymentChannelId = selectedItem.channelId;
+                        final Decimal amount = Decimal.parse(selectedItem.businessInfo!.money.toString());
+                        final Decimal fee = Decimal.parse(selectedItem.businessInfo!.fee.toString());
                         final currency =
                             selectedItem.businessInfo?.currency ?? '';
                         widget.onPay(
-                            payType, payFunction, paymentChannelId, currency);
+                            payType, payFunction, paymentChannelId,
+                            amount, fee,
+                            currency);
                       }
                     })
                   : null,

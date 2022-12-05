@@ -25,8 +25,8 @@ class SteamInventoryPriceFilter extends StatelessWidget {
                   ? S.current.filterSortPriceAscending
                   : S.current.filterSortPriceDescending,
           style: const TextStyle(
-            fontSize: 11,
-            color: AppColors.color333,
+            fontSize: 13,
+            color: AppColors.color666,
           ),
         ),
         Gaps.hGap4,

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
+import 'package:cs2go_app/constants/steam_link.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/browser/listeners/cookie_cleaner.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_cookies_uploader.dart';
@@ -93,11 +94,20 @@ class _SteamCookieUpdatePageState extends State<SteamCookieUpdatePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('STEAM'),
+    return WillPopScope(
+      onWillPop: () async {
+        try {
+          // 只为触发更新逻辑
+          SteamCookiesUploader().perform(url: SteamLink.steamBaseDomain);
+        } catch (_) {}
+        return true;
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('STEAM'),
+        ),
+        body: _cachedBrowser,
       ),
-      body: _cachedBrowser,
     );
   }
 }

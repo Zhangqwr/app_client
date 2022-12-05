@@ -10,37 +10,25 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:rangers_applog_flutter_plugin/rangers_applog_flutter_plugin.dart';
 
+import '../apps_flyer_event.dart';
+
 part 'event_tracker_buy.dart';
-
 part 'event_tracker_collect.dart';
-
 part 'event_tracker_common.dart';
-
 part 'event_tracker_common_filter.dart';
-
 part 'event_tracker_home.dart';
-
 part 'event_tracker_inventory.dart';
-
 part 'event_tracker_login.dart';
-
 part 'event_tracker_market.dart';
-
 part 'event_tracker_order.dart';
-
 part 'event_tracker_register.dart';
-
-part 'event_tracker_selling.dart';
-
-part 'event_tracker_setting.dart';
-
-part 'event_tracker_share.dart';
-
-part 'event_tracker_type.dart';
-
-part 'event_tracker_want.dart';
-
 part 'event_tracker_section.dart';
+part 'event_tracker_selling.dart';
+part 'event_tracker_setting.dart';
+part 'event_tracker_share.dart';
+part 'event_tracker_type.dart';
+part 'event_tracker_want.dart';
+part 'event_tracker_sku.dart';
 
 /// 事件打点工具类
 class EventTracker {
@@ -49,7 +37,9 @@ class EventTracker {
 
   /// 统一事件上报
   static unifiedReporting(String eventName, Map<String, dynamic>? params,
-      {bool reportToFacebook = true, bool reportToFirebase = true}) async {
+      {bool reportToFacebook = true,
+      bool reportToFirebase = true,
+      bool reportToAppsFly = true}) async {
     Log.d("打点数据");
     Log.d(eventName);
     Log.d(params.toString());
@@ -59,6 +49,9 @@ class EventTracker {
     }
     if (reportToFirebase) {
       firebaseAnalytics.logEvent(name: eventName, parameters: params);
+    }
+    if (reportToAppsFly) {
+      appsFlyer?.logEvent(eventName, params);
     }
   }
 
@@ -72,10 +65,12 @@ class EventTracker {
       /// facebook 使用steamId标识用户
       facebookAppEvents.setUserID(defaultUserModel.user!.steamId);
       firebaseAnalytics.setUserId(id: defaultUserModel.user!.steamId);
+      appsFlyer?.setAdditionalData({"userId": defaultUserModel.user!.steamId});
     } else {
       RangersApplogFlutterPlugin.setUserUniqueId(null);
       facebookAppEvents.clearUserID();
       firebaseAnalytics.setUserId(id: null);
+      appsFlyer?.setAdditionalData({});
     }
   }
 

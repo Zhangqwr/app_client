@@ -15,8 +15,8 @@ import 'package:cs2go_app/pages/browser/invisible_paysolution_webview_page.dart'
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/wallet/withdraw_form.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/routes/routes_wallet.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/payment_channel.dart';
 import 'package:cs2go_app/utils/payment_utils.dart';
@@ -142,7 +142,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           widget.buildAppbarTextAction(
             title: S.of(context).walletOrderDetail,
             action: () {
-              NavigatorUtils.pushNamed(context, RouteName.flowLog);
+              NavigatorUtils.pushNamed(context, WalletRouteNames.flowLog);
             },
           )
         ],
@@ -396,7 +396,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                   PayChannel.paySolutionTrueMoney,
                 ],
                 onPay: (int payType, String payFunction, int paymentChannelId,
-                    String currency) async {
+                    Decimal money, Decimal fee, String currency) async {
                   EventTrackerWallet.confirmRecharge();
                   switch (payFunction) {
                     case "callAlipay":
@@ -517,7 +517,8 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                       NavigatorUtils.push(
                               context,
                               TrueMoneyPageRoute(
-                                  money: _rechargeController.text,
+                                  money: money,
+                                  fee: fee,
                                   currency: currency,
                                   businessType:
                                       BusinessTypeEnum.recharge.typeCode))
@@ -549,7 +550,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             foregroundColor: MaterialStateProperty.all(Colors.black),
           ),
           onPressed: () {
-            NavigatorUtils.pushNamed(context, RouteName.chargeLog);
+            NavigatorUtils.pushNamed(context, WalletRouteNames.chargeLog);
           },
           child: Text(S.of(context).walletOrderLookRechargeList),
         ),
@@ -602,7 +603,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             foregroundColor: MaterialStateProperty.all(Colors.black),
           ),
           onPressed: () {
-            NavigatorUtils.pushNamed(context, RouteName.withdrawLog);
+            NavigatorUtils.pushNamed(context, WalletRouteNames.withdrawLog);
           },
           child: Text(
             S.current.showWithdrawLog,
@@ -622,7 +623,9 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                 "฿" + ConfigStore.instance.withdrawMaxAmount.toString(),
                 ConfigStore.instance.withdrawRate * 100,
                 "฿" + ConfigStore.instance.withdrawRateMinFee.toString()),
-            S.current.withdrawNote2(3, 5),
+            S.current.withdrawNote2(
+                ConfigStore.instance.withdrawFrequencyString,
+                ConfigStore.instance.withdrawReceiptMaxDays),
             S.current.withdrawNote3 + S.current.contactCustomerService
           ],
           itemStyle: const TextStyle(

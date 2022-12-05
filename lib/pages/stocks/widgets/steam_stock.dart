@@ -19,7 +19,7 @@ abstract class SteamStockData {
   /// 名称
   String? get name;
 
-  /// 售卖价格
+  /// 售卖价格，显示给用户
   double get price;
 
   String get currency;
@@ -238,7 +238,6 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
               onTap: () {
                 turnToSecondaryDetails(
                     context: context,
-                    fromMarket: true,
                     appAsset: null,
                     hashName: null,
                     steamAppAsset: data.assetsId);

@@ -8,8 +8,9 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/pages/market/widgets/ornaments_card.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/routes/routers_login.dart';
+import 'package:cs2go_app/routes/routes_root.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/utils.dart';
@@ -91,10 +92,10 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
                   EventTrackerHome.clickRecommendMoreBtn();
                   // 选中商城页面
                   if (UserModel.isLogin()) {
-                    eventBusUtil
-                        .emit(TabBarSelectChangeEvent(RouteName.mallTab));
+                    eventBusUtil.emit(
+                        TabBarSelectChangeEvent(RootTabRoutesName.mallTab));
                   } else {
-                    NavigatorUtils.pushNamed(context, RouteName.login);
+                    NavigatorUtils.pushNamed(context, LoginRouteNames.login);
                   }
                 },
               ),

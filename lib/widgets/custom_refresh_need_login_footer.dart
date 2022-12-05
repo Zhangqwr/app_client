@@ -1,6 +1,6 @@
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/route_name.dart';
+import 'package:cs2go_app/routes/routers_login.dart';
 import 'package:flutter/material.dart'
     hide RefreshIndicator, RefreshIndicatorState;
 import 'package:pull_to_refresh/pull_to_refresh.dart';
@@ -82,7 +82,7 @@ class _CustomRefreshNeedLoginFooterState
     return InkWell(
       child: Text(S.current.loginLookMoreRemind, style: widget.textStyle),
       onTap: () {
-        NavigatorUtils.pushNamed(context, RouteName.login);
+        NavigatorUtils.pushNamed(context, LoginRouteNames.login);
       },
     );
   }

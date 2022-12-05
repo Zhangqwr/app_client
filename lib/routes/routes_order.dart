@@ -8,40 +8,64 @@ import 'package:cs2go_app/pages/order/list/sell_order_page.dart';
 import 'package:cs2go_app/pages/order/list/sell_order_waiting_deliver_page.dart';
 import 'package:cs2go_app/routes/auth_route_guard.dart';
 
+abstract class OrderRoutesName {
+  /// 所有购买订单列表
+  static const String buyOrder = "/orders/buy";
+
+  /// 购买订单-等待付款
+  static const String buyOrderWaitingPay = "/orders/buy/waiting_pay";
+
+  /// 购买订单-等待收货
+  static const String buyOrderWaitingReceive = "/orders/buy/waiting_receive";
+
+  /// 购买订单-等待报价
+  static const String buyOrderWaitingSendTrade =
+      "/orders/buy/waiting_send_trade";
+
+  /// 出售订单
+  static const String sellOrder = "/orders/sell";
+
+  /// 出售订单-等待发货
+  static const String sellOrderWaitingDeliver = "/orders/sell/waiting_deliver";
+
+  /// 订单详情页面
+  static const String orderDetail = "/orders/:id";
+}
+
 /// 订单相关路由
 const orderRoutes = <AutoRoute>[
   AutoRoute(
-    path: BuyOrderPage.routeName,
+    path: OrderRoutesName.buyOrder,
     page: BuyOrderPage,
     guards: [AuthGuard],
   ),
   AutoRoute(
-    path: BuyOrderWaitingPayPage.routeName,
+    path: OrderRoutesName.buyOrderWaitingPay,
     page: BuyOrderWaitingPayPage,
     guards: [AuthGuard],
   ),
   AutoRoute(
-    path: BuyOrderWaitingReceivePage.routeName,
+    path: OrderRoutesName.buyOrderWaitingReceive,
     page: BuyOrderWaitingReceivePage,
     guards: [AuthGuard],
   ),
   AutoRoute(
-    path: BuyOrderWaitingSendTradePage.routeName,
+    path: OrderRoutesName.buyOrderWaitingSendTrade,
     page: BuyOrderWaitingSendTradePage,
     guards: [AuthGuard],
   ),
   AutoRoute(
-    path: SellOrderPage.routeName,
+    path: OrderRoutesName.sellOrder,
     page: SellOrderPage,
     guards: [AuthGuard],
   ),
   AutoRoute(
-    path: SellOrderWaitingDeliverPage.routeName,
+    path: OrderRoutesName.sellOrderWaitingDeliver,
     page: SellOrderWaitingDeliverPage,
     guards: [AuthGuard],
   ),
   AutoRoute(
-    path: OrderDetailPage.routeName,
+    path: OrderRoutesName.orderDetail,
     page: OrderDetailPage,
     guards: [AuthGuard],
   ),

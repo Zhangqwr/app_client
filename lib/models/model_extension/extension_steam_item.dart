@@ -18,6 +18,15 @@ extension EffectiveCheck on SteamItem {
     return localMinSellPrice.toString();
   }
 
+  // 展示的公开价格
+  String get showPublicPrice {
+    final price = publicPrice ?? 0;
+    if (price <= 0) {
+      return '-';
+    }
+    return price.toString();
+  }
+
   // 展示的求购最高价
   String get showMaxWantedPrice {
     if (localMaxWantedPrice <= 0) {

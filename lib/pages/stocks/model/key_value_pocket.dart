@@ -22,8 +22,9 @@ class KeyValuePocket<Key extends Comparable<Key>, Value> {
   }
 
   /// 通过多个键获取多个值。
-  List<Value> getValues({required List<Key> byKeys}) {
-    return byKeys.map((e) => getValue(byKey: e)).toList(growable: false);
+  List<Value> getValues({List<Key>? byKeys}) {
+    final keys = byKeys ?? _items.keys;
+    return keys.map((e) => getValue(byKey: e)).toList(growable: false);
   }
 
   /// 设置一个键值对

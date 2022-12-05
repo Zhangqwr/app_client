@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/business_type.dart';
+import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/events/hidden_overlay_event.dart';
 import 'package:cs2go_app/events/offline_selling_event.dart';
@@ -9,10 +10,10 @@ import 'package:cs2go_app/events/online_selling_event.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/mixins/user_observer_mixin.dart';
 import 'package:cs2go_app/pages/login/model/login_data.dart';
 import 'package:cs2go_app/pages/market/widgets/common_filter_mixin.dart';
+import 'package:cs2go_app/pages/market/widgets/entrance_common_filter.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/stocks/model/pocket.dart';
@@ -357,15 +358,12 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
                       onModelReady: (ChangeNotifier model) {},
                       builder: (BuildContext context,
                           SteamInventoryPickerModel value, Widget? child) {
-                        if (_pocket.isNotEmpty) {
-                          return SafeAreaBar(children: [
-                            _buildPickSummary(context),
-                            const Divider(
-                              height: 1,
-                            ),
-                          ]);
-                        }
-                        return Container();
+                        return SafeAreaBar(children: [
+                          _buildPickSummary(context),
+                          const Divider(
+                            height: 1,
+                          ),
+                        ]);
                       },
                     ),
                 ],
@@ -398,7 +396,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
           ],
           RichText(
             text: TextSpan(
-              style: const TextStyle(fontSize: 13, color: Color(0xFF666666)),
+              style: TextStyle(fontSize: 13, color: AppColors.color666),
               children: [
                 TextSpan(text: '${S.of(context).pieceNumber} '),
                 TextSpan(
@@ -428,18 +426,11 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
             },
           ),
           // 筛选器入口
-          IconButton(
-            onPressed: () {
+          EntranceCommonFilter(
+            onTap: () {
               showMarketFilterView(filterModel: _filterModel);
             },
-            icon: IconFont(
-              IconNames.icon_screen,
-              size: 11,
-              color: '#666666',
-            ),
-            constraints: const BoxConstraints(maxWidth: 30, maxHeight: 20),
-            padding: const EdgeInsets.only(
-                left: Dimens.gap15, right: 0, top: 0, bottom: 0),
+            leftSize: 16,
           ),
         ],
       ),
@@ -504,9 +495,13 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
       onCancel: () {
         // 打点点击取消
         EventTrackerInventory.clickInventoryCancelSelectBtn();
+        if (_pocket.isEmpty) {
+          return;
+        }
         setState(() {
           _pocket.removeAll();
         });
+        toastInfo(S.current.selectionCleaned);
         _notifyChanged();
       },
       onOnline: () {
@@ -515,13 +510,15 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     );
   }
 
-  _onSellClick(BuildContext context) async {
+  _onSellClick(BuildContext context, {bool loopCheck = false}) async {
     if (_pocket.isEmpty == true) {
       toastInfo(S.current.selectGoodsToSell);
       return;
     }
-    // 上报点击上架
-    EventTrackerInventory.clickInventoryPageArriveBtn(_model.total);
+    if (!loopCheck) {
+      // 上报点击上架
+      EventTrackerInventory.clickInventoryPageArriveBtn(_model.total);
+    }
     final checker = RequirementChecker.only(items: [
       /// 账号封禁
       RequirementItem.account,
@@ -547,14 +544,18 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     if (anyChecker != null) {
       final ret = await anyChecker.process(context, BusinessTypeEnum.sell);
 
-      /// 店铺离线，可以上架，特殊处理
+      /// 店铺离线，不再可以上架
       if (anyChecker is ShopOfflineChecker) {
         if (ret is DialogPopValueNavigate) {
           context.router
               .push(ShopSettingPageRoute(fromPage: PageNameEnum.myInventory));
-        } else if (ret is DialogPopValueOk) {
-          _navigateToConfirmPrice(context);
         }
+      }
+
+      /// 绑定手机号流程完毕，可以继续上架
+      else if (anyChecker is PhoneBindingChecker && ret == true) {
+        // 继续检查，可能存在PhoneBindingChecker后面的校验不通过的情况
+        _onSellClick(context, loopCheck: true);
       }
       return;
     }

@@ -374,19 +374,19 @@ class UserModel extends ChangeNotifier {
       return;
     }
     try {
-      final response =
-      await BaseNetWork.instance.openapi.getMeApi().mySeller();
+      final response = await BaseNetWork.instance.openapi.getMeApi().mySeller();
       final result = response.data!.data!;
       if (login()) {
         updateStateOfTheStore(result.state);
-      };
+      }
+      ;
       notifyListeners();
     } catch (_) {}
   }
 
-  updateStateOfTheStore(int? state) async{
+  updateStateOfTheStore(int? state) async {
     if (login()) {
-      switch(state){
+      switch (state) {
         case 0:
           stateOfTheStoreIcon = Assets.images.my.iconMenuShopSet;
           break;
@@ -401,10 +401,11 @@ class UserModel extends ChangeNotifier {
           break;
       }
       notifyListeners();
-    };
+    }
+    ;
   }
 
-  clearStateOfTheStore() async{
+  clearStateOfTheStore() async {
     stateOfTheStoreIcon = Assets.images.my.iconMenuShop;
   }
 
@@ -416,13 +417,12 @@ class UserModel extends ChangeNotifier {
     }
     try {
       final response =
-      await BaseNetWork.instance.openapi.getMeApi().orderStatics();
+          await BaseNetWork.instance.openapi.getMeApi().orderStatics();
       final result = response.data!.data!;
       accountStatic = result;
       notifyListeners();
     } catch (_) {}
   }
-
 
   // steam 状态
   AssetGenImage get verifyState {
@@ -432,15 +432,17 @@ class UserModel extends ChangeNotifier {
       if (_user!.verifyState == 2) {
         return Assets.images.my.iconMenuSteamSetNottrade;
       }
-      if (_user!.steamTradeUrl != null && _user!.steamApiKey != null && _user!.steamInventoryVisibility == 3) {
+      if (_user!.steamTradeUrl != null &&
+          _user!.steamApiKey != null &&
+          _user!.steamInventoryVisibility == 3) {
         return Assets.images.my.iconMenuSteamSet;
-      } else{
+      } else {
         return Assets.images.my.iconMenuSteamSetWarn;
       }
-    };
+    }
+    ;
     return Assets.images.my.iconMenuSteamSet;
   }
-
 }
 
 /// 关于Steam信息的用户扩展

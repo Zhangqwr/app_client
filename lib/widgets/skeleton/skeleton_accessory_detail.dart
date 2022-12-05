@@ -25,7 +25,7 @@ class SkeletonAccessoryDetail extends StatelessWidget {
             physics: NeverScrollableScrollPhysics(),
             children: [
               AspectRatio(
-                aspectRatio: 100 / 103, // 横纵比(小图)
+                aspectRatio: 100 / 65.6, // 横纵比(小图)
                 child: Container(
                   color: AppColors.colorF5,
                   height: 100,

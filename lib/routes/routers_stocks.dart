@@ -39,7 +39,7 @@ abstract class StocksRoutesName {
   /// 正在售卖
   static const String stocksSelling = "/stocks/selling";
 
-  /// 正在售卖
+  /// 饰品改价
   static const String stocksModifyPrice = "/stocks/steam/sell/modify";
 
   /// 库存管理界面

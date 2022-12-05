@@ -270,18 +270,15 @@ class _SellingStockPageState extends State<SellingStockPage>
             ProviderWidget<SellingStockPageModel>(
               builder: (BuildContext context, SellingStockPageModel model,
                   Widget? child) {
-                if (_pocket.isNotEmpty) {
-                  return SafeAreaBar(
-                    color: AppColors.barBackground,
-                    children: [
-                      _buildPickSummary(context),
-                      const Divider(
-                        height: 1,
-                      ),
-                    ],
-                  );
-                }
-                return Container();
+                return SafeAreaBar(
+                  color: AppColors.barBackground,
+                  children: [
+                    _buildPickSummary(context),
+                    const Divider(
+                      height: 1,
+                    ),
+                  ],
+                );
               },
               model: _model,
             ),

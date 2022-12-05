@@ -37,6 +37,9 @@ class ZeroBuy<T> {
     // 默认使用英文
     AssetGenImage result = Assets.images.fitLanguage.zeroBuyEn;
     switch (currentLocale.localeEnum) {
+      case SupportedLocales.en:
+        result = Assets.images.fitLanguage.zeroBuyEn;
+        break;
       case SupportedLocales.zh:
         result = Assets.images.fitLanguage.zeroBuyZh;
         break;
