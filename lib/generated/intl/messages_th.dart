@@ -135,6 +135,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "appName": MessageLookupByLibrary.simpleMessage("ภาษาไทย"),
         "appearance": MessageLookupByLibrary.simpleMessage("ภายนอก"),
         "applePay": MessageLookupByLibrary.simpleMessage("Apple Pay"),
+        "autoReceiveGoods": MessageLookupByLibrary.simpleMessage("自动收货th"),
+        "autoReceiveGoodsDescription":
+            MessageLookupByLibrary.simpleMessage("自动收货说明th"),
+        "autoReceiveGoodsDialogTip":
+            MessageLookupByLibrary.simpleMessage("开启自动收货后，卖家发起报价的订单系统自动收货th"),
+        "autoReceiveGoodsTips": MessageLookupByLibrary.simpleMessage(
+            "开启后由卖家发起报价的订单无需手动接收报价，系统自动收货，steam登录失效后将自动关闭。th"),
         "avatar": MessageLookupByLibrary.simpleMessage("รูปโปรไฟล์"),
         "award": MessageLookupByLibrary.simpleMessage("รางวัล"),
         "backToPreviousStep":
@@ -497,6 +504,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "ไอเท็มชิ้นนี้ไม่สามารถค้าขาย"),
         "guideAnalyzing3DTips": MessageLookupByLibrary.simpleMessage(
             "คลิ๊กที่นี่เพื่อเริ่มวิเคราะห์3D"),
+        "guideOpenNoticeByReject":
+            MessageLookupByLibrary.simpleMessage("为了更及时的通知您交易消息 请前往系统设置中允许通知"),
         "guideViewDetailsAnalyzing2DTips": MessageLookupByLibrary.simpleMessage(
             "คลิ๊กที่รูปภาพเพื่อดูการวิเคราะห์ 2D"),
         "guideViewDetailsAnalyzing3DTips": MessageLookupByLibrary.simpleMessage(
@@ -564,6 +573,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "inventoryOpen":
             MessageLookupByLibrary.simpleMessage("คลังได้เปิดเผยแล้ว"),
         "inviteCode": MessageLookupByLibrary.simpleMessage("รหัสเชิญ"),
+        "iwantMoreThink": MessageLookupByLibrary.simpleMessage("我再想想th"),
         "lackBuyerAndSellerTime":
             MessageLookupByLibrary.simpleMessage("ขาดเวลาผู้ซื้อและผู้ขาย"),
         "languageChangeDesc": m12,
@@ -1008,6 +1018,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("การตั้งค่าบัญชี"),
         "settingLanguage":
             MessageLookupByLibrary.simpleMessage("การตั้งค่าภาษา"),
+        "settingNow": MessageLookupByLibrary.simpleMessage("立即设置th"),
         "settingPublic":
             MessageLookupByLibrary.simpleMessage("ตั้งค่าแบบสาธารณะ"),
         "settingPush": MessageLookupByLibrary.simpleMessage("ส่งข้อความ"),
@@ -1171,6 +1182,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "ไม่สามารถรับลิงก์ธุรกรรม / API KEY"),
         "tradeLinkApiKeySuccess": MessageLookupByLibrary.simpleMessage(
             "รับลิงค์ธุรกรรม / API KEY สำเร็จ"),
+        "tradeNoticePush": MessageLookupByLibrary.simpleMessage("交易消息推送"),
         "tradeOfferWaitSend":
             MessageLookupByLibrary.simpleMessage("ใบข้อเสนอราคาจะส่ง"),
         "tradeOfferWaitSendDescribe": MessageLookupByLibrary.simpleMessage(

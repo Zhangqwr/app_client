@@ -8609,6 +8609,86 @@ class S {
       args: [],
     );
   }
+
+  /// `自动收货说明en`
+  String get autoReceiveGoodsDescription {
+    return Intl.message(
+      '自动收货说明en',
+      name: 'autoReceiveGoodsDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `开启自动收货后，卖家发起报价的订单系统自动收货en`
+  String get autoReceiveGoodsDialogTip {
+    return Intl.message(
+      '开启自动收货后，卖家发起报价的订单系统自动收货en',
+      name: 'autoReceiveGoodsDialogTip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `自动收货en`
+  String get autoReceiveGoods {
+    return Intl.message(
+      '自动收货en',
+      name: 'autoReceiveGoods',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `我再想想en`
+  String get iwantMoreThink {
+    return Intl.message(
+      '我再想想en',
+      name: 'iwantMoreThink',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `立即设置en`
+  String get settingNow {
+    return Intl.message(
+      '立即设置en',
+      name: 'settingNow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `开启后由卖家发起报价的订单无需手动接收报价，系统自动收货，steam登录失效后将自动关闭。en`
+  String get autoReceiveGoodsTips {
+    return Intl.message(
+      '开启后由卖家发起报价的订单无需手动接收报价，系统自动收货，steam登录失效后将自动关闭。en',
+      name: 'autoReceiveGoodsTips',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `为了更及时的通知您交易消息 请前往系统设置中允许通知`
+  String get guideOpenNoticeByReject {
+    return Intl.message(
+      '为了更及时的通知您交易消息 请前往系统设置中允许通知',
+      name: 'guideOpenNoticeByReject',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `交易消息推送`
+  String get tradeNoticePush {
+    return Intl.message(
+      '交易消息推送',
+      name: 'tradeNoticePush',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

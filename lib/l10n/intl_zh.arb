@@ -854,5 +854,13 @@
   "slowerSellPrice":"较慢出售价格",
   "slowestSellPrice":"极慢出售价格",
   "accountBalanceSymbol":"账号余额(泰铢)",
-  "accountFrozenSymbol":"冻结余额(泰铢)"
+  "accountFrozenSymbol":"冻结余额(泰铢)",
+  "autoReceiveGoodsDescription":"自动收货说明",
+  "autoReceiveGoodsDialogTip":"开启自动收货后，卖家发起报价的订单系统自动收货",
+  "autoReceiveGoods":"自动收货",
+  "iwantMoreThink":"我再想想",
+  "settingNow":"立即设置",
+  "autoReceiveGoodsTips":"开启后由卖家发起报价的订单无需手动接收报价，系统自动收货，steam登录失效后将自动关闭。",
+  "guideOpenNoticeByReject":"为了更及时的通知您交易消息 请前往系统设置中允许通知",
+  "tradeNoticePush":"交易消息推送"
 }

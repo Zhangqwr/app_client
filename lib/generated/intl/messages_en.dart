@@ -139,6 +139,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "appName": MessageLookupByLibrary.simpleMessage("APPName"),
         "appearance": MessageLookupByLibrary.simpleMessage("Exterior"),
         "applePay": MessageLookupByLibrary.simpleMessage("Apple Pay"),
+        "autoReceiveGoods": MessageLookupByLibrary.simpleMessage("自动收货en"),
+        "autoReceiveGoodsDescription":
+            MessageLookupByLibrary.simpleMessage("自动收货说明en"),
+        "autoReceiveGoodsDialogTip":
+            MessageLookupByLibrary.simpleMessage("开启自动收货后，卖家发起报价的订单系统自动收货en"),
+        "autoReceiveGoodsTips": MessageLookupByLibrary.simpleMessage(
+            "开启后由卖家发起报价的订单无需手动接收报价，系统自动收货，steam登录失效后将自动关闭。en"),
         "avatar": MessageLookupByLibrary.simpleMessage("Profile"),
         "award": MessageLookupByLibrary.simpleMessage("Award"),
         "backToPreviousStep":
@@ -505,6 +512,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("This item cannot be traded"),
         "guideAnalyzing3DTips": MessageLookupByLibrary.simpleMessage(
             "Click here to start parsing 3D"),
+        "guideOpenNoticeByReject":
+            MessageLookupByLibrary.simpleMessage("为了更及时的通知您交易消息 请前往系统设置中允许通知"),
         "guideViewDetailsAnalyzing2DTips": MessageLookupByLibrary.simpleMessage(
             "Click the image to view 2D analysis"),
         "guideViewDetailsAnalyzing3DTips":
@@ -572,6 +581,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "inventoryOpen": MessageLookupByLibrary.simpleMessage(
             "Inventory has been published"),
         "inviteCode": MessageLookupByLibrary.simpleMessage("Invite code"),
+        "iwantMoreThink": MessageLookupByLibrary.simpleMessage("我再想想en"),
         "lackBuyerAndSellerTime": MessageLookupByLibrary.simpleMessage(
             "Lack of buyer and seller time"),
         "languageChangeDesc": m12,
@@ -1010,6 +1020,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "settingAccount":
             MessageLookupByLibrary.simpleMessage("Account setting"),
         "settingLanguage": MessageLookupByLibrary.simpleMessage("Language"),
+        "settingNow": MessageLookupByLibrary.simpleMessage("立即设置en"),
         "settingPublic": MessageLookupByLibrary.simpleMessage("Setting public"),
         "settingPush":
             MessageLookupByLibrary.simpleMessage("Push notification"),
@@ -1175,6 +1186,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "Failed to get the transaction link/API KEy."),
         "tradeLinkApiKeySuccess": MessageLookupByLibrary.simpleMessage(
             "The transaction link/API KEy was got successfully."),
+        "tradeNoticePush": MessageLookupByLibrary.simpleMessage("交易消息推送"),
         "tradeOfferWaitSend":
             MessageLookupByLibrary.simpleMessage("trade offer wait to send"),
         "tradeOfferWaitSendDescribe": MessageLookupByLibrary.simpleMessage(
