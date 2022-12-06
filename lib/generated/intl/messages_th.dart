@@ -138,8 +138,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "autoReceiveGoods": MessageLookupByLibrary.simpleMessage("自动收货th"),
         "autoReceiveGoodsDescription":
             MessageLookupByLibrary.simpleMessage("自动收货说明th"),
+        "autoReceiveGoodsDialogTip":
+            MessageLookupByLibrary.simpleMessage("开启自动收货后，卖家发起报价的订单系统自动收货th"),
         "autoReceiveGoodsTips": MessageLookupByLibrary.simpleMessage(
-            "开启后由卖家发起报价的订单无需手动接收报 价，系统自动收货, steam登录失效后将自动关闭。th"),
+            "开启后由卖家发起报价的订单无需手动接收报价，系统自动收货，steam登录失效后将自动关闭。th"),
         "avatar": MessageLookupByLibrary.simpleMessage("รูปโปรไฟล์"),
         "award": MessageLookupByLibrary.simpleMessage("รางวัล"),
         "backToPreviousStep":
@@ -569,6 +571,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "inventoryOpen":
             MessageLookupByLibrary.simpleMessage("คลังได้เปิดเผยแล้ว"),
         "inviteCode": MessageLookupByLibrary.simpleMessage("รหัสเชิญ"),
+        "iwantMoreThink": MessageLookupByLibrary.simpleMessage("我再想想th"),
         "lackBuyerAndSellerTime":
             MessageLookupByLibrary.simpleMessage("ขาดเวลาผู้ซื้อและผู้ขาย"),
         "languageChangeDesc": m12,
@@ -1013,6 +1016,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("การตั้งค่าบัญชี"),
         "settingLanguage":
             MessageLookupByLibrary.simpleMessage("การตั้งค่าภาษา"),
+        "settingNow": MessageLookupByLibrary.simpleMessage("立即设置th"),
         "settingPublic":
             MessageLookupByLibrary.simpleMessage("ตั้งค่าแบบสาธารณะ"),
         "settingPush": MessageLookupByLibrary.simpleMessage("ส่งข้อความ"),

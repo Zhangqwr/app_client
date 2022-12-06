@@ -123,8 +123,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "autoReceiveGoods": MessageLookupByLibrary.simpleMessage("自动收货"),
         "autoReceiveGoodsDescription":
             MessageLookupByLibrary.simpleMessage("自动收货说明"),
+        "autoReceiveGoodsDialogTip":
+            MessageLookupByLibrary.simpleMessage("开启自动收货后，卖家发起报价的订单系统自动收货"),
         "autoReceiveGoodsTips": MessageLookupByLibrary.simpleMessage(
-            "开启后由卖家发起报价的订单无需手动接收报 价，系统自动收货, steam登录失效后将自动关闭。"),
+            "开启后由卖家发起报价的订单无需手动接收报价，系统自动收货，steam登录失效后将自动关闭。"),
         "avatar": MessageLookupByLibrary.simpleMessage("头像"),
         "award": MessageLookupByLibrary.simpleMessage("奖励"),
         "backToPreviousStep": MessageLookupByLibrary.simpleMessage("返回上一步"),
@@ -457,6 +459,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("库存未公开，请手动设置"),
         "inventoryOpen": MessageLookupByLibrary.simpleMessage("库存已公开"),
         "inviteCode": MessageLookupByLibrary.simpleMessage("邀请码"),
+        "iwantMoreThink": MessageLookupByLibrary.simpleMessage("我再想想"),
         "lackBuyerAndSellerTime":
             MessageLookupByLibrary.simpleMessage("缺少买卖方时间"),
         "languageChangeDesc": m12,
@@ -810,6 +813,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "settingAbout": MessageLookupByLibrary.simpleMessage("关于"),
         "settingAccount": MessageLookupByLibrary.simpleMessage("账号设置"),
         "settingLanguage": MessageLookupByLibrary.simpleMessage("语言"),
+        "settingNow": MessageLookupByLibrary.simpleMessage("立即设置"),
         "settingPublic": MessageLookupByLibrary.simpleMessage("设置公开"),
         "settingPush": MessageLookupByLibrary.simpleMessage("消息推送"),
         "sevenSendSucRate": MessageLookupByLibrary.simpleMessage("7天发货成功率"),

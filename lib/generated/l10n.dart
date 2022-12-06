@@ -8620,11 +8620,11 @@ class S {
     );
   }
 
-  /// `开启后由卖家发起报价的订单无需手动接收报 价，系统自动收货, steam登录失效后将自动关闭。en`
-  String get autoReceiveGoodsTips {
+  /// `开启自动收货后，卖家发起报价的订单系统自动收货en`
+  String get autoReceiveGoodsDialogTip {
     return Intl.message(
-      '开启后由卖家发起报价的订单无需手动接收报 价，系统自动收货, steam登录失效后将自动关闭。en',
-      name: 'autoReceiveGoodsTips',
+      '开启自动收货后，卖家发起报价的订单系统自动收货en',
+      name: 'autoReceiveGoodsDialogTip',
       desc: '',
       args: [],
     );
@@ -8635,6 +8635,36 @@ class S {
     return Intl.message(
       '自动收货en',
       name: 'autoReceiveGoods',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `我再想想en`
+  String get iwantMoreThink {
+    return Intl.message(
+      '我再想想en',
+      name: 'iwantMoreThink',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `立即设置en`
+  String get settingNow {
+    return Intl.message(
+      '立即设置en',
+      name: 'settingNow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `开启后由卖家发起报价的订单无需手动接收报价，系统自动收货，steam登录失效后将自动关闭。en`
+  String get autoReceiveGoodsTips {
+    return Intl.message(
+      '开启后由卖家发起报价的订单无需手动接收报价，系统自动收货，steam登录失效后将自动关闭。en',
+      name: 'autoReceiveGoodsTips',
       desc: '',
       args: [],
     );

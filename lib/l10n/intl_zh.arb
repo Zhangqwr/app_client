@@ -856,6 +856,9 @@
   "accountBalanceSymbol":"账号余额(泰铢)",
   "accountFrozenSymbol":"冻结余额(泰铢)",
   "autoReceiveGoodsDescription":"自动收货说明",
-  "autoReceiveGoodsTips":"开启后由卖家发起报价的订单无需手动接收报 价，系统自动收货, steam登录失效后将自动关闭。",
-  "autoReceiveGoods":"自动收货"
+  "autoReceiveGoodsDialogTip":"开启自动收货后，卖家发起报价的订单系统自动收货",
+  "autoReceiveGoods":"自动收货",
+  "iwantMoreThink":"我再想想",
+  "settingNow":"立即设置",
+  "autoReceiveGoodsTips":"开启后由卖家发起报价的订单无需手动接收报价，系统自动收货，steam登录失效后将自动关闭。"
 }
