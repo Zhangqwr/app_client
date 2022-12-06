@@ -34,7 +34,6 @@ class PermUtil {
     }
     if (status != PermissionStatus.granted) {
       AppDialog<bool>(
-        barrierDismissible: false,
         title: S.current.tradeNoticePush,
         content: S.current.guideOpenNoticeByReject,
         actions: [
