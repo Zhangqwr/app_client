@@ -8,11 +8,11 @@ import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/utils/payment_channel.dart';
 import 'package:cs2go_app/widgets/bank_card_select.dart';
+import 'package:cs2go_app/widgets/modal_bottom_sheet.dart';
 import 'package:cs2go_app/widgets/pay_select.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:openapi/openapi.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -55,23 +55,32 @@ Future<void> openPaySelectView({
       toastInfo(S.current.placeholderNoDataMsg);
       return;
     }
-
-    showMaterialModalBottomSheet(
-      context: context,
-      elevation: 400,
-      expand: false,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.all(Radius.circular(6.0)),
-      ),
-      builder: (context) => SizedBox(
-        height: defaultPaySelectionHeight,
-        child: PaySelection(
+    await ModalBottomSheet<void>(
+      builder: (BuildContext context) {
+        return PaySelection(
             amount: amount,
             onPay: onPay,
             businessType: businessType,
-            channels: paymentChannels),
-      ),
-    );
+            channels: paymentChannels);
+      },
+      height: 400,
+    ).present(context);
+    // showMaterialModalBottomSheet(
+    //   context: context,
+    //   elevation: 400,
+    //   expand: false,
+    //   shape: const RoundedRectangleBorder(
+    //     borderRadius: BorderRadius.all(Radius.circular(6.0)),
+    //   ),
+    //   builder: (context) => SizedBox(
+    //     height: defaultPaySelectionHeight,
+    //     child: PaySelection(
+    //         amount: amount,
+    //         onPay: onPay,
+    //         businessType: businessType,
+    //         channels: paymentChannels),
+    //   ),
+    // );
   } catch (e) {
     context.hideLoading();
     toastInfo(e.asErrorString());
@@ -102,18 +111,15 @@ Future<void> openBankCardSelectView(
     }
 
     /// 固定排列：0-当前账号绑定的银行卡 1-选择新的银行卡
-    showMaterialModalBottomSheet(
-      context: context,
-      elevation: 400,
-      expand: false,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.all(Radius.circular(6.0)),
-      ),
-      builder: (context) => SizedBox(
-        height: defaultPaySelectionHeight,
-        child: BankCardSelection(bankList: bankList, onConfirm: onConfirm),
-      ),
-    );
+    await ModalBottomSheet<void>(
+      builder: (BuildContext context) {
+        return SizedBox(
+          height: defaultPaySelectionHeight,
+          child: BankCardSelection(bankList: bankList, onConfirm: onConfirm),
+        );
+      },
+      height: 400,
+    ).present(context);
   } catch (e) {
     context.hideLoading();
     toastInfo(e.asErrorString());

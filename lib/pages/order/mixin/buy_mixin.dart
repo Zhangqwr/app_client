@@ -33,13 +33,13 @@ import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:cs2go_app/widgets/modal_bottom_sheet.dart';
 import 'package:cs2go_app/widgets/pay_select.dart';
 import 'package:cs2go_app/widgets/toast.dart';
+import 'package:decimal/decimal.dart';
 import 'package:dio/dio.dart';
 import 'package:ffcache/ffcache.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
-import 'package:decimal/decimal.dart';
 
 mixin BuyMixin<T extends StatefulWidget> on State<T> {
   BuildContext? _contextOfReadProvider;
@@ -643,9 +643,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
             amount: amount,
             businessType: businessType,
             onPay: (int payType, String payFunction, int paymentChannelId,
-                Decimal money,
-                Decimal fee,
-                String currency) {
+                Decimal money, Decimal fee, String currency) {
               // 上报确认支付
               EventTrackerBuy.payPanelConfirm(
                   fromPage, payFunction, amount.toDoubleOr(0));
