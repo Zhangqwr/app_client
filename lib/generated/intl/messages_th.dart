@@ -98,6 +98,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+        "IKnow": MessageLookupByLibrary.simpleMessage("我知道了th"),
         "Resend": MessageLookupByLibrary.simpleMessage("ส่งใหม่"),
         "abortAllTradeOfferProcessing":
             MessageLookupByLibrary.simpleMessage("终止报价th"),
@@ -427,6 +428,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("คาดว่าจะยกเลิกการตรึงยอด:"),
         "estimatedWithdraw":
             MessageLookupByLibrary.simpleMessage("ถอนสำเร็จแล้ว"),
+        "exchangeSubmit": MessageLookupByLibrary.simpleMessage("确认兑换  th"),
         "expired": MessageLookupByLibrary.simpleMessage("เลยเวลาแล้ว"),
         "expiresTime": MessageLookupByLibrary.simpleMessage("เกินวันที่ระบุ"),
         "fail": MessageLookupByLibrary.simpleMessage("ไม่สำเร็จ"),
@@ -520,6 +522,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "hadInvalid": MessageLookupByLibrary.simpleMessage("หมดเวลา"),
         "hadWantingNoNewWanting": MessageLookupByLibrary.simpleMessage(
             "ตอนนี้มีออเดอร์กำลังซื้อขายอยู่ไม่สามารถยุติได้ กรุณายุติการสั่งซื้อหลังจากออเดอร์ซื้อขายเสร็จสมบูรณ์"),
+        "haveExpired": MessageLookupByLibrary.simpleMessage("已过期  th"),
         "havingDownload": MessageLookupByLibrary.simpleMessage("ดาวน์โหลดแล้ว"),
         "help": MessageLookupByLibrary.simpleMessage("ช่วยหลือ"),
         "hintTextInputClassName":
@@ -821,6 +824,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "กรุณาไปที่ Steam Token เพื่อยืนยัน"),
         "pleaseDownloadAppToRevealOrders": MessageLookupByLibrary.simpleMessage(
             "คุณต้องกดรับสกินภายในระยะเวลาที่จำกัด โปรดดาวน์โหลดแอปเพื่อตรวจสอบสถานะการสั่งซื้อทันที"),
+        "pleaseExchangeCode":
+            MessageLookupByLibrary.simpleMessage("请输入兑换码  th"),
         "pleaseFillNextInfoBeforeSell": MessageLookupByLibrary.simpleMessage(
             "กรุณากรอกข้อมูลต่อไปนี้ให้ครบก่อนวางขายสกิน"),
         "pleaseFillSteamBeforeOperation": MessageLookupByLibrary.simpleMessage(
@@ -928,6 +933,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "recommendSectionTitle": MessageLookupByLibrary.simpleMessage(
             "การจับคู่ชุดสกินCSGO ที่เป็นมืออาชีพมากที่สุด"),
         "reconfirm": MessageLookupByLibrary.simpleMessage("ยืนยันอีกครั้ง"),
+        "recordExchange": MessageLookupByLibrary.simpleMessage("兑换记录  th"),
+        "redeemCode": MessageLookupByLibrary.simpleMessage("兑换码  th"),
         "referencePrice": MessageLookupByLibrary.simpleMessage("ราคาอ้างอิง："),
         "referencePrices": MessageLookupByLibrary.simpleMessage("ราคาอ้างอิง"),
         "refresh": MessageLookupByLibrary.simpleMessage("รีเฟรช"),
@@ -1134,6 +1141,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "submittedAndWillTransferredAfterDays": m18,
         "success": MessageLookupByLibrary.simpleMessage("สำเร็จ"),
         "successDownTheShelvesResultNumberNotice": m19,
+        "successfulExchange": MessageLookupByLibrary.simpleMessage("兑换成功  th"),
         "supplyAndSendOffer": MessageLookupByLibrary.simpleMessage(
             "จัดหาไอเท็มให้ผู้ซื้อ，ตั้งราคาที่เราอยากขาย"),
         "supplyError":
@@ -1149,6 +1157,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "tabBarItemMarket": MessageLookupByLibrary.simpleMessage("ร้านค้า"),
         "tabBarItemMine": MessageLookupByLibrary.simpleMessage("ของฉัน"),
         "tabBarItemStock": MessageLookupByLibrary.simpleMessage("สต๊อกสินค้า"),
+        "takeOut": MessageLookupByLibrary.simpleMessage("取出中  th"),
+        "takeOutSteam": MessageLookupByLibrary.simpleMessage("取出到Steam     th"),
+        "takeOutTitle": MessageLookupByLibrary.simpleMessage(
+            "正在给您的steam账号发送交易报价，发送后请及时回应报价th"),
+        "takeOutaccessories": MessageLookupByLibrary.simpleMessage("取出饰品  th"),
         "terminalWantFail":
             MessageLookupByLibrary.simpleMessage("ยุติการซื้อไม่สำเร็จ"),
         "terminationWant": MessageLookupByLibrary.simpleMessage("ยุติการซื้อ"),

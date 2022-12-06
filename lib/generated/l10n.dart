@@ -8819,6 +8819,116 @@ class S {
       args: [],
     );
   }
+
+  /// `兑换记录`
+  String get recordExchange {
+    return Intl.message(
+      '兑换记录',
+      name: 'recordExchange',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `兑换码`
+  String get redeemCode {
+    return Intl.message(
+      '兑换码',
+      name: 'redeemCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `确认兑换`
+  String get exchangeSubmit {
+    return Intl.message(
+      '确认兑换',
+      name: 'exchangeSubmit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请输入兑换码`
+  String get pleaseExchangeCode {
+    return Intl.message(
+      '请输入兑换码',
+      name: 'pleaseExchangeCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `取出饰品`
+  String get takeOutaccessories {
+    return Intl.message(
+      '取出饰品',
+      name: 'takeOutaccessories',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `取出中`
+  String get takeOut {
+    return Intl.message(
+      '取出中',
+      name: 'takeOut',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `已过期`
+  String get haveExpired {
+    return Intl.message(
+      '已过期',
+      name: 'haveExpired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `兑换成功`
+  String get successfulExchange {
+    return Intl.message(
+      '兑换成功',
+      name: 'successfulExchange',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `取出到Steam`
+  String get takeOutSteam {
+    return Intl.message(
+      '取出到Steam',
+      name: 'takeOutSteam',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `正在给您的steam账号发送交易报价，发送后请及时回应报价`
+  String get takeOutTitle {
+    return Intl.message(
+      '正在给您的steam账号发送交易报价，发送后请及时回应报价',
+      name: 'takeOutTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `我知道了`
+  String get IKnow {
+    return Intl.message(
+      '我知道了',
+      name: 'IKnow',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

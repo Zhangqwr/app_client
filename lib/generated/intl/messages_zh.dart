@@ -88,6 +88,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+        "IKnow": MessageLookupByLibrary.simpleMessage("我知道了"),
         "Resend": MessageLookupByLibrary.simpleMessage("重发"),
         "abortAllTradeOfferProcessing":
             MessageLookupByLibrary.simpleMessage("终止报价"),
@@ -348,6 +349,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "estimatedUnfreezingBalance":
             MessageLookupByLibrary.simpleMessage("预计解冻余额："),
         "estimatedWithdraw": MessageLookupByLibrary.simpleMessage("预计到账"),
+        "exchangeSubmit": MessageLookupByLibrary.simpleMessage("确认兑换"),
         "expired": MessageLookupByLibrary.simpleMessage("已超时"),
         "expiresTime": MessageLookupByLibrary.simpleMessage("过期时间"),
         "fail": MessageLookupByLibrary.simpleMessage("失败"),
@@ -426,6 +428,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "hadInvalid": MessageLookupByLibrary.simpleMessage("已失效"),
         "hadWantingNoNewWanting": MessageLookupByLibrary.simpleMessage(
             "当前饰品求购有订单在进行中，无法终止。请在订单完成后再终止求购。"),
+        "haveExpired": MessageLookupByLibrary.simpleMessage("已过期"),
         "havingDownload": MessageLookupByLibrary.simpleMessage("我已下载"),
         "help": MessageLookupByLibrary.simpleMessage("帮助"),
         "hintTextInputClassName":
@@ -663,6 +666,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("请前往Steam令牌确认"),
         "pleaseDownloadAppToRevealOrders": MessageLookupByLibrary.simpleMessage(
             "您需要在有限的时间内接收饰品，请下载APP，即时查看订单状态"),
+        "pleaseExchangeCode": MessageLookupByLibrary.simpleMessage("请输入兑换码"),
         "pleaseFillNextInfoBeforeSell":
             MessageLookupByLibrary.simpleMessage("上架饰品请先完善以下信息"),
         "pleaseFillSteamBeforeOperation":
@@ -752,6 +756,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "recommendSectionTitle":
             MessageLookupByLibrary.simpleMessage("最专业的CSGO饰品套装搭配"),
         "reconfirm": MessageLookupByLibrary.simpleMessage("重新确认"),
+        "recordExchange": MessageLookupByLibrary.simpleMessage("兑换记录"),
+        "redeemCode": MessageLookupByLibrary.simpleMessage("兑换码"),
         "referencePrice": MessageLookupByLibrary.simpleMessage("参考价："),
         "referencePrices": MessageLookupByLibrary.simpleMessage("参考价格"),
         "refresh": MessageLookupByLibrary.simpleMessage("刷新"),
@@ -913,6 +919,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "submittedAndWillTransferredAfterDays": m18,
         "success": MessageLookupByLibrary.simpleMessage("成功"),
         "successDownTheShelvesResultNumberNotice": m19,
+        "successfulExchange": MessageLookupByLibrary.simpleMessage("兑换成功"),
         "supplyAndSendOffer": MessageLookupByLibrary.simpleMessage("供应，发起报价"),
         "supplyError": MessageLookupByLibrary.simpleMessage("供应失败"),
         "supplyOrder": MessageLookupByLibrary.simpleMessage("供应订单"),
@@ -924,6 +931,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "tabBarItemMarket": MessageLookupByLibrary.simpleMessage("商城"),
         "tabBarItemMine": MessageLookupByLibrary.simpleMessage("我的"),
         "tabBarItemStock": MessageLookupByLibrary.simpleMessage("库存"),
+        "takeOut": MessageLookupByLibrary.simpleMessage("取出中"),
+        "takeOutSteam": MessageLookupByLibrary.simpleMessage("取出到Steam"),
+        "takeOutTitle": MessageLookupByLibrary.simpleMessage(
+            "正在给您的steam账号发送交易报价，发送后请及时回应报价"),
+        "takeOutaccessories": MessageLookupByLibrary.simpleMessage("取出饰品"),
         "terminalWantFail": MessageLookupByLibrary.simpleMessage("终止求购失败"),
         "terminationWant": MessageLookupByLibrary.simpleMessage("终止求购"),
         "testTwoParameters": m20,

@@ -875,5 +875,16 @@
   "tradeOfferHandle":"报价处理",
   "tradeOffersProcessing":"正在处理报价",
   "abortAllTradeOfferProcessing":"终止报价",
-  "abortTradeOfferPleaseWait":"终止报价中，请等待..."
+  "abortTradeOfferPleaseWait":"终止报价中，请等待...",
+  "recordExchange":"兑换记录",
+  "redeemCode":"兑换码",
+  "exchangeSubmit":"确认兑换",
+  "pleaseExchangeCode":"请输入兑换码",
+  "takeOutaccessories":"取出饰品",
+  "takeOut":"取出中",
+  "haveExpired":"已过期",
+  "successfulExchange":"兑换成功",
+  "takeOutSteam":"取出到Steam",
+  "takeOutTitle":"正在给您的steam账号发送交易报价，发送后请及时回应报价",
+  "IKnow":"我知道了"
 }

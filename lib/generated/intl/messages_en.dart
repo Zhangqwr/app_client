@@ -101,6 +101,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+        "IKnow": MessageLookupByLibrary.simpleMessage("我知道了"),
         "Resend": MessageLookupByLibrary.simpleMessage("Resend"),
         "abortAllTradeOfferProcessing":
             MessageLookupByLibrary.simpleMessage("终止报价en"),
@@ -432,6 +433,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Estimated unfrozen balance:"),
         "estimatedWithdraw":
             MessageLookupByLibrary.simpleMessage("Expected arrival of account"),
+        "exchangeSubmit": MessageLookupByLibrary.simpleMessage("确认兑换"),
         "expired": MessageLookupByLibrary.simpleMessage("expired"),
         "expiresTime": MessageLookupByLibrary.simpleMessage("Expires time"),
         "fail": MessageLookupByLibrary.simpleMessage("Failed"),
@@ -528,6 +530,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "hadInvalid": MessageLookupByLibrary.simpleMessage("No longer valid"),
         "hadWantingNoNewWanting": MessageLookupByLibrary.simpleMessage(
             "The current item purchase order is in progress and cannot be terminated. Please hold off until the order is completed."),
+        "haveExpired": MessageLookupByLibrary.simpleMessage("已过期"),
         "havingDownload": MessageLookupByLibrary.simpleMessage("Downloaded"),
         "help": MessageLookupByLibrary.simpleMessage("Help"),
         "hintTextInputClassName": MessageLookupByLibrary.simpleMessage(
@@ -823,6 +826,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "Please go to the Steam Token  to confirm."),
         "pleaseDownloadAppToRevealOrders": MessageLookupByLibrary.simpleMessage(
             "You need to receive items within a limited time. Please download the APP to check the order status immediately"),
+        "pleaseExchangeCode": MessageLookupByLibrary.simpleMessage("请输入兑换码"),
         "pleaseFillNextInfoBeforeSell": MessageLookupByLibrary.simpleMessage(
             "Please complete the following information before sell"),
         "pleaseFillSteamBeforeOperation": MessageLookupByLibrary.simpleMessage(
@@ -930,6 +934,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "recommendSectionTitle": MessageLookupByLibrary.simpleMessage(
             "The most professional CSGO item set"),
         "reconfirm": MessageLookupByLibrary.simpleMessage("Reconfirm"),
+        "recordExchange": MessageLookupByLibrary.simpleMessage("兑换记录"),
+        "redeemCode": MessageLookupByLibrary.simpleMessage("兑换码"),
         "referencePrice":
             MessageLookupByLibrary.simpleMessage("Reference price"),
         "referencePrices":
@@ -1138,6 +1144,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "submittedAndWillTransferredAfterDays": m18,
         "success": MessageLookupByLibrary.simpleMessage("Succeed"),
         "successDownTheShelvesResultNumberNotice": m19,
+        "successfulExchange": MessageLookupByLibrary.simpleMessage("兑换成功"),
         "supplyAndSendOffer":
             MessageLookupByLibrary.simpleMessage("Supply, send offer"),
         "supplyError": MessageLookupByLibrary.simpleMessage("Supply failure"),
@@ -1152,6 +1159,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "tabBarItemMarket": MessageLookupByLibrary.simpleMessage("Market"),
         "tabBarItemMine": MessageLookupByLibrary.simpleMessage("Mine"),
         "tabBarItemStock": MessageLookupByLibrary.simpleMessage("Inventory"),
+        "takeOut": MessageLookupByLibrary.simpleMessage("取出中"),
+        "takeOutSteam": MessageLookupByLibrary.simpleMessage("取出到Steam"),
+        "takeOutTitle": MessageLookupByLibrary.simpleMessage(
+            "正在给您的steam账号发送交易报价，发送后请及时回应报价"),
+        "takeOutaccessories": MessageLookupByLibrary.simpleMessage("取出饰品"),
         "terminalWantFail": MessageLookupByLibrary.simpleMessage(
             "Failed to terminate the purchase"),
         "terminationWant":
