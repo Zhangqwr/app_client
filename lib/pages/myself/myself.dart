@@ -173,7 +173,7 @@ class _MyselfState extends State<Myself> {
             buildMenuGroupTitleWidget(context: context, title: element.name));
       }
       sectionList.add(const SizedBox(
-        height: 18,
+        height: 5,
       ));
       // 添加菜单
       final itemWidth =
@@ -202,7 +202,7 @@ class _MyselfState extends State<Myself> {
       }
 
       sectionList.add(const SizedBox(
-        height: 18,
+        height: 20,
       ));
 
       components.add(SliverToBoxAdapter(
@@ -649,46 +649,49 @@ class _MyselfState extends State<Myself> {
         realMenu.badgeText != "" &&
         realMenu.badgeText != "0";
     return CustomGestureDetector(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        children: [
-          IconButton(
-            padding: EdgeInsets.zero,
-            onPressed: () {
-              if (realMenu.command != null) {
-                realMenu.command!(context);
-              }
-            },
-            icon: Badge(
-              showBadge: showBadge,
-              toAnimate: false,
-              shape: BadgeShape.circle,
-              position: BadgePosition.topEnd(top: -12, end: -5),
-              elevation: 0,
-              // position: BadgePosition.topEnd(top: -12, end: -20),
-              padding: const EdgeInsets.all(3),
-              badgeContent: Text(
-                realMenu.badgeText ?? "",
-                style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 10,
-                    fontWeight: FontWeight.bold),
-              ),
-              child: Image(
-                width: 24.0,
-                height: 24.0,
-                image: realMenu.icon.toImageProvider,
+      child: Container(
+        constraints: BoxConstraints(minHeight: 75),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            IconButton(
+              padding: EdgeInsets.zero,
+              onPressed: () {
+                if (realMenu.command != null) {
+                  realMenu.command!(context);
+                }
+              },
+              icon: Badge(
+                showBadge: showBadge,
+                toAnimate: false,
+                shape: BadgeShape.circle,
+                position: BadgePosition.topEnd(top: -12, end: -5),
+                elevation: 0,
+                // position: BadgePosition.topEnd(top: -12, end: -20),
+                padding: const EdgeInsets.all(3),
+                badgeContent: Text(
+                  realMenu.badgeText ?? "",
+                  style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 10,
+                      fontWeight: FontWeight.bold),
+                ),
+                child: Image(
+                  width: 24.0,
+                  height: 24.0,
+                  image: realMenu.icon.toImageProvider,
+                ),
               ),
             ),
-          ),
-          Text(
-            realMenu.name,
-            style: const TextStyle(
-              fontSize: 11,
-              color: AppColors.color333,
-            ),
-          )
-        ],
+            Text(
+              realMenu.name,
+              style: const TextStyle(
+                fontSize: 11,
+                color: AppColors.color333,
+              ),
+            )
+          ],
+        ),
       ),
     );
   }
