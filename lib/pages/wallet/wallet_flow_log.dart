@@ -106,7 +106,7 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
             width: 750.w,
             child: Image(
               fit: BoxFit.fitWidth,
-              image: Assets.images.my.merchantPic.toImageProvider,
+              image: Assets.images.my.picMerchant.toImageProvider,
             ),
           ),
           Column(

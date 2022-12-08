@@ -57,6 +57,9 @@ class RouteName {
   /// 我的商家中心页面
   static const String merchantPage = '/my/merchant';
 
+  /// 兑换码页面
+  static const String exchangeCodePage = '/my/exchange';
+
   /// 等待付款
   static const String myBuyPay = '/my/buy/pay';
 
