@@ -1,11 +1,17 @@
+import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/extensions/build_context.dart';
+import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/shop/widgets/custom_cupertino_switch.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
+import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class AutoReceiveSetting extends StatefulWidget with AppbarBuilder {
   const AutoReceiveSetting({Key? key}) : super(key: key);
@@ -16,7 +22,32 @@ class AutoReceiveSetting extends StatefulWidget with AppbarBuilder {
 
 class _AutoReceiveSettingState extends State<AutoReceiveSetting> {
   bool _value = false;
-  _onSwitchClick(bool value) {}
+  _onSwitchClick(bool value) async {
+    context.showLoading();
+    try {
+      final resp = await BaseNetWork.instance.openapi
+          .getAccountApi()
+          .autoReceive(autoReceive: value);
+      context.hideLoading();
+      if (resp.data?.data == true) {
+        _value = value;
+        setState(() {});
+      }
+    } catch (e) {
+      context.hideLoading();
+      toastInfo(e.asErrorString());
+    }
+  }
+
+  _initAutoReceive() {
+    context.read<UserModel>().user;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _initAutoReceive();
+  }
 
   @override
   Widget build(BuildContext context) {
