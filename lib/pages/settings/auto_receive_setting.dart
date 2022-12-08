@@ -21,7 +21,6 @@ class AutoReceiveSetting extends StatefulWidget with AppbarBuilder {
 }
 
 class _AutoReceiveSettingState extends State<AutoReceiveSetting> {
-  bool _value = false;
   _onSwitchClick(bool value) async {
     context.showLoading();
     try {
@@ -29,9 +28,8 @@ class _AutoReceiveSettingState extends State<AutoReceiveSetting> {
           .getAccountApi()
           .autoReceive(autoReceive: value);
       context.hideLoading();
-      if (resp.data?.data == true) {
-        _value = value;
-        setState(() {});
+      if (resp.data?.code == 0) {
+        context.read<UserModel>().refreshUserInfo();
       }
     } catch (e) {
       context.hideLoading();
@@ -39,14 +37,9 @@ class _AutoReceiveSettingState extends State<AutoReceiveSetting> {
     }
   }
 
-  _initAutoReceive() {
-    context.read<UserModel>().user;
-  }
-
   @override
   void initState() {
     super.initState();
-    _initAutoReceive();
   }
 
   @override
@@ -68,16 +61,21 @@ class _AutoReceiveSettingState extends State<AutoReceiveSetting> {
                 const Spacer(),
                 CustomGestureDetector(
                   onTap: () {
-                    _onSwitchClick(!_value);
+                    _onSwitchClick(
+                        !context.read<UserModel>().user!.isAutoReceive);
                   },
                   child: Container(
                     padding: EdgeInsets.symmetric(
                         vertical: 10, horizontal: Dimens.screenPadding),
-                    child: CustomCupertinoSwitch(
-                      height: 18,
-                      value: _value,
-                      activeColor: AppColors.okGreen,
-                      trackColor: AppColors.alarmRed,
+                    child: Consumer<UserModel>(
+                      builder: (context, model, widget) {
+                        return CustomCupertinoSwitch(
+                          height: 18,
+                          value: model.user!.isAutoReceive,
+                          activeColor: AppColors.okGreen,
+                          trackColor: AppColors.alarmRed,
+                        );
+                      },
                     ),
                   ),
                 ),

@@ -390,7 +390,7 @@ class _TransactionQuotationAssistantPageState
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 15, vertical: 6),
                 child: AppButton.positive(
-                  // enabled: _enableProcessAll,
+                  enabled: _enableProcessAll,
                   height: 40,
                   text: S.current.autoProcessAllTradeOffer,
                   alignment: Alignment.center,
