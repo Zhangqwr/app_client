@@ -13,7 +13,9 @@ class NavigatorUtils {
       context,
       PageRouteBuilder(
         opaque: false,
-        pageBuilder: (_, __, ___) => page,
+        pageBuilder: (_, __, ___) => IgnorePointer(
+          child: page,
+        ),
       ),
     );
   }

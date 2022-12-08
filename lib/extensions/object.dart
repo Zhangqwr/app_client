@@ -1,3 +1,4 @@
+import 'package:built_value/built_value.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:dio/dio.dart';
 
@@ -45,6 +46,8 @@ extension ObjectExtension on Object {
           }
           return ret;
         }
+      case BuiltValueNullFieldError:
+        return this.toString();
 
       /// 默认情况，尝试处理服务器响应数据 { code: xxx, msg: xxx }。是Response的data
       default:

@@ -30,6 +30,9 @@ class RouteName {
   /// 更新steam cookie
   static const String revealSteamURL = "/steam/reveal_url";
 
+  /// 自动处理steam报价
+  static const String handleSteamTradeOffer = "/steam/handle_trade_offer";
+
   /// 注册后引导页1
   static const String guideOne = '/guide/transaction/first';
 

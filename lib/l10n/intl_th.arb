@@ -860,5 +860,20 @@
   "autoReceiveGoods":"自动收货th",
   "iwantMoreThink":"我再想想th",
   "settingNow":"立即设置th",
-  "autoReceiveGoodsTips":"开启后由卖家发起报价的订单无需手动接收报价，系统自动收货，steam登录失效后将自动关闭。th"
+  "autoReceiveGoodsTips":"开启后由卖家发起报价的订单无需手动接收报价，系统自动收货，steam登录失效后将自动关闭。th",
+  "guideOpenNoticeByReject":"为了更及时的通知您交易消息 请前往系统设置中允许通知",
+  "tradeNoticePush":"交易消息推送",
+  "visitedPageDoesNotExist":"访问的页面不存在",
+  "receiveGoodsOrder":"收货订单th",
+  "sellGoodsOrder":"发货订单th",
+  "orderExpiredOrFinished":"以下报价已完成或失效th",
+  "tradeOfferCenterTip1":"1.请在令牌确认时核对steam注册日期th",
+  "tradeOfferCenterTip2":"2.报价检测会有延时，处理完请耐心等待th",
+  "autoProcessAllTradeOffer":"一键处理报价th",
+  "tradeOfferHandledPleaseWaitUpdate":"报价已处理，请等待状态更新th",
+  "pleaseGoSteamConfirmBuyersJoinTime":"请前往Steam APP确认此报价并仔细核对买家Steam注册时间th",
+  "tradeOfferHandle":"报价处理th",
+  "tradeOffersProcessing":"正在处理报价 th",
+  "abortAllTradeOfferProcessing":"终止报价th",
+  "abortTradeOfferPleaseWait":"终止报价中，请等待...th"
 }

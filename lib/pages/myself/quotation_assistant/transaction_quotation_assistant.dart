@@ -1,26 +1,47 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/extensions/build_context.dart';
+import 'package:cs2go_app/pages/browser/steam_info_page_result.dart';
+import 'package:cs2go_app/pages/browser/steam_trade_offer_handler_page.dart';
+import 'package:cs2go_app/pages/myself/quotation_assistant/model.dart';
 import 'package:cs2go_app/pages/myself/quotation_assistant/quotation_assistant_item.dart';
-import 'package:cs2go_app/pages/order/list/model/all_order_list_model.dart';
-import 'package:cs2go_app/pages/order/list/model/buy_order_list_filter.dart';
-import 'package:cs2go_app/pages/order/list/model/buy_order_list_model.dart';
-import 'package:cs2go_app/pages/order/list/model/sell_order_list_filter.dart';
-import 'package:cs2go_app/pages/order/list/model/sell_order_list_model.dart';
+import 'package:cs2go_app/pages/order/detail/widgets/join_steam_time.dart';
+import 'package:cs2go_app/pages/order/mixin/buy_mixin.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
+import 'package:cs2go_app/pages/order/order_service.dart';
+import 'package:cs2go_app/pages/order/order_status_action_enum.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/routes/routes_setting.dart';
-import 'package:cs2go_app/utils/placeholder_utils.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/button/button.dart';
 import 'package:cs2go_app/widgets/button/setting_button.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
-import 'package:cs2go_app/widgets/state_future_builder.dart';
+import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
+import 'package:cs2go_app/widgets/refresher.dart';
+import 'package:cs2go_app/widgets/rich_text_builder.dart';
+import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:grouped_list/grouped_list.dart';
 import 'package:openapi/openapi.dart';
+import 'package:result_type/result_type.dart';
+import 'package:rxdart/rxdart.dart';
 
 import '../../../generated/l10n.dart';
 
-enum GroupType { buyer, seller, expired }
+enum GroupType { seller, buyer, expired }
+
+int indexOfGroupType(GroupType type) {
+  switch (type) {
+    case GroupType.seller:
+      return 0;
+    case GroupType.buyer:
+      return 1;
+    case GroupType.expired:
+      return 2;
+  }
+}
 
 // 报价助手页面（通过机器人头像跳转进入；购买流程，出售方确认报价；求购流程，买家收货确认报价）
 class TransactionQuotationAssistantPage extends StatefulWidget {
@@ -32,43 +53,41 @@ class TransactionQuotationAssistantPage extends StatefulWidget {
 }
 
 class _TransactionQuotationAssistantPageState
-    extends State<TransactionQuotationAssistantPage> {
-  Future<List<Order>> _fetchData() async {
-    final responses = await Future.wait<List<Order>>(
-      [
-        /// 购买订单-等待收货
-        AllOrderListModel(filter: BuyOrderFilterWaitingReceive()).loadData(),
+    extends State<TransactionQuotationAssistantPage> with BuyMixin {
+  late final _model = QuotationAssistantModel()..afterRefresh = _afterRefresh;
 
-        /// 购买订单-等待报价
-        BuyOrderListModel(filter: BuyOrderFilterWaitingSendOffer()).loadData(),
+  /// 处理报价的结果
+  final Map<String, Result<bool, Object>> _result = {};
 
-        /// 出售订单-等待发货
-        NeedSendSellOrderListModel(filter: SellOrderFilterWaitingDeliver())
-            .loadData(),
-      ],
-      eagerError: true,
-    );
-    final orders = responses.reduce((value, element) => value + element);
-    return orders;
+  _afterRefresh() {
+    _result.clear();
+
+    _enableProcessAll =
+        _model.list.any((order) => _orderGroupType(order) != GroupType.expired);
   }
 
+  ///待发货 就是   order_status=2或者order_status=3 and trade_offer_status=9
+  /// 过滤完  上面的  待收货  order_status=3
+  /// 其他为过期
   GroupType _orderGroupType(Order order) {
-    return order.isFailed || order.isSuccess
-        ? GroupType.expired
-        : order.isBuyer
-            ? GroupType.buyer
-            : GroupType.seller;
+    if (order.orderStatus == 2 ||
+        (order.orderStatus == 3 && order.tradeOfferStatus == 9)) {
+      return GroupType.seller;
+    } else if (order.orderStatus == 3) {
+      return GroupType.buyer;
+    }
+    return GroupType.expired;
   }
 
   String _groupTitleByOrder(Order order) {
     final type = _orderGroupType(order);
     switch (type) {
       case GroupType.buyer:
-        return "收货订单（1）";
+        return S.current.receiveGoodsOrder;
       case GroupType.seller:
-        return "发货订单（1）";
+        return S.current.sellGoodsOrder;
       case GroupType.expired:
-        return "以下报价已完成或失效";
+        return S.current.orderExpiredOrFinished;
     }
   }
 
@@ -76,8 +95,208 @@ class _TransactionQuotationAssistantPageState
     return 0;
   }
 
+  bool _enableProcessAll = false;
+  final _processAllIndex = BehaviorSubject<int>.seeded(0);
+  final _processAllProcessDialogActionTitle =
+      BehaviorSubject<String>.seeded(S.current.abortAllTradeOfferProcessing);
+  bool _processAllAborted = false;
+
+  /// 处理所有
+  _processAll() async {
+    /// 清理数据，以便开始新的一轮
+    _result.clear();
+    setState(() {});
+    _processAllAborted = false;
+    _processAllIndex.add(0);
+    _processAllProcessDialogActionTitle
+        .add(S.current.abortAllTradeOfferProcessing);
+
+    /// 弹窗进度
+    AppDialog(
+      title: S.current.tradeOfferHandle,
+      barrierDismissible: false,
+      contentWidgets: [
+        Container(
+          padding: EdgeInsets.symmetric(horizontal: 15, vertical: 5),
+          child: StreamBuilder<int>(
+            stream: _processAllIndex.stream,
+            builder: (context, snap) {
+              final data = snap.data;
+              return RichTextBuilder.build(
+                  "${S.current.tradeOffersProcessing} {${data == null ? "-" : "$data"}}/${_model.list.length}");
+            },
+          ),
+        )
+      ],
+      // actions: [
+      //   AppDialogAction.cancel(
+      //     dynamicTitle: _processAllProcessDialogActionTitle,
+      //     onTap: () {
+      //       if (_processAllAborted) {
+      //         return;
+      //       }
+      //       _processAllAborted = true;
+      //       _processAllProcessDialogActionTitle.value =
+      //           S.current.abortTradeOfferPleaseWait;
+      //     },
+      //   ),
+      // ],
+    ).present(context);
+
+    /// 开始处理
+    _processAllIndex.add(0);
+    for (var i = 0; i < _model.list.length; ++i) {
+      _processAllIndex.add(i + 1);
+      final order = _model.list[i];
+      if (!(_result[order.orderId] is Success)) {
+        await _handleOrderAction(order);
+      }
+      setState(() {});
+      // await Future.delayed(Duration(seconds: 1));
+      if (_processAllAborted) {
+        // await Future.delayed(Duration(seconds: 5));
+        break;
+      }
+    }
+    AppDialog.dismiss(context);
+  }
+
+  /// 处理单个
+  _processOrder(Order order) async {
+    context.showLoading();
+    final ret = await _handleOrderAction(order);
+    setState(() {});
+    context.hideLoading();
+
+    /// 错误情况会反应在每个条目
+    if (ret == null || ret == false) {
+      return;
+    }
+
+    if (order.isBuyer) {
+      toastInfo(S.current.tradeOfferHandledPleaseWaitUpdate);
+    } else if (order.isSeller) {
+      AppDialog(
+        title: S.current.notification,
+        content: S.current.pleaseGoSteamConfirmBuyersJoinTime,
+        footer: JoinSteamTime(
+          isBuyer: true,
+          time: order.buyerSteamTime,
+        ),
+      ).present(context);
+    }
+  }
+
+  Future<bool?> _handleOrderAction(Order order) async {
+    // if (_result[order.orderId] != null) {
+    //   return;
+    // }
+    final tips = order.getTips();
+    final action = tips.action;
+    if (action == null) {
+      return null;
+    }
+    try {
+      switch (action) {
+        case OrderStatusActionType.sendTradeOffer:
+          return _sendTradeOffer(order);
+        case OrderStatusActionType.confirmTradeOffer:
+          final ret = await _handleTradeOffer(order);
+          if (ret != null) {
+            _result[order.orderId] = ret;
+          } else {
+            _result.remove(order.orderId);
+          }
+          return ret == null
+              ? null
+              : ret.isFailure
+                  ? false
+                  : true;
+        case OrderStatusActionType.none:
+        case OrderStatusActionType.fillInfo:
+        case OrderStatusActionType.continueToPay:
+        case OrderStatusActionType.confirmToken:
+        case OrderStatusActionType.cancelOrder:
+          return null;
+      }
+    } catch (e) {
+      _result[order.orderId] = Failure(e);
+      return false;
+    }
+  }
+
+  Future<bool> _sendTradeOffer(Order order) async {
+    /// 检查是否需要客户端发送
+    bool needsSendTradeOffer =
+        await OrderService.getOrderTradeOfferSender(order.orderId) ==
+            OrderTradeOfferSender.client;
+
+    /// 服务器返回不需要客户端发送报价，直接提示成功
+    if (!needsSendTradeOffer) {
+      return true;
+    }
+
+    /// 获取发送报价需要的数据
+    TradeOfferRequest? tradeOfferRequest =
+        await OrderService.prepareSendingTradeOffer(order.orderId);
+
+    /// 开始发送报价
+    final success = await OrderService.sendOrderTradeOffer(
+      orderId: order.orderId,
+      metaData: tradeOfferRequest,
+      isBuy: order.isBuyer,
+    );
+    return success;
+  }
+
+  Future<Result<bool, Object>?> _handleTradeOffer(Order order) async {
+    final tradeOfferId = order.tradeOfferId;
+    if (tradeOfferId == null) {
+      return null;
+    }
+
+    final url = "https://steamcommunity.com/tradeoffer/${order.tradeOfferId}/";
+    // final ret =
+    // await context.router.push(
+    //   SteamTradeOfferHandlerPageRoute(
+    //     url: url,
+    //     visible: true,
+    //     title: "Steam",
+    //   ),
+    // );
+    final ret = await NavigatorUtils.pushTransparentPage(
+      context: context,
+      page: SteamTradeOfferHandlerPage(url: url, visible: false),
+    );
+    if (ret == null) {
+      return null;
+    }
+    if (ret is Success) {
+      return Success(true);
+    }
+
+    /// 需要登陆的，让用户登陆，登陆成功后继续处理报价
+    if (ret is Failure) {
+      if (ret.value == SteamTradeOfferHandlerFail.unauthorized) {
+        final login = await context.router.push(SteamCookieUpdatePageRoute());
+        if (login != null && login is SteamInfoPageSuccessResult) {
+          return _handleTradeOffer(order);
+        }
+      }
+
+      /// 错误字符串，直接显示
+      else if (ret.value is String) {
+        return Failure(ret.value as String);
+      }
+    }
+    Log.e(
+        "handle trade offer for order(orderId: ${order.orderId}) finished with UNKNOWN RESULT");
+    return Failure("UNKNOWN RESULT");
+  }
+
   @override
   Widget build(BuildContext context) {
+    RenderObjectWidget;
     return Scaffold(
       appBar: AppBar(
         leading: const CustomBackButton(),
@@ -96,21 +315,44 @@ class _TransactionQuotationAssistantPageState
             padding: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
             alignment: Alignment.centerLeft,
             child: Text(
-              "1.请在令牌确认时核对steam注册日期\n2.报价检测会有延时，处理完请耐心等待",
+              "${S.current.tradeOfferCenterTip1}\n${S.current.tradeOfferCenterTip2}",
               style:
                   TextStyle(fontSize: 10, color: AppColors.fromHex("#FF6B10")),
             ),
           ),
           Expanded(
-            child: StateFutureBuilder<List<Order>>(
-              future: _fetchData(),
-              builder: (context, orders) {
+            child: Refresher<Order, QuotationAssistantModel>(
+              model: _model,
+              builder: (BuildContext context, QuotationAssistantModel model) {
                 return GroupedListView<Order, GroupType>(
-                  elements: orders,
+                  elements: model.list,
                   groupBy: _orderGroupType,
-                  sort: false,
+                  floatingHeader: true,
+                  sort: true,
+                  itemComparator: (left, right) {
+                    final diff = left.createTime.millisecondsSinceEpoch -
+                        right.createTime.millisecondsSinceEpoch;
+                    return diff > 0
+                        ? 1
+                        : diff < 0
+                            ? -1
+                            : 0;
+                  },
+                  groupComparator: (left, right) {
+                    final diff =
+                        indexOfGroupType(left) - indexOfGroupType(right);
+                    return diff > 0
+                        ? 1
+                        : diff < 0
+                            ? -1
+                            : 0;
+                  },
                   itemBuilder: (context, order) {
-                    return QuotationAssistantItem(item: order);
+                    return QuotationAssistantItem(
+                      item: order,
+                      action: _processOrder,
+                      footer: _buildResult(order),
+                    );
                   },
                   groupHeaderBuilder: (order) {
                     return Container(
@@ -138,9 +380,6 @@ class _TransactionQuotationAssistantPageState
                   ),
                 );
               },
-              errorWidgetBuilder: (context, error) {
-                return showPlaceholderError(context: context);
-              },
             ),
           ),
           SafeAreaBar(
@@ -151,10 +390,11 @@ class _TransactionQuotationAssistantPageState
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 15, vertical: 6),
                 child: AppButton.positive(
+                  // enabled: _enableProcessAll,
                   height: 40,
-                  text: "一键处理报价",
+                  text: S.current.autoProcessAllTradeOffer,
                   alignment: Alignment.center,
-                  onPressed: () {},
+                  onPressed: _processAll,
                 ),
               )
             ],
@@ -163,8 +403,38 @@ class _TransactionQuotationAssistantPageState
       ),
     );
   }
-}
 
-Widget buildNode(BuildContext context, Order item) {
-  return QuotationAssistantItem(item: item);
+  Widget? _buildResult(Order order) {
+    final result = _result[order.orderId];
+    if (result == null) {
+      return null;
+    }
+    Widget? child;
+    if (result.isSuccess) {
+      child = Text(
+        S.current.success,
+        style: TextStyle(
+          fontSize: 12,
+          color: AppColors.okGreen,
+        ),
+      );
+    } else if (result.isFailure) {
+      child = Text(
+        result.failure.toString(),
+        style: TextStyle(
+          fontSize: 12,
+          color: AppColors.alarmRed,
+        ),
+      );
+    } else {
+      child = Text("UNKNOWN RESULT");
+    }
+    return Container(
+      margin: EdgeInsets.only(top: 5),
+      padding: EdgeInsets.symmetric(horizontal: 15, vertical: 3),
+      alignment: Alignment.centerLeft,
+      color: result.isFailure ? AppColors.alarmRedBg : null,
+      child: child,
+    );
+  }
 }

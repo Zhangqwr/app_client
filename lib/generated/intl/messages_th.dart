@@ -99,6 +99,10 @@ class MessageLookup extends MessageLookupByLibrary {
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "Resend": MessageLookupByLibrary.simpleMessage("ส่งใหม่"),
+        "abortAllTradeOfferProcessing":
+            MessageLookupByLibrary.simpleMessage("终止报价th"),
+        "abortTradeOfferPleaseWait":
+            MessageLookupByLibrary.simpleMessage("终止报价中，请等待...th"),
         "aboutUs": MessageLookupByLibrary.simpleMessage("เกี่ยวกับเรา"),
         "abrasion": MessageLookupByLibrary.simpleMessage("Float"),
         "accessoryWanting":
@@ -135,6 +139,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "appName": MessageLookupByLibrary.simpleMessage("ภาษาไทย"),
         "appearance": MessageLookupByLibrary.simpleMessage("ภายนอก"),
         "applePay": MessageLookupByLibrary.simpleMessage("Apple Pay"),
+        "autoProcessAllTradeOffer":
+            MessageLookupByLibrary.simpleMessage("一键处理报价th"),
         "autoReceiveGoods": MessageLookupByLibrary.simpleMessage("自动收货th"),
         "autoReceiveGoodsDescription":
             MessageLookupByLibrary.simpleMessage("自动收货说明th"),
@@ -504,6 +510,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "ไอเท็มชิ้นนี้ไม่สามารถค้าขาย"),
         "guideAnalyzing3DTips": MessageLookupByLibrary.simpleMessage(
             "คลิ๊กที่นี่เพื่อเริ่มวิเคราะห์3D"),
+        "guideOpenNoticeByReject":
+            MessageLookupByLibrary.simpleMessage("为了更及时的通知您交易消息 请前往系统设置中允许通知"),
         "guideViewDetailsAnalyzing2DTips": MessageLookupByLibrary.simpleMessage(
             "คลิ๊กที่รูปภาพเพื่อดูการวิเคราะห์ 2D"),
         "guideViewDetailsAnalyzing3DTips": MessageLookupByLibrary.simpleMessage(
@@ -748,6 +756,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "orderBuyLog": MessageLookupByLibrary.simpleMessage("ประวัติการซื้อ"),
         "orderDetail":
             MessageLookupByLibrary.simpleMessage("รายละเอียดการสั่งซื้อ"),
+        "orderExpiredOrFinished":
+            MessageLookupByLibrary.simpleMessage("以下报价已完成或失效th"),
         "orderInformation":
             MessageLookupByLibrary.simpleMessage("ข้อมูลคำสั่งซื้อ"),
         "orderListNumber": MessageLookupByLibrary.simpleMessage("ออเดอร์ ID"),
@@ -821,6 +831,9 @@ class MessageLookup extends MessageLookupByLibrary {
             "โปรดไปที่บันทึกออเดอร์การซื้อเพื่อตรวจสอบสาเหตุคำสั่งซื้อที่ไม่สําเร็จ   และจำนวนเงินที่ชำระจะถูกส่งคืนในลักษณะเดียวกัน"),
         "pleaseFinishSetBeforeTransaction":
             MessageLookupByLibrary.simpleMessage("โปรดทำการตั้งค่าต่อไปนี้"),
+        "pleaseGoSteamConfirmBuyersJoinTime":
+            MessageLookupByLibrary.simpleMessage(
+                "请前往Steam APP确认此报价并仔细核对买家Steam注册时间th"),
         "pleaseGotoWalletCheck": MessageLookupByLibrary.simpleMessage(
             "กรุณาไปที่ 「กระเป๋าเงินของฉัน」 เพื่อดู"),
         "pleaseInputApiKey":
@@ -887,6 +900,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "quotationAssistantRemindMsg": MessageLookupByLibrary.simpleMessage(
             "โปรดตรวจสอบข้อมูล Steam ของอีกฝ่ายสำหรับการจัดส่งและการรับไอเทม! ! !"),
         "realIncome": MessageLookupByLibrary.simpleMessage("รายได้จริง"),
+        "receiveGoodsOrder": MessageLookupByLibrary.simpleMessage("收货订单th"),
         "recentOrderNumbers": m15,
         "recentOrders":
             MessageLookupByLibrary.simpleMessage("คำสั่งซื้อล่าสุด"),
@@ -963,6 +977,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("เกินขีดจำกัดการขาย"),
         "sellEarningsTips": m17,
         "sellError": MessageLookupByLibrary.simpleMessage("การขายไม่สำเร็จ"),
+        "sellGoodsOrder": MessageLookupByLibrary.simpleMessage("发货订单th"),
         "sellOrder": MessageLookupByLibrary.simpleMessage("ออเดอร์ขาย"),
         "sellSuc": MessageLookupByLibrary.simpleMessage("การขายสำเร็จ"),
         "seller": MessageLookupByLibrary.simpleMessage("ผู้ขาย"),
@@ -1180,10 +1195,20 @@ class MessageLookup extends MessageLookupByLibrary {
             "ไม่สามารถรับลิงก์ธุรกรรม / API KEY"),
         "tradeLinkApiKeySuccess": MessageLookupByLibrary.simpleMessage(
             "รับลิงค์ธุรกรรม / API KEY สำเร็จ"),
+        "tradeNoticePush": MessageLookupByLibrary.simpleMessage("交易消息推送"),
+        "tradeOfferCenterTip1":
+            MessageLookupByLibrary.simpleMessage("1.请在令牌确认时核对steam注册日期th"),
+        "tradeOfferCenterTip2":
+            MessageLookupByLibrary.simpleMessage("2.报价检测会有延时，处理完请耐心等待th"),
+        "tradeOfferHandle": MessageLookupByLibrary.simpleMessage("报价处理th"),
+        "tradeOfferHandledPleaseWaitUpdate":
+            MessageLookupByLibrary.simpleMessage("报价已处理，请等待状态更新th"),
         "tradeOfferWaitSend":
             MessageLookupByLibrary.simpleMessage("ใบข้อเสนอราคาจะส่ง"),
         "tradeOfferWaitSendDescribe": MessageLookupByLibrary.simpleMessage(
             "ขณะนี้มีการส่งข้อเสนอการซื้อ คุณต้องการเริ่มต้นข้อเสนอหรือไม่"),
+        "tradeOffersProcessing":
+            MessageLookupByLibrary.simpleMessage("正在处理报价 th"),
         "tradeSuc": MessageLookupByLibrary.simpleMessage("การซื้อขายสำเร็จ"),
         "tradeUrlSteam":
             MessageLookupByLibrary.simpleMessage("ลิงก์การซื้อขาย  Steam"),
@@ -1222,6 +1247,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "versionUpdate":
             MessageLookupByLibrary.simpleMessage("อัพเดทเวอร์ชั่นใหม่"),
         "viewing": MessageLookupByLibrary.simpleMessage("ดูแบบ 3D"),
+        "visitedPageDoesNotExist":
+            MessageLookupByLibrary.simpleMessage("访问的页面不存在"),
         "waitAMoment": MessageLookupByLibrary.simpleMessage(
             "กำลังวิเคราะห์ข้อมูลเพิ่มเติม กรุณารอสักครู่"),
         "waitBuyerOffer":

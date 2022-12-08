@@ -3,7 +3,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
-import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/pages/order/order_status_action_enum.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
@@ -11,79 +11,123 @@ import 'package:cs2go_app/widgets/button/button.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
-class QuotationAssistantItem extends StatefulWidget {
-  const QuotationAssistantItem({Key? key, required this.item})
-      : super(key: key);
+import '../../order/order_fail_reason.dart';
+
+typedef QuotationAssistantItemAction = void Function(Order order);
+
+class QuotationAssistantItem extends StatelessWidget {
+  const QuotationAssistantItem({
+    Key? key,
+    required this.item,
+    required this.action,
+    this.footer,
+  }) : super(key: key);
   final Order item;
 
-  @override
-  _QuotationAssistantItemState createState() => _QuotationAssistantItemState();
-}
+  final QuotationAssistantItemAction action;
 
-class _QuotationAssistantItemState extends State<QuotationAssistantItem> {
-  Order get item => widget.item;
+  final Widget? footer;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: Colors.white,
-      padding: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
-      child: SizedBox(
-        height: AccessoryImageDimens.w152.customFit /
-            AccessoryImageDimens.ratio152_98,
-        child: Row(
-          children: [
-            AccessoryImage(
-              aspectRatio: AccessoryImageDimens.ratio152_98,
-              url: SteamUtils.buildImage(
-                withToken: item.itemSnap?.imgUrl ?? '',
-              ),
-              borderRadius: AccessoryImage.defaultBorderRadius,
+    final tips = item.getTips();
+    final disableActions = [
+      OrderStatusActionType.confirmToken,
+    ];
+    final content = SizedBox(
+      height: AccessoryImageDimens.w152.customFit /
+          AccessoryImageDimens.ratio152_98,
+      child: Row(
+        children: [
+          AccessoryImage(
+            aspectRatio: AccessoryImageDimens.ratio152_98,
+            url: SteamUtils.buildImage(
+              withToken: item.itemSnap?.imgUrl ?? '',
             ),
-            Gaps.hGap15,
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    item.localMarket ?? '',
-                    style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.color333,
-                    ),
-                    overflow: TextOverflow.ellipsis,
+            borderRadius: AccessoryImage.defaultBorderRadius,
+          ),
+          Gaps.hGap15,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  item.localMarket ?? '',
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.color333,
                   ),
-                  const Spacer(),
-                  if (item.isSeller)
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        IconFont(
-                          IconNames.icon_steam_1,
-                          size: 10,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const Spacer(),
+                if (tips.hasAction && item.isSeller)
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      IconFont(
+                        IconNames.icon_steam_1,
+                        size: 10,
+                      ),
+                      Gaps.hGap4,
+                      Text(
+                        "加入Steam ${item.buyerSteamTime != null ? item.buyerSteamTime!.formattedByYYYYMMDD : ""}",
+                        style: TextStyle(
+                          fontSize: 10,
+                          color: AppColors.color666,
                         ),
-                        Gaps.hGap4,
-                        Text(
-                          "加入Steam ${item.buyerSteamTime != null ? item.buyerSteamTime!.formattedByYYYYMMDD : ""}",
-                          style: TextStyle(
-                            fontSize: 10,
-                            color: AppColors.color666,
-                          ),
-                        )
-                      ],
-                    )
-                ],
-              ),
+                      )
+                    ],
+                  ),
+                if (tips.action == null)
+                  Text(
+                    item.isFailed
+                        ? item.failReason ??
+                            CommonFailCodeStatusExtension.getErrorDescByCode(
+                                item.failCode)
+                        : tips.hintLabel ?? "",
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: item.isFailed
+                          ? AppColors.alarmRed
+                          : AppColors.color666,
+                    ),
+                  )
+                else if (tips.action != null &&
+                    disableActions.indexOf(tips.action!) != -1)
+                  Text(
+                    tips.hintLabel ?? "",
+                    style: TextStyle(
+                      fontSize: 10,
+                      color: item.isFailed
+                          ? AppColors.alarmRed
+                          : AppColors.color666,
+                    ),
+                  )
+              ],
             ),
+          ),
+          if (tips.action != null &&
+              disableActions.indexOf(tips.action!) == -1) ...[
             Gaps.hGap15,
             AppButton.positive(
-              onPressed: () {},
+              onPressed: () {
+                action(item);
+              },
               text: item.getTips().actionLabel,
             ),
           ],
-        ),
+        ],
       ),
+    );
+    return Container(
+      color: Colors.white,
+      padding: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+      child: footer == null
+          ? content
+          : Column(
+              children: [content, footer!],
+            ),
     );
   }
 }

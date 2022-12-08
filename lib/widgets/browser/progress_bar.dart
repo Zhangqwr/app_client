@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:flutter/material.dart';
 
 class ProgressBar extends StatefulWidget {
@@ -28,7 +27,6 @@ class _ProgressBarState extends State<ProgressBar> {
     super.initState();
     _subscription = widget.progress.listen((event) {
       setState(() {
-        Log.d('progress $event');
         _value = event / 100;
       });
     });

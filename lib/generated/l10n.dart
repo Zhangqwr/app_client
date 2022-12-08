@@ -8669,6 +8669,156 @@ class S {
       args: [],
     );
   }
+
+  /// `为了更及时的通知您交易消息 请前往系统设置中允许通知`
+  String get guideOpenNoticeByReject {
+    return Intl.message(
+      '为了更及时的通知您交易消息 请前往系统设置中允许通知',
+      name: 'guideOpenNoticeByReject',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `交易消息推送`
+  String get tradeNoticePush {
+    return Intl.message(
+      '交易消息推送',
+      name: 'tradeNoticePush',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `访问的页面不存在`
+  String get visitedPageDoesNotExist {
+    return Intl.message(
+      '访问的页面不存在',
+      name: 'visitedPageDoesNotExist',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `收货订单en`
+  String get receiveGoodsOrder {
+    return Intl.message(
+      '收货订单en',
+      name: 'receiveGoodsOrder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `发货订单en`
+  String get sellGoodsOrder {
+    return Intl.message(
+      '发货订单en',
+      name: 'sellGoodsOrder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `以下报价已完成或失效en`
+  String get orderExpiredOrFinished {
+    return Intl.message(
+      '以下报价已完成或失效en',
+      name: 'orderExpiredOrFinished',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `1.请在令牌确认时核对steam注册日期en`
+  String get tradeOfferCenterTip1 {
+    return Intl.message(
+      '1.请在令牌确认时核对steam注册日期en',
+      name: 'tradeOfferCenterTip1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `2.报价检测会有延时，处理完请耐心等待en`
+  String get tradeOfferCenterTip2 {
+    return Intl.message(
+      '2.报价检测会有延时，处理完请耐心等待en',
+      name: 'tradeOfferCenterTip2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `一键处理报价en`
+  String get autoProcessAllTradeOffer {
+    return Intl.message(
+      '一键处理报价en',
+      name: 'autoProcessAllTradeOffer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `报价已处理，请等待状态更新en`
+  String get tradeOfferHandledPleaseWaitUpdate {
+    return Intl.message(
+      '报价已处理，请等待状态更新en',
+      name: 'tradeOfferHandledPleaseWaitUpdate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请前往Steam APP确认此报价并仔细核对买家Steam注册时间en`
+  String get pleaseGoSteamConfirmBuyersJoinTime {
+    return Intl.message(
+      '请前往Steam APP确认此报价并仔细核对买家Steam注册时间en',
+      name: 'pleaseGoSteamConfirmBuyersJoinTime',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `报价处理en`
+  String get tradeOfferHandle {
+    return Intl.message(
+      '报价处理en',
+      name: 'tradeOfferHandle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `正在处理报价 en`
+  String get tradeOffersProcessing {
+    return Intl.message(
+      '正在处理报价 en',
+      name: 'tradeOffersProcessing',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `终止报价en`
+  String get abortAllTradeOfferProcessing {
+    return Intl.message(
+      '终止报价en',
+      name: 'abortAllTradeOfferProcessing',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `终止报价中，请等待...en`
+  String get abortTradeOfferPleaseWait {
+    return Intl.message(
+      '终止报价中，请等待...en',
+      name: 'abortTradeOfferPleaseWait',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
