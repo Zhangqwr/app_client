@@ -298,9 +298,25 @@ class $AssetImagesMyGen {
   AssetGenImage get iconMenuWaitSend =>
       const AssetGenImage('asset/images/my/icon_menu_waitSend.png');
 
-  /// File path: asset/images/my/merchant-pic.png
-  AssetGenImage get merchantPic =>
-      const AssetGenImage('asset/images/my/merchant-pic.png');
+  /// File path: asset/images/my/pic_ex_change_bg.png
+  AssetGenImage get picExChangeBg =>
+      const AssetGenImage('asset/images/my/pic_ex_change_bg.png');
+
+  /// File path: asset/images/my/pic_ex_code_bg.png
+  AssetGenImage get picExCodeBg =>
+      const AssetGenImage('asset/images/my/pic_ex_code_bg.png');
+
+  /// File path: asset/images/my/pic_ex_succeed_bg.png
+  AssetGenImage get picExSucceedBg =>
+      const AssetGenImage('asset/images/my/pic_ex_succeed_bg.png');
+
+  /// File path: asset/images/my/pic_merchant.png
+  AssetGenImage get picMerchant =>
+      const AssetGenImage('asset/images/my/pic_merchant.png');
+
+  /// File path: asset/images/my/title_ex.png
+  AssetGenImage get titleEx =>
+      const AssetGenImage('asset/images/my/title_ex.png');
 }
 
 class $AssetImagesOrderGen {
