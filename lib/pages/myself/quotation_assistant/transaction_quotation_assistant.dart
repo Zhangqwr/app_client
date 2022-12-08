@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
+import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/pages/browser/steam_info_page_result.dart';
 import 'package:cs2go_app/pages/browser/steam_trade_offer_handler_page.dart';
 import 'package:cs2go_app/pages/myself/quotation_assistant/model.dart';
@@ -62,8 +63,10 @@ class _TransactionQuotationAssistantPageState
   _afterRefresh() {
     _result.clear();
 
-    _enableProcessAll =
-        _model.list.any((order) => _orderGroupType(order) != GroupType.expired);
+    setState(() {
+      _enableProcessAll = _model.list
+          .any((order) => _orderGroupType(order) != GroupType.expired);
+    });
   }
 
   ///待发货 就是   order_status=2或者order_status=3 and trade_offer_status=9
@@ -95,6 +98,27 @@ class _TransactionQuotationAssistantPageState
     return 0;
   }
 
+  int get _countOfNeedsProcessOrders {
+    return _model.list
+        .where((order) => _orderGroupType(order) != GroupType.expired)
+        .toList(growable: false)
+        .length;
+  }
+
+  int get _countOfNeedsReceiveOrders {
+    return _model.list
+        .where((order) => _orderGroupType(order) == GroupType.buyer)
+        .toList(growable: false)
+        .length;
+  }
+
+  int get _countOfNeedsSendOrders {
+    return _model.list
+        .where((order) => _orderGroupType(order) == GroupType.seller)
+        .toList(growable: false)
+        .length;
+  }
+
   bool _enableProcessAll = false;
   final _processAllIndex = BehaviorSubject<int>.seeded(0);
   final _processAllProcessDialogActionTitle =
@@ -123,11 +147,13 @@ class _TransactionQuotationAssistantPageState
             builder: (context, snap) {
               final data = snap.data;
               return RichTextBuilder.build(
-                  "${S.current.tradeOffersProcessing} {${data == null ? "-" : "$data"}}/${_model.list.length}");
+                  "${S.current.tradeOffersProcessing} {${data == null ? "-" : "$data"}}/${_countOfNeedsProcessOrders}");
             },
           ),
         )
       ],
+
+      /// 处理报价流程会push一个透明的webview，暂时无法处理
       // actions: [
       //   AppDialogAction.cancel(
       //     dynamicTitle: _processAllProcessDialogActionTitle,
@@ -159,6 +185,41 @@ class _TransactionQuotationAssistantPageState
       }
     }
     AppDialog.dismiss(context);
+    if (_countOfNeedsReceiveOrders > 0) {
+      toastInfo(S.current.tradeOfferHandledPleaseWaitUpdate);
+    }
+    if (_countOfNeedsSendOrders > 0) {
+      _promptConfirmJoinTime();
+    }
+  }
+
+  _promptConfirmJoinTime() {
+    AppDialog(
+      contentWidgets: [
+        AspectRatio(
+          aspectRatio: 980.0 / 812.0,
+          child: Container(
+            height: 200,
+            decoration: BoxDecoration(
+              borderRadius: const BorderRadius.all(Radius.circular(1)),
+              image: DecorationImage(
+                image: ExactAssetImage(
+                    Assets.images.confirmAllTradeOfferJoinTime.path),
+                fit: BoxFit.fill,
+              ),
+            ),
+          ),
+        ),
+      ],
+      actions: [
+        AppDialogAction.confirm(
+          title: S.current.iSee,
+          onTap: () {
+            AppDialog.dismiss(context);
+          },
+        ),
+      ],
+    ).present(context);
   }
 
   /// 处理单个

@@ -17,6 +17,11 @@ class $AssetImagesGen {
       const AssetGenImage('asset/images/accessory-bg.png');
 
   $AssetImagesBuyGen get buy => const $AssetImagesBuyGen();
+
+  /// File path: asset/images/confirm-all-trade-offer-join-time.png
+  AssetGenImage get confirmAllTradeOfferJoinTime =>
+      const AssetGenImage('asset/images/confirm-all-trade-offer-join-time.png');
+
   $AssetImagesFitLanguageGen get fitLanguage =>
       const $AssetImagesFitLanguageGen();
 
