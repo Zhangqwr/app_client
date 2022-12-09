@@ -1,6 +1,8 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
+import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/pages/browser/steam_info_page_result.dart';
 import 'package:cs2go_app/pages/browser/steam_trade_offer_handler_page.dart';
@@ -13,13 +15,16 @@ import 'package:cs2go_app/pages/order/order_service.dart';
 import 'package:cs2go_app/pages/order/order_status_action_enum.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/routes/routes_setting.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/widgets/button/button.dart';
 import 'package:cs2go_app/widgets/button/setting_button.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
+import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:cs2go_app/widgets/refresher.dart';
 import 'package:cs2go_app/widgets/rich_text_builder.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -98,25 +103,25 @@ class _TransactionQuotationAssistantPageState
     return 0;
   }
 
-  int get _countOfNeedsProcessOrders {
+  /// 需要处理的订单
+  List<Order> get _ordersNeedsProcess {
     return _model.list
         .where((order) => _orderGroupType(order) != GroupType.expired)
-        .toList(growable: false)
-        .length;
+        .toList(growable: false);
   }
 
-  int get _countOfNeedsReceiveOrders {
+  /// 需要收货
+  List<Order> get _ordersNeedsReceive {
     return _model.list
         .where((order) => _orderGroupType(order) == GroupType.buyer)
-        .toList(growable: false)
-        .length;
+        .toList(growable: false);
   }
 
-  int get _countOfNeedsSendOrders {
+  /// 需要发货
+  List<Order> get _ordersNeedsSend {
     return _model.list
         .where((order) => _orderGroupType(order) == GroupType.seller)
-        .toList(growable: false)
-        .length;
+        .toList(growable: false);
   }
 
   bool _enableProcessAll = false;
@@ -126,7 +131,7 @@ class _TransactionQuotationAssistantPageState
   bool _processAllAborted = false;
 
   /// 处理所有
-  _processAll() async {
+  _processAll({bool useServer = true}) async {
     /// 清理数据，以便开始新的一轮
     _result.clear();
     setState(() {});
@@ -147,7 +152,7 @@ class _TransactionQuotationAssistantPageState
             builder: (context, snap) {
               final data = snap.data;
               return RichTextBuilder.build(
-                  "${S.current.tradeOffersProcessing} {${data == null ? "-" : "$data"}}/${_countOfNeedsProcessOrders}");
+                  "${S.current.tradeOffersProcessing} {${data == null ? "-" : "$data"}}/${_ordersNeedsProcess.length}");
             },
           ),
         )
@@ -169,27 +174,85 @@ class _TransactionQuotationAssistantPageState
       // ],
     ).present(context);
 
+    final finish = (String? error) {
+      AppDialog.dismiss(context);
+      if (error != null) {
+        toastInfo(error);
+        return;
+      }
+      if (_ordersNeedsReceive.isNotEmpty) {
+        toastInfo(S.current.tradeOfferHandledPleaseWaitUpdate);
+      }
+      if (_ordersNeedsSend.isNotEmpty) {
+        _promptConfirmJoinTime();
+      }
+    };
+
     /// 开始处理
     _processAllIndex.add(0);
-    for (var i = 0; i < _model.list.length; ++i) {
-      _processAllIndex.add(i + 1);
-      final order = _model.list[i];
-      if (!(_result[order.orderId] is Success)) {
-        await _handleOrderAction(order);
+    final orders = _ordersNeedsProcess;
+
+    /// 服务端处理
+    if (useServer) {
+      List<TradeOfferRequest>? reqs;
+      try {
+        /// 获取报价数据
+        final resp = await BaseNetWork.instance.openapi
+            .getTradeOfferApi()
+            .tradeOfferProcessingOrders(
+              requestByOrdersReq: RequestByOrdersReq(
+                (it) => it.orderIds = orders.map((e) => e.orderId).join(","),
+              ),
+            );
+        if (resp.data?.code != 0) {
+          finish(resp.data?.msg ?? S.current.unknownError);
+          return;
+        }
+        reqs = resp.data?.data?.toList();
+      } catch (e) {
+        finish(e.asErrorString());
       }
-      setState(() {});
-      // await Future.delayed(Duration(seconds: 1));
-      if (_processAllAborted) {
-        // await Future.delayed(Duration(seconds: 5));
-        break;
+      if (reqs == null) {
+        return;
       }
-    }
-    AppDialog.dismiss(context);
-    if (_countOfNeedsReceiveOrders > 0) {
-      toastInfo(S.current.tradeOfferHandledPleaseWaitUpdate);
-    }
-    if (_countOfNeedsSendOrders > 0) {
-      _promptConfirmJoinTime();
+
+      /// 逐个处理报价
+      for (var i = 0; i < reqs.length; ++i) {
+        final request = reqs[i];
+        final order = orders[i];
+        try {
+          await OrderService.sendOrderTradeOffer(
+            orderId: order.orderId,
+            metaData: request,
+            isBuy: order.isBuyMarketOrder,
+          );
+          _result[order.orderId] = Success(true);
+        } catch (e) {
+          _result[order.orderId] = Failure(e.asErrorString());
+        }
+
+        setState(() {});
+        if (_processAllAborted) {
+          break;
+        }
+      }
+      finish(null);
+    } else {
+      /// 客户端处理
+      for (var i = 0; i < orders.length; ++i) {
+        _processAllIndex.add(i + 1);
+        final order = orders[i];
+        if (!(_result[order.orderId] is Success)) {
+          await _handleOrderAction(order);
+        }
+        setState(() {});
+        // await Future.delayed(Duration(seconds: 1));
+        if (_processAllAborted) {
+          // await Future.delayed(Duration(seconds: 5));
+          break;
+        }
+      }
+      finish(null);
     }
   }
 
@@ -222,7 +285,7 @@ class _TransactionQuotationAssistantPageState
     ).present(context);
   }
 
-  /// 处理单个
+  /// 处理单个, 客户端通过浏览器模拟
   _processOrder(Order order) async {
     context.showLoading();
     final ret = await _handleOrderAction(order);
@@ -246,6 +309,44 @@ class _TransactionQuotationAssistantPageState
         ),
       ).present(context);
     }
+  }
+
+  /// 处理单个, 通过服务器
+  _processOrderByServer(Order order) async {
+    context.showLoading();
+    try {
+      final resp = await BaseNetWork.instance.openapi
+          .getTradeOfferApi()
+          .tradeOfferAccept(
+            tradeOfferAcceptRequest: TradeOfferAcceptRequest(
+                (it) => it.tradeOfferId = order.orderId),
+          );
+      context.hideLoading();
+      if (resp.data?.code == 0) {
+        _result[order.orderId] = Success(true);
+      } else {
+        final checker = RequirementChecker.only(items: [
+          RequirementItem.steamCookie,
+        ]);
+        final anyChecker = await checker.check(response: resp);
+        if (anyChecker != null) {
+          final ret = await anyChecker.process(context, null);
+          if (anyChecker is SteamCookieChecker && ret is DialogPopValueOk) {
+            final updated = await context.router
+                .pushNamed<SteamInfoPageResult>(RouteName.steamUpdateCookie);
+            if (updated is SteamInfoPageSuccessResult) {
+              return _processOrderByServer(order);
+            }
+          }
+        }
+        _result[order.orderId] =
+            Failure(resp.data?.msg ?? S.current.unknownError);
+      }
+    } catch (e) {
+      context.hideLoading();
+      _result[order.orderId] = Failure(e.asErrorString());
+    }
+    setState(() {});
   }
 
   Future<bool?> _handleOrderAction(Order order) async {
@@ -411,7 +512,7 @@ class _TransactionQuotationAssistantPageState
                   itemBuilder: (context, order) {
                     return QuotationAssistantItem(
                       item: order,
-                      action: _processOrder,
+                      action: _processOrderByServer,
                       footer: _buildResult(order),
                     );
                   },
