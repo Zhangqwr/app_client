@@ -13,6 +13,7 @@ import 'package:cs2go_app/pages/order/mixin/buy_mixin.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/pages/order/order_service.dart';
 import 'package:cs2go_app/pages/order/order_status_action_enum.dart';
+import 'package:cs2go_app/pages/order/order_type.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
@@ -201,7 +202,9 @@ class _TransactionQuotationAssistantPageState
             .getTradeOfferApi()
             .tradeOfferProcessingOrders(
               requestByOrdersReq: RequestByOrdersReq(
-                (it) => it.orderIds = orders.map((e) => e.orderId).join(","),
+                (it) => it
+                  ..orderIds = orders.map((e) => e.orderId).join(",")
+                  ..offerSentType = 2,
               ),
             );
         if (resp.data?.code != 0) {
@@ -222,9 +225,10 @@ class _TransactionQuotationAssistantPageState
         final order = orders[i];
         try {
           await OrderService.sendOrderTradeOffer(
-            orderId: order.orderId,
+            orderId: request.orderId ?? order.orderId,
             metaData: request,
-            isBuy: order.isBuyMarketOrder,
+            isBuy: request.tradeOfferType == 1 ||
+                order.typeEnum == OrderType.market,
           );
           _result[order.orderId] = Success(true);
         } catch (e) {
@@ -232,6 +236,7 @@ class _TransactionQuotationAssistantPageState
         }
 
         setState(() {});
+        await Future.delayed(Duration(seconds: 2));
         if (_processAllAborted) {
           break;
         }

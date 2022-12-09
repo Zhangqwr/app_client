@@ -6,8 +6,8 @@ import 'package:cs2go_app/pages/stocks/selling_stocks.dart';
 import 'package:cs2go_app/pages/stocks/steam_to_sell.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
-import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/custom_app_bar/tab_app_bar.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:flutter/material.dart';
 
 /// StocksManagerPage展示的tab
@@ -64,7 +64,7 @@ class _StocksManagerPageState extends State<StocksManagerPage>
               )
             : null,
         actions: [
-          // buildAppBarActionBtnOffer(context),
+          buildAppBarActionBtnOffer(context),
           buildAppBarActionBtnMessage(context),
         ],
       ),
