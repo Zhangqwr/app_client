@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
@@ -7,20 +8,34 @@ import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/pages/myself/diolog/exchange_succeed.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
+import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:openapi/openapi.dart';
 
 /*
 * 兑换中心
 */
 
-/// 流水明细页面
+// class RedeemListModel extends ViewStateRefreshListModel<RedeemCodeResponse> {
+//   @override
+//   Future<List<RedeemCodeResponse>> loadData({int pageNum = 1}) async {
+//     final api = BaseNetWork.instance.openapi.getRedeemCodeApi();
+//     final resp = await api.redeemCodeList(page: pageNum);
+//     if (resp.statusCode == 200 && resp.data!.code == 0) {
+//       return resp.data!.items.asList();
+//     }
+//     return [];
+//   }
+// }
+
 class ExchangeCodePage extends StatefulWidget {
   const ExchangeCodePage({Key? key}) : super(key: key);
 
@@ -29,14 +44,36 @@ class ExchangeCodePage extends StatefulWidget {
 }
 
 class _ExchangeCodePageState extends State<ExchangeCodePage> {
+  late final _controller = TextEditingController();
+
+  /// 页面数据(分组之后的)
+  List<RedeemCodeResponse> redeemList = [];
+
+  Future<void> getRedeemRecordlist() async {
+    final api = BaseNetWork.instance.openapi.getRedeemCodeApi();
+    try {
+      final resp = await api.redeemCodeList();
+
+      if (resp.data != null && resp.data!.code == 0) {
+        setState(() {
+          redeemList = resp.data?.data?.toList() as List<RedeemCodeResponse>;
+        });
+      }
+    } catch (e) {
+      Log.d(e);
+    }
+  }
+
   @override
   void initState() {
     super.initState();
+    getRedeemRecordlist();
   }
 
   @override
   void dispose() {
     super.dispose();
+    _controller.dispose();
   }
 
   @override
@@ -61,7 +98,7 @@ class _ExchangeCodePageState extends State<ExchangeCodePage> {
                 elevation: 0,
                 title: Text('兑换码', style: TextStyle(color: AppColors.colorFFF)),
               ),
-              // 输入兑换码 input 框
+              // 输入兑换码 input 框 背景图
               Container(
                 width: double.infinity,
                 height: 260,
@@ -118,14 +155,15 @@ class _ExchangeCodePageState extends State<ExchangeCodePage> {
                   ),
                   child: ListView.separated(
                     padding: EdgeInsets.only(top: 0),
-                    itemCount: 20,
+                    itemCount: redeemList.length,
                     separatorBuilder: (context, index) => const Divider(
                       height: 1,
                       thickness: 0,
                       color: AppColors.loginInputBorderColor,
                     ),
                     itemBuilder: (context, index) {
-                      return exOrderList();
+                      final item = redeemList![index];
+                      return exOrderList(item);
                     },
                   ),
                 ),
@@ -151,12 +189,15 @@ class _ExchangeCodePageState extends State<ExchangeCodePage> {
                 color: AppColors.color333),
           ),
         ),
+
+        /// 兑换奖励的输入框
         Padding(
           padding: const EdgeInsets.only(
               left: Dimens.screenPaddingBig,
               right: Dimens.screenPaddingBig,
               top: 25),
           child: TextField(
+            controller: _controller,
             style: TextStyle(
               color: AppColors.color333,
               decoration: TextDecoration.none,
@@ -175,19 +216,14 @@ class _ExchangeCodePageState extends State<ExchangeCodePage> {
               contentPadding:
                   EdgeInsets.symmetric(horizontal: 10, vertical: 10),
             ),
-            onSubmitted: (text) {
-              //回车按钮
-              setState(() {
-                print('object111');
-              });
-            },
             maxLines: 1,
-            inputFormatters: [LengthLimitingTextInputFormatter(50)],
-            onChanged: (textValue) {
-              print('object2222');
-            },
+            inputFormatters: [
+              FilteringTextInputFormatter.deny(RegExp('[^a-zA-Z0-9_]'))
+            ],
           ),
         ),
+
+        /// 确认兑换  按钮
         Padding(
           padding: const EdgeInsets.only(
               left: Dimens.screenPaddingBig,
@@ -202,8 +238,27 @@ class _ExchangeCodePageState extends State<ExchangeCodePage> {
             radius: 6,
             titleFontWeight: fontWeightMedium,
             onPressed: () async {
-              /// 兑换成功的弹窗
-              exchangeSucceedDiolog(context: context);
+              if (_controller.text != '') {
+                try {
+                  final instance =
+                      BaseNetWork.instance.openapi.getRedeemCodeApi();
+                  final resp = await instance.redeemRedeemCode(
+                      redeemCode: _controller.text);
+                  if (resp.data != null && resp.data!.code == 0) {
+                    /// 兑换成功的弹窗
+                    exchangeSucceedDiolog(
+                      context: context,
+                      awardData: resp.data?.data as RedeemCodeResponse,
+                    );
+                  }
+                } catch (_) {
+                  /// 兑奖失败清空输入框内容
+                  _controller.text = '';
+                  toastInfo('接口请求失败错误，具体不祥');
+                }
+              } else {
+                toastInfo('请输入兑换码');
+              }
             },
           ),
         ),
@@ -212,7 +267,7 @@ class _ExchangeCodePageState extends State<ExchangeCodePage> {
   }
 
   /// 兑换记录列表
-  Widget exOrderList() {
+  Widget exOrderList(RedeemCodeResponse data) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 13.5),
       child: Row(
@@ -221,8 +276,8 @@ class _ExchangeCodePageState extends State<ExchangeCodePage> {
             child: AccessoryImage(
               aspectRatio: AccessoryImageDimens.ratio152_98,
               url: SteamUtils.buildImage(
-                  withToken:
-                      'https://community.akamai.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXQ9QVcJY8gulRcQljHQva9hZ-BARJnLANopa6kPQku0KPLd24Xut6ykITfwKatNuLXxz8B6sEljOjC8d2j2A2w-RY_NmGhdpjVLFH8IfWz1Q'),
+                withToken: (data.icon),
+              ),
               borderRadius: AccessoryImage.defaultBorderRadius,
             ),
           ),
@@ -234,7 +289,7 @@ class _ExchangeCodePageState extends State<ExchangeCodePage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'AWP（纪念品）| 巨龙传说 (略有磨损AW)',
+                    data.title.toString(),
                     softWrap: true,
                     textAlign: TextAlign.left,
                     style: const TextStyle(
@@ -244,10 +299,10 @@ class _ExchangeCodePageState extends State<ExchangeCodePage> {
                     ),
                   ),
                   const SizedBox(
-                    height: Dimens.gap7,
+                    height: Dimens.gap20,
                   ),
                   Text(
-                    '2022-2-23 22:34 过期',
+                    data.expireTime?.formattedByYYYYMMDDHHMMSS ?? '',
                     softWrap: true,
                     textAlign: TextAlign.left,
                     style: const TextStyle(

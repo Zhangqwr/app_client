@@ -12,18 +12,22 @@ import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:openapi/openapi.dart';
 
 /// 兑换成功弹窗
-exchangeSucceedDiolog({required BuildContext context}) {
+exchangeSucceedDiolog(
+    {required BuildContext context, required RedeemCodeResponse awardData}) {
   showDialog(
     context: context,
     useSafeArea: false,
-    builder: (context) => ExchangeSucceedPage(),
+    builder: (context) => ExchangeSucceedPage(model: awardData),
   );
 }
 
 class ExchangeSucceedPage extends StatefulWidget {
-  const ExchangeSucceedPage({Key? key}) : super(key: key);
+  final RedeemCodeResponse model;
+
+  const ExchangeSucceedPage({Key? key, required this.model}) : super(key: key);
 
   @override
   _ExchangeSucceedPageState createState() => _ExchangeSucceedPageState();
@@ -66,7 +70,7 @@ class _ExchangeSucceedPageState extends State<ExchangeSucceedPage> {
                       Padding(
                         padding: const EdgeInsets.only(top: 12.0),
                         child: Text(
-                          "恭喜您兑换成功",
+                          "兑换成功",
                           style: TextStyle(
                             fontSize: 18,
                             decoration: TextDecoration.none,
@@ -85,16 +89,18 @@ class _ExchangeSucceedPageState extends State<ExchangeSucceedPage> {
                       Container(
                         width: 109.75,
                         margin: const EdgeInsets.only(top: 35, bottom: 10.5),
+                        /// 兑换成功饰品的 img
                         child: AccessoryImage(
                           aspectRatio: AccessoryImageDimens.ratio152_98,
                           url: SteamUtils.buildImage(
-                              withToken:
-                                  'https://community.akamai.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXQ9QVcJY8gulRcQljHQva9hZ-BARJnLANopa6kPQku0KPLd24Xut6ykITfwKatNuLXxz8B6sEljOjC8d2j2A2w-RY_NmGhdpjVLFH8IfWz1Q'),
+                            withToken: widget.model.icon ?? '',
+                          ),
                           borderRadius: AccessoryImage.defaultBorderRadius,
                         ),
                       ),
+                      /// 兑换成功饰品的 name
                       Text(
-                        'AWP（纪念品）| 巨龙传说）',
+                        widget.model.title.toString(),
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w500,
