@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
@@ -6,9 +7,13 @@ import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/browser/steam_info_page_result.dart';
 import 'package:cs2go_app/pages/shop/widgets/custom_cupertino_switch.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
+import 'package:cs2go_app/routes/route_name.dart';
+import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
+import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -30,6 +35,21 @@ class _AutoReceiveSettingState extends State<AutoReceiveSetting> {
       context.hideLoading();
       if (resp.data?.code == 0) {
         context.read<UserModel>().refreshUserInfo();
+      } else {
+        final checker = RequirementChecker.only(items: [
+          RequirementItem.steamCookie,
+        ]);
+        final anyChecker = await checker.check(response: resp);
+        if (anyChecker != null) {
+          final ret = await anyChecker.process(context, null);
+          if (anyChecker is SteamCookieChecker && ret is DialogPopValueOk) {
+            final updated =
+                await context.router.pushNamed(RouteName.steamUpdateCookie);
+            if (updated is SteamInfoPageSuccessResult) {
+              _onSwitchClick(value);
+            }
+          }
+        }
       }
     } catch (e) {
       context.hideLoading();
