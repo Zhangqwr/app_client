@@ -146,6 +146,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "applePay": MessageLookupByLibrary.simpleMessage("Apple Pay"),
         "autoProcessAllTradeOffer":
             MessageLookupByLibrary.simpleMessage("一键处理报价en"),
+        "autoReceiveDisabled":
+            MessageLookupByLibrary.simpleMessage("已关闭自动收货en"),
+        "autoReceiveEnabled": MessageLookupByLibrary.simpleMessage("已开启自动收货en"),
+        "autoReceiveGoAppTips": MessageLookupByLibrary.simpleMessage(
+            "请扫描二维码，下载CS2GO APP，在商城右上方「报价中心」点击「设置」，打开自动收货功能，更新steam cookie信息。en"),
         "autoReceiveGoods": MessageLookupByLibrary.simpleMessage("自动收货en"),
         "autoReceiveGoodsDescription":
             MessageLookupByLibrary.simpleMessage("自动收货说明en"),
@@ -433,6 +438,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Estimated unfrozen balance:"),
         "estimatedWithdraw":
             MessageLookupByLibrary.simpleMessage("Expected arrival of account"),
+        "exchangeCode": MessageLookupByLibrary.simpleMessage("输入兑换码"),
         "exchangeSubmit": MessageLookupByLibrary.simpleMessage("确认兑换"),
         "expired": MessageLookupByLibrary.simpleMessage("expired"),
         "expiresTime": MessageLookupByLibrary.simpleMessage("Expires time"),

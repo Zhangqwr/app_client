@@ -886,5 +886,9 @@
   "successfulExchange":"兑换成功",
   "takeOutSteam":"取出到Steam",
   "takeOutTitle":"正在给您的steam账号发送交易报价，发送后请及时回应报价",
-  "IKnow":"我知道了"
+  "IKnow":"我知道了",
+  "autoReceiveDisabled":"已关闭自动收货",
+  "autoReceiveEnabled":"已开启自动收货",
+  "autoReceiveGoAppTips":"请扫描二维码，下载CS2GO APP，在商城右上方「报价中心」点击「设置」，打开自动收货功能，更新steam cookie信息。",
+  "exchangeCode":"输入兑换码"
 }

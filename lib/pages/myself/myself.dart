@@ -504,17 +504,18 @@ class _MyselfState extends State<Myself> {
           specialMeta: MenuSpecialMeta.shopSet,
         ),
         // 商家中心
+        // MenuMeta(
+        //   name: S.of(context).mineMenuItemTitleMerchantSet,
+        //   icon: Assets.images.my.iconMenuMerchan,
+        //   command: (BuildContext context) {
+        //     NavigatorUtils.push(
+        //         context, MerchantPageRoute());
+        //   },
+        // ),
+        /// 兑换中心
         MenuMeta(
-          name: S.of(context).mineMenuItemTitleMerchantSet,
-          icon: Assets.images.my.iconMenuMerchan,
-          command: (BuildContext context) {
-            NavigatorUtils.push(
-                context, MerchantPageRoute());
-          },
-        ),
-        MenuMeta(
-          name: '兑换码',
-          icon: Assets.images.my.iconMenuMerchan,
+          name: S.current.redeemCode,
+          icon: Assets.images.my.iconMenuExchange,
           command: (BuildContext context) {
             NavigatorUtils.push(
                 context, ExchangeCodePageRoute());

@@ -8929,6 +8929,46 @@ class S {
       args: [],
     );
   }
+
+  /// `已关闭自动收货en`
+  String get autoReceiveDisabled {
+    return Intl.message(
+      '已关闭自动收货en',
+      name: 'autoReceiveDisabled',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `已开启自动收货en`
+  String get autoReceiveEnabled {
+    return Intl.message(
+      '已开启自动收货en',
+      name: 'autoReceiveEnabled',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请扫描二维码，下载CS2GO APP，在商城右上方「报价中心」点击「设置」，打开自动收货功能，更新steam cookie信息。en`
+  String get autoReceiveGoAppTips {
+    return Intl.message(
+      '请扫描二维码，下载CS2GO APP，在商城右上方「报价中心」点击「设置」，打开自动收货功能，更新steam cookie信息。en',
+      name: 'autoReceiveGoAppTips',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `输入兑换码`
+  String get exchangeCode {
+    return Intl.message(
+      '输入兑换码',
+      name: 'exchangeCode',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
