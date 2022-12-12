@@ -219,7 +219,16 @@ class _TransactionQuotationAssistantPageState
         return;
       }
 
-      /// 逐个处理报价
+      /// 传入的订单，接口未返回对应报价信息，认为处理成功
+      final _orders = reqs.map((e) => e.orderId ?? "").toList(growable: false);
+      orders
+          .where((order) => _orders.indexWhere((e) => e == order.orderId) < 0)
+          .forEach((element) {
+        _result[element.orderId] = Success(true);
+      });
+      setState(() {});
+
+      /// 逐个处理需要报价的报价
       for (var i = 0; i < reqs.length; ++i) {
         final request = reqs[i];
         final order = orders[i];

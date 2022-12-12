@@ -58,23 +58,44 @@ Widget buildAppBarActionBtnMessage(BuildContext context) {
   );
 }
 
-/*
-创建导航栏右侧报价助手按钮
- */
 Widget buildAppBarActionBtnOffer(BuildContext context) {
-  return SizedBox(
-    width: 40,
-    child: IconButton(
-      padding: EdgeInsets.zero,
-      icon: IconFont(
-        IconNames.icon_assistant,
-        size: 20,
-      ),
-      onPressed: () {
-        NavigatorUtils.push(
-            context, const TransactionQuotationAssistantPageRoute());
-      },
-    ),
+  return Consumer<UserModel>(
+    builder: (
+      context,
+      value,
+      child,
+    ) {
+      return SizedBox(
+        width: 40,
+        child: IconButton(
+          // padding: EdgeInsets.zero,
+          padding: const EdgeInsets.only(right: Dimens.screenPadding),
+          onPressed: () {
+            NavigatorUtils.push(
+                context, const TransactionQuotationAssistantPageRoute());
+          },
+          icon: Badge(
+            showBadge: false,
+            toAnimate: false,
+            shape: BadgeShape.square,
+            position: BadgePosition.topEnd(top: -4, end: -2),
+            elevation: 0,
+            borderRadius: BorderRadius.circular(9),
+            // position: BadgePosition.topEnd(top: -12, end: -20),
+            padding: const EdgeInsets.all(3),
+            // badgeContent: const Text(
+            //   '99+',
+            //   style: TextStyle(
+            //       color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold),
+            // ),
+            child: IconFont(
+              IconNames.icon_assistant,
+              size: 20,
+            ),
+          ),
+        ),
+      );
+    },
   );
 }
 

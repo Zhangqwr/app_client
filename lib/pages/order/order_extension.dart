@@ -67,10 +67,17 @@ extension OrderExtension on Order {
   /// 是否为DQF订单
   bool get isDQFOrder => type == 6;
 
-  bool get isPresentInTradeOfferCenter =>
-      orderStatus == 2 ||
-      (orderStatus == 3 && tradeOfferStatus == 9) ||
-      orderStatus == 3;
+  bool get isPresentInTradeOfferCenter {
+    final action = getTips().action;
+    if (action == null) {
+      return false;
+    }
+    return [
+          OrderStatusActionType.sendTradeOffer,
+          OrderStatusActionType.confirmTradeOffer,
+        ].indexOf(action) >=
+        0;
+  }
 
   /// 是否处于计时状态，超时后导致订单失败
   bool get isTimeLimited => expireSeconds > 0;

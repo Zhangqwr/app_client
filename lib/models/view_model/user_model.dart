@@ -344,6 +344,23 @@ class UserModel extends ChangeNotifier {
     } catch (_) {}
   }
 
+  int get unhandleTradeOffer => _unhandleTradeOffer;
+  int _unhandleTradeOffer = 0;
+  updateUnhandleTradeOffer() async {
+    if (_user == null) {
+      return;
+    }
+    try {
+      final resp = await BaseNetWork.instance.openapi
+          .getTradeOfferApi()
+          .tradeOfferPending();
+      _unhandleTradeOffer = (resp.data?.data
+                  ?.where((p0) => p0.orderStatus == 2 || p0.orderStatus == 3) ??
+              [])
+          .length;
+    } catch (_) {}
+  }
+
   clearUnreadMessage() async {
     _unreadMessageCount = 0;
     notifyListeners();
