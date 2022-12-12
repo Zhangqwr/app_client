@@ -11,6 +11,7 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/error_custom_init.dart';
 import 'package:cs2go_app/pages/myself/diolog/exchange_succeed.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/recaption_item.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/utils.dart';
@@ -53,10 +54,12 @@ class _ExchangeCodePageState extends State<ExchangeCodePage> {
     }
   }
 
+  Future<void>? _controllerData;
+
   @override
   void initState() {
     super.initState();
-    getRedeemRecordlist();
+    _controllerData = getRedeemRecordlist();
   }
 
   @override
@@ -133,28 +136,62 @@ class _ExchangeCodePageState extends State<ExchangeCodePage> {
                 ),
               ),
               Expanded(
-                child: Container(
-                  width: double.infinity,
-                  margin: EdgeInsets.only(
-                      left: Dimens.screenPadding,
-                      right: Dimens.screenPadding,
-                      top: 17),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(7),
-                    color: AppColors.colorFFF,
-                  ),
-                  child: ListView.separated(
-                    padding: EdgeInsets.only(top: 0),
-                    itemCount: redeemList.length,
-                    separatorBuilder: (context, index) => const Divider(
-                      height: 1,
-                      thickness: 0,
-                      color: AppColors.loginInputBorderColor,
+                child: Scaffold(
+                  body: Container(
+                    width: double.infinity,
+                    margin: EdgeInsets.only(
+                        left: Dimens.screenPadding,
+                        right: Dimens.screenPadding,
+                        top: 17),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(7),
+                      color: AppColors.colorFFF,
                     ),
-                    itemBuilder: (context, index) {
-                      final item = redeemList![index];
-                      return exOrderList(item);
-                    },
+                    child: FutureBuilder<void>(
+                      future: _controllerData,
+                      builder:
+                          (BuildContext context, AsyncSnapshot<void> snapshot) {
+                        if (snapshot.connectionState == ConnectionState.none ||
+                            snapshot.connectionState ==
+                                ConnectionState.waiting) {
+                          return showPlaceholderLoading(context: context);
+                        } else {
+                          if (snapshot.hasError &&
+                              snapshot.error is ErrorCustomInit) {
+                            return showPlaceholderError(
+                              context: context,
+                              onTap: () {
+                                setState(() {
+                                  _controllerData = getRedeemRecordlist();
+                                });
+                              },
+                            );
+                          } else {
+                            if (redeemList.length > 0) {
+                              return ListView.separated(
+                                padding: EdgeInsets.only(top: 0),
+                                itemCount: redeemList.length,
+                                separatorBuilder: (context, index) =>
+                                    const Divider(
+                                  height: 1,
+                                  thickness: 0,
+                                  color: AppColors.loginInputBorderColor,
+                                ),
+                                itemBuilder: (context, index) {
+                                  final item = redeemList![index];
+                                  return exOrderList(item);
+                                },
+                              );
+                            } else {
+                              return showPlaceholderEmpty(
+                                context: context,
+                                showText: S.current.placeholderNoDataMsg,
+                              );
+                            }
+                          }
+                        }
+                      },
+                    ),
                   ),
                 ),
               )
