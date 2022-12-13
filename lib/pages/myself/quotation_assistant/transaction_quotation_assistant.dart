@@ -175,10 +175,12 @@ class _TransactionQuotationAssistantPageState
       // ],
     ).present(context);
 
-    final finish = (String? error) {
+    final finish = (bool success, {String? error}) {
       AppDialog.dismiss(context);
-      if (error != null) {
-        toastInfo(error);
+      if (!success) {
+        if (error != null) {
+          toastInfo(error);
+        }
         return;
       }
       if (_ordersNeedsReceive.isNotEmpty) {
@@ -208,12 +210,29 @@ class _TransactionQuotationAssistantPageState
               ),
             );
         if (resp.data?.code != 0) {
-          finish(resp.data?.msg ?? S.current.unknownError);
+          final checker = RequirementChecker.only(items: [
+            RequirementItem.steamCookie,
+          ]);
+          final anyChecker = await checker.check(response: resp);
+          finish(false,
+              error: anyChecker == null
+                  ? resp.data?.msg ?? S.current.unknownError
+                  : null);
+          if (anyChecker != null) {
+            final ret = await anyChecker.process(context, null);
+            if (anyChecker is SteamCookieChecker && ret is DialogPopValueOk) {
+              final updated =
+                  await context.router.pushNamed(RouteName.steamUpdateCookie);
+              if (updated is SteamInfoPageSuccessResult) {
+                return _processAll(useServer: useServer);
+              }
+            }
+          }
           return;
         }
         reqs = resp.data?.data?.toList();
       } catch (e) {
-        finish(e.asErrorString());
+        finish(false, error: e.asErrorString());
       }
       if (reqs == null) {
         return;
@@ -250,7 +269,7 @@ class _TransactionQuotationAssistantPageState
           break;
         }
       }
-      finish(null);
+      finish(true);
     } else {
       /// 客户端处理
       for (var i = 0; i < orders.length; ++i) {
@@ -266,7 +285,7 @@ class _TransactionQuotationAssistantPageState
           break;
         }
       }
-      finish(null);
+      finish(true);
     }
   }
 
@@ -346,8 +365,8 @@ class _TransactionQuotationAssistantPageState
         if (anyChecker != null) {
           final ret = await anyChecker.process(context, null);
           if (anyChecker is SteamCookieChecker && ret is DialogPopValueOk) {
-            final updated = await context.router
-                .pushNamed<SteamInfoPageResult>(RouteName.steamUpdateCookie);
+            final updated =
+                await context.router.pushNamed(RouteName.steamUpdateCookie);
             if (updated is SteamInfoPageSuccessResult) {
               return _processOrderByServer(order);
             }
