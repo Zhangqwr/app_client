@@ -333,7 +333,7 @@ class _TransactionQuotationAssistantPageState
           .getTradeOfferApi()
           .tradeOfferAccept(
             tradeOfferAcceptRequest: TradeOfferAcceptRequest(
-                (it) => it.tradeOfferId = order.orderId),
+                (it) => it.tradeOfferId = order.tradeOfferId),
           );
       context.hideLoading();
       if (resp.data?.code == 0) {
