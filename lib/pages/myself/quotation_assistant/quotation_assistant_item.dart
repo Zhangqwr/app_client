@@ -1,6 +1,7 @@
 import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/pages/order/order_status_action_enum.dart';
@@ -61,6 +62,8 @@ class QuotationAssistantItem extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
                 const Spacer(),
+
+                /// 卖家显示steam注册日期
                 if (tips.hasAction && item.isSeller)
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
@@ -71,7 +74,7 @@ class QuotationAssistantItem extends StatelessWidget {
                       ),
                       Gaps.hGap4,
                       Text(
-                        "加入Steam ${item.buyerSteamTime != null ? item.buyerSteamTime!.formattedByYYYYMMDD : ""}",
+                        "${S.current.joinedSteam} ${item.buyerSteamTime != null ? item.buyerSteamTime!.formattedByYYYYMMDD : ""}",
                         style: TextStyle(
                           fontSize: 10,
                           color: AppColors.color666,
@@ -79,29 +82,22 @@ class QuotationAssistantItem extends StatelessWidget {
                       )
                     ],
                   ),
-                if (tips.action == null)
+                if (tips.hasAction && item.isBuyer)
                   Text(
-                    item.isFailed
-                        ? item.failReason ??
-                            CommonFailCodeStatusExtension.getErrorDescByCode(
-                                item.failCode)
-                        : tips.hintLabel ?? "",
-                    style: TextStyle(
-                      fontSize: 11,
-                      color: item.isFailed
-                          ? AppColors.alarmRed
-                          : AppColors.color666,
-                    ),
-                  )
-                else if (tips.action != null &&
-                    disableActions.indexOf(tips.action!) != -1)
-                  Text(
-                    tips.hintLabel ?? "",
+                    S.current.receiveGoodsNoConfirmSteamJoinTime,
                     style: TextStyle(
                       fontSize: 10,
-                      color: item.isFailed
-                          ? AppColors.alarmRed
-                          : AppColors.color666,
+                      color: AppColors.color666,
+                    ),
+                  ),
+
+                /// 失败原因
+                if (item.isFailed)
+                  Text(
+                    "${item.failReason ?? CommonFailCodeStatusExtension.getErrorDescByCode(item.failCode)}",
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: AppColors.alarmRed,
                     ),
                   )
               ],

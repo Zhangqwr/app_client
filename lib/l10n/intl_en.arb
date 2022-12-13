@@ -890,5 +890,14 @@
   "autoReceiveDisabled":"已关闭自动收货en",
   "autoReceiveEnabled":"已开启自动收货en",
   "autoReceiveGoAppTips":"请扫描二维码，下载CS2GO APP，在商城右上方「报价中心」点击「设置」，打开自动收货功能，更新steam cookie信息。en",
-  "exchangeCode":"输入兑换码"
+  "exchangeCode":"输入兑换码",
+  "youHaveSellTradeOfferNeedsHandle":"您当前有（{count}）笔待发货报价等待处理，请尽快处理。en",
+  "youHaveBuyTradeOfferNeedsHandle":"您当前有（{count}）笔待收货报价等待处理，请尽快处理。en",
+  "autoOpen":"自动弹出en",
+  "tradeOfferCenterAutoOpenTip":"当前有待发货或待收货报价时，自动弹出报价中心en",
+  "handleNow":"立即处理en",
+  "receiveGoodsNoConfirmSteamJoinTime":"收货无需确认注册日期en",
+  "failureExchange":"取出失败",
+  "takenOut":"已取出",
+  "joinedSteam":"加入Steam en"
 }

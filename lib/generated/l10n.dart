@@ -8969,6 +8969,96 @@ class S {
       args: [],
     );
   }
+
+  /// `您当前有（{count}）笔待发货报价等待处理，请尽快处理。en`
+  String youHaveSellTradeOfferNeedsHandle(Object count) {
+    return Intl.message(
+      '您当前有（$count）笔待发货报价等待处理，请尽快处理。en',
+      name: 'youHaveSellTradeOfferNeedsHandle',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `您当前有（{count}）笔待收货报价等待处理，请尽快处理。en`
+  String youHaveBuyTradeOfferNeedsHandle(Object count) {
+    return Intl.message(
+      '您当前有（$count）笔待收货报价等待处理，请尽快处理。en',
+      name: 'youHaveBuyTradeOfferNeedsHandle',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `自动弹出en`
+  String get autoOpen {
+    return Intl.message(
+      '自动弹出en',
+      name: 'autoOpen',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `当前有待发货或待收货报价时，自动弹出报价中心en`
+  String get tradeOfferCenterAutoOpenTip {
+    return Intl.message(
+      '当前有待发货或待收货报价时，自动弹出报价中心en',
+      name: 'tradeOfferCenterAutoOpenTip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `立即处理en`
+  String get handleNow {
+    return Intl.message(
+      '立即处理en',
+      name: 'handleNow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `收货无需确认注册日期en`
+  String get receiveGoodsNoConfirmSteamJoinTime {
+    return Intl.message(
+      '收货无需确认注册日期en',
+      name: 'receiveGoodsNoConfirmSteamJoinTime',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `取出失败`
+  String get failureExchange {
+    return Intl.message(
+      '取出失败',
+      name: 'failureExchange',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `已取出`
+  String get takenOut {
+    return Intl.message(
+      '已取出',
+      name: 'takenOut',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `加入Steam en`
+  String get joinedSteam {
+    return Intl.message(
+      '加入Steam en',
+      name: 'joinedSteam',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

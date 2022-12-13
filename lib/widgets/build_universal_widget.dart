@@ -75,7 +75,7 @@ Widget buildAppBarActionBtnOffer(BuildContext context) {
                 context, const TransactionQuotationAssistantPageRoute());
           },
           icon: Badge(
-            showBadge: false,
+            showBadge: value.unhandleTradeOffer > 0,
             toAnimate: false,
             shape: BadgeShape.square,
             position: BadgePosition.topEnd(top: -4, end: -2),

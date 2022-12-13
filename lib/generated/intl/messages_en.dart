@@ -93,10 +93,14 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m29(count, day) =>
       "2. The maximum number of withdrawals in a single day is ${count} times, and the account will be received within ${day} days after the withdrawal;";
 
-  static String m30(time) =>
+  static String m30(count) => "您当前有（${count}）笔待收货报价等待处理，请尽快处理。en";
+
+  static String m31(count) => "您当前有（${count}）笔待发货报价等待处理，请尽快处理。en";
+
+  static String m32(time) =>
       "After the buyer buys, you need to respond to the offer at ${time}";
 
-  static String m31(Account) =>
+  static String m33(Account) =>
       "Your bound Steam account [${Account}] has been detected to be unavailable for trading. Unable to use the Buy, stock, Purchase, Supply functions";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -144,6 +148,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "appName": MessageLookupByLibrary.simpleMessage("APPName"),
         "appearance": MessageLookupByLibrary.simpleMessage("Exterior"),
         "applePay": MessageLookupByLibrary.simpleMessage("Apple Pay"),
+        "autoOpen": MessageLookupByLibrary.simpleMessage("自动弹出en"),
         "autoProcessAllTradeOffer":
             MessageLookupByLibrary.simpleMessage("一键处理报价en"),
         "autoReceiveDisabled":
@@ -447,6 +452,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "The operation failure, try it again?"),
         "failedToGetPleaseTryAgain": MessageLookupByLibrary.simpleMessage(
             "Failed to get, please try again."),
+        "failureExchange": MessageLookupByLibrary.simpleMessage("取出失败"),
         "fasterSellPrice":
             MessageLookupByLibrary.simpleMessage("Faster selling price"),
         "fastestSellPrice":
@@ -536,6 +542,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "hadInvalid": MessageLookupByLibrary.simpleMessage("No longer valid"),
         "hadWantingNoNewWanting": MessageLookupByLibrary.simpleMessage(
             "The current item purchase order is in progress and cannot be terminated. Please hold off until the order is completed."),
+        "handleNow": MessageLookupByLibrary.simpleMessage("立即处理en"),
         "haveExpired": MessageLookupByLibrary.simpleMessage("已过期"),
         "havingDownload": MessageLookupByLibrary.simpleMessage("Downloaded"),
         "help": MessageLookupByLibrary.simpleMessage("Help"),
@@ -597,6 +604,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "Inventory has been published"),
         "inviteCode": MessageLookupByLibrary.simpleMessage("Invite code"),
         "iwantMoreThink": MessageLookupByLibrary.simpleMessage("我再想想en"),
+        "joinedSteam": MessageLookupByLibrary.simpleMessage("加入Steam en"),
         "lackBuyerAndSellerTime": MessageLookupByLibrary.simpleMessage(
             "Lack of buyer and seller time"),
         "languageChangeDesc": m12,
@@ -913,6 +921,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "quotationAssistantRemindMsg": MessageLookupByLibrary.simpleMessage(
             "Please check the Steam information for delivery and receipt!!"),
         "realIncome": MessageLookupByLibrary.simpleMessage("Real income"),
+        "receiveGoodsNoConfirmSteamJoinTime":
+            MessageLookupByLibrary.simpleMessage("收货无需确认注册日期en"),
         "receiveGoodsOrder": MessageLookupByLibrary.simpleMessage("收货订单en"),
         "recentOrderNumbers": m15,
         "recentOrders":
@@ -1170,6 +1180,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "takeOutTitle": MessageLookupByLibrary.simpleMessage(
             "正在给您的steam账号发送交易报价，发送后请及时回应报价"),
         "takeOutaccessories": MessageLookupByLibrary.simpleMessage("取出饰品"),
+        "takenOut": MessageLookupByLibrary.simpleMessage("已取出"),
         "terminalWantFail": MessageLookupByLibrary.simpleMessage(
             "Failed to terminate the purchase"),
         "terminationWant":
@@ -1218,6 +1229,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "tradeLinkApiKeySuccess": MessageLookupByLibrary.simpleMessage(
             "The transaction link/API KEy was got successfully."),
         "tradeNoticePush": MessageLookupByLibrary.simpleMessage("交易消息推送"),
+        "tradeOfferCenterAutoOpenTip":
+            MessageLookupByLibrary.simpleMessage("当前有待发货或待收货报价时，自动弹出报价中心en"),
         "tradeOfferCenterTip1":
             MessageLookupByLibrary.simpleMessage("1.请在令牌确认时核对steam注册日期en"),
         "tradeOfferCenterTip2":
@@ -1522,10 +1535,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "yesterday": MessageLookupByLibrary.simpleMessage("Yesterday"),
         "youCancelOrder": MessageLookupByLibrary.simpleMessage(
             "You have cancelled the order"),
-        "youShouldResponseInTimeAfterBuy": m30,
+        "youHaveBuyTradeOfferNeedsHandle": m30,
+        "youHaveSellTradeOfferNeedsHandle": m31,
+        "youShouldResponseInTimeAfterBuy": m32,
         "yourAccountBuyForbidden": MessageLookupByLibrary.simpleMessage(
             "It is detected that your account has been violated and the purchase function has been banned. Please try again later"),
-        "yourAccountForbidden": m31,
+        "yourAccountForbidden": m33,
         "yourSteamHasNoGuard": MessageLookupByLibrary.simpleMessage(
             "Your Steam account has no guard"),
         "yourSteamInventoryInvisiblePleaseOpenIt":
