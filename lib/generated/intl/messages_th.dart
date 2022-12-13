@@ -90,10 +90,14 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m29(count, day) =>
       "2.ถอนได้สูงสุด  ${count}  ครั้งในหนึ่งวัน และได้รับเงินภายใน ${day}  วันหลังจากถอนออก；";
 
-  static String m30(time) =>
+  static String m30(count) => "您当前有（${count}）笔待收货报价等待处理，请尽快处理。th";
+
+  static String m31(count) => "您当前有（${count}）笔待发货报价等待处理，请尽快处理。th";
+
+  static String m32(time) =>
       "หลังจากที่ผู้ซื้อกดซื้อแล้้ว คุณต้องตอบกลับใบเสนอราคาภายใน ${time} ชั่วโมง";
 
-  static String m31(Account) =>
+  static String m33(Account) =>
       "ตรวจพบไอดี Steam ของคุณ [${Account}] ไม่สามารถใช้ฟังก์ชันการซื้อขายและวางขายสินค้า หรือจัดหาไอเทมได้ชั่วคราว";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -140,6 +144,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "appName": MessageLookupByLibrary.simpleMessage("ภาษาไทย"),
         "appearance": MessageLookupByLibrary.simpleMessage("ภายนอก"),
         "applePay": MessageLookupByLibrary.simpleMessage("Apple Pay"),
+        "autoOpen": MessageLookupByLibrary.simpleMessage("自动弹出th"),
         "autoProcessAllTradeOffer":
             MessageLookupByLibrary.simpleMessage("一键处理报价th"),
         "autoReceiveDisabled":
@@ -442,6 +447,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "ดำเนินการไม่สำเร็จ ลองอีกครั้งหรือไม่"),
         "failedToGetPleaseTryAgain": MessageLookupByLibrary.simpleMessage(
             "….ล้มเหลวโปรดลองใหม่อีกครั้ง"),
+        "failureExchange": MessageLookupByLibrary.simpleMessage("取出失败 th"),
         "fasterSellPrice":
             MessageLookupByLibrary.simpleMessage("ราคาที่ขายออกเร็ว"),
         "fastestSellPrice":
@@ -528,6 +534,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "hadInvalid": MessageLookupByLibrary.simpleMessage("หมดเวลา"),
         "hadWantingNoNewWanting": MessageLookupByLibrary.simpleMessage(
             "ตอนนี้มีออเดอร์กำลังซื้อขายอยู่ไม่สามารถยุติได้ กรุณายุติการสั่งซื้อหลังจากออเดอร์ซื้อขายเสร็จสมบูรณ์"),
+        "handleNow": MessageLookupByLibrary.simpleMessage("立即处理th"),
         "haveExpired": MessageLookupByLibrary.simpleMessage("已过期  th"),
         "havingDownload": MessageLookupByLibrary.simpleMessage("ดาวน์โหลดแล้ว"),
         "help": MessageLookupByLibrary.simpleMessage("ช่วยหลือ"),
@@ -911,6 +918,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "quotationAssistantRemindMsg": MessageLookupByLibrary.simpleMessage(
             "โปรดตรวจสอบข้อมูล Steam ของอีกฝ่ายสำหรับการจัดส่งและการรับไอเทม! ! !"),
         "realIncome": MessageLookupByLibrary.simpleMessage("รายได้จริง"),
+        "receiveGoodsNoConfirmSteamJoinTime":
+            MessageLookupByLibrary.simpleMessage("收货无需确认注册日期th"),
         "receiveGoodsOrder": MessageLookupByLibrary.simpleMessage("收货订单th"),
         "recentOrderNumbers": m15,
         "recentOrders":
@@ -1168,6 +1177,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "takeOutTitle": MessageLookupByLibrary.simpleMessage(
             "正在给您的steam账号发送交易报价，发送后请及时回应报价th"),
         "takeOutaccessories": MessageLookupByLibrary.simpleMessage("取出饰品  th"),
+        "takenOut": MessageLookupByLibrary.simpleMessage("已取出 th"),
         "terminalWantFail":
             MessageLookupByLibrary.simpleMessage("ยุติการซื้อไม่สำเร็จ"),
         "terminationWant": MessageLookupByLibrary.simpleMessage("ยุติการซื้อ"),
@@ -1215,6 +1225,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "tradeLinkApiKeySuccess": MessageLookupByLibrary.simpleMessage(
             "รับลิงค์ธุรกรรม / API KEY สำเร็จ"),
         "tradeNoticePush": MessageLookupByLibrary.simpleMessage("交易消息推送"),
+        "tradeOfferCenterAutoOpenTip":
+            MessageLookupByLibrary.simpleMessage("当前有待发货或待收货报价时，自动弹出报价中心th"),
         "tradeOfferCenterTip1":
             MessageLookupByLibrary.simpleMessage("1.请在令牌确认时核对steam注册日期th"),
         "tradeOfferCenterTip2":
@@ -1519,10 +1531,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "yesterday": MessageLookupByLibrary.simpleMessage("เมื่อวาน"),
         "youCancelOrder": MessageLookupByLibrary.simpleMessage(
             "คุณได้ยกเลิกออเดอร์เรียบร้อย"),
-        "youShouldResponseInTimeAfterBuy": m30,
+        "youHaveBuyTradeOfferNeedsHandle": m30,
+        "youHaveSellTradeOfferNeedsHandle": m31,
+        "youShouldResponseInTimeAfterBuy": m32,
         "yourAccountBuyForbidden": MessageLookupByLibrary.simpleMessage(
             "ตรวจพบว่าไอดีของคุณละเมิดกฎและฟังก์ชั่นการซื้อถูกบล็อก โปรดลองอีกครั้งในภายหลัง"),
-        "yourAccountForbidden": m31,
+        "yourAccountForbidden": m33,
         "yourSteamHasNoGuard": MessageLookupByLibrary.simpleMessage(
             "บัญชีของคุณไม่มี Steam Guard"),
         "yourSteamInventoryInvisiblePleaseOpenIt":

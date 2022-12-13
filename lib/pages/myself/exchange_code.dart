@@ -10,6 +10,8 @@ import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/error_custom_init.dart';
 import 'package:cs2go_app/pages/myself/diolog/exchange_succeed.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/recaption_item.dart';
@@ -98,7 +100,7 @@ class _ExchangeCodePageState extends State<ExchangeCodePage> {
                 margin: EdgeInsets.only(
                     left: Dimens.screenPaddingBig,
                     right: Dimens.screenPaddingBig,
-                    top: 62),
+                    top: 55),
                 decoration: BoxDecoration(
                   image: DecorationImage(
                     image: Assets.images.my.picExCodeBg.toImageProvider,
@@ -281,11 +283,13 @@ class _ExchangeCodePageState extends State<ExchangeCodePage> {
 
                     /// 更新列表
                     getRedeemRecordlist();
+                  } else {
+                    toastInfo(resp.data?.msg as String);
                   }
-                } catch (_) {
+                } catch (e) {
                   /// 兑奖失败清空输入框内容
                   _controller.text = '';
-                  toastInfo('接口请求失败错误，具体不祥');
+                  Log.d(e);
                 }
               } else {
                 toastInfo(S.current.pleaseExchangeCode);
@@ -371,10 +375,8 @@ class _ExchangeCodePageState extends State<ExchangeCodePage> {
               ),
             ),
           ),
-          if (data.redeemStatus == 1 &&
-              (data.receiveStatus == 1 ||
-                  data.receiveStatus == 2 ||
-                  data.receiveStatus == 0))
+        // 取出到steam、取出中
+          if ((data.redeemStatus == 1 && data.receiveStatus == 0) || (data.redeemStatus == 1 && data.receiveStatus == 1) || (data.redeemStatus == 1 && data.receiveStatus == 2))
             BtnCustomWidget(
               title: exchangeStatus(data.redeemStatus, data.receiveStatus),
               titleColor: AppColors.colorFFF,
@@ -392,13 +394,33 @@ class _ExchangeCodePageState extends State<ExchangeCodePage> {
                       });
                     },
             ),
-          if (data.redeemStatus == 4 || data.redeemStatus == 3)
-            Text(
-              exchangeStatus(data.redeemStatus, data.receiveStatus),
-              style: const TextStyle(
-                fontSize: 12,
-                color: AppColors.color666,
-              ),
+          if (data.redeemStatus == 4 || data.redeemStatus == 3 || data.redeemStatus == 2 || (data.redeemStatus == 1 && data.receiveStatus == 3))
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(
+                  exchangeStatus(data.redeemStatus, data.receiveStatus),
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: AppColors.color666,
+                  ),
+                ),
+                if (data.redeemStatus == 2 || data.receiveStatus == 4)
+                InkWell(
+                  child: Text(
+                    '联系客服',
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: AppColors.primaryYellow,
+                      decoration: TextDecoration.underline,
+                    ),
+                  ),
+                  onTap:(){
+                    NavigatorUtils.push(context, CustomerServiceCenterRoute());
+                  },
+                )
+
+              ],
             )
         ],
       ),
@@ -416,6 +438,12 @@ class _ExchangeCodePageState extends State<ExchangeCodePage> {
       resultStr = S.current.hadInvalid;
     } else if (redemmStatus == 3) {
       resultStr = S.current.haveExpired;
+    } else if (redemmStatus == 2) {
+      resultStr = S.current.failureExchange;
+    } else if (redemmStatus == 1 && receivestatus == 3) {
+      resultStr = S.current.takenOut;
+    } else {
+      resultStr = S.current.hadInvalid;
     }
     return resultStr;
   }
