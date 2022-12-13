@@ -393,7 +393,7 @@ class _TransactionQuotationAssistantPageState
         case OrderStatusActionType.sendTradeOffer:
           return _sendTradeOffer(order);
         case OrderStatusActionType.confirmTradeOffer:
-          final ret = await _handleTradeOffer(order);
+          final ret = await _confirmTradeOffer(order);
           if (ret != null) {
             _result[order.orderId] = ret;
           } else {
@@ -441,7 +441,7 @@ class _TransactionQuotationAssistantPageState
     return success;
   }
 
-  Future<Result<bool, Object>?> _handleTradeOffer(Order order) async {
+  Future<Result<bool, Object>?> _confirmTradeOffer(Order order) async {
     final tradeOfferId = order.tradeOfferId;
     if (tradeOfferId == null) {
       return null;
@@ -472,7 +472,7 @@ class _TransactionQuotationAssistantPageState
       if (ret.value == SteamTradeOfferHandlerFail.unauthorized) {
         final login = await context.router.push(SteamCookieUpdatePageRoute());
         if (login != null && login is SteamInfoPageSuccessResult) {
-          return _handleTradeOffer(order);
+          return _confirmTradeOffer(order);
         }
       }
 
