@@ -5,7 +5,9 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/utils/recaption_item.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
@@ -16,18 +18,24 @@ import 'package:openapi/openapi.dart';
 
 /// 兑换成功弹窗
 exchangeSucceedDiolog(
-    {required BuildContext context, required RedeemCodeResponse awardData}) {
+
+    {required BuildContext context, required RedeemCodeResponse awardData, required callback}) {
   showDialog(
     context: context,
     useSafeArea: false,
-    builder: (context) => ExchangeSucceedPage(model: awardData),
+    builder: (context) => ExchangeSucceedPage(model: awardData, callback: callback),
   );
 }
 
+typedef RedeemCodeUploaderCallback = Function(RedeemCodeResponse result);
+
 class ExchangeSucceedPage extends StatefulWidget {
+
+  final callback;
+
   final RedeemCodeResponse model;
 
-  const ExchangeSucceedPage({Key? key, required this.model}) : super(key: key);
+  const ExchangeSucceedPage({Key? key, required this.model, this.callback}) : super(key: key);
 
   @override
   _ExchangeSucceedPageState createState() => _ExchangeSucceedPageState();
@@ -70,7 +78,7 @@ class _ExchangeSucceedPageState extends State<ExchangeSucceedPage> {
                       Padding(
                         padding: const EdgeInsets.only(top: 12.0),
                         child: Text(
-                          "兑换成功",
+                          S.current.successfulExchange,
                           style: TextStyle(
                             fontSize: 18,
                             decoration: TextDecoration.none,
@@ -89,6 +97,7 @@ class _ExchangeSucceedPageState extends State<ExchangeSucceedPage> {
                       Container(
                         width: 109.75,
                         margin: const EdgeInsets.only(top: 35, bottom: 10.5),
+
                         /// 兑换成功饰品的 img
                         child: AccessoryImage(
                           aspectRatio: AccessoryImageDimens.ratio152_98,
@@ -98,6 +107,7 @@ class _ExchangeSucceedPageState extends State<ExchangeSucceedPage> {
                           borderRadius: AccessoryImage.defaultBorderRadius,
                         ),
                       ),
+
                       /// 兑换成功饰品的 name
                       Text(
                         widget.model.title.toString(),
@@ -111,14 +121,19 @@ class _ExchangeSucceedPageState extends State<ExchangeSucceedPage> {
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: 19.0),
                         child: BtnCustomWidget(
-                          title: '取出到steam',
+                          title: S.current.takeOutSteam,
                           titleColor: AppColors.colorFFF,
                           // 背景
                           titleSize: duSetFontSize(28),
                           padding: const EdgeInsets.symmetric(vertical: 13),
                           radius: 6,
                           titleFontWeight: fontWeightMedium,
-                          onPressed: () async {},
+                          onPressed: () async {
+                            retrievalItem(widget.model).then((result) {
+                              Navigator.pop(context);
+                              widget.callback();
+                            });
+                          },
                         ),
                       ),
                     ],
