@@ -318,32 +318,6 @@ class _TransactionQuotationAssistantPageState
     ).present(context);
   }
 
-  /// 处理单个, 客户端通过浏览器模拟
-  _processOrder(Order order) async {
-    context.showLoading();
-    final ret = await _handleOrderAction(order);
-    setState(() {});
-    context.hideLoading();
-
-    /// 错误情况会反应在每个条目
-    if (ret == null || ret == false) {
-      return;
-    }
-
-    if (order.isBuyer) {
-      toastInfo(S.current.tradeOfferHandledPleaseWaitUpdate);
-    } else if (order.isSeller) {
-      AppDialog(
-        title: S.current.notification,
-        content: S.current.pleaseGoSteamConfirmBuyersJoinTime,
-        footer: JoinSteamTime(
-          isBuyer: true,
-          time: order.buyerSteamTime,
-        ),
-      ).present(context);
-    }
-  }
-
   /// 处理单个, 通过服务器
   _processOrderByServer(Order order) async {
     context.showLoading();
@@ -357,6 +331,29 @@ class _TransactionQuotationAssistantPageState
       context.hideLoading();
       if (resp.data?.code == 0) {
         _result[order.orderId] = Success(true);
+        if (order.isBuyer) {
+          toastInfo(S.current.tradeOfferHandledPleaseWaitUpdate);
+        } else if (order.isSeller) {
+          AppDialog(title: S.current.notification, contentWidgets: [
+            Center(
+              child: Text(
+                S.current.pleaseGoSteamConfirmBuyersJoinTime,
+                style: TextStyle(fontSize: 13),
+              ),
+            ),
+            JoinSteamTime(
+              isBuyer: order.isBuyer,
+              time: order.buyerSteamTime,
+            ),
+          ], actions: [
+            AppDialogAction.confirm(
+              title: S.current.iSee,
+              onTap: () {
+                AppDialog.dismiss(context);
+              },
+            ),
+          ]).present(context);
+        }
       } else {
         final checker = RequirementChecker.only(items: [
           RequirementItem.steamCookie,
