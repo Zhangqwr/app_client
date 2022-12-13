@@ -331,9 +331,10 @@ class _TransactionQuotationAssistantPageState
       context.hideLoading();
       if (resp.data?.code == 0) {
         _result[order.orderId] = Success(true);
-        if (order.isBuyer) {
+        if (resp.data?.data?.isAccept == true) {
           toastInfo(S.current.tradeOfferHandledPleaseWaitUpdate);
-        } else if (order.isSeller) {
+        }
+        if (resp.data?.data?.isNeedsConfirmation == true) {
           AppDialog(title: S.current.notification, contentWidgets: [
             Center(
               child: Text(
