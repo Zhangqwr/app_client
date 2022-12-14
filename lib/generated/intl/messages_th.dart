@@ -359,6 +359,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirmProvide":
             MessageLookupByLibrary.simpleMessage("ยืนยันจัดหาไอเท็ม"),
         "confirmSell": MessageLookupByLibrary.simpleMessage("ยืนยันวางขาย"),
+        "confirmSteamJoinTimeTip":
+            MessageLookupByLibrary.simpleMessage("请逐个核对买家日期，谨防诈骗th"),
         "confirmTermination":
             MessageLookupByLibrary.simpleMessage("ยืนยันยุติคำสั่ง"),
         "confirmToWithdraw":
@@ -728,6 +730,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "noData": MessageLookupByLibrary.simpleMessage("ไม่มีข้อมูล"),
         "noFeeInPromotionPeriod": MessageLookupByLibrary.simpleMessage(
             "(ระยะเวลาของกิจกรรม ไม่เก็บค่าธรรมเนียม)"),
+        "noLimitHero": MessageLookupByLibrary.simpleMessage("不限英雄"),
         "noMoreText":
             MessageLookupByLibrary.simpleMessage("ไม่มีข้อมูลอีกต่อไป"),
         "noNext": MessageLookupByLibrary.simpleMessage("ไม่ต้องแจ้งแตือนอีก"),

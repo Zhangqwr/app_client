@@ -75,17 +75,14 @@ class _TransactionQuotationAssistantPageState
     });
   }
 
-  ///待发货 就是   order_status=2或者order_status=3 and trade_offer_status=9
-  /// 过滤完  上面的  待收货  order_status=3
-  /// 其他为过期
   GroupType _orderGroupType(Order order) {
-    if (order.orderStatus == 2 ||
-        (order.orderStatus == 3 && order.tradeOfferStatus == 9)) {
+    if (order.isFinished) {
+      return GroupType.expired;
+    } else if (order.isSeller) {
       return GroupType.seller;
-    } else if (order.orderStatus == 3) {
+    } else {
       return GroupType.buyer;
     }
-    return GroupType.expired;
   }
 
   String _groupTitleByOrder(Order order) {
@@ -306,6 +303,16 @@ class _TransactionQuotationAssistantPageState
             ),
           ),
         ),
+        Container(
+          alignment: Alignment.centerLeft,
+          child: Text(
+            S.current.confirmSteamJoinTimeTip,
+            style: TextStyle(
+              fontSize: 13,
+              color: AppColors.color666,
+            ),
+          ),
+        )
       ],
       actions: [
         AppDialogAction.confirm(
@@ -544,7 +551,7 @@ class _TransactionQuotationAssistantPageState
                     return QuotationAssistantItem(
                       item: order,
                       action: _processOrderByServer,
-                      footer: _buildResult(order),
+                      // footer: _buildResult(order),
                     );
                   },
                   groupHeaderBuilder: (order) {

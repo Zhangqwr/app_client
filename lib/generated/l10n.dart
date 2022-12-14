@@ -9059,6 +9059,26 @@ class S {
       args: [],
     );
   }
+
+  /// `不限英雄`
+  String get noLimitHero {
+    return Intl.message(
+      '不限英雄',
+      name: 'noLimitHero',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请逐个核对买家日期，谨防诈骗en`
+  String get confirmSteamJoinTimeTip {
+    return Intl.message(
+      '请逐个核对买家日期，谨防诈骗en',
+      name: 'confirmSteamJoinTimeTip',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -61,6 +61,9 @@ extension OrderExtension on Order {
   /// 订单是否失败
   bool get isFailed => orderStatus == 5 || orderStatus == 6;
 
+  /// 订单是否已经完成。失败或成功都完成
+  bool get isFinished => isSuccess || isFailed;
+
   /// 订单类型枚举
   OrderType? get typeEnum => OrderTypeExtension.getByNum(type);
 

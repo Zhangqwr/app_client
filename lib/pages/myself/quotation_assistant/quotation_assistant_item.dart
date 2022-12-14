@@ -100,6 +100,14 @@ class QuotationAssistantItem extends StatelessWidget {
                       color: AppColors.alarmRed,
                     ),
                   )
+                else if (item.isSuccess)
+                  Text(
+                    tips.hintLabel ?? "",
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: AppColors.okGreen,
+                    ),
+                  )
               ],
             ),
           ),

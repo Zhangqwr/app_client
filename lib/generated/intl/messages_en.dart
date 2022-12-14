@@ -360,6 +360,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirmProvide":
             MessageLookupByLibrary.simpleMessage("Confirm supply"),
         "confirmSell": MessageLookupByLibrary.simpleMessage("Confirm on sale"),
+        "confirmSteamJoinTimeTip":
+            MessageLookupByLibrary.simpleMessage("请逐个核对买家日期，谨防诈骗en"),
         "confirmTermination":
             MessageLookupByLibrary.simpleMessage("Confirm Termination"),
         "confirmToWithdraw":
@@ -735,6 +737,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "noData": MessageLookupByLibrary.simpleMessage("No data"),
         "noFeeInPromotionPeriod": MessageLookupByLibrary.simpleMessage(
             "(During the event, the handling fee will be waived)"),
+        "noLimitHero": MessageLookupByLibrary.simpleMessage("不限英雄"),
         "noMoreText": MessageLookupByLibrary.simpleMessage("No more data"),
         "noNext": MessageLookupByLibrary.simpleMessage("Don\'t prompt again"),
         "noneTransaction":

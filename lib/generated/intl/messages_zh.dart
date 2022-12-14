@@ -298,6 +298,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirmPhoneNumber": MessageLookupByLibrary.simpleMessage("确认手机号"),
         "confirmProvide": MessageLookupByLibrary.simpleMessage("确认供应"),
         "confirmSell": MessageLookupByLibrary.simpleMessage("确认上架"),
+        "confirmSteamJoinTimeTip":
+            MessageLookupByLibrary.simpleMessage("请逐个核对买家日期，谨防诈骗"),
         "confirmTermination": MessageLookupByLibrary.simpleMessage("确认终止"),
         "confirmToWithdraw": MessageLookupByLibrary.simpleMessage("确认提现"),
         "confirmToken": MessageLookupByLibrary.simpleMessage("立即确认令牌"),
@@ -593,6 +595,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "noData": MessageLookupByLibrary.simpleMessage("没有数据"),
         "noFeeInPromotionPeriod":
             MessageLookupByLibrary.simpleMessage("（活动期间，暂免手续费）"),
+        "noLimitHero": MessageLookupByLibrary.simpleMessage("不限英雄"),
         "noMoreText": MessageLookupByLibrary.simpleMessage("没有更多数据了"),
         "noNext": MessageLookupByLibrary.simpleMessage("不再提示"),
         "noneTransaction": MessageLookupByLibrary.simpleMessage("不可交易"),

@@ -899,5 +899,7 @@
   "receiveGoodsNoConfirmSteamJoinTime":"收货无需确认注册日期en",
   "failureExchange":"取出失败",
   "takenOut":"已取出",
-  "joinedSteam":"加入Steam en"
+  "joinedSteam":"加入Steam en",
+  "noLimitHero":"不限英雄",
+  "confirmSteamJoinTimeTip":"请逐个核对买家日期，谨防诈骗en"
 }
