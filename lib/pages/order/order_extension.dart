@@ -71,15 +71,7 @@ extension OrderExtension on Order {
   bool get isDQFOrder => type == 6;
 
   bool get isPresentInTradeOfferCenter {
-    final action = getTips().action;
-    if (action == null) {
-      return false;
-    }
-    return [
-          OrderStatusActionType.sendTradeOffer,
-          OrderStatusActionType.confirmTradeOffer,
-        ].indexOf(action) >=
-        0;
+    return isRedirectTradeAssistant;
   }
 
   /// 是否处于计时状态，超时后导致订单失败
