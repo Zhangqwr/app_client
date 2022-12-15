@@ -32,6 +32,7 @@ Future<bool?> presentAutoReceiveGoodsDialog(BuildContext context) {
   ).present(context);
 }
 
+/// 返回有没有去设置
 Future<bool?> checkIfNeedsAutoReceiveGoodsTip(BuildContext context) async {
   final enabled = context.read<UserModel>().user?.isAutoReceive;
   final show = SpUtil.getBool(UserPreferencesKey.autoReceiveTip);

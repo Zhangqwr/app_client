@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/business_type.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/dialogs/auto_receive_goods_dialog.dart';
 import 'package:cs2go_app/dialogs/want_creation_confirm_dialog.dart';
 import 'package:cs2go_app/events/want_creation_event.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
@@ -174,8 +175,12 @@ class _WantCreationPropsState extends State<WantCreationProps> {
               EventTrackerWant.wantLaunchSuccess();
               toastInfo(S.current.releaseWantSuc);
               eventBusUtil.emit(WantCreationEvent());
-              // 没有打开通知权限，引导打开
-              await PermUtil.guideOpenNoticeByReject(context);
+              final autoReceive =
+                  await checkIfNeedsAutoReceiveGoodsTip(context);
+              if (autoReceive == false) {
+                // 没有打开通知权限，引导打开
+                await PermUtil.guideOpenNoticeByReject(context);
+              }
               Navigator.of(context).pop();
             } catch (e) {
               context.hideLoading();
