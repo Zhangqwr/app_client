@@ -12,8 +12,15 @@ class JustPromptChecker implements RequirementItemChecker<bool?> {
 
   @override
   Future<bool> match({Response<dynamic>? response}) async {
-    this.response = response;
-    return response != null;
+    try {
+      if (response == null) {
+        return false;
+      }
+      this.response = response;
+      return response.serverCode != 0;
+    } catch (_) {
+      return false;
+    }
   }
 
   @override
