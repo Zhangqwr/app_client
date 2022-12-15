@@ -139,6 +139,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "By logging in or registering, means you agree to the terms."),
         "aliPay": MessageLookupByLibrary.simpleMessage("AliPay"),
         "all": MessageLookupByLibrary.simpleMessage("All"),
+        "allGame": MessageLookupByLibrary.simpleMessage("全部游戏"),
         "allHadRead":
             MessageLookupByLibrary.simpleMessage("All have been read"),
         "allSelect": MessageLookupByLibrary.simpleMessage("Select all"),
@@ -425,6 +426,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Off sale failed"),
         "decreaseRange": MessageLookupByLibrary.simpleMessage("Decrease range"),
         "degreeWear": MessageLookupByLibrary.simpleMessage("Wear degree"),
+        "discountLoans": MessageLookupByLibrary.simpleMessage("折扣"),
         "discountRank": MessageLookupByLibrary.simpleMessage("Discount rank"),
         "doYouPaied":
             MessageLookupByLibrary.simpleMessage("Is your payment completed?"),
@@ -562,6 +564,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "Please enter the number 0-1000"),
         "hintsSearchAccessory":
             MessageLookupByLibrary.simpleMessage("Please enter items name"),
+        "hotProduct": MessageLookupByLibrary.simpleMessage("热门"),
         "hotRecommend": MessageLookupByLibrary.simpleMessage("Hot recommend"),
         "hotRecommendTitle":
             MessageLookupByLibrary.simpleMessage("Find the hot items"),

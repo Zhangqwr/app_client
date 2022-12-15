@@ -9079,6 +9079,36 @@ class S {
       args: [],
     );
   }
+
+  /// `全部游戏`
+  String get allGame {
+    return Intl.message(
+      '全部游戏',
+      name: 'allGame',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `热门`
+  String get hotProduct {
+    return Intl.message(
+      '热门',
+      name: 'hotProduct',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `折扣`
+  String get discountLoans {
+    return Intl.message(
+      '折扣',
+      name: 'discountLoans',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

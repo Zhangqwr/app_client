@@ -901,5 +901,8 @@
   "takenOut":"已取出",
   "joinedSteam":"加入Steam en",
   "noLimitHero":"不限英雄",
-  "confirmSteamJoinTimeTip":"请逐个核对买家日期，谨防诈骗en"
+  "confirmSteamJoinTimeTip":"请逐个核对买家日期，谨防诈骗en",
+  "allGame":"全部游戏",
+  "hotProduct":"热门",
+  "discountLoans":"折扣"
 }

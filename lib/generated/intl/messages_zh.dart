@@ -121,6 +121,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "agreementTips": MessageLookupByLibrary.simpleMessage("登录或注册即表示您同意"),
         "aliPay": MessageLookupByLibrary.simpleMessage("支付宝支付"),
         "all": MessageLookupByLibrary.simpleMessage("全部"),
+        "allGame": MessageLookupByLibrary.simpleMessage("全部游戏"),
         "allHadRead": MessageLookupByLibrary.simpleMessage("全部已读"),
         "allSelect": MessageLookupByLibrary.simpleMessage("全选"),
         "and": MessageLookupByLibrary.simpleMessage("和"),
@@ -344,6 +345,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "deSellingFail": MessageLookupByLibrary.simpleMessage("下架失败"),
         "decreaseRange": MessageLookupByLibrary.simpleMessage("降幅"),
         "degreeWear": MessageLookupByLibrary.simpleMessage("磨损度"),
+        "discountLoans": MessageLookupByLibrary.simpleMessage("折扣"),
         "discountRank": MessageLookupByLibrary.simpleMessage("折扣榜单"),
         "doYouPaied": MessageLookupByLibrary.simpleMessage("您是否支付完成"),
         "downTheShelves": MessageLookupByLibrary.simpleMessage("下架"),
@@ -455,6 +457,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "hintTextInputTemplateNumber":
             MessageLookupByLibrary.simpleMessage("请输入模板编号0-1000"),
         "hintsSearchAccessory": MessageLookupByLibrary.simpleMessage("请输入饰品名称"),
+        "hotProduct": MessageLookupByLibrary.simpleMessage("热门"),
         "hotRecommend": MessageLookupByLibrary.simpleMessage("热门推荐"),
         "hotRecommendTitle": MessageLookupByLibrary.simpleMessage("发现好饰品"),
         "hotSales": MessageLookupByLibrary.simpleMessage("热销"),
