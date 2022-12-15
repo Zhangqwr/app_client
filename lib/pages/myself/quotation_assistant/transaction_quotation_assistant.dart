@@ -70,8 +70,8 @@ class _TransactionQuotationAssistantPageState
     _result.clear();
 
     setState(() {
-      _enableProcessAll = _model.list
-          .any((order) => _orderGroupType(order) != GroupType.expired);
+      _enableProcessAll =
+          _model.list.any((order) => order.isNeedsTradeOfferCenterHandle);
     });
   }
 

@@ -70,8 +70,14 @@ extension OrderExtension on Order {
   /// 是否为DQF订单
   bool get isDQFOrder => type == 6;
 
+  /// 会在报价中心显示
   bool get isPresentInTradeOfferCenter {
     return isRedirectTradeAssistant;
+  }
+
+  bool get isNeedsTradeOfferCenterHandle {
+    return getTips().action == OrderStatusActionType.sendTradeOffer ||
+        getTips().action == OrderStatusActionType.confirmTradeOffer;
   }
 
   /// 是否处于计时状态，超时后导致订单失败
