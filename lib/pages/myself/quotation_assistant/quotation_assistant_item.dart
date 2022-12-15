@@ -82,6 +82,14 @@ class QuotationAssistantItem extends StatelessWidget {
                       )
                     ],
                   ),
+                if (tips.action == OrderStatusActionType.confirmToken)
+                  Text(
+                    tips.hintLabel ?? "",
+                    style: TextStyle(
+                      fontSize: 10,
+                      color: AppColors.color666,
+                    ),
+                  ),
                 if (tips.hasAction && item.isBuyer)
                   Text(
                     S.current.receiveGoodsNoConfirmSteamJoinTime,
