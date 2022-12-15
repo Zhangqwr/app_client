@@ -5,4 +5,7 @@ abstract class UserPreferencesKey {
 
   /// 不在提示跳过
   static String skipConfirmSticker = "no-more-sticker-confirm";
+
+  /// 自动收货的弹窗提示
+  static String autoReceiveTip = "auto-receive-tip";
 }

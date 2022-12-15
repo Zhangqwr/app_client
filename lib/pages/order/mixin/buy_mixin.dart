@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/business_type.dart';
+import 'package:cs2go_app/dialogs/auto_receive_goods_dialog.dart';
 import 'package:cs2go_app/dialogs/dqf_buy_success_dialog.dart';
 import 'package:cs2go_app/dialogs/pay_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/pay_success_dialog.dart';
@@ -113,6 +114,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
         orderId: orderIdStr,
       ));
       await presentDQFBuySuccessDialog(context);
+      await checkIfNeedsAutoReceiveGoodsTip(context);
     }
     return true;
   }
