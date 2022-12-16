@@ -130,9 +130,9 @@ class _ExchangeSucceedPageState extends State<ExchangeSucceedPage> {
                           titleFontWeight: fontWeightMedium,
                           onPressed: () async {
                             retrievalItem(widget.model).then((result) {
-                              Navigator.pop(context);
                               widget.callback();
                             });
+                            Navigator.pop(context);
                           },
                         ),
                       ),
