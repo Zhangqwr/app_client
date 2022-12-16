@@ -104,7 +104,7 @@ class _TransactionQuotationAssistantPageState
   /// 需要处理的订单
   List<Order> get _ordersNeedsProcess {
     return _model.list
-        .where((order) => _orderGroupType(order) != GroupType.expired)
+        .where((order) => order.isNeedsTradeOfferCenterHandle)
         .toList(growable: false);
   }
 
