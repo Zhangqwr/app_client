@@ -338,6 +338,13 @@ class _TransactionQuotationAssistantPageState
       context.hideLoading();
       if (resp.data?.code == 0) {
         _result[order.orderId] = Success(true);
+        if (resp.data?.data?.isAccept == false &&
+            resp.data?.data?.isNeedsConfirmation == false &&
+            order.tradeOfferId != null) {
+          context.router.push(RevealSteamURLPageRoute(
+              url:
+                  "https://steamcommunity.com/tradeoffer/${order.tradeOfferId}/"));
+        }
         if (resp.data?.data?.isAccept == true) {
           toastInfo(S.current.tradeOfferHandledPleaseWaitUpdate);
         }
