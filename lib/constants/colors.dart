@@ -50,6 +50,9 @@ class AppColors {
   /// 警示红色
   static const Color alarmRed = Color(0xFFF43040);
 
+  /// 警示背景
+  static const Color alarmRedBg = Color(0x1AF43040);
+
   /// 代表顺利绿色
   static const Color okGreen = Color(0xFF30AF50);
 

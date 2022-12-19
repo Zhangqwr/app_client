@@ -61,11 +61,24 @@ extension OrderExtension on Order {
   /// 订单是否失败
   bool get isFailed => orderStatus == 5 || orderStatus == 6;
 
+  /// 订单是否已经完成。失败或成功都完成
+  bool get isFinished => isSuccess || isFailed;
+
   /// 订单类型枚举
   OrderType? get typeEnum => OrderTypeExtension.getByNum(type);
 
   /// 是否为DQF订单
   bool get isDQFOrder => type == 6;
+
+  /// 会在报价中心显示
+  bool get isPresentInTradeOfferCenter {
+    return isRedirectTradeAssistant;
+  }
+
+  bool get isNeedsTradeOfferCenterHandle {
+    return getTips().action == OrderStatusActionType.sendTradeOffer ||
+        getTips().action == OrderStatusActionType.confirmTradeOffer;
+  }
 
   /// 是否处于计时状态，超时后导致订单失败
   bool get isTimeLimited => expireSeconds > 0;

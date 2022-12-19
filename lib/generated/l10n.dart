@@ -8609,6 +8609,506 @@ class S {
       args: [],
     );
   }
+
+  /// `自动收货说明en`
+  String get autoReceiveGoodsDescription {
+    return Intl.message(
+      '自动收货说明en',
+      name: 'autoReceiveGoodsDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `开启自动收货后，卖家发起报价的订单系统自动收货en`
+  String get autoReceiveGoodsDialogTip {
+    return Intl.message(
+      '开启自动收货后，卖家发起报价的订单系统自动收货en',
+      name: 'autoReceiveGoodsDialogTip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `自动收货en`
+  String get autoReceiveGoods {
+    return Intl.message(
+      '自动收货en',
+      name: 'autoReceiveGoods',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `我再想想en`
+  String get iwantMoreThink {
+    return Intl.message(
+      '我再想想en',
+      name: 'iwantMoreThink',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `立即设置en`
+  String get settingNow {
+    return Intl.message(
+      '立即设置en',
+      name: 'settingNow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `开启后由卖家发起报价的订单无需手动接收报价，系统自动收货，steam登录失效后将自动关闭。en`
+  String get autoReceiveGoodsTips {
+    return Intl.message(
+      '开启后由卖家发起报价的订单无需手动接收报价，系统自动收货，steam登录失效后将自动关闭。en',
+      name: 'autoReceiveGoodsTips',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `为了更及时的通知您交易消息 请前往系统设置中允许通知`
+  String get guideOpenNoticeByReject {
+    return Intl.message(
+      '为了更及时的通知您交易消息 请前往系统设置中允许通知',
+      name: 'guideOpenNoticeByReject',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `交易消息推送`
+  String get tradeNoticePush {
+    return Intl.message(
+      '交易消息推送',
+      name: 'tradeNoticePush',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `访问的页面不存在`
+  String get visitedPageDoesNotExist {
+    return Intl.message(
+      '访问的页面不存在',
+      name: 'visitedPageDoesNotExist',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `收货订单en`
+  String get receiveGoodsOrder {
+    return Intl.message(
+      '收货订单en',
+      name: 'receiveGoodsOrder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `发货订单en`
+  String get sellGoodsOrder {
+    return Intl.message(
+      '发货订单en',
+      name: 'sellGoodsOrder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `以下报价已完成或失效en`
+  String get orderExpiredOrFinished {
+    return Intl.message(
+      '以下报价已完成或失效en',
+      name: 'orderExpiredOrFinished',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `1.请在令牌确认时核对steam注册日期en`
+  String get tradeOfferCenterTip1 {
+    return Intl.message(
+      '1.请在令牌确认时核对steam注册日期en',
+      name: 'tradeOfferCenterTip1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `2.报价检测会有延时，处理完请耐心等待en`
+  String get tradeOfferCenterTip2 {
+    return Intl.message(
+      '2.报价检测会有延时，处理完请耐心等待en',
+      name: 'tradeOfferCenterTip2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `一键处理报价en`
+  String get autoProcessAllTradeOffer {
+    return Intl.message(
+      '一键处理报价en',
+      name: 'autoProcessAllTradeOffer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `报价已处理，请等待状态更新en`
+  String get tradeOfferHandledPleaseWaitUpdate {
+    return Intl.message(
+      '报价已处理，请等待状态更新en',
+      name: 'tradeOfferHandledPleaseWaitUpdate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请前往Steam APP确认此报价并仔细核对买家Steam注册时间en`
+  String get pleaseGoSteamConfirmBuyersJoinTime {
+    return Intl.message(
+      '请前往Steam APP确认此报价并仔细核对买家Steam注册时间en',
+      name: 'pleaseGoSteamConfirmBuyersJoinTime',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `报价处理en`
+  String get tradeOfferHandle {
+    return Intl.message(
+      '报价处理en',
+      name: 'tradeOfferHandle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `正在处理报价 en`
+  String get tradeOffersProcessing {
+    return Intl.message(
+      '正在处理报价 en',
+      name: 'tradeOffersProcessing',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `终止报价en`
+  String get abortAllTradeOfferProcessing {
+    return Intl.message(
+      '终止报价en',
+      name: 'abortAllTradeOfferProcessing',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `终止报价中，请等待...en`
+  String get abortTradeOfferPleaseWait {
+    return Intl.message(
+      '终止报价中，请等待...en',
+      name: 'abortTradeOfferPleaseWait',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `兑换记录`
+  String get recordExchange {
+    return Intl.message(
+      '兑换记录',
+      name: 'recordExchange',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `兑换码`
+  String get redeemCode {
+    return Intl.message(
+      '兑换码',
+      name: 'redeemCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `确认兑换`
+  String get exchangeSubmit {
+    return Intl.message(
+      '确认兑换',
+      name: 'exchangeSubmit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请输入兑换码`
+  String get pleaseExchangeCode {
+    return Intl.message(
+      '请输入兑换码',
+      name: 'pleaseExchangeCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `取出饰品`
+  String get takeOutaccessories {
+    return Intl.message(
+      '取出饰品',
+      name: 'takeOutaccessories',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `取出中`
+  String get takeOut {
+    return Intl.message(
+      '取出中',
+      name: 'takeOut',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `已过期`
+  String get haveExpired {
+    return Intl.message(
+      '已过期',
+      name: 'haveExpired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `兑换成功`
+  String get successfulExchange {
+    return Intl.message(
+      '兑换成功',
+      name: 'successfulExchange',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `取出到Steam`
+  String get takeOutSteam {
+    return Intl.message(
+      '取出到Steam',
+      name: 'takeOutSteam',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `正在给您的steam账号发送交易报价，发送后请及时回应报价`
+  String get takeOutTitle {
+    return Intl.message(
+      '正在给您的steam账号发送交易报价，发送后请及时回应报价',
+      name: 'takeOutTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `我知道了`
+  String get IKnow {
+    return Intl.message(
+      '我知道了',
+      name: 'IKnow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `已关闭自动收货en`
+  String get autoReceiveDisabled {
+    return Intl.message(
+      '已关闭自动收货en',
+      name: 'autoReceiveDisabled',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `已开启自动收货en`
+  String get autoReceiveEnabled {
+    return Intl.message(
+      '已开启自动收货en',
+      name: 'autoReceiveEnabled',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请扫描二维码，下载CS2GO APP，在商城右上方「报价中心」点击「设置」，打开自动收货功能，更新steam cookie信息。en`
+  String get autoReceiveGoAppTips {
+    return Intl.message(
+      '请扫描二维码，下载CS2GO APP，在商城右上方「报价中心」点击「设置」，打开自动收货功能，更新steam cookie信息。en',
+      name: 'autoReceiveGoAppTips',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `输入兑换码`
+  String get exchangeCode {
+    return Intl.message(
+      '输入兑换码',
+      name: 'exchangeCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `您当前有（{count}）笔待发货报价等待处理，请尽快处理。en`
+  String youHaveSellTradeOfferNeedsHandle(Object count) {
+    return Intl.message(
+      '您当前有（$count）笔待发货报价等待处理，请尽快处理。en',
+      name: 'youHaveSellTradeOfferNeedsHandle',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `您当前有（{count}）笔待收货报价等待处理，请尽快处理。en`
+  String youHaveBuyTradeOfferNeedsHandle(Object count) {
+    return Intl.message(
+      '您当前有（$count）笔待收货报价等待处理，请尽快处理。en',
+      name: 'youHaveBuyTradeOfferNeedsHandle',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `自动弹出en`
+  String get autoOpen {
+    return Intl.message(
+      '自动弹出en',
+      name: 'autoOpen',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `当前有待发货或待收货报价时，自动弹出报价中心en`
+  String get tradeOfferCenterAutoOpenTip {
+    return Intl.message(
+      '当前有待发货或待收货报价时，自动弹出报价中心en',
+      name: 'tradeOfferCenterAutoOpenTip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `立即处理en`
+  String get handleNow {
+    return Intl.message(
+      '立即处理en',
+      name: 'handleNow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `收货无需确认注册日期en`
+  String get receiveGoodsNoConfirmSteamJoinTime {
+    return Intl.message(
+      '收货无需确认注册日期en',
+      name: 'receiveGoodsNoConfirmSteamJoinTime',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `取出失败`
+  String get failureExchange {
+    return Intl.message(
+      '取出失败',
+      name: 'failureExchange',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `已取出`
+  String get takenOut {
+    return Intl.message(
+      '已取出',
+      name: 'takenOut',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `加入Steam en`
+  String get joinedSteam {
+    return Intl.message(
+      '加入Steam en',
+      name: 'joinedSteam',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `不限英雄`
+  String get noLimitHero {
+    return Intl.message(
+      '不限英雄',
+      name: 'noLimitHero',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请逐个核对买家日期，谨防诈骗en`
+  String get confirmSteamJoinTimeTip {
+    return Intl.message(
+      '请逐个核对买家日期，谨防诈骗en',
+      name: 'confirmSteamJoinTimeTip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `全部游戏`
+  String get allGame {
+    return Intl.message(
+      '全部游戏',
+      name: 'allGame',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `热门`
+  String get hotProduct {
+    return Intl.message(
+      '热门',
+      name: 'hotProduct',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `折扣`
+  String get discountLoans {
+    return Intl.message(
+      '折扣',
+      name: 'discountLoans',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -765,6 +765,13 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "2.2.0"
+  grouped_list:
+    dependency: "direct main"
+    description:
+      name: grouped_list
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "5.1.2"
   hex:
     dependency: "direct main"
     description:
@@ -973,7 +980,7 @@ packages:
     description:
       path: "."
       ref: master
-      resolved-ref: "54e5904d8adc51734dca7678b0de4ff69fbb97b9"
+      resolved-ref: aceeaa730d982e75c1133928952cc86e28c21d66
       url: "git@git.code.tencent.com:durian/openapi.git"
     source: git
     version: "1.0.0"
@@ -1217,6 +1224,13 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "2.2.1"
+  result_type:
+    dependency: "direct main"
+    description:
+      name: result_type
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "0.2.0"
   riverpod:
     dependency: "direct main"
     description:

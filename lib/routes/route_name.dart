@@ -30,6 +30,9 @@ class RouteName {
   /// 更新steam cookie
   static const String revealSteamURL = "/steam/reveal_url";
 
+  /// 自动处理steam报价
+  static const String handleSteamTradeOffer = "/steam/handle_trade_offer";
+
   /// 注册后引导页1
   static const String guideOne = '/guide/transaction/first';
 
@@ -53,6 +56,9 @@ class RouteName {
 
   /// 我的商家中心页面
   static const String merchantPage = '/my/merchant';
+
+  /// 兑换码页面
+  static const String exchangeCodePage = '/my/exchange';
 
   /// 等待付款
   static const String myBuyPay = '/my/buy/pay';

@@ -73,7 +73,7 @@ class ShoppingMallHeader extends SliverPersistentHeaderDelegate {
 
   // 搜索框右侧最大偏移量
   double get searchMaxOffsetR {
-    return searchBarHeight;
+    return 80;
   }
 
   @override
@@ -239,7 +239,7 @@ class ShoppingMallHeader extends SliverPersistentHeaderDelegate {
         ),
       ),
       actions: <Widget>[
-        // buildAppBarActionBtnOffer(context),
+        buildAppBarActionBtnOffer(context),
         buildAppBarActionBtnMessage(context),
       ],
       bottom: bottom,

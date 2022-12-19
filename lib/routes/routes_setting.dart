@@ -3,6 +3,7 @@ import 'package:cs2go_app/pages/customer_service/customer_service_center.dart';
 import 'package:cs2go_app/pages/myself/setting_push.dart';
 import 'package:cs2go_app/pages/settings/about.dart';
 import 'package:cs2go_app/pages/settings/account_setting.dart';
+import 'package:cs2go_app/pages/settings/auto_receive_setting.dart';
 import 'package:cs2go_app/pages/settings/bind_phone_input_code.dart';
 import 'package:cs2go_app/pages/settings/bind_phone_input_number.dart';
 import 'package:cs2go_app/pages/settings/change_nickname.dart';
@@ -33,6 +34,8 @@ abstract class SettingRouteNames {
 
   /// 客服中心
   static const String customerServiceCenter = '/customer_service';
+
+  static const String autoReceiveSetting = '/setting/auto_receive';
 }
 
 /*
@@ -87,4 +90,8 @@ const settingsRoutes = <AutoRoute>[
   AutoRoute(
       path: SettingRouteNames.customerServiceCenter,
       page: CustomerServiceCenter),
+  AutoRoute(
+    path: SettingRouteNames.autoReceiveSetting,
+    page: AutoReceiveSetting,
+  ),
 ];

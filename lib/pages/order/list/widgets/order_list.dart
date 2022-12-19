@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/pages/order/list/widgets/order_list_item.dart';
+import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
@@ -97,6 +98,12 @@ class _OrderListState extends State<OrderList>
                   final Order item = model.list[index];
                   return GestureDetector(
                     onTap: () {
+                      /// 可以在报价中心呈现的，去报价中心
+                      if (item.isPresentInTradeOfferCenter) {
+                        NavigatorUtils.push(context,
+                            const TransactionQuotationAssistantPageRoute());
+                        return;
+                      }
                       NavigatorUtils.push(
                           context,
                           OrderDetailPageRoute(

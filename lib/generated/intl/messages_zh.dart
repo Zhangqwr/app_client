@@ -81,14 +81,23 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m29(count, day) => "2.单日最多提现  ${count} 次，提现后  ${day} 日内到账；";
 
-  static String m30(time) => "买家购买后，需要您在${time}回应报价";
+  static String m30(count) => "您当前有（${count}）笔待收货报价等待处理，请尽快处理。";
 
-  static String m31(Account) =>
+  static String m31(count) => "您当前有（${count}）笔待发货报价等待处理，请尽快处理。";
+
+  static String m32(time) => "买家购买后，需要您在${time}回应报价";
+
+  static String m33(Account) =>
       "检测到您绑定的Steam账号【${Account}】暂不能交易。无法使用购买，上架，求购，供应功能";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+        "IKnow": MessageLookupByLibrary.simpleMessage("我知道了"),
         "Resend": MessageLookupByLibrary.simpleMessage("重发"),
+        "abortAllTradeOfferProcessing":
+            MessageLookupByLibrary.simpleMessage("终止报价"),
+        "abortTradeOfferPleaseWait":
+            MessageLookupByLibrary.simpleMessage("终止报价中，请等待..."),
         "aboutUs": MessageLookupByLibrary.simpleMessage("关于我们"),
         "abrasion": MessageLookupByLibrary.simpleMessage("磨损"),
         "accessoryWanting": MessageLookupByLibrary.simpleMessage("饰品正在求购"),
@@ -112,6 +121,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "agreementTips": MessageLookupByLibrary.simpleMessage("登录或注册即表示您同意"),
         "aliPay": MessageLookupByLibrary.simpleMessage("支付宝支付"),
         "all": MessageLookupByLibrary.simpleMessage("全部"),
+        "allGame": MessageLookupByLibrary.simpleMessage("全部游戏"),
         "allHadRead": MessageLookupByLibrary.simpleMessage("全部已读"),
         "allSelect": MessageLookupByLibrary.simpleMessage("全选"),
         "and": MessageLookupByLibrary.simpleMessage("和"),
@@ -120,6 +130,20 @@ class MessageLookup extends MessageLookupByLibrary {
         "appName": MessageLookupByLibrary.simpleMessage("应用名称"),
         "appearance": MessageLookupByLibrary.simpleMessage("外观"),
         "applePay": MessageLookupByLibrary.simpleMessage("苹果支付"),
+        "autoOpen": MessageLookupByLibrary.simpleMessage("自动弹出"),
+        "autoProcessAllTradeOffer":
+            MessageLookupByLibrary.simpleMessage("一键处理报价"),
+        "autoReceiveDisabled": MessageLookupByLibrary.simpleMessage("已关闭自动收货"),
+        "autoReceiveEnabled": MessageLookupByLibrary.simpleMessage("已开启自动收货"),
+        "autoReceiveGoAppTips": MessageLookupByLibrary.simpleMessage(
+            "请扫描二维码，下载CS2GO APP，在商城右上方「报价中心」点击「设置」，打开自动收货功能，更新steam cookie信息。"),
+        "autoReceiveGoods": MessageLookupByLibrary.simpleMessage("自动收货"),
+        "autoReceiveGoodsDescription":
+            MessageLookupByLibrary.simpleMessage("自动收货说明"),
+        "autoReceiveGoodsDialogTip":
+            MessageLookupByLibrary.simpleMessage("开启自动收货后，卖家发起报价的订单系统自动收货"),
+        "autoReceiveGoodsTips": MessageLookupByLibrary.simpleMessage(
+            "开启后由卖家发起报价的订单无需手动接收报价，系统自动收货，steam登录失效后将自动关闭。"),
         "avatar": MessageLookupByLibrary.simpleMessage("头像"),
         "award": MessageLookupByLibrary.simpleMessage("奖励"),
         "backToPreviousStep": MessageLookupByLibrary.simpleMessage("返回上一步"),
@@ -275,6 +299,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirmPhoneNumber": MessageLookupByLibrary.simpleMessage("确认手机号"),
         "confirmProvide": MessageLookupByLibrary.simpleMessage("确认供应"),
         "confirmSell": MessageLookupByLibrary.simpleMessage("确认上架"),
+        "confirmSteamJoinTimeTip":
+            MessageLookupByLibrary.simpleMessage("请逐个核对买家日期，谨防诈骗"),
         "confirmTermination": MessageLookupByLibrary.simpleMessage("确认终止"),
         "confirmToWithdraw": MessageLookupByLibrary.simpleMessage("确认提现"),
         "confirmToken": MessageLookupByLibrary.simpleMessage("立即确认令牌"),
@@ -319,6 +345,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "deSellingFail": MessageLookupByLibrary.simpleMessage("下架失败"),
         "decreaseRange": MessageLookupByLibrary.simpleMessage("降幅"),
         "degreeWear": MessageLookupByLibrary.simpleMessage("磨损度"),
+        "discountLoans": MessageLookupByLibrary.simpleMessage("折扣"),
         "discountRank": MessageLookupByLibrary.simpleMessage("折扣榜单"),
         "doYouPaied": MessageLookupByLibrary.simpleMessage("您是否支付完成"),
         "downTheShelves": MessageLookupByLibrary.simpleMessage("下架"),
@@ -335,6 +362,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "estimatedUnfreezingBalance":
             MessageLookupByLibrary.simpleMessage("预计解冻余额："),
         "estimatedWithdraw": MessageLookupByLibrary.simpleMessage("预计到账"),
+        "exchangeCode": MessageLookupByLibrary.simpleMessage("输入兑换码"),
+        "exchangeSubmit": MessageLookupByLibrary.simpleMessage("确认兑换"),
         "expired": MessageLookupByLibrary.simpleMessage("已超时"),
         "expiresTime": MessageLookupByLibrary.simpleMessage("过期时间"),
         "fail": MessageLookupByLibrary.simpleMessage("失败"),
@@ -342,6 +371,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("操作失败，是否再次尝试"),
         "failedToGetPleaseTryAgain":
             MessageLookupByLibrary.simpleMessage("获取失败，请重试"),
+        "failureExchange": MessageLookupByLibrary.simpleMessage("取出失败"),
         "fasterSellPrice": MessageLookupByLibrary.simpleMessage("较快出售价格"),
         "fastestSellPrice": MessageLookupByLibrary.simpleMessage("极速出售价格"),
         "fillInfo": MessageLookupByLibrary.simpleMessage("立即完善"),
@@ -403,6 +433,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "goodsUnavailable": MessageLookupByLibrary.simpleMessage("该物品不可交易"),
         "guideAnalyzing3DTips":
             MessageLookupByLibrary.simpleMessage("点击这里开始解析3D"),
+        "guideOpenNoticeByReject":
+            MessageLookupByLibrary.simpleMessage("为了更及时的通知您交易消息 请前往系统设置中允许通知"),
         "guideViewDetailsAnalyzing2DTips":
             MessageLookupByLibrary.simpleMessage("点击图片查看2D解析"),
         "guideViewDetailsAnalyzing3DTips":
@@ -411,6 +443,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "hadInvalid": MessageLookupByLibrary.simpleMessage("已失效"),
         "hadWantingNoNewWanting": MessageLookupByLibrary.simpleMessage(
             "当前饰品求购有订单在进行中，无法终止。请在订单完成后再终止求购。"),
+        "handleNow": MessageLookupByLibrary.simpleMessage("立即处理"),
+        "haveExpired": MessageLookupByLibrary.simpleMessage("已过期"),
         "havingDownload": MessageLookupByLibrary.simpleMessage("我已下载"),
         "help": MessageLookupByLibrary.simpleMessage("帮助"),
         "hintTextInputClassName":
@@ -423,6 +457,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "hintTextInputTemplateNumber":
             MessageLookupByLibrary.simpleMessage("请输入模板编号0-1000"),
         "hintsSearchAccessory": MessageLookupByLibrary.simpleMessage("请输入饰品名称"),
+        "hotProduct": MessageLookupByLibrary.simpleMessage("热门"),
         "hotRecommend": MessageLookupByLibrary.simpleMessage("热门推荐"),
         "hotRecommendTitle": MessageLookupByLibrary.simpleMessage("发现好饰品"),
         "hotSales": MessageLookupByLibrary.simpleMessage("热销"),
@@ -452,6 +487,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("库存未公开，请手动设置"),
         "inventoryOpen": MessageLookupByLibrary.simpleMessage("库存已公开"),
         "inviteCode": MessageLookupByLibrary.simpleMessage("邀请码"),
+        "iwantMoreThink": MessageLookupByLibrary.simpleMessage("我再想想"),
+        "joinedSteam": MessageLookupByLibrary.simpleMessage("加入Steam"),
         "lackBuyerAndSellerTime":
             MessageLookupByLibrary.simpleMessage("缺少买卖方时间"),
         "languageChangeDesc": m12,
@@ -561,6 +598,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "noData": MessageLookupByLibrary.simpleMessage("没有数据"),
         "noFeeInPromotionPeriod":
             MessageLookupByLibrary.simpleMessage("（活动期间，暂免手续费）"),
+        "noLimitHero": MessageLookupByLibrary.simpleMessage("不限英雄"),
         "noMoreText": MessageLookupByLibrary.simpleMessage("没有更多数据了"),
         "noNext": MessageLookupByLibrary.simpleMessage("不再提示"),
         "noneTransaction": MessageLookupByLibrary.simpleMessage("不可交易"),
@@ -594,6 +632,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("操作失败，账号余额不足，请前往充值。"),
         "orderBuyLog": MessageLookupByLibrary.simpleMessage("购买记录"),
         "orderDetail": MessageLookupByLibrary.simpleMessage("订单详情"),
+        "orderExpiredOrFinished":
+            MessageLookupByLibrary.simpleMessage("以下报价已完成或失效"),
         "orderInformation": MessageLookupByLibrary.simpleMessage("订单信息"),
         "orderListNumber": MessageLookupByLibrary.simpleMessage("订单号"),
         "orderNotExist": MessageLookupByLibrary.simpleMessage("订单不存在"),
@@ -645,6 +685,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("请前往Steam令牌确认"),
         "pleaseDownloadAppToRevealOrders": MessageLookupByLibrary.simpleMessage(
             "您需要在有限的时间内接收饰品，请下载APP，即时查看订单状态"),
+        "pleaseExchangeCode": MessageLookupByLibrary.simpleMessage("请输入兑换码"),
         "pleaseFillNextInfoBeforeSell":
             MessageLookupByLibrary.simpleMessage("上架饰品请先完善以下信息"),
         "pleaseFillSteamBeforeOperation":
@@ -654,6 +695,9 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("请前往购买记录查看订单失败原因，支付金额原路退回。"),
         "pleaseFinishSetBeforeTransaction":
             MessageLookupByLibrary.simpleMessage("请在交易前完成以下设置"),
+        "pleaseGoSteamConfirmBuyersJoinTime":
+            MessageLookupByLibrary.simpleMessage(
+                "请前往Steam APP确认此报价并仔细核对买家Steam注册时间"),
         "pleaseGotoWalletCheck":
             MessageLookupByLibrary.simpleMessage("请前往「我的钱包」查看"),
         "pleaseInputApiKey": MessageLookupByLibrary.simpleMessage("请输入API key"),
@@ -710,6 +754,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "quotationAssistantRemindMsg":
             MessageLookupByLibrary.simpleMessage("发货和收货请核对对方Steam信息一致！！！"),
         "realIncome": MessageLookupByLibrary.simpleMessage("实际收入"),
+        "receiveGoodsNoConfirmSteamJoinTime":
+            MessageLookupByLibrary.simpleMessage("收货无需确认注册日期"),
+        "receiveGoodsOrder": MessageLookupByLibrary.simpleMessage("收货订单"),
         "recentOrderNumbers": m15,
         "recentOrders": MessageLookupByLibrary.simpleMessage("最近交易"),
         "recently": MessageLookupByLibrary.simpleMessage("最近"),
@@ -730,6 +777,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "recommendSectionTitle":
             MessageLookupByLibrary.simpleMessage("最专业的CSGO饰品套装搭配"),
         "reconfirm": MessageLookupByLibrary.simpleMessage("重新确认"),
+        "recordExchange": MessageLookupByLibrary.simpleMessage("兑换记录"),
+        "redeemCode": MessageLookupByLibrary.simpleMessage("兑换码"),
         "referencePrice": MessageLookupByLibrary.simpleMessage("参考价："),
         "referencePrices": MessageLookupByLibrary.simpleMessage("参考价格"),
         "refresh": MessageLookupByLibrary.simpleMessage("刷新"),
@@ -766,6 +815,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "sellCountLimited": MessageLookupByLibrary.simpleMessage("已超过在售数量限制"),
         "sellEarningsTips": m17,
         "sellError": MessageLookupByLibrary.simpleMessage("出售失败"),
+        "sellGoodsOrder": MessageLookupByLibrary.simpleMessage("发货订单"),
         "sellOrder": MessageLookupByLibrary.simpleMessage("出售订单"),
         "sellSuc": MessageLookupByLibrary.simpleMessage("出售成功"),
         "seller": MessageLookupByLibrary.simpleMessage("卖家"),
@@ -805,6 +855,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "settingAbout": MessageLookupByLibrary.simpleMessage("关于"),
         "settingAccount": MessageLookupByLibrary.simpleMessage("账号设置"),
         "settingLanguage": MessageLookupByLibrary.simpleMessage("语言"),
+        "settingNow": MessageLookupByLibrary.simpleMessage("立即设置"),
         "settingPublic": MessageLookupByLibrary.simpleMessage("设置公开"),
         "settingPush": MessageLookupByLibrary.simpleMessage("消息推送"),
         "sevenSendSucRate": MessageLookupByLibrary.simpleMessage("7天发货成功率"),
@@ -889,6 +940,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "submittedAndWillTransferredAfterDays": m18,
         "success": MessageLookupByLibrary.simpleMessage("成功"),
         "successDownTheShelvesResultNumberNotice": m19,
+        "successfulExchange": MessageLookupByLibrary.simpleMessage("兑换成功"),
         "supplyAndSendOffer": MessageLookupByLibrary.simpleMessage("供应，发起报价"),
         "supplyError": MessageLookupByLibrary.simpleMessage("供应失败"),
         "supplyOrder": MessageLookupByLibrary.simpleMessage("供应订单"),
@@ -900,6 +952,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "tabBarItemMarket": MessageLookupByLibrary.simpleMessage("商城"),
         "tabBarItemMine": MessageLookupByLibrary.simpleMessage("我的"),
         "tabBarItemStock": MessageLookupByLibrary.simpleMessage("库存"),
+        "takeOut": MessageLookupByLibrary.simpleMessage("取出中"),
+        "takeOutSteam": MessageLookupByLibrary.simpleMessage("取出到Steam"),
+        "takeOutTitle": MessageLookupByLibrary.simpleMessage(
+            "正在给您的steam账号发送交易报价，发送后请及时回应报价"),
+        "takeOutaccessories": MessageLookupByLibrary.simpleMessage("取出饰品"),
+        "takenOut": MessageLookupByLibrary.simpleMessage("已取出"),
         "terminalWantFail": MessageLookupByLibrary.simpleMessage("终止求购失败"),
         "terminationWant": MessageLookupByLibrary.simpleMessage("终止求购"),
         "testTwoParameters": m20,
@@ -939,9 +997,20 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("获取交易链接 / API KEy失败"),
         "tradeLinkApiKeySuccess":
             MessageLookupByLibrary.simpleMessage("获取交易链接 / API KEy 成功"),
+        "tradeNoticePush": MessageLookupByLibrary.simpleMessage("交易消息推送"),
+        "tradeOfferCenterAutoOpenTip":
+            MessageLookupByLibrary.simpleMessage("当前有待发货或待收货报价时，自动弹出报价中心"),
+        "tradeOfferCenterTip1":
+            MessageLookupByLibrary.simpleMessage("1.请在令牌确认时核对steam注册日期"),
+        "tradeOfferCenterTip2":
+            MessageLookupByLibrary.simpleMessage("2.报价检测会有延时，处理完请耐心等待"),
+        "tradeOfferHandle": MessageLookupByLibrary.simpleMessage("报价处理"),
+        "tradeOfferHandledPleaseWaitUpdate":
+            MessageLookupByLibrary.simpleMessage("报价已处理，请等待状态更新"),
         "tradeOfferWaitSend": MessageLookupByLibrary.simpleMessage("报价待发送"),
         "tradeOfferWaitSendDescribe":
             MessageLookupByLibrary.simpleMessage("当前有购买报价待发送，是否发起报价？"),
+        "tradeOffersProcessing": MessageLookupByLibrary.simpleMessage("正在处理报价"),
         "tradeSuc": MessageLookupByLibrary.simpleMessage("交易成功"),
         "tradeUrlSteam": MessageLookupByLibrary.simpleMessage("Steam 交易链接"),
         "transactionBasicProcess":
@@ -974,6 +1043,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "userAgreement": MessageLookupByLibrary.simpleMessage("服务条款"),
         "versionUpdate": MessageLookupByLibrary.simpleMessage("版本更新"),
         "viewing": MessageLookupByLibrary.simpleMessage("3D检视"),
+        "visitedPageDoesNotExist":
+            MessageLookupByLibrary.simpleMessage("访问的页面不存在"),
         "waitAMoment": MessageLookupByLibrary.simpleMessage("检视图请求已发起，请耐心等待"),
         "waitBuyerOffer": MessageLookupByLibrary.simpleMessage("等待买家报价"),
         "waitBuyerPay": MessageLookupByLibrary.simpleMessage("等待买家支付"),
@@ -1171,10 +1242,12 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Steam账号不符，请重新登录"),
         "yesterday": MessageLookupByLibrary.simpleMessage("昨日"),
         "youCancelOrder": MessageLookupByLibrary.simpleMessage("您已取消订单"),
-        "youShouldResponseInTimeAfterBuy": m30,
+        "youHaveBuyTradeOfferNeedsHandle": m30,
+        "youHaveSellTradeOfferNeedsHandle": m31,
+        "youShouldResponseInTimeAfterBuy": m32,
         "yourAccountBuyForbidden":
             MessageLookupByLibrary.simpleMessage("检测到您的账号已违规，已禁封购买功能，请稍后再试"),
-        "yourAccountForbidden": m31,
+        "yourAccountForbidden": m33,
         "yourSteamHasNoGuard":
             MessageLookupByLibrary.simpleMessage("您的Steam账号没有令牌"),
         "yourSteamInventoryInvisiblePleaseOpenIt":

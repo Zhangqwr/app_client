@@ -64,6 +64,7 @@ class _RootTabsPageState extends State<RootTabsPage>
         context.read<UserModel>().refreshUserInfo();
         context.read<UserModel>().updateUserRelationData();
         context.read<UserModel>().updateUnreadMessage();
+        context.read<UserModel>().updateUnhandleTradeOffer();
       },
     ),
   ];
@@ -134,6 +135,7 @@ class _RootTabsPageState extends State<RootTabsPage>
     // TODO: 需要获取用户登录状态、如果登录了更新用户信息、更新关注单品列表、收藏分类列表等、有没有需要提醒的事项
     context.read<UserModel>().updateUserRelationData();
     context.read<UserModel>().updateUnreadMessage();
+    context.read<UserModel>().updateUnhandleTradeOffer();
   }
 
   @override

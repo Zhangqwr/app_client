@@ -7,6 +7,7 @@ import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/follow_class_ids_model.dart';
 import 'package:cs2go_app/models/follow_market_ids_model.dart';
+import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
@@ -341,6 +342,23 @@ class UserModel extends ChangeNotifier {
           await BaseNetWork.instance.openapi.getMeApi().unreadMessageCount();
       _unreadMessageCount = response.data?.data ?? 0;
       notifyListeners();
+    } catch (_) {}
+  }
+
+  int get unhandleTradeOffer => _unhandleTradeOffer;
+  int _unhandleTradeOffer = 0;
+  updateUnhandleTradeOffer() async {
+    if (_user == null) {
+      return;
+    }
+    try {
+      final resp = await BaseNetWork.instance.openapi
+          .getTradeOfferApi()
+          .tradeOfferPending();
+      _unhandleTradeOffer =
+          (resp.data?.data?.where((p0) => p0.isNeedsTradeOfferCenterHandle) ??
+                  [])
+              .length;
     } catch (_) {}
   }
 

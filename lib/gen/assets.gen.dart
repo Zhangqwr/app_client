@@ -17,6 +17,11 @@ class $AssetImagesGen {
       const AssetGenImage('asset/images/accessory-bg.png');
 
   $AssetImagesBuyGen get buy => const $AssetImagesBuyGen();
+
+  /// File path: asset/images/confirm-all-trade-offer-join-time.png
+  AssetGenImage get confirmAllTradeOfferJoinTime =>
+      const AssetGenImage('asset/images/confirm-all-trade-offer-join-time.png');
+
   $AssetImagesFitLanguageGen get fitLanguage =>
       const $AssetImagesFitLanguageGen();
 
@@ -246,6 +251,10 @@ class $AssetImagesMyGen {
   AssetGenImage get iconMenuBuyOrder =>
       const AssetGenImage('asset/images/my/icon_menu_buyOrder.png');
 
+  /// File path: asset/images/my/icon_menu_exchange.png
+  AssetGenImage get iconMenuExchange =>
+      const AssetGenImage('asset/images/my/icon_menu_exchange.png');
+
   /// File path: asset/images/my/icon_menu_help.png
   AssetGenImage get iconMenuHelp =>
       const AssetGenImage('asset/images/my/icon_menu_help.png');
@@ -298,9 +307,25 @@ class $AssetImagesMyGen {
   AssetGenImage get iconMenuWaitSend =>
       const AssetGenImage('asset/images/my/icon_menu_waitSend.png');
 
-  /// File path: asset/images/my/merchant-pic.png
-  AssetGenImage get merchantPic =>
-      const AssetGenImage('asset/images/my/merchant-pic.png');
+  /// File path: asset/images/my/pic_ex_change_bg.png
+  AssetGenImage get picExChangeBg =>
+      const AssetGenImage('asset/images/my/pic_ex_change_bg.png');
+
+  /// File path: asset/images/my/pic_ex_code_bg.png
+  AssetGenImage get picExCodeBg =>
+      const AssetGenImage('asset/images/my/pic_ex_code_bg.png');
+
+  /// File path: asset/images/my/pic_ex_succeed_bg.png
+  AssetGenImage get picExSucceedBg =>
+      const AssetGenImage('asset/images/my/pic_ex_succeed_bg.png');
+
+  /// File path: asset/images/my/pic_merchant.png
+  AssetGenImage get picMerchant =>
+      const AssetGenImage('asset/images/my/pic_merchant.png');
+
+  /// File path: asset/images/my/title_ex.png
+  AssetGenImage get titleEx =>
+      const AssetGenImage('asset/images/my/title_ex.png');
 }
 
 class $AssetImagesOrderGen {

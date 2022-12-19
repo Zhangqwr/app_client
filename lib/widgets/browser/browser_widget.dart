@@ -144,7 +144,6 @@ class _BrowserWidgetState extends State<BrowserWidget> {
   }
 
   _dispatchFinishedEvent(String url) async {
-    Log.d('BrowserWidget load finished. ($url})');
     if (!mounted ||
         widget.listener == null ||
         _ifEventFired("_dispatchFinishedEvent", url)) {

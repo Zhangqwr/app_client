@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/business_type.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/dialogs/auto_receive_goods_dialog.dart';
 import 'package:cs2go_app/dialogs/want_creation_confirm_dialog.dart';
 import 'package:cs2go_app/events/want_creation_event.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
@@ -15,6 +16,7 @@ import 'package:cs2go_app/routes/routes_wallet.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/payment_channel.dart';
 import 'package:cs2go_app/utils/payment_utils.dart';
+import 'package:cs2go_app/utils/perm_util.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
@@ -25,10 +27,10 @@ import 'package:cs2go_app/widgets/getPriceShow.dart';
 import 'package:cs2go_app/widgets/number_controller.dart';
 import 'package:cs2go_app/widgets/text_field/price_text_field.dart';
 import 'package:cs2go_app/widgets/toast.dart';
+import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:openapi/openapi.dart';
-import 'package:decimal/decimal.dart';
 
 /// 发起求购页面功能视图
 class WantCreationProps extends StatefulWidget {
@@ -100,9 +102,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
             PayChannel.paySolutionTrueMoney,
           ],
           onPay: (int payType, String payFunction, int paymentChannelId,
-              Decimal money,
-              Decimal fee,
-              String currency) async {
+              Decimal money, Decimal fee, String currency) async {
             EventTrackerBuy.payPanelConfirm(
                 PageNameEnum.wantPage, payFunction, totalPrice.toDoubleOr(0));
             try {
@@ -175,6 +175,12 @@ class _WantCreationPropsState extends State<WantCreationProps> {
               EventTrackerWant.wantLaunchSuccess();
               toastInfo(S.current.releaseWantSuc);
               eventBusUtil.emit(WantCreationEvent());
+              final autoReceive =
+                  await checkIfNeedsAutoReceiveGoodsTip(context);
+              if (autoReceive == false) {
+                // 没有打开通知权限，引导打开
+                await PermUtil.guideOpenNoticeByReject(context);
+              }
               Navigator.of(context).pop();
             } catch (e) {
               context.hideLoading();
