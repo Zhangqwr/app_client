@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/utils/device_utils.dart';
+import 'package:cs2go_app/utils/uuid.dart';
 import 'package:dio/dio.dart';
 
 class AppVersionInterceptor extends Interceptor {
@@ -15,6 +16,7 @@ class AppVersionInterceptor extends Interceptor {
         final verMap = {
           'ver': defaultGlobalStore.packageInfo!.version,
           'build': defaultGlobalStore.packageInfo!.buildNumber,
+          'device_id': UUID.forDevice(),
         };
         if (Device.isIOS) {
           verMap['plat'] = 'ios';
