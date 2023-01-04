@@ -8610,503 +8610,733 @@ class S {
     );
   }
 
-  /// `自动收货说明en`
+  /// `Automatic Receipt Description`
   String get autoReceiveGoodsDescription {
     return Intl.message(
-      '自动收货说明en',
+      'Automatic Receipt Description',
       name: 'autoReceiveGoodsDescription',
       desc: '',
       args: [],
     );
   }
 
-  /// `开启自动收货后，卖家发起报价的订单系统自动收货en`
+  /// `After automatic receipt is enabled, the order system that the seller sends an offer will automatically receive goods`
   String get autoReceiveGoodsDialogTip {
     return Intl.message(
-      '开启自动收货后，卖家发起报价的订单系统自动收货en',
+      'After automatic receipt is enabled, the order system that the seller sends an offer will automatically receive goods',
       name: 'autoReceiveGoodsDialogTip',
       desc: '',
       args: [],
     );
   }
 
-  /// `自动收货en`
+  /// `Automatic receipt`
   String get autoReceiveGoods {
     return Intl.message(
-      '自动收货en',
+      'Automatic receipt',
       name: 'autoReceiveGoods',
       desc: '',
       args: [],
     );
   }
 
-  /// `我再想想en`
+  /// `I'll think about it again`
   String get iwantMoreThink {
     return Intl.message(
-      '我再想想en',
+      'I\'ll think about it again',
       name: 'iwantMoreThink',
       desc: '',
       args: [],
     );
   }
 
-  /// `立即设置en`
+  /// `Set Now`
   String get settingNow {
     return Intl.message(
-      '立即设置en',
+      'Set Now',
       name: 'settingNow',
       desc: '',
       args: [],
     );
   }
 
-  /// `开启后由卖家发起报价的订单无需手动接收报价，系统自动收货，steam登录失效后将自动关闭。en`
+  /// `After the order is opened, the seller does not need to manually receive the offer. The system automatically receives the items. After the steam login fails, it will automatically close.`
   String get autoReceiveGoodsTips {
     return Intl.message(
-      '开启后由卖家发起报价的订单无需手动接收报价，系统自动收货，steam登录失效后将自动关闭。en',
+      'After the order is opened, the seller does not need to manually receive the offer. The system automatically receives the items. After the steam login fails, it will automatically close.',
       name: 'autoReceiveGoodsTips',
       desc: '',
       args: [],
     );
   }
 
-  /// `为了更及时的通知您交易消息 请前往系统设置中允许通知`
+  /// `In order to notify you of the transaction message in a more timely manner, please go to the system settings to allow notification`
   String get guideOpenNoticeByReject {
     return Intl.message(
-      '为了更及时的通知您交易消息 请前往系统设置中允许通知',
+      'In order to notify you of the transaction message in a more timely manner, please go to the system settings to allow notification',
       name: 'guideOpenNoticeByReject',
       desc: '',
       args: [],
     );
   }
 
-  /// `交易消息推送`
+  /// `Transaction message push`
   String get tradeNoticePush {
     return Intl.message(
-      '交易消息推送',
+      'Transaction message push',
       name: 'tradeNoticePush',
       desc: '',
       args: [],
     );
   }
 
-  /// `访问的页面不存在`
+  /// `The visited page does not exist`
   String get visitedPageDoesNotExist {
     return Intl.message(
-      '访问的页面不存在',
+      'The visited page does not exist',
       name: 'visitedPageDoesNotExist',
       desc: '',
       args: [],
     );
   }
 
-  /// `收货订单en`
+  /// `Receipt order`
   String get receiveGoodsOrder {
     return Intl.message(
-      '收货订单en',
+      'Receipt order',
       name: 'receiveGoodsOrder',
       desc: '',
       args: [],
     );
   }
 
-  /// `发货订单en`
+  /// `Shipping Order`
   String get sellGoodsOrder {
     return Intl.message(
-      '发货订单en',
+      'Shipping Order',
       name: 'sellGoodsOrder',
       desc: '',
       args: [],
     );
   }
 
-  /// `以下报价已完成或失效en`
+  /// `The following offer has been completed or invalid`
   String get orderExpiredOrFinished {
     return Intl.message(
-      '以下报价已完成或失效en',
+      'The following offer has been completed or invalid',
       name: 'orderExpiredOrFinished',
       desc: '',
       args: [],
     );
   }
 
-  /// `1.请在令牌确认时核对steam注册日期en`
+  /// `1. Please check the steam registration date when confirming the token.`
   String get tradeOfferCenterTip1 {
     return Intl.message(
-      '1.请在令牌确认时核对steam注册日期en',
+      '1. Please check the steam registration date when confirming the token.',
       name: 'tradeOfferCenterTip1',
       desc: '',
       args: [],
     );
   }
 
-  /// `2.报价检测会有延时，处理完请耐心等待en`
+  /// `2. There will be a delay in the offer test. Please wait patiently after the processing is completed`
   String get tradeOfferCenterTip2 {
     return Intl.message(
-      '2.报价检测会有延时，处理完请耐心等待en',
+      '2. There will be a delay in the offer test. Please wait patiently after the processing is completed',
       name: 'tradeOfferCenterTip2',
       desc: '',
       args: [],
     );
   }
 
-  /// `一键处理报价en`
+  /// `Auto processing of all offers`
   String get autoProcessAllTradeOffer {
     return Intl.message(
-      '一键处理报价en',
+      'Auto processing of all offers',
       name: 'autoProcessAllTradeOffer',
       desc: '',
       args: [],
     );
   }
 
-  /// `报价已处理，请等待状态更新en`
+  /// `Offer has been processed, please wait for status update`
   String get tradeOfferHandledPleaseWaitUpdate {
     return Intl.message(
-      '报价已处理，请等待状态更新en',
+      'Offer has been processed, please wait for status update',
       name: 'tradeOfferHandledPleaseWaitUpdate',
       desc: '',
       args: [],
     );
   }
 
-  /// `请前往Steam APP确认此报价并仔细核对买家Steam注册时间en`
+  /// `Please go to Steam APP to confirm this offer and carefully check the buyer's Steam registration time`
   String get pleaseGoSteamConfirmBuyersJoinTime {
     return Intl.message(
-      '请前往Steam APP确认此报价并仔细核对买家Steam注册时间en',
+      'Please go to Steam APP to confirm this offer and carefully check the buyer\'s Steam registration time',
       name: 'pleaseGoSteamConfirmBuyersJoinTime',
       desc: '',
       args: [],
     );
   }
 
-  /// `报价处理en`
+  /// `Offer processing`
   String get tradeOfferHandle {
     return Intl.message(
-      '报价处理en',
+      'Offer processing',
       name: 'tradeOfferHandle',
       desc: '',
       args: [],
     );
   }
 
-  /// `正在处理报价 en`
+  /// `Processing offer`
   String get tradeOffersProcessing {
     return Intl.message(
-      '正在处理报价 en',
+      'Processing offer',
       name: 'tradeOffersProcessing',
       desc: '',
       args: [],
     );
   }
 
-  /// `终止报价en`
+  /// `Terminate offer`
   String get abortAllTradeOfferProcessing {
     return Intl.message(
-      '终止报价en',
+      'Terminate offer',
       name: 'abortAllTradeOfferProcessing',
       desc: '',
       args: [],
     );
   }
 
-  /// `终止报价中，请等待...en`
+  /// `Terminating offer, please wait`
   String get abortTradeOfferPleaseWait {
     return Intl.message(
-      '终止报价中，请等待...en',
+      'Terminating offer, please wait',
       name: 'abortTradeOfferPleaseWait',
       desc: '',
       args: [],
     );
   }
 
-  /// `兑换记录`
+  /// `Redeem record`
   String get recordExchange {
     return Intl.message(
-      '兑换记录',
+      'Redeem record',
       name: 'recordExchange',
       desc: '',
       args: [],
     );
   }
 
-  /// `兑换码`
+  /// `Redeem Code`
   String get redeemCode {
     return Intl.message(
-      '兑换码',
+      'Redeem Code',
       name: 'redeemCode',
       desc: '',
       args: [],
     );
   }
 
-  /// `确认兑换`
+  /// `Confirm redeem`
   String get exchangeSubmit {
     return Intl.message(
-      '确认兑换',
+      'Confirm redeem',
       name: 'exchangeSubmit',
       desc: '',
       args: [],
     );
   }
 
-  /// `请输入兑换码`
+  /// `Please enter the redeem code`
   String get pleaseExchangeCode {
     return Intl.message(
-      '请输入兑换码',
+      'Please enter the redeem code',
       name: 'pleaseExchangeCode',
       desc: '',
       args: [],
     );
   }
 
-  /// `取出饰品`
+  /// `Take out the items`
   String get takeOutaccessories {
     return Intl.message(
-      '取出饰品',
+      'Take out the items',
       name: 'takeOutaccessories',
       desc: '',
       args: [],
     );
   }
 
-  /// `取出中`
+  /// `Removing`
   String get takeOut {
     return Intl.message(
-      '取出中',
+      'Removing',
       name: 'takeOut',
       desc: '',
       args: [],
     );
   }
 
-  /// `已过期`
+  /// `Expired`
   String get haveExpired {
     return Intl.message(
-      '已过期',
+      'Expired',
       name: 'haveExpired',
       desc: '',
       args: [],
     );
   }
 
-  /// `兑换成功`
+  /// `Redemption succeeded`
   String get successfulExchange {
     return Intl.message(
-      '兑换成功',
+      'Redemption succeeded',
       name: 'successfulExchange',
       desc: '',
       args: [],
     );
   }
 
-  /// `取出到Steam`
+  /// `Take it out to Steam`
   String get takeOutSteam {
     return Intl.message(
-      '取出到Steam',
+      'Take it out to Steam',
       name: 'takeOutSteam',
       desc: '',
       args: [],
     );
   }
 
-  /// `正在给您的steam账号发送交易报价，发送后请及时回应报价`
+  /// `The offer is being sent to your steam account. Please respond in time after sending.`
   String get takeOutTitle {
     return Intl.message(
-      '正在给您的steam账号发送交易报价，发送后请及时回应报价',
+      'The offer is being sent to your steam account. Please respond in time after sending.',
       name: 'takeOutTitle',
       desc: '',
       args: [],
     );
   }
 
-  /// `我知道了`
+  /// `I got it!`
   String get IKnow {
     return Intl.message(
-      '我知道了',
+      'I got it!',
       name: 'IKnow',
       desc: '',
       args: [],
     );
   }
 
-  /// `已关闭自动收货en`
+  /// `Automatic receipt is closed`
   String get autoReceiveDisabled {
     return Intl.message(
-      '已关闭自动收货en',
+      'Automatic receipt is closed',
       name: 'autoReceiveDisabled',
       desc: '',
       args: [],
     );
   }
 
-  /// `已开启自动收货en`
+  /// `Auto Receipt Enabled`
   String get autoReceiveEnabled {
     return Intl.message(
-      '已开启自动收货en',
+      'Auto Receipt Enabled',
       name: 'autoReceiveEnabled',
       desc: '',
       args: [],
     );
   }
 
-  /// `请扫描二维码，下载CS2GO APP，在商城右上方「报价中心」点击「设置」，打开自动收货功能，更新steam cookie信息。en`
+  /// `Please scan the QR code, download the CS2GO APP, click "Settings" in the "offer Center" at the top right of the mall, open the automatic receipt function, and update the steam cookie information.`
   String get autoReceiveGoAppTips {
     return Intl.message(
-      '请扫描二维码，下载CS2GO APP，在商城右上方「报价中心」点击「设置」，打开自动收货功能，更新steam cookie信息。en',
+      'Please scan the QR code, download the CS2GO APP, click "Settings" in the "offer Center" at the top right of the mall, open the automatic receipt function, and update the steam cookie information.',
       name: 'autoReceiveGoAppTips',
       desc: '',
       args: [],
     );
   }
 
-  /// `输入兑换码`
+  /// `Redeem Code`
   String get exchangeCode {
     return Intl.message(
-      '输入兑换码',
+      'Redeem Code',
       name: 'exchangeCode',
       desc: '',
       args: [],
     );
   }
 
-  /// `您当前有（{count}）笔待发货报价等待处理，请尽快处理。en`
+  /// `You currently have ({count}) offers to be received waiting to be processed. Please process them as soon as possible.`
   String youHaveSellTradeOfferNeedsHandle(Object count) {
     return Intl.message(
-      '您当前有（$count）笔待发货报价等待处理，请尽快处理。en',
+      'You currently have ($count) offers to be received waiting to be processed. Please process them as soon as possible.',
       name: 'youHaveSellTradeOfferNeedsHandle',
       desc: '',
       args: [count],
     );
   }
 
-  /// `您当前有（{count}）笔待收货报价等待处理，请尽快处理。en`
+  /// `You currently have ({count}) offers to be received waiting to be processed. Please process them as soon as possible.`
   String youHaveBuyTradeOfferNeedsHandle(Object count) {
     return Intl.message(
-      '您当前有（$count）笔待收货报价等待处理，请尽快处理。en',
+      'You currently have ($count) offers to be received waiting to be processed. Please process them as soon as possible.',
       name: 'youHaveBuyTradeOfferNeedsHandle',
       desc: '',
       args: [count],
     );
   }
 
-  /// `自动弹出en`
+  /// `Auto Pop-Up`
   String get autoOpen {
     return Intl.message(
-      '自动弹出en',
+      'Auto Pop-Up',
       name: 'autoOpen',
       desc: '',
       args: [],
     );
   }
 
-  /// `当前有待发货或待收货报价时，自动弹出报价中心en`
+  /// `The offer center will pop up automatically when the current offer to be shipped or received`
   String get tradeOfferCenterAutoOpenTip {
     return Intl.message(
-      '当前有待发货或待收货报价时，自动弹出报价中心en',
+      'The offer center will pop up automatically when the current offer to be shipped or received',
       name: 'tradeOfferCenterAutoOpenTip',
       desc: '',
       args: [],
     );
   }
 
-  /// `立即处理en`
+  /// `Do It Now`
   String get handleNow {
     return Intl.message(
-      '立即处理en',
+      'Do It Now',
       name: 'handleNow',
       desc: '',
       args: [],
     );
   }
 
-  /// `收货无需确认注册日期en`
+  /// `No need to confirm the registration date when receiving items`
   String get receiveGoodsNoConfirmSteamJoinTime {
     return Intl.message(
-      '收货无需确认注册日期en',
+      'No need to confirm the registration date when receiving items',
       name: 'receiveGoodsNoConfirmSteamJoinTime',
       desc: '',
       args: [],
     );
   }
 
-  /// `取出失败`
+  /// `Removal failed`
   String get failureExchange {
     return Intl.message(
-      '取出失败',
+      'Removal failed',
       name: 'failureExchange',
       desc: '',
       args: [],
     );
   }
 
-  /// `已取出`
+  /// `Removed`
   String get takenOut {
     return Intl.message(
-      '已取出',
+      'Removed',
       name: 'takenOut',
       desc: '',
       args: [],
     );
   }
 
-  /// `加入Steam en`
+  /// `Join Steam`
   String get joinedSteam {
     return Intl.message(
-      '加入Steam en',
+      'Join Steam',
       name: 'joinedSteam',
       desc: '',
       args: [],
     );
   }
 
-  /// `不限英雄`
+  /// `Unlimited heroes`
   String get noLimitHero {
     return Intl.message(
-      '不限英雄',
+      'Unlimited heroes',
       name: 'noLimitHero',
       desc: '',
       args: [],
     );
   }
 
-  /// `请逐个核对买家日期，谨防诈骗en`
+  /// `Please check the buyer's date one by one to avoid fraud.`
   String get confirmSteamJoinTimeTip {
     return Intl.message(
-      '请逐个核对买家日期，谨防诈骗en',
+      'Please check the buyer\'s date one by one to avoid fraud.',
       name: 'confirmSteamJoinTimeTip',
       desc: '',
       args: [],
     );
   }
 
-  /// `全部游戏`
+  /// `All Games`
   String get allGame {
     return Intl.message(
-      '全部游戏',
+      'All Games',
       name: 'allGame',
       desc: '',
       args: [],
     );
   }
 
-  /// `热门`
+  /// `Hot`
   String get hotProduct {
     return Intl.message(
-      '热门',
+      'Hot',
       name: 'hotProduct',
       desc: '',
       args: [],
     );
   }
 
-  /// `折扣`
+  /// `Discount`
   String get discountLoans {
     return Intl.message(
-      '折扣',
+      'Discount',
       name: 'discountLoans',
       desc: '',
       args: [],
+    );
+  }
+
+  /// `Sell`
+  String get allSelling {
+    return Intl.message(
+      'Sell',
+      name: 'allSelling',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Special area for agents`
+  String get agentSpecialArea {
+    return Intl.message(
+      'Special area for agents',
+      name: 'agentSpecialArea',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Music kit audition`
+  String get musicKitAudition {
+    return Intl.message(
+      'Music kit audition',
+      name: 'musicKitAudition',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Click to view`
+  String get clickToView {
+    return Intl.message(
+      'Click to view',
+      name: 'clickToView',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Click to audition`
+  String get clickToAudition {
+    return Intl.message(
+      'Click to audition',
+      name: 'clickToAudition',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Rising list`
+  String get rankingIncrease {
+    return Intl.message(
+      'Rising list',
+      name: 'rankingIncrease',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Decline list`
+  String get rankingDecrease {
+    return Intl.message(
+      'Decline list',
+      name: 'rankingDecrease',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Steam Discount List`
+  String get rankingSteamDiscount {
+    return Intl.message(
+      'Steam Discount List',
+      name: 'rankingSteamDiscount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Music kit area`
+  String get musicBoxSpecialArea {
+    return Intl.message(
+      'Music kit area',
+      name: 'musicBoxSpecialArea',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The music kit will replace all the music in the game and can be analyzed with all the players who play with you. Music kits are divided into ordinary music kits and StatTrak™ Music kits, both are the same style. The difference is StatTrak ™ 's music kit has ™ Technology, which can track several statistics when the owner equips. This item records the number of official competitive MVPs.`
+  String get musicBoxSpecialAreaIntro {
+    return Intl.message(
+      'The music kit will replace all the music in the game and can be analyzed with all the players who play with you. Music kits are divided into ordinary music kits and StatTrak™ Music kits, both are the same style. The difference is StatTrak ™ \'s music kit has ™ Technology, which can track several statistics when the owner equips. This item records the number of official competitive MVPs.',
+      name: 'musicBoxSpecialAreaIntro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Artist`
+  String get artist {
+    return Intl.message(
+      'Artist',
+      name: 'artist',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Function under development`
+  String get functionUnderDevelopment {
+    return Intl.message(
+      'Function under development',
+      name: 'functionUnderDevelopment',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Seckill venue`
+  String get secondKillVenue {
+    return Intl.message(
+      'Seckill venue',
+      name: 'secondKillVenue',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Go to the venue`
+  String get goMeeting {
+    return Intl.message(
+      'Go to the venue',
+      name: 'goMeeting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `From End`
+  String get endDistance {
+    return Intl.message(
+      'From End',
+      name: 'endDistance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Rush to buy`
+  String get rushPurchase {
+    return Intl.message(
+      'Rush to buy',
+      name: 'rushPurchase',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Start after`
+  String get startLater {
+    return Intl.message(
+      'Start after',
+      name: 'startLater',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This item has been purchased by {name}`
+  String purchaser(Object name) {
+    return Intl.message(
+      'This item has been purchased by $name',
+      name: 'purchaser',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Sold out`
+  String get outPrint {
+    return Intl.message(
+      'Sold out',
+      name: 'outPrint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sold`
+  String get soldOut {
+    return Intl.message(
+      'Sold',
+      name: 'soldOut',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `您的邀请码：{code}`
+  String yourInviteCode(Object code) {
+    return Intl.message(
+      '您的邀请码：$code',
+      name: 'yourInviteCode',
+      desc: '',
+      args: [code],
+    );
+  }
+
+  /// `您的邀请链接：{url}`
+  String yourInviteUrl(Object url) {
+    return Intl.message(
+      '您的邀请链接：$url',
+      name: 'yourInviteUrl',
+      desc: '',
+      args: [url],
+    );
+  }
+
+  /// `共{number}件饰品`
+  String totalGoodsNumber(Object number) {
+    return Intl.message(
+      '共$number件饰品',
+      name: 'totalGoodsNumber',
+      desc: '',
+      args: [number],
     );
   }
 }
