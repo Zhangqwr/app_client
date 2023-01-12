@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
-
 // import 'dart:typed_data';
 // import 'dart:ui' as ui;
 
@@ -24,6 +23,7 @@ import 'package:cs2go_app/utils/utils.dart';
 import 'package:cs2go_app/widgets/counter.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
+import 'package:decimal/decimal.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -39,7 +39,6 @@ import '../../gen/assets.gen.dart';
 import '../../widgets/btn_custom_widget.dart';
 import '../../widgets/toast.dart';
 import '../settings/verification_code_timer_widget.dart';
-import 'package:decimal/decimal.dart';
 
 /// true money页面
 class TrueMoneyPage extends StatefulWidget {
@@ -214,8 +213,8 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
                   setState(() {
                     recharge = getRechargeInfo(encodedOrderId);
                     recharge.then((value) => setState(() {
-                      fee = Decimal.parse(value!.fee.toString());
-                    }));
+                          fee = Decimal.parse(value!.fee.toString());
+                        }));
                   });
                 },
               );
@@ -699,8 +698,8 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
                           "\n" +
                           ((fee.compareTo(Decimal.zero) > 0)
                               ? S.current.serviceFee +
-                              ":" +
-                              fee.toString().insertSymbolAtStart()
+                                  ":" +
+                                  fee.toString().insertSymbolAtStart()
                               : S.current.noFeeInPromotionPeriod),
                       textAlign: TextAlign.center,
                       style: TextStyle(
@@ -786,8 +785,8 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
                         execJavascript(stepFiveJS, context);
                         recharge = getRechargeInfo(encodedOrderId);
                         recharge.then((value) => setState(() {
-                          fee = Decimal.parse(value!.fee.toString());
-                        }));
+                              fee = Decimal.parse(value!.fee.toString());
+                            }));
                         setState(() {
                           EventTrackerWallet.showTureMoneyOtpInput();
                           stage = 2;
@@ -821,7 +820,7 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
           accountRecharge: AccountRecharge((b) => b
             ..paymentChannelId = paymentChannelId
             ..payType = payType
-            ..amount = amount));
+            ..amount = amount.toDoubleOr(0)));
       if (resp.statusCode == 200 && resp.data!.code == 0) {
         Log.d(resp.data!.data!);
         return resp.data!.data!;
@@ -835,7 +834,8 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
   /// 提交手机号到paysolution
   Future<void> submitPhone() async {
     context.showLoading();
-    String? ret = await doRecharge((widget.money!-widget.fee!).toString(), 9, 31);
+    String? ret =
+        await doRecharge((widget.money! - widget.fee!).toString(), 9, 31);
     Log.info(ret);
     if (ret.isNotEmpty && ret != "failed") {
       detail = ret;
