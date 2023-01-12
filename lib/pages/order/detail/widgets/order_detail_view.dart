@@ -231,7 +231,7 @@ class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
         final resp = await BaseNetWork.instance.openapi
             .getOrderApi()
             .cancelOrder(
-                orderCancel: OrderCancel((i) => i.orderId = order.orderId));
+                orderIdParam: OrderIdParam((i) => i.orderId = order.orderId));
         context.hideLoading();
         if (resp.data?.code == 0) {
           await presentCancelOrderSuccessDialog(context);
