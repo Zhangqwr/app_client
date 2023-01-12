@@ -28,7 +28,7 @@ class BaseNetWork {
   BaseNetWork._internal() {
     openapi = _buildOpenapi(connectTimeout: 5000, receiveTimeout: 5000);
     openapiLongTime =
-        _buildOpenapi(connectTimeout: 10000, receiveTimeout: 10000);
+        _buildOpenapi(connectTimeout: 150000, receiveTimeout: 150000);
   }
 
   static Openapi _buildOpenapi({int? connectTimeout, int? receiveTimeout}) {
