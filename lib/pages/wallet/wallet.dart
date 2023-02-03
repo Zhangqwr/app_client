@@ -117,7 +117,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           accountRecharge: AccountRecharge((b) => b
             ..paymentChannelId = paymentChannelId
             ..payType = payType
-            ..amount = amount.toDoubleOr(0)));
+            ..amount = amount));
       if (resp.statusCode == 200 && resp.data!.code == 0) {
         return resp.data!.data!;
       }
@@ -434,8 +434,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                               accountRecharge: AccountRecharge((b) => b
                                 ..paymentChannelId = paymentChannelId
                                 ..payType = payType
-                                ..amount =
-                                    _rechargeController.text.toDoubleOr(0)),
+                                ..amount = _rechargeController.text),
                             );
 
                         context.hideLoading();

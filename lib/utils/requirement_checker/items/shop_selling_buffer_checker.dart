@@ -30,7 +30,7 @@ class ShopSellingBufferChecker implements RequirementItemChecker<bool?> {
       }
 
       final resp = await BaseNetWork.instance.openapi
-          .getMarketApi()
+          .getMarketNodeApi()
           .myMarket(size: 1, page: 1);
       selling = resp.data!.total;
       return resp.data!.total >= ConfigStore.instance.maxOnSell;

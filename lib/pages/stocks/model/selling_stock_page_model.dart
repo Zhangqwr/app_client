@@ -19,7 +19,7 @@ class SellingStockPageModel
   @override
   Future<List<SellingInventory>> loadData({int pageNum = 1}) async {
     List<SellingInventory> ret = [];
-    final api = BaseNetWork.instance.openapi.getMarketApi();
+    final api = BaseNetWork.instance.openapi.getMarketNodeApi();
     final response = await api.myMarket(
         page: pageNum, size: pageSize, keyword: keyword, orderBy: sort);
     if (response.data!.code == 0) {

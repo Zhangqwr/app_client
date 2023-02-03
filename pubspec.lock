@@ -980,7 +980,7 @@ packages:
     description:
       path: "."
       ref: master
-      resolved-ref: "2167a49597af3c1c6eb1bc9b08beb738ab485da5"
+      resolved-ref: ecc549f1a296bbc2386e340727cd1777f773d072
       url: "git@git.code.tencent.com:durian/openapi.git"
     source: git
     version: "1.0.0"

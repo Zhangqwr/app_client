@@ -268,7 +268,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
     try {
       if (getMarketDetail) {
         final respGoods = await BaseNetWork.instance.openapi
-            .getMarketApi()
+            .getMarketNodeApi()
             .marketInfo(
                 appAsset: realAppAsset, marketHashName: widget.hashName);
         if (respGoods.statusCode == 200 && respGoods.data!.code == 0) {

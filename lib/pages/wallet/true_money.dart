@@ -820,7 +820,7 @@ class _TrueMoneyPageState extends State<TrueMoneyPage> {
           accountRecharge: AccountRecharge((b) => b
             ..paymentChannelId = paymentChannelId
             ..payType = payType
-            ..amount = amount.toDoubleOr(0)));
+            ..amount = amount));
       if (resp.statusCode == 200 && resp.data!.code == 0) {
         Log.d(resp.data!.data!);
         return resp.data!.data!;

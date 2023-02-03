@@ -64,7 +64,7 @@ class SellListModel extends ViewStateRefreshListModel<SellingItemModel> {
   Future<List<SellingItemModel>> loadData({int pageNum = 1}) async {
     List<SellingItemModel> ret = [];
 
-    final api = BaseNetWork.instance.openapi.getMarketApi();
+    final api = BaseNetWork.instance.openapi.getMarketNodeApi();
 
     final resp = await api.filterMarketV2(
         marketHashName: marketHashName,
