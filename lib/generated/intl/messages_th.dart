@@ -28,87 +28,95 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m3(num) => "${num} ปีที่ผ่านมา";
 
-  static String m4(time) =>
+  static String m4(name) => "เปรียบเทียบกับ${name}";
+
+  static String m5(time) =>
       "หลังจากท่านชำระเงินเร็จ โปรดส่งใบเสนอราคา Steam ภายใน 5 นาที และผู้ขายจะจัดส่งให้ภายใน ${time}";
 
-  static String m5(minutes) =>
+  static String m6(minutes) =>
       "หลังจากสั่งรายการออเดอร์เสร็จ ${minutes} นาที，คุณสามารถดำเนินการยกเลิกได้，โปรดรอสักครู่ผู้ขายกำลังกดส่งของให้";
 
-  static String m6(param1, param2) =>
+  static String m7(param1, param2) =>
       "เปลี่ยนแปลงราคา สำเร็จ ${param1} ชิ้น ไม่สำเร็จ ${param2} ชิ้น";
 
-  static String m7(param1) =>
+  static String m8(param1) =>
       "ยืนยันนำไอเท็มที่เลือกแล้วออกหรอคะ？（ทั้งหมด ${param1} ชิ้น）";
 
-  static String m8(name) => "ภาษา ${name}";
+  static String m9(name) => "ภาษา ${name}";
 
-  static String m9(num) => "${num}คำสั่งซื้อ";
+  static String m10(num) => "${num}คำสั่งซื้อ";
 
-  static String m10(param1, param2) =>
+  static String m11(param1, param2) =>
       "ยอดซื้อ ${param1} ชิ้น สำเร็จแล้ว ${param2} ชิ้น  อยากจะยุติออร์เดอร์หรอไม่";
 
-  static String m11(error) => "${error}";
+  static String m12(error) => "${error}";
 
-  static String m12(name) => "เปลี่ยนเป็น${name}";
+  static String m13(name) => "เปลี่ยนเป็น${name}";
 
-  static String m13(length) => "โปรดกรอกเลขบัญชีธนาคาร ${length}";
+  static String m14(userAgreement, privacyPolicy, cookiePolicy) =>
+      "สำหรับข้อมูลเพิ่มเติม โปรดดูที่${userAgreement}&${privacyPolicy}กับ${cookiePolicy}";
 
-  static String m14(object) => "กรุณากรอก ${object}  ของคุณ";
+  static String m15(length) => "โปรดกรอกเลขบัญชีธนาคาร ${length}";
 
-  static String m15(name) => "สกินนี้ถูก ${name} สั่งซื้อไปแล้ว";
+  static String m16(object) => "กรุณากรอก ${object}  ของคุณ";
 
-  static String m16(num) => "จำนวนการซื้อขายสกิน ${num} ชิ้น";
+  static String m17(name) => "สกินนี้ถูก ${name} สั่งซื้อไปแล้ว";
 
-  static String m17(min, max) => "2.จำนวนเงินที่เติมคือ ${min}~${max}";
+  static String m18(num) => "จำนวนการซื้อขายสกิน ${num} ชิ้น";
 
-  static String m18(count, amount) => "รวม ${count} ชิ้น, รวมรายรับ ${amount}";
+  static String m19(min, max) => "2.จำนวนเงินที่เติมคือ ${min}~${max}";
 
-  static String m19(days) => "ส่งแล้ว คาดว่าจะถึงภายใน ${days} วัน";
+  static String m20(min, max) =>
+      "2.สามารถเติมเงิน ${min}~${max}ดอลลาร์ต่อครั้ง";
 
-  static String m20(param1, param2) =>
+  static String m21(count, amount) => "รวม ${count} ชิ้น, รวมรายรับ ${amount}";
+
+  static String m22(days) => "ส่งแล้ว คาดว่าจะถึงภายใน ${days} วัน";
+
+  static String m23(param1, param2) =>
       "นำสินค้าออก  สำเร็จ ${param1} ชิ้น ไม่สำเร็จ ${param2} ชิ้น";
 
-  static String m21(param1, param2) => "${param1} , s ${param2}";
+  static String m24(param1, param2) => "${param1} , s ${param2}";
 
-  static String m22(param1, param2) =>
+  static String m25(param1, param2) =>
       "วางขายสินค้า สำเร็จ ${param1} ชิ้น ไม่สำเร็จ ${param2} ชิ้น";
 
-  static String m23(number) => "สกินทั้งหมด${number}ชิ้น";
+  static String m26(number) => "สกินทั้งหมด${number}ชิ้น";
 
-  static String m24(time) =>
+  static String m27(time) =>
       "1.หลังจากที่ผู้จัดหาไอเท็มเริ่มเสนอราคาสินค้า ผู้ซื้อต้องยอมรับใบเสนอราคาภายใน ${time} ，";
 
-  static String m25(code) => "ค่าFloat:${code}";
+  static String m28(code) => "ค่าFloat:${code}";
 
-  static String m26(code) => "แม่แบบรูปแบบ:${code}";
+  static String m29(code) => "แม่แบบรูปแบบ:${code}";
 
-  static String m27(code) => "สกินนัมเบอร์:${code}";
+  static String m30(code) => "สกินนัมเบอร์:${code}";
 
-  static String m28(code) => "รหัสเชิญเพื่อนของคุณ：${code}";
+  static String m31(code) => "รหัสเชิญเพื่อนของคุณ：${code}";
 
-  static String m29(number) => "คุณได้รับโอกาสจับฉลาก ${number} ครั้ง";
+  static String m32(number) => "คุณได้รับโอกาสจับฉลาก ${number} ครั้ง";
 
-  static String m30(min, max, rate, min_fee) =>
+  static String m33(min, max, rate, min_fee) =>
       "1.ขีดจำกัด การถอน ${min}~${max}， คิดค่าธรรมเนียม ${rate}% ของยอดถอนต่อครั้ง  ขั้นต่ำ ${min_fee} ปัดเศษขึ้น";
 
-  static String m31(count, day) =>
+  static String m34(count, day) =>
       "2.ถอนได้สูงสุด  ${count}  ครั้งในหนึ่งวัน และได้รับเงินภายใน ${day}  วันหลังจากถอนออก；";
 
-  static String m32(count) =>
+  static String m35(count) =>
       "ขณะนี้คุณมีใบเสนอราคา (${count}) รายการที่รอรับของ โปรดดำเนินการโดยเร็วที่สุด";
 
-  static String m33(count) =>
+  static String m36(count) =>
       "ขณะนี้คุณมี (${count}) ใบเสนอราคาสำหรับการจัดส่งที่รอดำเนินการ โปรดดำเนินการโดยเร็วที่สุด";
 
-  static String m34(time) =>
+  static String m37(time) =>
       "หลังจากที่ผู้ซื้อกดซื้อแล้้ว คุณต้องตอบกลับใบเสนอราคาภายใน ${time} ชั่วโมง";
 
-  static String m35(Account) =>
+  static String m38(Account) =>
       "ตรวจพบไอดี Steam ของคุณ [${Account}] ไม่สามารถใช้ฟังก์ชันการซื้อขายและวางขายสินค้า หรือจัดหาไอเทมได้ชั่วคราว";
 
-  static String m36(code) => "โค้ดชวนของคุณ：${code}";
+  static String m39(code) => "โค้ดชวนของคุณ：${code}";
 
-  static String m37(url) => "ลิงค์ชวนของคุณ：${url}";
+  static String m40(url) => "ลิงค์ชวนของคุณ：${url}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -152,6 +160,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ได้อ่านทั้งหมดแล้ว"),
         "allSelect": MessageLookupByLibrary.simpleMessage("เลือกทั้งหมด"),
         "allSelling": MessageLookupByLibrary.simpleMessage("บันทึกการขาย"),
+        "allowCookie":
+            MessageLookupByLibrary.simpleMessage("อนุญาตให้ใช้Cookie"),
         "and": MessageLookupByLibrary.simpleMessage("และ"),
         "anniversary": MessageLookupByLibrary.simpleMessage("ครบรอบ"),
         "appDownload": MessageLookupByLibrary.simpleMessage("ดาวน์โหลดแอป"),
@@ -201,12 +211,14 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ยอดเงินที่ถอนได้"),
         "balanceWithdrawalDesc": MessageLookupByLibrary.simpleMessage(
             "ยอดเงินที่ได้จากการขายสกินเท่านั้นจึงถอนออกได้"),
+        "banCookie": MessageLookupByLibrary.simpleMessage("ไม่อนุญาตใช้Cookie"),
         "bankAgent": MessageLookupByLibrary.simpleMessage("ธนาคาร"),
         "bankCard": MessageLookupByLibrary.simpleMessage("บัตรธนาคาร"),
         "bankCardNumber":
             MessageLookupByLibrary.simpleMessage("เลขบัญชีธนาคาร"),
         "bankcardNumberError":
             MessageLookupByLibrary.simpleMessage("รูปแบบเลขบัญชีธนาคารผิดพลาด"),
+        "beRelativeToUsedForPriceRelations": m4,
         "bindPhoneDescribe": MessageLookupByLibrary.simpleMessage(
             "โปรดยืนยันหมายเลขโทรศัพท์พื่อแจ้งให้คุณจัดส่งไอเทมทันเวลา"),
         "bindPhoneDescribeDetailed": MessageLookupByLibrary.simpleMessage(
@@ -238,7 +250,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("สินค้าที่ซื้อรอการชำระเงิน"),
         "buyOrderWaitPayDesc": MessageLookupByLibrary.simpleMessage(
             "คุณมีรายการที่ต้องชำระเงิน โปรดไปที่การชำระเงิน"),
-        "buyPaymentNotice": m4,
+        "buyPaymentNotice": m5,
         "buyPrice": MessageLookupByLibrary.simpleMessage("ราคาซื้อ"),
         "buySuc": MessageLookupByLibrary.simpleMessage("การซื้อสำเร็จ"),
         "buyTips": MessageLookupByLibrary.simpleMessage("หมายเหตุการซื้อ"),
@@ -290,7 +302,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "ถ้าคุณยืนยันว่าจะยกเลิกออเดอร์คุณต้องกดยกเลิกเอง   หากยกเลิกสำเร็จ สถานะออเดอร์จะเปลี่ยนและยอดเงินจะคืนกลับ"),
         "cancelOrderDidSummitTips": MessageLookupByLibrary.simpleMessage(
             "เราจะช่วยคุณยกเลิกรายการ หากยกเลิกได้สำเร็จเราจะปิดการสั่งซื้อและคืนเงินไปที่ยอดคงเหลือโปรดอดทนรอสักครู่"),
-        "cancelOrderTips": m5,
+        "cancelOrderTips": m6,
         "cancelPay": MessageLookupByLibrary.simpleMessage("ยกเลิกการชำระเงิน"),
         "cancelled": MessageLookupByLibrary.simpleMessage("ยกเลิกไปแล้ว"),
         "cancelling":
@@ -310,7 +322,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("โปรดใส่หมายเลขโทรศัพท์ใหม่"),
         "changePhone":
             MessageLookupByLibrary.simpleMessage("เปลี่ยนหมายเลขโทรศัพท์"),
-        "changePriceResultNumberNotice": m6,
+        "changePriceResultNumberNotice": m7,
         "changeThePrice": MessageLookupByLibrary.simpleMessage("แก้ราคา"),
         "changeVerify": MessageLookupByLibrary.simpleMessage(
             "เพื่อความปลอดภัยในบัญชีของคุณโปรดยืนยันตัวตนของคุณก่อนที่จะเปลี่ยนการผูก"),
@@ -359,6 +371,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ไปยังMarket"),
         "commonBtnTitleWant":
             MessageLookupByLibrary.simpleMessage("คำสั่งซื้อ"),
+        "compareShort": MessageLookupByLibrary.simpleMessage("เปรียบเทียบกับ"),
         "comparison": MessageLookupByLibrary.simpleMessage("เปรียบเทียบกับ"),
         "complete": MessageLookupByLibrary.simpleMessage("เสร็จ"),
         "completeSetup":
@@ -369,7 +382,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ยืนยันการยกเลิก"),
         "confirmChangePrice":
             MessageLookupByLibrary.simpleMessage("ยืนยันเปลี่ยนแปลงราคา"),
-        "confirmDownTheShelvesSelectedGoods": m7,
+        "confirmDownTheShelvesSelectedGoods": m8,
         "confirmOffer":
             MessageLookupByLibrary.simpleMessage("ยืนยันใบเสนอราคา"),
         "confirmPay": MessageLookupByLibrary.simpleMessage("ยืนยันการชำระเงิน"),
@@ -405,7 +418,16 @@ class MessageLookup extends MessageLookupByLibrary {
         "contractDamage": MessageLookupByLibrary.simpleMessage(
             "ไม่สามารถชำระเงินได้ เนื่องจากความผิดพลาดทางระบบ"),
         "cookieClause": MessageLookupByLibrary.simpleMessage("เงื่อนไขคุกกี้"),
+        "cookieFeature": MessageLookupByLibrary.simpleMessage(
+            "แต่คุณอาจไม่สามารถใช้ฟังก์ชั่นทั้งหมดของเว็บไซต์ได้"),
         "cookiePolicy": MessageLookupByLibrary.simpleMessage("นโยบายcookie"),
+        "cookiePolicys": MessageLookupByLibrary.simpleMessage("นโยบายCookie"),
+        "cookiePrivacyPolicy":
+            MessageLookupByLibrary.simpleMessage("นโยบายความเป็นส่วนตัว"),
+        "cookieTitle": MessageLookupByLibrary.simpleMessage(
+            "เราใช้คุกกี้และเครื่องมือทางเทคนิคเพื่อวิเคราะห์ปริมาณการใช้งานของเว็บไซต์นี้และปรับปรุงประสบการณ์การใช้งานของคุณ หากคุณห้ามคุกกี้มันจะไม่ส่งผลกระทบต่อการทำงานปกติของเว็บไซต์，"),
+        "cookieUserAgreement":
+            MessageLookupByLibrary.simpleMessage("ข้อตกลงการใช้"),
         "copy": MessageLookupByLibrary.simpleMessage("คัดลอก"),
         "copyFail": MessageLookupByLibrary.simpleMessage("คัดลอกไม่สำเร็จ"),
         "copySuc": MessageLookupByLibrary.simpleMessage("คัดลอกสำเร็จ"),
@@ -418,13 +440,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "currencySymbol": MessageLookupByLibrary.simpleMessage("฿"),
         "currentHighest":
             MessageLookupByLibrary.simpleMessage("สูงสุดในปัจจุบัน"),
-        "currentLanguage": m8,
+        "currentLanguage": m9,
         "currentSelling": MessageLookupByLibrary.simpleMessage("การขาย"),
         "currentSellingNum": MessageLookupByLibrary.simpleMessage("การขาย"),
         "currentVersionNumber":
             MessageLookupByLibrary.simpleMessage("เวอร์ชั่นปัจจุบัน"),
         "currentWanting": MessageLookupByLibrary.simpleMessage("ประกาศซื้อ"),
-        "currentWantingNum": m9,
+        "currentWantingNum": m10,
         "custom": MessageLookupByLibrary.simpleMessage("กําหนดเอง"),
         "customExterior":
             MessageLookupByLibrary.simpleMessage("กําหนดค่าfloat"),
@@ -451,8 +473,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "dqfBuySuccessMessage": MessageLookupByLibrary.simpleMessage(
             "ผู้ขายจะเริ่มข้อเสนอภายใน 12 ชั่วโมง และคุณต้องยืนยันการรับภายใน 12 ชั่วโมงหลังจากที่ผู้ขายเริ่มต้นข้อเสนอ โปรดตรวจสอบข้อความแจ้งเตือน"),
         "endDistance": MessageLookupByLibrary.simpleMessage("จะหมดเวลา"),
-        "endWantingToolTips": m10,
-        "error": m11,
+        "endWantingToolTips": m11,
+        "error": m12,
         "errorTipsVerificationCodePleaseInputAgain":
             MessageLookupByLibrary.simpleMessage(
                 "รหัสยืนยันไม่ถูกต้อง โปรดป้อนอีกครั้ง"),
@@ -629,7 +651,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "joinedSteam": MessageLookupByLibrary.simpleMessage("เข้าร่วมSteam"),
         "lackBuyerAndSellerTime":
             MessageLookupByLibrary.simpleMessage("ขาดเวลาผู้ซื้อและผู้ขาย"),
-        "languageChangeDesc": m12,
+        "languageChangeDesc": m13,
         "languageChangeTitle":
             MessageLookupByLibrary.simpleMessage("เปลี่ยนภาษา"),
         "languageChineseSimplified":
@@ -667,7 +689,9 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("เข้าสู่ระบบ/ลงทะเบียน"),
         "look3d": MessageLookupByLibrary.simpleMessage("ดูแบบ 3D"),
         "look3dInfo": MessageLookupByLibrary.simpleMessage("直接在浏览器中查看饰品的3D模型"),
+        "lookAll": MessageLookupByLibrary.simpleMessage("ดูทั้งหมด"),
         "lookHelps": MessageLookupByLibrary.simpleMessage("ดูความช่วยเหลือ"),
+        "lookMore": MessageLookupByLibrary.simpleMessage("ดูเพิ่มเติม"),
         "lookOrder": MessageLookupByLibrary.simpleMessage("ตรวจสอบออเดอร์"),
         "lookWant": MessageLookupByLibrary.simpleMessage("ดูการซื้อ"),
         "lowPrice": MessageLookupByLibrary.simpleMessage("ราคาถูกที่สุด"),
@@ -682,6 +706,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "mattersNeedAttention":
             MessageLookupByLibrary.simpleMessage("เรียนให้ทราบว่า"),
         "maxPrice": MessageLookupByLibrary.simpleMessage("ราคาสูงสุด"),
+        "maxPriceDifference":
+            MessageLookupByLibrary.simpleMessage("อันดับความต่างของราคา"),
         "maxWantPrice":
             MessageLookupByLibrary.simpleMessage("ราคาสูงสุดที่คาดหวัง"),
         "maxWithdraw": MessageLookupByLibrary.simpleMessage("ถอนได้สูงสุด"),
@@ -730,6 +756,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("การเปลี่ยนแปลงราคาไม่สำเร็จ"),
         "monetaryUnit": MessageLookupByLibrary.simpleMessage("บาท"),
         "more": MessageLookupByLibrary.simpleMessage("เกียวกับ"),
+        "moreInformation": m14,
         "musicBoxSpecialArea":
             MessageLookupByLibrary.simpleMessage("พื้นที่พิเศษ MusicBox"),
         "musicBoxSpecialAreaIntro": MessageLookupByLibrary.simpleMessage(
@@ -894,7 +921,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "กรุณาไปที่ 「กระเป๋าเงินของฉัน」 เพื่อดู"),
         "pleaseInputApiKey":
             MessageLookupByLibrary.simpleMessage("กรุณาใส่ API คีย์"),
-        "pleaseInputBankCardNumberWithLength": m13,
+        "pleaseInputBankCardNumberWithLength": m15,
         "pleaseInputPhoneNumber":
             MessageLookupByLibrary.simpleMessage("กรุณากรอกหมายเลขโทรศัพท์"),
         "pleaseInputRealCodeVerification":
@@ -907,7 +934,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("กรุณาใส่รหัสยืนยัน"),
         "pleaseInputWithdrawAmount":
             MessageLookupByLibrary.simpleMessage("กรุณากรอกจำนวนเงินที่ถอน"),
-        "pleaseInputYour": m14,
+        "pleaseInputYour": m16,
         "pleaseLogin": MessageLookupByLibrary.simpleMessage("กรุณาเข้าสู่ระบบ"),
         "pleaseManualSettingAPIKey": MessageLookupByLibrary.simpleMessage(
             "API คีย์ไม่ได้ตั้งค่ากรุณาตั้งค่าด้วยตนเอง"),
@@ -940,7 +967,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "published": MessageLookupByLibrary.simpleMessage("เปิดเผยคงคลังแล้ว"),
         "purchaseDetails":
             MessageLookupByLibrary.simpleMessage("รายละเอียดคำสั่งซื้อ"),
-        "purchaser": m15,
+        "purchaser": m17,
         "querying": MessageLookupByLibrary.simpleMessage("กำลังตรวจสอบ"),
         "quickSellProcess":
             MessageLookupByLibrary.simpleMessage("วิธีการขายที่รวดเร็วที่สุด"),
@@ -967,7 +994,7 @@ class MessageLookup extends MessageLookupByLibrary {
                 "รับสินค้าโดยไม่ต้องยืนยันวันที่ลงทะเบียน"),
         "receiveGoodsOrder":
             MessageLookupByLibrary.simpleMessage("ออเดอร์ที่ได้รับของ"),
-        "recentOrderNumbers": m16,
+        "recentOrderNumbers": m18,
         "recentOrders":
             MessageLookupByLibrary.simpleMessage("คำสั่งซื้อล่าสุด"),
         "recently": MessageLookupByLibrary.simpleMessage("ล่าสุด"),
@@ -983,9 +1010,14 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("คำแนะนำในการเติมเงิน"),
         "rechargeNote1": MessageLookupByLibrary.simpleMessage(
             "1.ยอดเติมเงินเป็นยอดที่ใช้สำหรับการสั่งซื้อและประกาศคำสั่งซื้อไอเท็มหรือสกินเท่านั้น  ไม่สามารถใช้สำหรับการถอนเงินสดได้"),
-        "rechargeNote2": m17,
+        "rechargeNote1Us": MessageLookupByLibrary.simpleMessage(
+            "1.การชำระเงินเติมเงินจะไม่มีค่าธรรมเนียมไดๆจากทางCS2GO"),
+        "rechargeNote2": m19,
+        "rechargeNote2Us": m20,
         "rechargeNote3": MessageLookupByLibrary.simpleMessage(
             "3.การขอคืนเงินจะถูกหัก 1% ของจำนวนเงินที่เติมเงินเป็นค่าบริการคืน。"),
+        "rechargeNote3Us": MessageLookupByLibrary.simpleMessage(
+            "3.ยอดคงเหลือเป็นยอดที่ถอนไม่ได้"),
         "rechargeNote4": MessageLookupByLibrary.simpleMessage(
             "4.หากพบปัญหาการเติมเงิน โปรดติดต่อฝ่ายบริการลูกค้า"),
         "recommendPrice": MessageLookupByLibrary.simpleMessage("ราคาที่แนะนำ"),
@@ -1046,7 +1078,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ได้ลบรายการที่เลือกไปแล้ว"),
         "sellCountLimited":
             MessageLookupByLibrary.simpleMessage("เกินขีดจำกัดการขาย"),
-        "sellEarningsTips": m18,
+        "sellEarningsTips": m21,
         "sellError": MessageLookupByLibrary.simpleMessage("การขายไม่สำเร็จ"),
         "sellGoodsOrder":
             MessageLookupByLibrary.simpleMessage("ออเดอร์ที่จัดส่งของ"),
@@ -1206,9 +1238,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "submitFailedPleaseRetryOrContactCS":
             MessageLookupByLibrary.simpleMessage(
                 "ส่งไม่สำเร็จโปรดลองใหม่อีกครั้งหรือติดต่อฝ่ายบริการลูกค้า"),
-        "submittedAndWillTransferredAfterDays": m19,
+        "submittedAndWillTransferredAfterDays": m22,
         "success": MessageLookupByLibrary.simpleMessage("สำเร็จ"),
-        "successDownTheShelvesResultNumberNotice": m20,
+        "successDownTheShelvesResultNumberNotice": m23,
         "successfulExchange":
             MessageLookupByLibrary.simpleMessage("แลกของสำเร็จแล้ว"),
         "supplyAndSendOffer": MessageLookupByLibrary.simpleMessage(
@@ -1237,7 +1269,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "terminalWantFail":
             MessageLookupByLibrary.simpleMessage("ยุติการซื้อไม่สำเร็จ"),
         "terminationWant": MessageLookupByLibrary.simpleMessage("ยุติการซื้อ"),
-        "testTwoParameters": m21,
+        "testTwoParameters": m24,
         "thirtySendSucRate": MessageLookupByLibrary.simpleMessage(
             "อัตราความสำเร็จในการจัดส่ง 30 วัน"),
         "thirtySendTime":
@@ -1258,8 +1290,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "toTheShelves": MessageLookupByLibrary.simpleMessage("วางขายสินค้า"),
         "toTheShelvesConfirm":
             MessageLookupByLibrary.simpleMessage("ยืนยันวางขายสินค้า"),
-        "toTheShelvesResultNumberNotice": m22,
+        "toTheShelvesResultNumberNotice": m25,
         "today": MessageLookupByLibrary.simpleMessage("วานนี้"),
+        "todayGoodPrice":
+            MessageLookupByLibrary.simpleMessage("ราคาถูกกว่านี้"),
         "tooManyWithdraw": MessageLookupByLibrary.simpleMessage(
             "ถึงจำนวนการถอนสูงสุดในวันนั้นแล้ว"),
         "tooMuchBuyOrderPleaseTryAgainLater":
@@ -1269,7 +1303,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "ตอนนี้มีใบสั่งชำระเงินที่รอดำเนินการมากเกินไป  และไม่สามารถเริ่มต้นใบสั่งซื้อใหม่ได้"),
         "tooMuchOrderWaitingSendTrade": MessageLookupByLibrary.simpleMessage(
             "ตอนนี้มีออเดอร์รอใบเสนอราคามากเกินไป  และไม่สามารถเริ่มต้นใบสั่งซื้อใหม่ได้"),
-        "totalGoodsNumber": m23,
+        "totalGoodsNumber": m26,
         "totalSell": MessageLookupByLibrary.simpleMessage("ขายได้ทั้งหมด"),
         "totalToPay": MessageLookupByLibrary.simpleMessage("ค่าใช้จ่ายทั้งหมด"),
         "tradeAfterFillSteamInfoInMyPageContinue":
@@ -1332,6 +1366,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "unknownWay": MessageLookupByLibrary.simpleMessage("ไม่รู้จักทาง"),
         "unpublished": MessageLookupByLibrary.simpleMessage("ไม่ได้เปิดเผย"),
         "updateNow": MessageLookupByLibrary.simpleMessage("อัพเดททันที"),
+        "usHomeIntroduce": MessageLookupByLibrary.simpleMessage(
+            "สกินราคาถูกที่สุด  ต้องที่CS2GO"),
         "useNewBankCardToWithdraw":
             MessageLookupByLibrary.simpleMessage("ถอนเงินสดด้วยบัตรใหม่ของคุณ"),
         "userAgreement": MessageLookupByLibrary.simpleMessage("ข้อตกลงผู้ใช้"),
@@ -1395,7 +1431,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "wantInstructions":
             MessageLookupByLibrary.simpleMessage("คำแนะนำในประกาศซื้อ"),
         "wantLaunch": MessageLookupByLibrary.simpleMessage("ประกาศสั่งซื้อ"),
-        "wantNoticeFirst": m24,
+        "wantNoticeFirst": m27,
         "wantNoticeFirstSuffix": MessageLookupByLibrary.simpleMessage(
             "มิฉะนั้น 2% ของจำนวนเงินที่ซื้อจะถูกหักไปยังผู้ขายเพื่อเป็นค่าชดเชย"),
         "wantNoticeSecond": MessageLookupByLibrary.simpleMessage(
@@ -1417,7 +1453,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "wanting": MessageLookupByLibrary.simpleMessage("กำลังประกาศซื้อ"),
         "weaponMall": MessageLookupByLibrary.simpleMessage("ตลาดไอเท็ม"),
         "web2dView": MessageLookupByLibrary.simpleMessage("ดูแบบ 2D"),
-        "webAbrasion": m25,
+        "webAbrasion": m28,
         "webActivityCumulativeRecharge":
             MessageLookupByLibrary.simpleMessage("รางวัลเติมเงินสะสม"),
         "webActivityFreeLottery":
@@ -1503,7 +1539,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("จำนวนที่เหลือ"),
         "webOk": MessageLookupByLibrary.simpleMessage("ตกลง"),
         "webPaidMyDues": MessageLookupByLibrary.simpleMessage("ชำระเงินแล้ว"),
-        "webPaintSeed": m26,
+        "webPaintSeed": m29,
         "webPayMethods":
             MessageLookupByLibrary.simpleMessage("วิธีการชำระเงิน"),
         "webPaymentIntroduced": MessageLookupByLibrary.simpleMessage(
@@ -1550,7 +1586,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "โปรโมชั่นแรง!! ของแถมเพียบ!!"),
         "webShareGoodNewsToFriend": MessageLookupByLibrary.simpleMessage(
             "รีบแชร์ข่าวดีนี้กับเพื่อนๆนะ"),
-        "webSkinNumber": m27,
+        "webSkinNumber": m30,
         "webSteamDescrip":
             MessageLookupByLibrary.simpleMessage("สถานะการซื้อขาย Steam"),
         "webSteamMsgDefect":
@@ -1565,13 +1601,18 @@ class MessageLookup extends MessageLookupByLibrary {
         "webWantBid": MessageLookupByLibrary.simpleMessage("ราคาที่อยากได้"),
         "webYouHavRecharge":
             MessageLookupByLibrary.simpleMessage("คุณได้เติมเงินแล้ว"),
-        "webYourFriendInviteCode": m28,
-        "webYourTotalLotteryTimes": m29,
+        "webYourFriendInviteCode": m31,
+        "webYourTotalLotteryTimes": m32,
         "wechatPay": MessageLookupByLibrary.simpleMessage("จ่ายโดย WeChat"),
+        "welcomeCs2goCookie":
+            MessageLookupByLibrary.simpleMessage("ยินดีต้อนรับสู่Cs2go"),
         "welcomeToCS2GO":
             MessageLookupByLibrary.simpleMessage("ยินดีมาถึงCS2GO"),
         "whatIs": MessageLookupByLibrary.simpleMessage("คืออะไร"),
         "whycs2go": MessageLookupByLibrary.simpleMessage("ทำไมต้อง CS2GO"),
+        "withIn30Days": MessageLookupByLibrary.simpleMessage("ภายใน 30 วัน"),
+        "withIn3Days": MessageLookupByLibrary.simpleMessage("ภายใน 3 วัน"),
+        "withIn7Days": MessageLookupByLibrary.simpleMessage("ภายใน 7 วัน"),
         "withdrawAmount":
             MessageLookupByLibrary.simpleMessage("จำนวนเงินที่ถอน"),
         "withdrawIncomeAccount":
@@ -1580,8 +1621,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("บันทึกรายการถอนเงิน"),
         "withdrawNote":
             MessageLookupByLibrary.simpleMessage("คำแนะนำในการถอนเงิน"),
-        "withdrawNote1": m30,
-        "withdrawNote2": m31,
+        "withdrawNote1": m33,
+        "withdrawNote2": m34,
         "withdrawNote3": MessageLookupByLibrary.simpleMessage(
             "3.สำหรับการถอนเงินจำนวนมาก โปรดติดต่อเจ้าหน้าที่"),
         "withdrawNote4": MessageLookupByLibrary.simpleMessage(
@@ -1591,14 +1632,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "yesterday": MessageLookupByLibrary.simpleMessage("เมื่อวาน"),
         "youCancelOrder": MessageLookupByLibrary.simpleMessage(
             "คุณได้ยกเลิกออเดอร์เรียบร้อย"),
-        "youHaveBuyTradeOfferNeedsHandle": m32,
-        "youHaveSellTradeOfferNeedsHandle": m33,
-        "youShouldResponseInTimeAfterBuy": m34,
+        "youHaveBuyTradeOfferNeedsHandle": m35,
+        "youHaveSellTradeOfferNeedsHandle": m36,
+        "youShouldResponseInTimeAfterBuy": m37,
         "yourAccountBuyForbidden": MessageLookupByLibrary.simpleMessage(
             "ตรวจพบว่าไอดีของคุณละเมิดกฎและฟังก์ชั่นการซื้อถูกบล็อก โปรดลองอีกครั้งในภายหลัง"),
-        "yourAccountForbidden": m35,
-        "yourInviteCode": m36,
-        "yourInviteUrl": m37,
+        "yourAccountForbidden": m38,
+        "yourInviteCode": m39,
+        "yourInviteUrl": m40,
         "yourSteamHasNoGuard": MessageLookupByLibrary.simpleMessage(
             "บัญชีของคุณไม่มี Steam Guard"),
         "yourSteamInventoryInvisiblePleaseOpenIt":

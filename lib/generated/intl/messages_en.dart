@@ -28,90 +28,98 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m3(num) => "${num} years ago";
 
-  static String m4(time) =>
+  static String m4(name) => "Relative to ${name}";
+
+  static String m5(time) =>
       "After payment successfully, please send Steam offer within 5 minutes, the seller will ship the items within ${time}";
 
-  static String m5(minutes) =>
+  static String m6(minutes) =>
       "${minutes} after the order is established, you can cancel the order. Please wait patiently for the seller to deliver.";
 
-  static String m6(param1, param2) =>
+  static String m7(param1, param2) =>
       "Successful price change ${param1} piece, failed ${param2} piece";
 
-  static String m7(param1) =>
+  static String m8(param1) =>
       "Confirm to off sale the selected item ? (total ${param1})";
 
-  static String m8(name) => "Language ${name}";
+  static String m9(name) => "Language ${name}";
 
-  static String m9(num) => "${num}purchase order";
+  static String m10(num) => "${num}purchase order";
 
-  static String m10(param1, param2) =>
+  static String m11(param1, param2) =>
       "Total purchase ${param1} pieces, completed ${param2} pieces, terminate order or not?";
 
-  static String m11(error) => "${error}";
+  static String m12(error) => "${error}";
 
-  static String m12(name) => "Switch to ${name}";
+  static String m13(name) => "Switch to ${name}";
 
-  static String m13(length) => "Please enter ${length}  bank account number";
+  static String m14(userAgreement, privacyPolicy, cookiePolicy) =>
+      "For more information, see our ${userAgreement}&${privacyPolicy} and ${cookiePolicy}";
 
-  static String m14(object) => "Please enter your ${object}";
+  static String m15(length) => "Please enter ${length}  bank account number";
 
-  static String m15(name) => "This item has been purchased by ${name}";
+  static String m16(object) => "Please enter your ${object}";
 
-  static String m16(num) => "A total of ${num} items were transacted";
+  static String m17(name) => "This item has been purchased by ${name}";
 
-  static String m17(min, max) => "2.The recharge limit is ${min}~${max}.";
+  static String m18(num) => "A total of ${num} items were transacted";
 
-  static String m18(count, amount) =>
+  static String m19(min, max) => "2.The recharge limit is ${min}~${max}.";
+
+  static String m20(min, max) =>
+      "2. Each recharge limit is ${min} - ${max} USD";
+
+  static String m21(count, amount) =>
       "A total of ${count} pieces, pre revenue ${amount}";
 
-  static String m19(days) =>
+  static String m22(days) =>
       "It has been submitted and is expected to arrive within ${days}";
 
-  static String m20(param1, param2) =>
+  static String m23(param1, param2) =>
       "${param1} successfully removed, ${param2} failed";
 
-  static String m21(param1, param2) => "${param1} , s ${param2}";
+  static String m24(param1, param2) => "${param1} , s ${param2}";
 
-  static String m22(param1, param2) =>
+  static String m25(param1, param2) =>
       "${param1} pieces successfully on sale, ${param2} pieces failed";
 
-  static String m23(number) => "共${number}件饰品";
+  static String m26(number) => "${number} items in total";
 
-  static String m24(time) =>
+  static String m27(time) =>
       "1. After the seller has initiated the supply offer, you (the purchaser) shall accept the offer within ${time}.";
 
-  static String m25(code) => "Wear value: ${code}";
+  static String m28(code) => "Exteriorvalue: ${code}";
 
-  static String m26(code) => "Design templates:${code}";
+  static String m29(code) => "Design templates:${code}";
 
-  static String m27(code) => "Skin number:${code}";
+  static String m30(code) => "Skin number:${code}";
 
-  static String m28(code) => "Your friend\'s invite code：${code}";
+  static String m31(code) => "Your friend\'s invite code：${code}";
 
-  static String m29(number) =>
+  static String m32(number) =>
       "****You have received ${number} lucky draw opportunities";
 
-  static String m30(min, max, rate, min_fee) =>
+  static String m33(min, max, rate, min_fee) =>
       "1. Withdrawal limit ${min}~${max}, withdrawal rate ${rate}% minimum  ${min_fee}, rounded up;";
 
-  static String m31(count, day) =>
+  static String m34(count, day) =>
       "2. The maximum number of withdrawals in a single day is ${count} times, and the account will be received within ${day} days after the withdrawal;";
 
-  static String m32(count) =>
+  static String m35(count) =>
       "You currently have (${count}) offers to be received waiting to be processed. Please process them as soon as possible.";
 
-  static String m33(count) =>
+  static String m36(count) =>
       "You currently have (${count}) offers to be received waiting to be processed. Please process them as soon as possible.";
 
-  static String m34(time) =>
+  static String m37(time) =>
       "After the buyer buys, you need to respond to the offer at ${time}";
 
-  static String m35(Account) =>
+  static String m38(Account) =>
       "Your bound Steam account [${Account}] has been detected to be unavailable for trading. Unable to use the Buy, stock, Purchase, Supply functions";
 
-  static String m36(code) => "您的邀请码：${code}";
+  static String m39(code) => "your invitation code：${code}";
 
-  static String m37(url) => "您的邀请链接：${url}";
+  static String m40(url) => "your invitation link：${url}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -122,7 +130,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "abortTradeOfferPleaseWait": MessageLookupByLibrary.simpleMessage(
             "Terminating offer, please wait"),
         "aboutUs": MessageLookupByLibrary.simpleMessage("About us"),
-        "abrasion": MessageLookupByLibrary.simpleMessage("Wear value"),
+        "abrasion": MessageLookupByLibrary.simpleMessage("Exterior value"),
         "accessoryWanting":
             MessageLookupByLibrary.simpleMessage("item is being purchased"),
         "accessoryWantingPleaseTerminalIt": MessageLookupByLibrary.simpleMessage(
@@ -156,6 +164,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("All have been read"),
         "allSelect": MessageLookupByLibrary.simpleMessage("Select all"),
         "allSelling": MessageLookupByLibrary.simpleMessage("Sell"),
+        "allowCookie": MessageLookupByLibrary.simpleMessage("Allow cookies"),
         "and": MessageLookupByLibrary.simpleMessage("And"),
         "anniversary": MessageLookupByLibrary.simpleMessage("Anniversary"),
         "appDownload": MessageLookupByLibrary.simpleMessage("APP download"),
@@ -203,12 +212,14 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Balance can be withdrawn."),
         "balanceWithdrawalDesc": MessageLookupByLibrary.simpleMessage(
             "The balance is obtained by selling items, which can be withdrawn."),
+        "banCookie": MessageLookupByLibrary.simpleMessage("Prohibit Cookies"),
         "bankAgent": MessageLookupByLibrary.simpleMessage("Bank agent"),
         "bankCard": MessageLookupByLibrary.simpleMessage("Bank card"),
         "bankCardNumber":
             MessageLookupByLibrary.simpleMessage("Bank account number"),
         "bankcardNumberError": MessageLookupByLibrary.simpleMessage(
             "The bank account is incorrect"),
+        "beRelativeToUsedForPriceRelations": m4,
         "bindPhoneDescribe": MessageLookupByLibrary.simpleMessage(
             "In order to inform you of the delivery in time, please bind the phone number."),
         "bindPhoneDescribeDetailed": MessageLookupByLibrary.simpleMessage(
@@ -241,7 +252,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Orders wait to pay"),
         "buyOrderWaitPayDesc": MessageLookupByLibrary.simpleMessage(
             "You current have orders wait to pay, please go to pay."),
-        "buyPaymentNotice": m4,
+        "buyPaymentNotice": m5,
         "buyPrice": MessageLookupByLibrary.simpleMessage("Buy price"),
         "buySuc": MessageLookupByLibrary.simpleMessage("Buy successfully"),
         "buyTips": MessageLookupByLibrary.simpleMessage("Buy tips"),
@@ -294,7 +305,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "After confirmation, you need to manually cancel the transaction quotation. If the cancellation is successful, change the order status and refund."),
         "cancelOrderDidSummitTips": MessageLookupByLibrary.simpleMessage(
             "We will help you apply for cancellation of the order. If the order is successfully cancelled, it will be closed and refunded to the balance. Please be patient"),
-        "cancelOrderTips": m5,
+        "cancelOrderTips": m6,
         "cancelPay": MessageLookupByLibrary.simpleMessage("Cancel the payment"),
         "cancelled": MessageLookupByLibrary.simpleMessage("Cancelled"),
         "cancelling":
@@ -315,7 +326,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "Please inter your new phone number"),
         "changePhone":
             MessageLookupByLibrary.simpleMessage("Change phone number"),
-        "changePriceResultNumberNotice": m6,
+        "changePriceResultNumberNotice": m7,
         "changeThePrice": MessageLookupByLibrary.simpleMessage("Change price"),
         "changeVerify": MessageLookupByLibrary.simpleMessage(
             "For your account safety, please verify your ID before change binding"),
@@ -363,6 +374,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "commonBtnTitleToMarketShort":
             MessageLookupByLibrary.simpleMessage("Go to Market"),
         "commonBtnTitleWant": MessageLookupByLibrary.simpleMessage("Purchase"),
+        "compareShort": MessageLookupByLibrary.simpleMessage("compare"),
         "comparison": MessageLookupByLibrary.simpleMessage("Comparison"),
         "complete": MessageLookupByLibrary.simpleMessage("Complete"),
         "completeSetup": MessageLookupByLibrary.simpleMessage("Complete setup"),
@@ -372,7 +384,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Confirm to cancel"),
         "confirmChangePrice":
             MessageLookupByLibrary.simpleMessage("Confirm the change of price"),
-        "confirmDownTheShelvesSelectedGoods": m7,
+        "confirmDownTheShelvesSelectedGoods": m8,
         "confirmOffer": MessageLookupByLibrary.simpleMessage("Confirm offer"),
         "confirmPay": MessageLookupByLibrary.simpleMessage("Confirm to pay"),
         "confirmPhoneNumber":
@@ -408,8 +420,17 @@ class MessageLookup extends MessageLookupByLibrary {
         "contractDamage":
             MessageLookupByLibrary.simpleMessage("Contract damage"),
         "cookieClause":
-            MessageLookupByLibrary.simpleMessage("Terms of cookies"),
+            MessageLookupByLibrary.simpleMessage("Terms of Cookies"),
+        "cookieFeature": MessageLookupByLibrary.simpleMessage(
+            "However, you may not be able to use all the features of the website."),
         "cookiePolicy": MessageLookupByLibrary.simpleMessage("Cookie policy"),
+        "cookiePolicys": MessageLookupByLibrary.simpleMessage("Cookie Policy"),
+        "cookiePrivacyPolicy":
+            MessageLookupByLibrary.simpleMessage("Privacy Policy"),
+        "cookieTitle": MessageLookupByLibrary.simpleMessage(
+            "We use cookies and technical tools to analyze the traffic of this website and enhance your experience. If you prohibit cookies, it will not affect the normal operation of the website,"),
+        "cookieUserAgreement":
+            MessageLookupByLibrary.simpleMessage("User Agreement"),
         "copy": MessageLookupByLibrary.simpleMessage("Copy"),
         "copyFail": MessageLookupByLibrary.simpleMessage("Copy failed"),
         "copySuc": MessageLookupByLibrary.simpleMessage("Copy successfully"),
@@ -422,7 +443,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "currencySymbol": MessageLookupByLibrary.simpleMessage("\$"),
         "currentHighest":
             MessageLookupByLibrary.simpleMessage("Current highest"),
-        "currentLanguage": m8,
+        "currentLanguage": m9,
         "currentSelling":
             MessageLookupByLibrary.simpleMessage("Current selling"),
         "currentSellingNum": MessageLookupByLibrary.simpleMessage("On sale"),
@@ -430,9 +451,10 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Current version"),
         "currentWanting":
             MessageLookupByLibrary.simpleMessage("Current purchase order"),
-        "currentWantingNum": m9,
+        "currentWantingNum": m10,
         "custom": MessageLookupByLibrary.simpleMessage("Custom"),
-        "customExterior": MessageLookupByLibrary.simpleMessage("Custom Wear"),
+        "customExterior":
+            MessageLookupByLibrary.simpleMessage("Custom Exterior"),
         "customFadePhase":
             MessageLookupByLibrary.simpleMessage("Custom Fade section"),
         "customerServiceCenter":
@@ -444,7 +466,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "deSellingFail":
             MessageLookupByLibrary.simpleMessage("Off sale failed"),
         "decreaseRange": MessageLookupByLibrary.simpleMessage("Decrease range"),
-        "degreeWear": MessageLookupByLibrary.simpleMessage("Wear degree"),
+        "degreeWear": MessageLookupByLibrary.simpleMessage("Exterior"),
         "discountLoans": MessageLookupByLibrary.simpleMessage("Discount"),
         "discountRank": MessageLookupByLibrary.simpleMessage("Discount rank"),
         "doYouPaied":
@@ -457,8 +479,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "dqfBuySuccessMessage": MessageLookupByLibrary.simpleMessage(
             "The seller will send the offer within 12 hours, you need to confirm it within 12 hours after the seller send the offer, please pay attention to the message notification."),
         "endDistance": MessageLookupByLibrary.simpleMessage("From End"),
-        "endWantingToolTips": m10,
-        "error": m11,
+        "endWantingToolTips": m11,
+        "error": m12,
         "errorTipsVerificationCodePleaseInputAgain":
             MessageLookupByLibrary.simpleMessage(
                 "The verification code is incorrect. Please try again."),
@@ -638,7 +660,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "joinedSteam": MessageLookupByLibrary.simpleMessage("Join Steam"),
         "lackBuyerAndSellerTime": MessageLookupByLibrary.simpleMessage(
             "Lack of buyer and seller time"),
-        "languageChangeDesc": m12,
+        "languageChangeDesc": m13,
         "languageChangeTitle":
             MessageLookupByLibrary.simpleMessage("Switch language"),
         "languageChineseSimplified":
@@ -675,7 +697,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "look3d": MessageLookupByLibrary.simpleMessage("3D view"),
         "look3dInfo": MessageLookupByLibrary.simpleMessage(
             "View item\'s 3D model directly in the browser"),
+        "lookAll": MessageLookupByLibrary.simpleMessage("View All"),
         "lookHelps": MessageLookupByLibrary.simpleMessage("Go to the Helps"),
+        "lookMore": MessageLookupByLibrary.simpleMessage("View more"),
         "lookOrder": MessageLookupByLibrary.simpleMessage("To check the order"),
         "lookWant":
             MessageLookupByLibrary.simpleMessage("Check purchase order"),
@@ -691,6 +715,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "mattersNeedAttention":
             MessageLookupByLibrary.simpleMessage("Matters need attention"),
         "maxPrice": MessageLookupByLibrary.simpleMessage("The max price"),
+        "maxPriceDifference":
+            MessageLookupByLibrary.simpleMessage("Price difference list"),
         "maxWantPrice": MessageLookupByLibrary.simpleMessage(
             "The max purchase order price"),
         "maxWithdraw": MessageLookupByLibrary.simpleMessage("Maximum withdraw"),
@@ -740,6 +766,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Failure to modify price"),
         "monetaryUnit": MessageLookupByLibrary.simpleMessage("Baht"),
         "more": MessageLookupByLibrary.simpleMessage("More"),
+        "moreInformation": m14,
         "musicBoxSpecialArea":
             MessageLookupByLibrary.simpleMessage("Music kit area"),
         "musicBoxSpecialAreaIntro": MessageLookupByLibrary.simpleMessage(
@@ -898,7 +925,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "Please go to My Wallet to check"),
         "pleaseInputApiKey":
             MessageLookupByLibrary.simpleMessage("Please enter the API key"),
-        "pleaseInputBankCardNumberWithLength": m13,
+        "pleaseInputBankCardNumberWithLength": m15,
         "pleaseInputPhoneNumber": MessageLookupByLibrary.simpleMessage(
             "Please enter your phone number"),
         "pleaseInputRealCodeVerification": MessageLookupByLibrary.simpleMessage(
@@ -911,7 +938,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "Please enter the verification code"),
         "pleaseInputWithdrawAmount": MessageLookupByLibrary.simpleMessage(
             "Please enter the withdrawal amount"),
-        "pleaseInputYour": m14,
+        "pleaseInputYour": m16,
         "pleaseLogin": MessageLookupByLibrary.simpleMessage("Please login"),
         "pleaseManualSettingAPIKey": MessageLookupByLibrary.simpleMessage(
             "The API KEY is not set. Set it manually"),
@@ -944,7 +971,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "published": MessageLookupByLibrary.simpleMessage("Published"),
         "purchaseDetails":
             MessageLookupByLibrary.simpleMessage("Purchase details"),
-        "purchaser": m15,
+        "purchaser": m17,
         "querying": MessageLookupByLibrary.simpleMessage("Querying"),
         "quickSellProcess":
             MessageLookupByLibrary.simpleMessage("Quick selling process"),
@@ -970,7 +997,7 @@ class MessageLookup extends MessageLookupByLibrary {
                 "No need to confirm the registration date when receiving items"),
         "receiveGoodsOrder":
             MessageLookupByLibrary.simpleMessage("Receipt order"),
-        "recentOrderNumbers": m16,
+        "recentOrderNumbers": m18,
         "recentOrders":
             MessageLookupByLibrary.simpleMessage("The recent order"),
         "recently": MessageLookupByLibrary.simpleMessage("Recently"),
@@ -984,9 +1011,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "rechargeNote": MessageLookupByLibrary.simpleMessage("Top up notice"),
         "rechargeNote1": MessageLookupByLibrary.simpleMessage(
             "1. The top up balance is non-cash balance, which can only be used for items purchase and purchase, not cash withdrawal."),
-        "rechargeNote2": m17,
+        "rechargeNote1Us": MessageLookupByLibrary.simpleMessage(
+            "1. No charge from CS2GO for each recharge"),
+        "rechargeNote2": m19,
+        "rechargeNote2Us": m20,
         "rechargeNote3": MessageLookupByLibrary.simpleMessage(
             "3.A refund service charge of 1% of the recharge amount will be charged for the refund."),
+        "rechargeNote3Us": MessageLookupByLibrary.simpleMessage(
+            "3. The balance cannot be withdrawn"),
         "rechargeNote4": MessageLookupByLibrary.simpleMessage(
             "4. Please contact customer service in case of any problem in recharging"),
         "recommendPrice":
@@ -1048,7 +1080,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "The selected items have been cleared"),
         "sellCountLimited": MessageLookupByLibrary.simpleMessage(
             "The quantity limit on sale has been exceeded"),
-        "sellEarningsTips": m18,
+        "sellEarningsTips": m21,
         "sellError": MessageLookupByLibrary.simpleMessage("Sell failure"),
         "sellGoodsOrder":
             MessageLookupByLibrary.simpleMessage("Shipping Order"),
@@ -1204,14 +1236,14 @@ class MessageLookup extends MessageLookupByLibrary {
             "The seller needs to ensure that the printing information of the items on sale is consistent with the inventory, and scraping the printing before shipment will lead to the account being banned"),
         "stickers": MessageLookupByLibrary.simpleMessage("Stickers"),
         "stickersAbrasion":
-            MessageLookupByLibrary.simpleMessage("Stickers Wear value"),
+            MessageLookupByLibrary.simpleMessage("Stickers Exterior value"),
         "storeStatus": MessageLookupByLibrary.simpleMessage("Store status"),
         "submitFailedPleaseRetryOrContactCS":
             MessageLookupByLibrary.simpleMessage(
                 "Submit failed, please retry or contact customer service."),
-        "submittedAndWillTransferredAfterDays": m19,
+        "submittedAndWillTransferredAfterDays": m22,
         "success": MessageLookupByLibrary.simpleMessage("Succeed"),
-        "successDownTheShelvesResultNumberNotice": m20,
+        "successDownTheShelvesResultNumberNotice": m23,
         "successfulExchange":
             MessageLookupByLibrary.simpleMessage("Redemption succeeded"),
         "supplyAndSendOffer":
@@ -1240,7 +1272,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "Failed to terminate the purchase"),
         "terminationWant":
             MessageLookupByLibrary.simpleMessage("Termination of purchase"),
-        "testTwoParameters": m21,
+        "testTwoParameters": m24,
         "thirtySendSucRate": MessageLookupByLibrary.simpleMessage(
             "30 days delivery success rate"),
         "thirtySendTime": MessageLookupByLibrary.simpleMessage(
@@ -1261,8 +1293,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "toTheShelves": MessageLookupByLibrary.simpleMessage("On sale"),
         "toTheShelvesConfirm":
             MessageLookupByLibrary.simpleMessage("On sale confirm"),
-        "toTheShelvesResultNumberNotice": m22,
+        "toTheShelvesResultNumberNotice": m25,
         "today": MessageLookupByLibrary.simpleMessage("Today"),
+        "todayGoodPrice": MessageLookupByLibrary.simpleMessage("Lower price"),
         "tooManyWithdraw": MessageLookupByLibrary.simpleMessage(
             "The number of withdrawals that day has reached the maximum."),
         "tooMuchBuyOrderPleaseTryAgainLater":
@@ -1272,7 +1305,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "There are too many pending purchase orders to initiate new purchase orders."),
         "tooMuchOrderWaitingSendTrade": MessageLookupByLibrary.simpleMessage(
             "There are too many currently waiting orders to initiate new purchase orders."),
-        "totalGoodsNumber": m23,
+        "totalGoodsNumber": m26,
         "totalSell": MessageLookupByLibrary.simpleMessage("Total sell"),
         "totalToPay": MessageLookupByLibrary.simpleMessage("The total payment"),
         "tradeAfterFillSteamInfoInMyPageContinue":
@@ -1334,6 +1367,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "unknownWay": MessageLookupByLibrary.simpleMessage("Unknown way"),
         "unpublished": MessageLookupByLibrary.simpleMessage("Unpublished"),
         "updateNow": MessageLookupByLibrary.simpleMessage("Up date now"),
+        "usHomeIntroduce": MessageLookupByLibrary.simpleMessage(
+            "The lowest price in the whole net is CS2GO"),
         "useNewBankCardToWithdraw": MessageLookupByLibrary.simpleMessage(
             "Use new bank card to withdraw"),
         "userAgreement": MessageLookupByLibrary.simpleMessage("User agreement"),
@@ -1400,7 +1435,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Purchase instructions"),
         "wantLaunch":
             MessageLookupByLibrary.simpleMessage("Launch a purchase order"),
-        "wantNoticeFirst": m24,
+        "wantNoticeFirst": m27,
         "wantNoticeFirstSuffix": MessageLookupByLibrary.simpleMessage(
             "Otherwise deduct 2% of the purchase amount to the seller as compensation."),
         "wantNoticeSecond": MessageLookupByLibrary.simpleMessage(
@@ -1425,7 +1460,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "wanting": MessageLookupByLibrary.simpleMessage("Purchasing order"),
         "weaponMall": MessageLookupByLibrary.simpleMessage("Items store"),
         "web2dView": MessageLookupByLibrary.simpleMessage("2D view"),
-        "webAbrasion": m25,
+        "webAbrasion": m28,
         "webActivityCumulativeRecharge":
             MessageLookupByLibrary.simpleMessage("Cumulative top-up award"),
         "webActivityFreeLottery":
@@ -1508,7 +1543,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Remaining times"),
         "webOk": MessageLookupByLibrary.simpleMessage("OK"),
         "webPaidMyDues": MessageLookupByLibrary.simpleMessage("I have paid"),
-        "webPaintSeed": m26,
+        "webPaintSeed": m29,
         "webPayMethods":
             MessageLookupByLibrary.simpleMessage("Payment methods"),
         "webPaymentIntroduced": MessageLookupByLibrary.simpleMessage(
@@ -1554,7 +1589,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Welfare big broadcast!!"),
         "webShareGoodNewsToFriend": MessageLookupByLibrary.simpleMessage(
             "Share the good news to your friends."),
-        "webSkinNumber": m27,
+        "webSkinNumber": m30,
         "webSteamDescrip":
             MessageLookupByLibrary.simpleMessage("Steam trade status"),
         "webSteamMsgDefect": MessageLookupByLibrary.simpleMessage(
@@ -1570,21 +1605,26 @@ class MessageLookup extends MessageLookupByLibrary {
         "webWantBid": MessageLookupByLibrary.simpleMessage("Bid"),
         "webYouHavRecharge":
             MessageLookupByLibrary.simpleMessage("You have topped up."),
-        "webYourFriendInviteCode": m28,
-        "webYourTotalLotteryTimes": m29,
+        "webYourFriendInviteCode": m31,
+        "webYourTotalLotteryTimes": m32,
         "wechatPay": MessageLookupByLibrary.simpleMessage("WechatPay"),
+        "welcomeCs2goCookie":
+            MessageLookupByLibrary.simpleMessage("Welcome to CS2GO"),
         "welcomeToCS2GO":
             MessageLookupByLibrary.simpleMessage("Welcome to CS2GO"),
         "whatIs": MessageLookupByLibrary.simpleMessage("What is"),
         "whycs2go": MessageLookupByLibrary.simpleMessage("Why choose CS2GO？"),
+        "withIn30Days": MessageLookupByLibrary.simpleMessage("Within 30 days"),
+        "withIn3Days": MessageLookupByLibrary.simpleMessage("Within 3 days"),
+        "withIn7Days": MessageLookupByLibrary.simpleMessage("Within 7 days"),
         "withdrawAmount":
             MessageLookupByLibrary.simpleMessage("Money to withdraw"),
         "withdrawIncomeAccount":
             MessageLookupByLibrary.simpleMessage("Account to receive"),
         "withdrawLog": MessageLookupByLibrary.simpleMessage("Withdraw history"),
         "withdrawNote": MessageLookupByLibrary.simpleMessage("Withdraw notice"),
-        "withdrawNote1": m30,
-        "withdrawNote2": m31,
+        "withdrawNote1": m33,
+        "withdrawNote2": m34,
         "withdrawNote3": MessageLookupByLibrary.simpleMessage(
             "3. For large withdrawals, please"),
         "withdrawNote4": MessageLookupByLibrary.simpleMessage(
@@ -1594,14 +1634,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "yesterday": MessageLookupByLibrary.simpleMessage("Yesterday"),
         "youCancelOrder": MessageLookupByLibrary.simpleMessage(
             "You have cancelled the order"),
-        "youHaveBuyTradeOfferNeedsHandle": m32,
-        "youHaveSellTradeOfferNeedsHandle": m33,
-        "youShouldResponseInTimeAfterBuy": m34,
+        "youHaveBuyTradeOfferNeedsHandle": m35,
+        "youHaveSellTradeOfferNeedsHandle": m36,
+        "youShouldResponseInTimeAfterBuy": m37,
         "yourAccountBuyForbidden": MessageLookupByLibrary.simpleMessage(
             "It is detected that your account has been violated and the purchase function has been banned. Please try again later"),
-        "yourAccountForbidden": m35,
-        "yourInviteCode": m36,
-        "yourInviteUrl": m37,
+        "yourAccountForbidden": m38,
+        "yourInviteCode": m39,
+        "yourInviteUrl": m40,
         "yourSteamHasNoGuard": MessageLookupByLibrary.simpleMessage(
             "Your Steam account has no guard"),
         "yourSteamInventoryInvisiblePleaseOpenIt":

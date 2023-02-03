@@ -880,10 +880,10 @@ class S {
     );
   }
 
-  /// `Stickers Wear value`
+  /// `Stickers Exterior value`
   String get stickersAbrasion {
     return Intl.message(
-      'Stickers Wear value',
+      'Stickers Exterior value',
       name: 'stickersAbrasion',
       desc: '',
       args: [],
@@ -2720,10 +2720,10 @@ class S {
     );
   }
 
-  /// `Wear value: {code}`
+  /// `Exteriorvalue: {code}`
   String webAbrasion(Object code) {
     return Intl.message(
-      'Wear value: $code',
+      'Exteriorvalue: $code',
       name: 'webAbrasion',
       desc: '',
       args: [code],
@@ -3390,10 +3390,10 @@ class S {
     );
   }
 
-  /// `Terms of cookies`
+  /// `Terms of Cookies`
   String get cookieClause {
     return Intl.message(
-      'Terms of cookies',
+      'Terms of Cookies',
       name: 'cookieClause',
       desc: '',
       args: [],
@@ -5770,10 +5770,10 @@ class S {
     );
   }
 
-  /// `Wear value`
+  /// `Exterior value`
   String get abrasion {
     return Intl.message(
-      'Wear value',
+      'Exterior value',
       name: 'abrasion',
       desc: '',
       args: [],
@@ -7430,10 +7430,10 @@ class S {
     );
   }
 
-  /// `Custom Wear`
+  /// `Custom Exterior`
   String get customExterior {
     return Intl.message(
-      'Custom Wear',
+      'Custom Exterior',
       name: 'customExterior',
       desc: '',
       args: [],
@@ -7890,10 +7890,10 @@ class S {
     );
   }
 
-  /// `Wear degree`
+  /// `Exterior`
   String get degreeWear {
     return Intl.message(
-      'Wear degree',
+      'Exterior',
       name: 'degreeWear',
       desc: '',
       args: [],
@@ -9310,33 +9310,254 @@ class S {
     );
   }
 
-  /// `您的邀请码：{code}`
+  /// `your invitation code：{code}`
   String yourInviteCode(Object code) {
     return Intl.message(
-      '您的邀请码：$code',
+      'your invitation code：$code',
       name: 'yourInviteCode',
       desc: '',
       args: [code],
     );
   }
 
-  /// `您的邀请链接：{url}`
+  /// `your invitation link：{url}`
   String yourInviteUrl(Object url) {
     return Intl.message(
-      '您的邀请链接：$url',
+      'your invitation link：$url',
       name: 'yourInviteUrl',
       desc: '',
       args: [url],
     );
   }
 
-  /// `共{number}件饰品`
+  /// `{number} items in total`
   String totalGoodsNumber(Object number) {
     return Intl.message(
-      '共$number件饰品',
+      '$number items in total',
       name: 'totalGoodsNumber',
       desc: '',
       args: [number],
+    );
+  }
+
+  /// `Price difference list`
+  String get maxPriceDifference {
+    return Intl.message(
+      'Price difference list',
+      name: 'maxPriceDifference',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Within 3 days`
+  String get withIn3Days {
+    return Intl.message(
+      'Within 3 days',
+      name: 'withIn3Days',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Within 7 days`
+  String get withIn7Days {
+    return Intl.message(
+      'Within 7 days',
+      name: 'withIn7Days',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Within 30 days`
+  String get withIn30Days {
+    return Intl.message(
+      'Within 30 days',
+      name: 'withIn30Days',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `compare`
+  String get compareShort {
+    return Intl.message(
+      'compare',
+      name: 'compareShort',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Lower price`
+  String get todayGoodPrice {
+    return Intl.message(
+      'Lower price',
+      name: 'todayGoodPrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `View All`
+  String get lookAll {
+    return Intl.message(
+      'View All',
+      name: 'lookAll',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The lowest price in the whole net is CS2GO`
+  String get usHomeIntroduce {
+    return Intl.message(
+      'The lowest price in the whole net is CS2GO',
+      name: 'usHomeIntroduce',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `View more`
+  String get lookMore {
+    return Intl.message(
+      'View more',
+      name: 'lookMore',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Relative to {name}`
+  String beRelativeToUsedForPriceRelations(Object name) {
+    return Intl.message(
+      'Relative to $name',
+      name: 'beRelativeToUsedForPriceRelations',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Welcome to CS2GO`
+  String get welcomeCs2goCookie {
+    return Intl.message(
+      'Welcome to CS2GO',
+      name: 'welcomeCs2goCookie',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We use cookies and technical tools to analyze the traffic of this website and enhance your experience. If you prohibit cookies, it will not affect the normal operation of the website,`
+  String get cookieTitle {
+    return Intl.message(
+      'We use cookies and technical tools to analyze the traffic of this website and enhance your experience. If you prohibit cookies, it will not affect the normal operation of the website,',
+      name: 'cookieTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `However, you may not be able to use all the features of the website.`
+  String get cookieFeature {
+    return Intl.message(
+      'However, you may not be able to use all the features of the website.',
+      name: 'cookieFeature',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `For more information, see our {userAgreement}&{privacyPolicy} and {cookiePolicy}`
+  String moreInformation(
+      Object userAgreement, Object privacyPolicy, Object cookiePolicy) {
+    return Intl.message(
+      'For more information, see our $userAgreement&$privacyPolicy and $cookiePolicy',
+      name: 'moreInformation',
+      desc: '',
+      args: [userAgreement, privacyPolicy, cookiePolicy],
+    );
+  }
+
+  /// `Allow cookies`
+  String get allowCookie {
+    return Intl.message(
+      'Allow cookies',
+      name: 'allowCookie',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Prohibit Cookies`
+  String get banCookie {
+    return Intl.message(
+      'Prohibit Cookies',
+      name: 'banCookie',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `User Agreement`
+  String get cookieUserAgreement {
+    return Intl.message(
+      'User Agreement',
+      name: 'cookieUserAgreement',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Privacy Policy`
+  String get cookiePrivacyPolicy {
+    return Intl.message(
+      'Privacy Policy',
+      name: 'cookiePrivacyPolicy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cookie Policy`
+  String get cookiePolicys {
+    return Intl.message(
+      'Cookie Policy',
+      name: 'cookiePolicys',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `1. No charge from CS2GO for each recharge`
+  String get rechargeNote1Us {
+    return Intl.message(
+      '1. No charge from CS2GO for each recharge',
+      name: 'rechargeNote1Us',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `2. Each recharge limit is {min} - {max} USD`
+  String rechargeNote2Us(Object min, Object max) {
+    return Intl.message(
+      '2. Each recharge limit is $min - $max USD',
+      name: 'rechargeNote2Us',
+      desc: '',
+      args: [min, max],
+    );
+  }
+
+  /// `3. The balance cannot be withdrawn`
+  String get rechargeNote3Us {
+    return Intl.message(
+      '3. The balance cannot be withdrawn',
+      name: 'rechargeNote3Us',
+      desc: '',
+      args: [],
     );
   }
 }
