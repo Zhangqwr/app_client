@@ -75,10 +75,14 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
     required this.data,
     this.priceController,
     this.enableComment = false,
+    this.enableTyping = true,
     this.priceFocusNode,
   }) : super(key: key);
   final ModifyPriceStockDate data;
   final bool enableComment;
+
+  /// 是否允许输入
+  final bool enableTyping;
   final TextEditingController? priceController;
   final FocusNode? priceFocusNode;
   late final _commentController = TextEditingController(
@@ -240,6 +244,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                   inputFormatters: inputFormatters,
                   controller: editingController,
                   focusNode: focusNode,
+                  enabled: enableTyping,
                   decoration: InputDecoration(
                     isDense: true,
                     filled: true,

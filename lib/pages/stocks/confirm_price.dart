@@ -115,7 +115,7 @@ class _ConfirmPricePageState extends State<ConfirmPricePage> {
           );
           final response = await BaseNetWork.instance.openapi
               .getMarketApi()
-              .marketOnSells(
+              .marketOnSells2(
                 appAssetsIn:
                     AppAssetsIn((b) => b..data = ListBuilder<AppAssetIn>(data)),
               );
@@ -150,18 +150,37 @@ class _ConfirmPricePageState extends State<ConfirmPricePage> {
           AppDialog.dismiss(context);
 
           // 展示上架结果
-          final successCount = response.data!.data!;
+          final successCount =
+              widget.items.length - response.data!.data!.length;
           // 打点：上报上架结果
           EventTrackerInventory.confirmPricePageArriveResult(successCount == 0
               ? '失败'
               : (successCount == widget.items.length ? '成功' : '部分成功'));
-          await presentInventoryOnlineSuccessDialog(
-            context,
-            successCount: successCount,
-            items: widget.items,
-          );
-          widget.onSuccess?.call();
-          context.router.pop();
+
+          /// 全部成功直接提示弹窗
+          if (successCount == widget.items.length) {
+            await presentInventoryOnlineSuccessDialog(
+              context,
+              successCount: successCount,
+              items: widget.items,
+            );
+            widget.onSuccess?.call();
+            context.router.pop();
+          } else {
+            /// 部分成功显示失败的原因
+            response.data!.data!.forEach((p0) {
+              widget.items
+                  .firstWhere((element) => element.appAsset == p0.id)
+                  .failReason = p0.msg;
+            });
+            // widget.items.forEach((element) {
+            //   element.failReason = "测试的错误原因";
+            // });
+            setState(() {});
+            if (successCount > 0) {
+              widget.onSuccess?.call();
+            }
+          }
         } catch (e) {
           toastInfo(e.asErrorString());
           _dialogActionEnabled.add(true);

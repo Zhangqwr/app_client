@@ -208,6 +208,7 @@ class _PriceResolverState extends State<PriceResolver> {
   _reset() {
     widget.items.forEach((element) {
       element.offer = null;
+      element.failReason = null;
     });
   }
 
@@ -247,6 +248,7 @@ class _PriceResolverState extends State<PriceResolver> {
                     priceController:
                         _controllerPocket.getValue(byKey: data.appAsset),
                     priceFocusNode: _focusNodesPocket.getValue(byKey: index),
+                    enableTyping: !failMode,
                   );
                 },
                 itemCount: _items.length,
