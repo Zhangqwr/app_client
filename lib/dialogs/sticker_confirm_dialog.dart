@@ -1,7 +1,9 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/user-preferences-key.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:flutter/material.dart';
+import 'package:sp_util/sp_util.dart';
 
 Future<bool?> presentStickerConfirmDialog(BuildContext context) {
   return AppDialog<bool>(
@@ -27,7 +29,7 @@ Future<bool?> presentStickerConfirmDialog(BuildContext context) {
       padding: EdgeInsets.only(top: 15),
       child: InkWell(
         onTap: () {
-          // SpUtil.putBool(UserPreferencesKey.skipConfirmSticker, true);
+          SpUtil.putBool(UserPreferencesKey.skipConfirmSticker, true);
           AppDialog.dismiss(context, true);
         },
         child: Text(
