@@ -1,4 +1,4 @@
-import 'package:badges/badges.dart';
+import 'package:badges/badges.dart' as VendorUI;
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
@@ -136,13 +136,13 @@ class _MessageSublistPageState extends State<MessageSublistPage>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Badge(
+            VendorUI.Badge(
               showBadge: !item.isRead,
               toAnimate: false,
               elevation: 0,
-              shape: BadgeShape.square,
+              shape: VendorUI.BadgeShape.square,
               borderRadius: BorderRadius.circular(9),
-              position: BadgePosition.topEnd(top: 0, end: -5),
+              position: VendorUI.BadgePosition.topEnd(top: 0, end: -5),
               padding: const EdgeInsets.all(3),
               child: Text(
                 item.base.title ?? '',

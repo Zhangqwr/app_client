@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:badges/badges.dart';
+import 'package:badges/badges.dart' as VendorUI;
 import 'package:cs2go_app/constants/agreement.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
@@ -111,8 +111,7 @@ class _AboutPageState extends State<AboutPage> {
                                     style: TextStyle(
                                         color: Color(0xff333333),
                                         fontSize: 16)),
-                                Text(
-                                    versionText,
+                                Text(versionText,
                                     style: TextStyle(
                                         color: Color(0xff666666), fontSize: 16))
                               ],
@@ -131,11 +130,13 @@ class _AboutPageState extends State<AboutPage> {
                                 InkWell(
                                   child: Row(
                                     children: [
-                                      Badge(
+                                      VendorUI.Badge(
                                         showBadge: isNewVersion,
                                         // 隐藏红点提示
-                                        position: BadgePosition.topEnd(
-                                            top: -12, end: -10),
+                                        position: VendorUI.BadgePosition.topEnd(
+                                          top: -12,
+                                          end: -10,
+                                        ),
                                         elevation: 0,
                                         padding: const EdgeInsets.all(4.0),
                                         badgeContent: Text(''),

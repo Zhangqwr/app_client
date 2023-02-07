@@ -1,5 +1,5 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:badges/badges.dart';
+import 'package:badges/badges.dart' as VendorUI;
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
@@ -517,8 +517,7 @@ class _MyselfState extends State<Myself> {
           name: S.current.redeemCode,
           icon: Assets.images.my.iconMenuExchange,
           command: (BuildContext context) {
-            NavigatorUtils.push(
-                context, ExchangeCodePageRoute());
+            NavigatorUtils.push(context, ExchangeCodePageRoute());
           },
         ),
         // 帮助中心
@@ -670,11 +669,11 @@ class _MyselfState extends State<Myself> {
                   realMenu.command!(context);
                 }
               },
-              icon: Badge(
+              icon: VendorUI.Badge(
                 showBadge: showBadge,
                 toAnimate: false,
-                shape: BadgeShape.circle,
-                position: BadgePosition.topEnd(top: -12, end: -5),
+                shape: VendorUI.BadgeShape.circle,
+                position: VendorUI.BadgePosition.topEnd(top: -12, end: -5),
                 elevation: 0,
                 // position: BadgePosition.topEnd(top: -12, end: -20),
                 padding: const EdgeInsets.all(3),
