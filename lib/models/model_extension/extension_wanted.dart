@@ -77,7 +77,7 @@ extension EffectiveCheck on Wanted {
   String get showMaxWantedPrice {
     String result = '${S.current.currentHighest}：';
     final price =
-        item?.localMaxWantedPrice.toStringAsFixed(2).insertSymbolAtStart();
+        item?.localMaxWantedPrice?.toStringAsFixed(2).insertSymbolAtStart();
     result += price ?? '--';
     return result;
   }

@@ -78,7 +78,7 @@ class SellingInventory implements SteamStockData, ModifyPriceStockDate {
   double get steamPrice => base.localSteamPrice.toDouble();
 
   @override
-  String get currency => base.currencyLocal;
+  String get currency => base.currencyLocal ?? "-";
 
   /// 我的库存就是在售卖中的
   @override

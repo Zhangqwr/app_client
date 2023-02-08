@@ -311,7 +311,7 @@ Widget buildNode(BuildContext context, Wanted item) {
                                 children: <TextSpan>[
                                   TextSpan(
                                     text:
-                                        '（${S.current.currentHighest}：${item.item!.localMaxWantedPrice.toStringAsFixed(2).insertSymbolAtStart()}）',
+                                        '（${S.current.currentHighest}：${item.item!.localMaxWantedPrice?.toStringAsFixed(2).insertSymbolAtStart()}）',
                                     style: const TextStyle(
                                       color: AppColors.grayText,
                                       fontSize: 13.0,

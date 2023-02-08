@@ -34,7 +34,7 @@ class GetPriceShowWidget extends StatefulWidget {
   const GetPriceShowWidget(
       {Key? key,
       this.price,
-      required this.currency,
+      this.currency,
       this.currencySize = 24,
       this.priceSize = 32,
       this.currencyLetterSpacing = 4.0,
