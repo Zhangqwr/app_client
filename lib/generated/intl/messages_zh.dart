@@ -206,6 +206,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "绑定Steam遇到问题？请前往“帮助中心”“问题反馈”进行反馈"),
         "bindSteamTradeLink":
             MessageLookupByLibrary.simpleMessage("绑定Steam交易链接"),
+        "bindingSucceeded": MessageLookupByLibrary.simpleMessage("绑定成功"),
         "buyDqfPaymentNotice": MessageLookupByLibrary.simpleMessage(
             "您支付成功后，卖家12小时内发货，您需要在12小时内收货"),
         "buyError": MessageLookupByLibrary.simpleMessage("购买失败"),
@@ -729,6 +730,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("请前往Steam令牌确认"),
         "pleaseDownloadAppToRevealOrders": MessageLookupByLibrary.simpleMessage(
             "您需要在有限的时间内接收饰品，请下载APP，即时查看订单状态"),
+        "pleaseEnterTheCorrectInvitationCode":
+            MessageLookupByLibrary.simpleMessage("请输入正确的邀请码"),
         "pleaseExchangeCode": MessageLookupByLibrary.simpleMessage("请输入兑换码"),
         "pleaseFillNextInfoBeforeSell":
             MessageLookupByLibrary.simpleMessage("上架饰品请先完善以下信息"),
@@ -1045,6 +1048,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "tooMuchOrderWaitingSendTrade":
             MessageLookupByLibrary.simpleMessage("当前等待报价订单过多，无法发起新的购买订单。"),
         "totalGoodsNumber": m26,
+        "totalPrice": MessageLookupByLibrary.simpleMessage("总价"),
         "totalSell": MessageLookupByLibrary.simpleMessage("共售出"),
         "totalToPay": MessageLookupByLibrary.simpleMessage("总支付"),
         "tradeAfterFillSteamInfoInMyPageContinue":
@@ -1097,8 +1101,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "unknownWay": MessageLookupByLibrary.simpleMessage("未知方式"),
         "unpublished": MessageLookupByLibrary.simpleMessage("未公开"),
         "updateNow": MessageLookupByLibrary.simpleMessage("立即更新"),
-        "usHomeIntroduce":
-            MessageLookupByLibrary.simpleMessage("全网最低价 尽在CS2GO"),
+        "usHomeIntroduce": MessageLookupByLibrary.simpleMessage("全网好价尽在CS2GO"),
         "useNewBankCardToWithdraw":
             MessageLookupByLibrary.simpleMessage("使用新银行卡提现"),
         "userAgreement": MessageLookupByLibrary.simpleMessage("服务条款"),
@@ -1321,9 +1324,6 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage(
                 "检测到您的Steam库存没有公开，请先设置为公开（设置生效后存在延迟）"),
         "yourSteamUnableToTradePleaseTryAgainLater":
-            MessageLookupByLibrary.simpleMessage("您的Steam无法交易，请稍后再试"),
-        "zeroFormalities": MessageLookupByLibrary.simpleMessage("0%手续费"),
-        "zeroFormalitiesInfo":
-            MessageLookupByLibrary.simpleMessage("在CS2GO交易不需要任何手续费")
+            MessageLookupByLibrary.simpleMessage("您的Steam无法交易，请稍后再试")
       };
 }

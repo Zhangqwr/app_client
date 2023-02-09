@@ -340,10 +340,10 @@ class S {
     );
   }
 
-  /// `My purchase`
+  /// `Orders`
   String get mineMenuSectionTitleMyBuy {
     return Intl.message(
-      'My purchase',
+      'Orders',
       name: 'mineMenuSectionTitleMyBuy',
       desc: '',
       args: [],
@@ -630,10 +630,10 @@ class S {
     );
   }
 
-  /// `On sale`
+  /// `On sell`
   String get currentSellingNum {
     return Intl.message(
-      'On sale',
+      'On sell',
       name: 'currentSellingNum',
       desc: '',
       args: [],
@@ -650,10 +650,10 @@ class S {
     );
   }
 
-  /// `Account setting`
+  /// `Account Setting`
   String get settingAccount {
     return Intl.message(
-      'Account setting',
+      'Account Setting',
       name: 'settingAccount',
       desc: '',
       args: [],
@@ -1400,20 +1400,20 @@ class S {
     );
   }
 
-  /// `Buyer join Steam：en`
+  /// `Buyer join Steam：`
   String get buyerJoinSteam {
     return Intl.message(
-      'Buyer join Steam：en',
+      'Buyer join Steam：',
       name: 'buyerJoinSteam',
       desc: '',
       args: [],
     );
   }
 
-  /// `Seller join Steam：en`
+  /// `Seller join Steam：`
   String get sellerJoinSteam {
     return Intl.message(
-      'Seller join Steam：en',
+      'Seller join Steam：',
       name: 'sellerJoinSteam',
       desc: '',
       args: [],
@@ -1630,10 +1630,10 @@ class S {
     );
   }
 
-  /// `Method of payment`
+  /// `Payment methods`
   String get payType {
     return Intl.message(
-      'Method of payment',
+      'Payment methods',
       name: 'payType',
       desc: '',
       args: [],
@@ -1860,10 +1860,10 @@ class S {
     );
   }
 
-  /// `Reference price`
+  /// `Suggested price`
   String get referencePrice {
     return Intl.message(
-      'Reference price',
+      'Suggested price',
       name: 'referencePrice',
       desc: '',
       args: [],
@@ -2760,10 +2760,10 @@ class S {
     );
   }
 
-  /// `Login / Register`
+  /// `SIGN IN / SING UP`
   String get loginOrRegister {
     return Intl.message(
-      'Login / Register',
+      'SIGN IN / SING UP',
       name: 'loginOrRegister',
       desc: '',
       args: [],
@@ -2780,10 +2780,10 @@ class S {
     );
   }
 
-  /// `Login by Steam`
+  /// `Sign in by Steam`
   String get loginBySteam {
     return Intl.message(
-      'Login by Steam',
+      'Sign in by Steam',
       name: 'loginBySteam',
       desc: '',
       args: [],
@@ -3260,10 +3260,10 @@ class S {
     );
   }
 
-  /// `Transaction flow details`
+  /// `History Of Transactions`
   String get flowDetails {
     return Intl.message(
-      'Transaction flow details',
+      'History Of Transactions',
       name: 'flowDetails',
       desc: '',
       args: [],
@@ -4070,10 +4070,10 @@ class S {
     );
   }
 
-  /// `By logging in or registering, means you agree to the terms.`
+  /// `By sign in or sign up you agree to the terms.`
   String get agreementTips {
     return Intl.message(
-      'By logging in or registering, means you agree to the terms.',
+      'By sign in or sign up you agree to the terms.',
       name: 'agreementTips',
       desc: '',
       args: [],
@@ -5760,10 +5760,10 @@ class S {
     );
   }
 
-  /// `Scan code to download`
+  /// `download cs2go`
   String get webDownloadApp {
     return Intl.message(
-      'Scan code to download',
+      'download cs2go',
       name: 'webDownloadApp',
       desc: '',
       args: [],
@@ -7470,26 +7470,6 @@ class S {
     );
   }
 
-  /// `0% service charge`
-  String get zeroFormalities {
-    return Intl.message(
-      '0% service charge',
-      name: 'zeroFormalities',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `No service charge at CS2GO`
-  String get zeroFormalitiesInfo {
-    return Intl.message(
-      'No service charge at CS2GO',
-      name: 'zeroFormalitiesInfo',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `3D view`
   String get look3d {
     return Intl.message(
@@ -7520,10 +7500,10 @@ class S {
     );
   }
 
-  /// `Login by Steam`
+  /// `Sign in by Steam`
   String get step1Title {
     return Intl.message(
-      'Login by Steam',
+      'Sign in by Steam',
       name: 'step1Title',
       desc: '',
       args: [],
@@ -7680,10 +7660,10 @@ class S {
     );
   }
 
-  /// `Reference price`
+  /// `Suggested price`
   String get referencePrices {
     return Intl.message(
-      'Reference price',
+      'Suggested price',
       name: 'referencePrices',
       desc: '',
       args: [],
@@ -8380,10 +8360,10 @@ class S {
     );
   }
 
-  /// `Steam reference price`
+  /// `Steam suggested price`
   String get steamReferencePrice {
     return Intl.message(
-      'Steam reference price',
+      'Steam suggested price',
       name: 'steamReferencePrice',
       desc: '',
       args: [],
@@ -9160,10 +9140,10 @@ class S {
     );
   }
 
-  /// `Rising list`
+  /// `Increase list`
   String get rankingIncrease {
     return Intl.message(
-      'Rising list',
+      'Increase list',
       name: 'rankingIncrease',
       desc: '',
       args: [],
@@ -9340,10 +9320,10 @@ class S {
     );
   }
 
-  /// `Price difference list`
+  /// `Differential list`
   String get maxPriceDifference {
     return Intl.message(
-      'Price difference list',
+      'Differential list',
       name: 'maxPriceDifference',
       desc: '',
       args: [],
@@ -9380,10 +9360,10 @@ class S {
     );
   }
 
-  /// `compare`
+  /// `vs`
   String get compareShort {
     return Intl.message(
-      'compare',
+      'vs',
       name: 'compareShort',
       desc: '',
       args: [],
@@ -9410,10 +9390,10 @@ class S {
     );
   }
 
-  /// `The lowest price in the whole net is CS2GO`
+  /// `Find the best price for you here`
   String get usHomeIntroduce {
     return Intl.message(
-      'The lowest price in the whole net is CS2GO',
+      'Find the best price for you here',
       name: 'usHomeIntroduce',
       desc: '',
       args: [],
@@ -9556,6 +9536,36 @@ class S {
     return Intl.message(
       '3. The balance cannot be withdrawn',
       name: 'rechargeNote3Us',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bind successfully`
+  String get bindingSucceeded {
+    return Intl.message(
+      'Bind successfully',
+      name: 'bindingSucceeded',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter the correct invitation code`
+  String get pleaseEnterTheCorrectInvitationCode {
+    return Intl.message(
+      'Please enter the correct invitation code',
+      name: 'pleaseEnterTheCorrectInvitationCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Amount`
+  String get totalPrice {
+    return Intl.message(
+      'Amount',
+      name: 'totalPrice',
       desc: '',
       args: [],
     );

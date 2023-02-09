@@ -186,7 +186,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "autoReceiveGoodsDialogTip": MessageLookupByLibrary.simpleMessage(
             "หลังจากเปิดใช้การรับอัตโนมัติ ระบบคำสั่งซื้อที่ผู้ขายเริ่มต้นใบเสนอราคาจะได้รับสินค้าโดยอัตโนมัติ"),
         "autoReceiveGoodsTips": MessageLookupByLibrary.simpleMessage(
-            "หลังจากเปิดแล้ว คำสั่งซื้อที่เริ่มต้นโดยผู้ขายไม่จำเป็นต้องรับใบเสนอราคาด้วยตนเอง ระบบจะรับสินค้าโดยอัตโนมัติ และจะปิดโดยอัตโนมัติหลังจากที่การเข้าสู่ระบบ Steam ไม่ถูกต้องth"),
+            "หลังจากเปิดแล้ว คำสั่งซื้อที่เริ่มต้นโดยผู้ขายไม่จำเป็นต้องรับใบเสนอราคาด้วยตนเอง ระบบจะรับสินค้าโดยอัตโนมัติ และจะปิดโดยอัตโนมัติหลังจากที่การเข้าสู่ระบบ Steam ไม่ถูกต้อง"),
         "avatar": MessageLookupByLibrary.simpleMessage("รูปโปรไฟล์"),
         "award": MessageLookupByLibrary.simpleMessage("รางวัล"),
         "backToPreviousStep":
@@ -240,6 +240,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "มีปัญหาในการผูกมัดกับ Steam หรือไม่? โปรดไปที่ “ศูนย์ช่วยเหลือ” “คำติชม” เพื่อให้ข้อเสนอแนะ"),
         "bindSteamTradeLink":
             MessageLookupByLibrary.simpleMessage("ผูกลิงก์ธุรกรรม Steam"),
+        "bindingSucceeded":
+            MessageLookupByLibrary.simpleMessage("ผูกสำเร็จแล้ว"),
         "buyDqfPaymentNotice": MessageLookupByLibrary.simpleMessage(
             "หลังจากที่คุณจ่ายเงินสำเร็จผู้ขายจะจัดส่งสินค้าภายใน12ชั่วโมงคุณจะต้องกดรับสินค้าภายใน 12 ชั่วโมง"),
         "buyError": MessageLookupByLibrary.simpleMessage("การซื้อไม่สำเร็จ"),
@@ -688,7 +690,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "loginOrRegister":
             MessageLookupByLibrary.simpleMessage("เข้าสู่ระบบ/ลงทะเบียน"),
         "look3d": MessageLookupByLibrary.simpleMessage("ดูแบบ 3D"),
-        "look3dInfo": MessageLookupByLibrary.simpleMessage("直接在浏览器中查看饰品的3D模型"),
+        "look3dInfo":
+            MessageLookupByLibrary.simpleMessage("ดูแบบ 3Dโดยตรงในเบราว์เซอร์"),
         "lookAll": MessageLookupByLibrary.simpleMessage("ดูทั้งหมด"),
         "lookHelps": MessageLookupByLibrary.simpleMessage("ดูความช่วยเหลือ"),
         "lookMore": MessageLookupByLibrary.simpleMessage("ดูเพิ่มเติม"),
@@ -696,7 +699,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "lookWant": MessageLookupByLibrary.simpleMessage("ดูการซื้อ"),
         "lowPrice": MessageLookupByLibrary.simpleMessage("ราคาถูกที่สุด"),
         "lowPriceInfo":
-            MessageLookupByLibrary.simpleMessage("CS2GO提供全网最低的饰品价格"),
+            MessageLookupByLibrary.simpleMessage("CS2GO สกินราคาถูกสุดๆ"),
         "lowestPrice":
             MessageLookupByLibrary.simpleMessage("การตั้งราคาของ Steam"),
         "makeSteamInventoryVisible":
@@ -903,6 +906,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "กรุณาไปที่ Steam Token เพื่อยืนยัน"),
         "pleaseDownloadAppToRevealOrders": MessageLookupByLibrary.simpleMessage(
             "คุณต้องกดรับสกินภายในระยะเวลาที่จำกัด โปรดดาวน์โหลดแอปเพื่อตรวจสอบสถานะการสั่งซื้อทันที"),
+        "pleaseEnterTheCorrectInvitationCode":
+            MessageLookupByLibrary.simpleMessage("โปรดใส่โค้ดชวนที่ถูกต้อง"),
         "pleaseExchangeCode":
             MessageLookupByLibrary.simpleMessage("กรุณาใส่โค้ดแลกของรางวัล"),
         "pleaseFillNextInfoBeforeSell": MessageLookupByLibrary.simpleMessage(
@@ -1218,12 +1223,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "steamUnableToTradeShowMsg": MessageLookupByLibrary.simpleMessage(
             "Steam ไม่สามารถซื้อขาย/ยังไม่ได้ผูกโทเค็น ไม่สามารถเปิดร้านได้"),
         "step": MessageLookupByLibrary.simpleMessage("ขั้นตอน"),
-        "step1Info":
-            MessageLookupByLibrary.simpleMessage("添加您的Steam交易URL以便卖家发货到您的库存"),
-        "step1Title": MessageLookupByLibrary.simpleMessage("通过Steam登录"),
+        "step1Info": MessageLookupByLibrary.simpleMessage(
+            "เพิ่มลิงค์เทรด Steam ของคุณเพื่อให้ผู้ขายจัดส่งสินค้าเข้าไปในคลังของคุณ"),
+        "step1Title":
+            MessageLookupByLibrary.simpleMessage("login ผ่านID Steam"),
         "step2Info":
             MessageLookupByLibrary.simpleMessage("เลือกสกินที่คุณสนใจ"),
-        "step2Title": MessageLookupByLibrary.simpleMessage("评估和选择饰品"),
+        "step2Title": MessageLookupByLibrary.simpleMessage(
+            "การเปรียบเทียบและการเลือกสกิน"),
         "step3Info": MessageLookupByLibrary.simpleMessage(
             "สามารถชำระเงินได้หลายช่องทาง"),
         "step4Info": MessageLookupByLibrary.simpleMessage(
@@ -1304,6 +1311,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "tooMuchOrderWaitingSendTrade": MessageLookupByLibrary.simpleMessage(
             "ตอนนี้มีออเดอร์รอใบเสนอราคามากเกินไป  และไม่สามารถเริ่มต้นใบสั่งซื้อใหม่ได้"),
         "totalGoodsNumber": m26,
+        "totalPrice": MessageLookupByLibrary.simpleMessage("ราคารวม"),
         "totalSell": MessageLookupByLibrary.simpleMessage("ขายได้ทั้งหมด"),
         "totalToPay": MessageLookupByLibrary.simpleMessage("ค่าใช้จ่ายทั้งหมด"),
         "tradeAfterFillSteamInfoInMyPageContinue":
@@ -1367,7 +1375,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "unpublished": MessageLookupByLibrary.simpleMessage("ไม่ได้เปิดเผย"),
         "updateNow": MessageLookupByLibrary.simpleMessage("อัพเดททันที"),
         "usHomeIntroduce": MessageLookupByLibrary.simpleMessage(
-            "สกินราคาถูกที่สุด  ต้องที่CS2GO"),
+            "สินค้าที่ราคายอดเยี่ยมที่สุดใน CS2GO"),
         "useNewBankCardToWithdraw":
             MessageLookupByLibrary.simpleMessage("ถอนเงินสดด้วยบัตรใหม่ของคุณ"),
         "userAgreement": MessageLookupByLibrary.simpleMessage("ข้อตกลงผู้ใช้"),
@@ -1497,7 +1505,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "webCopySuccess": MessageLookupByLibrary.simpleMessage("คัดลอกสำเร็จ"),
         "webDealMoney": MessageLookupByLibrary.simpleMessage("ยอดควรจ่าย"),
         "webDesc": MessageLookupByLibrary.simpleMessage(
-            "ซื้อขายสกินCS:GO อย่างปลอดภัย สะดวกและราคาดี    ต้องมาที่ CS2GO"),
+            "ซื้อขายสกินCS:GO อย่างปลอดภัย สะดวกและราคาดี ต้องมาที่ CS2GO"),
         "webDownloadApp": MessageLookupByLibrary.simpleMessage("ดาวน์โหลด"),
         "webDownloadLotteryPrizeAtNow": MessageLookupByLibrary.simpleMessage(
             "ดาวน์โหลด CS2GO ได้รับของขวัญฟรี"),
@@ -1647,9 +1655,6 @@ class MessageLookup extends MessageLookupByLibrary {
                 "ตรวจพบว่าช่องเก็บของ Steam ของคุณไม่ได้เปิดเผย โปรดตั้งค่าให้เป็นแบบสาธารณะ (จะมีความล่าช้าหลังจากการตั้งค่า)"),
         "yourSteamUnableToTradePleaseTryAgainLater":
             MessageLookupByLibrary.simpleMessage(
-                "Steam ของคุณเทรดไม่ได้ โปรดลองอีกครั้งในภายหลัง"),
-        "zeroFormalities": MessageLookupByLibrary.simpleMessage("0%手续费"),
-        "zeroFormalitiesInfo":
-            MessageLookupByLibrary.simpleMessage("在CS2GO交易不需要任何手续费")
+                "Steam ของคุณเทรดไม่ได้ โปรดลองอีกครั้งในภายหลัง")
       };
 }

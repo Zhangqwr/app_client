@@ -741,8 +741,6 @@
   "customFadePhase":"自定义渐变区间",
   "lowPrice":"最低的价格",
   "lowPriceInfo":"CS2GO提供全网最低的饰品价格",
-  "zeroFormalities":"0%手续费",
-  "zeroFormalitiesInfo":"在CS2GO交易不需要任何手续费",
   "look3d":"3D查看",
   "look3dInfo":"直接在浏览器中查看饰品的3D模型",
   "step":"步骤",
@@ -935,7 +933,7 @@
   "compareShort":"较",
   "todayGoodPrice":"更低价",
   "lookAll":"查看全部",
-  "usHomeIntroduce":"全网最低价 尽在CS2GO",
+  "usHomeIntroduce":"全网好价尽在CS2GO",
   "lookMore":"查看更多",
   "beRelativeToUsedForPriceRelations":"相对于{name}",
   "welcomeCs2goCookie":"欢迎访问",
@@ -949,5 +947,8 @@
   "cookiePolicys":"Cookie政策",
   "rechargeNote1Us":"1.每单充值不收取任何来自CS2GO的手续费",
   "rechargeNote2Us":"2.每次充值额度为{min}-{max}美金",
-  "rechargeNote3Us":"3.余额不可提现"
+  "rechargeNote3Us":"3.余额不可提现",
+  "bindingSucceeded":"绑定成功",
+  "pleaseEnterTheCorrectInvitationCode":"请输入正确的邀请码",
+  "totalPrice":"总价"
 }
