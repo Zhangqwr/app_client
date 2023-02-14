@@ -6,6 +6,7 @@ import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/mixins/game_select_state_mixin.dart';
 import 'package:cs2go_app/models/model_extension/extension_steam_item.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
@@ -30,6 +31,7 @@ class FollowClassModel extends ViewStateRefreshListModel<FollowClass> {
 
   @override
   Future<List<FollowClass>> loadData({int pageNum = 1}) async {
+    /// TODO: 接口添加gameId支持
     final api = BaseNetWork.instance.openapi.getMeApi();
     final resp = await api.followClassList(
         page: pageNum, size: pageSize, keyword: keyword);
@@ -49,7 +51,7 @@ class FollowClassPage extends StatefulWidget {
 }
 
 class _FollowClassPageState extends State<FollowClassPage>
-    with AutomaticKeepAliveClientMixin {
+    with AutomaticKeepAliveClientMixin, GameSelectStateMixin {
   /// 搜索控制器
   late final TextEditingController _searchController = TextEditingController();
 
@@ -65,6 +67,13 @@ class _FollowClassPageState extends State<FollowClassPage>
   void dispose() {
     _searchController.dispose();
     super.dispose();
+  }
+
+  @override
+  reloadDataByGameSelected() {
+    _searchController.text = "";
+    model.keyword = "";
+    model.refreshController.requestRefresh();
   }
 
   @override

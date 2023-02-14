@@ -5,6 +5,7 @@ import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/mixins/game_select_state_mixin.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/pages/level_details/accessory_detail_page.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
@@ -33,6 +34,7 @@ class FollowMarketModel extends ViewStateRefreshListModel<FollowMarket> {
 
   @override
   Future<List<FollowMarket>> loadData({int pageNum = 1}) async {
+    /// TODO: 接口添加gameId支持
     final api = BaseNetWork.instance.openapi.getMeApi();
     final resp = await api.followMarketList(
         page: pageNum, size: pageSize, keyword: keyword);
@@ -52,7 +54,10 @@ class FollowMarketPage extends StatefulWidget {
 }
 
 class _FollowMarketPageState extends State<FollowMarketPage>
-    with SingleTickerProviderStateMixin, AutomaticKeepAliveClientMixin {
+    with
+        SingleTickerProviderStateMixin,
+        AutomaticKeepAliveClientMixin,
+        GameSelectStateMixin {
   /// 搜索控制器
   late final TextEditingController _searchController = TextEditingController();
 
@@ -68,6 +73,13 @@ class _FollowMarketPageState extends State<FollowMarketPage>
   void dispose() {
     _searchController.dispose();
     super.dispose();
+  }
+
+  @override
+  reloadDataByGameSelected() {
+    _searchController.text = "";
+    model.keyword = "";
+    model.refreshController.requestRefresh();
   }
 
   @override
