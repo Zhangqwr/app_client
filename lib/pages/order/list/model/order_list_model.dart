@@ -1,4 +1,4 @@
-import 'package:cs2go_app/provider/game_select.dart';
+import 'package:cs2go_app/mixins/game_select_model_mixin.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:openapi/openapi.dart';
 
@@ -6,7 +6,8 @@ import 'order_list_filter.dart';
 
 /// 订单记录。
 /// 请使用该类的子类：[BuyOrderListModel] or [SellOrderListModel]
-class OrderListModel extends ViewStateRefreshListModel<Order> {
+class OrderListModel extends ViewStateRefreshListModel<Order>
+    with GameSelectModelMixin {
   static int defaultPageSize = 20;
 
   /// 搜索关键字
@@ -14,19 +15,18 @@ class OrderListModel extends ViewStateRefreshListModel<Order> {
 
   OrderListFilter filter;
 
-  void globalCallBack() {
-    reloadData();
-    notifyListeners();
-  }
-
   OrderListModel({required this.filter}) : super() {
-    defaultGameSelectStore.addListener(globalCallBack);
+    this.addGameSelectedListener();
   }
 
   @override
   dispose() {
-    defaultGameSelectStore.removeListener(globalCallBack);
     super.dispose();
+  }
+
+  @override
+  void reloadDataByGameSelected() {
+    reloadData();
   }
 
   /// 刷新数据
