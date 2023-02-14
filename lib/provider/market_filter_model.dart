@@ -5,6 +5,7 @@ import 'package:cs2go_app/pages/market/model/filter_selected_item_data.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_class.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_class_item.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_item.dart';
+import 'package:cs2go_app/provider/game_select.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/text_field_util.dart';
 import 'package:dio/dio.dart';
@@ -606,7 +607,10 @@ class MarketFilterModel with ChangeNotifier {
         resp = await api.marketDetail(marketHashName: initialMarketHashName);
       } else {
         // 普通筛选器（全量），和物品单个分类筛选器
-        resp = await api.getSteamFilter(type: initialValue);
+        resp = await api.getSteamFilter(
+          type: initialValue,
+          appId: defaultGameSelectStore.currentGame.id,
+        );
       }
 
       if (resp.data != null && resp.data!.code == 0) {

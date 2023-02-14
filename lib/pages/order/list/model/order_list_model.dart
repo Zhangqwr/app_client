@@ -1,3 +1,4 @@
+import 'package:cs2go_app/provider/game_select.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:openapi/openapi.dart';
 
@@ -13,7 +14,26 @@ class OrderListModel extends ViewStateRefreshListModel<Order> {
 
   OrderListFilter filter;
 
-  OrderListModel({required this.filter});
+  void globalCallBack() {
+    reloadData();
+    notifyListeners();
+  }
+
+  OrderListModel({required this.filter}) : super() {
+    defaultGameSelectStore.addListener(globalCallBack);
+  }
+
+  @override
+  dispose() {
+    defaultGameSelectStore.removeListener(globalCallBack);
+    super.dispose();
+  }
+
+  /// 刷新数据
+  void reloadData() {
+    list.clear();
+    refresh();
+  }
 
   @override
   Future<List<Order>> loadData({int pageNum = 1}) async {

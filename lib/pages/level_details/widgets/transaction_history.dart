@@ -11,6 +11,7 @@ import 'package:cs2go_app/pages/level_details/accessory_detail_page.dart';
 import 'package:cs2go_app/pages/level_details/model/selling_fixed_filter_model.dart';
 import 'package:cs2go_app/pages/level_details/widgets/sell_fixed_filter_btn.dart';
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
+import 'package:cs2go_app/provider/game_select.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/utils/date.dart';
@@ -116,6 +117,7 @@ class _TransactionHistoryState extends State<TransactionHistory> {
     final filterApi = BaseNetWork.instance.openapi.getFilterApi();
     // 筛选项
     final requestFilter = filterApi.getCustomSteamFilter(
+        appId: defaultGameSelectStore.currentGame.id,
         scene: SceneEnum.marketSellHistory,
         marketHashName: widget.marketHashName);
     try {

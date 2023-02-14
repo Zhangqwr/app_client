@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/pages/want/model/want_accessory_picker_item_model.dart';
+import 'package:cs2go_app/provider/game_select.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
@@ -51,6 +52,7 @@ class WantAccessoryPickerModel
     List<WantAccessoryPickerItemModel> ret = [];
     final api = BaseNetWork.instance.openapi.getSteamInventoryApi();
     final response = await api.steamAllItem(
+        appId: defaultGameSelectStore.currentGame.id,
         page: pageNum,
         size: pageSize,
         orderBy: _filterParameter.orderBy,

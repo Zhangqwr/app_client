@@ -11,6 +11,7 @@ import 'package:cs2go_app/models/follow_market_ids_model.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/myself/buy_pay.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
+import 'package:cs2go_app/provider/game_select.dart';
 import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/provider/system_message_model.dart';
 import 'package:cs2go_app/provider/themeStore.p.dart';
@@ -31,6 +32,7 @@ List<SingleChildWidget> providersConfig = [
   ChangeNotifierProvider<SystemMessageProvider>.value(
       value: globalSystemMessageProvider),
   ChangeNotifierProvider<GlobalStore>.value(value: defaultGlobalStore),
+  ChangeNotifierProvider<GameSelectStore>.value(value: defaultGameSelectStore),
   ChangeNotifierProvider<UserModel>.value(value: defaultUserModel),
   ChangeNotifierProvider<ThemeStore>.value(value: ThemeStore()),
   ChangeNotifierProvider<BuyPayModel>.value(value: BuyPayModel()),

@@ -17,6 +17,7 @@ import 'package:cs2go_app/pages/home/widgets/swiper.dart';
 import 'package:cs2go_app/pages/login/model/login_data.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
+import 'package:cs2go_app/provider/game_select.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/system_message_model.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
@@ -30,6 +31,7 @@ import 'package:cs2go_app/utils/todo_list/system_message_manager.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/widget_utils.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
+import 'package:cs2go_app/widgets/btn_nav_bar_game_change.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
 import 'package:cs2go_app/widgets/custom_app_bar/blank_app_bar.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
@@ -406,8 +408,10 @@ class _HomePageState extends State<HomePage>
               },
             ),
           ),
-          // buildAppBarActionBtnOffer(context),
           buildAppBarActionBtnMessage(context),
+          BtnNavBarGameChange(
+            superContext: context,
+          ),
         ],
       ),
     );
@@ -525,7 +529,10 @@ class HomeRecommendListModel
     if (pageNum > 1) {
       EventTrackerHome.recommendLoadMore(pageNum);
     }
-    final resp = await api.recommendItemV2(page: pageNum, size: pageSize);
+    final resp = await api.recommendItemV2(
+        appId: defaultGameSelectStore.currentGame.id,
+        page: pageNum,
+        size: pageSize);
     if (resp.data!.code == 0) {
       final result = resp.data!.items.asList();
       List<MarketListItemModel> realResult =

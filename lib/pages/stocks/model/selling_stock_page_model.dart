@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/pages/stocks/model/selling_inventory.dart';
 import 'package:cs2go_app/pages/stocks/widgets/count_value.dart';
+import 'package:cs2go_app/provider/game_select.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:openapi/openapi.dart';
 
@@ -21,7 +22,11 @@ class SellingStockPageModel
     List<SellingInventory> ret = [];
     final api = BaseNetWork.instance.openapi.getMarketNodeApi();
     final response = await api.myMarket(
-        page: pageNum, size: pageSize, keyword: keyword, orderBy: sort);
+        appId: defaultGameSelectStore.currentGame.id,
+        page: pageNum,
+        size: pageSize,
+        keyword: keyword,
+        orderBy: sort);
     if (response.data!.code == 0) {
       _total = response.data!.total;
       ret.addAll(response.data!.items.map((p0) => SellingInventory(p0)));
@@ -31,7 +36,9 @@ class SellingStockPageModel
 
   Future<CountValueData> fetchInventoryData() async {
     final value =
-        await BaseNetWork.instance.openapi.getMarketApi().myMarketSummary();
+        await BaseNetWork.instance.openapi.getMarketApi().myMarketSummary(
+              appId: defaultGameSelectStore.currentGame.id,
+            );
     if (value.data!.code == 0) {
       if (value.data!.data!.isNotEmpty) {
         final item = value.data!.data!.firstWhere((p0) => p0.status == 1,

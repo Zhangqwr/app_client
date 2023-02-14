@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/pages/level_details/model/selling_item_model.dart';
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
+import 'package:cs2go_app/provider/game_select.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
@@ -67,6 +68,7 @@ class SellListModel extends ViewStateRefreshListModel<SellingItemModel> {
     final api = BaseNetWork.instance.openapi.getMarketNodeApi();
 
     final resp = await api.filterMarketV2(
+        appId: defaultGameSelectStore.currentGame.id,
         marketHashName: marketHashName,
         activityCode: activityCode,
         page: pageNum,

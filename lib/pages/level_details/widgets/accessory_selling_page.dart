@@ -25,6 +25,7 @@ import 'package:cs2go_app/pages/market/model/filter_selected_item_data.dart';
 import 'package:cs2go_app/pages/market/widgets/common_filter_mixin.dart';
 import 'package:cs2go_app/pages/market/widgets/entrance_common_filter.dart';
 import 'package:cs2go_app/pages/order/mixin/buy_mixin.dart';
+import 'package:cs2go_app/provider/game_select.dart';
 import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/provider/guide_function_tools.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
@@ -627,8 +628,10 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
   Future<void> getFixedFilterData() async {
     final filterApi = BaseNetWork.instance.openapi.getFilterApi();
     // 筛选项
-    final requestFilter =
-        filterApi.marketDetailLess(marketHashName: widget.marketHashName);
+    final requestFilter = filterApi.marketDetailLess(
+      marketHashName: widget.marketHashName,
+      appId: defaultGameSelectStore.currentGame.id,
+    );
     try {
       final response = await requestFilter;
       // 解析筛选项配置

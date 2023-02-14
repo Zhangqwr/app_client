@@ -5,6 +5,7 @@ import 'package:cs2go_app/pages/level_details/accessory_category_detail_page.dar
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/pages/market/widgets/ornaments_card.dart';
+import 'package:cs2go_app/provider/game_select.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -96,6 +97,7 @@ class WantGoodsFilterListViewModel
     final api = BaseNetWork.instance.openapi.getMarketApi();
     // 筛选器参数更新，打点需要同步更新
     final resp = await api.recommendWanted(
+        appId: defaultGameSelectStore.currentGame.id,
         page: pageNum,
         size: pageSize,
         keyword: _filterParameter.keyword,

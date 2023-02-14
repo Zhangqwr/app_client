@@ -7,6 +7,7 @@ import 'package:cs2go_app/pages/order/list/widgets/order_list.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
+import 'package:cs2go_app/widgets/btn_nav_bar_game_change.dart';
 import 'package:flutter/material.dart';
 
 /// 所有购买订单列表
@@ -36,8 +37,13 @@ class _BuyOrderPageState extends State<BuyOrderPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:
-          widget.buildAppbar(context, S.of(context).mineMenuItemTitleBuyOrder),
+      appBar: widget.buildAppbar(
+          context, S.of(context).mineMenuItemTitleBuyOrder,
+          actions: [
+            BtnNavBarGameChange(
+              superContext: context,
+            ),
+          ]),
       backgroundColor: AppColors.appBackground,
       body: OrderList(
         model: model,

@@ -13,6 +13,7 @@ import 'package:cs2go_app/pages/market/widgets/entrance_common_filter.dart';
 import 'package:cs2go_app/pages/market/widgets/goods_filter_list_view.dart';
 import 'package:cs2go_app/pages/market/widgets/shopping_mall_header.dart';
 import 'package:cs2go_app/pages/market/widgets/want_goods_filter_list.dart';
+import 'package:cs2go_app/provider/game_select.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/provider/system_message_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -201,7 +202,9 @@ class _ShoppingMallState extends State<ShoppingMall>
     final api = BaseNetWork.instance.openapi.getFilterApi();
     try {
       Response<PackListAppModelsSchemasSteamFilterFilterItem> resp =
-          await api.topFilter();
+          await api.topFilter(
+        appId: defaultGameSelectStore.currentGame.id,
+      );
 
       if (resp.data!.code == 0) {
         if (resp.data != null) {

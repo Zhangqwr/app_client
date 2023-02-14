@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/provider/game_select.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
@@ -15,8 +16,11 @@ class BuyPayModel extends ViewStateRefreshListModel<Order> {
   @override
   Future<List<Order>> loadData({int pageNum = 1}) async {
     final api = BaseNetWork.instance.openapi.getOrderApi();
-    final resp =
-        await api.buyOrderLog(page: pageNum, size: pageSize, status: null);
+    final resp = await api.buyOrderLog(
+        appId: defaultGameSelectStore.currentGame.id,
+        page: pageNum,
+        size: pageSize,
+        status: null);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();
     }

@@ -189,6 +189,7 @@ flutter:
     - asset/images/order/
     - asset/images/tab_bar/
     - asset/images/fit_language/
+    - asset/images/steam_game/
     - asset/json/
 
   # To add assets to your application, add an assets section, like this:

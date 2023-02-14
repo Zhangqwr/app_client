@@ -7,6 +7,7 @@ import 'package:cs2go_app/firebase/crash.dart';
 import 'package:cs2go_app/firebase/setup.dart';
 import 'package:cs2go_app/pages/app_main/my_app.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
+import 'package:cs2go_app/provider/game_select.dart';
 import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/utils/apps_flyer_event.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
@@ -40,6 +41,7 @@ Future<void> _beforeRunApp() async {
   await MyCookie.initialize();
   await currentLocale.initDefaultSetting();
   await GlobalStore.initialize();
+  await GameSelectStore.initialize();
   await SpUtil.getInstance();
   await _setupOverlayStyle();
   _setupCheckerPresets();
