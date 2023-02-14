@@ -54,7 +54,7 @@ class _OrderListState extends State<OrderList>
   reloadDataByGameSelected() {
     _searchController.text = "";
     widget.model.keyword = "";
-    widget.model.refresh();
+    widget.model.refreshController.requestRefresh();
   }
 
   @override
