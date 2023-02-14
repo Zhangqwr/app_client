@@ -6,6 +6,7 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/events/want_terminal_event.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/mixins/game_select_state_mixin.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/pages/want/model/want_doing_model.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
@@ -32,7 +33,7 @@ class WantDoingPage extends StatefulWidget {
 }
 
 class _WantDoingPageState extends State<WantDoingPage>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, GameSelectStateMixin {
   /// 搜索控制器
   final TextEditingController _searchController = TextEditingController();
 
@@ -42,6 +43,13 @@ class _WantDoingPageState extends State<WantDoingPage>
   late Future<List<WantedSummary>?> _calculation;
 
   StreamSubscription<WantTerminalEvent>? _wantTerminalSubscription;
+
+  @override
+  reloadDataByGameSelected() {
+    _searchController.text = "";
+    model.keyword = "";
+    model.refreshController.requestRefresh();
+  }
 
   @override
   void initState() {

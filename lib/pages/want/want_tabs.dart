@@ -7,8 +7,9 @@ import 'package:cs2go_app/pages/want/want_accessory_picker_page.dart';
 import 'package:cs2go_app/pages/want/want_doing_page.dart';
 import 'package:cs2go_app/pages/want/want_log.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
-import 'package:cs2go_app/widgets/custom_back_btn.dart';
+import 'package:cs2go_app/widgets/btn_nav_bar_game_change.dart';
 import 'package:cs2go_app/widgets/custom_app_bar/tab_app_bar.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:flutter/material.dart';
 
 /// WantTabsPage展示的tab
@@ -69,9 +70,12 @@ class _WantTabsPageState extends State<WantTabsPage>
             .toList(),
         tabController: _tabController,
         leading: const CustomBackButton(),
-        // actions: [
-        //   buildAppBarActionBtnOffer(context),
-        // ],
+        actions: [
+          // buildAppBarActionBtnOffer(context),
+          BtnNavBarGameChange(
+            superContext: context,
+          ),
+        ],
       ),
       backgroundColor: AppColors.appBackground,
       body: TabBarView(

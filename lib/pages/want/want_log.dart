@@ -6,6 +6,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/events/want_terminal_event.dart';
 import 'package:cs2go_app/extensions/string.dart';
+import 'package:cs2go_app/mixins/game_select_state_mixin.dart';
 import 'package:cs2go_app/models/model_extension/extension_wanted.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
@@ -33,6 +34,7 @@ class WantLogModel extends ViewStateRefreshListModel<Wanted> {
 
   @override
   Future<List<Wanted>> loadData({int pageNum = 1}) async {
+    /// TODO: 接口添加gameId支持
     final api = BaseNetWork.instance.openapi.getWantedApi();
     final resp = await api.wantedMine(keyword: keyword, page: pageNum);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
@@ -51,7 +53,7 @@ class WantLogPage extends StatefulWidget {
 }
 
 class _WantLogPageState extends State<WantLogPage>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, GameSelectStateMixin {
   /// 搜索控制器
   final TextEditingController _searchController = TextEditingController();
 
@@ -72,6 +74,13 @@ class _WantLogPageState extends State<WantLogPage>
   void dispose() {
     _wantTerminalSubscription?.cancel();
     super.dispose();
+  }
+
+  @override
+  reloadDataByGameSelected() {
+    _searchController.text = "";
+    model.keyword = "";
+    model.refreshController.requestRefresh();
   }
 
   @override
@@ -97,10 +106,6 @@ class _WantLogPageState extends State<WantLogPage>
             },
           ),
         ),
-        const SizedBox(
-          height: 6,
-          width: double.infinity,
-        ),
         Expanded(
           child: ProviderWidget<WantLogModel>(
             builder: buildBody,
@@ -118,6 +123,9 @@ class _WantLogPageState extends State<WantLogPage>
     return CustomRefreshListWidget(
       productRealWidget: () {
         return ListView.separated(
+          padding: EdgeInsets.only(
+            top: Dimens.gap6,
+          ),
           itemCount: model.list.length,
           separatorBuilder: (context, index) => const Divider(
             height: 6,

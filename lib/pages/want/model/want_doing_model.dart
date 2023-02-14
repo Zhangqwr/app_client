@@ -13,6 +13,7 @@ class WantDoingModel extends ViewStateRefreshListModel<Wanted> {
 
   @override
   Future<List<Wanted>> loadData({int pageNum = 1}) async {
+    /// TODO: 接口添加gameId支持
     final api = BaseNetWork.instance.openapi.getWantedApi();
     final resp =
         await api.wantedMine(status: 1, keyword: keyword, page: pageNum);

@@ -1,6 +1,7 @@
 import 'package:cs2go_app/constants/business_type.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/mixins/game_select_state_mixin.dart';
 import 'package:cs2go_app/pages/market/widgets/common_filter_mixin.dart';
 import 'package:cs2go_app/pages/market/widgets/entrance_common_filter.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
@@ -28,7 +29,10 @@ class WantAccessoryPickerPage extends StatefulWidget {
 }
 
 class _WantAccessoryPickerPageState extends State<WantAccessoryPickerPage>
-    with SingleTickerProviderStateMixin, CommonFilterMixin {
+    with
+        SingleTickerProviderStateMixin,
+        CommonFilterMixin,
+        GameSelectStateMixin {
   // 负责筛选器数据
   late MarketFilterModel _filterModel;
 
@@ -56,6 +60,15 @@ class _WantAccessoryPickerPageState extends State<WantAccessoryPickerPage>
   void initFilterData() {
     _filterModel = MarketFilterModel(context);
     _filterModel.initData();
+  }
+
+  @override
+  reloadDataByGameSelected() {
+    initFilterData();
+    _searchController.text = "";
+    model.filterParameter.keyword = "";
+    setState(() {});
+    model.refreshController.requestRefresh();
   }
 
   @override
