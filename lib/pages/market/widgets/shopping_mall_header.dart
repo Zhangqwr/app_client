@@ -14,6 +14,7 @@ import 'package:cs2go_app/routes/routes_root.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/widget_utils.dart';
+import 'package:cs2go_app/widgets/btn_nav_bar_game_change.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/small_horn.dart';
@@ -240,7 +241,10 @@ class ShoppingMallHeader extends SliverPersistentHeaderDelegate {
       ),
       actions: <Widget>[
         buildAppBarActionBtnOffer(context),
-        buildAppBarActionBtnMessage(context),
+        // buildAppBarActionBtnMessage(context),
+        BtnNavBarGameChange(
+          superContext: context,
+        ),
       ],
       bottom: bottom,
     );

@@ -7,6 +7,7 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/mixins/game_select_state_mixin.dart';
 import 'package:cs2go_app/mixins/user_observer_mixin.dart';
 import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
@@ -75,7 +76,8 @@ class _HomePageState extends State<HomePage>
     with
         AutomaticKeepAliveClientMixin,
         UserObserverMixin,
-        NetworkAutoReconnectMixin {
+        NetworkAutoReconnectMixin,
+        GameSelectStateMixin {
   final _scrollController = ScrollController();
 
   // 背景视图透明度
@@ -107,6 +109,11 @@ class _HomePageState extends State<HomePage>
 
   @override
   onUserLogin(LoginData user) {
+    _onRefresh();
+  }
+
+  @override
+  reloadDataByGameSelected() {
     _onRefresh();
   }
 
