@@ -30,6 +30,8 @@ extension EventTrackerCommonFilter on EventTracker {
       'filter_params_is_patch': filterParamsModel.clothChapter,
       'filter_params_is_nameable': filterParamsModel.rename,
       'filter_params_type': filterParamsModel.type,
+      'filter_params_hero': filterParamsModel.hero,
+      'filter_params_slot': filterParamsModel.slot,
       'filter_params_rarity': filterParamsModel.rarity,
       'filter_params_exterior': filterParamsModel.exterior,
       'filter_params_quality': filterParamsModel.quality,

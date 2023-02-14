@@ -29,6 +29,10 @@ const String keyQuality = 'quality';
 const String keyCollect = 'itemset';
 // 款式
 const String keyFilterPhase = 'phase';
+// 英雄
+const String keyFilterHero = 'hero';
+// 槽位
+const String keyFilterSlot = 'slot';
 
 /// 全部筛选类型（没有包括的不做处理）
 const allFilterKeys = [
@@ -43,7 +47,9 @@ const allFilterKeys = [
   keyExterior,
   keyQuality,
   keyCollect,
-  keyFilterPhase
+  keyFilterPhase,
+  keyFilterHero,
+  keyFilterSlot
 ];
 
 /// 特殊筛选类型
@@ -114,6 +120,12 @@ class FilterRequestParameter {
 
   // String | 款式
   String? phase;
+
+  // String | 英雄
+  String? hero;
+
+  // String | 槽位
+  String? slot;
 
   FilterRequestParameter();
 
@@ -191,6 +203,12 @@ class FilterRequestParameter {
           break;
         case keyFilterPhase:
           phase = value;
+          break;
+        case keyFilterHero:
+          hero = value;
+          break;
+        case keyFilterSlot:
+          slot = value;
           break;
         default:
           Log.d("未匹配到对应参数，需要检查对应key值配置$key、$value");

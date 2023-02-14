@@ -68,6 +68,8 @@ class WantAccessoryPickerModel
         // isPatch: _filterParameter.clothChapter,
         // isNameable: _filterParameter.rename,
         type: _filterParameter.type,
+        hero: _filterParameter.hero,
+        slot: _filterParameter.slot,
         rarity: _filterParameter.rarity,
         exterior: _filterParameter.exterior,
         quality: _filterParameter.quality,
