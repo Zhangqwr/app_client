@@ -540,7 +540,8 @@ class _AccessoryCategoryDetailPageState
             width: coverSize.width,
             height: coverSize.height,
             child: AccessorySimpleCover(
-              url: detailItem!.showIconUrl,
+              url: detailItem?.showIconUrl ?? '',
+              appId: detailItem?.appId,
               rarityColor: showRarityStrColor(detailItem?.rarityColor),
               borderRadius: const BorderRadius.all(
                 Radius.circular(2),

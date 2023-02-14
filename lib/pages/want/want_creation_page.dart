@@ -111,7 +111,8 @@ class _WantCreationPageState extends State<WantCreationPage> {
               SizedBox(
                 width: AccessoryImageDimens.w210.customFit,
                 child: AccessorySimpleCover(
-                  url: detailItem!.showIconUrl,
+                  url: detailItem?.showIconUrl ?? '',
+                  appId: detailItem?.appId,
                   rarityColor: showRarityStrColor(detailItem?.rarityColor),
                   borderRadius: AccessoryImage.defaultBorderRadius,
                   aspectRatio: AccessoryImageDimens.ratio_w210,

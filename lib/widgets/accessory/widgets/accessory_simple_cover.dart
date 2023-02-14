@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 class AccessorySimpleCover extends StatelessWidget {
   final BorderRadius? borderRadius;
   final String url;
+  final int? appId;
 
   /// 品质文字
   final String? rarityColor;
@@ -16,7 +17,8 @@ class AccessorySimpleCover extends StatelessWidget {
       this.borderRadius = const BorderRadius.all(Radius.circular(4)),
       required this.url,
       this.rarityColor,
-      this.aspectRatio})
+      this.aspectRatio,
+      this.appId})
       : super(key: key);
 
   @override
@@ -25,6 +27,7 @@ class AccessorySimpleCover extends StatelessWidget {
       children: [
         AccessoryImage(
           url: url,
+          appId: appId,
         ),
         if (rarityColor != null)
           Positioned(

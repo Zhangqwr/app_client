@@ -334,8 +334,9 @@ class _TransactionHistoryState extends State<TransactionHistory> {
               width: AccessoryImageDimens.w152.customFit,
               child: AccessoryImage(
                 url: SteamUtils.buildImage(
-                  withToken: item.itemSnap!.imgUrl ?? '',
+                  withToken: item.itemSnap?.imgUrl ?? '',
                 ),
+                appId: item.itemSnap?.appId,
                 borderRadius: BorderRadius.all(Radius.circular(4.customFit)),
                 aspectRatio: AccessoryImageDimens.ratio_w152,
               ),

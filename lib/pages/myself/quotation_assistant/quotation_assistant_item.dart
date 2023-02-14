@@ -45,6 +45,7 @@ class QuotationAssistantItem extends StatelessWidget {
             url: SteamUtils.buildImage(
               withToken: item.itemSnap?.imgUrl ?? '',
             ),
+            appId: item.itemSnap?.appId,
             borderRadius: AccessoryImage.defaultBorderRadius,
           ),
           Gaps.hGap15,

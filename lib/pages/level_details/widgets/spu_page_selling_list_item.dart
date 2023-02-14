@@ -66,6 +66,7 @@ class SpuPageSellingListItem extends StatelessWidget {
                     width: AccessoryImageDimens.w152.customFit,
                     child: AccessorySellingListCover(
                       url: model.cover,
+                      appId: model.appId,
                       view2dPositive: model.view2dPositive,
                       nameFlag: model.nameFlag,
                       borderRadius:

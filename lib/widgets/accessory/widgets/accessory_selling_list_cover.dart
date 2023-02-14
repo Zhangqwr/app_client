@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 class AccessorySellingListCover extends StatelessWidget {
   final BorderRadius? borderRadius;
   final String url;
+  final int? appId;
 
   /// 改名信息
   final String? nameFlag;
@@ -21,7 +22,8 @@ class AccessorySellingListCover extends StatelessWidget {
       required this.url,
       this.view2dPositive,
       this.nameFlag,
-      this.aspectRatio = AccessoryImageDimens.ratio_w340})
+      this.aspectRatio = AccessoryImageDimens.ratio_w340,
+      this.appId})
       : super(key: key);
 
   @override
@@ -30,6 +32,7 @@ class AccessorySellingListCover extends StatelessWidget {
       children: [
         AccessoryImage(
           url: url,
+          appId: appId,
           view2dPositive: view2dPositive,
         ),
         if (view2dPositive != null)

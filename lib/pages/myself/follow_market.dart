@@ -205,6 +205,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                             AccessorySimpleCover(
                               aspectRatio: AccessoryImageDimens.ratio_w152,
                               url: market.showIconUrl,
+                              appId: market.appId,
                               rarityColor:
                                   showRarityStrColor(market.rarityColor),
                             ),

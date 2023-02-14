@@ -44,6 +44,7 @@ class OrnamentsSingleCard extends StatelessWidget {
                   flex: 1,
                   child: AccessorySimpleCover(
                     url: item.cover,
+                    appId: item.appId,
                     rarityColor: showRarityStrColor(item.rarityColorStr),
                     aspectRatio: AccessoryImageDimens.ratio_w340,
                   ),

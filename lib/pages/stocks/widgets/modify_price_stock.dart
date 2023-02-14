@@ -150,6 +150,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                                 bottom: 0,
                                 child: AccessoryImage(
                                   url: data.coverData.cover,
+                                  appId: data.coverData.appId,
                                   borderRadius: const BorderRadius.all(
                                     Radius.circular(4),
                                   ),
@@ -160,6 +161,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                         )
                       : AccessoryImage(
                           url: data.coverData.cover,
+                          appId: data.coverData.appId,
                           aspectRatio: AccessoryImageDimens.ratio_w210,
                           borderRadius: const BorderRadius.all(
                             Radius.circular(4),
