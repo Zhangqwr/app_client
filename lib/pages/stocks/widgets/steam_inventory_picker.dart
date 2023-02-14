@@ -10,6 +10,7 @@ import 'package:cs2go_app/events/online_selling_event.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/mixins/game_store_mixin.dart';
 import 'package:cs2go_app/mixins/user_observer_mixin.dart';
 import 'package:cs2go_app/pages/login/model/login_data.dart';
 import 'package:cs2go_app/pages/market/widgets/common_filter_mixin.dart';
@@ -96,7 +97,8 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
         StocksBuilder,
         AutomaticKeepAliveClientMixin,
         CommonFilterMixin,
-        UserObserverMixin {
+        UserObserverMixin,
+        GameStoreMixin {
   // 负责筛选器数据
   late MarketFilterModel _filterModel;
   late final SteamInventoryPickerModel _model;
@@ -219,6 +221,20 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
   _checkIfNeedsDismissOverlay() {
     _overlay?.dismiss();
     _overlay = null;
+  }
+
+  @override
+  onGameChanged() {
+    setState(() {
+      _initFilterData();
+      _model.filterParameter.orderBy = null;
+      _model.filterParameter.keyword = "";
+      _searchController.text = "";
+      _pocket.removeAll();
+      _model.clearListData();
+      _summaryFuture = _model.fetchInventoryData();
+    });
+    _model.refresh();
   }
 
   @override
