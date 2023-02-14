@@ -13,6 +13,7 @@ import 'package:cs2go_app/events/online_selling_event.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/mixins/game_select_state_mixin.dart';
 import 'package:cs2go_app/mixins/selling_price_observer_mixin.dart';
 import 'package:cs2go_app/mixins/user_observer_mixin.dart';
 import 'package:cs2go_app/pages/login/model/login_data.dart';
@@ -59,7 +60,8 @@ class _SellingStockPageState extends State<SellingStockPage>
         StocksBuilder,
         AutomaticKeepAliveClientMixin,
         UserObserverMixin,
-        SellingPriceObserverMixin {
+        SellingPriceObserverMixin,
+        GameSelectStateMixin {
   /// 数据中心
   late final SellingStockPageModel _model = SellingStockPageModel()
     ..afterRefresh = _afterRefresh
@@ -112,6 +114,18 @@ class _SellingStockPageState extends State<SellingStockPage>
     _summaryFuture = _model.fetchInventoryData();
     _model.refresh();
     setState(() {});
+  }
+
+  reloadDataByGameSelected() {
+    setState(() {
+      _searchController.text = '';
+      _model.keyword = _searchController.text;
+      _model.sort = 0;
+      _model.clearListData();
+      _pocket.removeAll();
+      _summaryFuture = _model.fetchInventoryData();
+    });
+    _model.refresh();
   }
 
   _afterRefresh() {
