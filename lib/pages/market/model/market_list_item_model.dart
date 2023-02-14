@@ -83,4 +83,7 @@ class MarketListItemModel implements AccessoryCoverData {
   /// 类别颜色
   @override
   String? get qualityColor => base.qualityColor;
+
+  /// 游戏id
+  int? get appId => base.appId;
 }

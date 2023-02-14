@@ -28,6 +28,9 @@ abstract class AccessoryCoverData {
 
   /// 改名信息
   String? get nameFlag;
+
+  /// 游戏id
+  int? get appId;
 }
 
 /// 标记种类
@@ -62,7 +65,7 @@ class AccessoryCover extends StatelessWidget {
     this.view2dPositive,
     this.enabledMarkers = AccessoryCoverMarker.values,
     this.borderRadius,
-    this.aspectRatio = AccessoryImageDimens.ratio340_220,
+    this.aspectRatio = AccessoryImageDimens.ratio_w340,
     this.bottomSafeArea = 0,
   }) : super(key: key);
 
@@ -75,6 +78,7 @@ class AccessoryCover extends StatelessWidget {
       url: data.cover,
       view2dPositive: view2dPositive,
       borderRadius: borderRadius,
+      appId: data.appId,
     ));
 
     /// 右上角质量标志

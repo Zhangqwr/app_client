@@ -39,6 +39,9 @@ class SteamInventoryForCover implements AccessoryCoverData {
   /// 改名信息
   @override
   String? get nameFlag => base.nameFlag;
+
+  /// 游戏id
+  int? get appId => base.appId;
 }
 
 /// 库存包装器，包装基本数据和其他接口的额外数据

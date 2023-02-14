@@ -36,12 +36,12 @@ class QuotationAssistantItem extends StatelessWidget {
       OrderStatusActionType.confirmToken,
     ];
     final content = SizedBox(
-      height: AccessoryImageDimens.w152.customFit /
-          AccessoryImageDimens.ratio152_98,
+      height:
+          AccessoryImageDimens.w152.customFit / AccessoryImageDimens.ratio_w152,
       child: Row(
         children: [
           AccessoryImage(
-            aspectRatio: AccessoryImageDimens.ratio152_98,
+            aspectRatio: AccessoryImageDimens.ratio_w152,
             url: SteamUtils.buildImage(
               withToken: item.itemSnap?.imgUrl ?? '',
             ),

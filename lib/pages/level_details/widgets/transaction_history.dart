@@ -337,7 +337,7 @@ class _TransactionHistoryState extends State<TransactionHistory> {
                   withToken: item.itemSnap!.imgUrl ?? '',
                 ),
                 borderRadius: BorderRadius.all(Radius.circular(4.customFit)),
-                aspectRatio: AccessoryImageDimens.ratio152_98,
+                aspectRatio: AccessoryImageDimens.ratio_w152,
               ),
             ),
             Gaps.hGap8,

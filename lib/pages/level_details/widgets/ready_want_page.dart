@@ -79,7 +79,7 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                           ),
                           rarityColor:
                               showRarityStrColor(widget.item.item?.rarityColor),
-                          aspectRatio: AccessoryImageDimens.ratio210_136,
+                          aspectRatio: AccessoryImageDimens.ratio_w210,
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),

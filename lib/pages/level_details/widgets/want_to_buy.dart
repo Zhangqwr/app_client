@@ -158,7 +158,7 @@ class _WantToBuyState extends State<WantToBuy>
                   ),
                   rarityColor: item.item?.rarity,
                   borderRadius: const BorderRadius.all(Radius.circular(4)),
-                  aspectRatio: AccessoryImageDimens.ratio152_98,
+                  aspectRatio: AccessoryImageDimens.ratio_w152,
                 ),
               ),
               Gaps.hGap8,

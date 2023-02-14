@@ -38,6 +38,9 @@ class SellingInventoryCover implements AccessoryCoverData {
   /// 改名信息
   @override
   String? get nameFlag => base.nameFlag;
+
+  /// 游戏id
+  int? get appId => base.appId;
 }
 
 class SellingInventory implements SteamStockData, ModifyPriceStockDate {

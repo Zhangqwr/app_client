@@ -207,7 +207,7 @@ Widget buildNode(BuildContext context, Wanted item) {
                     ),
                     rarityColor: showRarityStrColor(item.item?.rarityColor),
                     borderRadius: const BorderRadius.all(Radius.circular(6)),
-                    aspectRatio: AccessoryImageDimens.ratio152_98,
+                    aspectRatio: AccessoryImageDimens.ratio_w152,
                   ),
                 ),
                 Expanded(

@@ -45,7 +45,7 @@ class OrderAccessory extends StatelessWidget {
                   AccessoryImage(
                     url: SteamUtils.buildImage(
                         withToken: order.itemSnap!.imgUrl),
-                    aspectRatio: AccessoryImageDimens.ratio210_136,
+                    aspectRatio: AccessoryImageDimens.ratio_w210,
                     borderRadius: BorderRadius.circular(4),
                   ),
                   const SizedBox(

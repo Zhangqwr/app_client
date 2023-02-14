@@ -141,7 +141,7 @@ class WantGoodsFilterListViewModel
   }
 }
 
-/// Steam分类物品筛选结果列表
+/// Steam分类物品筛选结果列表（求购）
 class WantGoodsFilterListView extends StatefulWidget {
   final WantGoodsFilterListViewModel model;
   final Color? backgroundColor;

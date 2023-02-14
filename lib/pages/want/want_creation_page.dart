@@ -114,7 +114,7 @@ class _WantCreationPageState extends State<WantCreationPage> {
                   url: detailItem!.showIconUrl,
                   rarityColor: showRarityStrColor(detailItem?.rarityColor),
                   borderRadius: AccessoryImage.defaultBorderRadius,
-                  aspectRatio: AccessoryImageDimens.ratio210_136,
+                  aspectRatio: AccessoryImageDimens.ratio_w210,
                 ),
               ),
               const SizedBox(

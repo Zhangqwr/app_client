@@ -195,7 +195,7 @@ class _FollowClassPageState extends State<FollowClassPage>
                         child: SizedBox(
                           width: iconWidth,
                           child: AccessorySimpleCover(
-                            aspectRatio: AccessoryImageDimens.ratio152_98,
+                            aspectRatio: AccessoryImageDimens.ratio_w152,
                             url: steamItem.showIconUrl,
                             rarityColor:
                                 showRarityStrColor(steamItem.rarityColor),

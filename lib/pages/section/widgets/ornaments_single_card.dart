@@ -45,7 +45,7 @@ class OrnamentsSingleCard extends StatelessWidget {
                   child: AccessorySimpleCover(
                     url: item.cover,
                     rarityColor: showRarityStrColor(item.rarityColorStr),
-                    aspectRatio: AccessoryImageDimens.ratio340_220,
+                    aspectRatio: AccessoryImageDimens.ratio_w340,
                   ),
                 ),
                 // 标题、价格内容显示

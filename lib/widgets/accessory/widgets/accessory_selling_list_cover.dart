@@ -21,7 +21,7 @@ class AccessorySellingListCover extends StatelessWidget {
       required this.url,
       this.view2dPositive,
       this.nameFlag,
-      this.aspectRatio = AccessoryImageDimens.ratio340_220})
+      this.aspectRatio = AccessoryImageDimens.ratio_w340})
       : super(key: key);
 
   @override

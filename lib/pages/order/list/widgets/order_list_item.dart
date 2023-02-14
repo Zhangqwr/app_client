@@ -65,12 +65,12 @@ class OrderListItem extends StatelessWidget {
           // 物品信息
           SizedBox(
             height: AccessoryImageDimens.w152.customFit /
-                AccessoryImageDimens.ratio152_98,
+                AccessoryImageDimens.ratio_w152,
             // width: AccessoryImageDimens.w152.customFit,
             child: Row(
               children: [
                 AccessoryImage(
-                  aspectRatio: AccessoryImageDimens.ratio152_98,
+                  aspectRatio: AccessoryImageDimens.ratio_w152,
                   url: SteamUtils.buildImage(
                       withToken: data.itemSnap?.imgUrl ?? ''),
                   borderRadius: AccessoryImage.defaultBorderRadius,

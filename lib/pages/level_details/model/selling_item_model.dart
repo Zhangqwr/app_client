@@ -40,4 +40,7 @@ class SellingItemModel implements AccessoryCoverData {
 
   /// 2D 正面图
   String? get view2dPositive => base.view2dPositive;
+
+  /// 游戏id
+  int? get appId => base.appId;
 }

@@ -203,7 +203,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                         child: Stack(
                           children: [
                             AccessorySimpleCover(
-                              aspectRatio: AccessoryImageDimens.ratio152_98,
+                              aspectRatio: AccessoryImageDimens.ratio_w152,
                               url: market.showIconUrl,
                               rarityColor:
                                   showRarityStrColor(market.rarityColor),

@@ -123,7 +123,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                   },
                   child: (data.children != null && data.children!.isNotEmpty)
                       ? AspectRatio(
-                          aspectRatio: AccessoryImageDimens.ratio210_136,
+                          aspectRatio: AccessoryImageDimens.ratio_w210,
                           child: Stack(
                             children: [
                               SizedBox(
@@ -160,7 +160,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                         )
                       : AccessoryImage(
                           url: data.coverData.cover,
-                          aspectRatio: AccessoryImageDimens.ratio210_136,
+                          aspectRatio: AccessoryImageDimens.ratio_w210,
                           borderRadius: const BorderRadius.all(
                             Radius.circular(4),
                           ),

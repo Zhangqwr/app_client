@@ -271,7 +271,7 @@ class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
                 withToken: item.itemIcon ?? item.itemIcon ?? '',
               ),
               rarityColor: item.itemSnap!.rarity,
-              aspectRatio: AccessoryImageDimens.ratio152_98,
+              aspectRatio: AccessoryImageDimens.ratio_w152,
             ),
           ),
           Expanded(

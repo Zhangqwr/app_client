@@ -335,7 +335,7 @@ class _ExchangeCodePageState extends State<ExchangeCodePage> {
           SizedBox(
             width: 100,
             child: AccessoryImage(
-              aspectRatio: AccessoryImageDimens.ratio152_98,
+              aspectRatio: AccessoryImageDimens.ratio_w152,
               url: SteamUtils.buildImage(
                 withToken: (data.icon),
               ),
@@ -375,8 +375,10 @@ class _ExchangeCodePageState extends State<ExchangeCodePage> {
               ),
             ),
           ),
-        // 取出到steam、取出中
-          if ((data.redeemStatus == 1 && data.receiveStatus == 0) || (data.redeemStatus == 1 && data.receiveStatus == 1) || (data.redeemStatus == 1 && data.receiveStatus == 2))
+          // 取出到steam、取出中
+          if ((data.redeemStatus == 1 && data.receiveStatus == 0) ||
+              (data.redeemStatus == 1 && data.receiveStatus == 1) ||
+              (data.redeemStatus == 1 && data.receiveStatus == 2))
             BtnCustomWidget(
               title: exchangeStatus(data.redeemStatus, data.receiveStatus),
               titleColor: AppColors.colorFFF,
@@ -394,7 +396,10 @@ class _ExchangeCodePageState extends State<ExchangeCodePage> {
                       });
                     },
             ),
-          if (data.redeemStatus == 4 || data.redeemStatus == 3 || data.redeemStatus == 2 || (data.redeemStatus == 1 && data.receiveStatus == 3))
+          if (data.redeemStatus == 4 ||
+              data.redeemStatus == 3 ||
+              data.redeemStatus == 2 ||
+              (data.redeemStatus == 1 && data.receiveStatus == 3))
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
@@ -406,20 +411,20 @@ class _ExchangeCodePageState extends State<ExchangeCodePage> {
                   ),
                 ),
                 if (data.redeemStatus == 2 || data.receiveStatus == 4)
-                InkWell(
-                  child: Text(
-                    '联系客服',
-                    style: const TextStyle(
-                      fontSize: 12,
-                      color: AppColors.primaryYellow,
-                      decoration: TextDecoration.underline,
+                  InkWell(
+                    child: Text(
+                      '联系客服',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: AppColors.primaryYellow,
+                        decoration: TextDecoration.underline,
+                      ),
                     ),
-                  ),
-                  onTap:(){
-                    NavigatorUtils.push(context, CustomerServiceCenterRoute());
-                  },
-                )
-
+                    onTap: () {
+                      NavigatorUtils.push(
+                          context, CustomerServiceCenterRoute());
+                    },
+                  )
               ],
             )
         ],

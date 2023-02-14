@@ -71,4 +71,7 @@ class WantAccessoryPickerItemModel
 
   @override
   String? get phaseName => null;
+
+  /// 游戏id
+  int? get appId => base.appId;
 }

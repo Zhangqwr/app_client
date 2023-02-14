@@ -18,24 +18,26 @@ import 'package:openapi/openapi.dart';
 
 /// 兑换成功弹窗
 exchangeSucceedDiolog(
-
-    {required BuildContext context, required RedeemCodeResponse awardData, required callback}) {
+    {required BuildContext context,
+    required RedeemCodeResponse awardData,
+    required callback}) {
   showDialog(
     context: context,
     useSafeArea: false,
-    builder: (context) => ExchangeSucceedPage(model: awardData, callback: callback),
+    builder: (context) =>
+        ExchangeSucceedPage(model: awardData, callback: callback),
   );
 }
 
 typedef RedeemCodeUploaderCallback = Function(RedeemCodeResponse result);
 
 class ExchangeSucceedPage extends StatefulWidget {
-
   final callback;
 
   final RedeemCodeResponse model;
 
-  const ExchangeSucceedPage({Key? key, required this.model, this.callback}) : super(key: key);
+  const ExchangeSucceedPage({Key? key, required this.model, this.callback})
+      : super(key: key);
 
   @override
   _ExchangeSucceedPageState createState() => _ExchangeSucceedPageState();
@@ -100,7 +102,7 @@ class _ExchangeSucceedPageState extends State<ExchangeSucceedPage> {
 
                         /// 兑换成功饰品的 img
                         child: AccessoryImage(
-                          aspectRatio: AccessoryImageDimens.ratio152_98,
+                          aspectRatio: AccessoryImageDimens.ratio_w152,
                           url: SteamUtils.buildImage(
                             withToken: widget.model.icon ?? '',
                           ),
