@@ -1,5 +1,6 @@
 import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/provider/game_select.dart';
 import 'package:flutter/material.dart';
 
 import '../../net_image.dart';
@@ -24,6 +25,18 @@ class AccessoryImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final img = NetImage(
+      fit: BoxFit.contain,
+      url: view2dPositive != null ? view2dPositive : url,
+      placeholder:
+          Assets.images.placeholder.placeholderOrnaments.toImageProvider,
+    );
+    final wrapper = defaultGameSelectStore.currentGame.id == gameDOTA2.id
+        ? img
+        : Center(
+            child: FractionallySizedBox(
+                heightFactor: 0.8, widthFactor: 0.9, child: img),
+          );
     final content = Container(
       decoration: BoxDecoration(
         borderRadius: borderRadius,
@@ -34,18 +47,7 @@ class AccessoryImage extends StatelessWidget {
           fit: BoxFit.cover,
         ),
       ),
-      child: Center(
-        child: FractionallySizedBox(
-          heightFactor: 0.8,
-          widthFactor: 0.9,
-          child: NetImage(
-            fit: BoxFit.contain,
-            url: view2dPositive != null ? view2dPositive : url,
-            placeholder:
-                Assets.images.placeholder.placeholderOrnaments.toImageProvider,
-          ),
-        ),
-      ),
+      child: wrapper,
     );
 
     if (aspectRatio == null) {
