@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/mixins/game_select_state_mixin.dart';
 import 'package:cs2go_app/pages/order/list/widgets/order_list_item.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
@@ -36,7 +37,7 @@ class OrderList extends StatefulWidget {
 }
 
 class _OrderListState extends State<OrderList>
-    with AutomaticKeepAliveClientMixin {
+    with AutomaticKeepAliveClientMixin, GameSelectStateMixin {
   /// 搜索控制器
   late final TextEditingController _searchController = TextEditingController();
 
@@ -46,6 +47,13 @@ class _OrderListState extends State<OrderList>
     }
     _searchController.text = value ?? '';
     widget.model.keyword = value;
+    widget.model.refresh();
+  }
+
+  @override
+  reloadDataByGameSelected() {
+    _searchController.text = "";
+    widget.model.keyword = "";
     widget.model.refresh();
   }
 
@@ -80,16 +88,17 @@ class _OrderListState extends State<OrderList>
               onValueChangedCallBack: _onSearchKeywordChanged,
             ),
           ),
-        Gaps.vGap6,
         Expanded(
           child: Refresher<Order, OrderListModel>(
             builder: (BuildContext context, OrderListModel model) {
               return ListView.separated(
                 padding: EdgeInsets.only(
-                    bottom: max(
-                  safeArea.bottom,
-                  Dimens.gap15,
-                )),
+                  top: Dimens.gap6,
+                  bottom: max(
+                    safeArea.bottom,
+                    Dimens.gap15,
+                  ),
+                ),
                 itemCount: model.list.length,
                 separatorBuilder: (BuildContext context, int index) {
                   return Gaps.vGap6;
