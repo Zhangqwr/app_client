@@ -270,6 +270,7 @@ class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
               url: SteamUtils.buildImage(
                 withToken: item.itemIcon ?? item.itemIcon ?? '',
               ),
+              appId: item.appId,
               rarityColor: item.itemSnap!.rarity,
               aspectRatio: AccessoryImageDimens.ratio_w152,
             ),

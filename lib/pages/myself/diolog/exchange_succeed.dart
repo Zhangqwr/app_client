@@ -106,6 +106,7 @@ class _ExchangeSucceedPageState extends State<ExchangeSucceedPage> {
                           url: SteamUtils.buildImage(
                             withToken: widget.model.icon ?? '',
                           ),
+                          appId: widget.model.appId,
                           borderRadius: AccessoryImage.defaultBorderRadius,
                         ),
                       ),

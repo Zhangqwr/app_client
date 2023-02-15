@@ -279,6 +279,7 @@ Widget buildNode(BuildContext context, Wanted item) {
                     url: SteamUtils.buildImage(
                       withToken: item.itemIcon.toString(),
                     ),
+                    appId: item.appId,
                     rarityColor: showRarityStrColor(item.item?.rarityColor),
                     borderRadius: const BorderRadius.all(Radius.circular(6)),
                     aspectRatio: AccessoryImageDimens.ratio_w152,

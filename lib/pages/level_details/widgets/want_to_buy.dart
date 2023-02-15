@@ -156,6 +156,7 @@ class _WantToBuyState extends State<WantToBuy>
                   url: SteamUtils.buildImage(
                     withToken: item.itemIcon ?? item.itemIcon ?? '',
                   ),
+                  appId: item.appId,
                   rarityColor: item.item?.rarity,
                   borderRadius: const BorderRadius.all(Radius.circular(4)),
                   aspectRatio: AccessoryImageDimens.ratio_w152,

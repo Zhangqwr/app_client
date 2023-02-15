@@ -339,6 +339,7 @@ class _ExchangeCodePageState extends State<ExchangeCodePage> {
               url: SteamUtils.buildImage(
                 withToken: (data.icon),
               ),
+              appId: data.appId,
               borderRadius: AccessoryImage.defaultBorderRadius,
             ),
           ),

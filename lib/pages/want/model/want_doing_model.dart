@@ -1,4 +1,5 @@
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/provider/game_select.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:dio/dio.dart';
@@ -15,8 +16,11 @@ class WantDoingModel extends ViewStateRefreshListModel<Wanted> {
   Future<List<Wanted>> loadData({int pageNum = 1}) async {
     /// TODO: 接口添加gameId支持
     final api = BaseNetWork.instance.openapi.getWantedApi();
-    final resp =
-        await api.wantedMine(status: 1, keyword: keyword, page: pageNum);
+    final resp = await api.wantedMine(
+        appId: defaultGameSelectStore.currentGame.id,
+        status: 1,
+        keyword: keyword,
+        page: pageNum);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();
     }
