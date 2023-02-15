@@ -435,13 +435,21 @@ class _TypeDetailPageState extends State<TypeDetailPage>
     // 顶部筛选项视图宽度
     final viewWidth = MediaQuery.of(context).size.width;
     // 最大有效偏移量
-    final maxOffset =
-        _typeEntranceItemWidth * _filterModel.relationItems.length +
-            _typeEntranceSizeMsg.mainAxisSpacing *
-                (_filterModel.relationItems.length - 1) +
-            _typeEntranceSizeMsg.padding.left +
-            _typeEntranceSizeMsg.padding.right -
-            viewWidth;
+    var maxOffset = 0.0;
+    var listWidgetWidth = 0.0;
+    if (_filterModel.relationItems.length > 0) {
+      listWidgetWidth =
+          _typeEntranceItemWidth * _filterModel.relationItems.length +
+              _typeEntranceSizeMsg.mainAxisSpacing *
+                  (_filterModel.relationItems.length - 1) +
+              _typeEntranceSizeMsg.padding.left +
+              _typeEntranceSizeMsg.padding.right;
+
+      // 防止偏移量出现负值
+      if (listWidgetWidth > viewWidth) {
+        maxOffset = listWidgetWidth - viewWidth;
+      }
+    }
     var listOffset = _typeEntranceSizeMsg.padding.left +
         (_typeEntranceItemWidth + _typeEntranceSizeMsg.mainAxisSpacing) *
             selectedIndex;
@@ -449,7 +457,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
     listOffset -= viewWidth * 0.5;
     listOffset < 0 ? listOffset = 0 : listOffset = listOffset;
     listOffset > maxOffset ? listOffset = maxOffset : listOffset = listOffset;
-    // Log.d("总长" + maxOffset.toString() + "偏移" + listOffset.toString());
+    Log.d("总长" + maxOffset.toString() + "偏移" + listOffset.toString());
     if (animation) {
       gridViewController.animateTo(listOffset,
           duration: const Duration(milliseconds: 250), curve: Curves.ease);
