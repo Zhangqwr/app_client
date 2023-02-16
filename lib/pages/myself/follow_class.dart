@@ -9,6 +9,7 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/mixins/game_select_state_mixin.dart';
 import 'package:cs2go_app/models/model_extension/extension_steam_item.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
+import 'package:cs2go_app/provider/game_select.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -34,7 +35,10 @@ class FollowClassModel extends ViewStateRefreshListModel<FollowClass> {
     /// TODO: 接口添加gameId支持
     final api = BaseNetWork.instance.openapi.getMeApi();
     final resp = await api.followClassList(
-        page: pageNum, size: pageSize, keyword: keyword);
+        appId: defaultGameSelectStore.currentGame.id,
+        page: pageNum,
+        size: pageSize,
+        keyword: keyword);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();
     }

@@ -4,6 +4,7 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/pages/section/model/suit_list_item_model.dart';
 import 'package:cs2go_app/pages/section/widgets/suit_recommend_list_section.dart';
+import 'package:cs2go_app/provider/game_select.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
@@ -97,7 +98,10 @@ class SuitDataListModel extends ViewStateRefreshListModel<SuitListItemModel> {
     final api = BaseNetWork.instance.openapi.getMarketApi();
     // 筛选器参数更新，打点需要同步更新
     Response<PackListAppModelsSchemasSuitSuitWithItems> suits =
-        await api.sectionSuit(page: pageNum, limit: pageSize);
+        await api.sectionSuit(
+            appId: defaultGameSelectStore.currentGame.id,
+            page: pageNum,
+            limit: pageSize);
 
     if (suits.data!.code == 0) {
       final result = suits.data!.data?.asList() ?? [];
