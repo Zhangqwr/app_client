@@ -4,11 +4,11 @@ set -e
 #工作目录，工程根目录
 WORKING_DIRECTORY=$(pwd)
 
-#flutter build ipa \
-# --dart-define=DART_DEFINE_APP_ENV=release \
-# --flavor=production \
-# --obfuscate \
-# --split-debug-info="$WORKING_DIRECTORY/build/app/outputs/symbols/"
+flutter build ipa \
+ --dart-define=DART_DEFINE_APP_ENV=release \
+ --flavor=production \
+ --obfuscate \
+ --split-debug-info="$WORKING_DIRECTORY/build/app/outputs/symbols/"
 
 xcrun altool \
  --upload-app \
