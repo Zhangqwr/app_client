@@ -15,7 +15,8 @@ abstract class OrderService {
   /// 抛出异常：http错误 或 服务器业务出错时的具体响应
   static Future<OrderTradeOfferSender> getOrderTradeOfferSender(
       String orderId) async {
-    final resp = await BaseNetWork.instance.openapi.getMarketApi().confirmTrade(
+    Openapi a = BaseNetWork.instance.openapiLongTime;
+    final resp = await a.getMarketApi().confirmTrade(
           confirmTrade: ConfirmTrade(
             (b) => b
               ..orderId = orderId

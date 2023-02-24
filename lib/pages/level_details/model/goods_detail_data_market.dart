@@ -72,10 +72,10 @@ class GoodsDetailDataMarket with GoodsDetailData {
   num? get price => base.sellPrice;
 
   @override
-  String get currencyLocal => base.currencyLocal;
+  String get currencyLocal => base.currencyLocal ?? "-";
 
   @override
-  String get currency => base.currencyLocal;
+  String get currency => base.currencyLocal ?? "-";
 
   @override
   int? get viewStatus => base.viewStatus;

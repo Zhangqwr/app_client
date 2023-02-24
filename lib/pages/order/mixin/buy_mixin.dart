@@ -56,14 +56,12 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
   /// marketHashName 物品对应的HashName
   /// asset 购买物品对应的标识
   /// price 购买物品对应的价格
-  /// currency 购买物品对应的价格的货币
   /// activityCode 活动代码（例如：0元购）
   Future<bool> buyDQFMarket(
       {required PageNameEnum fromPage,
       required String marketHashName,
       required String asset,
       required double price,
-      required String currency,
       String? activityCode}) async {
     /// 验证购买权限
     final haveBuyPermission = await _checkIfHaveBuyPermission();
@@ -123,12 +121,11 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
   /// fromPage 调起页面路由路径
   /// asset 购买物品对应的标识
   /// price 购买物品对应的价格
-  /// currency 购买物品对应的价格的货币
-  Future<bool> buyMarket(
-      {required PageNameEnum fromPage,
-      required String asset,
-      required double price,
-      required String currency}) async {
+  Future<bool> buyMarket({
+    required PageNameEnum fromPage,
+    required String asset,
+    required double price,
+  }) async {
     /// 校验本地购买权限
     final haveBuyPermission = await _checkIfHaveBuyPermission();
     if (!haveBuyPermission) {

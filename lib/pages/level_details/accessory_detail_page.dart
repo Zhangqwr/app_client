@@ -268,7 +268,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
     try {
       if (getMarketDetail) {
         final respGoods = await BaseNetWork.instance.openapi
-            .getMarketApi()
+            .getMarketNodeApi()
             .marketInfo(
                 appAsset: realAppAsset, marketHashName: widget.hashName);
         if (respGoods.statusCode == 200 && respGoods.data!.code == 0) {
@@ -1243,7 +1243,6 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                         marketHashName: model.marketHashName ?? "",
                         asset: model.appAsset,
                         price: model.price?.toDouble() ?? 0,
-                        currency: model.currencyLocal,
                         activityCode: null);
                   }
                   // 购买普通上架物品
@@ -1252,7 +1251,6 @@ class _SecondaryDetailsState extends State<SecondaryDetails>
                       fromPage: PageNameEnum.skuDetail,
                       asset: model.appAsset,
                       price: model.price?.toDouble() ?? 0,
-                      currency: model.currencyLocal,
                     );
                   }
 

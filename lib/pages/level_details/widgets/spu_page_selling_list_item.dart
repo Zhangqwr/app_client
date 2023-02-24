@@ -93,7 +93,7 @@ class SpuPageSellingListItem extends StatelessWidget {
                               model.base.originalPrice > model.base.sellPrice)
                             Expanded(
                               child: Text(
-                                '${model.base.currencyLocal.toCurrencySymbol()}${model.base.originalPrice}',
+                                '${model.base.currencyLocal?.toCurrencySymbol()}${model.base.originalPrice}',
                                 textAlign: TextAlign.left,
                                 softWrap: false,
                                 overflow: TextOverflow.ellipsis,

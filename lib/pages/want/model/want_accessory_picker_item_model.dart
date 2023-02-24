@@ -52,10 +52,10 @@ class WantAccessoryPickerItemModel
   String? get name => base.localMarket;
 
   @override
-  double get price => base.localSteamPrice.toDouble();
+  double get price => base.localSteamPrice?.toDouble() ?? 0;
 
   @override
-  String get currency => base.currencyLocal;
+  String get currency => base.currencyLocal ?? "-";
 
   @override
   bool get selling => false;

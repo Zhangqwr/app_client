@@ -8,4 +8,7 @@ abstract class UserPreferencesKey {
 
   /// 自动收货的弹窗提示
   static String autoReceiveTip = "auto-receive-tip";
+
+  /// device id
+  static String deviceId = "device-id";
 }

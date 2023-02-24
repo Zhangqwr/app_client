@@ -1,6 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
-import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/utils.dart';
@@ -16,14 +15,14 @@ class ItemAppearance extends StatefulWidget {
     required this.appearanceList,
     required this.exteriorShort,
     required this.callBack,
-    required this.currency,
+    this.currency,
   }) : super(key: key);
 
   final List<LowPriceOut> appearanceList;
   final String marketHashName;
   final String exteriorShort;
   final Function callBack;
-  final String currency;
+  final String? currency;
 
   @override
   _ItemAppearanceState createState() => _ItemAppearanceState();

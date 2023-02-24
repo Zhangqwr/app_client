@@ -420,7 +420,6 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
               marketHashName: value.marketHashName!,
               asset: value.appAsset,
               price: value.sellPrice.toDouble(),
-              currency: value.currencyLocal,
               activityCode: widget.activityCode);
         }
         // 购买普通上架物品
@@ -429,7 +428,6 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
             fromPage: PageNameEnum.spuDetail,
             asset: value.appAsset,
             price: value.sellPrice.toDouble(),
-            currency: value.currencyLocal,
           );
         }
       },
